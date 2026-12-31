@@ -38,11 +38,11 @@ evidence:
     result is curated here.
 - reference: DOI:10.7717/peerj.17126
   snippet: two strains showing defects in the lateral flagellum (VIO5 and YM4)
-  notes: 'Abstract, PMID:38515459. This primary genomic study identifies YM4 as a
-    laboratory strain with defective lateral flagellation. It supplies strain provenance,
-    not a chemokinesis measurement. The Son observation must not be generalized to
-    unperturbed Vibrio alginolyticus. Canonical examples are deferred pending separate
-    verification of a natural exemplar (issue #1653).'
+  notes: Abstract, PMID:38515459. This primary genomic study identifies YM4 as a laboratory
+    strain with defective lateral flagellation. It supplies strain provenance, not
+    a chemokinesis measurement. The Son observation must not be generalized to unperturbed
+    Vibrio alginolyticus. The separate Sp7 example rests on a different study and
+    strain collection record.
 discussions:
 - discussion_id: chemokinesis-speed-and-taxis-boundaries
   prompt: Preserve the source-defined speed response and its distinction from taxis.
@@ -60,7 +60,7 @@ discussions:
 - discussion_id: chemokinesis-mechanism-grounding
   prompt: Distinguish observed behavior from model ablations and molecular hypotheses.
   kind: CURATION_TODO
-  status: OPEN
+  status: RESOLVED
   rationale: Son's computational removal of functional blocks is not a gene-knockout
     experiment. Gao's Na+-NQR explanation is explicitly hypothetical, with further
     experimental work requested. A mechanistic graph is deferred pending source-backed
@@ -69,6 +69,11 @@ discussions:
     to bypass the protein-coverage requirement. No universal receptor is asserted.
   posed_by: codex
   posed_date: '2026-10-04'
+  resolved_date: '2026-12-16'
+  resolution_note: The Sp7 study now supports a bounded speed-control mechanism through
+    genetic perturbation and restoration of the response. The sequence is tied to
+    the source strain. The model comparisons and the separate metabolic hypothesis
+    remain outside the graph.
 curation_history:
 - timestamp: '2026-10-04T04:08:00Z'
   curator: codex
@@ -86,3 +91,167 @@ curation_history:
     removed the laboratory-mutant canonical example, and retained its uniform-serine
     speed response in qualified evidence. Natural canonical exemplars remain deferred.'
   llm_assisted: true
+- timestamp: '2026-12-16T16:23:18Z'
+  curator: codex
+  action: ADD_SP7_CHEMOKINESIS_MECHANISM
+  changes: Distinguish speed from reversals and cell contacts. Connect the experimental
+    response regulator with a matching reference protein. Add the strain-qualified
+    example, clarify one earlier evidence note and verify fourteen excerpt occurrences.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:192
+  taxon_label: Azospirillum brasilense
+  reference: DOI:10.1128/JB.00310-12
+  note: Bible et al. (2012), Table 1, Results and Figure 3. Free-swimming wild-type
+    Sp7 cells accelerated transiently after an aeration change. This observation concerns
+    speed within the suspension. It can accompany a directional response. DSMZ identifies
+    Sp 7 as DSM 1690 and ATCC 29145, isolated from Digitaria decumbens roots in Brazil
+    (https://www.dsmz.de/collection/catalogue/details/culture/DSM-1690). The taxon
+    identifier denotes the species.
+causal_graphs:
+- graph_id: sp7_swimming_speed_response
+  title: Che1 control of swimming speed during a change in aeration
+  description: In Azospirillum brasilense Sp7, signaling through the Che1 pathway
+    helps free-swimming cells accelerate transiently when oxygen availability changes.
+  scope_status: MECHANISTIC
+  scope_notes: The graph explains the acceleration seen in wild-type Sp7. Some signaling
+    mutants slow down after air removal, so the pathway influences the sign of the
+    response and is not required for every change in speed. The measurements do not
+    establish the intervening motor mechanism. Changes in reversal probability, clumping
+    and directional accumulation are distinct readouts. The use of chemokinesis follows
+    the speed-based definition in this record.
+  nodes:
+  - node_id: aeration_change
+    label: change in oxygen availability
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The gas above the swimming cells changes from air to nitrogen or
+      back to air. These are changes over time.
+  - node_id: swimming_oxygen_response
+    label: response to oxygen levels
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0070482
+    description: A change in oxygen availability elicits a transient behavioral response
+      in motile Sp7 cells.
+  - node_id: che1_response_regulator
+    label: Che1 response regulator CheY1
+    node_type: GENE_OR_PROTEIN
+    description: This regulator belongs to the Che1 signaling system that affects
+      swimming speed.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The CheY-like fold and receiver domain occur in several response
+      regulators. Neither term distinguishes the Che1 pathway member. Its sequence
+      is identified separately in the protein example.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8VL09
+      protein_label: Response regulator
+      taxon_id: NCBITaxon:192
+      taxon_label: Azospirillum brasilense
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 97
+      sequence_version: 1
+      proteome_id: UP001277471
+      role: The predicted ATCC 29145 reference protein at SIM66_13410 matches all
+        121 residues of AAL47023.1, the cheY product in the Sp7 cluster AF450326.1.
+        It was the only exact match among 6,410 proteins. The CheY1 assignment comes
+        from the cluster and experimental literature. Other response regulators in
+        this species affect different aspects of swimming.
+      evidence:
+      - reference: DOI:10.1128/JB.00310-12
+        snippet: mutant strains lacking cheA1, cheY1
+        notes: Bible et al. (2012), abstract, Table 1 and swimming assays. The study
+          distinguishes CheY1 in Sp7 from other response regulators. The protein accession
+          identifies the matching reference sequence.
+      - reference: DOI:10.3389/fmicb.2021.664826
+        snippet: the response regulator CheY1, both encoded within the che1 cluster
+        notes: Ganusova et al. (2021), Introduction and Figure 1A caption. The authors
+          distinguish the Che1 and Che4 clusters and two additional regulators. The
+          original five-gene cluster in PMID:11934495 is linked to GenBank AF450326.1.
+          The strain is also named ATCC 29145 in Table 1 of Bible et al.
+  - node_id: che1_flagellar_regulation
+    label: regulation of bacterial-type flagellum-dependent cell motility
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:1902021
+    description: The Che1 system modulates how fast cells swim using their polar flagellum.
+      The molecular link from CheY1 to propulsion remains uncertain.
+  - node_id: transient_swimming_acceleration
+    label: transient increase in swimming speed
+    node_type: BIOLOGICAL_PROCESS
+    description: Free-swimming cells briefly move faster. This change can be measured
+      independently of their reversal frequency or the fraction of cells in clumps.
+  - node_id: chemokinesis_speed_trait
+    label: chemokinesis
+    node_type: TRAIT
+    grounding: traitmech:000586
+    description: Cells change their swimming speed in response to a chemical change.
+  edges:
+  - subject: aeration_change
+    predicate: causes
+    predicate_id: biolink:causes
+    object: swimming_oxygen_response
+    description: A change in aeration elicits a short-lived swimming response.
+    evidence:
+    - reference: DOI:10.1128/JB.00310-12
+      snippet: upon air removal and air addition
+      notes: Bible et al. (2012), Results around Figure 4. The authors observed the
+        transient increase following either switch. The perturbation identifies an
+        aeration response without specifying a direct oxygen sensor.
+  - subject: swimming_oxygen_response
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: che1_flagellar_regulation
+    description: The response to oxygen includes modulation of swimming through Che1.
+    evidence:
+    - reference: DOI:10.1128/JB.00020-16
+      snippet: The effect of Che1 on swimming speed
+      notes: Mukherjee et al. (2016), abstract. Speed modulation enhances aerotaxis.
+        The authors distinguish the role of Che4 in changes of direction.
+    - reference: DOI:10.1128/JB.00310-12
+      snippet: changes in the flagellar swimming velocity
+      notes: Bible et al. (2012), abstract and Figure 3. The experiment measured the
+        mean velocity of free-swimming cells separately from counts of clumps.
+  - subject: che1_response_regulator
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: che1_flagellar_regulation
+    description: Functional CheY1 helps the Che1 system produce the normal speed response
+      to a change in aeration.
+    evidence:
+    - reference: DOI:10.1128/JB.00310-12
+      snippet: CheA1 and CheY1, but not CheA1H252Q or CheY1D52N
+      notes: Bible et al. (2012), Results around Figure 4. Wild-type complementation
+        restored transient acceleration. The corresponding phosphorylation-site variants
+        failed to restore it despite comparable expression. A relay is proposed. The
+        assay does not measure phosphate transfer or binding to the motor.
+  - subject: che1_flagellar_regulation
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: transient_swimming_acceleration
+    description: Che1 promotes a transient increase in the swimming speed of the wild
+      type under the tested conditions.
+    evidence:
+    - reference: DOI:10.1128/JB.00189-17
+      snippet: Che1 controls transient increases in swimming speed during chemotaxis
+      notes: Gullett et al. (2017), abstract. The effects on cell length are distinct
+        from changes in swimming speed.
+    - reference: DOI:10.3389/fmicb.2021.664826
+      snippet: CheY1 affects the transient increase in swimming speed
+      notes: Ganusova et al. (2021), Results on motility. This passage summarizes
+        prior swimming measurements. A smaller impact on reversals is compatible with
+        a principal role in speed control.
+  - subject: transient_swimming_acceleration
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: chemokinesis_speed_trait
+    description: A stimulus-dependent change in speed demonstrates the chemokinetic
+      component of swimming, even if direction also changes.
+    evidence:
+    - reference: DOI:10.1128/JB.00020-16
+      snippet: transiently increase swimming speed and suppress reversals
+      notes: Mukherjee et al. (2016), abstract. Both responses can occur together.
+        The speed change is the component used here.
+    - reference: DOI:10.1073/pnas.1602307113
+      snippet: the chemokinetic speed increase was rapid
+      notes: Son et al. (2016), SI Text on chemokinesis and Figure S5. This independent
+        example illustrates the speed criterion in another bacterium. It does not
+        identify the Che1 pathway in that organism.

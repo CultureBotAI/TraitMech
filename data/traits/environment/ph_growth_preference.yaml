@@ -11,7 +11,20 @@ parent_traits:
 evidence:
 - reference: DOI:10.1038/nrmicro2549
   snippet: external pH values that are outside the cytoplasmic pH range
-  notes: Supports environmental pH as a growth-relevant condition requiring pH homeostasis.
+  notes: The review distinguishes the pH of the environment from the internal conditions
+    bacteria maintain.
+- reference: DOI:10.1007/s007920050044
+  snippet: intracellular pH at around 4.6
+  notes: The authors report a relatively stable value over an external pH interval.
+    They do not report the internal value at the exact external optimum.
+- reference: DOI:10.1099/ijsem.0.002543
+  snippet: Strain EGI 80668T grew at pH 8.0-10.0
+  notes: The original description of Bacillus tamaricis gives an external pH interval
+    for this strain, now assigned to Evansella.
+- reference: DOI:10.1099/ijsem.0.002543
+  snippet: alkaliphilic bacterium
+  notes: This is the authors' description of the isolate. The narrower ontology class
+    requires an optimum above pH 9.
 canonical_examples:
 - taxon_id: NCBITaxon:46632
   taxon_label: Picrophilus oshimae
@@ -21,206 +34,145 @@ canonical_examples:
 - taxon_id: NCBITaxon:2069301
   taxon_label: Evansella tamaricis
   reference: DOI:10.1099/ijsem.0.002543
-  note: Evansella tamaricis EGI 80668T, published as Bacillus tamaricis, grew at pH
-    8-10 with optimum pH 9 and exemplifies an alkaliphilic branch.
+  note: The original description of Evansella tamaricis EGI 80668T, published as Bacillus
+    tamaricis, gives a growth interval of pH 8 to 10 and an optimum of pH 9. The authors
+    called the isolate alkaliphilic. Its reported optimum equals 9, whereas METPO:1003002
+    requires a value above 9.
 causal_graphs:
-- graph_id: ph_growth_preference_homeostasis
-  title: Environmental pH control of growth preference
+- graph_id: external_growth_ph_and_intracellular_regulation
+  title: Environmental pH and the growth of microbial populations
   scope_status: NONMECHANISTIC
-  scope_notes: This record is an upper preference, broad tolerance, or central-range
-    classification spanning multiple unrelated adaptations; contextual protein nodes
-    are retained without assigning a misleading token UniProt example.
-  description: Evidence-backed causal sketch linking environmental pH, pH sensing,
-    and cytoplasmic pH homeostasis to growth preference phenotypes.
+  scope_notes: This preference concerns growth at external pH values. The bacterial
+    review explains how regulation can support growth. The two examples have different
+    optima, and only the Picrophilus study measured intracellular pH. The authors
+    called EGI 80668T alkaliphilic. Its optimum of pH 9 does not meet the stricter
+    cutoff above 9 in METPO:1003002.
+  description: The external pH interval for growth and the pH of peak growth describe
+    different aspects of a population's response. In Picrophilus oshimae the researchers
+    also measured how the cell maintained its internal pH across a range of external
+    values.
   nodes:
   - node_id: ph_growth_preference_trait
     label: pH growth preference
     node_type: TRAIT
+    description: A phenotype that describes how the rate and extent of population
+      growth are affected by environmental pH.
     grounding: METPO:1003000
-    description: Growth-rate and growth-extent phenotype shaped by environmental pH.
-  - node_id: environmental_ph
-    label: environmental pH
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Acidity or alkalinity of the growth environment.
-  - node_id: acidic_external_ph
-    label: acidic external pH
-    node_type: ENVIRONMENTAL_FACTOR
-    description: External pH below the cytoplasmic pH range compatible with growth.
-    grounding: PATO:0001429
-  - node_id: alkaline_external_ph
-    label: alkaline external pH
-    node_type: ENVIRONMENTAL_FACTOR
-    description: External pH above the cytoplasmic pH range compatible with growth.
-    grounding: PATO:0001430
-  - node_id: ph_sensing
-    label: pH sensing
-    node_type: MOLECULAR_FUNCTION
-    description: Detection of external or envelope pH change by regulatory proteins
-      and transporters.
-  - node_id: cytoplasmic_ph_homeostasis
-    label: cytoplasmic pH homeostasis
+  - node_id: acidity_of_the_external_environment
+    label: acidity
+    node_type: QUALITY
+    description: Acidity of the extracellular environment, described by its pH. Greater
+      acidity corresponds to a lower pH.
+    grounding: PATO:0001842
+  - node_id: intracellular_ph_regulation
+    label: regulation of intracellular pH
     node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of intracellular pH within a range compatible with growth.
+    description: Control of the pH inside a cell as the pH of the environment varies.
     grounding: GO:0051453
-  - node_id: f1f0_atpase
-    label: proton-translocating F1F0-ATPase
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label in
-      a broad environmental classification; no single exact family term denotes this
-      aggregate use.
-    description: F-type ATP synthase/ATPase that translocates protons across the membrane,
-      contributing to pH homeostasis.
-  - node_id: amino_acid_decarboxylase_systems
-    label: amino-acid decarboxylase systems
-    node_type: PATHWAY
-    description: Inducible decarboxylase systems (e.g. GAD, arginine/agmatine) that
-      consume cytoplasmic protons.
-  - node_id: amino_acid_decarboxylation
-    label: amino-acid decarboxylation
+  - node_id: population_growth_at_external_ph
+    label: cell population proliferation
     node_type: BIOLOGICAL_PROCESS
-    description: Decarboxylation of amino acids that consumes protons and raises cytoplasmic
-      alkalinity.
-  - node_id: na_h_antiport
-    label: Na+/H+ antiport
-    node_type: MOLECULAR_FUNCTION
-    description: Sodium/proton antiporter activity (e.g. Mrp system) coupling Na+
-      efflux to H+ import.
-  - node_id: proton_consuming_enzyme_modules
-    label: proton-consuming enzyme modules
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label in
-      a broad environmental classification; no single exact family term denotes this
-      aggregate use.
-    description: Decarboxylase and deaminase protein families carrying out proton-consuming
-      reactions.
-  - node_id: na_h_antiporter_proteins
-    label: Na+/H+ antiporter proteins
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label in
-      a broad environmental classification; no single exact family term denotes this
-      aggregate use.
-    description: Na+/H+ antiporter protein families (e.g. Mrp/Mnh/Nha) associated
-      with pH preference.
+    description: An increase in population size as cells multiply.
+    grounding: GO:0008283
+  - node_id: external_ph_at_peak_growth
+    label: pH optimum
+    node_type: TRAIT
+    description: The external pH at which growth is optimal under the conditions reported
+      for a population.
+    grounding: METPO:1000331
+  - node_id: ph_interval_of_growth
+    label: pH range
+    node_type: TRAIT
+    description: The external pH interval over which a study observed population growth.
+    grounding: METPO:1000332
+  - node_id: acidophilic_growth_example
+    label: acidophilic
+    node_type: TRAIT
+    description: The acidophilic category illustrated by the growth optimum of Picrophilus
+      oshimae.
+    grounding: METPO:1003003
   edges:
-  - subject: environmental_ph
-    predicate: regulates
-    object: ph_growth_preference_trait
-    description: Environmental pH determines which pH conditions support growth.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: tolerate or grow at external pH values
-      notes: Review frames pH growth as a response to external pH outside the cytoplasmic
-        range.
-    predicate_id: RO:0002211
-  - subject: acidic_external_ph
-    predicate: challenges
-    object: cytoplasmic_ph_homeostasis
-    description: Acidic environments impose inward proton stress that must be managed
-      for growth.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: acid challenge conditions include increased expression and activity
-      notes: Supports active mechanisms under acid challenge.
-    predicate_id: METPO:2007406
-  - subject: alkaline_external_ph
-    predicate: challenges
-    object: cytoplasmic_ph_homeostasis
-    description: Alkaline environments require active proton accumulation or generation
-      to maintain cytoplasmic pH.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: active proton accumulation or generation in the cytoplasm
-      notes: Supports alkaline-pH homeostasis as a growth-enabling process.
-    predicate_id: METPO:2007406
-  - subject: ph_sensing
-    predicate: regulates
-    object: cytoplasmic_ph_homeostasis
-    description: pH-sensing and signalling systems regulate homeostasis responses
-      to acid or alkali.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH-sensing and signalling capabilities
-      notes: Supports regulatory sensing as part of homeostasis.
-    predicate_id: RO:0002211
-  - subject: cytoplasmic_ph_homeostasis
-    predicate: confers
-    object: ph_growth_preference_trait
-    description: Growth at preferred pH depends on maintaining intracellular pH compatible
-      with cellular processes.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: robust mechanisms for cytoplasmic pH homeostasis
-      notes: Supports cytoplasmic pH homeostasis as central to growth under pH stress.
-    predicate_id: METPO:2007700
-  - subject: f1f0_atpase
-    predicate: contributes to
-    object: cytoplasmic_ph_homeostasis
-    description: The proton-translocating F1F0-ATPase mediates pH homeostasis supporting
-      growth under low pH.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad062
-      notes: pH homeostasis mediated by the proton-translocating F1F0-ATPase; general
-        across taxa.
-    predicate_id: RO:0002326
-  - subject: acidic_external_ph
-    predicate: induces
-    object: amino_acid_decarboxylase_systems
-    description: Low external pH induces amino-acid decarboxylase systems that consume
-      protons.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad062
-      notes: amino-acid decarboxylase systems (GAD, agmatine/arginine decarboxylation)
-        that consume protons and raise cytoplasmic alkalinity.
-  - subject: amino_acid_decarboxylase_systems
-    predicate: enables
-    object: amino_acid_decarboxylation
-    description: Decarboxylase systems carry out amino-acid decarboxylation.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad062
-      notes: amino-acid decarboxylase systems that consume protons and raise cytoplasmic
-        alkalinity.
-    predicate_id: RO:0002327
-  - subject: amino_acid_decarboxylation
-    predicate: contributes to
-    object: cytoplasmic_ph_homeostasis
-    description: Amino-acid decarboxylation consumes protons and raises cytoplasmic
-      alkalinity, aiding pH homeostasis.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad062
-      notes: consume protons and raise cytoplasmic alkalinity.
-    predicate_id: RO:0002326
-  - subject: na_h_antiport
-    predicate: contributes to
-    object: cytoplasmic_ph_homeostasis
-    description: Na+/H+ antiport (notably the Mrp system) is the major mechanism for
-      alkaline pH homeostasis.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: Na+/H+ antiporters (notably the multicomponent Mrp system) are the major
-        mechanism for alkaliphile pH homeostasis.
-    predicate_id: RO:0002326
-  - subject: proton_consuming_enzyme_modules
+  - subject: acidity_of_the_external_environment
     predicate: associated with
-    object: acidic_external_ph
-    description: Enzymes for proton-consuming reactions (decarboxylases/deaminases)
-      are consistently associated with lower pH preference.
+    object: population_growth_at_external_ph
+    description: Multiplication of the bacterium EGI 80668T was reported over a particular
+      interval of external pH.
     evidence:
-    - reference: DOI:10.1126/sciadv.adf8998
-      notes: proton-consuming reactions (decarboxylases, deaminases) consistently
-        associated with pH preference across environments.
+    - reference: DOI:10.1099/ijsem.0.002543
+      snippet: grew at pH 8.0-10.0
+      notes: The reported interval is for a single strain.
     predicate_id: biolink:associated_with
-  - subject: na_h_antiporter_proteins
-    predicate: associated with
-    object: alkaline_external_ph
-    description: Na+/H+ antiporter proteins (PhaGF/MnhG/MrpF/YufB) are associated
-      with higher pH preference.
+  - subject: intracellular_ph_regulation
+    predicate: contributes to
+    object: population_growth_at_external_ph
+    description: Maintaining a suitable internal pH can allow bacterial growth even
+      when the external pH lies outside the internal range.
     evidence:
-    - reference: DOI:10.1126/sciadv.adf8998
-      notes: Na+/H+ antiporters PhaGF, MnhG, MrpF, YufB associated with higher pH
-        preference.
+    - reference: DOI:10.1038/nrmicro2549
+      snippet: cytoplasmic pH homeostasis enable most bacteria
+      notes: The review describes this function together with pH sensing.
+    predicate_id: RO:0002326
+  - subject: population_growth_at_external_ph
+    predicate: defines
+    object: ph_growth_preference_trait
+    description: The pattern of population growth at different external pH values
+      defines the preference.
+    evidence:
+    - reference: DOI:10.1038/nrmicro2549
+      snippet: grow at external pH values
+      notes: The authors distinguish growth from tolerance.
+    predicate_id: METPO:2007500
+  - subject: ph_interval_of_growth
+    predicate: associated with
+    object: ph_growth_preference_trait
+    description: The growth interval of EGI 80668T gives the external pH values compatible
+      with growth in the study.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.002543
+      snippet: 80668T grew at pH 8.0-10.0
+      notes: The authors report both an interval and an optimum.
+    predicate_id: biolink:associated_with
+  - subject: external_ph_at_peak_growth
+    predicate: associated with
+    object: ph_growth_preference_trait
+    description: The location of the optimum helps distinguish pH preferences.
+    evidence:
+    - reference: DOI:10.1007/s007920050044
+      snippet: archaeon that grows optimally
+      notes: The external optimum is explicitly reported for the archaeon.
+    predicate_id: biolink:associated_with
+  - subject: external_ph_at_peak_growth
+    predicate: associated with
+    object: acidophilic_growth_example
+    description: P. oshimae has an acidic growth optimum. Its intracellular pH is
+      a separate measurement.
+    evidence:
+    - reference: DOI:10.1007/s007920050044
+      snippet: at pH 0.7. It is an obligatory acidophile
+      notes: This external value is the growth optimum of the archaeon, below the
+        pH 5 threshold in the category definition.
+    predicate_id: biolink:associated_with
+  - subject: external_ph_at_peak_growth
+    predicate: associated with
+    object: ph_interval_of_growth
+    description: For EGI 80668T, the optimum of pH 9 lay inside the observed interval
+      of pH 8 to 10.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.002543
+      snippet: optimally at pH 9.0
+      notes: The authors give the interval and optimum in the same sentence. The optimum
+        is not above 9.
+    predicate_id: biolink:associated_with
+  - subject: intracellular_ph_regulation
+    predicate: associated with
+    object: acidity_of_the_external_environment
+    description: P. oshimae maintained a relatively stable intracellular pH across
+      a range of external values.
+    evidence:
+    - reference: DOI:10.1007/s007920050044
+      snippet: extracellular pH values ranging from 0.8 to 4.0
+      notes: The intracellular measurement and external interval refer to the same
+        cells.
     predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-05T01:35:46.936639+00:00'
@@ -336,4 +288,11 @@ curation_history:
     Evansella tamaricis (NCBITaxon:2069301; DOI:10.1099/ijsem.0.002543). The note
     retains the measured value or scopes broad-class examples to the cited branch;
     no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-20T15:50:11Z'
+  curator: codex
+  action: DISTINGUISH_EXTERNAL_GROWTH_PH_FROM_INTRACELLULAR_PH
+  changes: Retain the broad growth phenotype and both species examples. Distinguish
+    the external pH range from the growth optimum and internal pH. Clarify the boundary
+    at pH 9 in the second species note.
   llm_assisted: true

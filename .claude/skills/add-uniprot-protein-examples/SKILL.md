@@ -21,7 +21,13 @@ UniProtKB. Follow the current `ProteinExample` class: `uniprot_id`,
 `role` and primary `evidence` are required. Evidence needs reference, exact
 snippet and notes. Use the schema's reviewed/unreviewed enum spelling. Verify
 entry/sequence versions when supplied. An unreviewed exact example needs a
-live-verifiable `proteome_id` under the grounding policy. The protein's source
+live-verifiable `proteome_id` or the grounding policy's checked
+`experimental_structure` route. The latter requires positive entry/sequence
+versions, complete primary DOI/PMID evidence, native evidence at protein level,
+and a native experimental PDB cross-reference linked to that same citation.
+A predicted model or unrelated structure/citation does not qualify; scientific
+review must still establish the exact protein's role and construct boundaries.
+The protein's source
 taxon need not be a canonical trait exemplar. Explain a subunit role rather than
 presenting one accession as an entire complex. Preserve existing justified
 examples and their ordering; do not duplicate accessions.

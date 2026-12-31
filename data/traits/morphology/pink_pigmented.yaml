@@ -1,8 +1,7 @@
 identifier: METPO:1003027
 label: pink pigmented
-definition: A pigmentation phenotype in which microbial colonies or cells appear pink
-  due to accumulation of pink or rose carotenoid pigments.
-definition_source: DOI:10.1080/1040841X.2025.2526423
+definition: A pigmentation phenotype in which microbial cells or colonies appear pink.
+definition_source: DOI:10.1186/1756-0500-1-1
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,189 +12,209 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1080/1040841X.2025.2526423
-  snippet: red, pink, orange, and yellow pigmentation in bacteria
-  notes: Supports pink bacterial pigmentation as a carotenoid-associated color phenotype.
+- reference: https://w3id.org/metpo/1003027
+  snippet: pink pigmented
+  notes: The METPO label and synonym identify this class. The wording of the definition
+    is a curatorial gloss. METPO supplies no textual definition for this child.
+- reference: DOI:10.1186/1756-0500-1-1
+  snippet: pink CM501 strain
+  notes: The strain table and text distinguish pink CM501 from white CM502. The classification
+    is based on appearance.
 canonical_examples:
-- taxon_id: NCBITaxon:408
-  taxon_label: Methylorubrum extorquens
-  note: pink-pigmented facultative methylotroph
-  reference: PMID:29472323
-- taxon_id: NCBITaxon:125216
-  taxon_label: Roseomonas
-  note: pink-pigmented
-  reference: PMID:8308122
+- taxon_id: NCBITaxon:272630
+  taxon_label: Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805 /
+    NCIMB 9133 / AM1)
+  reference: DOI:10.1016/j.synbio.2023.08.002
+  note: The article calls this strain Methylobacterium extorquens AM1. The authors
+    assigned the major pink pigment a C30 carotenoid backbone with glucose and an
+    acyl group. The decorated molecule has 54 carbon atoms.
 causal_graphs:
 - graph_id: pink_pigmented_carotenoid_color
-  title: Pink pigmentation carotenoid mechanism
-  description: Evidence-backed causal sketch linking pink microbial pigmentation to
-    carotenoid biosynthesis, conjugated carotenoid pigments, and visible pink color.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  title: The major pink pigment of Methylobacterium extorquens AM1
+  description: Two transferases contribute to formation of a pink C30 carotenoid.
+    The parent and two paler derivatives show why color alone cannot establish the
+    presence of the final compound.
+  scope_status: MECHANISTIC
+  scope_notes: The two final modifications explain the major product in AM1. Cells
+    lacking that product retained some pink color. No individual pigment is required
+    by the definition. The earlier oxidative steps and the identity of each minor
+    pigment remain unresolved.
   nodes:
   - node_id: pink_pigmented_trait
     label: pink pigmented
     node_type: TRAIT
+    description: A pigmentation phenotype in which microbial cells or colonies appear
+      pink.
     grounding: METPO:1003027
-    description: Microbial pigmentation appearing pink.
-  - node_id: isoprenoid_precursors
-    label: isoprenoid precursors
-    node_type: CHEMICAL
-    description: Prenyl building blocks used in carotenoid biosynthesis.
-  - node_id: crt_enzymes
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: Crt enzymes
+  - node_id: pigmentation_trait
+    label: pigmentation
+    node_type: TRAIT
+    description: A phenotype characterized by the color of pigments produced by a
+      microorganism.
+    grounding: METPO:1003021
+  - node_id: pigment_diapo_glucosyltransferase
+    label: diapolycopenedioic acid glucosyltransferase
     node_type: GENE_OR_PROTEIN
-    description: Bacterial carotenoid biosynthetic enzymes.
-  - node_id: carotenoid_biosynthesis
-    label: carotenoid biosynthesis
-    node_type: PATHWAY
-    description: Enzymatic pathway producing carotenoid pigments.
-    grounding: GO:0016117
-  - node_id: pink_carotenoids
-    label: pink carotenoids
-    node_type: CHEMICAL
-    description: Carotenoid pigments that produce pink or rose coloration.
-  - node_id: visible_pink_color
-    label: visible pink color
-    node_type: MOLECULAR_FUNCTION
-    description: Observed pink colony or cell color.
-  - node_id: lycopene
-    label: lycopene
-    node_type: CHEMICAL
-    description: Central acyclic carotenoid precursor of colored downstream carotenoids.
-    grounding: CHEBI:15948
-  - node_id: photosynthesis_gene_cluster
+    description: A transferase that modifies the terminal acid of the carotenoid.
+    protein_examples:
+    - uniprot_id: UniProtKB:C5AZ62
+      protein_label: Glycosyl transferase, putative membrane protein
+      taxon_id: NCBITaxon:272630
+      taxon_label: Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805
+        / NCIMB 9133 / AM1)
+      entry_status: UNREVIEWED
+      proteome_id: UP000009081
+      retrieved_on: '2026-12-17'
+      entry_version: 90
+      sequence_version: 1
+      role: AM1 transferase implicated in adding a glucose residue to the carotenoid
+        acid.
+      evidence:
+      - reference: DOI:10.1016/j.synbio.2023.08.002
+        snippet: glycosyltransferase META1p3663
+        notes: The AM1 locus corresponds to MexAM1_META1p3663. Figure 3 compares the
+          parent, YA3663 and YCM3663. The study assigns the reaction from the change
+          in products and the recovery of the main pigment.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: photosynthesis protein module
+    grounding_notes: The family of glycosyltransferases includes enzymes with other
+      acceptors. The substrate here is the C30 carotenoid acid.
+  - node_id: pigment_diapo_acyltransferase
+    label: glucosyl diapolycopenedioic acid acyltransferase
     node_type: GENE_OR_PROTEIN
-    description: Protein module encoded alongside carotenoid enzymes in phototrophs.
-    operon: photosynthesis gene cluster
-  - node_id: ambient_oxygen
-    label: ambient molecular oxygen
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Environmental oxygen level regulating carotenoid biosynthetic gene
-      expression.
-  - node_id: crt_operon
+    description: An acyltransferase implicated in modification of the glucose attached
+      to this carotenoid.
+    protein_examples:
+    - uniprot_id: UniProtKB:C5AZ63
+      protein_label: Phospholipid/glycerol acyltransferase domain-containing protein
+      taxon_id: NCBITaxon:272630
+      taxon_label: Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805
+        / NCIMB 9133 / AM1)
+      entry_status: UNREVIEWED
+      proteome_id: UP000009081
+      retrieved_on: '2026-12-17'
+      entry_version: 83
+      sequence_version: 1
+      role: AM1 acyltransferase implicated in the final modification of the glycosylated
+        pigment.
+      evidence:
+      - reference: DOI:10.1016/j.synbio.2023.08.002
+        snippet: acyltransferase META1p3664
+        notes: The AM1 locus corresponds to MexAM1_META1p3664. Figure 4 compares YA3664
+          with the parent and YCM3664. The linked entry describes an acyltransferase
+          domain.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: CrtI-CrtB carotenoid enzyme module
-    node_type: GENE_OR_PROTEIN
-    description: Phytoene synthase and desaturase module for carotenoid biosynthesis.
-    gene_symbols:
-    - crtI
-    - crtB
-    operon: crtI-crtB
+    grounding_notes: An acyltransferase domain would omit the particular carotenoid
+      conjugate that accepts the acyl group.
+  - node_id: pigment_diapo_glycosylation
+    label: glycosylation of diapolycopenedioic acid
+    node_type: BIOLOGICAL_PROCESS
+    description: Glucose becomes attached to the terminal group of the C30 carotenoid
+      acid.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A general pigment biosynthetic process would include other substrates
+      and steps. The observation concerns modification of one acid.
+  - node_id: pigment_diapo_acylation
+    label: acylation of the glucosyl carotenoid
+    node_type: BIOLOGICAL_PROCESS
+    description: An acyl group becomes attached to the glucose of the carotenoid conjugate.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The acyl group modifies the glucose on this conjugate. The broader
+      acylation process includes many other acceptors.
+  - node_id: pigment_am1_major
+    label: acylated glucosyl C30 carotenoid
+    node_type: CHEMICAL
+    description: Compound 1 in AM1 has an 11Z-octadecenoyl group attached to the glucose.
+      C30 refers to the backbone. The molecular formula of the decorated product is
+      C54H78O10.
+    grounding: CHEBI:213846
+  - node_id: pigment_pink_hue
+    label: pink
+    node_type: QUALITY
+    description: The pink hue observed in the parent strain also remained visible
+      in paler derivatives.
+    grounding: PATO:0000954
   edges:
-  - subject: isoprenoid_precursors
-    predicate: feed into
-    object: carotenoid_biosynthesis
-    description: Isoprenoid precursors provide substrate for carotenoid production.
+  - subject: pink_pigmented_trait
+    predicate: is a
+    object: pigmentation_trait
+    description: The named phenotype is a subclass of microbial pigmentation.
     evidence:
-    - reference: DOI:10.1016/j.gene.2004.11.038
-      snippet: isoprenoid precursor biosynthesis
-      notes: Supports isoprenoid precursor biosynthesis as an upstream step in eubacterial
-        carotenoid pathways.
-  - subject: crt_enzymes
-    predicate: catalyzes
-    object: carotenoid_biosynthesis
-    description: Crt enzymes catalyze reactions in carotenoid biosynthesis.
+    - reference: https://w3id.org/metpo/1003021
+      snippet: color of pigments produced by a microorganism
+      notes: METPO defines the parent through the color of microbial pigments. The
+        ontology places the named colors and carotenoid pigmentation directly under
+        this class.
+    predicate_id: rdfs:subClassOf
+  - subject: pigment_diapo_glucosyltransferase
+    predicate: enables
+    object: pigment_diapo_glycosylation
+    description: The transferase contributes the glucose modification.
     evidence:
-    - reference: DOI:10.1080/1040841X.2025.2526423
-      snippet: crt genes ... reactions they catalyze
-      notes: Supports Crt enzymes as pathway catalysts.
-    predicate_id: biolink:catalyzes
-  - subject: carotenoid_biosynthesis
+    - reference: DOI:10.1016/j.synbio.2023.08.002
+      snippet: the glycosylation process
+      notes: YA3663 lacked the main pigment and accumulated a product with the expected
+        mass of the free acid. The main pigment returned in YCM3663. This is an assignment
+        from the profile of metabolites in cells.
+    predicate_id: RO:0002327
+  - subject: pigment_diapo_acyltransferase
+    predicate: enables
+    object: pigment_diapo_acylation
+    description: The second transferase supports the final acylation.
+    evidence:
+    - reference: DOI:10.1016/j.synbio.2023.08.002
+      snippet: last acylation reaction
+      notes: YA3664 lacked the final product. The authors found a mass consistent
+        with the glycosylated intermediate. The major product returned in YCM3664.
+    predicate_id: RO:0002327
+  - subject: pigment_diapo_glycosylation
+    predicate: causally upstream of
+    object: pigment_diapo_acylation
+    description: The pathway proposed for AM1 places the glucose modification before
+      acylation.
+    evidence:
+    - reference: DOI:10.1016/j.synbio.2023.08.002
+      snippet: glucosyl-4,4′-diapolycopene-4,4′-dioic acid
+      notes: The proposed intermediate matches a mass in YA3664. The order follows
+        the proposed structures and the product comparisons.
+    predicate_id: RO:0002411
+  - subject: pigment_diapo_acylation
     predicate: has output
-    object: pink_carotenoids
-    description: Carotenoid biosynthesis can produce pink bacterial pigments.
+    object: pigment_am1_major
+    description: Acylation completes formation of the major AM1 carotenoid.
     evidence:
-    - reference: DOI:10.1080/1040841X.2025.2526423
-      snippet: pink ... pigmentation in bacteria
-      notes: Supports carotenoids as one source of pink bacterial pigmentation.
+    - reference: DOI:10.1016/j.synbio.2023.08.002
+      snippet: afford compound 1
+      notes: The authors assign the final structure using the molecular formula and
+        a comparison of proton NMR spectra. The observed formula distinguishes this
+        product from a related conjugate with a shorter acyl chain.
     predicate_id: RO:0002234
-  - subject: pink_carotenoids
-    predicate: causes
-    object: visible_pink_color
-    description: Pink carotenoids cause visible pink pigmentation.
+  - subject: pigment_am1_major
+    predicate: associated with
+    object: pigment_pink_hue
+    description: The major pigment contributes to the color profile of AM1. Cells
+      lacking this compound can still appear light pink.
     evidence:
-    - reference: DOI:10.1080/1040841X.2025.2526423
-      snippet: responsible for the red, pink, orange, and yellow pigmentation
-      notes: Supports the color-producing role of carotenoid pigments.
-    predicate_id: biolink:causes
-  - subject: visible_pink_color
-    predicate: manifests as
+    - reference: DOI:10.1016/j.synbio.2023.08.002
+      snippet: pink carotenoid pigment
+      notes: AM1 contains a major colored carotenoid and smaller peaks. The structures
+        of individual pigments cannot be inferred from pink color alone.
+    - reference: DOI:10.1016/j.synbio.2023.08.002
+      snippet: light pink color
+      notes: Sections on both transferases report residual pink color in YA3663 and
+        YA3664 even though compound 1 was absent. The authors detected other compounds
+        with similar absorption.
+    predicate_id: biolink:associated_with
+  - subject: pigment_pink_hue
+    predicate: confers
     object: pink_pigmented_trait
-    description: Visible pink color manifests the pink-pigmented phenotype.
+    description: The observed pink hue places the cells in this color class.
     evidence:
-    - reference: DOI:10.1080/1040841X.2025.2526423
-      snippet: pink ... pigmentation in bacteria
-      notes: Supports trait-level pink pigmentation from bacterial carotenoids.
-    predicate_id: METPO:2007400
-  - subject: lycopene
-    predicate: precursor of
-    object: pink_carotenoids
-    description: Lycopene is the central precursor converted into colored downstream
-      carotenoid pigments.
-    evidence:
-    - reference: DOI:10.3390/biology12101346
-      notes: 'Sandmann review: lycopene is the central carotenoid intermediate from
-        which colored carotenoid pigments are formed via crt pathway reactions.'
-  - subject: carotenoid_biosynthesis
-    predicate: feeds from
-    object: lycopene
-    description: Carotenoid biosynthesis proceeds through lycopene toward colored
-      carotenoid products.
-    evidence:
-    - reference: DOI:10.3390/biology12101346
-      notes: crtI/phytoene desaturase generates lycopene as a committed colored-carotenoid
-        intermediate in the biosynthetic pathway.
-  - subject: crt_enzymes
-    predicate: part of
-    object: photosynthesis_gene_cluster
-    description: crt carotenoid genes are part of photosynthesis gene clusters in
-      phototrophic bacteria.
-    evidence:
-    - reference: DOI:10.3390/biology12101346
-      notes: '"the genes of the carotenoid pathways are part of photosynthesis gene
-        clusters" (Sandmann 2023).'
-    predicate_id: biolink:part_of
-  - subject: photosynthesis_gene_cluster
-    predicate: contributes to
-    object: visible_pink_color
-    description: Carotenoid genes embedded in photosynthesis gene clusters contribute
-      to visible pigmentation.
-    evidence:
-    - reference: DOI:10.3390/biology12101346
-      notes: '"The pigmentation of purple bacteria is caused by a combination of bacteriochlorophylls
-        and carotenoids" with crt genes in PGCs.'
-    predicate_id: RO:0002326
-  - subject: ambient_oxygen
-    predicate: upregulates
-    object: crt_operon
-    description: Oxygen availability upregulates the carotenoid biosynthetic operon,
-      an environmental regulator of pigment output.
-    evidence:
-    - reference: DOI:10.3390/biology12101346
-      notes: '"oxygen up-regulates the crtI-crtB operon" (Sandmann 2023), making oxygen
-        a causal environmental regulator of pigmentation.'
-  - subject: crt_operon
-    predicate: catalyzes
-    object: carotenoid_biosynthesis
-    description: The crtI-crtB operon encodes enzymes carrying out carotenoid biosynthetic
-      reactions.
-    evidence:
-    - reference: DOI:10.3390/biology12101346
-      notes: crtB (phytoene synthase) and crtI (phytoene desaturase) catalyze committed
-        steps producing colored carotenoids.
-    predicate_id: biolink:catalyzes
+    - reference: DOI:10.1128/AEM.69.12.7563-7566.2003
+      snippet: pink-pigmented facultative methylotroph
+      notes: The report identifies AM1 as pink and describes a colorless derivative.
+        This comparison concerns appearance and gives no assignment of the final acyl
+        group.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.945783+00:00'
   curator: seed_from_metpo
@@ -293,4 +312,12 @@ curation_history:
     the tranche: set graph scope pink_pigmented_carotenoid_color=NONMECHANISTIC with
     scope_notes; marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (crt_enzymes, photosynthesis_gene_cluster, crt_operon).'
+  llm_assisted: true
+- timestamp: '2026-12-18T11:22:18Z'
+  curator: codex
+  action: DISTINGUISH_PINK_COLOR_FROM_THE_MAJOR_AM1_PIGMENT
+  changes: Define the color by appearance. Anchor the final two transfer reactions
+    to the AM1 loci and chemical evidence. Retain the pink color observed without
+    the main product and distinguish the native protein entries from experimentally
+    inferred functions.
   llm_assisted: true

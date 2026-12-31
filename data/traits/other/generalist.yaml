@@ -25,11 +25,17 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (generalist-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-17T03:17:09Z'
+  curator: codex
+  action: CONNECT_XYLOSE_USE_TO_A_BROAD_CARBON_PROFILE
+  changes: Distinguish the type strain transporter of Debaryomyces hansenii from the
+    related protein of a reclassified industrial isolate. Check the wider carbon profile
+    of isolate 34659 against the original measurements and both classification tables.
+  llm_assisted: true
 definition_source: DOI:10.1093/femsec/fiaa240
 evidence:
 - reference: DOI:10.1093/femsec/fiaa240
-  snippet: Organisms are often categorized as generalists or specialists, corresponding
-    to broad or narrow niche requirements
+  snippet: generalists or specialists, corresponding to broad or narrow niche requirements
   notes: Bell and Bell frame bacterial generalism by broad niche requirements across
     environmental axes such as temperature tolerance and resource use.
 - reference: DOI:10.1038/s41559-023-02027-7
@@ -39,24 +45,172 @@ evidence:
     introducing a niche-breadth score for prokaryotic genomes across environments.
 discussions:
 - discussion_id: generalist-causal-graph-source-gap
-  prompt: Add primary literature evidence for metabolic versatility, regulatory network
-    plasticity, and broad resource-utilization pathways in a cited exemplar taxon
-    before constructing causal_graphs.
+  prompt: Which other metabolic steps and regulatory responses account for the range
+    of carbon sources used by isolate 34659?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries two high-level ecological classification snippets
-    (DOI:10.1093/femsec/fiaa240; DOI:10.1038/s41559-023-02027-7) contrasting niche
-    breadth in generalists vs specialists without molecular mechanism quotes or a
-    canonical example.
+  - causal_graphs#xylose_use_within_a_broad_carbon_profile
+  rationale: The transport and metabolism studies explain how cells of this species
+    can use xylose. The survey supplies the broader growth phenotype. It leaves the
+    contributions of individual pathways in this isolate and their effect on habitat
+    breadth open.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
   - reference: DOI:10.1093/femsec/fiaa240
     supports: PARTIAL
-    snippet: Organisms are often categorized as generalists or specialists, corresponding
-      to broad or narrow niche requirements
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: broad or narrow niche requirements
+    explanation: The ecological definition covers more than nutrition. The yeast comparison
+      quantifies one resource axis.
+canonical_examples:
+- taxon_id: NCBITaxon:4959
+  taxon_label: Debaryomyces hansenii
+  reference: DOI:10.1126/science.adj4503
+  note: Figure 3 and data S3. Isolate 34659 grew on 13 of 18 carbon sources, including
+    xylose, arabinose and glucose. Both versions of the classification table put it
+    in the generalist group for carbon and the standard group for nitrogen (DOI:10.25452/figshare.plus.22806455.v2).
+    This example concerns carbon use in the survey.
+causal_graphs:
+- graph_id: xylose_use_within_a_broad_carbon_profile
+  title: How xylose use contributes to a broad diet
+  description: Debaryomyces hansenii can take up xylose and use it for growth. Independent
+    experiments address transport and breakdown of this sugar. A growth survey places
+    xylose among the many carbon sources used by one isolate.
+  scope_status: MECHANISTIC
+  scope_notes: The experiments explain one nutritional capability in this species.
+    The part-of relation locates it in a broader profile. The final association describes
+    the classification in the survey. The CBS 767 transporter, the comparison involving
+    xylitol dehydrogenase and the survey of isolate 34659 have distinct provenance.
+    None of the experiments shows that a single protein determines resource breadth
+    or the range of habitats an organism occupies.
+  nodes:
+  - node_id: breadthgen_xylh
+    label: xylose and proton symporter Xylh
+    node_type: GENE_OR_PROTEIN
+    description: A membrane protein that takes up xylose together with protons.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q6BUF0
+      protein_label: DEHA2C11374p
+      taxon_id: NCBITaxon:284592
+      taxon_label: Debaryomyces hansenii (strain ATCC 36239 / CBS 767 / BCRC 21394
+        / JCM 1990 / NBRC 0083 / IGC 2968)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 122
+      sequence_version: 1
+      proteome_id: UP000000599
+      role: The type strain protein that the transport study calls Xylh. The submitted
+        name matches the paper. All 557 residues match both CAG86243.1 and XP_458169.1.
+        The authors distinguish it from a related protein of D. fabryi. This example
+        identifies the transporter in CBS 767. The survey uses a separate strain identifier.
+      evidence:
+      - reference: DOI:10.1111/1567-1364.12061
+        snippet: DEHA2C11374p as XYLH
+        notes: The authors assign this name to the D. hansenii protein after testing
+          its activity in another yeast.
+      - reference: DOI:10.1371/journal.pone.0088180
+        snippet: DEHA2C11374p hexose/xylose transporter (XP_458169.1)
+        notes: Figure 6 identifies the comparison sequence. The authors tested other
+          proteins in their polyol experiments.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The name specifies the Xylh protein studied in yeast. The sugar
+      porter family also includes proteins with other substrate preferences.
+  - node_id: breadthgen_transport
+    label: D-xylose transmembrane transport
+    node_type: BIOLOGICAL_PROCESS
+    description: Xylose enters the cell across its plasma membrane.
+    grounding: GO:0015753
+  - node_id: breadthgen_catabolism
+    label: D-xylose catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell breaks down xylose. In this yeast the pathway includes a
+      reaction that uses xylitol.
+    grounding: GO:0042843
+  - node_id: breadthgen_growth
+    label: growth on xylose
+    node_type: BIOLOGICAL_PROCESS
+    description: Yeast cells grow with xylose as their carbon source.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This observation specifies both cellular growth and the supporting
+      sugar. Transport or breakdown of the sugar alone does not demonstrate growth.
+  - node_id: breadthgen_profile
+    label: growth on a wide range of carbon sources
+    node_type: STATE
+    description: One isolate grows on many of the carbon sources in a common test
+      panel.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The profile combines responses to several carbon sources in one
+      isolate. Use of a single substrate cannot establish its breadth.
+  - node_id: breadthgen_trait
+    label: generalist
+    node_type: TRAIT
+    description: An organism can use a comparatively wide range of resources. This
+      example concerns carbon sources.
+    grounding: METPO:1005040
+  edges:
+  - subject: breadthgen_xylh
+    predicate: participates in
+    object: breadthgen_transport
+    description: Xylh mediates proton-dependent xylose uptake. The authors measured
+      its activity in a second yeast.
+    evidence:
+    - reference: DOI:10.1111/1567-1364.12061
+      snippet: dependence on proton motive force
+      notes: The transport study tested the D. hansenii type strain protein in Saccharomyces
+        cerevisiae. It distinguishes this protein from the permease of a reclassified
+        industrial isolate.
+    predicate_id: biolink:participates_in
+  - subject: breadthgen_transport
+    predicate: contributes to
+    object: breadthgen_growth
+    description: Uptake supplies cells with xylose for growth. More than one protein
+      may carry the sugar across the membrane.
+    evidence:
+    - reference: DOI:10.1111/1567-1364.12061
+      snippet: xylose consumers
+      notes: The paper links xylose use to a transporter from the type strain. A contribution
+        of uptake to growth is a physiological inference. The authors did not establish
+        a requirement for this transporter in the survey isolate.
+    - reference: DOI:10.1371/journal.pone.0088180
+      snippet: grown on xylose, glucose, xylitol, glycerol and mannitol media
+      notes: The results document growth of CBS 767 on these media before the measurements
+        of polyol transport. The polyol measurements themselves do not test Xylh.
+    predicate_id: RO:0002326
+  - subject: breadthgen_catabolism
+    predicate: contributes to
+    object: breadthgen_growth
+    description: An interruption in xylose breakdown prevented growth on this sugar
+      in the tested cells.
+    evidence:
+    - reference: DOI:10.1007/s00253-012-4020-5
+      snippet: abolished the growth of the cells on xylose
+      notes: The authors report a loss of growth in cells lacking the gene for xylitol
+        dehydrogenase. The result concerns metabolism after uptake.
+    predicate_id: RO:0002326
+  - subject: breadthgen_growth
+    predicate: part of
+    object: breadthgen_profile
+    description: Growth on xylose contributes one positive response to a broader profile
+      that includes other pentoses and hexoses.
+    evidence:
+    - reference: DOI:10.1126/science.adj4503
+      snippet: 18 carbon sources
+      notes: Results and data S3. Strain 34659 has positive entries for xylose, arabinose,
+        glucose, galactose and mannose among its 13 positive carbon responses. Its
+        glycerol entry is zero. The survey does not identify the proteins responsible
+        in that isolate.
+    predicate_id: biolink:part_of
+  - subject: breadthgen_profile
+    predicate: associated with
+    object: breadthgen_trait
+    description: The survey identified carbon generalists by comparing their observed
+      breadth with the distribution expected from randomized growth profiles.
+    evidence:
+    - reference: DOI:10.1126/science.adj4503
+      snippet: Generalists had a significantly larger carbon niche breadth than expected
+        by chance
+      notes: Figure 3A and data S3. Both versions of the classification table place
+        34659 in the carbon generalist group. The result depends on the chosen substrates
+        and comparison group.
+    predicate_id: biolink:associated_with

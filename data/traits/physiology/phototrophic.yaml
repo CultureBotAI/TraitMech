@@ -18,51 +18,62 @@ synonyms:
 created_by: Anthea Guo
 evidence:
 - reference: DOI:10.3389/fmicb.2011.00165
-  snippet: use light as the energy source
-  notes: Review supports light-driven ATP and reductant generation by phototrophic
-    bacteria.
-- reference: DOI:10.1093/femsre/fuv032
-  snippet: bacteriochlorophyll-containing reaction centers
-  notes: Review supports bacteriochlorophyll reaction centers in aerobic anoxygenic
-    phototrophs.
+  snippet: Phototrophic bacteria
+  notes: The native review Introduction and Conclusion support terminology across
+    carbon sources. It is secondary context and does not establish a numerical primary-energy
+    threshold.
+- reference: DOI:10.1128/jb.182.5.1200-1207.2000
+  snippet: facultatively phototrophic
+  notes: The primary native study distinguishes growth competence from photopigments
+    and low residual photooxidation in R. rubrum.
+- reference: DOI:10.1073/pnas.2012170118
+  snippet: photophosphorylation
+  notes: The native abstract supplies a distinct isolated-membrane ATP endpoint, not
+    a whole-cell trophic classification.
 canonical_examples:
-- taxon_id: NCBITaxon:1111708
-  taxon_label: Synechocystis sp. PCC 6803
-  note: oxygenic phototroph
-  reference: DOI:10.3390/md11082894
 - taxon_id: NCBITaxon:1085
   taxon_label: Rhodospirillum rubrum
-  note: anoxygenic phototroph
-  reference: DOI:10.4056/sigs.1804360
+  note: R5, a rifampin-resistant S1 derivative, grew under the reported obligate phototrophic
+    conditions. H15 and complementation controls distinguish native growth competence
+    from pigment or residual photooxidation. Species-level taxon and PufL reference
+    do not authenticate the historical stock sequence.
+  reference: DOI:10.1128/jb.182.5.1200-1207.2000
 causal_graphs:
 - graph_id: phototrophic_light_energy_capture
-  title: Phototrophic light-energy capture mechanism
-  description: DOI-backed graph for bacterial light capture, photosynthetic electron
-    transport, ATP generation, and reductant formation.
+  title: Purple-bacterial energy conservation and phototrophic growth competence
+  description: Representative early photochemistry, cyclic transfer and ATP formation
+    are separated from native growth-competence evidence.
   scope_status: MECHANISTIC
-  scope_notes: This cross-mechanism graph includes chlorophyll/bacteriochlorophyll
-    reaction centers and retinal ion pumps as alternatives. The R. rubrum PufL example
-    anchors a Type II reaction center and does not represent oxygenic or rhodopsin-based
-    phototrophy.
+  scope_notes: A bounded purple-bacterial mechanism using isolated R. sphaeroides
+    reaction centers/chromatophores and native R. rubrum growth genetics, not one
+    reconstructed organism. The retained METPO definition requires primary use of
+    light under the relevant conditions. Pigment presence, residual photooxidation
+    and auxiliary ATP accumulation are insufficient alone. Oxygenic and retinal-based
+    alternatives, quantitative carotenoid transfer, complete carbon/redox budgets
+    and universal reaction-center assembly order are not reconstructed in this graph.
   nodes:
   - node_id: phototrophic_trait
     label: phototrophic
     node_type: TRAIT
+    description: Trophic use of light as the primary energy source under the relevant
+      growth conditions. A pigment, isolated photochemical signal or auxiliary ATP
+      increase alone does not establish this criterion.
     grounding: METPO:1000660
-    description: Trophic type using light as an energy source.
-  - node_id: light
-    label: light
+  - node_id: light_energy
+    label: light energy
     node_type: ENVIRONMENTAL_FACTOR
-    description: Electromagnetic energy harvested by phototrophic cells.
-    grounding: PATO:0001717
+    description: Illumination appropriate to the selected purple-bacterial reaction
+      centers and growth assays; no universal wavelength, intensity or energy-fraction
+      threshold is asserted.
   - node_id: photosynthetic_reaction_center
     label: photosynthetic reaction center
     node_type: GENE_OR_PROTEIN
-    description: Pigment-protein complex that initiates photochemical charge separation.
+    description: The represented purple-bacterial Type-II pigment-protein complex.
+      L, M and H are components; the PufL reference is not the whole complex.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This generic node spans oxygenic photosystems and anoxygenic
-      Type I and Type II multisubunit reaction centers; no one component-family term
-      represents all of them.
+    grounding_notes: A multisubunit reaction-center complex is represented; a PufL
+      family or one UniProt instance is not an exact complex identity. This graph
+      is explicitly scoped to purple-bacterial examples.
     protein_examples:
     - uniprot_id: UniProtKB:P10717
       protein_label: Reaction center protein L chain
@@ -70,185 +81,206 @@ causal_graphs:
       taxon_id: NCBITaxon:1085
       taxon_label: Rhodospirillum rubrum
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 120
+      retrieved_on: '2026-12-12'
+      entry_version: 121
       sequence_version: 2
-      role: L-chain component of the R. rubrum Type II photochemical reaction center;
-        this accession is not presented as the complete reaction-center complex.
+      role: Reviewed R. rubrum L-chain reference, not the complete reaction-center
+        complex or an authenticated sequence of the historical R5/H15 stocks. Native
+        entry121/sequence2 contains 276 amino acids; database cofactor-site and electronic
+        photosystem-II annotations are not transferred into this graph.
       evidence:
       - reference: DOI:10.1128/jb.182.5.1200-1207.2000
-        snippet: The proteins of the photochemical components are encoded by the puf
-          operon (LHalpha, LHbeta, RC-L, and RC-M) and by puhA (RC-H)
-        notes: The primary R. rubrum assembly study identifies RC-L as a puf-encoded
-          reaction-center component and reports phototrophic incompetence of puf mutants;
-          UniProtKB P10717 is the reviewed species-level PufL entry.
-  - node_id: bacteriochlorophyll
-    label: bacteriochlorophyll
-    node_type: CHEMICAL
-    description: Light-harvesting pigment in many anoxygenic phototrophic bacteria.
-    grounding: CHEBI:38201
-  - node_id: photosynthetic_electron_transport
-    label: photosynthetic electron transport
+        snippet: encoded by the puf operon
+        notes: Native primary text identifies RC-L as a puf-encoded component. The
+          new experiments perturb puhA and part of G115, not PufL alone. UniProt independently
+          verifies the species-level reference identity and version.
+  - node_id: phototrophic_charge_separation
+    label: reaction-center charge separation
+    node_type: BIOLOGICAL_PROCESS
+    description: Early photochemistry represented by isolated R. sphaeroides reaction-center
+      spectra. Detailed target-model rates and half-dimer localization are not asserted,
+      and excitation-dependent alternative routes remain possible.
+  - node_id: phototrophic_cyclic_electron_transfer
+    label: purple-bacterial cyclic electron transfer
     node_type: PATHWAY
-    description: Light-induced electron-transfer route producing ATP and reductants.
-    grounding: GO:0009767
-  - node_id: atp
-    label: ATP
-    node_type: CHEMICAL
-    grounding: CHEBI:30616
-    description: Energy carrier generated by phototrophic electron transport.
-  - node_id: reducing_power
-    label: reducing power
-    node_type: CAPACITY
-    description: NAD(P)H or reduced ferredoxin generated by photosynthetic electron
-      transport.
-    grounding: METPO:1007503
-  - node_id: carotenoid
-    label: carotenoid
-    node_type: CHEMICAL
-    description: Auxiliary light-harvesting pigment in phototrophic bacteria.
-    grounding: CHEBI:23044
-  - node_id: blue_green_light
-    label: blue-green light
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Blue-green region of the spectrum absorbed by carotenoid antennas.
+    description: Representative reaction-center, quinone and cytochrome cycling. This
+      canonical chain context is distinguished from direct measurements of selected
+      early steps and downstream ATP output.
   - node_id: proton_motive_force
     label: proton motive force
     node_type: STATE
-    description: Transmembrane electrochemical proton gradient generated by photosynthetic
-      electron transport.
+    description: Transmembrane proton electrochemical potential. Electrical-potential
+      and proton-uptake readouts are distinct; no universal partition or stoichiometry
+      is assigned. METPO:1007500 is a repository proposal placeholder.
     grounding: METPO:1007500
   - node_id: atp_synthase
-    label: ATP synthase complex
+    label: proton-transporting ATP synthase complex
     node_type: GENE_OR_PROTEIN
-    description: Membrane enzyme complex that synthesizes ATP driven by proton motive
-      force.
+    description: ATP-forming complex in the represented chromatophore system. No taxon-wide
+      coupling ratio or subunit-specific intervention is inferred.
     grounding: GO:0045259
-  - node_id: rhodopsin
-    label: rhodopsin
-    node_type: GENE_OR_PROTEIN
-    description: Retinal-based light-driven ion-pumping membrane protein used in retinalophototrophy.
-    grounding: InterPro:IPR001425
-  - node_id: ion_transport
-    label: ion transport across membrane
+  - node_id: atp_synthesis
+    label: ATP biosynthetic process
     node_type: BIOLOGICAL_PROCESS
-    description: Light-driven transmembrane ion pumping that establishes a gradient
-      for energy conservation.
+    description: ATP formation coupled to membrane energization in the selected light-driven
+      system.
+    grounding: GO:0006754
+  - node_id: atp
+    label: ATP
+    node_type: CHEMICAL
+    description: Explicit energy-conservation product. This reference chemical does
+      not specify intracellular protonation, magnesium binding or a complete reaction
+      balance.
+    grounding: CHEBI:15422
+  - node_id: phototrophy_energy_conservation
+    label: phototrophic energy conservation
+    node_type: BIOLOGICAL_PROCESS
+    description: Conservation of light-derived energy through the represented purple-bacterial
+      mechanism. Whole-cell primary-energy classification requires the corresponding
+      physiological context.
+  - node_id: phototrophic_light_supported_growth
+    label: phototrophic growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Native R. rubrum growth under the reported obligate phototrophic
+      conditions, assessed separately from pigment abundance and residual primary
+      photooxidation.
   edges:
-  - subject: phototrophic_trait
-    predicate: has energy source
-    object: light
-    description: Phototrophic growth uses light as the energy input.
+  - subject: light_energy
+    predicate: enables
+    predicate_id: RO:0002327
+    object: phototrophic_charge_separation
+    description: Appropriate illumination supports early reaction-center photochemistry.
     evidence:
-    - reference: DOI:10.3389/fmicb.2011.00165
-      snippet: use light as the energy source
-      notes: Supports light as the defining energy source for phototrophic bacteria.
-    predicate_id: METPO:2007807
-  - subject: bacteriochlorophyll
-    predicate: part of
-    object: photosynthetic_reaction_center
-    description: Bacteriochlorophyll-containing complexes harvest light in many bacterial
-      phototrophs.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuv032
-      snippet: bacteriochlorophyll-containing reaction centers
-      notes: Supports pigment-reaction-center coupling in aerobic anoxygenic phototrophs.
-    predicate_id: biolink:part_of
-  - subject: light
-    predicate: captured by
-    object: photosynthetic_reaction_center
-    description: Reaction centers convert absorbed light into charge separation.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuv032
-      snippet: harvest light energy
-      notes: Supports light harvesting by reaction centers.
+    - reference: DOI:10.1529/biophysj.108.130880
+      snippet: After photoexcitation of the RC
+      notes: Native isolated-center pump/probe experiments support this step. The
+        selected excitation conditions do not establish one universal microscopic
+        route or whole-cell growth.
   - subject: photosynthetic_reaction_center
-    predicate: initiates
-    object: photosynthetic_electron_transport
-    description: Photochemical reaction centers initiate electron transport.
+    predicate: enables
+    predicate_id: RO:0002327
+    object: phototrophic_charge_separation
+    description: The pigment-protein complex supports charge separation.
     evidence:
-    - reference: DOI:10.3389/fmicb.2011.00165
-      snippet: light-induced electron transport
-      notes: Supports reaction-center-driven photosynthetic electron transport.
-  - subject: photosynthetic_electron_transport
-    predicate: has output
-    object: atp
-    description: Photosynthetic electron transport produces ATP.
+    - reference: DOI:10.1529/biophysj.108.130880
+      snippet: light-driven charge separation
+      notes: The native paper distinguishes L/M/H core structure from individual components.
+        Detailed rates and the unresolved half-dimer localization discrepancy are
+        not transferred.
+  - subject: phototrophic_charge_separation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: phototrophic_cyclic_electron_transfer
+    description: Early photochemistry is part of the represented electron-transfer
+      route.
     evidence:
-    - reference: DOI:10.3389/fmicb.2011.00165
-      snippet: produce phosphate bond energy (ATP)
-      notes: Supports ATP as a product of phototrophic electron transport.
-    predicate_id: RO:0002234
-  - subject: photosynthetic_electron_transport
-    predicate: has output
-    object: reducing_power
-    description: Photosynthetic electron transport generates reducing equivalents.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2011.00165
-      snippet: reductants [e.g., NAD(P)H and reduced ferredoxin]
-      notes: Supports reductant production by photosynthetic electron transport.
-    predicate_id: RO:0002234
-  - subject: carotenoid
-    predicate: transfers excitation energy to
-    object: bacteriochlorophyll
-    description: Excitation energy captured by carotenoids is transferred to BChl
-      a.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuv032
-      notes: The excitation energy captured by the carotenoids is transferred within
-        picoseconds to the BChl a molecules.
-  - subject: carotenoid
-    predicate: extends light absorption into
-    object: blue_green_light
-    description: Carotenoids serve as auxiliary pigments extending absorption to the
-      blue-green spectrum.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuv032
-      notes: Carotenoids serve as auxiliary pigments which extend absorption to the
-        blue-green part of the spectrum.
-  - subject: photosynthetic_electron_transport
-    predicate: forms
-    object: proton_motive_force
-    description: Photosynthetic electron transport generates a proton motive force.
-    evidence:
-    - reference: DOI:10.1128/aem.00863-24
-      notes: Along with electron transport, proton motive force (PMF) is formed.
-    predicate_id: biolink:produces
-  - subject: proton_motive_force
-    predicate: powers
-    object: atp_synthase
-    description: Proton motive force drives ATP synthase complexes.
-    evidence:
-    - reference: DOI:10.1128/aem.00863-24
-      notes: and powers ATP synthase complexes.
-    predicate_id: METPO:2007900
-  - subject: atp_synthase
-    predicate: produces
-    object: atp
-    description: ATP synthase complexes generate ATP from the proton motive force.
-    evidence:
-    - reference: DOI:10.1128/aem.00863-24
-      notes: PMF powers ATP synthase complexes that synthesize ATP, the cellular energy
-        carrier.
-    predicate_id: METPO:2007800
-  - subject: rhodopsin
-    predicate: pumps
-    object: ion_transport
-    description: Rhodopsins use light to pump ions across the membrane (retinalophototrophy).
-    evidence:
-    - reference: DOI:10.1038/s43705-023-00334-5
-      notes: retinalophototrophy, which uses rhodopsins to pump ions through the membrane.
-  - subject: ion_transport
+    - reference: DOI:10.1529/biophysj.108.130880
+      snippet: electron transfer
+      notes: Only early isolated-center events were measured here. The complete cyclic
+        route is biochemical context supplied separately, not a reconstitution in
+        this spectroscopy experiment.
+  - subject: phototrophic_cyclic_electron_transfer
     predicate: generates
-    object: proton_motive_force
-    description: Light-driven proton transport by proteorhodopsin generates proton
-      motive force in the retinal phototrophy branch.
-    evidence:
-    - reference: DOI:10.1073/pnas.0611035104
-      snippet: Light-based proton pumping by proteorhodopsin can then increase the
-        pmf
-      notes: Verified against the public PNAS article full text.
     predicate_id: biolink:produces
+    object: proton_motive_force
+    description: The represented membrane chain contributes energization.
+    evidence:
+    - reference: DOI:10.1073/pnas.2012170118
+      snippet: photophosphorylation proteins
+      notes: The separately inspected institutional text supplies canonical cyclic-chain
+        context and distinct proton-uptake/ATP experiments. Calculated voltage and
+        turnover are not treated as directly measured intermediate fluxes.
+  - subject: proton_motive_force
+    predicate: enables
+    predicate_id: RO:0002327
+    object: atp_synthesis
+    description: Membrane energization supplies the driving force for ATP formation.
+    evidence:
+    - reference: DOI:10.1016/0005-2728(75)90158-9
+      snippet: electric potential
+      notes: The complete native abstract links valinomycin-enhanced potential decay
+        with ATP inhibition in chromatophores. Detailed Methods and figures were unavailable;
+        no universal ionophore threshold or coupling ratio is asserted.
+  - subject: atp_synthase
+    predicate: enables
+    predicate_id: RO:0002327
+    object: atp_synthesis
+    description: The chromatophore ATP synthase supports ATP formation.
+    evidence:
+    - reference: DOI:10.1073/pnas.2012170118
+      snippet: ATP synthase
+      notes: The native ATP endpoint and characterized chromatophore preparation support
+        the complex context; calculated per-enzyme turnover is not used as a universal
+        measured rate.
+  - subject: atp_synthesis
+    predicate: has output
+    predicate_id: RO:0002234
+    object: atp
+    description: The light-coupled process produces ATP.
+    evidence:
+    - reference: DOI:10.1073/pnas.2012170118
+      snippet: (ADP) to ATP
+      notes: The native abstract explicitly describes ADP-to-ATP photophosphorylation.
+        No complete cellular carbon balance or ATP-dependent growth rate is inferred
+        from the artificial-vesicle assay.
+  - subject: phototrophic_cyclic_electron_transfer
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: phototrophy_energy_conservation
+    description: Cyclic transfer is part of the represented energy-conserving mechanism.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2011.00165
+      snippet: cyclic electron transport
+      notes: This is secondary biochemical context. It does not make net NAD(P)H output
+        a universal property of cyclic transfer or establish primary light-energy
+        use in every cell containing a reaction center.
+  - subject: atp_synthesis
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: phototrophy_energy_conservation
+    description: ATP formation conserves light-derived energy in the selected system.
+    evidence:
+    - reference: DOI:10.1073/pnas.2012170118
+      snippet: Bacterial chromatophores
+      notes: Isolated chromatophore ATP production and native growth are separate
+        preparations and readouts.
+  - subject: photosynthetic_reaction_center
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: phototrophic_light_supported_growth
+    description: A functional reaction-center apparatus supports native phototrophic
+      growth.
+    evidence:
+    - reference: DOI:10.1128/jb.182.5.1200-1207.2000
+      snippet: phototrophic competence
+      notes: R. rubrum H15 lost growth and larger-fragment complementation restored
+        it with construct and inoculum dependence. H15 also disrupts part of G115;
+        pPUH-only rescue required integration. Residual ESR photooxidation does not
+        establish growth competence or a universal RC-H assembly order.
+  - subject: phototrophy_energy_conservation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: phototrophic_trait
+    description: Light-energy conservation supplies the represented physiological
+      mechanism.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2011.00165
+      snippet: light as the energy source
+      notes: This terminology/context bridge is conditional on the retained primary-energy
+        trophic criterion. An isolated or auxiliary energy-conservation response does
+        not alone establish the organismal classification.
+  - subject: phototrophic_light_supported_growth
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: phototrophic_trait
+    description: The native growth phenotype supports the trophic classification in
+      its assay context.
+    evidence:
+    - reference: DOI:10.1128/jb.182.5.1200-1207.2000
+      snippet: phototrophic growth
+      notes: The paper tests obligate phototrophic conditions and separates aerobic/semiaerobic
+        inocula, pigment levels and growth. It does not assign a numerical majority-energy
+        threshold or a universal response outside those conditions.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.882505+00:00'
   curator: seed_from_metpo
@@ -423,3 +455,36 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P10717 (119 -> 120 on photosynthetic_reaction_center).'
   llm_assisted: true
+- timestamp: '2026-12-12T18:32:01Z'
+  curator: codex
+  action: CURATE_PHOTOTROPHIC_ENERGY_AND_GROWTH_CONTEXT
+  changes: Rebuilt the phototrophic physiology graph as an explicitly bounded purple-bacterial
+    mechanism with 11 nodes and 12 edges. Separated early charge separation, cyclic
+    transfer, membrane energization, ATP synthesis and ATP output from native R. rubrum
+    growth-competence evidence. Preserved the METPO primary-light-energy definition,
+    identifier, synonyms, parent and status. Replaced the generic rhodopsin pumping
+    and universal reductant-output claims with explicit scope limits. Retracted the
+    emission-intensity grounding from incident light without changing the global mapping
+    owner. Refreshed P10717 to entry 121/sequence 2 as a species-level L-chain reference,
+    not a whole complex or historical-stock authentication. Replaced canonical examples
+    with the directly supported R. rubrum R5 physiological context; retained the puhA/G115
+    intervention, construct/inoculum-dependent complementation and residual-photooxidation
+    caveats. The proposed assembly order remains unresolved. Twelve source originals
+    and library records were verified with publication pending. No paid research,
+    independent sign-off, status promotion, delegation, PR or merge.
+  llm_assisted: true
+discussions:
+- discussion_id: phototrophic-primary-energy-context
+  prompt: Extend matched native mechanisms while preserving the primary-light-energy
+    trophic criterion.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#phototrophic_light_energy_capture
+  rationale: The graph represents purple-bacterial mechanisms and native growth controls.
+    Oxygenic and retinal-based cases require separately matched physiology; a recombinant
+    ATP increase or pigment alone does not establish primary energy use. Detailed
+    carotenoid transfer, carbon/redox budgets, condition-dependent energy fractions
+    and assembly order remain separate evidence requirements.
+  posed_by: codex
+  posed_date: '2026-12-12'

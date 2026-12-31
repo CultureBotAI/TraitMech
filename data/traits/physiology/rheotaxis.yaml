@@ -11,23 +11,34 @@ parent_traits:
 evidence:
 - reference: DOI:10.1073/pnas.1120955109
   snippet: Rheotaxis is the directed movement resulting from fluid velocity gradients
-  notes: Abstract and Results, https://pmc.ncbi.nlm.nih.gov/articles/PMC3324032/ (PMID:22411815).
-    Smooth-swimming Bacillus subtilis OI4139 exhibits transverse swimming in bulk
-    shear flow. Physical reorientation couples to active propulsion; passive advection
-    alone is insufficient. This is not restricted to upstream migration or receptor-mediated
-    sensing. OI4139 is a mutant that almost never tumbles, not a wild-type canonical
-    exemplar; no strain accession is inferred.
+  notes: Complete original Marcos et al. six-page PDF and all rendered pages inspected.
+    B. subtilis OI4139 is a smooth-swimming mutant; six fresh-culture replicates support
+    bulk transverse drift over 0–36 per second shear, with two additional paired-depth
+    replicates showing reversed drift. A resistive-force model couples flagellar chirality,
+    body drag and active swimming. Nonmotile/nonchiral comparisons are model predictions;
+    OI4139 is not assigned a strain-168 accession. Supplementary material was not
+    inspected. The separate five-replicate speed experiment after nine minutes at
+    approximately 500 per second shear is not the drift assay or proof that bacteria
+    never sense shear.
 - reference: DOI:10.1016/j.bpj.2012.03.001
   snippet: positive rheotaxis (rapid and continuous upstream motility) in wild-type
     Escherichia coli freely swimming over a surface
-  notes: Abstract, with strain and preparation in Materials and Methods, Bacteria
-    preparation; behavioral regimes in Results and Figures 3-6. The publisher-formatted
-    article was read at https://sacredheart.elsevierpure.com/ws/portalfiles/portal/39998836/Kaya_BJ12_Bacteria.pdf
-    (PMID:22500751). K12 cells underwent 3-5 rounds of motility selection. Moderate
-    shear supported upstream swimming near the channel ceiling; higher shear produced
-    sideways swimming and downstream drag. The study does not establish universal
-    upstream motion, a universal shear threshold, or in-vivo infection. Supplementary
-    movies were not viewed.
+  notes: Kaya and Koser, institutional PDF-text extraction, complete displayed article
+    and figure legends; original PDF bytes, pixels and supplements unavailable. K12
+    underwent 3–5 motility-selection rounds. Ceiling imaging deliberately excluded
+    excessively slow sedimenting cells; over 300000 trajectories are not independent
+    culture replicates. Moderate shear favored upstream swimming and higher shear
+    favored sideways/downstream motion. The 6.4 per second population-mean crossover
+    is experiment-specific. The modeled dip angle, proposed extra flagella in longer
+    cells and catheter-colonization estimates are not direct measurements or clinical
+    outcomes. No finer K12 substrain is assigned.
+- reference: DOI:10.1016/j.bpj.2012.05.045
+  snippet: directed upstream motility
+  notes: 'Shen et al., author-uploaded prepublication text, Methods and Figures 1–4:
+    PA14 surface upstream motion was lost in pilC and double pilTU mutants, retained
+    in the reported single motor insertions and flgK mutant. Flow reversal and cell-body
+    imaging support polar attachment and reorientation. Figure 2 uses 0.5 Pa and at
+    least two independent experiments. Original PDF pixels and supplements were unavailable.'
 canonical_examples:
 - taxon_id: NCBITaxon:83333
   taxon_label: Escherichia coli K-12
@@ -36,22 +47,30 @@ canonical_examples:
     swimming near a PDMS channel ceiling under moderate shear. This condition-qualified
     example does not cover every K-12 cell or flow regime. No more specific K-12 substrain
     is inferred.
+- taxon_id: NCBITaxon:208963
+  taxon_label: Pseudomonas aeruginosa UCBPP-PA14
+  reference: DOI:10.1016/j.bpj.2012.05.045
+  note: Upstream-moving surface-attached subpopulation in controlled microfluidic
+    shear; not all PA14 cells or all flow regimes. The native protein references are
+    distinct from the tested mutant alleles.
 discussions:
 - discussion_id: rheotaxis-context-specific-mechanism-grounding
-  prompt: Ground separate surface and bulk-flow mechanisms without inventing a shear-sensing
-    protein.
+  prompt: Extend separately grounded bulk and near-surface swimming mechanisms while
+    preserving the representative PA14 surface-pilus graph.
   kind: CURATION_TODO
   status: OPEN
-  rationale: The cited studies support hydrodynamic reorientation coupled to powered
-    swimming, but surface-associated upstream motion and bulk transverse motion must
-    not be collapsed into one universal mechanism. A protein-resolved causal graph
-    is deferred pending a verified link between a primary mechanistic experiment,
-    its precise strain and an accession-level protein example. OI4139 must not be
-    silently identified as strain 168. No graph or protein accession is asserted in
-    this first-pass identity record. QuickGO search for rheotaxis returned no term
-    on 2026-10-04; no exact external xref is asserted.
+  rationale: The new PA14 graph resolves a representative protein-linked surface mechanism.
+    Bulk transverse rheotaxis in OI4139 and near-wall swimming in K12 remain distinct;
+    their primary studies do not identify the precise protein sequence for a new example.
+    OI4139 must not be equated with strain 168 or unspecified K12 with a finer substrain.
+    Individual PilT/PilU force contributions and motor dependence remain unresolved
+    by the 2012 rheotaxis experiment; current family annotation cautions against universal
+    independent PilU action. No shear-sensing receptor or exact external rheotaxis
+    ontology class is asserted.
   posed_by: codex
   posed_date: '2026-10-04'
+  attaches_to:
+  - causal_graphs#rheotaxis_pa14_polar_pilus_retraction
 curation_history:
 - timestamp: '2026-10-04T00:17:45Z'
   curator: codex
@@ -61,3 +80,206 @@ curation_history:
     found no exact trait or METPO class. Reserved METPO:1053600 in proposal v459;
     deferred a protein-resolved graph rather than infer strain/protein identity.
   llm_assisted: true
+- timestamp: '2026-12-13T15:53:40Z'
+  curator: codex
+  action: CURATE_RHEOTAXIS_SURFACE_PILUS_MECHANISM
+  changes: Add one representative PA14 surface-pilus rheotaxis graph with eight nodes
+    and eight evidence-backed edges. Separate motor-associated pilus retraction, polar
+    attachment, flow-driven reorientation, productive surface translocation and upstream
+    movement. Ground the combined PilT/PilU family to InterPro IPR006321, with native
+    UCBPP-PA14 A0A0H2ZKV1 and A0A0H2ZL88 examples in proteome UP000000653; do not
+    substitute PAO1 proteins, mutant alleles, universal individual sufficiency or
+    an asserted heteromeric complex. Preserve the distinction between surface twitching,
+    near-wall K12 swimming and OI4139 bulk transverse swimming. Retain original Marcos
+    PDF inspection and explicitly derived Shen and Kaya primary-text representations,
+    including original-pixel and supplementary-material limits. Five selected sources
+    distinguish three native originals from two derived extractions; actual library
+    publication state is preserved in the public manifest. Verify thirteen short evidence
+    occurrences and both native protein declarations. Retain unresolved individual
+    motor dependence, exact proteins for the separate swimming mechanisms and external
+    ontology match without an exhaustive absence claim. Preserve identifier, definition/source,
+    hierarchy, prior history and PROPOSED disposition. No paid research or independent
+    sign-off.
+  llm_assisted: true
+causal_graphs:
+- graph_id: rheotaxis_pa14_polar_pilus_retraction
+  title: PA14 polar attachment, shear reorientation and upstream twitching
+  description: Representative surface-pilus mechanism supported by PA14 perturbations
+    and flow-reversal imaging.
+  scope_status: MECHANISTIC
+  scope_notes: Bulk transverse swimming in OI4139 and near-wall swimming in K12 are
+    separate mechanisms. PilT/PilU family identity does not imply independent motor
+    sufficiency or a heteromeric complex; reported single insertion mutants retained
+    upstream motion while the double mutant did not. Full primary article text was
+    inspected through an explicitly derived prepublication representation; original
+    figure pixels and supplements were unavailable. Individual pilus forces, ATPase
+    kinetics, motor stoichiometry and in-vivo benefit are not established.
+  nodes:
+  - node_id: pilt_pilu_family
+    label: Pilus retraction protein PilT/PilU
+    node_type: GENE_OR_PROTEIN
+    description: Combined family represented by the two native PA14 motors. This is
+      not an asserted heteromeric complex or a claim that every family member confers
+      rheotaxis.
+    grounding: InterPro:IPR006321
+    gene_symbols:
+    - pilT
+    - pilU
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0H2ZKV1
+      protein_label: Twitching motility protein PilT
+      gene_symbol: pilT
+      taxon_id: NCBITaxon:208963
+      taxon_label: Pseudomonas aeruginosa (strain UCBPP-PA14)
+      entry_status: UNREVIEWED
+      proteome_id: UP000000653
+      retrieved_on: '2026-12-13'
+      entry_version: 44
+      sequence_version: 1
+      role: Native UCBPP-PA14 reference PA14_05180; not the insertion or deletion
+        allele. Exact strain/gene linkage supports this member of the experimentally
+        perturbed motor group, not independent sufficiency, purified activity or a
+        PAO1 substitution.
+      evidence:
+      - reference: DOI:10.1016/j.bpj.2012.05.045
+        snippet: PilT
+        notes: Methods identify PA14 pilT/pilU insertions and the double deletion;
+          Results and Figure 2 support the motor group. Native UniProt metadata verifies
+          the sequence reference; annotation alone does not establish rheotaxis.
+    - uniprot_id: UniProtKB:A0A0H2ZL88
+      protein_label: Twitching motility protein PilU
+      gene_symbol: pilU
+      taxon_id: NCBITaxon:208963
+      taxon_label: Pseudomonas aeruginosa (strain UCBPP-PA14)
+      entry_status: UNREVIEWED
+      proteome_id: UP000000653
+      retrieved_on: '2026-12-13'
+      entry_version: 40
+      sequence_version: 1
+      role: Native UCBPP-PA14 reference PA14_05190; not the insertion or deletion
+        allele. Exact strain/gene linkage supports this member of the experimentally
+        perturbed motor group, not independent sufficiency, purified activity or a
+        PAO1 substitution.
+      evidence:
+      - reference: DOI:10.1016/j.bpj.2012.05.045
+        snippet: PilU
+        notes: Methods identify PA14 pilT/pilU insertions and the double deletion;
+          Results and Figure 2 support the motor group. Native UniProt metadata verifies
+          the sequence reference; annotation alone does not establish rheotaxis.
+  - node_id: pilus_retraction
+    label: pilus retraction
+    node_type: BIOLOGICAL_PROCESS
+    description: Withdrawal of type IV pili in the representative surface mechanism;
+      no purified motor kinetics or ATP stoichiometry is assigned.
+    grounding: GO:0043108
+  - node_id: pilus_surface_attachment
+    label: type IV pilus tip attachment to surface
+    node_type: BIOLOGICAL_PROCESS
+    description: Polar surface attachment inferred from pilus perturbation and cell-body
+      imaging, without direct force measurement of each tether.
+  - node_id: surface_shear_flow
+    label: surface shear flow
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Controlled flow over attached cells in the glass/PDMS microchannel.
+      Growth was at 37 C, but microfluidic imaging was at room temperature.
+  - node_id: flow_directed_polar_reorientation
+    label: flow-directed reorientation around a polar attachment
+    node_type: BIOLOGICAL_PROCESS
+    description: Flow-dependent pivoting of a surface-attached cell around its upstream-facing
+      pole; a supported hydrodynamic interpretation.
+  - node_id: pilus_dependent_translocation
+    label: type IV pilus-dependent motility
+    node_type: BIOLOGICAL_PROCESS
+    description: Pilus-driven cell displacement along the surface, distinct from freely
+      swimming motion.
+    grounding: GO:0043107
+  - node_id: upstream_surface_twitching
+    label: upstream surface twitching
+    node_type: BIOLOGICAL_PROCESS
+    description: Directed movement against the imposed flow by the upstream-migrating
+      subpopulation; not a response of every cell.
+  - node_id: rheotaxis_trait
+    label: rheotaxis
+    node_type: TRAIT
+    description: Fluid-gradient bias of self-propelled movement, represented here
+      by one surface mechanism.
+    grounding: traitmech:000582
+  edges:
+  - subject: pilt_pilu_family
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: pilus_retraction
+    description: The PA14 motor group supports pilus retraction.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.05.045
+      snippet: PilT and PilU
+      notes: Methods and motor-mutant Results/Figure 2. Double-mutant loss is not
+        proof of universal individual motor redundancy.
+  - subject: pilus_retraction
+    predicate: causes
+    predicate_id: biolink:causes
+    object: pilus_dependent_translocation
+    description: Retraction displaces an attached cell along the surface.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.05.045
+      snippet: pilus retraction
+      notes: Motor mutants/Figure 2; conditional on a productive surface attachment.
+  - subject: pilus_surface_attachment
+    predicate: causes
+    predicate_id: biolink:causes
+    object: pilus_dependent_translocation
+    description: Surface attachment permits productive traction during retraction.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.05.045
+      snippet: adhere to the surface
+      notes: Polar-contact model and pilC perturbation; attachment alone is insufficient.
+  - subject: surface_shear_flow
+    predicate: causes
+    predicate_id: biolink:causes
+    object: flow_directed_polar_reorientation
+    description: Shear reorients cells attached at a pole.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.05.045
+      snippet: Flow reversal
+      notes: Flow reversal/Figures 2C–D and 3; hydrodynamic interpretation, not receptor
+        identification.
+  - subject: pilus_surface_attachment
+    predicate: causes
+    predicate_id: biolink:causes
+    object: flow_directed_polar_reorientation
+    description: Polar anchoring permits flow-dependent pivoting.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.05.045
+      snippet: upstream-facing pole
+      notes: Cell-body DIC/TIRF and reversal observations; conditional on imposed
+        flow.
+  - subject: flow_directed_polar_reorientation
+    predicate: causes
+    predicate_id: biolink:causes
+    object: upstream_surface_twitching
+    description: Upstream orientation biases subsequent powered surface movement.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.05.045
+      snippet: cell reorientation
+      notes: Polar-anchor model/Figures 2–4; requires active retraction.
+  - subject: pilus_dependent_translocation
+    predicate: causes
+    predicate_id: biolink:causes
+    object: upstream_surface_twitching
+    description: Pilus-driven propulsion produces upstream displacement when flow
+      has oriented the cell.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.05.045
+      snippet: twitching motility
+      notes: Motor-mutant Results and Figures 2–4; direction depends on the surface/flow
+        context.
+  - subject: upstream_surface_twitching
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: rheotaxis_trait
+    description: This directed surface movement confers the rheotactic phenotype.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.05.045
+      snippet: upstream migration
+      notes: Observed PA14 subpopulation under controlled flow; no universal threshold
+        or infection benefit.

@@ -24,26 +24,38 @@ synonyms:
   source: TraitMech#453
 evidence:
 - reference: https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/52.html
-  snippet: 'Reaction: Hydrolysis of terminal non-reducing N-acetyl-D-hexosamine residues
-    in N-acetyl-β-D-hexosaminides'
-  notes: The NC-IUBMB EC 3.2.1.52 entry defines beta-N-acetylhexosaminidase by its
-    accepted reaction, grounding the glycosidase activity named by the organism-level
-    phenotype.
+  snippet: Hydrolysis of terminal non-reducing N-acetyl-D-hexosamine residues in N-acetyl-β-D-hexosaminides
+  notes: The native nomenclature page supports the retained cellular enzyme-production
+    definition and lexical aliases. EC3.2.1.52 and GO:0004563 denote molecular functions,
+    not equivalent organism-level phenotype classes.
 - reference: DOI:10.1021/jf020965x
   snippet: Serratia marcescens YS-1, a chitin-degrading microorganism, produced mainly
     N-acetylhexosaminidase
-  notes: Kurakake et al. reported production of N-acetylhexosaminidase by Serratia
-    marcescens YS-1, supporting this as a bacterial beta-N-acetylhexosaminidase activity
-    phenotype.
-- reference: DOI:10.1016/0378-1119(95)00848-9
-  snippet: The chitobiase (Chb) encoding gene (chb) from Serratia marcescens (Sm)
-    has been cloned, sequenced and expressed in Escherichia coli (Ec).
-  notes: Tews et al. cloned, sequenced, and expressed the Serratia marcescens chb
-    gene encoding periplasmic N-acetylglucosaminidase (chitobiase, Chb).
+  notes: The native abstract reports enzyme production and purified activity in S.
+    marcescens YS-1. This separate strain study does not identify its enzyme as Q54468
+    or authenticate the Chb constructs. Its acetylated oligomer, aryl-substrate and
+    alcohol-transfer results do not establish muropeptide cleavage, a universal species
+    phenotype or growth on the selected aryl substrate.
+- reference: DOI:10.1006/jmbi.2000.3906
+  snippet: Kinetic assays were preformed with pNp-NAG
+  notes: The original seven-page paper and all page renders were inspected. Purified
+    wild-type and mutant Chb activity was measured with p-nitrophenyl-NAG; di-N-acetylchitobiose
+    was the crystal ligand. The printed typo in this short quote is retained.
+- reference: DOI:10.1042/bj3280945
+  snippet: overall retention of the anomeric configuration
+  notes: The primary abstract reports HPLC separation of released GlcNAc anomers,
+    with early beta predominance and later alpha predominance at mutarotation equilibrium.
+    Full Methods and chromatogram pixels were not acquired after failed publisher,
+    EuropePMC and LBNL requests. Substrate-acetamido participation is a mechanistic
+    interpretation, not direct observation of an oxazolinium intermediate.
 canonical_examples:
 - taxon_id: NCBITaxon:615
   taxon_label: Serratia marcescens
-  note: Kurakake et al. reported Serratia marcescens YS-1 as mainly producing N-acetylhexosaminidase.
+  note: S. marcescens YS-1 produced the purified N-acetylhexosaminidase described
+    by Kurakake. Its native abstract distinguishes acetylated chitooligosaccharides
+    from unacetylated chitobiose and reports alcohol-acceptor transglycosylation.
+    This phenotype example is not assigned the separately studied Chb sequence or
+    mutant constructs; original YS-1 Methods remain unassessed.
   reference: DOI:10.1021/jf020965x
 discussions:
 - discussion_id: beta-n-acetylhexosaminidase-activity-xref-gap
@@ -65,24 +77,28 @@ discussions:
   status: RESOLVED
   attaches_to:
   - causal_graphs#beta_n_acetylhexosaminidase_chb_sketch
-  rationale: The current record pairs one IUBMB EC 3.2.1.52 reaction snippet with
-    a strain enzyme-production snippet (DOI:10.1021/jf020965x) that does not state
-    a distinct second mechanistic step.
+  rationale: Historical Chb mechanism and protein gap reassessed against purified
+    aryl-substrate kinetics, mutant structures, primary retention abstract and native
+    family/function/chemical identities. The historical prompt does not establish
+    NagZ equivalence, muropeptide cleavage or YS-1 sequence identity.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/52.html
-    supports: PARTIAL
-    snippet: 'Reaction: Hydrolysis of terminal non-reducing N-acetyl-D-hexosamine
-      residues in N-acetyl-β-D-hexosaminides'
-    explanation: Existing record-level evidence supports the trait definition and
-      diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
-      quotes and strain-matched UniProtKB protein accessions needed for a connected
-      causal graph.
+  - reference: DOI:10.1042/bj3280945
+    supports: SUPPORT
+    snippet: overall retention of the anomeric configuration
+    explanation: The primary abstract reports HPLC-separated sugar anomers and retention
+      during PNP-GlcNAc cleavage. This supports the representative Chb reaction within
+      the stated source-access and construct limits.
   resolved_date: '2026-10-25'
   resolution_note: Added connected NONMECHANISTIC causal_graphs entry (beta_n_acetylhexosaminidase_chb_sketch)
     anchored on existing verbatim record evidence snippets, and tracked the remaining
     strain-matched UniProtKB protein-example requirement in beta-n-acetylhexosaminidase-activity-protein-example-gap.
+    On 2026-12-13, the graph was rebuilt with exact aryl substrate, water, beta-D
+    GlcNAc and nitrophenol. Current Q54468 entry145/sequence1 is retained as a reference
+    with an explicit P484/Q484 discrepancy from the mutant paper. Earlier resolution
+    text remains historical; it does not authenticate the YS-1 enzyme, a native strain-matched
+    construct or NagZ/muropeptide activity.
 - discussion_id: beta-n-acetylhexosaminidase-activity-protein-example-gap
   prompt: Add strain-matched UniProtKB protein_examples for Serratia marcescens chitobiase
     Chb (UniProtKB:Q54468) so beta_n_acetylhexosaminidase_chb_sketch can be promoted
@@ -91,26 +107,29 @@ discussions:
   status: RESOLVED
   attaches_to:
   - causal_graphs#beta_n_acetylhexosaminidase_chb_sketch
-  rationale: The record's primary literature (EC 3.2.1.52, DOI:10.1021/jf020965x)
-    establishes hydrolytic release of terminal non-reducing N-acetyl-D-hexosamine
-    residues and N-acetylhexosaminidase production in Serratia marcescens (NCBITaxon:615),
-    but a verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before
-    marking the graph MECHANISTIC.
+  rationale: Historical Chb mechanism and protein gap reassessed against purified
+    aryl-substrate kinetics, mutant structures, primary retention abstract and native
+    family/function/chemical identities. The historical prompt does not establish
+    NagZ equivalence, muropeptide cleavage or YS-1 sequence identity.
   posed_by: claude
   posed_date: '2026-10-25'
   evidence:
-  - reference: DOI:10.1021/jf020965x
-    supports: PARTIAL
-    snippet: Serratia marcescens YS-1, a chitin-degrading microorganism, produced
-      mainly N-acetylhexosaminidase
-    explanation: Existing record-level evidence supports the connected NONMECHANISTIC
-      pathway/function graph but does not provide strain-matched UniProtKB protein
-      accessions for protein_examples.
+  - reference: DOI:10.1042/bj3280945
+    supports: SUPPORT
+    snippet: overall retention of the anomeric configuration
+    explanation: The primary abstract reports HPLC-separated sugar anomers and retention
+      during PNP-GlcNAc cleavage. This supports the representative Chb reaction within
+      the stated source-access and construct limits.
   resolved_date: '2026-10-25'
   resolution_note: Promoted beta_n_acetylhexosaminidase_chb_sketch to MECHANISTIC
     by adding InterPro:IPR025705-grounded GENE_OR_PROTEIN node beta_n_acetylhexosaminidase_chb
     with reviewed Serratia marcescens (NCBITaxon:615) protein_examples UniProtKB:Q54468
-    (Chb) backed by DOI:10.1016/0378-1119(95)00848-9.
+    (Chb) backed by DOI:10.1016/0378-1119(95)00848-9. On 2026-12-13, the graph was
+    rebuilt with exact aryl substrate, water, beta-D GlcNAc and nitrophenol. Current
+    Q54468 entry145/sequence1 is retained as a reference with an explicit P484/Q484
+    discrepancy from the mutant paper. Earlier resolution text remains historical;
+    it does not authenticate the YS-1 enzyme, a native strain-matched construct or
+    NagZ/muropeptide activity.
 curation_history:
 - timestamp: '2026-09-12T04:12:07Z'
   curator: codex
@@ -140,44 +159,57 @@ curation_history:
     (NCBITaxon:615) protein_examples UniProtKB:Q54468 (Chb) backed by DOI:10.1016/0378-1119(95)00848-9;
     resolved beta-n-acetylhexosaminidase-activity-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-13T05:31:30Z'
+  curator: codex
+  action: CURATE_CHB_ARYL_HYDROLYSIS_RETENTION_MECHANISM
+  changes: Rebuild the representative microbial Chb graph with 7 nodes and 6 evidence-backed
+    relationships. Separate GH20 family, GO molecular function, exact PNP-GlcNAc and
+    water inputs, initially released beta-D GlcNAc and nitrophenol, and the cellular
+    phenotype. Correct overbroad CHEBI59640 to beta-D product CHEBI28009. Primary
+    Prag full text and seven page renders support aryl-substrate activity and D539/E540
+    mutational/structural interpretation; the Drouillard native abstract independently
+    reports HPLC retention and subsequent mutarotation. Keep kinetic aryl substrate
+    distinct from di-N-acetylchitobiose crystal ligand, residual mutant activity distinct
+    from zero activity, proposed intermediates distinct from observations, and unresolved
+    printed KM units uncorrected. Refresh reviewed Q54468 to entry145/sequence1,885
+    residues,taxon615,without an unsupported proteome. Its P484 differs from Prag-reported
+    Q484; exact historical construct and YS-1 sequence identity are not authenticated.
+    Periplasmic purification concerns heterologous E.coli. Preserve separate YS-1
+    phenotype evidence; no NagZ/muropeptide equivalence, native growth or universal
+    family specificity. Water and reference stoichiometry are chemical interpretation;
+    anomer timing and assay protonation remain scoped. Sixteen original objects and
+    thirteen evidence occurrences verify locally; library publication is pending.
+    Preserve definition, synonyms, identifier,parent,PROPOSED disposition and historical
+    events. No paid research or independent sign-off.
+  llm_assisted: true
 causal_graphs:
 - graph_id: beta_n_acetylhexosaminidase_chb_sketch
-  title: Beta-N-acetylhexosaminidase hydrolytic release of N-acetyl-D-hexosamine residues
-  description: Evidence-backed physiological mechanism sketch linking beta-N-acetylhexosaminidase
-    catalytic activity and N-acetyl-D-glucosamine release to the beta-N-acetylhexosaminidase
-    activity phenotype.
+  title: Chitobiase hydrolysis and retained sugar stereochemistry
+  description: A representative microbial graph separates the GH20 enzyme family and
+    hydrolytic function from exact aryl substrate and water inputs, both chemical
+    products, and the enzyme-production phenotype.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by EC 3.2.1.52, DOI:10.1021/jf020965x, and
-    DOI:10.1016/0378-1119(95)00848-9; exemplified on beta_n_acetylhexosaminidase_chb
-    with Serratia marcescens (NCBITaxon:615) chitobiase Chb (UniProtKB:Q54468).
+  scope_notes: Prag original full text and all seven page renders support purified
+    Chb aryl-substrate activity and D539/E540 mutational/structural interpretation.
+    The Drouillard native abstract independently reports HPLC retention and subsequent
+    mutarotation; its original Methods and chromatograms remain unassessed. The neutral
+    reference balance is C14H18N2O8 + H2O = C8H15NO6 + C6H5NO3; water and stoichiometry
+    are chemical interpretation, not an observed product ratio. PNP-GlcNAc kinetics
+    are distinct from di-N-acetylchitobiose mutant crystals. Mutants retain residual
+    activity; oxazolinium and rescue-water proposals are not directly captured ordinary-turnover
+    intermediates. The printed Table1 KM units are not silently corrected or encoded.
+    Current Q54468 P484 differs from the Q484 reported in Prag Methods, precluding
+    full construct identity; periplasmic purification concerns the heterologous E.
+    coli host. The YS-1 production example is a separate experiment and is not assigned
+    Q54468. No NagZ/muropeptide equivalence, native growth, universal GH20 substrate
+    range or species-wide phenotype is inferred.
   nodes:
-  - node_id: beta_n_acetylhexosaminidase_activity_trait
-    label: beta-N-acetylhexosaminidase activity
-    node_type: TRAIT
-    grounding: traitmech:000157
-    description: Physiological enzyme-activity phenotype in which a cell produces
-      active beta-N-acetylhexosaminidase enzymes.
-  - node_id: beta_n_acetylhexosaminidase_catalytic_activity
-    label: beta-N-acetylhexosaminidase activity
-    node_type: MOLECULAR_FUNCTION
-    grounding: GO:0004563
-    description: Glycosidase catalytic activity hydrolyzing terminal non-reducing
-      N-acetyl-D-hexosamine residues in N-acetyl-beta-D-hexosaminides (EC 3.2.1.52).
-  - node_id: beta_n_acetylhexosaminidase_hexosamine
-    label: N-acetyl-D-glucosamine
-    node_type: CHEMICAL
-    grounding: CHEBI:59640
-    description: Terminal N-acetyl-D-hexosamine (N-acetyl-D-glucosamine) monomer released
-      by beta-N-acetylhexosaminidase hydrolysis of chitooligosaccharides and N-acetyl-beta-D-hexosaminides.
   - node_id: beta_n_acetylhexosaminidase_chb
-    label: chitobiase Chb
+    label: GH20 beta-hexosaminidase family
     node_type: GENE_OR_PROTEIN
     grounding: InterPro:IPR025705
     gene_symbols:
     - chb
-    description: Glycoside hydrolase family 20 (GH20) beta-N-acetylhexosaminidase
-      / chitobiase (Chb) that hydrolyzes terminal non-reducing N-acetyl-D-hexosamine
-      residues in chitobiose and N-acetyl-beta-D-hexosaminides.
     protein_examples:
     - uniprot_id: UniProtKB:Q54468
       protein_label: Chitobiase
@@ -185,50 +217,151 @@ causal_graphs:
       taxon_id: NCBITaxon:615
       taxon_label: Serratia marcescens
       entry_status: REVIEWED
-      retrieved_on: '2026-10-25'
-      entry_version: 144
+      retrieved_on: '2026-12-13'
+      entry_version: 145
       sequence_version: 1
-      role: Chb is the Serratia marcescens periplasmic family 20 beta-N-acetylhexosaminidase
-        (chitobiase) that hydrolyzes terminal non-reducing N-acetyl-D-hexosamine residues.
+      role: 'Reviewed current Q54468 reference: 885-residue Chb precursor, protein
+        evidence level 1, species taxon 615, with signal 1–27 and mature chain 28–885
+        annotations. No proteome accession is supplied by the complete native response.
+        Tews directly describes active Serratia Chb produced and localized to the
+        periplasm in heterologous E. coli. Prag reports sequence corrections to Q484/S566,
+        while current Q54468 has P484/S566; the experimental full sequence is therefore
+        not authenticated as this reference. Neither YS-1 identity nor a specific
+        native strain, proteome or localization experiment is inferred.'
       evidence:
       - reference: DOI:10.1016/0378-1119(95)00848-9
         snippet: The chitobiase (Chb) encoding gene (chb) from Serratia marcescens
           (Sm) has been cloned, sequenced and expressed in Escherichia coli (Ec).
-        notes: Tews et al. cloned and sequenced Serratia marcescens chb encoding N-acetylglucosaminidase
-          (chitobiase, UniProtKB:Q54468).
+        notes: The native primary abstract establishes cloned Serratia chb and heterologous
+          expression. Current accession and versions come from UniProt; the later
+          reported sequence discrepancy and unverified historical full allele are
+          explicit.
+    description: Taxon-agnostic whole GH20 beta-hexosaminidase family, with Chb as
+      a bacterial reference example. Native InterPro and Q54468 support this family
+      identity. The representative reaction does not establish identical substrate
+      specificity across the family, and eukaryotic A/B/S oligomer descriptions are
+      not universal bacterial properties.
+  - node_id: beta_n_acetylhexosaminidase_catalytic_activity
+    label: beta-N-acetylhexosaminidase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0004563
+    description: Hydrolytic function represented by bacterial Chb cleavage of PNP-GlcNAc.
+      Prag D539A/E540A/E540D variants retain reduced activity; biochemical and mutant-structure
+      results support E540 proton donation and several D539 positioning/binding roles.
+      They do not directly capture the proposed oxazolinium intermediate or independently
+      isolate every proposed residue role.
+  - node_id: bhex_pnp_glcnac
+    label: 4-nitrophenyl N-acetyl-beta-D-glucosaminide
+    node_type: CHEMICAL
+    grounding: CHEBI:90343
+    description: Exact neutral aryl-substrate reference, C14H18N2O8, preserving the
+      beta-D glucopyranoside configuration. PNP-GlcNAc/pNp-NAG was used in activity
+      and retention experiments. It is distinct from N,N-diacetylchitobiose in the
+      mutant crystals and from unacetylated chitobiose.
+  - node_id: bhex_water
+    label: water
+    node_type: CHEMICAL
+    grounding: CHEBI:15377
+    description: Net hydrolytic water input inferred from the reaction and chemical
+      balance; water consumption and isotope incorporation were not measured in the
+      selected assays.
+  - node_id: beta_n_acetylhexosaminidase_hexosamine
+    label: N-acetyl-beta-D-glucosamine
+    node_type: CHEMICAL
+    grounding: CHEBI:28009
+    description: Initially released beta-D GlcNAc product, neutral C8H15NO6. The Drouillard
+      primary abstract reports early beta predominance by HPLC and subsequent alpha
+      predominance at mutarotation equilibrium. CHEBI:59640 is an overbroad N-acetylglucosamine
+      class; CHEBI:506227 is the D-specific anomer-unspecified comparison. No permanent
+      beta dominance or measured product ratio is implied.
+  - node_id: bhex_nitrophenol
+    label: 4-nitrophenol
+    node_type: CHEMICAL
+    grounding: CHEBI:16836
+    description: Aglycone reference, neutral C6H5NO3. Prag follows its pH-dependent
+      chromophore at 405 nm. This neutral reference identity does not specify the
+      dominant assay ionization state.
+  - node_id: beta_n_acetylhexosaminidase_activity_trait
+    label: beta-N-acetylhexosaminidase activity
+    node_type: TRAIT
+    grounding: traitmech:000157
+    description: A physiological enzyme-activity phenotype in which a cell produces
+      active beta-N-acetylhexosaminidase enzymes that hydrolyze terminal, non-reducing
+      N-acetyl-D-hexosamine residues in N-acetyl-beta-D-hexosaminides.
   edges:
-  - subject: beta_n_acetylhexosaminidase_catalytic_activity
-    predicate: confers
-    predicate_id: METPO:2007700
-    object: beta_n_acetylhexosaminidase_activity_trait
-    description: Production of active beta-N-acetylhexosaminidase by chitin-degrading
-      bacteria confers the beta-N-acetylhexosaminidase activity phenotype.
+  - subject: beta_n_acetylhexosaminidase_chb
+    predicate: has function
+    predicate_id: RO:0000085
+    object: beta_n_acetylhexosaminidase_catalytic_activity
+    description: The representative bacterial Chb enzyme carries the hydrolytic molecular
+      function.
     evidence:
-    - reference: DOI:10.1021/jf020965x
-      snippet: Serratia marcescens YS-1, a chitin-degrading microorganism, produced
-        mainly N-acetylhexosaminidase
-      notes: Kurakake et al. show that Serratia marcescens YS-1, a chitin-degrading
-        microorganism, produced mainly N-acetylhexosaminidase.
+    - reference: DOI:10.1006/jmbi.2000.3906
+      snippet: Kinetic assays were preformed with pNp-NAG
+      notes: Purified wild-type and site-directed variants were assayed directly.
+        Mutational effects and substrate-bound crystals support the catalytic model;
+        Q54468 supplies a versioned reference with the stated sequence discrepancy,
+        not an exact authenticated assay construct.
+  - subject: beta_n_acetylhexosaminidase_catalytic_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: bhex_pnp_glcnac
+    description: PNP-GlcNAc supplies the cleaved beta-D glycosidic bond.
+    evidence:
+    - reference: DOI:10.1006/jmbi.2000.3906
+      snippet: Kinetic assays were preformed with pNp-NAG
+      notes: Prag uses 10 micromolar–5 mM p-nitrophenyl-NAG in 0.1 M potassium phosphate,
+        pH7.9, at 42 C. These kinetic conditions do not belong to the di-N-acetylchitobiose
+        crystal ligand. The printed Table1 KM units remain unresolved and no absolute
+        KM value is encoded.
+  - subject: beta_n_acetylhexosaminidase_catalytic_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: bhex_water
+    description: Net hydrolysis consumes water.
+    evidence:
+    - reference: DOI:10.1042/bj3280945
+      snippet: hydrolysis of p-nitrophenyl N-acetyl-beta-d-glucosaminide (PNP-GlcNAc)
+      notes: The primary abstract identifies PNP-GlcNAc hydrolysis and directly separated
+        sugar products. Together with verified reference structures this supports
+        the net water input by chemical interpretation, without measured water consumption
+        or isotope tracing.
   - subject: beta_n_acetylhexosaminidase_catalytic_activity
     predicate: has output
     predicate_id: RO:0002234
     object: beta_n_acetylhexosaminidase_hexosamine
-    description: Beta-N-acetylhexosaminidase catalyzes the hydrolysis of terminal
-      non-reducing N-acetyl-D-hexosamine residues in N-acetyl-beta-D-hexosaminides.
+    description: Cleavage initially releases beta-D GlcNAc with retention.
     evidence:
-    - reference: https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/52.html
-      snippet: 'Reaction: Hydrolysis of terminal non-reducing N-acetyl-D-hexosamine
-        residues in N-acetyl-β-D-hexosaminides'
-      notes: IUBMB EC 3.2.1.52 defines beta-N-acetylhexosaminidase catalysis as the
-        hydrolysis of terminal non-reducing N-acetyl-D-hexosamine residues in N-acetyl-beta-D-hexosaminides.
-  - subject: beta_n_acetylhexosaminidase_chb
-    predicate: enables
-    predicate_id: RO:0002327
-    object: beta_n_acetylhexosaminidase_catalytic_activity
-    description: Chitobiase Chb enables beta-N-acetylhexosaminidase catalytic activity.
+    - reference: DOI:10.1042/bj3280945
+      snippet: In the early stages of the reaction, the beta-anomer was found to prevail
+      notes: The native primary abstract explicitly reports HPLC-separated anomers
+        after PNP-GlcNAc hydrolysis. The beta product dominates early; alpha dominates
+        at mutarotation equilibrium. Full chromatograms and assay timing were not
+        inspected, so no numerical anomer ratio or exact time boundary is claimed.
+  - subject: beta_n_acetylhexosaminidase_catalytic_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: bhex_nitrophenol
+    description: Hydrolysis releases the chromogenic nitrophenol aglycone.
     evidence:
-    - reference: DOI:10.1016/0378-1119(95)00848-9
-      snippet: The chitobiase (Chb) encoding gene (chb) from Serratia marcescens (Sm)
-        has been cloned, sequenced and expressed in Escherichia coli (Ec).
-      notes: Tews et al. cloned and expressed Serratia marcescens chb encoding enzymatically
-        active N-acetylglucosaminidase (chitobiase).
+    - reference: DOI:10.1006/jmbi.2000.3906
+      snippet: p-nitrophenol at an absorbance of 405 nm
+      notes: Prag directly monitors aglycone accumulation at 405 nm in the stated
+        buffer and temperature. Native CHEBI:16836 supplies the neutral reference
+        structure; dominant ionization and separately quantified sugar:aglycone stoichiometry
+        are not asserted.
+  - subject: beta_n_acetylhexosaminidase_catalytic_activity
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: beta_n_acetylhexosaminidase_activity_trait
+    description: Cellular production of active hexosaminidase underlies the enzyme-activity
+      phenotype.
+    evidence:
+    - reference: DOI:10.1021/jf020965x
+      snippet: Serratia marcescens YS-1, a chitin-degrading microorganism, produced
+        mainly N-acetylhexosaminidase
+      notes: The native abstract reports enzyme production and purified activity in
+        S. marcescens YS-1. This separate strain study does not identify its enzyme
+        as Q54468 or authenticate the Chb constructs. Its acetylated oligomer, aryl-substrate
+        and alcohol-transfer results do not establish muropeptide cleavage, a universal
+        species phenotype or growth on the selected aryl substrate.

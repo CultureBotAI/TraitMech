@@ -1,9 +1,9 @@
 identifier: traitmech:000034
 label: oxygenic photosynthesis
-definition: A phototrophic metabolism that uses light energy to fix CO2, oxidizing
-  water as the electron donor and releasing molecular oxygen. It uses two linked photosystems
-  and chlorophyll, and is characteristic of cyanobacteria (and plant chloroplasts).
-definition_source: DOI:10.1016/j.tim.2006.09.001
+definition: A photosynthetic metabolism that uses light energy for inorganic carbon
+  fixation, with water as an electron donor and molecular oxygen released by water
+  oxidation.
+definition_source: DOI:10.1038/s41467-026-74903-2
 trait_category: METABOLISM
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,229 +14,473 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: DOI:10.1126/science.aaf4507
 evidence:
-- reference: DOI:10.1016/j.tim.2006.09.001
-  notes: Bryant & Frigaard, "Prokaryotic photosynthesis and phototrophy illuminated",
-    contrasts oxygenic photosynthesis (water-splitting, O2-evolving) in cyanobacteria
-    with anoxygenic phototrophy.
-- reference: DOI:10.1146/annurev-earth-060313-054810
-  notes: Fischer et al., "Evolution of Oxygenic Photosynthesis", supports water-oxidizing,
-    oxygen-evolving photosynthesis as a distinct, cyanobacterial innovation.
+- reference: DOI:10.1038/s41467-026-74903-2
+  snippet: inorganic carbon fixation, and light-driven oxygen evolution
+  notes: The complete primary paper supports oxygenic photoautotrophy in engineered
+    and laboratory-evolved PSI-deficient Synechocystis PCC6803, including growth without
+    glucose, bicarbonate labeling and net oxygen release. The canonical two-photosystem
+    route remains the usual mechanism, but is not an unconditional defining requirement.
+    The proposed reverse-NDH-1 electron route and energy partitions remain models;
+    ndhB disruption was not fully segregated.
 canonical_examples:
 - taxon_id: NCBITaxon:1148
   taxon_label: Synechocystis sp. PCC 6803
-  note: Default model unicellular cyanobacterium for oxygenic photosynthesis; first
-    phototroph genome-sequenced.
-  reference: DOI:10.1023/A:1013887908680
-- taxon_id: NCBITaxon:1111708
-  taxon_label: Synechocystis sp. PCC 6803
-  note: Strain-level model paired to the reviewed PsbA2/D1 protein example in the
-    photosystem II water-oxidation branch.
-  reference: DOI:10.1074/jbc.M806116200
+  note: Canonical cyanobacterial model and the organism used for the inspected engineered/evolved
+    PSI-independent phenotype. This taxon example does not authenticate a historical
+    mutant stock against the Kazusa D1 reference.
+  reference: DOI:10.1038/s41467-026-74903-2
 causal_graphs:
 - graph_id: oxygenic_photosynthesis_water_splitting
-  title: Oxygenic photosynthesis splits water and releases O2
-  description: Evidence-backed causal sketch linking two linked photosystems and water
-    oxidation to CO2 fixation and oxygen evolution.
+  title: Canonical oxygenic electron transfer and D1 maturation
+  description: Water oxidation, quinone and soluble-carrier transfer, FNR reductant
+    production and gradient-driven ATP synthesis, with a Synechocystis CtpA/D1-maturation
+    dependency.
   scope_status: MECHANISTIC
-  scope_notes: Represents the canonical cyanobacterial linear electron-transfer route
-    and uses the D1 component of photosystem II from Synechocystis PCC 6803 as its
-    taxon-paired example; one D1 accession does not denote the complete PSII complex.
+  scope_notes: Canonical cyanobacterial light-reaction context plus a precursor-D1
+    processing dependency from Synechocystis PCC6803 perturbation abstracts. The D1
+    accession is a reference component, not an authenticated experimental strain/allele
+    or the complete PSII complex. The 2026 engineered/evolved PSI-less phenotype qualifies
+    the definition but its proposed reverse-NDH-1 route is not represented as established.
+    No complete Calvin-cycle mechanism, cyclic/pseudocyclic allocation, universal
+    CtpA dependency, ATP/proton ratio or measured whole-cell energy budget is asserted.
   nodes:
   - node_id: oxygenic_photosynthesis_trait
     label: oxygenic photosynthesis
     node_type: TRAIT
+    description: Light-powered inorganic carbon fixation coupled to water oxidation
+      and oxygen evolution. This graph represents the canonical route and a bounded
+      D1-maturation dependency.
     grounding: traitmech:000034
-    description: Light-driven CO2 fixation that oxidizes water and evolves O2.
-  - node_id: water
-    label: water
-    node_type: CHEMICAL
-    grounding: CHEBI:15377
-    description: Electron donor for oxygenic photosynthesis.
-  - node_id: molecular_oxygen
-    label: molecular oxygen
-    node_type: CHEMICAL
-    grounding: CHEBI:15379
-    description: O2 released by water oxidation.
   - node_id: photosynthetic_etc
     label: photosynthetic electron transport
     node_type: PATHWAY
+    description: Canonical cyanobacterial linear electron transfer from water through
+      PSII and PSI to NADP+, coupled to proton-gradient formation. It is not the unresolved
+      route in evolved PSI-less cells.
     grounding: GO:0009767
-    description: Linked-photosystem electron transport powering CO2 fixation.
+  - node_id: water
+    label: water
+    node_type: CHEMICAL
+    description: Electron donor for the represented water-oxidizing reaction.
+    grounding: CHEBI:15377
+  - node_id: molecular_oxygen
+    label: molecular oxygen
+    node_type: CHEMICAL
+    description: Water-oxidation product; net whole-cell oxygen evolution also depends
+      on oxygen consumption.
+    grounding: CHEBI:15379
+  - node_id: oxygenic_water_oxidation
+    label: photosystem II water oxidation
+    node_type: BIOLOGICAL_PROCESS
+    description: Light-driven oxidation of water at the donor side of mature PSII.
+      Its loss in the ctpA mutant is distinct from loss of all reaction-center photochemistry.
   - node_id: photosystem_ii
     label: photosystem II
     node_type: GENE_OR_PROTEIN
-    description: Pigment-protein complex that catalyzes light-driven water oxidation.
+    description: Water-oxidizing pigment-protein complex in the oxygenic cyanobacterial
+      context. D1 is one component, not the complete complex. The broader GO type-II
+      identity alone does not establish oxygen evolution.
     grounding: GO:0009523
     protein_examples:
     - uniprot_id: UniProtKB:P16033
       protein_label: Photosystem II protein D1 2
       gene_symbol: psbA2
       taxon_id: NCBITaxon:1111708
-      taxon_label: Synechocystis sp. PCC 6803
+      taxon_label: Synechocystis sp. PCC 6803 (strain Kazusa)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 187
+      retrieved_on: '2026-12-12'
+      entry_version: 188
       sequence_version: 1
-      role: D1 reaction-center component of photosystem II; this accession is not
-        presented as the complete water-oxidizing complex.
+      proteome_id: UP000001425
+      role: D1 component reference, not the complete PSII complex. The native entry
+        includes both psbA2/slr1311 and psbA3/sll1867; psbA2 is the representative
+        gene label here, not an experimentally assigned isoform. The 360-aa precursor
+        has chain 1-344 and propeptide 345-360 annotations. Neither the exact historical
+        mutant stock nor its D1 locus/sequence was authenticated.
       evidence:
-      - reference: DOI:10.1074/jbc.M806116200
-        snippet: the PsbA (D1) subunit of photosystem II (PSII)
-        notes: A primary Synechocystis PCC 6803 study identifies PsbA/D1 as a PSII
-          subunit and studies its biogenesis; UniProtKB P16033 verifies the reviewed
-          PsbA2 protein and strain taxon.
+      - reference: DOI:10.1073/pnas.91.17.8082
+        snippet: D1 protein of the photosystem II (PSII) complex
+        notes: Complete native primary abstract identifies D1 within PSII and reports
+          precursor accumulation in T564. Native UniProt independently establishes
+          reference sequence, strain taxon and entry versions; the abstract does not
+          prove the exact experimental allele or stock matches this reference.
   - node_id: plastoquinone_pool
     label: plastoquinone/plastoquinol pool
     node_type: CHEMICAL
-    description: Mobile quinone electron carrier reduced by PSII (PQ -> PQH2).
+    description: 'Mobile quinone carrier pool: PSII reduces PQ and the resulting PQH2
+      supplies cytochrome b6f. No fixed redox ratio or one chemical species is asserted.'
   - node_id: cytochrome_b6f
     label: cytochrome b6f complex
     node_type: GENE_OR_PROTEIN
-    description: Electron transfer complex linking PSII/plastoquinol to PSI.
+    description: Membrane complex accepting electrons from PQH2 and passing them to
+      soluble lumenal carriers, with proton translocation.
     grounding: GO:0009512
+  - node_id: oxygenic_lumenal_carriers
+    label: plastocyanin or cytochrome c6
+    node_type: GENE_OR_PROTEIN
+    description: Alternative soluble carriers linking cytochrome b6f to PSI; this
+      grouped route does not assert both proteins are simultaneously required.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node explicitly groups two alternative, structurally distinct
+      carriers. No single protein-family identifier is an exact identity for their
+      union; the selected paper and GO complex definitions support their route roles.
   - node_id: photosystem_i
     label: photosystem I
     node_type: GENE_OR_PROTEIN
-    description: Pigment-protein complex that oxidizes plastocyanin/cyt c6 and reduces
-      ferredoxin.
+    description: Light-driven complex accepting lumenal-carrier electrons and reducing
+      ferredoxin in the canonical oxygenic route. The broad GO type-I identity alone
+      does not establish this entire pathway.
     grounding: GO:0009522
   - node_id: ferredoxin
     label: ferredoxin
     node_type: GENE_OR_PROTEIN
-    description: Iron-sulfur electron carrier reduced by PSI.
+    description: Iron-sulfur electron carrier reduced by PSI in the represented branch;
+      flavodoxin substitution and other ferredoxin functions are outside this simplified
+      route.
     grounding_status: REVIEWED_LABEL_ONLY
     grounding_notes: Ferredoxin is an umbrella label spanning multiple iron-sulfur
-      protein families; the cited pathway evidence does not identify one exact family.
-  - node_id: fnr
-    label: ferredoxin-NADP+ reductase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme reducing NADP+ to NADPH using ferredoxin-derived electrons.
+      protein families. The selected pathway context does not authenticate one exact
+      family or strain-specific carrier accession.
+  - node_id: oxygenic_fnr_activity
+    label: ferredoxin-NADP+ reductase activity
+    node_type: MOLECULAR_FUNCTION
+    description: FNR-mediated coupling of sequential reduced-ferredoxin electron donation
+      to NADP+ reduction. This is an activity, not the protein entity. Native GO defines
+      the reaction; the biohybrid paper separates this background from its Ru-sensitized
+      experiments.
     grounding: GO:0004324
+  - node_id: oxygenic_nadp
+    label: NADP+
+    node_type: CHEMICAL
+    description: Oxidized substrate of the represented FNR activity; chemical reference
+      identity does not assert intracellular protonation or metal binding.
+    grounding: CHEBI:18009
   - node_id: nadph
     label: NADPH
     node_type: CHEMICAL
-    description: Reducing equivalent generated by the light reactions.
+    description: Reduced product of FNR activity, distinct from its oxidized substrate.
+      No cellular NADPH flux or pool size is inferred.
     grounding: CHEBI:16474
   - node_id: proton_motive_force
     label: proton motive force
     node_type: STATE
-    description: Transthylakoid proton motive force generated by linear electron transport.
+    description: Transthylakoid electrochemical proton gradient supported by canonical
+      light-driven water oxidation and electron transfer. The retained METPO grounding
+      is a repository proposal placeholder; no fixed proton/electron ratio is asserted.
     grounding: METPO:1007500
+  - node_id: atp_synthase
+    label: proton-transporting ATP synthase complex
+    node_type: GENE_OR_PROTEIN
+    description: F-type ATP synthase complex coupling proton movement to ATP synthesis
+      in the represented direction. Native GO establishes complex identity, not a
+      measured cyanobacterial subunit count or coupling ratio.
+    grounding: GO:0045259
+  - node_id: oxygenic_atp_synthesis
+    label: photophosphorylation ATP synthesis
+    node_type: BIOLOGICAL_PROCESS
+    description: ATP synthesis driven by the thylakoid proton motive force through
+      ATP synthase. ATP hydrolysis and quantitative energy allocation are outside
+      this graph.
   - node_id: atp
     label: ATP
     node_type: CHEMICAL
-    description: Energy currency synthesized by ATP synthase driven by the pmf.
+    description: Product of photophosphorylation; the native chemical reference form
+      is not a measurement of cellular ATP charge or dominant intracellular speciation.
+    grounding: CHEBI:15422
+  - node_id: oxygenic_ctpa
+    label: CtpA D1-processing protease
+    node_type: GENE_OR_PROTEIN
+    description: Protein implicated by ctpA disruption, D1 precursor accumulation
+      and loss of water oxidation in Synechocystis PCC6803. The selected abstract
+      does not provide a purified-enzyme cleavage experiment or an authenticated accession.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Source-defined CtpA protein. The inspected evidence establishes
+      a processing role but not an exact native whole-protein family term or sequence-authenticated
+      experimental instance; a related Prc-family label is not treated as an exact
+      match.
+    gene_symbols:
+    - ctpA
+  - node_id: oxygenic_d1_processing
+    label: precursor D1 C-terminal processing
+    node_type: BIOLOGICAL_PROCESS
+    description: Removal of the D1 precursor extension in the reported Synechocystis
+      backgrounds. Genetic/immunoblot and isolated-complex evidence supports this
+      dependency; exact cleavage chemistry and a universal requirement across all
+      oxygenic organisms are not claimed.
+  - node_id: oxygenic_psii_mn_assembly
+    label: stable PSII manganese association
+    node_type: BIOLOGICAL_PROCESS
+    description: Association of manganese with assembled PSII as assessed in the isolated
+      mutant preparation. Failure to detect manganese in isolated PSII is not absence
+      of cellular manganese or all transient Mn binding.
+  - node_id: oxygenic_psii_extrinsic_assembly
+    label: PSII extrinsic-protein assembly
+    node_type: BIOLOGICAL_PROCESS
+    description: Association of PsbO, PsbU and PsbV with the isolated PSII preparation.
+      Mutant membranes retained PsbO/PsbV; this node does not denote total cellular
+      synthesis or abundance.
   edges:
-  - subject: water
-    predicate: oxidized to
-    object: molecular_oxygen
-    description: Water is the electron donor; its oxidation releases O2.
-    evidence:
-    - reference: DOI:10.1016/j.tim.2006.09.001
-      notes: Bryant & Frigaard contrast oxygenic photosynthesis (water-splitting,
-        O2-evolving) with anoxygenic phototrophy.
-    predicate_id: METPO:2007405
-  - subject: photosynthetic_etc
-    predicate: confers
-    object: oxygenic_photosynthesis_trait
-    description: Two linked photosystems power electron flow from water to NADP+.
-    evidence:
-    - reference: DOI:10.1146/annurev-earth-060313-054810
-      notes: Fischer et al. support water-oxidizing, O2-evolving photosynthesis as
-        a cyanobacterial innovation.
-    predicate_id: METPO:2007700
   - subject: photosystem_ii
-    predicate: oxidizes
-    object: water
-    description: PSII is the primary catalyst of water oxidation in oxygenic photosynthesis.
+    predicate: enables
+    predicate_id: RO:0002327
+    object: oxygenic_water_oxidation
+    description: Mature PSII catalyzes water oxidation.
     evidence:
-    - reference: DOI:10.1007/s11120-022-00991-y
-      notes: 'Shevela et al. 2023: PSII is the primary catalyst of water oxidation
-        in oxygenic photosynthesis.'
-    predicate_id: METPO:2007803
+    - reference: DOI:10.1074/jbc.M408458200
+      snippet: oxidation of water to molecular oxygen
+      notes: Complete primary abstract identifies the PSII reaction and tests D1 maturation.
+        This is complex-level function; D1 alone is not sufficient.
+  - subject: oxygenic_water_oxidation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: water
+    description: The PSII donor-side reaction uses water.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: from water at photosystem II (PSII)
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. Water
+        is the electron donor; no balanced whole-cell reaction or assay-specific water
+        turnover is inferred.'
+  - subject: oxygenic_water_oxidation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: molecular_oxygen
+    description: Water oxidation releases molecular oxygen.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: light-driven oxygen evolution
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. Abstract
+        and main oxygen-evolution experiments distinguish net cellular release from
+        PSII-specific activity measured with artificial acceptors.'
+  - subject: oxygenic_water_oxidation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: photosynthetic_etc
+    description: Water oxidation supplies the canonical electron-transfer chain.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: from water at photosystem II (PSII) via the PQ pool
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. This
+        is the donor-side entry step, not proof that isolated PSII activity alone
+        supports photoautotrophic growth.'
   - subject: photosystem_ii
     predicate: reduces
-    object: plastoquinone_pool
-    description: Electrons extracted from water reduce plastoquinone (PQ -> PQH2).
-    evidence:
-    - reference: DOI:10.1007/s11120-022-00991-y
-      notes: 'Shevela et al. 2023: water oxidation extracts electrons that reduce
-        plastoquinone (PQ -> PQH2).'
     predicate_id: METPO:2007802
-  - subject: plastoquinone_pool
-    predicate: donates electrons to
-    object: cytochrome_b6f
-    description: Plastoquinol diffuses to reduce the cytochrome b6f complex.
+    object: plastoquinone_pool
+    description: PSII transfers water-derived electrons into the PQ pool.
     evidence:
-    - reference: DOI:10.3390/plants13152103
-      notes: 'Milrad et al. 2024: PQH2 diffuses to reduce the cytochrome b6f complex.'
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: via the PQ pool, the Cyt b6f
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. Figure
+        1 explicitly connects water/PSII to PQ. The reduced pool is PQH2; a measured
+        in-vivo redox fraction is not asserted.'
+  - subject: plastoquinone_pool
+    predicate: transfers electrons to
     predicate_id: METPO:2007403
+    object: cytochrome_b6f
+    description: PQH2 supplies electrons to cytochrome b6f.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: via the PQ pool, the Cyt b6f
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. Figure
+        1 shows the canonical PQ-to-b6f branch; this edge refers to the reduced members
+        of the pool.'
   - subject: cytochrome_b6f
     predicate: transfers electrons to
-    object: photosystem_i
-    description: Cyt b6f transfers electrons to PSI via soluble carriers (plastocyanin
-      or cytochrome c6).
-    evidence:
-    - reference: DOI:10.3390/plants13152103
-      notes: 'Milrad et al. 2024: electrons transferred from Cytb6f to PSI via plastocyanin
-        or cytochrome c6.'
     predicate_id: METPO:2007403
+    object: oxygenic_lumenal_carriers
+    description: Cytochrome b6f reduces the soluble PSI donor carriers.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: plastocyanin (Pc) or Cyt c6
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. The
+        alternative carriers are explicit; this is not direct b6f-to-PSI contact or
+        a claim that both are required.'
+  - subject: oxygenic_lumenal_carriers
+    predicate: transfers electrons to
+    predicate_id: METPO:2007403
+    object: photosystem_i
+    description: Reduced plastocyanin or cytochrome c6 supplies PSI.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: to photosystem I (PSI)
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. Figure
+        1 identifies the soluble-carrier-to-PSI connection.'
   - subject: photosystem_i
     predicate: reduces
+    predicate_id: METPO:2007802
     object: ferredoxin
-    description: PSI oxidizes plastocyanin and reduces ferredoxin.
+    description: PSI photochemistry supplies reduced ferredoxin.
     evidence:
-    - reference: DOI:10.1111/1751-7915.14519
-      notes: 'Grettenberger et al. 2024: PSI oxidizes plastocyanin and reduces ferredoxin.'
-    predicate_id: METPO:2007802
-  - subject: fnr
-    predicate: reduces
-    object: nadph
-    description: Ferredoxin-NADP+ reductase reduces NADP+ to NADPH using ferredoxin
-      electrons.
-    evidence:
-    - reference: DOI:10.1111/1751-7915.14519
-      notes: 'Grettenberger et al. 2024: electrons via ferredoxin and FNR reduce NADP+
-        to NADPH.'
-    predicate_id: METPO:2007802
-  - subject: photosynthetic_etc
-    predicate: generates
-    object: proton_motive_force
-    description: Linear electron transport generates the transthylakoid proton motive
-      force.
-    evidence:
-    - reference: DOI:10.3390/plants13152103
-      notes: 'Milrad et al. 2024: membrane proton motive force produced by these transfers
-        comprises dpH and dPsi.'
-    predicate_id: biolink:produces
-  - subject: proton_motive_force
-    predicate: drives
-    object: atp
-    description: The proton motive force drives ATP synthesis by ATP synthase.
-    evidence:
-    - reference: DOI:10.1007/s11120-022-00991-y
-      notes: 'Shevela et al. 2023: raised proton motive force drives ATP synthesis
-        by ATP synthase.'
-  - subject: photosystem_ii
-    predicate: contributes to
-    object: oxygenic_photosynthesis_trait
-    description: PSII supplies the water-oxidation entry point.
-    evidence:
-    - reference: DOI:10.1007/s11120-019-00648-3
-      snippet: The electrons for this process originate from water oxidation that
-        takes place in PS II
-      notes: Verified against the public PMC full text.
-    predicate_id: RO:0002326
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: Components of linear electron flow (LEF)
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. The
+        inspected Figure 1 shows PSI-to-Fd transfer in the canonical white-background
+        circuit. This is not an assertion about PSI-less cells.'
   - subject: ferredoxin
-    predicate: donates electrons to
-    object: fnr
-    description: Reduced ferredoxin transfers PSI electrons to FNR.
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: oxygenic_fnr_activity
+    description: Reduced ferredoxin supplies the electrons used by FNR.
     evidence:
     - reference: DOI:10.1039/D2SC01546C
-      snippet: Fd (or Fld) then shuttles the electrons from PSI to ferredoxin NADP+-reductase
-        (FNR) for the reduction of NADP+ to NADPH that is used in carbon fixation
-      notes: Verified against the public PMC full text.
-    predicate_id: METPO:2007403
+      snippet: followed by electron transfer to the ferredoxin-NADP+ reductase (FNR)
+        enzyme
+      notes: Native complete abstract describes the canonical sequence and two sequential
+        electron transfers. Its own experiments replace PSI with Ru-sensitized Fd/Fld
+        and detect FNR semiquinone by EPR; they do not measure native whole-cell flux.
+  - subject: oxygenic_fnr_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: oxygenic_nadp
+    description: FNR activity consumes oxidized NADP+ as its hydride acceptor.
+    evidence:
+    - reference: DOI:10.1039/D2SC01546C
+      snippet: substrate NADP+
+      notes: Complete abstract and independently inspected native GO reaction distinguish
+        substrate NADP+ from product NADPH. No exact intracellular chemical speciation
+        is inferred.
+  - subject: oxygenic_fnr_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: nadph
+    description: FNR activity produces NADPH.
+    evidence:
+    - reference: DOI:10.1039/D2SC01546C
+      snippet: to form NADPH
+      notes: Complete abstract describes FAD-mediated accumulation of two one-electron
+        transfers before hydride transfer. Abstract-only access does not establish
+        original source-protein constructs, strain identity or native-cell flux.
+  - subject: oxygenic_fnr_activity
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: photosynthetic_etc
+    description: FNR activity completes the represented canonical reductant-producing
+      branch.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: linear electron flow
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. Figure
+        1 explicitly includes Fd and FNR. Alternative electron sinks, cyclic flow
+        and flavodoxin substitution are omitted rather than asserted absent.'
+  - subject: photosynthetic_etc
+    predicate: generates
+    predicate_id: biolink:produces
+    object: proton_motive_force
+    description: Water oxidation and cytochrome b6f electron transfer establish a
+      proton gradient.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: during water oxidation and electron transfer through Cyt b6f drives
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. Introduction
+        links these steps to ATP synthesis. The later proton budgets are model-based;
+        their numerical stoichiometries are not asserted here.'
+  - subject: proton_motive_force
+    predicate: enables
+    predicate_id: RO:0002327
+    object: oxygenic_atp_synthesis
+    description: The gradient supplies the driving force for ATP synthesis.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: ATP synthesis. Beyond this canonical pathway
+      notes: 'Ludwiczak 2026 Introduction and Figure 1: canonical biochemical context,
+        distinct from the new engineered/evolved PSI-independent experiments. The
+        input is the electrochemical gradient and the output node is a process, not
+        the ATP chemical itself.'
+  - subject: atp_synthase
+    predicate: enables
+    predicate_id: RO:0002327
+    object: oxygenic_atp_synthesis
+    description: ATP synthase catalyzes gradient-driven ATP formation.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: ATP synthase turnover
+      notes: Introduction and Discussion provide biochemical coupling context. Native
+        GO:0045259 independently supplies F-type-complex identity. This is not a new
+        ATP-synthase perturbation experiment or a measured cyanobacterial coupling
+        ratio.
+  - subject: oxygenic_atp_synthesis
+    predicate: has output
+    predicate_id: RO:0002234
+    object: atp
+    description: Photophosphorylation produces ATP.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: Oxygenic photosynthesis generates ATP and NADPH
+      notes: Abstract and Introduction identify the canonical energy products. The
+        graph does not claim that ATP and NADPH were simultaneously quantified as
+        a complete flux budget.
+  - subject: photosynthetic_etc
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: oxygenic_photosynthesis_trait
+    description: Canonical light reactions supply energy and reductant for this trait.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: Oxygenic photosynthesis generates ATP and NADPH
+      notes: Canonical pathway contribution is conditional on the downstream carbon-assimilation
+        machinery. These light reactions alone do not confer autotrophic growth, and
+        the PSI-dependent route is not a universal definition.
+  - subject: oxygenic_ctpa
+    predicate: enables
+    predicate_id: RO:0002327
+    object: oxygenic_d1_processing
+    description: CtpA supports removal of the D1 precursor extension.
+    evidence:
+    - reference: DOI:10.1073/pnas.91.17.8082
+      snippet: CtpA protein is a processing enzyme
+      notes: 'Complete primary abstract: targeted ctpA insertion produced T564, with
+        a larger precursor D1 on immunoblot and absent assayed water oxidation. This
+        is genetic/immunoblot support, not inspected purified-protease kinetics or
+        an exact scissile-bond test.'
+  - subject: oxygenic_d1_processing
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: oxygenic_water_oxidation
+    description: D1 processing is required for donor-side water oxidation in the reported
+      mutant context.
+    evidence:
+    - reference: DOI:10.1073/pnas.91.17.8082
+      snippet: establish water oxidation activity of the PSII complex
+      notes: T564 retained PSII reaction-center activity in thermoluminescence and
+        DCPIP assays but could not accept water-derived electrons. This separates
+        the donor-side dependency from complete PSII absence; the abstract does not
+        establish exact assay conditions or segregation.
+  - subject: oxygenic_d1_processing
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: oxygenic_psii_mn_assembly
+    description: D1 maturation supports stable manganese association with isolated
+      PSII.
+    evidence:
+    - reference: DOI:10.1074/jbc.M408458200
+      snippet: no manganese was detected in isolated DeltactpAHT3 PSII
+      notes: Complete primary abstract contrasts mutant membranes retaining nearly
+        half their manganese with isolated mutant PSII lacking detectable manganese.
+        Assembly ordering is inferred from arrested complexes, not directly timed;
+        exogenous Mn accessibility is not demonstrated water-oxidation rescue.
+  - subject: oxygenic_d1_processing
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: oxygenic_psii_extrinsic_assembly
+    description: D1 maturation supports extrinsic-protein assembly on PSII.
+    evidence:
+    - reference: DOI:10.1074/jbc.M408458200
+      snippet: were not present in PSII isolated from this mutant
+      notes: Complete primary abstract identifies PsbO/U/V as missing from the isolated
+        mutant complex while PsbO/PsbV remained in membranes. This is assembly/association
+        evidence, not absence of all cellular proteins. Increased Psb27 association
+        alone does not justify a causal Psb27 step.
 curation_history:
 - timestamp: '2026-05-30T00:00:00Z'
   curator: claude
@@ -366,3 +610,52 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P16033 (186 -> 187 on photosystem_ii).'
   llm_assisted: true
+- timestamp: '2026-12-12T16:45:08Z'
+  curator: codex
+  action: CURATE_OXYGENIC_LIGHT_REACTIONS_AND_D1_MATURATION
+  changes: Rebuilt the canonical oxygenic light-reaction graph with 22 nodes and 22
+    edges. Separated water oxidation, NADP+ substrate/NADPH product, FNR molecular
+    activity and gradient-driven ATP synthesis; made the alternative plastocyanin/cytochrome
+    c6 carrier step explicit. Added the bounded CtpA/D1-processing dependency using
+    genetic/immunoblot and isolated-complex primary abstracts, preserving membrane-versus-isolated-PSII
+    distinctions and assembly-order uncertainty. Refreshed D1 P16033 to entry 188/sequence
+    1 with proteome UP000001425 and both psbA2/psbA3 reference context, without authenticating
+    experimental stocks or loci. Consolidated the taxon example at Synechocystis PCC6803
+    and removed the unsupported strain-pairing claim. Revised the definition to avoid
+    a universal PSI requirement in view of the inspected engineered/evolved PSI-less
+    phenotype; reverse NDH-1 transfer, energy allocation and background effects remain
+    explicit gaps. Preserved identifier, synonym, parent and REVIEWED status. Seventeen
+    selected or reused source objects and local library records were verified with
+    Drive publication pending. No paid research, independent sign-off or status promotion.
+  llm_assisted: true
+discussions:
+- discussion_id: oxygenic-psi-independent-route
+  prompt: Resolve the electron-transfer route supporting PSI-independent oxygenic
+    photoautotrophy.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#oxygenic_photosynthesis_water_splitting
+  rationale: Ludwiczak 2026 supports an engineered/evolved phenotype with background-dependent
+    FusA substitutions and an incompletely segregated ndhB disruption. Reverse NDH-1
+    transfer, oxidase allocation and FusA/LmbP molecular effects remain proposed.
+    Resolve direction-specific flux, co-mutation dependence and supplementary construct/segregation
+    evidence before adding an alternative mechanistic graph; natural occurrence remains
+    open.
+  posed_by: codex
+  posed_date: '2026-12-12'
+- discussion_id: oxygenic-d1-processing-source-limits
+  prompt: Extend the bounded D1-processing branch with original assay and construct
+    evidence.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#oxygenic_photosynthesis_water_splitting
+  rationale: The inspected 1994/2004 native abstracts support genetic/immunoblot and
+    isolated-PSII dependencies. Full Methods/figures, exact D1 isoform/stock, detection
+    limits, direct cleavage kinetics and temporal assembly order were not inspected
+    because selected full-text routes failed. Preserve the distinction between isolated
+    PSII and mutant membranes; Psb27 association alone is not a demonstrated causal
+    step.
+  posed_by: codex
+  posed_date: '2026-12-12'

@@ -21,7 +21,10 @@ evidence:
     engineered E. coli MG1655 against four of six tested phages. Deletion of four
     tested genes abolished protection; this does not establish universal DruA dependence.
     Snippet verified in the accepted manuscript, page 7 (PDF page 9), available from
-    the Weizmann institutional repository.'
+    the Weizmann institutional repository. Proposal v455 records a check of Figure
+    2C on manuscript page 19 (PDF page 21). The figure labels the optional component
+    DruA within the form listed in Table 1. The text on page 7 explains why that illustration
+    does not cover every type I locus.'
 - reference: DOI:10.3389/fmicb.2020.00961
   snippet: druA, encodes a large protein with a domain with unknown function (DUF4338)
   notes: The Druantia System section maps DUF4338 to DruA and describes a five-gene
@@ -56,22 +59,28 @@ canonical_examples:
     to Escherichia coli.
 discussions:
 - discussion_id: druantia-type-i-components-and-mechanism
-  prompt: Resolve type-I partner functions and reconcile incomplete detector calls.
+  prompt: Which findings apply across the reported forms of Druantia type I?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: DruB/C/D/E with optional DruA is a literature-based architecture class.
-    The five-gene Ralstonia description and PADLOC rule do not override Doron's optional
-    DUF4338 component. Conversely, DefenseFinder's three-match threshold does not
+  rationale: 'DruB/C/D/E with optional DruA is a literature-based architecture class.
+    The five-gene Ralstonia description and PADLOC rule do not override Doron''s optional
+    DUF4338 component. Conversely, DefenseFinder''s three-match threshold does not
     establish a complete locus. Missing profiles, incomplete assemblies and engineered
     deletions do not by themselves establish natural component absence or a new subtype.
     Full locus context is required, and a genome may encode several Druantia subtypes.
     The specific functions of type-I partners, the phage trigger, native-host activity
     and defense breadth remain open. Do not transfer the DruH/type-III helicase-nuclease
-    mechanism to type I, or infer biochemical activity from a DruE profile. No protein
-    examples or causal graph are added without component-resolved functional evidence
-    and accession anchors.
+    mechanism to type I, or infer biochemical activity from a DruE profile.
+
+
+    The graph explains the scope of the name. The table and figure describe a particular
+    form, while the authors qualify its distribution in the text. The example identifies
+    the source of the locus. Assigning a molecular mechanism still requires direct
+    evidence for the roles of individual components and verified protein identifiers.'
   posed_by: codex
   posed_date: '2026-10-03'
+  attaches_to:
+  - causal_graphs#druantia_i
 curation_history:
 - timestamp: '2026-10-03T20:24:00Z'
   curator: codex
@@ -83,3 +92,70 @@ curation_history:
     exact record or METPO term; reserved METPO:1053200 in v455. No type-III mechanism
     or raw detector threshold defines this class.
   llm_assisted: true
+- timestamp: '2026-12-26T18:21:49Z'
+  curator: codex
+  action: DOCUMENT_DRUANTIA_TYPE_I_CLASSIFICATION
+  changes: Add the previously reviewed figure locator and show how the table label,
+    the original qualification and the later terminology fit together. Trace the possession
+    class to its parents. Preserve the example and keep the molecular mechanism open.
+  llm_assisted: true
+causal_graphs:
+- graph_id: druantia_type_i_classification
+  title: What does the name Druantia type I cover?
+  description: The first entry in the Druantia row lists one form of type I. The accompanying
+    text explains why the name also covers the other form.
+  scope_status: NONMECHANISTIC
+  scope_notes: These links classify organisms by the loci they carry. The three passages
+    on the first link distinguish the table label, the qualification in the text and
+    the later use of the name. They leave the activity of a given example open.
+  nodes:
+  - node_id: druantia_i
+    label: Druantia type I system
+    node_type: TRAIT
+    grounding: traitmech:000578
+    description: Type I includes the illustrated form and the variation described
+      in the original text.
+  - node_id: druantia_family
+    label: Druantia system
+    node_type: TRAIT
+    grounding: traitmech:000234
+    description: The family groups several locus types. The family name alone leaves
+      the type unspecified.
+  - node_id: defense_system
+    label: phage defense system
+    node_type: TRAIT
+    grounding: traitmech:000209
+    description: Phage defense system is the broader category assigned to the family.
+  edges:
+  - subject: druantia_i
+    predicate: is a
+    object: druantia_family
+    description: The original Druantia classification allows variation within type
+      I.
+    evidence:
+    - reference: DOI:10.1126/science.aar4120
+      snippet: Druantia DruABCDE (type I)
+      notes: The first entry in the Druantia row of Table 1 gives the name. The row
+        alone cannot show how much variation the authors allow within the type.
+    - reference: DOI:10.1126/science.aar4120
+      snippet: In some cases Type I systems are preceded by a gene annotated as DUF4338
+      notes: The words “in some cases” qualify the table entry. This passage and the
+        table come from the same publication.
+    - reference: DOI:10.3389/fmicb.2020.00961
+      snippet: druA, encodes a large protein with a domain with unknown function (DUF4338)
+      notes: The comparative study gives the name DruA for the feature discussed in
+        the original text. Its example illustrates one form and leaves the original
+        qualification intact.
+    predicate_id: rdfs:subClassOf
+  - subject: druantia_family
+    predicate: is a
+    object: defense_system
+    description: Druantia belongs to the phage defense system category.
+    evidence:
+    - reference: https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/List_system_article.md
+      snippet: '| Druantia | 10\.1126/science\.aar4120 | Systematic discovery of antiphage
+        defense systems in the microbial pangenome |'
+      notes: The DefenseFinder article list associates the family name with the original
+        study of antiphage systems. The citation identifies the family and supplies
+        no separate evidence of activity in the source organism.
+    predicate_id: rdfs:subClassOf

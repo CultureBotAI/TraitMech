@@ -1,9 +1,8 @@
 identifier: traitmech:000098
 label: genome size
-definition: A quantitative genomics property describing the total length of an organism's
-  genome (typically expressed in megabase pairs), which varies widely across prokaryotes
-  and reflects lifestyle and evolutionary forces.
-definition_source: DOI:10.1038/nrmicro3331
+definition: The total length of one copy of a specified genome, expressed in base
+  pairs.
+definition_source: DOI:10.7554/eLife.19090
 trait_category: GENOMICS
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,142 +13,456 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: DOI:10.1038/nrmicro3331
 evidence:
+- reference: DOI:10.7554/eLife.19090
+  snippet: 157 Mb MIC genome
+  notes: The germline genome assembly of Tetrahymena thermophila SB210 is longer than
+    the somatic assembly from the same strain.
+- reference: DOI:10.1073/pnas.1733211100
+  snippet: single circular chromosome of 1,751,080 bp
+  notes: The complete chromosome sequence of the cyanobacterium Prochlorococcus marinus
+    SS120 provides a bacterial measurement.
 - reference: DOI:10.1038/nrmicro3331
-  notes: Batut et al. review reductive genome evolution, linking genome size to population
-    size and lifestyle across prokaryotes.
-- reference: DOI:10.1038/ismej.2014.60
-  notes: Giovannoni et al. discuss streamlining theory and the small genomes of abundant
-    free-living microbes.
+  snippet: substantial variations in size
+  notes: Bacterial lineages with very different population sizes can evolve small
+    genomes.
 canonical_examples:
-- taxon_id: NCBITaxon:243273
-  taxon_label: Mycoplasmoides genitalium G37
-  reference: DOI:10.1126/science.270.5235.397
-  note: The complete Mycoplasmoides genitalium G37 genome contains 580,070 base pairs,
-    a directly sequenced compact-genome example.
+- taxon_id: NCBITaxon:312017
+  taxon_label: Tetrahymena thermophila SB210
+  reference: DOI:10.7554/eLife.19090
+  note: The germline assembly spans 157 megabases and the somatic assembly spans 103
+    megabases. These lengths refer to distinct genomes in one strain.
+- taxon_id: NCBITaxon:1219
+  taxon_label: Prochlorococcus marinus
+  reference: DOI:10.1073/pnas.1733211100
+  note: The genome of strain SS120 consists of one circular chromosome of 1,751,080
+    base pairs.
 causal_graphs:
-- graph_id: genome_size_population_lifestyle
-  title: Genome size reflects effective population size and lifestyle
-  scope_status: NONMECHANISTIC
-  scope_notes: This genomics record is a measurement, genomic-element classification,
-    or population-level descriptor rather than one taxon-specific protein mechanism;
-    contextual protein nodes do not receive token UniProt examples.
-  description: Evidence-backed causal sketch linking effective population size and
-    lifestyle to reductive evolution shaping prokaryotic genome length.
+- graph_id: genome_length_after_developmental_and_evolutionary_dna_loss
+  title: How DNA loss changes the length of a microbial genome
+  scope_status: MECHANISTIC
+  scope_notes: A genome length refers to one copy of a specified genome. The ciliate
+    comparison concerns two nuclear genomes in one strain. The studies distinguish
+    loss of whole chromosomes from the excision of internal segments. They implicate
+    Pdd1p in normal DNA elimination without attributing every deletion to this protein.
+    In bacteria, a small genome alone does not identify the evolutionary process responsible.
+    Environmental associations refer to community means. They cannot identify a mechanism
+    that changes genome length in one cell.
+  description: Tetrahymena removes internal segments and loses some small chromosomes
+    while forming its somatic genome. In marine bacteria, comparisons among lineages
+    trace smaller genomes to losses of coding sequences and short intervals between
+    genes.
   nodes:
   - node_id: genome_size_trait
     label: genome size
     node_type: TRAIT
+    description: The total length of one copy of a specified genome, expressed in
+      base pairs.
     grounding: traitmech:000098
-    description: Total genomic length of an organism.
-  - node_id: effective_population_size
-    label: effective population size
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Long-term breeding population size shaping selection efficiency.
-  - node_id: reductive_genome_evolution
-    label: reductive genome evolution
+  - node_id: programmed_dna_degradation_protein
+    label: chromatin protein Pdd1p
+    node_type: GENE_OR_PROTEIN
+    description: A chromatin protein associated with germline sequences that the developing
+      somatic nucleus removes.
+    gene_symbols:
+    - PDD1
+    protein_examples:
+    - uniprot_id: UniProtKB:I7M1A7
+      protein_label: Chromodomain protein
+      taxon_id: NCBITaxon:312017
+      taxon_label: Tetrahymena thermophila (strain SB210)
+      entry_status: UNREVIEWED
+      proteome_id: UP000009168
+      entry_version: 51
+      sequence_version: 2
+      retrieved_on: '2026-12-17'
+      role: The SB210 reference protein at the PDD1 locus. Pdd1p participates in the
+        removal of germline DNA during macronuclear development.
+      evidence:
+      - reference: DOI:10.1371/journal.pone.0004429
+        snippet: The gene ID of PDD1, DCL1, TWI1, EMA1 and CjnB are TTHERM_00125280,
+          TTHERM_00284230, TTHERM_01161040, TTHERM_ 00088150 and TTHERM_01091290 respectively.
+        notes: Table 9, note c pairs the five names and identifiers in order. The
+          first pair identifies PDD1. The SB210 reference has 26 additional residues
+          compared with the older PDD1 record Q94996.
+      - reference: DOI:10.1016/s1097-2765(00)80396-2
+        snippet: protein Pdd1p
+        notes: The functional study implicates Pdd1p in DNA elimination. It does not
+          establish the sequence of the protein in the SB210 reference proteome.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The verified InterPro match IPR023780 describes a chromodomain
+      found in many proteins. It does not identify the full Pdd1p protein or its role
+      in DNA elimination.
+  - node_id: heterochromatin
+    label: heterochromatin
+    node_type: CELLULAR_LOCALIZATION
+    description: Condensed chromatin associated with sequences destined for elimination
+      in the developing nucleus.
+    grounding: GO:0000792
+  - node_id: internal_eliminated_sequences
+    label: internal eliminated sequences
+    node_type: GENETIC_ELEMENT
+    description: Segments present in germline chromosomes that the developing macronucleus
+      excises.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The matched GO term describes the process that removes these
+      sequences. The sequences themselves are DNA segments.
+  - node_id: elimination_of_internal_sequences
+    label: programmed DNA elimination by elimination of internal DNA segments
     node_type: BIOLOGICAL_PROCESS
-    description: Selective and drift-driven loss of genomic content.
-    grounding: METPO:1007721
+    description: The developing nucleus excises internal DNA segments and joins the
+      flanking retained sequences.
+    grounding: GO:0140763
+  - node_id: germline_nucleus
+    label: micronucleus
+    node_type: ORGANELLE
+    description: The micronucleus contains the germline genome in this ciliate.
+    grounding: GO:0031040
+  - node_id: somatic_nucleus
+    label: macronucleus
+    node_type: ORGANELLE
+    description: The macronucleus contains multiple copies of the rearranged somatic
+      genome.
+    grounding: GO:0031039
+  - node_id: programmed_chromosome_breakage
+    label: programmed DNA elimination by chromosome breakage
+    node_type: BIOLOGICAL_PROCESS
+    description: Chromosomes break at specific sites and the resulting ends acquire
+      telomeres.
+    grounding: GO:0031052
+  - node_id: selective_chromosome_loss
+    label: selective loss of somatic minichromosomes
+    node_type: BIOLOGICAL_PROCESS
+    description: A subset of the newly formed chromosomes disappears before the somatic
+      genome reaches its mature state.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Programmed DNA elimination includes loss of internal segments
+      as well as whole chromosomes. The observation concerns a subset of the products
+      of breakage.
+  - node_id: small_somatic_chromosomes
+    label: somatic minichromosomes
+    node_type: GENETIC_ELEMENT
+    description: The small chromosomes that form when the ciliate partitions its developing
+      somatic genome.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A generic chromosome term includes intact germline chromosomes
+      and does not distinguish the short somatic products.
+  - node_id: streamlining_trait
+    label: genome streamlining
+    node_type: TRAIT
+    description: Selection for efficient nutrient use is one proposed explanation
+      for small genomes in some free-living bacteria.
+    grounding: traitmech:000099
+  - node_id: evolutionary_gene_loss
+    label: evolutionary loss of coding sequences
+    node_type: BIOLOGICAL_PROCESS
+    description: A lineage loses genes across generations. The genomic comparison
+      focuses on marine cyanobacteria.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison infers loss over evolutionary time. The DNA excision
+      terms concern changes during development.
+  - node_id: intergenic_spacer_length
+    label: length of intergenic regions
+    node_type: QUALITY
+    description: The amount of sequence separating neighboring genes in a genome.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: An annotation to an intergenic region would identify a piece
+      of DNA. The measurement here is its length.
+  - node_id: genomic_gene_count
+    label: number of protein-coding genes
+    node_type: QUALITY
+    description: The count of protein-coding genes predicted in one genome assembly.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The count describes the coding repertoire of a single genome.
+      Ploidy describes the number of chromosome sets in a cell.
+  - node_id: estimated_community_mean_genome_size
+    label: estimated community mean genome size
+    node_type: QUALITY
+    description: An estimate of average genome length across organisms represented
+      in an environmental sample.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The genome size trait concerns an individual genome. The community
+      statistic also depends on the organisms present and the method used to estimate
+      it.
   - node_id: ocean_depth
     label: ocean depth
     node_type: ENVIRONMENTAL_FACTOR
-    description: Depth layer in the marine water column (epipelagic to bathypelagic).
+    description: Depth in the water column where the marine community was sampled.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Depth alone could refer to the dimensions of an object. This
+      measure refers to the position of a sample below the ocean surface.
   - node_id: soil_ph
-    label: soil pH
+    label: acidity of soil
     node_type: ENVIRONMENTAL_FACTOR
-    description: Acidity/alkalinity of soil habitat.
+    description: The studies report soil acidity on the pH scale. Higher pH corresponds
+      to lower acidity.
     grounding: ENVO:09200010
-  - node_id: horizontal_gene_transfer
-    label: horizontal gene transfer
-    node_type: BIOLOGICAL_PROCESS
-    description: Acquisition of genetic material between organisms, expanding gene
-      content.
-    grounding: GO:0009292
-  - node_id: mobile_genetic_elements
-    label: mobile genetic elements
-    node_type: CHEMICAL
-    description: Plasmids, phages, ICEs, transposons and insertion sequences that
-      move DNA between genomes.
-  - node_id: gene_loss
-    label: gene loss
-    node_type: BIOLOGICAL_PROCESS
-    description: Loss of protein-coding genes leading to genome reduction.
   - node_id: metabolic_versatility
     label: metabolic versatility
     node_type: CAPACITY
-    description: Breadth of metabolic functions encoded by a genome.
+    description: The breadth of metabolic functions that the genomes of a community
+      can encode.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation concerns the range of possible functions in a
+      community. A single metabolic process does not capture this breadth.
+  - node_id: genome_size_estimator
+    label: method for estimating mean genome size
+    node_type: EXPERIMENTAL_FACTOR
+    description: An estimate obtained from metagenomic sequence data can differ from
+      one inferred from marker genes and reference genomes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison concerns how a community statistic was calculated.
+      A sequencing assay alone does not specify the estimator.
+  - node_id: horizontal_gene_transfer
+    label: horizontal gene transfer
+    node_type: BIOLOGICAL_PROCESS
+    description: Acquisition of genetic information outside the line of descent can
+      change which genes a genome carries.
+    grounding: GO:0009292
   edges:
-  - subject: effective_population_size
-    predicate: regulates
-    object: reductive_genome_evolution
-    description: Large Ne strengthens selection against superfluous DNA; small Ne
-      permits drift-driven loss in symbionts.
+  - subject: programmed_dna_degradation_protein
+    predicate: located in
+    object: heterochromatin
+    description: Pdd1p localizes to condensed chromatin in the developing macronucleus.
     evidence:
-    - reference: DOI:10.1038/nrmicro3331
-      notes: Batut et al. compare reductive genome evolution at both ends of the population-size
-        spectrum.
-    predicate_id: RO:0002211
-  - subject: reductive_genome_evolution
-    predicate: causes
+    - reference: DOI:10.1016/s0092-8674(00)81324-0
+      snippet: Pdd1p localizes to electron-dense, heterochromatic structures
+      notes: The investigators examined nuclei during somatic differentiation.
+    predicate_id: biolink:located_in
+  - subject: internal_eliminated_sequences
+    predicate: located in
+    object: heterochromatin
+    description: These chromatin structures contain the DNA segments destined for
+      removal.
+    evidence:
+    - reference: DOI:10.1016/s0092-8674(00)81324-0
+      snippet: contain germline-specific deletion elements
+      notes: This observation places the protein and eliminated sequences in the same
+        structures.
+    predicate_id: biolink:located_in
+  - subject: programmed_dna_degradation_protein
+    predicate: contributes to
+    object: elimination_of_internal_sequences
+    description: Normal DNA elimination requires an early contribution from Pdd1p.
+    evidence:
+    - reference: DOI:10.1016/s1097-2765(00)80396-2
+      snippet: defects in DNA elimination
+      notes: Later expression did not compensate for loss of the early parental contribution.
+    - reference: DOI:10.1016/s1097-2765(00)80396-2
+      snippet: chromatin structure required for DNA elimination
+      notes: The authors propose that Pdd1p helps establish the appropriate chromatin
+        structure. They do not assign it DNA cleavage activity.
+    predicate_id: RO:0002326
+  - subject: elimination_of_internal_sequences
+    predicate: has input
+    object: internal_eliminated_sequences
+    description: Excision removes germline-specific DNA segments from the developing
+      somatic genome.
+    evidence:
+    - reference: DOI:10.1016/s0092-8674(00)81324-0
+      snippet: germline-specific deletion elements are removed
+      notes: The study distinguishes this event from degradation of the old parental
+        nucleus.
+    predicate_id: RO:0002233
+  - subject: internal_eliminated_sequences
+    predicate: located in
+    object: germline_nucleus
+    description: Germline chromosomes retain the internal sequences.
+    evidence:
+    - reference: DOI:10.7554/eLife.19090
+      snippet: internal eliminated sequences (IES)
+      notes: Figure 1 contrasts the micronuclear DNA segments with the somatic junctions.
+    predicate_id: biolink:located_in
+  - subject: elimination_of_internal_sequences
+    predicate: occurs in
+    object: somatic_nucleus
+    description: The developing macronucleus loses DNA as the somatic genome forms.
+    evidence:
+    - reference: DOI:10.1016/s0092-8674(00)81324-0
+      snippet: developing somatic macronucleus
+      notes: The relevant compartment is the new macronucleus.
+    predicate_id: biolink:occurs_in
+  - subject: elimination_of_internal_sequences
+    predicate: contributes to
     object: genome_size_trait
-    description: Reductive evolution sets the observed genome length.
+    description: Removing internal segments and joining the retained DNA shortens
+      the somatic genome relative to the germline genome.
+    evidence:
+    - reference: DOI:10.7554/eLife.19090
+      snippet: flanking MAC-destined sequences
+      notes: The retained sequences join across the deletion sites. The authors estimate
+        that internal eliminated sequences account for roughly a third of the germline
+        genome.
+    predicate_id: RO:0002326
+  - subject: somatic_nucleus
+    predicate: associated with
+    object: genome_size_trait
+    description: The somatic assembly of SB210 spans about 103 megabases, regardless
+      of the number of copies in the macronucleus.
+    evidence:
+    - reference: DOI:10.7554/eLife.19090
+      snippet: 103 Mb MAC genome
+      notes: The assembly and the germline assembly come from the same strain.
+    predicate_id: biolink:associated_with
+  - subject: programmed_chromosome_breakage
+    predicate: has output
+    object: small_somatic_chromosomes
+    description: Programmed breakage of the developing genome produces hundreds of
+      smaller chromosomes.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1006403
+      snippet: five germline chromosomes are fragmented
+      notes: The resulting minichromosomes have different fates.
+    - reference: DOI:10.7554/eLife.19090
+      snippet: Breakage and addition of telomeres
+      notes: The new chromosome ends receive telomeres.
+    predicate_id: RO:0002234
+  - subject: selective_chromosome_loss
+    predicate: has input
+    object: small_somatic_chromosomes
+    description: Some minichromosomes are transient components of the developing genome.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1006403
+      snippet: 326 somatic minichromosomes
+      notes: The investigators counted chromosome products separately from those retained
+        in the mature genome.
+    predicate_id: RO:0002233
+  - subject: selective_chromosome_loss
+    predicate: contributes to
+    object: genome_size_trait
+    description: Loss of entire minichromosomes also changes which sequences remain
+      in the mature genome.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1006403
+      snippet: 50 are selectively eliminated
+      notes: Counting the fragments alone does not establish a change in total length.
+        The study documents subsequent loss of specific chromosomes.
+    predicate_id: RO:0002326
+  - subject: evolutionary_gene_loss
+    predicate: contributes to
+    object: genome_size_trait
+    description: A reconstruction of early Prochlorococcus evolution attributes much
+      of the reduction in genome size to gene loss.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0088837
+      snippet: loss of many genes
+      notes: The authors inferred losses in several functional categories early in
+        the lineage.
+    predicate_id: RO:0002326
+  - subject: evolutionary_gene_loss
+    predicate: associated with
+    object: genomic_gene_count
+    description: The comparative reconstruction identifies a reduction in the coding
+      repertoire.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0088837
+      snippet: different functional categories
+      notes: Losses affected genes in many parts of the genome.
+    predicate_id: biolink:associated_with
+  - subject: genomic_gene_count
+    predicate: associated with
+    object: genome_size_trait
+    description: The SS120 genome contains 1,884 predicted protein-coding genes. Their
+      number alone does not give the full length.
+    evidence:
+    - reference: DOI:10.1073/pnas.1733211100
+      snippet: 1,884 predicted protein-coding genes
+      notes: The authors report gene count, mean gene length and chromosome length
+        separately.
+    predicate_id: biolink:associated_with
+  - subject: intergenic_spacer_length
+    predicate: contributes to
+    object: genome_size_trait
+    description: Shorter spaces between genes leave less noncoding DNA in a compact
+      genome.
+    evidence:
+    - reference: DOI:10.1126/science.1114057
+      snippet: the shortest intergenic spacers
+      notes: The comparison concerns Pelagibacter and the genomes available at the
+        time of publication.
+    predicate_id: RO:0002326
+  - subject: streamlining_trait
+    predicate: associated with
+    object: genome_size_trait
+    description: Some free-living marine bacteria have small genomes consistent with
+      selection for nutrient economy.
     evidence:
     - reference: DOI:10.1038/ismej.2014.60
-      notes: Giovannoni et al. link streamlining theory to small genomes in abundant
-        free-living microbes.
-    predicate_id: biolink:causes
-  - subject: ocean_depth
-    predicate: positively associated with
-    object: genome_size_trait
-    description: Average genome size of marine communities increases with ocean depth.
+      snippet: small cells and genomes
+      notes: This explanation concerns one route to genome reduction.
+    - reference: DOI:10.1038/nrmicro3331
+      snippet: small effective population sizes
+      notes: Reductive evolution in symbionts can produce similar lengths for different
+        reasons.
+    predicate_id: biolink:associated_with
+  - subject: genome_size_trait
+    predicate: associated with
+    object: estimated_community_mean_genome_size
+    description: The mean summarizes lengths across genomes in a sample. Community
+      composition can change the mean even if individual genome lengths remain constant.
     evidence:
     - reference: DOI:10.1038/s41467-023-36988-x
-      notes: 'Ngugi 2023: AGS increases with depth across epipelagic, mesopelagic
-        and bathypelagic metagenomes.'
+      snippet: average genome size of uncultured planktonic prokaryotes
+      notes: The authors used 364 metagenomes to compare marine communities.
+    predicate_id: biolink:associated_with
+  - subject: ocean_depth
+    predicate: associated with
+    object: estimated_community_mean_genome_size
+    description: The marine survey found variation with depth. Temperature had the
+      stronger association in the upper 200 metres.
+    evidence:
+    - reference: DOI:10.1038/s41467-023-36988-x
+      snippet: 16-fold higher than with depth
+      notes: This comparison concerns rates of change in community averages in the
+        upper water column. It does not establish one depth trend for the entire ocean.
+    predicate_id: biolink:associated_with
   - subject: soil_ph
-    predicate: negatively associated with
-    object: genome_size_trait
-    description: Low-pH soils host communities with larger average genomes.
+    predicate: associated with
+    object: estimated_community_mean_genome_size
+    description: The estimated mean fell from acidic to neutral soils and rose again
+      as soils became more alkaline.
     evidence:
-    - reference: DOI:10.1101/2021.11.17.469016
-      notes: 'Chuckran 2023: negative AGS-pH relationship in soil; strengthened after
-        microbial-DNA correction (R2 0.32->0.57).'
-  - subject: horizontal_gene_transfer
-    predicate: increases
-    object: genome_size_trait
-    description: HGT is a driving force behind genome expansion, adding accessory
-      gene content.
-    evidence:
-    - reference: DOI:10.1038/s41559-024-02357-0
-      notes: 'Dmitrijeva 2024: HGT described as driving force behind genome expansion;
-        ~42.5% of genes affected by HGT per species.'
-    predicate_id: RO:0002213
-  - subject: mobile_genetic_elements
-    predicate: mediates
-    object: horizontal_gene_transfer
-    description: MGEs (plasmids, phages, ICEs, transposons, insertion sequences) carry
-      out HGT.
-    evidence:
-    - reference: DOI:10.1111/1462-2920.16630
-      notes: 'Kogay 2024: MGEs crucial for horizontal gene transfer, including plasmids,
-        ICEs, transposons, IS and phages.'
-  - subject: gene_loss
-    predicate: decreases
-    object: genome_size_trait
-    description: Loss of protein-coding genes reduces genome length.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-50368-z
-      notes: 'Dong 2024: KO-abundance changes track genome size, indicating protein-coding
-        gene loss and genome reduction.'
-    predicate_id: RO:0002212
-  - subject: metabolic_versatility
-    predicate: positively associated with
-    object: genome_size_trait
-    description: Greater metabolic versatility is correlated with larger genomes.
+    - reference: DOI:10.1002/advs.77591
+      snippet: U-shaped relationship between soil pH and AGS
+      notes: The study spans a broad pH range. A trend over acidic soils alone misses
+        the alkaline part of the relationship.
+    predicate_id: biolink:associated_with
+  - subject: estimated_community_mean_genome_size
+    predicate: associated with
+    object: metabolic_versatility
+    description: Across soil communities, larger genomes tended to accompany a broader
+      range of metabolic functions.
     evidence:
     - reference: DOI:10.1038/s41564-023-01465-0
-      notes: 'Piton 2023: soil bacterial trait axis of metabolic versatility strongly
-        positively correlated with genome size (R2=0.64).'
+      snippet: larger genomes and expanded metabolic capacities
+      notes: This is a comparison of genetic potential across terrestrial communities.
+        It does not establish the actual rates of metabolic reactions.
+    predicate_id: biolink:associated_with
+  - subject: genome_size_estimator
+    predicate: associated with
+    object: estimated_community_mean_genome_size
+    description: Different estimates for the same gradient can diverge, especially
+      when reference genomes poorly represent the sampled community.
+    evidence:
+    - reference: DOI:10.1002/advs.77591
+      snippet: estimates of AGS diverge markedly among common methods
+      notes: The authors compared metagenomic estimates with estimates from marker
+        genes.
+    - reference: DOI:10.1002/advs.77591
+      snippet: sparse reference coverage
+      notes: Coverage was particularly relevant in extreme environments.
+    predicate_id: biolink:associated_with
+  - subject: horizontal_gene_transfer
+    predicate: associated with
+    object: genomic_gene_count
+    description: Historical gene exchange contributes to differences in genome content.
+      The effect on the total number of genes depends on subsequent retention, replacement
+      and loss.
+    evidence:
+    - reference: DOI:10.1038/s41559-024-02357-0
+      snippet: most genes transferred are part of the accessory genome
+      notes: The study infers past exchange by comparing gene trees with the species
+        tree. It does not report a net gain in sequence length for every event.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-06-05T00:00:00Z'
   curator: claude
@@ -207,4 +520,13 @@ curation_history:
     canonical example(s): Mycoplasmoides genitalium G37 (NCBITaxon:243273; DOI:10.1126/science.270.5235.397).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-18T20:21:01Z'
+  curator: codex
+  action: DISTINGUISH_DEVELOPMENTAL_DNA_LOSS_FROM_EVOLUTION_AND_COMMUNITY_MEANS
+  changes: Compare the SB210 germline and somatic genome assemblies. Link Pdd1p to
+    removal of internal DNA segments and distinguish the subsequent loss of whole
+    minichromosomes. Add the SS120 chromosome as a bacterial measurement and connect
+    it to gene loss and spacing between genes. Qualify environmental comparisons by
+    the level of aggregation, sampling range and estimation method.
   llm_assisted: true

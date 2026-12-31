@@ -1,9 +1,8 @@
 identifier: METPO:1000446
 label: temperature optimum mid4
-definition: A temperature optimum phenotype with the best-growth ambient temperature
-  between approximately 34 and 40 °C, characteristic of warm-mesophilic physiology
-  (including many mammalian host-associated bacteria).
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature optimum phenotype in which the reported temperature of best
+  growth falls between approximately 34 and 40 °C.
+definition_source: DOI:10.1099/ijs.0.001461-0
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -20,200 +19,68 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: https://w3id.org/metpo/releases/2026-06-12/metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports a 34–40 °C optimum as the warm-mesophile
-    (mammalian-host) setpoint.
+- reference: DOI:10.1099/ijs.0.001461-0
+  snippet: optimal growth at 37 degrees C
+  notes: The reported temperature of best growth lies below the upper growth limit.
+- reference: DOI:10.3389/fmicb.2021.642811
+  snippet: 80% of the maximum growth rate
+  notes: An independent diatom comparison reports a band of near-maximal growth. A
+    band defined by a fraction of the maximum can include temperatures away from the
+    peak.
 canonical_examples:
-- taxon_id: NCBITaxon:83333
-  taxon_label: Escherichia coli K-12
-  reference: DOI:10.1128/AEM.05773-11
-  note: Wild-type E. coli K-12 in the thermal-evolution study had a 37 degrees C growth
-    optimum before the glpF-associated shift, wholly inside the approximately 34-40-degree
-    bin.
+- taxon_id: NCBITaxon:504092
+  taxon_label: Kushneria aurantia
+  reference: DOI:10.1099/ijs.0.001461-0
+  note: Kushneria aurantia A10 grew from 20 to 40 °C. The species description reports
+    optimal growth at 37 °C.
 causal_graphs:
-- graph_id: temperature_optimum_mid4_warm_mesophile
-  title: Temperature-optimum-mid4 warm-mesophile setpoint
+- graph_id: temperature_of_best_growth_in_kushneria_aurantia
+  title: Growth at 40 °C and best growth at 37 °C in Kushneria aurantia
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking warm-mesophile membrane and enzyme adaptation
-    to a temperature optimum between 34 and 40 °C.
+  scope_notes: The class describes the temperature of best growth. It does not classify
+    the upper limit, give a preferred habitat or identify the process that sets the
+    optimum.
+  description: For strain A10 the reported optimum of 37 °C lies inside the growth
+    interval of 20–40 °C. The upper endpoint coincides with a class boundary, but
+    the optimum is three degrees below it.
   nodes:
-  - node_id: temperature_optimum_mid4_trait
+  - node_id: temperature_optimum_mid4
     label: temperature optimum mid4
     node_type: TRAIT
+    description: A temperature optimum phenotype in which the reported temperature
+      of best growth falls between approximately 34 and 40 °C.
     grounding: METPO:1000446
-    description: Temperature optimum approximately 34–40 °C.
   - node_id: temperature_optimum
     label: temperature optimum
     node_type: TRAIT
+    description: The temperature at which growth is best in a comparison.
     grounding: METPO:1000304
-    description: Ambient temperature supporting maximal growth.
-  - node_id: warm_environment
-    label: warm host-associated environment
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Habitat ambient temperature in the 34–40 °C range, typical of many
-      mammalian hosts.
-  - node_id: warm_mesophile_adaptation
-    label: warm-mesophile adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Membrane and enzyme repertoires tuned for warm host-body temperatures.
-  - node_id: temperature_downshift
-    label: temperature downshift
-    node_type: ENVIRONMENTAL_FACTOR
-    description: A decrease in ambient growth temperature.
-  - node_id: unsaturated_fatty_acid_proportion
-    label: unsaturated fatty acid proportion
-    node_type: CHEMICAL
-    description: Proportion of unsaturated fatty acids in membrane phospholipids.
-  - node_id: membrane_fluidity_homeostasis
-    label: membrane fluidity homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of optimal membrane fluidity (homeoviscous adaptation).
-  - node_id: unsaturated_fa_biosynthesis_response
-    label: unsaturated fatty acid biosynthesis response
-    node_type: BIOLOGICAL_PROCESS
-    description: Upregulation of unsaturated fatty acid biosynthesis upon sensed membrane
-      rigidification.
-  - node_id: rna_thermometer
-    label: RNA thermometer hairpin
-    node_type: RNA
-    description: Cis-regulatory mRNA hairpin (e.g. ROSE/FourU) controlling translation
-      by temperature.
-  - node_id: shine_dalgarno_sequence
-    label: Shine-Dalgarno / AUG ribosome binding site
-    node_type: GENETIC_ELEMENT
-    description: Ribosome-binding region of mRNA required for translation initiation.
-  - node_id: temperature_upshift
-    label: temperature upshift / heat shock
-    node_type: ENVIRONMENTAL_FACTOR
-    description: An increase in ambient temperature, including heat shock.
-  - node_id: translation_initiation
-    label: ribosome binding and translation initiation
-    node_type: BIOLOGICAL_PROCESS
-    description: Binding of the ribosome to mRNA and initiation of translation.
-  - node_id: dnak_chaperone
-    label: DnaK chaperone
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Hsp70-family chaperone that binds and sequesters the heat-shock sigma
-      factor RpoH.
-  - node_id: rpoh_sigma_factor
-    label: RpoH (sigma-32) heat-shock sigma factor
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Alternative sigma factor directing the heat-shock response regulon.
-  - node_id: ftsh_protease
-    label: FtsH protease
-    node_type: GENE_OR_PROTEIN
-    description: ATP-dependent membrane protease that controls RpoH protein levels.
-    grounding: InterPro:IPR005936
+  - node_id: growth_temperature_interval
+    label: temperature range
+    node_type: TRAIT
+    description: The interval of temperatures reported to support growth of this isolate.
+    grounding: METPO:1000306
   edges:
-  - subject: warm_environment
-    predicate: engages
-    object: warm_mesophile_adaptation
-    description: Warm host-associated environments engage warm-mesophile adaptation.
+  - subject: growth_temperature_interval
+    predicate: associated with
+    object: temperature_optimum_mid4
+    description: The authors recorded growth at 40 °C even though growth was best
+      at 37 °C.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports homoviscous adaptation at warm-mesophilic temperatures.
-  - subject: warm_mesophile_adaptation
-    predicate: confers
-    object: temperature_optimum_mid4_trait
-    description: Warm-mesophile adaptation yields a 34–40 °C optimum.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports the 34–40 °C optimum as the warm-mesophile outcome.
-    predicate_id: METPO:2007700
-  - subject: temperature_optimum_mid4_trait
+    - reference: DOI:10.1099/ijs.0.001461-0
+      snippet: Growth occurred at temperatures of 20-40 degrees C
+      notes: The species description gives both endpoints and a distinct optimum for
+        A10.
+    predicate_id: biolink:associated_with
+  - subject: temperature_optimum_mid4
     predicate: is a
     object: temperature_optimum
-    description: Temperature optimum mid4 is a quantitative bin of the temperature-optimum
-      phenotype.
+    description: An optimum of 37 °C places A10 in the 34–40 °C class.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 34–40 °C optimum as a value within the temperature-optimum
-        distribution.
+    - reference: DOI:10.1099/ijs.0.001461-0
+      snippet: 37 degrees C
+      notes: This is the value paired with optimal growth in the temperature comparison.
     predicate_id: rdfs:subClassOf
-  - subject: temperature_downshift
-    predicate: increases
-    object: unsaturated_fatty_acid_proportion
-    description: Temperature downshift increases the proportion of unsaturated fatty
-      acids (homeoviscous adaptation).
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: Bacteria perform homeoviscous adaptation by incorporating proportionally
-        more unsaturated fatty acids as growth temperature decreases.
-    predicate_id: RO:0002213
-  - subject: unsaturated_fatty_acid_proportion
-    predicate: maintains
-    object: membrane_fluidity_homeostasis
-    description: Increased unsaturated fatty acids maintain membrane fluidity homeostasis.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: Disrupting bilayer order optimizes cellular processes at the new temperature;
-        membrane fluidity homeostasis.
-  - subject: membrane_fluidity_homeostasis
-    predicate: induces
-    object: unsaturated_fa_biosynthesis_response
-    description: Sensed decreases in membrane fluidity induce the unsaturated fatty
-      acid biosynthesis response.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: Microbes sense decreases in membrane fluidity and initiate responses
-        that upregulate biosynthesis of unsaturated fatty acids.
-  - subject: rna_thermometer
-    predicate: occludes
-    object: shine_dalgarno_sequence
-    description: RNA thermometer hairpins occlude the Shine-Dalgarno/AUG region, repressing
-      translation at low temperature.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: ROSE and FourU RNA thermometers form inhibitory hairpins that cover Shine-Dalgarno/AUG.
-  - subject: temperature_upshift
-    predicate: melts
-    object: rna_thermometer
-    description: Temperature upshift / heat shock melts RNA thermometer structures.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: RNA thermometers are stable at low temperatures but undergo conformational
-        change (melting) at heat shock.
-  - subject: rna_thermometer
-    predicate: enables
-    object: translation_initiation
-    description: Melting of the RNA thermometer exposes the ribosome binding site
-      and enables translation initiation.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: Melting releases translation inhibition, allowing ribosome binding and
-        translation initiation.
-    predicate_id: RO:0002327
-  - subject: dnak_chaperone
-    predicate: negatively regulates
-    object: rpoh_sigma_factor
-    description: DnaK binds and retains RpoH, negatively regulating the heat-shock
-      sigma factor.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: DnaK binds and retains RpoH until heat-denatured proteins displace it.
-    predicate_id: RO:0002212
-  - subject: ftsh_protease
-    predicate: controls abundance of
-    object: rpoh_sigma_factor
-    description: FtsH protease controls RpoH protein levels.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: ATP-dependent proteases FtsH and ClpXP control RpoH protein levels.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.821571+00:00'
   curator: seed_from_metpo
@@ -300,4 +167,11 @@ curation_history:
     canonical example(s): Escherichia coli K-12 (NCBITaxon:83333; DOI:10.1128/AEM.05773-11).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T05:23:09Z'
+  curator: codex
+  action: VERIFY_BEST_GROWTH_BELOW_THE_UPPER_LIMIT_IN_KUSHNERIA_AURANTIA
+  changes: Use the reported optimum of Kushneria aurantia A10 to identify the 34–40
+    °C class and explain why an upper endpoint on the class boundary does not decide
+    the assignment.
   llm_assisted: true

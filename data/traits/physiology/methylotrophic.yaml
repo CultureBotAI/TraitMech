@@ -2,7 +2,7 @@ identifier: METPO:1000651
 label: methylotrophic
 definition: A trophic type in which an organism obtains energy and carbon from reduced
   one-carbon compounds.
-definition_source: DOI:10.3389/fbioe.2021.787791
+definition_source: DOI:10.1007/s00253-014-6240-3
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -19,316 +19,509 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.3389/fbioe.2021.787791
-  snippet: methanol utilization in methylotrophy
-  notes: Review supports methanol oxidation and formaldehyde assimilation as central
-    methylotrophy mechanisms.
+- reference: DOI:10.1007/s00253-014-6240-3
+  snippet: use reduced one-carbon compounds, such as methanol, as a single source
+    of carbon and energy
+  notes: The definition concerns growth supported by reduced single-carbon substrates.
+    Oxidation of a compound without assimilation does not establish that capacity.
+- reference: DOI:10.1371/journal.pone.0013001
+  snippet: methanol as sole carbon source
+  notes: The authors measured enzyme activities in AM1 and compared them with activities
+    during growth on acetate and succinate.
 canonical_examples:
 - taxon_id: NCBITaxon:408
   taxon_label: Methylorubrum extorquens
-  note: Model facultative methylotroph (formerly Methylobacterium extorquens; strain
-    AM1).
-  reference: PMID:12730156
+  note: The literature calls the organism Methylobacterium extorquens. Strain AM1
+    can grow with methanol or with multicarbon substrates.
+  reference: DOI:10.1007/s00253-014-6240-3
 - taxon_id: NCBITaxon:272630
   taxon_label: Methylorubrum extorquens AM1
-  note: Strain-level facultative methylotroph paired to reviewed MxaF, the large catalytic
-    component of its MxaFI methanol dehydrogenase.
-  reference: DOI:10.1016/0378-1119(90)90457-3
+  note: AM1 uses a calcium-dependent methanol dehydrogenase in the absence of lanthanum.
+    Its dependence on the large subunit MxaF changes when lanthanum is available.
+  reference: DOI:10.1128/JB.00937-15
 causal_graphs:
 - graph_id: methylotrophic_methanol_assimilation
-  title: Methanol-based methylotrophy mechanism
-  description: DOI-backed graph for methanol oxidation to formaldehyde and assimilation
-    through native methylotrophy pathways.
+  title: Two routes from methanol to cell material
+  description: In Methylorubrum extorquens AM1, most methanol carbon passes through
+    formate before entering the serine cycle or undergoing further oxidation. Bacillus
+    methanolicus can instead assimilate formaldehyde through the ribulose monophosphate
+    cycle.
   scope_status: MECHANISTIC
-  scope_notes: This graph combines alternative RuMP and serine assimilation branches
-    and several methanol/formaldehyde oxidation enzyme classes. The AM1 MxaF accession
-    anchors only the calcium-dependent MxaFI branch and is one subunit, not the complete
-    heterotetramer.
+  scope_notes: The two routes illustrate methylotrophic growth on methanol. In AM1
+    the need for MxaF depends on metal availability. Measurements on the formate pathway
+    support a predominant route under the conditions tested, with possible minor flux
+    through direct condensation. The Bacillus isotope study also reports a dissimilatory
+    arm of the ribulose monophosphate cycle. Other substrates and routes fall outside
+    these examples.
   nodes:
   - node_id: methylotrophic_trait
     label: methylotrophic
     node_type: TRAIT
+    description: Use of a reduced one-carbon compound to supply both carbon and energy
+      for growth.
     grounding: METPO:1000651
-    description: Trophic type using reduced one-carbon compounds for carbon and energy.
   - node_id: methanol
     label: methanol
     node_type: CHEMICAL
+    description: One example of a reduced single-carbon substrate.
     grounding: CHEBI:17790
-    description: Reduced C1 substrate used by many methylotrophs.
-  - node_id: methanol_dehydrogenase
-    label: methanol dehydrogenase
+  - node_id: mxa_methanol_dehydrogenase
+    label: alcohol dehydrogenase (cytochrome c(L)) activity
     node_type: GENE_OR_PROTEIN
-    description: Primary enzyme oxidizing methanol in methylotrophy.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This umbrella spans unrelated PQQ-dependent and NAD-dependent
-      enzyme families; the graph preserves their alternatives instead of assigning
-      one family term.
-  - node_id: pqq_dependent_mdh
-    label: PQQ-dependent methanol dehydrogenase
-    node_type: GENE_OR_PROTEIN
-    description: Periplasmic methanol dehydrogenase class in Gram-negative methylotrophs.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The node combines MxaFI and XoxF lineages with different subunit
-      and metal requirements, so a single protein-family term would overstate identity.
+    description: The calcium-dependent MxaFI enzyme in AM1 oxidizes methanol and passes
+      electrons to cytochrome cL.
+    protein_examples:
+    - uniprot_id: UniProtKB:P16027
+      protein_label: Methanol dehydrogenase [cytochrome c] subunit 1
+      gene_symbol: moxF
+      taxon_id: NCBITaxon:272630
+      taxon_label: Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805
+        / NCIMB 9133 / AM1)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-17'
+      entry_version: 181
+      sequence_version: 1
+      role: MoxF, also called MxaF, is the large catalytic subunit of MxaFI. The AM1
+        enzyme contains two large and two small chains.
+      evidence:
+      - reference: DOI:10.1016/0378-1119(90)90457-3
+        snippet: moxF, encoding the 66-kDa subunit of the methanol dehydrogenase
+        notes: The gene paper uses moxF. The reviewed entry links this sequence to
+          the name mxaF. MoxJ is a separate protein.
+    grounding: GO:0052933
+  - node_id: pqq
+    label: pyrroloquinoline quinone
+    node_type: CHEMICAL
+    description: The redox cofactor PQQ binds in the large subunit of MxaFI.
+    grounding: CHEBI:18315
+  - node_id: calcium_ion
+    label: calcium(2+)
+    node_type: CHEMICAL
+    description: Metal cofactor of MxaFI in the AM1 example.
+    grounding: CHEBI:29108
   - node_id: periplasmic_space
     label: periplasmic space
     node_type: CELLULAR_LOCALIZATION
-    description: Cellular compartment where PQQ-dependent MDH oxidizes methanol in
-      Gram-negative methylotrophs.
+    description: Site of methanol oxidation by MxaFI in AM1.
     grounding: GO:0042597
   - node_id: formaldehyde
     label: formaldehyde
     node_type: CHEMICAL
+    description: The first oxidation product in both examples. The two organisms process
+      its carbon differently.
     grounding: CHEBI:16842
-    description: Central intermediate produced by methanol oxidation.
-  - node_id: rump_cycle
-    label: ribulose monophosphate cycle
-    node_type: PATHWAY
-    description: Prokaryotic formaldehyde assimilation pathway.
-  - node_id: serine_pathway
-    label: serine pathway
-    node_type: PATHWAY
-    description: Prokaryotic formaldehyde assimilation pathway.
-  - node_id: biomass_precursor
-    label: biomass precursor
-    node_type: BIOLOGICAL_PROCESS
-    description: Assimilated cellular carbon derived from formaldehyde.
-  - node_id: hexulose_phosphate_synthase
-    label: 3-hexulose-6-phosphate synthase (Hps)
-    node_type: GENE_OR_PROTEIN
-    description: Hallmark RuMP-cycle enzyme that condenses formaldehyde for assimilation.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The cited comparative source supports the Hps activity but does
-      not distinguish a single exact family term across all represented methylotrophs.
-  - node_id: serine_glyoxylate_aminotransferase
-    label: serine-glyoxylate aminotransferase (SgaA/SGT)
-    node_type: GENE_OR_PROTEIN
-    description: Conserved serine-cycle enzyme found across methylotroph genomes.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: SgaA/SGT is used here as a comparative functional label across
-      isozymes; the graph source does not justify one exact family grounding.
-  - node_id: hydroxypyruvate_reductase
-    label: hydroxypyruvate reductase (HprA/HPR)
-    node_type: GENE_OR_PROTEIN
-    description: Ubiquitous serine-cycle enzyme reducing hydroxypyruvate.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: HprA/HPR is an activity-level umbrella across homologous reductases;
-      no exact family term was verified for every organism represented by the graph.
-  - node_id: formaldehyde_dehydrogenase
-    label: formaldehyde dehydrogenase (Fld/FDH)
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme oxidizing formaldehyde to formate during dissimilation.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The label spans cofactor-distinct formaldehyde oxidation systems;
-      the cited graph does not select one protein family.
   - node_id: formate
     label: formate
     node_type: CHEMICAL
-    description: C1 intermediate produced by formaldehyde oxidation.
-  - node_id: formate_dehydrogenase
-    label: formate dehydrogenase (Fdh)
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme oxidizing formate to CO2 in the dissimilatory branch.
-    grounding: GO:0009326
+    description: The dominant branch point between carbon assimilation and further
+      oxidation in the AM1 study.
+    grounding: CHEBI:15740
   - node_id: carbon_dioxide
     label: carbon dioxide
     node_type: CHEMICAL
-    description: Terminal product of C1 dissimilatory oxidation.
+    description: Oxidation of formate releases this inorganic carbon product.
     grounding: CHEBI:16526
-  - node_id: mxa_methanol_dehydrogenase
-    label: MxaFI methanol dehydrogenase
+  - node_id: formate_dehydrogenase
+    label: formate dehydrogenase complex
     node_type: GENE_OR_PROTEIN
-    description: Calcium-dependent methanol dehydrogenase of the PQQ alcohol dehydrogenase
-      family.
+    description: Four formate dehydrogenase systems were identified in AM1 across
+      two studies. The graph groups them by their shared reaction.
+    grounding: GO:0009326
+  - node_id: formate_to_methylene_folate
+    label: formate metabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: The assimilatory branch transfers formate carbon to a folate carrier
+      and reduces it to a methylene unit.
+    grounding: GO:0015942
+  - node_id: methylene_folate_carrier
+    label: 5,10-methylenetetrahydrofolate polyglutamate macromolecule
+    node_type: CHEMICAL
+    description: The folate carrier supplies a methylene unit. The AM1 enzyme study
+      supports a native form with a chain of four glutamate residues.
+    grounding: CHEBI:60473
+  - node_id: serine_pathway
+    label: serine cycle
+    node_type: PATHWAY
+    description: In AM1 the cycle assimilates a folate-bound carbon unit and inorganic
+      carbon. Several intermediates supply biosynthesis.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: MxaFI is a multisubunit enzyme assembled from distinct MxaF and
-      MxaI families; no verified complex CURIE was available for the complete node.
-    protein_examples:
-    - uniprot_id: UniProtKB:P16027
-      protein_label: Methanol dehydrogenase [cytochrome c] subunit 1
-      gene_symbol: mxaF
-      taxon_id: NCBITaxon:272630
-      taxon_label: Methylorubrum extorquens AM1
-      entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 180
-      sequence_version: 1
-      role: Large catalytic MxaF component of the AM1 MxaFI methanol dehydrogenase;
-        this accession is not presented as the complete enzyme.
-      evidence:
-      - reference: DOI:10.1016/0378-1119(90)90457-3
-        snippet: AM1 moxF and moxJ genes are involved in methanol oxidation
-        notes: The primary sequence study identifies the AM1 moxF/mxaF gene in methanol
-          oxidation; UniProt verifies reviewed P16027 and the strain taxon.
-  - node_id: pqq
-    label: pyrroloquinoline quinone (PQQ)
+    grounding_notes: The complete serine cycle includes transfer of a one-carbon unit
+      to glycine, carboxylation and regeneration of the acceptor. An individual enzyme
+      activity or serine biosynthesis alone describes only part of this route.
+  - node_id: serine_glyoxylate_aminotransferase
+    label: L-serine:glyoxylate transaminase activity
+    node_type: GENE_OR_PROTEIN
+    description: The AM1 enzyme transfers an amino group from serine to glyoxylate,
+      producing hydroxypyruvate and regenerating glycine.
+    grounding: GO:0050281
+  - node_id: hydroxypyruvate_reductase
+    label: hydroxypyruvate reductase [NAD(P)H] activity
+    node_type: GENE_OR_PROTEIN
+    description: The reductase converts hydroxypyruvate into glycerate in the serine
+      cycle. The graph leaves the preferred reductant unspecified.
+    grounding: GO:0016618
+  - node_id: glyoxylate
+    label: glyoxylate
     node_type: CHEMICAL
-    description: Redox cofactor required by methanol dehydrogenases.
-  - node_id: calcium_ion
-    label: calcium ion (Ca2+)
+    description: The amino group acceptor in the aminotransferase reaction.
+    grounding: CHEBI:36655
+  - node_id: serine_transamination_step
+    label: transamination of serine with glyoxylate
+    node_type: BIOLOGICAL_PROCESS
+    description: Transfer of the amino group regenerates glycine and converts the
+      carbon skeleton of serine to hydroxypyruvate.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This node describes one reaction in the cycle. GO:0050281 identifies
+      the catalytic activity on its own node.
+  - node_id: hydroxypyruvate_intermediate
+    label: 3-hydroxypyruvate
     node_type: CHEMICAL
-    description: Active-site metal cofactor of MxaFI-type methanol dehydrogenase.
+    description: Three-carbon product of the transamination reaction.
+    grounding: CHEBI:17180
+  - node_id: d_glycerate
+    label: D-glycerate
+    node_type: CHEMICAL
+    description: The serine cycle converts glycerate to a phosphorylated intermediate.
+    grounding: CHEBI:16659
+  - node_id: rump_cycle
+    label: ribulose monophosphate cycle
+    node_type: PATHWAY
+    description: In Bacillus methanolicus the assimilatory branch incorporates formaldehyde
+      into a sugar phosphate and regenerates the five-carbon acceptor.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0019647 is obsolete. The broader formaldehyde assimilation
+      term does not distinguish this sugar phosphate route from the serine cycle.
+  - node_id: hexulose_phosphate_synthase
+    label: hexulose-6-phosphate synthase activity
+    node_type: GENE_OR_PROTEIN
+    description: Condensation of formaldehyde with ribulose 5-phosphate produces a
+      six-carbon sugar phosphate.
+    grounding: GO:0043801
+  - node_id: nad_dependent_methanol_dehydrogenase
+    label: methanol dehydrogenase (NAD+) activity
+    node_type: GENE_OR_PROTEIN
+    description: A soluble enzyme in Bacillus methanolicus couples methanol oxidation
+      to reduction of NAD+.
+    grounding: GO:0050093
+  - node_id: glycine
+    label: glycine
+    node_type: CHEMICAL
+    description: The two-carbon acceptor for the folate-bound methylene group.
+    grounding: CHEBI:15428
+  - node_id: serine_formation_from_glycine
+    label: formation of serine from glycine and a folate-bound carbon unit
+    node_type: BIOLOGICAL_PROCESS
+    description: The hydroxymethyltransferase reaction adds a single carbon to the
+      two-carbon acceptor early in the cycle.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is one directional transfer in the serine cycle. GO:0004372
+      denotes the reversible enzyme activity. The reaction here is represented as
+      a process with specific inputs and output.
+  - node_id: l_serine
+    label: L-serine
+    node_type: CHEMICAL
+    description: The three-carbon amino acid formed when glycine accepts the carbon
+      unit.
+    grounding: CHEBI:17115
   edges:
   - subject: methylotrophic_trait
-    predicate: uses substrate
+    predicate: has carbon source
     object: methanol
-    description: Methanol is a representative reduced C1 substrate for methylotrophy.
+    description: Methanol can supply the carbon for methylotrophic growth.
     evidence:
-    - reference: DOI:10.3389/fbioe.2021.787791
-      snippet: methanol utilization in methylotrophy
-      notes: Supports methanol as a methylotrophic substrate; other C1 substrates
-        are not modeled here.
-  - subject: methanol_dehydrogenase
+    - reference: DOI:10.1002/pmic.201300515
+      snippet: grow on methanol as its sole source of carbon and energy
+      notes: The observed Bacillus phenotype illustrates the broader class. Other
+        methylotrophs can use different substrates.
+    predicate_id: METPO:2007806
+  - subject: mxa_methanol_dehydrogenase
     predicate: oxidizes
     object: methanol
-    description: Methanol dehydrogenase catalyzes the first methanol oxidation step.
+    description: In the calcium-dependent route MxaFI oxidizes methanol.
     evidence:
-    - reference: DOI:10.3389/fbioe.2021.787791
-      snippet: Mdh is a primary enzyme
-      notes: Supports methanol dehydrogenase as the primary methanol-utilization enzyme.
+    - reference: DOI:10.1128/JB.00937-15
+      snippet: Strains lacking mxaF were unable to grow
+      notes: The authors tested growth on methanol. This result concerns the comparison
+        without lanthanum. They observed growth without MxaF when lanthanum was present.
     predicate_id: METPO:2007803
-  - subject: methanol
-    predicate: oxidized to
-    object: formaldehyde
-    description: Methanol oxidation produces formaldehyde for assimilation or further
-      oxidation.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2021.787791
-      snippet: converts methanol to formaldehyde
-      notes: Supports methanol-to-formaldehyde conversion.
-    predicate_id: METPO:2007405
-  - subject: pqq_dependent_mdh
-    predicate: located in
-    object: periplasmic_space
-    description: PQQ-dependent MDH oxidizes methanol in the periplasm of Gram-negative
-      methylotrophs.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2021.787791
-      snippet: oxidation of methanol occurs in the periplasmic space
-      notes: Supports periplasmic localization of PQQ-dependent methanol oxidation.
-    predicate_id: biolink:located_in
-  - subject: pqq_dependent_mdh
+  - subject: mxa_methanol_dehydrogenase
     predicate: produces
     object: formaldehyde
-    description: PQQ-dependent methanol dehydrogenase produces formaldehyde from methanol.
+    description: The oxidation produces formaldehyde.
     evidence:
     - reference: DOI:10.3389/fbioe.2021.787791
-      snippet: converts methanol to formaldehyde
-      notes: Source supports formaldehyde as the product of methanol oxidation by
-        methanol dehydrogenases.
-    predicate_id: METPO:2007800
-  - subject: formaldehyde
-    predicate: assimilated by
-    object: rump_cycle
-    description: Formaldehyde can enter the RuMP cycle for growth on methanol.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2021.787791
-      snippet: ribulose monophosphate (RuMP) cycle
-      notes: Supports RuMP as a native formaldehyde assimilation pathway.
-  - subject: formaldehyde
-    predicate: assimilated by
-    object: serine_pathway
-    description: Formaldehyde can enter the serine pathway for growth on methanol.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2021.787791
-      snippet: serine pathway
-      notes: Supports the serine pathway as a native formaldehyde assimilation route.
-  - subject: rump_cycle
-    predicate: has output
-    object: biomass_precursor
-    description: RuMP assimilation incorporates C1 carbon into cellular material.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2021.787791
-      snippet: growth support of microorganisms in methanol
-      notes: Supports assimilation pathways as growth-supporting routes.
-    predicate_id: RO:0002234
-  - subject: hexulose_phosphate_synthase
-    predicate: catalyzes
-    object: rump_cycle
-    description: Hps drives formaldehyde assimilation in the RuMP cycle.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-43610-7
-      notes: The RuMP pathway relies on 3-hexulose 6-phosphate synthase (Hps) and
-        phosphohexose isomerase (Phi) to assimilate formaldehyde.
-    predicate_id: biolink:catalyzes
-  - subject: serine_glyoxylate_aminotransferase
-    predicate: catalyzes
-    object: serine_pathway
-    description: SgaA/SGT is a conserved serine-cycle enzyme.
-    evidence:
-    - reference: DOI:10.1128/msystems.00248-24
-      notes: Serine-glyoxylate transaminase (SGT) occurs in all 75 organisms; strong
-        serine-cycle marker.
-    predicate_id: biolink:catalyzes
-  - subject: hydroxypyruvate_reductase
-    predicate: catalyzes
-    object: serine_pathway
-    description: HprA/HPR is a ubiquitous serine-cycle enzyme.
-    evidence:
-    - reference: DOI:10.1128/msystems.00248-24
-      notes: Hydroxypyruvate reductase (HPR) is ubiquitous (all 75 genomes); strong
-        serine-cycle marker.
-    predicate_id: biolink:catalyzes
-  - subject: formaldehyde_dehydrogenase
-    predicate: oxidizes to
-    object: formate
-    description: Formaldehyde dehydrogenase oxidizes formaldehyde to formate.
-    evidence:
-    - reference: DOI:10.1128/msystems.00248-24
-      notes: FDH converts formaldehyde to formate in the dissimilatory oxidation branch.
-  - subject: formate_dehydrogenase
-    predicate: oxidizes to
-    object: carbon_dioxide
-    description: Formate dehydrogenase oxidizes formate to CO2 completing C1 dissimilation.
-    evidence:
-    - reference: DOI:10.1007/s00284-022-03141-8
-      notes: Oxidation of formaldehyde via H4F/RuMP routes to formate and then to
-        CO2; strong downstream dissimilation edge.
+      snippet: oxidation of methanol to form formaldehyde
+      notes: The review describes transfer of reducing equivalents in the oxidation.
+        The subsequent chemistry differs across organisms.
+    predicate_id: biolink:produces
   - subject: mxa_methanol_dehydrogenase
     predicate: requires cofactor
     object: pqq
-    description: MxaFI methanol dehydrogenase requires the PQQ redox cofactor.
+    description: PQQ acts as the redox cofactor.
     evidence:
-    - reference: DOI:10.1128/msphere.00685-24
-      notes: Mxa-type MDHs belong to the PQQ-dependent alcohol dehydrogenase family.
+    - reference: DOI:10.1107/S0907444904026964
+      snippet: pyrroloquinoline quinone (PQQ) cofactor ring
+      notes: The structure resolves the cofactor in methanol dehydrogenase from Methylobacterium
+        extorquens. The AM1 study identifies the subunit that binds it.
   - subject: mxa_methanol_dehydrogenase
     predicate: requires cofactor
     object: calcium_ion
-    description: MxaFI methanol dehydrogenase requires a calcium ion in its active
-      site.
+    description: Calcium binds in the active site of the large subunit.
     evidence:
-    - reference: DOI:10.1016/b978-0-443-13307-7.00014-1
-      notes: MxaF contains a calcium ion in its active site.
+    - reference: DOI:10.1128/JB.00937-15
+      snippet: Each large subunit (MxaF) contains Ca and PQQ
+      notes: The authors distinguish this enzyme from lanthanide-dependent alternatives.
+        The metal requirement applies to MxaFI.
   - subject: mxa_methanol_dehydrogenase
-    predicate: example of
-    object: pqq_dependent_mdh
-    description: The calcium-dependent Mxa enzyme is a PQQ-dependent alcohol dehydrogenase
-      used for methanol oxidation.
+    predicate: located in
+    object: periplasmic_space
+    description: In AM1 the assembled enzyme acts in the periplasm.
     evidence:
-    - reference: DOI:10.1128/msphere.00685-24
-      snippet: Xox- and Mxa-type MDHs belong to the diverse group of pyrroloquinoline
-        quinone (PQQ)-dependent alcohol dehydrogenases
-      notes: Verified against the open mSphere primary article.
-    predicate_id: rdfs:subClassOf
+    - reference: DOI:10.1128/JB.00937-15
+      snippet: formaldehyde in the periplasmic space
+      notes: This localization applies to the quinoprotein. The Bacillus enzyme is
+        a different class.
+    predicate_id: biolink:located_in
   - subject: formaldehyde
-    predicate: oxidized by
-    object: formaldehyde_dehydrogenase
-    description: Formaldehyde dehydrogenase oxidizes formaldehyde to formate in the
-      dissimilatory branch.
+    predicate: oxidized to
+    object: formate
+    description: In AM1 a series of carrier-dependent reactions oxidizes the one-carbon
+      unit to formate.
     evidence:
-    - reference: DOI:10.3109/10409238.2012.697865
-      snippet: formaldehyde is then oxidized to formate
-      notes: Verified against the public full text.
-  - subject: formate
-    predicate: oxidized by
-    object: formate_dehydrogenase
-    description: Formate dehydrogenase continues C1 dissimilation by oxidizing formate
-      to carbon dioxide.
+    - reference: DOI:10.1128/JB.00228-08
+      snippet: formaldehyde to formate via methylene tetrahydromethanopterin-dependent
+        enzymes
+      notes: The graph summarizes several steps. The data favor high flux through
+        this route and allow a minor direct condensation route.
+    predicate_id: METPO:2007405
+  - subject: formate_dehydrogenase
+    predicate: oxidizes
+    object: formate
+    description: Formate dehydrogenase complexes oxidize part of the formate supply.
     evidence:
-    - reference: DOI:10.3109/10409238.2012.697865
-      snippet: formate and carbon dioxide by formaldehyde and formate dehydrogenases,
-        respectively
-      notes: Verified against the public full text.
+    - reference: DOI:10.1128/JB.186.1.22-28.2004
+      snippet: three different formate dehydrogenase systems
+      notes: Cells lacking the three systems tested lost the ability to grow on formate
+        but could still grow on methanol.
+    - reference: DOI:10.1128/JB.01229-07
+      snippet: an important role of FDH4 in methanol metabolism
+      notes: The later study found a fourth system. Loss of its activity impaired
+        methanol growth and increased extracellular formate.
+    predicate_id: METPO:2007803
+  - subject: formate_dehydrogenase
+    predicate: produces
+    object: carbon_dioxide
+    description: Oxidation of formate yields carbon dioxide and reducing equivalents.
+    evidence:
+    - reference: DOI:10.1128/JB.00228-08
+      snippet: dissimilation to CO2
+      notes: This is the energy-yielding branch. The other branch conserves the one-carbon
+        unit for assimilation.
+    - reference: DOI:10.1128/JB.01229-07
+      snippet: production of labeled CO2 in the mutant
+      notes: Carbon from labeled formate still reached carbon dioxide after loss of
+        the three previously recognized systems. The follow-up study identified a
+        fourth enzyme.
+    predicate_id: biolink:produces
+  - subject: formate_to_methylene_folate
+    predicate: has input
+    object: formate
+    description: A folate-dependent pathway accepts formate carbon.
+    evidence:
+    - reference: DOI:10.1128/JB.00228-08
+      snippet: conversion of formate to methylene H4F
+      notes: The authors measured little assimilation in the absence of this route.
+        Formate is incorporated first and the bound one-carbon unit is reduced in
+        subsequent reactions.
+    predicate_id: RO:0002233
+  - subject: formate_to_methylene_folate
+    predicate: has output
+    object: methylene_folate_carrier
+    description: The assimilatory route supplies the methylene derivative of the folate
+      carrier.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0013001
+      snippet: reduced via several enzymatic reactions to methylene-tetrahydrofolate
+      notes: The authors trace the sequence through formylated folate and discuss
+        the native polyglutamylated carrier separately.
+    predicate_id: RO:0002234
+  - subject: methylene_folate_carrier
+    predicate: participates in
+    object: serine_formation_from_glycine
+    description: A folate derivative donates its methylene group for serine formation.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0013001
+      snippet: tetrahydropteroyltetraglutamate acts as the native cofactor
+      notes: Cofactor analysis and assays support a polyglutamylated carrier in AM1.
+        The number of glutamate residues can differ in other organisms.
+    predicate_id: biolink:participates_in
+  - subject: glycine
+    predicate: participates in
+    object: serine_formation_from_glycine
+    description: Glycine accepts the one-carbon unit.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0013001
+      snippet: condenses with glycine
+      notes: The two-carbon acceptor and the methylene unit form a three-carbon product.
+    predicate_id: biolink:participates_in
+  - subject: serine_formation_from_glycine
+    predicate: has output
+    object: l_serine
+    description: The product is serine.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0013001
+      snippet: to form serine
+      notes: The pathway description identifies the entering one-carbon unit and the
+        acceptor in the same sentence.
+    predicate_id: RO:0002234
+  - subject: serine_formation_from_glycine
+    predicate: part of
+    object: serine_pathway
+    description: This reaction brings a methanol-derived carbon into the serine cycle.
+    evidence:
+    - reference: DOI:10.1128/JB.00228-08
+      snippet: entry point of reduced one-carbon
+      notes: The authors identify methylene tetrahydrofolate as the entry intermediate.
+    predicate_id: biolink:part_of
+  - subject: serine_glyoxylate_aminotransferase
+    predicate: participates in
+    object: serine_pathway
+    description: The aminotransferase helps regenerate the glycine acceptor.
+    evidence:
+    - reference: DOI:10.1128/jb.176.7.1957-1968.1994
+      snippet: serine cycle enzyme, serine glyoxylate aminotransferase
+      notes: The authors report loss of growth on one-carbon compounds in cells lacking
+        functional sgaA. AM1 extracts also showed this enzyme activity.
+    predicate_id: biolink:participates_in
+  - subject: serine_glyoxylate_aminotransferase
+    predicate: enables
+    object: serine_transamination_step
+    description: The aminotransferase catalyzes the exchange of an amino group between
+      two carbon skeletons.
+    evidence:
+    - reference: DOI:10.1128/msystems.00248-24
+      snippet: serine-glyoxylate transaminase
+      notes: The reaction account identifies EC 2.6.1.45. The separate AM1 studies
+        support the gene assignment and activity.
+    predicate_id: RO:0002327
+  - subject: serine_transamination_step
+    predicate: has input
+    object: l_serine
+    description: Serine donates the amino group.
+    evidence:
+    - reference: DOI:10.1128/msystems.00248-24
+      snippet: L-serine undergoes transamination
+      notes: This describes the next reaction after the formation of serine.
+    predicate_id: RO:0002233
+  - subject: serine_transamination_step
+    predicate: has input
+    object: glyoxylate
+    description: Glyoxylate accepts the amino group.
+    evidence:
+    - reference: DOI:10.1128/msystems.00248-24
+      snippet: transamination with glyoxylate
+      notes: The acceptor is regenerated later in the pathway and can be replenished
+        from other carbon intermediates.
+    predicate_id: RO:0002233
+  - subject: serine_transamination_step
+    predicate: has output
+    object: glycine
+    description: The resulting glycine can accept a new one-carbon unit.
+    evidence:
+    - reference: DOI:10.1128/msystems.00248-24
+      snippet: glycine generated can be recycled
+      notes: This returns an acceptor to the first transfer. The graph does not represent
+        a fresh input of glycine for every turn.
+    predicate_id: RO:0002234
+  - subject: serine_transamination_step
+    predicate: has output
+    object: hydroxypyruvate_intermediate
+    description: The three-carbon product is hydroxypyruvate.
+    evidence:
+    - reference: DOI:10.1128/msystems.00248-24
+      snippet: production of 3-hydroxypyruvate
+      notes: The other product is glycine.
+    predicate_id: RO:0002234
+  - subject: hydroxypyruvate_reductase
+    predicate: participates in
+    object: serine_pathway
+    description: Hydroxypyruvate reductase acts downstream of the aminotransferase.
+    evidence:
+    - reference: DOI:10.1128/jb.176.7.1957-1968.1994
+      snippet: serine cycle enzyme hydroxypyruvate reductase
+      notes: The gene study identifies hprA. The enzyme study also reports activity
+        in AM1 extracts. Neither enzyme catalyzes the cycle as a whole.
+    predicate_id: biolink:participates_in
+  - subject: hydroxypyruvate_intermediate
+    predicate: participates in
+    object: serine_pathway
+    description: The cycle reduces the three-carbon intermediate to glycerate.
+    evidence:
+    - reference: DOI:10.1128/msystems.00248-24
+      snippet: hydroxypyruvate is reduced
+      notes: The reductase uses reducing equivalents. Later steps phosphorylate glycerate.
+    predicate_id: biolink:participates_in
+  - subject: hydroxypyruvate_reductase
+    predicate: produces
+    object: d_glycerate
+    description: The reductase supplies D-glycerate for the following phosphorylation
+      step.
+    evidence:
+    - reference: DOI:10.1128/msystems.00248-24
+      snippet: to D-glycerate by the enzyme
+      notes: The pathway account assigns the reduction to hydroxypyruvate reductase.
+    predicate_id: biolink:produces
+  - subject: serine_pathway
+    predicate: contributes to
+    object: methylotrophic_trait
+    description: Intermediates of the cycle supply carbon for growth in AM1.
+    evidence:
+    - reference: DOI:10.1128/JB.00228-08
+      snippet: C1 units into biomass
+      notes: The authors distinguish incorporation through the serine cycle from oxidation
+        to carbon dioxide.
+    predicate_id: RO:0002326
+  - subject: nad_dependent_methanol_dehydrogenase
+    predicate: oxidizes
+    object: methanol
+    description: A different dehydrogenase initiates methanol oxidation in Bacillus
+      methanolicus.
+    evidence:
+    - reference: DOI:10.1002/pmic.201300515
+      snippet: soluble NAD(+) -dependent methanol dehydrogenase
+      notes: This enzyme uses a different electron acceptor from the periplasmic enzyme
+        of AM1.
+    predicate_id: METPO:2007803
+  - subject: nad_dependent_methanol_dehydrogenase
+    predicate: produces
+    object: formaldehyde
+    description: The soluble enzyme also yields formaldehyde from methanol.
+    evidence:
+    - reference: DOI:10.3389/fbioe.2021.787791
+      snippet: that converts methanol to formaldehyde
+      notes: The review describes the NAD-dependent class in the Bacillus example.
+    predicate_id: biolink:produces
+  - subject: formaldehyde
+    predicate: participates in
+    object: rump_cycle
+    description: Bacillus methanolicus can assimilate formaldehyde using a sugar phosphate
+      acceptor.
+    evidence:
+    - reference: DOI:10.1111/mmi.13200
+      snippet: assimilatory and dissimilatory ribulose monophosphate
+      notes: Isotope labeling supports both functions in strain MGA3. The path shown
+        here follows the assimilatory arm.
+    predicate_id: biolink:participates_in
+  - subject: hexulose_phosphate_synthase
+    predicate: participates in
+    object: rump_cycle
+    description: The synthase catalyzes the condensation step in this cycle.
+    evidence:
+    - reference: DOI:10.3389/fbioe.2021.787791
+      snippet: RuMP cycle of hexulose-6-phosphate synthases
+      notes: An isomerase acts on the product. The synthase is responsible for one
+        reaction in the cycle.
+    predicate_id: biolink:participates_in
 curation_history:
 - timestamp: '2026-08-25T00:00:00-07:00'
   curator: codex
@@ -464,4 +657,12 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P16027 (179 -> 180 on mxa_methanol_dehydrogenase).'
+  llm_assisted: true
+- timestamp: '2026-12-17T23:25:02Z'
+  curator: codex
+  action: TRACE_CARBON_FROM_METHANOL_THROUGH_FORMATE_OR_SUGAR_PHOSPHATES
+  changes: Resolve the large chain of MxaFI and its metal dependence. Show where formate
+    carbon reaches a folate carrier and where it can be lost as carbon dioxide. Follow
+    serine formation and glycine regeneration. Contrast these steps with the soluble
+    enzyme and sugar phosphate pathway in Bacillus.
   llm_assisted: true

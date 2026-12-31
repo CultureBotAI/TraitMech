@@ -29,65 +29,213 @@ canonical_examples:
   note: Long-standing model for crystalline bacterial surface-layer (S-layer) structure
     and assembly.
   reference: DOI:10.1111/1574-6976.12063
+- taxon_id: NCBITaxon:190650
+  taxon_label: Caulobacter vibrioides CB15
+  reference: DOI:10.1038/nmicrobiol.2017.59
+  note: Native CB15 cells have an imaged RsaA surface layer. Purified CB15N/NA1000
+    and YB2811 stalk preparations are related experimental contexts, not independently
+    sequenced by this example. The represented attachment mechanism is additionally
+    supported by von Kügelgen2020.
 causal_graphs:
-- graph_id: s_layer_2d_protein_array
-  title: S-layer crystalline (glyco)protein surface array
-  description: Evidence-backed causal sketch linking self-assembly of (glyco)protein
-    subunits into a regular 2D array to the S-layer surface coating.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: s_layer_rsaa_assembly_and_attachment
+  title: RsaA lattice assembly and calcium-dependent O-antigen attachment
+  description: A representative bacterial mechanism separates whole protein identity,
+    calcium, polysaccharide association, lattice organization and the attached physical
+    layer.
+  scope_status: MECHANISTIC
+  scope_notes: The evidence represents Caulobacter CB15/CB15N and specified derivative
+    preparations. N-terminal attachment and C-terminal lattice formation are RsaA
+    roles, not universal S-layer domain positions. Purified complexes, calcium perturbations,
+    reconstituted sheets and native-cell structures have distinct inference limits.
+    The 2020 high-resolution native average reuses the 2017 stalk tomograms and is
+    not an independent imaging cohort. LPS-guided movement, steric prevention of premature
+    assembly, gap filling, exact sugar-chain length and individual calcium-site necessity
+    are not encoded as established causal steps. Other bacterial and archaeal S-layer
+    architectures require separate mechanisms.
   nodes:
-  - node_id: s_layer_trait
+  - node_id: slayer_rsaa
+    label: RsaA S-layer protein
+    node_type: GENE_OR_PROTEIN
+    description: The native structural protein represented by Caulobacter RsaA; its
+      N-terminal attachment region and C-terminal lattice-forming region have distinct
+      roles.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Native P35828 cross-references and InterPro definitions were
+      inspected. IPR001343 is an RTX calcium-binding repeat, IPR011049 a C-terminal
+      structural superfamily and PF19198 the RsaA N-terminal domain; none exactly
+      identifies the represented whole protein. The organism-specific accession remains
+      an example.
+    protein_examples:
+    - uniprot_id: UniProtKB:P35828
+      protein_label: S-layer protein
+      gene_symbol: rsaA
+      taxon_id: NCBITaxon:190650
+      taxon_label: Caulobacter vibrioides CB15
+      entry_status: REVIEWED
+      entry_version: 146
+      sequence_version: 4
+      retrieved_on: '2026-12-10'
+      proteome_id: UP000001816
+      role: Native CB15 sequence reference. CB15N/NA1000 purified protein and YB2811
+        stalk preparations have distinct experimental contexts; this accession does
+        not independently sequence those stocks, TEV-site constructs or cleavage products.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/P35828.json
+        snippet: S-layer protein
+        notes: Primary accession, reviewed status, gene CC_1007, native taxon, entry146/sequence4
+          and reference proteome UP000001816 verified in native responses.
+      - reference: DOI:10.1038/nmicrobiol.2017.59
+        snippet: RsaA protein
+        notes: Native CB15/CB15N protein and stalk preparations support the represented
+          RsaA identity. Whole-protein identity does not transfer experimental properties
+          to every S-layer protein.
+  - node_id: slayer_calcium
+    label: calcium(2+)
+    node_type: CHEMICAL
+    description: The divalent calcium ion supplied or removed in the represented reconstitution
+      and binding experiments.
+    grounding: CHEBI:29108
+  - node_id: slayer_o_antigen
+    label: O-polysaccharide
+    node_type: CHEMICAL
+    description: The repetitive O-antigen portion of lipopolysaccharide. The mechanism
+      evidence concerns the represented Caulobacter polymer; purified material includes
+      partial hydrolysis products.
+    grounding: CHEBI:64637
+  - node_id: slayer_lps_association
+    label: RsaA association with LPS O-antigen
+    node_type: BIOLOGICAL_PROCESS
+    description: Calcium-dependent association mediated by the RsaA N-terminal region.
+      Purified oligomeric complexes and cell-surface binding are distinct observations.
+  - node_id: slayer_organization
+    label: S-layer organization
+    node_type: BIOLOGICAL_PROCESS
+    description: The assembly phase represented here is lateral organization of RsaA
+      into a two-dimensional lattice. This graph does not describe all processes included
+      in the broader organization class.
+    grounding: GO:0045232
+  - node_id: slayer_attached_lattice
+    label: S-layer
+    node_type: CELLULAR_LOCALIZATION
+    description: The physical crystalline protein layer attached to the cell surface,
+      represented here by the native Caulobacter RsaA array. It is distinct from soluble
+      oligomers and irregular reconstituted sheets.
+    grounding: GO:0030115
+  - node_id: slayer_trait
     label: S-layer
     node_type: TRAIT
+    description: The microbial morphology trait realized by an attached crystalline
+      surface layer.
     grounding: traitmech:000064
-    description: Crystalline 2D (glyco)protein array coating the cell surface.
-  - node_id: s_layer_subunits
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: S-layer (glyco)protein subunits
-    node_type: GENE_OR_PROTEIN
-    description: Self-assembling proteinaceous building blocks of the S-layer.
-  - node_id: s_layer_assembly
-    label: S-layer assembly
-    node_type: BIOLOGICAL_PROCESS
-    description: Self-assembly of S-layer subunits into a regularly spaced 2D array.
-  - node_id: s_layer_2d_lattice
-    label: 2D paracrystalline S-layer lattice
-    node_type: CELLULAR_LOCALIZATION
-    description: Regularly spaced two-dimensional paracrystalline lattice formed by
-      self-assembled S-layer proteins coating the cell surface.
   edges:
-  - subject: s_layer_subunits
+  - subject: slayer_rsaa
     predicate: enables
-    object: s_layer_assembly
-    description: Self-assembling (glyco)protein subunits build the S-layer array.
-    evidence:
-    - reference: DOI:10.1038/nrmicro3213
-      notes: Fagan & Fairweather describe self-assembled (glyco)protein arrays forming
-        the S-layer.
     predicate_id: RO:0002327
-  - subject: s_layer_assembly
+    object: slayer_lps_association
+    description: The RsaA N-terminal region mediates association with the O-antigen.
+    evidence:
+    - reference: DOI:10.1016/j.cell.2019.12.006
+      snippet: RsaANTD:PS complex
+      notes: Purified engineered N-terminal fragments bound polysaccharide; exogenous
+        fragments also decorated cells lacking rsaA. The construct contains residues
+        2–250 plus TEV-site residues, not an independently demonstrated native cleavage
+        product.
+  - subject: slayer_lps_association
+    predicate: has input
+    predicate_id: RO:0002233
+    object: slayer_o_antigen
+    description: O-antigen is the binding partner in the association event; it is
+      not chemically consumed.
+    evidence:
+    - reference: DOI:10.1016/j.cell.2019.12.006
+      snippet: bound to the O-antigen
+      notes: Cryo-EM resolves a bound polysaccharide chain. Native MS used a heterogeneous,
+        partially hydrolyzed LPS preparation; predominant in-vitro stoichiometry is
+        not the stoichiometry of the native surface lattice.
+  - subject: slayer_calcium
+    predicate: promotes
+    predicate_id: biolink:affects_likelihood_of
+    object: slayer_lps_association
+    description: Calcium supports the represented protein–polysaccharide association
+      under the tested conditions.
+    evidence:
+    - reference: DOI:10.1016/j.cell.2019.12.006
+      snippet: Complex dissociation was reversible
+      notes: Desalting disrupted complexes; calcium re-addition restored oligomers
+        and repeat removal disrupted them again. EGTA also prevented decoration when
+        fragments were added to cells. These comparisons do not establish a universal
+        calcium threshold or every individual site as necessary.
+  - subject: slayer_rsaa
+    predicate: enables
+    predicate_id: RO:0002327
+    object: slayer_organization
+    description: RsaA subunits assemble laterally into the represented surface-layer
+      lattice.
+    evidence:
+    - reference: DOI:10.1038/nmicrobiol.2017.59
+      snippet: polymerization function
+      notes: Purified CB15N/NA1000 RsaA reconstituted sheets. The C-terminal crystal
+        lattice agrees with the native stalk array; contacts and domain orientation
+        are structural observations, not a time-resolved assembly sequence.
+  - subject: slayer_calcium
+    predicate: promotes
+    predicate_id: biolink:affects_likelihood_of
+    object: slayer_organization
+    description: Calcium supports lattice assembly in the tested RsaA reconstitution.
+    evidence:
+    - reference: DOI:10.1038/nmicrobiol.2017.59
+      snippet: no sheet formation
+      notes: Sheets formed with calcium or strontium; neither sheets nor crystals
+        were observed without a divalent alkaline-earth ion. This result is specific
+        to the tested preparations and does not imply that every bacterial or archaeal
+        S-layer requires calcium.
+  - subject: slayer_organization
+    predicate: has output
+    predicate_id: RO:0002234
+    object: slayer_attached_lattice
+    description: Assembly contributes the ordered protein array of the surface layer;
+      attachment is a separate requirement.
+    evidence:
+    - reference: DOI:10.1038/nmicrobiol.2017.59
+      snippet: hexagonal lattice
+      notes: Reconstituted sheets show short-range order and flexibility. Structural
+        agreement with the native cell-stalk array supports the represented organization,
+        without equating a free sheet with a fully attached native layer.
+  - subject: slayer_lps_association
+    predicate: supports surface attachment of
+    predicate_id: biolink:affects
+    object: slayer_attached_lattice
+    description: O-antigen association anchors the represented RsaA layer at the cell
+      surface.
+    evidence:
+    - reference: DOI:10.1016/j.cell.2019.12.006
+      snippet: cellular LPS
+      notes: Native cryotomography localizes the binding domain beneath the outer
+        lattice. Fragment addition gives three proximal density layers; full-length
+        addition produces only a partial outer layer and irregular spirals, not full
+        restoration of the native array.
+  - subject: slayer_rsaa
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: slayer_attached_lattice
+    description: RsaA supplies the structural subunits of the represented surface
+      array.
+    evidence:
+    - reference: DOI:10.1038/nmicrobiol.2017.59
+      snippet: sole component
+      notes: Purification and structural fitting identify RsaA in the native Caulobacter
+        layer. This compositional statement does not impose a single-protein architecture
+        on every S-layer.
+  - subject: slayer_attached_lattice
     predicate: confers
-    object: s_layer_trait
-    description: Completed 2D assembly realizes the S-layer surface coating.
-    evidence:
-    - reference: DOI:10.1038/s41579-025-01258-8
-      notes: Review of assembly, architecture, and functional roles of microbial surface
-        layers.
     predicate_id: METPO:2007700
-  - subject: s_layer_subunits
-    predicate: self-assembles into
-    object: s_layer_2d_lattice
-    description: S-layer proteins self-assemble into a 2D paracrystalline lattice;
-      N-terminal regions mediate self-assembly into the layer.
+    object: slayer_trait
+    description: The attached crystalline layer realizes this morphology trait.
     evidence:
-    - reference: DOI:10.1073/pnas.2401686121
-      notes: S-layers are self-assembling, crystalline surface proteins; the N-terminal
-        region mediates self-assembly into the layer (curation-safe at class level).
+    - reference: DOI:10.1016/j.cell.2019.12.006
+      snippet: An assembled S-layer
+      notes: This is an explicit physical-structure-to-trait interpretation of native-cell
+        imaging. No permeability, protection, fitness or host-response effect is inferred.
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -132,3 +280,42 @@ curation_history:
     to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-011
     in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-10T17:53:07Z'
+  curator: codex
+  action: REBUILD_RSAA_S_LAYER_MECHANISM
+  changes: Replaced the generic S-layer sketch with a primary-supported representative
+    RsaA assembly and O-antigen attachment graph (7 nodes, 9 edges). Separated whole
+    protein, calcium, polysaccharide, association, organization, attached physical
+    layer and trait; added native P35828 and CB15 examples with strain/construct limits.
+    Removed the class-wide N-terminal self-assembly generalization, retained domain-versus-whole-protein
+    grounding distinctions and an explicit gap for other bacterial and archaeal architectures.
+    Distinguished measured binding and partial reconstitution from full native layer
+    restoration and proposed dynamic models. Preserved definition, hierarchy, mapping
+    status, legacy canonical example and record-level evidence outside this review.
+  llm_assisted: true
+discussions:
+- discussion_id: s-layer-taxonomic-assembly-and-attachment-diversity
+  prompt: Add separately supported S-layer assembly and anchoring mechanisms beyond
+    the representative RsaA branch.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#s_layer_rsaa_assembly_and_attachment
+  rationale: Sagmeister2024 distinguishes Lactobacillus SlpA N-terminal assembly regions
+    from C-terminal teichoic-acid-binding domains, while related lineages may reverse
+    that arrangement. Its detailed lattice is a model combining crystal contacts,
+    predictions and earlier experimental data. Recombinant-domain binding to commercial
+    B. subtilis LTA and synthetic glycerol-phosphate fragments does not alone resolve
+    the native anchoring polymer or establish complete cell-surface assembly. The
+    earlier Smit2001 full-text acquisition attempts did not yield an inspected original
+    in this review. Preserve bacterial and archaeal diversity; do not generalize the
+    former class-wide N-terminal assembly assertion. The legacy Geobacillus canonical
+    example and unchanged definition sources remain outside this graph-focused review.
+  evidence:
+  - reference: DOI:10.1073/pnas.2401686121
+    snippet: proposed self-assembly model
+    notes: Main experimental text and Figures2/4/6/7 were inspected. Whole-layer predictions,
+      measured fragment binding and native-cell attachment are different evidence
+      levels.

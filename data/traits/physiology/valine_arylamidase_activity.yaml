@@ -10,21 +10,36 @@ parent_traits:
 - METPO:1000059
 evidence:
 - reference: DOI:10.3389/fmicb.2022.1034816
-  snippet: Positive alkaline phosphatase, cystine arylamidase, esterase(C4), esterase
-    lipase(C8), leucine arylamidase, naphthol-AS-B1-phosphohydrolase, valine arylamidase
-  notes: Jiang et al. treated valine arylamidase as an assayed enzyme-activity phenotype
-    in the Geminicoccus harenae type species description.
+  snippet: valine arylamidase
+  notes: Native Table 1 and the G. harenae description support API ZYM positivity
+    in CPCC 101083. The selected strain assay does not identify a causal protein,
+    allele, secretion mechanism or explicit substrate/product structures.
 - reference: DOI:10.1099/ijsem.0.002327
-  snippet: enzyme detection with an API zym kit was positive for alkaline phosphatase,
-    esterase, leucine arylamidase, valine arylamidase, acid phosphatase
-  notes: Jung et al. detected valine arylamidase in Lactobacillus allii strain WiKim39
-    with the API ZYM enzyme activity panel.
+  snippet: valine arylamidase
+  notes: Native API ZYM methods and Table 1 caption support WiKim39 positivity. This
+    is diagnostic phenotype evidence, not identification of an M42 enzyme or equivalence
+    to the purified-enzyme Val-pNA assay.
+- reference: DOI:10.3389/fmicb.2023.1285950
+  snippet: The type strain CPCC 101083 T (=NBRC 113514 T =KCTC 62854 T )
+  notes: The complete native corrigendum corrects the G. harenae type-strain alias
+    and retains valine-arylamidase positivity. The original 2022 protologue incorrectly
+    used KCTC 62853.
 canonical_examples:
 - taxon_id: NCBITaxon:2498453
   taxon_label: Geminicoccus harenae
-  note: Jiang et al. reported Geminicoccus harenae as positive for valine arylamidase
-    in the API ZYM enzyme activity panel.
-  reference: DOI:10.3389/fmicb.2022.1034816
+  note: CPCC 101083 (= NBRC 113514 = KCTC 62854) is positive for valine arylamidase
+    in API ZYM. The native corrigendum and current taxonomy registry agree on the
+    corrected KCTC alias. No M42 allele or causal enzyme is assigned from the reported
+    genome accessions.
+  reference: DOI:10.3389/fmicb.2023.1285950
+- taxon_id: NCBITaxon:243274
+  taxon_label: Thermotoga maritima (strain ATCC 43589 / DSM 3109 / JCM 10099 / NBRC
+    100826 / MSB8)
+  reference: DOI:10.1371/journal.pone.0050639
+  note: The matched TM_1050/TmPep1050 reference is Q9X0E0 from MSB8. The primary study
+    tested purified recombinant protein expressed in E. coli and reports measurable
+    L-Val-pNA hydrolysis. This is a biochemical example, not a native-strain API ZYM
+    result, valine preference or demonstrated natural-substrate growth phenotype.
 discussions:
 - discussion_id: valine-arylamidase-activity-xref-gap
   prompt: Resolve an exact external ontology class for valine arylamidase activity
@@ -40,22 +55,28 @@ discussions:
   prompt: Add primary microbial literature evidence for valyl aminopeptidase/arylamidase
     catalysis and substrate cleavage before constructing causal_graphs.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries two API ZYM diagnostic survey snippets (DOI:10.3389/fmicb.2022.1034816,
-    DOI:10.1099/ijsem.0.002327) without verbatim catalytic reaction quotes.
+  - causal_graphs#valine_arylamidase_m42_hydrolysis
+  rationale: A directly characterized bacterial M42 enzyme supports a representative
+    valyl-arylamide reaction, with an exact native substrate model and a versioned
+    protein/proteome reference. This resolves the representative-mechanism gap without
+    identifying the enzyme responsible for diagnostic positivity in G. harenae or
+    WiKim39.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.3389/fmicb.2022.1034816
-    supports: PARTIAL
-    snippet: Positive alkaline phosphatase, cystine arylamidase, esterase(C4), esterase
-      lipase(C8), leucine arylamidase, naphthol-AS-B1-phosphohydrolase, valine arylamidase
-    explanation: Existing record-level evidence supports the trait definition and
-      diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
-      quotes and strain-matched UniProtKB protein accessions needed for a connected
-      causal graph.
+  - reference: DOI:10.1371/journal.pone.0050639
+    supports: SUPPORT
+    snippet: L-Val-pNA 14.3±1.8
+    explanation: Table 2 reports nonzero valyl-arylamide hydrolysis by purified recombinant
+      TmPep1050. The primary native XML and rendered PDF table agree; cellular assay
+      attribution and natural physiology remain outside this claim.
+  resolved_date: '2026-12-13'
+  resolution_note: Added seven nodes and six source-backed edges with a verified unreviewed
+    protein/proteome example. Corrected the canonical strain alias using the published
+    corrigendum. Retained identifier, definition, parent, PROPOSED status and the
+    organism-level xref gap.
 curation_history:
 - timestamp: '2026-09-11T17:00:22Z'
   curator: codex
@@ -70,3 +91,186 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (valine-arylamidase-activity-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-13T09:16:17Z'
+  curator: codex
+  action: CURATE_VALINE_ARYLAMIDASE_M42_HYDROLYSIS
+  changes: Add a representative bacterial M42 graph with seven nodes and six evidence-backed
+    edges. Separate the Peptidase M42 family, broad aminopeptidase function and cellular
+    valine-arylamidase phenotype. Represent neutral L-valyl-p-nitroanilide and inferred
+    water input yielding free valine and measured 4-nitroaniline. Keep explicit product
+    structures and protonation distinct from reporter measurement. Link purified recombinant
+    TmPep1050 to Q9X0E0 entry 132/sequence 1 through TM_1050 and 3ISX; verify taxon
+    243274 and proteome UP000008183. Retain the unreviewed Endoglucanase submission-name
+    discrepancy and absence of the 2012 biochemical citation in the current entry.
+    The original primary XML and publisher PDF Table 2 support measurable Val-pNA
+    activity; no Val-specific kinetics, native diagnostic phenotype, secretion, obligatory
+    oligomer state, proteasome pathway or growth benefit is inferred. Correct the
+    G. harenae KCTC alias to 62854 using the published corrigendum and native taxonomy.
+    Sixteen selected native objects and eleven exact evidence occurrences verify locally;
+    thirteen newly registered sources and three reverified reuses remain pending Drive
+    publication. Preserve definition, identifier, parent, PROPOSED disposition and
+    organism-level ontology gap. No paid research, independent sign-off or status
+    promotion.
+  llm_assisted: true
+causal_graphs:
+- graph_id: valine_arylamidase_m42_hydrolysis
+  title: Representative bacterial M42 valyl-arylamide hydrolysis
+  description: A characterized M42 family member connects broad aminopeptidase activity
+    to valyl-p-nitroanilide cleavage, net water input, free valine and the measured
+    arylamine reporter.
+  scope_status: MECHANISTIC
+  scope_notes: Representative purified recombinant TmPep1050 route. Val-pNA turnover
+    is measurable but lower than Leu-pNA turnover; the graph does not assert valine
+    preference or a universal family property. Native chemical identities balance
+    C11H15N3O3 + H2O to C5H11NO2 + C6H6N2O2, with net charge zero. Water, free-valine
+    structure and product protonation are chemical interpretations. Original PDF Table
+    2 pixels and native XML were inspected. Current Q9X0E0 is unreviewed and still
+    named Endoglucanase; its matching proteome is verified separately. No Val-specific
+    kinetic constants, metal-response curve, obligatory oligomeric state, native secretion,
+    proteasome pathway, uptake or growth-benefit edge is inferred. Diagnostic isolate
+    positivity does not identify this causal enzyme.
+  nodes:
+  - node_id: valine_arylamidase_m42_family
+    label: Peptidase M42 family
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR008007
+    gene_symbols:
+    - TM_1050
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9X0E0
+      protein_label: TmPep1050 aminopeptidase
+      gene_symbol: TM_1050
+      taxon_id: NCBITaxon:243274
+      taxon_label: Thermotoga maritima (strain ATCC 43589 / DSM 3109 / JCM 10099 /
+        NBRC 100826 / MSB8)
+      proteome_id: UP000008183
+      entry_status: UNREVIEWED
+      entry_version: 132
+      sequence_version: 1
+      retrieved_on: '2026-12-13'
+      role: Versioned 331-residue reference with protein-level evidence and a separately
+        verified MSB8 proteome. The paper identifies TM1050 and PDB 3ISX, both matched
+        by the current entry. UniProt still uses the submission name Endoglucanase
+        and does not list the 2012 biochemical paper; function comes from the primary
+        assay. Complete historical construct sequence and raw genomic coordinates
+        were not independently inspected. Automated cofactor/GO annotations and later
+        structure papers are not substitutes for the valine assay.
+      evidence:
+      - reference: DOI:10.1371/journal.pone.0050639
+        snippet: Thermotoga maritima protein TmPep1050
+        notes: Primary Methods identify the expressed ORF and Results identify 3ISX.
+          Native UniProt supplies the matched accession, versions, organism and proteome
+          link; the proteome record independently confirms taxon and strain.
+    description: Broad M42 family represented by the experimentally characterized
+      TmPep1050 protein. Diverse family members do not share uniform valine specificity.
+      The current registry Endoglucanase name is retained as a discrepancy in the
+      example notes, not adopted as the mechanism.
+  - node_id: valine_arylamidase_m42_function
+    label: aminopeptidase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0004177
+    description: Broad aminopeptidase molecular function, with EC 3.4.11.1 as a narrower
+      match. The graph selects the experimentally measured valyl-arylamide assay branch;
+      neither the GO class nor the microbial trait is valine-specific enzyme identity.
+  - node_id: valine_arylamidase_valyl_pna
+    label: L-Valine 4-nitroanilide
+    node_type: CHEMICAL
+    grounding: PubChem:7408190
+    description: Neutral (2S) valyl-p-nitroanilide substrate model, C11H15N3O3. Exact
+      commercial salt, D-Val selectivity and equivalence to API ZYM reagents are not
+      established.
+  - node_id: valine_arylamidase_water
+    label: water
+    node_type: CHEMICAL
+    grounding: CHEBI:15377
+    description: Inferred net input for amide hydrolysis; water flux and a specific
+      catalytic-water intermediate were not measured.
+  - node_id: valine_arylamidase_valine
+    label: L-valine zwitterion
+    node_type: CHEMICAL
+    grounding: CHEBI:57762
+    description: Charge-zero free amino-acid representation, C5H11NO2. Explicit structure
+      and protonation are inferred from substrate cleavage and registry identity;
+      both arylamide products were not independently quantified.
+  - node_id: valine_arylamidase_nitroaniline
+    label: 4-nitroaniline
+    node_type: CHEMICAL
+    grounding: CHEBI:17064
+    description: Free arylamine chromophore, C6H6N2O2, released from the substrate
+      amide. It is distinct from the AMC fluorophore used in other aminopeptidase
+      assays.
+  - node_id: valine_arylamidase_activity_trait
+    label: valine arylamidase activity
+    node_type: TRAIT
+    grounding: traitmech:000144
+    description: A physiological enzyme-activity phenotype in which a cell produces
+      active valine arylamidase enzymes that hydrolyze valine arylamide substrates.
+  edges:
+  - subject: valine_arylamidase_m42_family
+    predicate: has function
+    predicate_id: RO:0000085
+    object: valine_arylamidase_m42_function
+    description: The characterized bacterial M42 member supplies aminopeptidase activity.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0050639
+      snippet: M42 aminopeptidase family
+      notes: Purified recombinant protein hydrolyzes aminoacyl arylamides. Primary
+        biochemical characterization controls the function assignment despite the
+        retained Endoglucanase submission name. Family membership alone is insufficient.
+  - subject: valine_arylamidase_m42_function
+    predicate: has input
+    predicate_id: RO:0002233
+    object: valine_arylamidase_valyl_pna
+    description: The selected aminopeptidase branch consumes a valyl arylamide.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0050639
+      snippet: L-Val-pNA 14.3±1.8
+      notes: Native Table 2 and original PDF page 4 report TmPep1050 activity of 14.3
+        ± 1.8 µmol p-nitroaniline min−1 µmol enzyme−1, with SEM. Leu-pNA activity
+        is higher. Val-specific kinetic constants and a native-cell diagnostic result
+        are not reported.
+  - subject: valine_arylamidase_m42_function
+    predicate: has input
+    predicate_id: RO:0002233
+    object: valine_arylamidase_water
+    description: The net amide hydrolysis reaction consumes water.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0050639
+      snippet: produced by hydrolysis
+      notes: Water is a balanced chemical interpretation of hydrolysis, not an observed
+        isotope flux or catalytic-water geometry.
+  - subject: valine_arylamidase_m42_function
+    predicate: has output
+    predicate_id: RO:0002234
+    object: valine_arylamidase_valine
+    description: Hydrolysis of the modeled valyl amide releases free valine.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0050639
+      snippet: L-amino acid-pNA substrates
+      notes: Free valine and its zwitterionic representation follow from the substrate
+        structure and amide cleavage. Amino-acid quantification in the paper’s separate
+        carboxypeptidase assays does not demonstrate both arylamide products.
+  - subject: valine_arylamidase_m42_function
+    predicate: has output
+    predicate_id: RO:0002234
+    object: valine_arylamidase_nitroaniline
+    description: The reaction releases the measured arylamine chromophore.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0050639
+      snippet: p-nitroaniline produced
+      notes: Table 2 expresses activity as p-nitroaniline production. ChEBI provides
+        the explicit free-amine identity; this is not Val-AMC fluorescence or exact
+        API ZYM substrate equivalence.
+  - subject: valine_arylamidase_m42_function
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: valine_arylamidase_activity_trait
+    description: Production of an active valyl-arylamide hydrolase provides a representative
+      biochemical basis for the phenotype.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0050639
+      snippet: Recombinant TmPep1050 and CelM
+      notes: The enzyme was produced in E. coli and purified before the substrate
+        assay. This supports the capability of the expressed microbial protein, not
+        a native MSB8 API phenotype, secretion mechanism or assignment of TM1050 to
+        G. harenae or WiKim39.

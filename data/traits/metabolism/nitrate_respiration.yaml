@@ -33,16 +33,32 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (nitrate-respiration-causal-graph-source-gap)
     documenting the source-limited mechanism gap for causal_graphs.
   llm_assisted: true
+- timestamp: '2026-12-11T02:54:17Z'
+  curator: codex
+  action: ADD_NARGHI_CAUSAL_GRAPH
+  changes: Added a representative five-node NarGHI nitrate-to-nitrite mechanism with
+    exact GO complex/activity and ChEBI anion identities, a reviewed NarI component
+    example and genotype-qualified VJS5918 canonical material. Source-checked the
+    original Fedor 2014 and Stewart 2002 papers, their main tables/captions, actual
+    Fedor Figure 3 and Stewart Figure 2, plus native identity records. Distinguished
+    artificial-donor turnover, direct nitrite measurement and conditional respiratory
+    growth; retained polar-operon and strain-lineage limits. No uninspected supplementary
+    growth, isolated-subunit sufficiency, native donor chain, direct proton-pumping
+    or ATP-yield claim. Preserved definition, synonyms, hierarchy and PROPOSED status;
+    retained an OPEN discussion for broader pathways and energy coupling.
+  llm_assisted: true
 discussions:
 - discussion_id: nitrate-respiration-causal-graph-source-gap
-  prompt: Add primary literature evidence for respiratory nitrate reductase (NarGHI/NapAB),
-    electron-transport phosphorylation, and a strain-matched canonical example before
-    constructing causal_graphs.
+  prompt: Extend the representative NarGHI branch with primary evidence for native
+    electron-transfer and energy-coupling steps and additional relevant pathways.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The current record carries a single snippet (DOI:10.1126/science.1254070)
-    contrasting denitrification and ammonification endpoints without enzyme-level
-    nitrate-to-nitrite respiratory mechanism quotes.
+  rationale: A source-backed NarGHI catalytic and conditional growth branch is now
+    represented. The broader mechanism gap remains open for the upstream donor chain,
+    direct energy-coupling measurements and other pathways. The 2014 supplementary
+    growth/construct details remain uninspected; the graph uses a separately inspected
+    2002 growth comparison. Nap and NarZ branches, the upstream donor chain and downstream
+    energy coupling remain outside this representative branch.
   posed_by: claude
   posed_date: '2026-10-21'
   evidence:
@@ -54,3 +70,158 @@ discussions:
     explanation: Existing record-level evidence supports the high-level metabolic
       trait definition but does not provide multi-step enzymatic mechanism quotes
       for a connected causal graph.
+  attaches_to:
+  - causal_graphs#nitrate_respiration_narghi_reduction
+causal_graphs:
+- graph_id: nitrate_respiration_narghi_reduction
+  title: NarGHI-associated nitrate reduction
+  description: A nitrate reductase complex enables nitrate-to-nitrite activity and
+    contributes to a defined K-12 organismal phenotype.
+  scope_status: MECHANISTIC
+  scope_notes: One representative NarGHI branch, supported by membrane activity assays
+    and separate whole-cell product/growth experiments. Engineered expression strains,
+    polar operon mutants and nonpolar napA controls remain distinct. NarI is a component
+    example, not the whole complex. The unavailable 2014 supplementary growth/construct
+    details and inaccessible 2003/2005 full texts do not support new residue-specific,
+    proton-pump or ATP-yield edges. Nap and NarZ branches, the upstream donor chain
+    and downstream energy coupling remain outside this representative branch.
+  nodes:
+  - node_id: nitrate_respiration_nitrate_reductase_complex
+    label: nitrate reductase complex
+    node_type: GENE_OR_PROTEIN
+    grounding: GO:0009325
+    description: Taxon-agnostic nitrate reductase complex, represented here by membrane-associated
+      NarGHI. The GO cellular-component identity is distinct from the molecular activity
+      and from its individual subunits; its reaction convention does not establish
+      physiological direction.
+    gene_symbols:
+    - narG
+    - narH
+    - narI
+    operon: narGHJI
+    protein_examples:
+    - uniprot_id: UniProtKB:P11350
+      protein_label: Respiratory nitrate reductase 1 gamma chain
+      gene_symbol: narI
+      taxon_id: NCBITaxon:83333
+      taxon_label: Escherichia coli (strain K12)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 206
+      sequence_version: 1
+      role: NarI is the membrane component of the NarGHI complex, not an accession
+        for the entire complex. This reviewed K-12 reference has Gly65, His66 and
+        Lys86 matching positions discussed in the 2014 study. LCB79/pVA700 expression
+        cultures and VJS growth strains are distinct engineered materials; their complete
+        experimental-stock sequences were not established by this reference check.
+      evidence:
+      - reference: DOI:10.1021/bi500121x
+        snippet: NarI
+        notes: The primary study measures activity and EPR properties of wild-type
+          NarGHI and NarI variants in membrane preparations. Native metadata and the
+          1Q16 chain-C link establish the K-12 reference identity. The reference is
+          not relabelled as a mutant, a complete heterotrimer or a sequenced experimental
+          stock.
+  - node_id: nitrate_respiration_nitrate_reductase_activity
+    label: nitrate reductase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0008940
+    description: Nitrate/nitrite redox activity, represented in the nitrate-to-nitrite
+      direction in the NarGHI branch. The native GO definition writes the opposite
+      convention; the experimental reaction direction and respiratory context are
+      specified by the edges.
+  - node_id: nitrate_respiration_nitrate
+    label: nitrate
+    node_type: CHEMICAL
+    grounding: CHEBI:17632
+    description: Nitrate anion supplied in the represented neutral-to-alkaline activity
+      and culture assays.
+  - node_id: nitrate_respiration_nitrite
+    label: nitrite
+    node_type: CHEMICAL
+    grounding: CHEBI:16301
+    description: Nitrite product measured in the whole-cell nitrate-reductase assays;
+      subsequent nitrite consumption is a separate process.
+  - node_id: nitrate_respiration_trait
+    label: nitrate respiration
+    node_type: TRAIT
+    grounding: traitmech:000122
+    description: The organismal trait represented here by a condition-specific NarGHI
+      nitrate-reduction branch.
+  edges:
+  - subject: nitrate_respiration_nitrate_reductase_complex
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nitrate_respiration_nitrate_reductase_activity
+    description: Assembled NarGHI provides nitrate reductase activity in the represented
+      membrane system.
+    evidence:
+    - reference: DOI:10.1021/bi500121x
+      snippet: Quinol:nitrate oxidoreductase assays
+      notes: Membrane preparations expressing NarGHI were assayed with reduced plumbagin,
+        an artificial quinol analogue, and with benzyl viologen, which bypasses the
+        quinol site. Table 1 and inspected Figure 3 support activity and NarI-site
+        context without establishing isolated-subunit sufficiency, a native donor
+        preference or a complete proton-transfer mechanism.
+  - subject: nitrate_respiration_nitrate_reductase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nitrate_respiration_nitrate
+    description: The represented physiological reduction consumes nitrate.
+    evidence:
+    - reference: DOI:10.1021/bi500121x
+      snippet: nitrate reduction activity
+      notes: The membrane activity assay supplies 4 mM potassium nitrate with an artificial
+        reduced donor. The benzyl-viologen assay bypasses quinol oxidation, while
+        the plumbagin assay tests the quinol-linked branch. Direct nitrite measurement
+        is supported separately by the whole-cell study cited on the output edge.
+  - subject: nitrate_respiration_nitrate_reductase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: nitrate_respiration_nitrite
+    description: The represented reduction produces nitrite.
+    evidence:
+    - reference: DOI:10.1128/JB.184.5.1314-1323.2002
+      snippet: production of nitrite
+      notes: The primary assay measures nitrite through sulfanilic acid and N-1-naphthylethylenediamine
+        chemistry. This is distinct from the donor-dye oxidation readout in the 2014
+        membrane assays. Later nitrite reduction is outside this step.
+  - subject: nitrate_respiration_nitrate_reductase_activity
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: nitrate_respiration_trait
+    description: NarGHI-mediated nitrate reduction supplies the terminal-reduction
+      component of the represented organismal phenotype.
+    evidence:
+    - reference: DOI:10.1128/JB.184.5.1314-1323.2002
+      snippet: grew on nitrate
+      notes: Actual Figure 2 shows anaerobic glycerol/nitrate growth of Nar-positive
+        strains with or without napA in a narZ-deleted background; loss of both Nar
+        and Nap prevents that growth while fumarate growth remains. This supports
+        a conditional respiratory branch, not sufficiency without other cellular machinery,
+        exclusive Nar dependence, a clean narG-only perturbation or a measured ATP
+        yield.
+  - subject: nitrate_respiration_trait
+    predicate: has electron acceptor
+    predicate_id: METPO:2007702
+    object: nitrate_respiration_nitrate
+    description: Nitrate is the terminal electron acceptor for this represented respiratory
+      branch.
+    evidence:
+    - reference: DOI:10.1128/JB.184.5.1314-1323.2002
+      snippet: respiratory oxidant
+      notes: The Figure 2 comparison uses nitrate with nonfermentable glycerol under
+        anaerobic conditions. It does not assign direct proton pumping to Nap, identify
+        the complete native donor chain or generalize this branch to every nitrogen
+        respiratory pathway.
+canonical_examples:
+- taxon_id: NCBITaxon:83333
+  taxon_label: Escherichia coli (strain K12)
+  reference: DOI:10.1128/JB.184.5.1314-1323.2002
+  note: Experimentally modified K-12 strain VJS5918, derived through VJS6737 from
+    BW18812, with Δ(narUZ)::Ω-Sp and ΔnapA5 while narG remains intact. At 37 C it
+    grows anaerobically in MOPS medium with 50 mM glycerol, 0.03% acid-hydrolyzed
+    casein and 40 mM nitrate; Figure 2 includes matched fumarate controls. This is
+    a strain- and genotype-qualified example, not unmodified wild-type K-12 or an
+    assertion about every strain. The distinct VJS5433 activity-assay lineage and
+    LCB79/pVA700 expression cultures are not substituted for it.

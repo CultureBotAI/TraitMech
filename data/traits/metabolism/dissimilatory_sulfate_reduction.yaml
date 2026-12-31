@@ -24,6 +24,27 @@ evidence:
     sulfide in anoxic habitats.
 - reference: DOI:10.3389/fmicb.2011.00081
   notes: Plugge et al. review the metabolic flexibility of sulfate-reducing bacteria.
+- reference: DOI:10.1128/jb.84.6.1194-1201.1962
+  snippet: authentic chemically synthesized
+  notes: Eight native main-paper scans support ATP-dependent sulfate activation in
+    historical C.nigrificans8351 and D.desulfuricans8303 enzyme preparations. Direct35S
+    incorporation and APS co-migration are distinguished from routine molybdate/Pi
+    assays; no modern strain equivalence is inferred.
+- reference: DOI:10.3389/fmicb.2012.00137
+  snippet: complementation was successful
+  notes: Purified bacterial AprAB assays and Qmo/Apr physical interactions are separated
+    from Hildenborough qmoA deletion and complementation phenotypes. Native quinol-to-APS
+    transfer was not detected; confurcation remains proposed.
+- reference: DOI:10.1073/pnas.2313650121
+  snippet: produces sulfide
+  notes: The A.fulgidus complex reduces an enzymatically prepared DsrC-trisulfide
+    pool with menadiol, releasing sulfide and reduced DsrC. Engineered DsrC, artificial
+    donors and qualitative product recovery limit interpretation.
+- reference: DOI:10.1074/jbc.M805643200
+  snippet: the DsrC protein
+  notes: The Hildenborough structure establishes separate DsrAB and DsrC partners.
+    Current reference sequences and deposited polymer identities were checked; the
+    observed siroheme cross-link is not a trisulfide.
 canonical_examples:
 - taxon_id: NCBITaxon:882
   taxon_label: Nitratidesulfovibrio vulgaris str. Hildenborough
@@ -31,213 +52,507 @@ canonical_examples:
   reference: DOI:10.1038/nbt959
 causal_graphs:
 - graph_id: sulfate_reduction_to_sulfide
-  title: Dissimilatory sulfate reduction respires sulfate to sulfide
-  description: Evidence-backed causal sketch linking sulfate as terminal electron
-    acceptor to sulfide production in anoxic anaerobic respiration.
+  title: Sulfate activation and distinct Apr–Dsr reactions connect sulfate to sulfide
+  description: Representative bacterial activation, Apr activity and QmoA growth evidence
+    connect to separately bounded archaeal DsrC loading and terminal reduction experiments.
   scope_status: MECHANISTIC
-  scope_notes: Represents the canonical Sat-Apr-Dsr route and uses explicit DsrA and
-    DsrC components from N. vulgaris Hildenborough. One accession is not treated as
-    denoting the DsrAB-DsrC assembly or the separate DsrMKJOP membrane complex.
+  scope_notes: Twenty nodes separate six chemical pools, six proteins or assemblies,
+    four activities and conditional growth/perturbation contexts. The incorrect sulfate-oxidation
+    edge is replaced by substrate/product steps. DsrAB and DsrC are distinct; DsrC
+    regeneration is explicit. Historical bacterial enzyme stocks, ATCC27774 purified
+    Apr/Qmo, Hildenborough structures and genetics, and engineered A.fulgidus assays
+    are not interchangeable. Physical interaction does not imply demonstrated native
+    electron transfer. This representative route does not establish universal Dsr
+    architectures, a marker-based phenotype, exact product stoichiometry or energy
+    coupling. Definition, hierarchy, canonical example and REVIEWED status are retained.
   nodes:
   - node_id: sulfate_reduction_trait
     label: dissimilatory sulfate reduction
     node_type: TRAIT
+    description: Organismal sulfate respiration represented by a route assembled from
+      distinct biochemical and cellular experiments; individual proteins are not sufficient.
     grounding: traitmech:000105
-    description: Anaerobic respiration on sulfate as terminal electron acceptor.
   - node_id: sulfate
     label: sulfate
     node_type: CHEMICAL
+    description: Sulfate anion supplied to activation assays and sulfate-dependent
+      cultures.
     grounding: CHEBI:16189
-    description: Terminal electron acceptor reduced in this respiration.
-  - node_id: sulfide
-    label: sulfide
-    node_type: CHEMICAL
-    grounding: CHEBI:15138
-    description: Final reduction product released to anoxic habitats.
-  - node_id: anaerobic_respiration
-    label: anaerobic respiration
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0009061
-    description: Energy-conserving respiration with non-O2 acceptor.
-  - node_id: sat_enzyme
-    label: ATP sulfurylase (Sat)
-    node_type: GENE_OR_PROTEIN
-    description: Sulfate adenylyltransferase that activates sulfate to APS.
-    grounding: GO:0004781
   - node_id: aps
-    label: adenosine-5′-phosphosulfate (APS)
+    label: 5'-adenylyl sulfate(2-)
     node_type: CHEMICAL
-    description: Activated sulfate intermediate reduced to sulfite.
+    description: APS reference form; activation product and Apr substrate. Assay protonation
+      fractions are not independently resolved.
+    grounding: CHEBI:58243
   - node_id: sulfite
     label: sulfite
     node_type: CHEMICAL
-    description: Intermediate produced from APS, substrate of the Dsr cascade.
+    description: Sulfite dianion reference for the intermediate supplied to DsrAB
+      assays. The assay solution may contain other protonation states.
+    grounding: CHEBI:17359
+  - node_id: aqueous_sulfide_product_pool
+    label: aqueous sulfide product pool
+    node_type: CHEMICAL
+    description: Operational sulfide pool assayed by monobromobimane/HPLC after the
+      pH7 reaction, with possible H2S loss. It is not the bare S2- dianion; no exact
+      protonation fraction or quantitative sulfur balance is inferred.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: CHEBI:15138 denotes sulfide(2-), not the mixed aqueous H2S/HS-
+      product measured here. No exact single-species identity is assigned to the pool.
+  - node_id: sulfate_activation_atp
+    label: ATP(4-)
+    node_type: CHEMICAL
+    description: Defined ATP reference form for the supplied activation substrate.
+      Mg is required by the experiments; this identity does not specify all metal-complex
+      or protonation fractions.
+    grounding: CHEBI:30616
+  - node_id: dsrc_trisulfide
+    label: DsrC-trisulfide
+    node_type: CHEMICAL
+    description: Protein-bound sulfur intermediate between the two terminal DsrC cysteines.
+      The archaeal preparation also contains reduced and disulfide species and is
+      not a pure quantitative standard.
+  - node_id: sat_enzyme
+    label: ATP sulfurylase (Sat)
+    node_type: GENE_OR_PROTEIN
+    description: Sulfate-activating protein represented by partly purified historical
+      bacterial preparations; no sequence identity or whole-cell sufficiency follows.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Source-defined generic protein or assembly. A molecular-activity
+      term does not identify this protein, and organism-specific accessions belong
+      only in examples.
+    gene_symbols:
+    - sat
   - node_id: aprab_complex
     label: APS reductase AprAB
     node_type: GENE_OR_PROTEIN
-    description: Reduces APS to sulfite.
-    grounding: GO:0009973
-  - node_id: dsrab_dsrc
-    label: DsrAB with DsrC
-    node_type: GENE_OR_PROTEIN
-    description: Dissimilatory sulfite reductase DsrAB acting with DsrC protein.
+    description: Bacterial heterodimeric iron–sulfur flavoprotein represented by purified
+      D.desulfuricans ATCC27774 enzyme and separate Hildenborough interaction experiments.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This node intentionally represents the DsrAB enzyme together
-      with its DsrC partner; no one protein-family or complex term exactly denotes
-      that combined mechanistic assembly.
+    grounding_notes: Source-defined generic protein or assembly. A molecular-activity
+      term does not identify this protein, and organism-specific accessions belong
+      only in examples.
+    gene_symbols:
+    - aprA
+    - aprB
+  - node_id: dissimilatory_dsrab
+    label: dissimilatory sulfite reductase DsrAB
+    node_type: GENE_OR_PROTEIN
+    description: DsrA/DsrB enzyme acting with a separate DsrC partner. The protein
+      example is structural bacterial evidence; catalytic trisulfide preparation is
+      archaeal.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Source-defined generic protein or assembly. A molecular-activity
+      term does not identify this protein, and organism-specific accessions belong
+      only in examples.
+    gene_symbols:
+    - dsrA
+    - dsrB
     protein_examples:
     - uniprot_id: UniProtKB:P45574
       protein_label: Sulfite reductase, dissimilatory-type subunit alpha
-      gene_symbol: dsrA
+      gene_symbol: dsvA
       taxon_id: NCBITaxon:882
-      taxon_label: Nitratidesulfovibrio vulgaris str. Hildenborough
+      taxon_label: Nitratidesulfovibrio vulgaris (strain ATCC 29579 / DSM 644 / CCUG
+        34227 / NCIMB 8303 / VKM B-1760 / Hildenborough)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 147
+      retrieved_on: '2026-12-11'
+      entry_version: 148
       sequence_version: 3
-      role: DsrA alpha component of the DsrAB sulfite reductase bound to DsrC; this
-        accession is not presented as the complete assembly.
+      role: Hildenborough DsrA alpha component of DsrAB, not the complete enzyme or
+        DsrC partner. The full2V4J polymer equals the437-residue current reference;
+        coordinates cover2–437. This bacterial structural example is distinct from
+        the A.fulgidus catalytic preparation.
       evidence:
       - reference: DOI:10.1074/jbc.M805643200
-        snippet: the dSiR DsrAB (sulfite reductase) subunits are bound to the DsrC
-          protein
-        notes: The primary structure is from D. vulgaris Hildenborough and identifies
-          DsrA within the DsrAB-DsrC assembly; UniProtKB P45574 verifies the reviewed
-          alpha subunit and current taxon.
+        snippet: bound to the DsrC
+        notes: Oliveira2008 resolves the partner assembly at2.1A. Current UniProt
+          and native2V4J verify component sequence identities and modeled ranges;
+          neither stock resequencing nor archaeal construct equivalence is asserted.
+  - node_id: dsrc_partner
+    label: DsrC sulfur-carrier partner
+    node_type: GENE_OR_PROTEIN
+    description: Separate DsrC partner participating in sulfur loading and subsequent
+      regeneration. The catalytic A.fulgidus construct has C77A/C85A and an N-terminal
+      His tag while retaining terminal Cys103/Cys114.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Source-defined generic protein or assembly. A molecular-activity
+      term does not identify this protein, and organism-specific accessions belong
+      only in examples.
+    gene_symbols:
+    - dsrC
+    protein_examples:
     - uniprot_id: UniProtKB:P45573
       protein_label: Sulfite reductase, dissimilatory-type subunit gamma
       gene_symbol: dsvC
       taxon_id: NCBITaxon:882
-      taxon_label: Nitratidesulfovibrio vulgaris str. Hildenborough
+      taxon_label: Nitratidesulfovibrio vulgaris (strain ATCC 29579 / DSM 644 / CCUG
+        34227 / NCIMB 8303 / VKM B-1760 / Hildenborough)
       entry_status: REVIEWED
-      retrieved_on: '2026-08-24'
-      entry_version: 142
+      retrieved_on: '2026-12-11'
+      entry_version: 143
       sequence_version: 2
-      role: DsrC/gamma partner bound to DsrAB in the source-backed assembly; this
-        accession is not presented as DsrAB itself.
+      role: Hildenborough DsrC partner, historically named gamma, not a constitutive
+        DsrAB subunit. The full2V4J polymer equals the105-residue reference; coordinates
+        cover3–105. Cys93/Cys104 and the deposited Cys104–siroheme cross-link are
+        verified. This is not the engineered A.fulgidus assay construct.
       evidence:
       - reference: DOI:10.1074/jbc.M805643200
-        snippet: the dSiR DsrAB (sulfite reductase) subunits are bound to the DsrC
-          protein
-        notes: The primary structure resolves DsrC bound to DsrAB in D. vulgaris Hildenborough;
-          UniProtKB P45573 verifies the reviewed gamma/DsrC protein and current taxon.
-  - node_id: dsrc_trisulfide
-    label: DsrC-trisulfide
-    node_type: CHEMICAL
-    description: Protein-bound trisulfide intermediate from sulfite reduction.
+        snippet: bound to the DsrC
+        notes: Oliveira2008 resolves the partner assembly at2.1A. Current UniProt
+          and native2V4J verify component sequence identities and modeled ranges;
+          neither stock resequencing nor archaeal construct equivalence is asserted.
   - node_id: dsrmkjop_complex
-    label: DsrMK(JOP) membrane complex
+    label: DsrMKJOP membrane complex
     node_type: GENE_OR_PROTEIN
-    description: Reduces DsrC-trisulfide to sulfide, recycling DsrC and conserving
-      energy.
+    description: Purified A.fulgidus complex enables terminal trisulfide reduction
+      with menadiol. Four gel bands were detected and DsrP was not visible; isolated
+      DsrK sufficiency, exact stoichiometry and energy coupling are not established.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: DsrMKJOP composition and nomenclature vary among sulfate reducers,
-      and no exact complex term was verified for the generic parenthetical label.
-  - node_id: srm
-    label: sulfate/sulfite-reducing microorganisms
-    node_type: STATE
-    description: Microorganisms capable of dissimilatory sulfate/sulfite reduction.
+    grounding_notes: Source-defined generic protein or assembly. A molecular-activity
+      term does not identify this protein, and organism-specific accessions belong
+      only in examples.
+    gene_symbols:
+    - dsrM
+    - dsrK
+    - dsrJ
+    - dsrO
+    - dsrP
+  - node_id: qmoa_partner
+    label: QmoA interaction partner
+    node_type: GENE_OR_PROTEIN
+    description: QmoA subunit implicated by physical interaction assays and conditional
+      Hildenborough growth phenotypes; not the entire QmoABC electron-transfer system.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Source-defined generic protein or assembly. A molecular-activity
+      term does not identify this protein, and organism-specific accessions belong
+      only in examples.
+    gene_symbols:
+    - qmoA
+  - node_id: sulfate_adenylyltransferase_activity
+    label: sulfate adenylyltransferase (ATP) activity
+    node_type: MOLECULAR_FUNCTION
+    description: ATP-dependent sulfate activation to APS in the represented partly
+      purified enzyme assays.
+    grounding: GO:0004781
+  - node_id: sulfate_aps_reductase_activity
+    label: adenylyl-sulfate reductase activity
+    node_type: MOLECULAR_FUNCTION
+    description: APS-to-sulfite direction represented by purified bacterial AprAB
+      activity assays with an artificial donor. The ontology reaction convention is
+      not physiological direction.
+    grounding: GO:0009973
+  - node_id: dsrab_trisulfide_formation
+    label: DsrAB-dependent DsrC-trisulfide formation
+    node_type: MOLECULAR_FUNCTION
+    description: Sulfite-dependent sulfur loading of the separate DsrC partner using
+      A.fulgidus DsrAB and Zn-reduced methyl viologen at60C and pH7.
+  - node_id: dsrmkjop_trisulfide_reduction
+    label: DsrMKJOP-dependent DsrC-trisulfide reduction
+    node_type: MOLECULAR_FUNCTION
+    description: Menadiol-dependent terminal reaction of the purified archaeal complex
+      at60C and pH7; separate redox and product assays support sulfide release and
+      DsrC regeneration.
+  - node_id: hildenborough_sulfate_dependent_growth
+    label: Hildenborough growth with lactate and sulfate
+    node_type: BIOLOGICAL_PROCESS
+    description: Cellular growth context in Ramos2012; the qmoA deletion retains growth
+      with sulfite while complementation restores the sulfate condition. Main text
+      does not supply quantitative growth curves.
+  - node_id: qmoa_deletion_context
+    label: Hildenborough qmoA deletion IPAR02
+    node_type: EXPERIMENTAL_FACTOR
+    description: Double-homologous-recombination deletion context; sulfate and sulfite
+      growth conditions distinguish the phenotype.
+  - node_id: qmoa_complementation_context
+    label: STF-qmoA plasmid complementation IPAR03
+    node_type: EXPERIMENTAL_FACTOR
+    description: IPAR02 complemented with plasmid pMOIP05 encoding tagged QmoA. Rescue
+      is conditional on the tested strain and medium, not universal gene sufficiency.
   edges:
-  - subject: sulfate
-    predicate: oxidized to
-    object: sulfide
-    description: Sulfate is reduced stepwise to sulfide.
-    evidence:
-    - reference: DOI:10.1038/nrmicro1892
-      notes: Muyzer & Stams review sulfate-reducing bacteria respiring sulfate to
-        sulfide.
-    predicate_id: METPO:2007405
-  - subject: sulfate_reduction_trait
-    predicate: participates in
-    object: anaerobic_respiration
-    description: Sulfate respiration is a major form of anaerobic respiration.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2011.00081
-      notes: Plugge et al. review the metabolic flexibility of sulfate-reducing bacteria
-        within anaerobic respiration.
-    predicate_id: biolink:participates_in
-  - subject: sulfate
-    predicate: activated by
-    object: sat_enzyme
-    description: Sulfate is activated by ATP sulfurylase (Sat).
-    evidence:
-    - reference: DOI:10.3390/antiox12030767
-      notes: Sulfate is taken up and activated by the enzyme ATP sulfurylase (Sat)
-        to form APS.
   - subject: sat_enzyme
-    predicate: produces
+    predicate: enables
+    predicate_id: RO:0002327
+    object: sulfate_adenylyltransferase_activity
+    description: The represented ATP sulfurylase preparations enable sulfate activation.
+    evidence:
+    - reference: DOI:10.1128/jb.84.6.1194-1201.1962
+      snippet: both organisms
+      notes: Tables1–2 document fractionation from C.nigrificans8351 and D.desulfuricans8303.
+        Purity is biochemical rather than modern sequence or mass-spectral authentication.
+  - subject: sulfate_adenylyltransferase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: sulfate
+    description: Sulfate supplies the sulfur for the activation reaction.
+    evidence:
+    - reference: DOI:10.1128/jb.84.6.1194-1201.1962
+      snippet: Reaction mixtures
+      notes: Page1199 directly traces35S-sulfate into the APS-migrating nucleotide;
+        this is distinct from the routine molybdate assay.
+  - subject: sulfate_adenylyltransferase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: sulfate_activation_atp
+    description: ATP is supplied in the sulfate-activation reaction.
+    evidence:
+    - reference: DOI:10.1128/jb.84.6.1194-1201.1962
+      snippet: Incubation with ATP
+      notes: Page1199 supplies ATP,Mg,sulfate and yeast pyrophosphatase for1h at30C.
+        Table3 contains small nonzero alternative-nucleotide signals; strict absolute
+        ATP specificity is not inferred.
+  - subject: sulfate_adenylyltransferase_activity
+    predicate: has output
+    predicate_id: RO:0002234
     object: aps
-    description: Sat activates sulfate to form APS.
+    description: The activation reaction produces an APS-migrating sulfur-labeled
+      nucleotide.
     evidence:
-    - reference: DOI:10.3390/antiox12030767
-      notes: Activated by ATP sulfurylase (Sat) to form adenosine-5′-phosphosulfate
-        (APS).
-    predicate_id: METPO:2007800
-  - subject: aprab_complex
-    predicate: reduces
-    object: aps
-    description: APS reductase AprAB reduces APS to sulfite.
-    evidence:
-    - reference: DOI:10.1038/s41396-023-01477-y
-      notes: The APS reductase AprAB reduces APS to sulfite, serving as substrate
-        of the Dsr cascade.
-    predicate_id: METPO:2007802
-  - subject: aprab_complex
-    predicate: produces
-    object: sulfite
-    description: AprAB reduction of APS yields sulfite.
-    evidence:
-    - reference: DOI:10.1038/s41396-023-01477-y
-      notes: APS is reduced to sulfite serving as substrate of the Dsr cascade.
-    predicate_id: METPO:2007800
-  - subject: dsrab_dsrc
-    predicate: produces
-    object: dsrc_trisulfide
-    description: DsrAB produces a DsrC-trisulfide from sulfite and DsrC.
-    evidence:
-    - reference: DOI:10.1038/s41396-023-01477-y
-      notes: DsrAB produces a DsrC-trisulfide from sulfite and the DsrC protein.
-    predicate_id: METPO:2007800
-  - subject: dsrmkjop_complex
-    predicate: reduces
-    object: dsrc_trisulfide
-    description: DsrMK(JOP) reduces the DsrC-trisulfide, recycling DsrC and releasing
-      sulfide with energy conservation.
-    evidence:
-    - reference: DOI:10.1038/s41396-023-01477-y
-      notes: DsrC-trisulfide is reduced by the DsrMK(JOP) membrane complex recycling
-        DsrC and releasing sulfide while coupling to energy conservation.
-    predicate_id: METPO:2007802
-  - subject: dsrmkjop_complex
-    predicate: produces
-    object: sulfide
-    description: Terminal reduction of the DsrC-trisulfide releases sulfide.
-    evidence:
-    - reference: DOI:10.1038/s41396-023-01477-y
-      notes: DsrMK(JOP) reduction releases sulfide while coupling this reduction to
-        energy conservation.
-    predicate_id: METPO:2007800
-  - subject: dsrab_dsrc
-    predicate: marker for
-    object: srm
-    description: The dissimilatory sulfite reductase encoded by dsrAB is a hallmark
-      of sulfate/sulfite-reducing microorganisms.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad058
-      notes: A hallmark of SRM is the dissimilatory sulfite reductase encoded by the
-        genes dsrAB.
-  - subject: sulfate
-    predicate: participates in
+    - reference: DOI:10.1128/jb.84.6.1194-1201.1962
+      snippet: migrated identically
+      notes: Page1199 identifies the35S product by paper-electrophoretic co-migration
+        with chemically synthesized APS. No modern mass-spectral confirmation is claimed.
+  - subject: sulfate_adenylyltransferase_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
     object: sulfate_reduction_trait
-    description: Sulfate participates in dissimilatory sulfate reduction as the alternative
-      terminal electron acceptor.
+    description: Sulfate activation supplies the entry intermediate of the represented
+      respiratory route.
     evidence:
-    - reference: DOI:10.3390/antiox12030767
-      snippet: Sulfate can be used as an alternative terminal electron acceptor under
-        anaerobic conditions
-      notes: Verified against the public PMC full text; this bridges the named respiratory
-        trait to its existing Sat-Apr-Dsr pathway.
-    predicate_id: biolink:participates_in
+    - reference: DOI:10.1128/jb.84.6.1194-1201.1962
+      snippet: ATP-sulfurylase
+      notes: The enzyme preparations come from sulfate-reducing cultures. Isolated
+        activation does not confer the whole phenotype or establish its energetic
+        yield.
+  - subject: aprab_complex
+    predicate: enables
+    predicate_id: RO:0002327
+    object: sulfate_aps_reductase_activity
+    description: Purified AprAB enables the represented APS-reductase activity.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2012.00137
+      snippet: AprAB activity
+      notes: Methods follow sulfite-oxidation activity during purification and separately
+        assay APS reduction. The preparation is from D.desulfuricans ATCC27774, not
+        the Hildenborough deletion strain.
+  - subject: sulfate_aps_reductase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: aps
+    description: APS enters the reductive AprAB assay.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2012.00137
+      snippet: APS reduction
+      notes: The assay supplies30uM APS and Zn-reduced methyl viologen atpH7; the
+        artificial donor does not establish native quinol delivery.
+  - subject: sulfate_aps_reductase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: sulfite
+    description: The represented Apr reaction reduces APS to sulfite.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2012.00137
+      snippet: sulfite and AMP
+      notes: Methods assay the enzyme in both directions and the paper identifies
+        its reversible APS/sulfite chemistry. This is activity-based product assignment,
+        not a newly reported independent sulfite mass spectrum or complete mass balance.
+  - subject: sulfate_aps_reductase_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: sulfate_reduction_trait
+    description: APS reduction supplies the sulfite intermediate of the respiratory
+      route.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2012.00137
+      snippet: sulfate reduction
+      notes: The purified reaction is combined with separately bounded growth evidence.
+        It does not prove that AprAB alone or QmoA alone confers sulfate respiration.
+  - subject: dissimilatory_dsrab
+    predicate: enables
+    predicate_id: RO:0002327
+    object: dsrab_trisulfide_formation
+    description: DsrAB enables the represented sulfur-loading reaction with DsrC.
+    evidence:
+    - reference: DOI:10.1073/pnas.2313650121
+      snippet: A. fulgidus DsrAB
+      notes: Methods produce the trisulfide using the archaeal DsrAB preparation,
+        engineered DsrC and Zn-reduced methyl viologen; bacterial structural examples
+        are separate.
+  - subject: dsrab_trisulfide_formation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: sulfite
+    description: Sulfite supplies sulfur to the loading reaction.
+    evidence:
+    - reference: DOI:10.1073/pnas.2313650121
+      snippet: sodium sulfite
+      notes: Methods initiate the pH7,60C reaction with0.5mM sodium sulfite. Donor
+        oxidation and DsrC product characterization are separate readouts.
+  - subject: dsrab_trisulfide_formation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: dsrc_partner
+    description: Reduced DsrC is the sulfur-carrying partner in the loading reaction.
+    evidence:
+    - reference: DOI:10.1073/pnas.2313650121
+      snippet: reduced DsrC
+      notes: Methods use10–100uM engineered archaeal DsrC. Its terminal cysteines
+        remain intact; the Hildenborough example does not denote this construct.
+  - subject: dsrab_trisulfide_formation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: dsrc_trisulfide
+    description: DsrAB-dependent loading forms the protein-bound trisulfide preparation.
+    evidence:
+    - reference: DOI:10.1073/pnas.2313650121
+      snippet: DsrC-trisulfide formed
+      notes: Figure4B peptide fingerprinting and alkylation support trisulfide formation,
+        with residual reduced and disulfide species. Peak intensities do not quantify
+        their proportions.
+  - subject: dsrab_trisulfide_formation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: sulfate_reduction_trait
+    description: Sulfur loading supplies the intermediate for terminal dissimilatory
+      reduction.
+    evidence:
+    - reference: DOI:10.1073/pnas.2313650121
+      snippet: sulfite reduction
+      notes: This biochemical segment contributes to the represented pathway. Dsr
+        proteins also occur in other sulfur metabolisms, so their presence is not
+        a sufficient sulfate phenotype marker.
+  - subject: dsrmkjop_complex
+    predicate: enables
+    predicate_id: RO:0002327
+    object: dsrmkjop_trisulfide_reduction
+    description: The purified archaeal complex enables terminal trisulfide reduction.
+    evidence:
+    - reference: DOI:10.1073/pnas.2313650121
+      snippet: DsrMKJOP complex
+      notes: Figure3 omission and repeated-substrate controls support the complex-dependent
+        reaction with menadiol. No isolated-subunit sufficiency is inferred.
+  - subject: dsrmkjop_trisulfide_reduction
+    predicate: has input
+    predicate_id: RO:0002233
+    object: dsrc_trisulfide
+    description: The prepared protein-bound trisulfide is the terminal reaction substrate.
+    evidence:
+    - reference: DOI:10.1073/pnas.2313650121
+      snippet: substrate concentrations
+      notes: Figures3–5 use an indirectly quantified mixed preparation. Reduced DsrC
+        is tested separately; no exact physiological affinity is inferred.
+  - subject: dsrmkjop_trisulfide_reduction
+    predicate: has output
+    predicate_id: RO:0002234
+    object: aqueous_sulfide_product_pool
+    description: Terminal reduction releases an aqueous sulfide product.
+    evidence:
+    - reference: DOI:10.1073/pnas.2313650121
+      snippet: product sulfide
+      notes: Figure5 and Methods identify the monobromobimane derivative by calibrated
+        HPLC. Recovery of40–50% and possible gas loss make this qualitative product
+        support rather than an exact sulfur balance.
+  - subject: dsrmkjop_trisulfide_reduction
+    predicate: has output
+    predicate_id: RO:0002234
+    object: dsrc_partner
+    description: Terminal reduction regenerates reduced DsrC for another sulfur-loading
+      cycle.
+    evidence:
+    - reference: DOI:10.1073/pnas.2313650121
+      snippet: reduced form
+      notes: MalPEG shifts and peptide alkylation in Figures3–4 support recovery of
+        the terminal thiols. The output denotes chemical regeneration of the partner,
+        not new protein synthesis.
+  - subject: dsrmkjop_trisulfide_reduction
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: sulfate_reduction_trait
+    description: Sulfide release completes the represented sulfur-reduction segment.
+    evidence:
+    - reference: DOI:10.1073/pnas.2313650121
+      snippet: functional role
+      notes: The complex-level assay uses menadiol, not a complete native respiratory
+        chain. Proposed proton pumping, quinone cycling and ATP yield remain outside
+        the graph.
+  - subject: dissimilatory_dsrab
+    predicate: interacts with
+    predicate_id: biolink:interacts_with
+    object: dsrc_partner
+    description: DsrAB binds its separate DsrC partner in the bacterial structure.
+    evidence:
+    - reference: DOI:10.1074/jbc.M805643200
+      snippet: the DsrC protein
+      notes: Hildenborough2V4J resolves the partner assembly. Its Cys104–siroheme
+        cross-link and the historical Figure4 persulfide proposal are not the later
+        measured trisulfide.
+  - subject: qmoa_partner
+    predicate: interacts with
+    predicate_id: biolink:interacts_with
+    object: aprab_complex
+    description: QmoA participates in the detected interaction with AprAB.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2012.00137
+      snippet: direct interaction
+      notes: Purified ATCC27774 co-IP,SPR and cross-linked far-Western complement
+        Hildenborough tagged-QmoA pull-down. Control retention, failed reverse blot
+        and model-dependent affinity remain explicit; binding is not measured electron
+        transfer.
+  - subject: qmoa_partner
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: hildenborough_sulfate_dependent_growth
+    description: QmoA contributes to growth in the tested sulfate condition.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2012.00137
+      snippet: grow on lactate/sulfate
+      notes: The IPAR02 deletion and IPAR03 plasmid rescue associate QmoA with sulfate-dependent
+        growth while retaining the full cellular background.
+  - subject: qmoa_deletion_context
+    predicate: negatively regulates
+    predicate_id: RO:0002212
+    object: hildenborough_sulfate_dependent_growth
+    description: Deleting qmoA removes growth in the tested lactate/sulfate condition.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2012.00137
+      snippet: grew on lactate/sulfite
+      notes: IPAR02 retains lactate/sulfite growth. The inspected main report provides
+        no quantitative growth curve, universal effect size or isolated catalytic
+        lesion.
+  - subject: qmoa_complementation_context
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: hildenborough_sulfate_dependent_growth
+    description: Tagged-qmoA complementation restores growth in the tested sulfate
+      condition.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2012.00137
+      snippet: lactate/sulfate
+      notes: IPAR03 carries sequence-checked pMOIP05; this conditional rescue does
+        not show that one gene suffices in an unrelated organism.
+  - subject: hildenborough_sulfate_dependent_growth
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: sulfate_reduction_trait
+    description: Sulfate-dependent cellular growth supports the represented respiratory
+      phenotype.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2012.00137
+      snippet: lactate/sulfite
+      notes: The paired acceptor conditions distinguish sulfate-entry dependence from
+        a general failure to grow. Quantitative sulfur balance and ATP yield were
+        not reported here.
+  - subject: sulfate_reduction_trait
+    predicate: has electron acceptor
+    predicate_id: METPO:2007702
+    object: sulfate
+    description: Sulfate is the respiratory acceptor for the represented phenotype.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2012.00137
+      snippet: lactate/sulfate
+      notes: The Hildenborough condition and its deletion/rescue comparison support
+        sulfate-dependent metabolism. Archaeal source cultures contain both sulfate
+        and thiosulfate and are not used as sole-acceptor proof.
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -309,3 +624,40 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P45574 (146 -> 147 on dsrab_dsrc).'
   llm_assisted: true
+- timestamp: '2026-12-11T19:06:10Z'
+  curator: codex
+  action: CURATE_PRIMARY_SULFATE_REDUCTION_MECHANISM
+  changes: Rebuilt the representative sulfate-reduction route as 20 nodes and 26 edges.
+    Replaced the incorrect sulfate-oxidation assertion with explicit activation, APS
+    reduction, DsrC-trisulfide formation and terminal reduction. Separated Sat/Apr
+    proteins from molecular activities and DsrAB from DsrC; represented DsrC regeneration
+    and a chemically bounded aqueous sulfide pool. Added primary historical activation
+    assays, bacterial Apr activity and conditional qmoA deletion/rescue evidence,
+    and archaeal menadiol-dependent terminal chemistry with construct and preparation
+    limits. Refreshed P45574/P45573 to entries 148/143 with unchanged sequence versions
+    and verified complete 2V4J polymer matches. Removed marker sufficiency and unmeasured
+    energetic claims; retained native donors, transport, energy coupling and lineage
+    differences as an OPEN discussion. Preserved definition, hierarchy, canonical
+    example, graph ID and REVIEWED status. No paid research or independent review
+    is claimed.
+  llm_assisted: true
+discussions:
+- discussion_id: sulfate-native-donors-energetics-and-lineage-boundaries
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-11'
+  prompt: Extend sulfate transport, native electron delivery and measured energy coupling
+    across sulfate-reducing lineages.
+  rationale: The representative activation–Apr–Dsr pathway combines distinct bacterial
+    and archaeal preparations. Artificial methyl-viologen and menadiol donors do not
+    establish complete physiological electron routing. Ramos2012 demonstrates binding
+    and conditional qmoA growth phenotypes but failed to detect native quinol/APS
+    transfer; its confurcation mechanism remains a proposal. Barbosa2024 does not
+    measure proton translocation or ATP yield, and DsrJOP function remains unresolved.
+    Full Santos2015, Fritz2002 and Duarte2016 papers and unassessed supplements remain
+    outside the evidence claim. Alternative DsrMK architectures, reverse sulfur oxidation
+    and original-stock equivalence require their own evidence. The two inherited definition-context
+    reviews and canonical genome citation are retained without a new full review.
+  attaches_to:
+  - causal_graphs#sulfate_reduction_to_sulfide

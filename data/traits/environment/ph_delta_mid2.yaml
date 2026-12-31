@@ -1,8 +1,8 @@
 identifier: METPO:1000476
 label: pH delta mid2
-definition: A pH delta phenotype with a growth-supporting pH breadth of approximately
-  3–4 pH units, characteristic of organisms with broad pH-tolerance breadth.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH delta phenotype in which the highest and lowest external pH values
+  that support growth differ by approximately 3 to 4 pH units.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,193 +13,90 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: pH homeostasis
-  notes: pH-homeostasis review supports broad pH-homeostasis flexibility as the basis
-    of generalist pH-tolerance physiology.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 6 categories (<1, ≥1-2, ≥2-3, ≥3-4, ≥4-5, ≥5-9)
+  notes: Table 1 lists six classes for the difference between growth limits. This
+    record uses the boundary conventions of the pinned METPO release.
+- reference: DOI:10.1099/ijsem.0.006972
+  snippet: designated as FT89T
+  notes: The study describes the same type strain across the full growth interval
+    and its optimum.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of the pH range in which a strain can grow
+  notes: The later release uses different class limits. Both releases calculate the
+    width from the growth interval.
 canonical_examples:
 - taxon_id: NCBITaxon:3447298
   taxon_label: Microbaculum mangrovi
   reference: DOI:10.1099/ijsem.0.006972
-  note: Microbaculum mangrovi FT89T grew from pH 5.5 to 9.0, a 3.5-unit breadth wholly
-    inside the approximately 3-4 bin.
+  note: Microbaculum mangrovi FT89 grew from pH 5.5 to 9.0, a width of 3.5 pH units.
+    Best growth occurred between pH 6.0 and 7.0.
 causal_graphs:
-- graph_id: ph_delta_mid2_broad_breadth
-  title: pH-delta-mid2 contextual pH-homeostasis breadth
+- graph_id: ph_breadth_in_microbaculum_mangrovi_ft89
+  title: Growth of Microbaculum mangrovi FT89 over 3.5 pH units
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed nonmechanistic graph annotating broad pH-homeostasis flexibility,
-    PMF component balancing, respiratory proton pumping, ATPase-mediated proton translocation,
-    alkaline antiport, acid-side decarboxylation, and passive cytoplasmic buffering
-    to the 3-4 pH-unit breadth bin.
+  scope_notes: The endpoints refer to the growth medium. Their difference does not
+    quantify a pH gradient across the membrane or identify the cellular processes
+    that maintain that gradient.
+  description: FT89 grew from pH 5.5 to 9.0, an interval 3.5 pH units wide. Growth
+    was optimal over the narrower interval of pH 6.0 to 7.0.
   nodes:
-  - node_id: ph_delta_mid2_trait
+  - node_id: ph_delta_mid2
     label: pH delta mid2
     node_type: TRAIT
+    description: A pH delta phenotype in which the highest and lowest external pH
+      values that support growth differ by approximately 3 to 4 pH units.
     grounding: METPO:1000476
-    description: pH growth-supporting breadth approximately 3–4 pH units.
   - node_id: ph_delta
     label: pH delta
     node_type: TRAIT
+    description: The highest external pH supporting growth minus the lowest, in pH
+      units.
     grounding: METPO:1000232
-    description: Breadth of the growth-supporting external pH range.
-  - node_id: broad_ph_homeostasis
-    label: broad pH-homeostasis flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Strong capacity to remodel proton extrusion, K+/H+ antiport, and
-      envelope buffering across a broad pH span.
-  - node_id: external_ph_stress
-    label: external pH stress
+  - node_id: ph_range
+    label: pH range
+    node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
+    grounding: METPO:1000332
+  - node_id: external_ph
+    label: external pH
     node_type: ENVIRONMENTAL_FACTOR
-    description: Deviation of external pH that perturbs proton motive force balance.
-  - node_id: pmf_component_balance
-    label: PMF component balance
-    node_type: BIOLOGICAL_PROCESS
-    description: Balance of proton motive force components (delta-pH and delta-psi).
-  - node_id: respiratory_proton_pumps
-    label: proton-pumping respiratory complexes
-    node_type: GENE_OR_PROTEIN
+    description: The pH of the medium in the reported growth study.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Primary respiratory-chain proton pumps that establish the PMF.
-  - node_id: pmf_generation
-    label: proton motive force generation
-    node_type: BIOLOGICAL_PROCESS
-    description: Generation of proton motive force across the membrane.
-  - node_id: f1fo_atpase
-    label: F1Fo-ATPase
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Proton-coupled F1Fo-ATP synthase functioning as a proton pump.
-  - node_id: proton_translocation_homeostasis
-    label: proton translocation for pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Active proton translocation that maintains cytoplasmic pH homeostasis.
-  - node_id: na_h_antiporter_activity
-    label: Na+/H+ antiporter activity
-    node_type: MOLECULAR_FUNCTION
-    description: Cation/proton antiport that imports H+ and extrudes Na+.
-  - node_id: alkaline_ph_homeostasis
-    label: alkaline pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of cytoplasmic pH under alkaline external conditions.
-  - node_id: glutamate_decarboxylase_system
-    label: glutamate decarboxylase system
-    node_type: PATHWAY
-    description: Proton-consuming glutamate decarboxylase (gad/GadB) acid-resistance
-      system.
-  - node_id: intracellular_proton
-    label: intracellular H+
-    node_type: CHEMICAL
-    description: Cytoplasmic protons whose concentration sets cytoplasmic pH.
-  - node_id: cytoplasmic_buffers
-    label: cytoplasmic buffering molecules
-    node_type: CHEMICAL
-    description: Small molecules (polyamines, amino acids, phosphate) providing passive
-      pH buffering.
-  - node_id: cytoplasmic_ph_buffering
-    label: cytoplasmic pH buffering
-    node_type: BIOLOGICAL_PROCESS
-    description: Passive buffering of cytoplasmic pH by small molecules.
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: broad_ph_homeostasis
-    predicate: confers
-    object: ph_delta_mid2_trait
-    description: Broad pH-homeostasis flexibility yields a 3–4 pH-unit pH-delta breadth.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: The authors report an external pH interval of 5.5 to 9.0 for growth
+      of FT89.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH homeostasis
-      notes: Supports broad pH-homeostasis flexibility as the basis of a broad breadth.
-    predicate_id: METPO:2007700
-  - subject: ph_delta_mid2_trait
+    - reference: DOI:10.1099/ijsem.0.006972
+      snippet: at pH 5.5-9.0 (optimum pH 6.0-7.0)
+      notes: The two endpoints for growth enclose the interval of optimal growth.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: The two limits differ by 3.5 pH units. The optimum spans a single
+      pH unit.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.006972
+      snippet: 35 °C) at pH 5.5-9.0
+      notes: The difference uses the two pH values following the temperature comparison.
+    predicate_id: METPO:2007500
+  - subject: ph_delta_mid2
     predicate: is a
     object: ph_delta
-    description: pH delta mid2 is a quantitative bin of the pH-delta phenotype.
+    description: The difference of 3.5 pH units lies between three and four.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: proton motive force
-      notes: Supports the 3–4 unit breadth as a value within the pH-delta distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: 'calculated from pH_Range trait: max–min value'
+      notes: The pH delta row of Table 1 defines the calculation. The optimum and
+        growth interval have separate rows.
     predicate_id: rdfs:subClassOf
-  - subject: external_ph_stress
-    predicate: regulates
-    object: pmf_component_balance
-    description: External pH stress modulates the relative balance of proton-motive
-      force components.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: the demands of pH homeostasis for particular bacteria determine the
-        relative magnitudes of the two PMF components
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        bacterial pH-homeostasis demands determine how delta-psi and delta-pH contribute
-        to the PMF.
-    predicate_id: RO:0002211
-  - subject: respiratory_proton_pumps
-    predicate: generates
-    object: pmf_generation
-    description: Primary respiratory-chain proton pumps generate proton motive force.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: Primary proton pumps generate the PMF
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        respiratory-chain complexes are listed among the proton pumps that establish
-        bacterial PMF.
-    predicate_id: biolink:produces
-  - subject: f1fo_atpase
-    predicate: contributes to
-    object: proton_translocation_homeostasis
-    description: F1Fo-ATPase contributes to pH homeostasis by coupling ATP turnover
-      to proton translocation.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: up-regulation of the hydrolytic activity of F1Fo-ATPase promotes ATP-dependent
-        H+ extrusion under acidic conditions
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        F1Fo-ATPase can drive proton efflux in acid-stressed non-respiratory neutralophiles.
-    predicate_id: RO:0002326
-  - subject: na_h_antiporter_activity
-    predicate: contributes to
-    object: alkaline_ph_homeostasis
-    description: Na+/H+ antiporter activity imports H+ and extrudes Na+ as part of
-      alkaline pH homeostasis.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: active transport of protons inward is a crucial adaptation, which usually
-        involves activation and transcriptional up-regulation of key cation/proton
-        antiporters
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        electrogenic cation/proton antiport supports proton entry during alkaline
-        stress.
-    predicate_id: RO:0002326
-  - subject: glutamate_decarboxylase_system
-    predicate: consumes
-    object: intracellular_proton
-    description: The glutamate decarboxylase system consumes intracellular protons
-      during acid-stress decarboxylation.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: consumes a proton during decarboxylation
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        GadB consumes a cytoplasmic proton when it decarboxylates glutamate in the
-        E. coli acid-resistance cycle.
-    predicate_id: biolink:consumes
-  - subject: cytoplasmic_buffers
-    predicate: contributes to
-    object: cytoplasmic_ph_buffering
-    description: Small molecules, including polyamines, amino acids, and phosphate,
-      contribute to passive cytoplasmic pH buffering.
-    evidence:
-    - reference: DOI:10.3390/antibiotics12091474
-      snippet: Cytoplasmic pH is buffered by small molecules
-      notes: Verified against the open Rebelo et al. review; small molecules contribute
-        passive cytoplasmic buffering in pH homeostasis.
-    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.839415+00:00'
   curator: seed_from_metpo
@@ -303,4 +200,11 @@ curation_history:
     provenance after evidence-weak connectors were pruned; this NONMECHANISTIC graph
     intentionally ships with 7 disconnected components until independent trait-specific
     connectors are curated.'
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:24Z'
+  curator: codex
+  action: DISTINGUISH_PH_BREADTH_FROM_OPTIMAL_GROWTH_IN_FT89
+  changes: Use the endpoints for Microbaculum mangrovi FT89 and distinguish the pH
+    interval for best growth. Check the species name against the type strain and identify
+    the shared endpoint in the later classification.
   llm_assisted: true

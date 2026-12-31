@@ -2,7 +2,7 @@ identifier: METPO:1000637
 label: chemolithoautotrophic
 definition: A trophic type in which an organism obtains energy from oxidation of inorganic
   compounds (lithotrophy) and carbon from carbon dioxide.
-definition_source: DOI:10.1146/annurev.micro.52.1.191
+definition_source: DOI:10.1186/1471-2180-10-229
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,81 +13,113 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev.micro.52.1.191
-  snippet: Carbon Dioxide Fixation in Chemoautotrophs
-  notes: Review supports chemoautotrophic bacterial CO2 fixation.
-- reference: DOI:10.1016/B978-0-12-378630-2.00219-X
-  snippet: growth-supporting reductant and energy source
-  notes: Review supports inorganic reductants as energy sources for chemolithotrophic
-    growth.
+- reference: DOI:10.1186/1471-2180-10-229
+  snippet: chemolithoautotrophic γ-proteobacterium
+  notes: The study links growth on inorganic electron donors with carbon assimilation
+    through the Calvin cycle.
+- reference: DOI:10.1074/jbc.M115.657551
+  snippet: aerobic respiration on iron
+  notes: Measurements in cells connect iron oxidation with respiratory electron transfer.
+- reference: DOI:10.1128/JB.182.12.3602-3606.2000
+  snippet: reduction of pyridine nucleotides
+  notes: An independent study addresses how this bacterium can obtain reducing equivalents
+    for carbon fixation.
 canonical_examples:
 - taxon_id: NCBITaxon:920
   taxon_label: Acidithiobacillus ferrooxidans
-  note: Archetypal iron/sulfur chemolithoautotroph; bioleaching model organism.
+  note: Acidithiobacillus ferrooxidans gains energy from ferrous iron or reduced sulfur
+    compounds. Carbon fixation gene organization was studied in ATCC 23270. The protein
+    sequence example refers to Fe1.
   reference: DOI:10.1186/1471-2180-10-229
 causal_graphs:
 - graph_id: chemolithoautotrophic_energy_and_fixation
-  title: Chemolithoautotrophic energy and CO2 fixation
-  description: DOI-backed graph linking inorganic donor oxidation, respiratory energy
-    conservation, reductant generation, and autotrophic CO2 fixation.
+  title: How an iron oxidizer obtains energy and fixes carbon
+  description: Acidithiobacillus ferrooxidans oxidizes iron and passes electrons to
+    oxygen. An energy-dependent branch can supply reducing equivalents for carbon
+    fixation. Rubisco incorporates carbon dioxide into organic compounds, and the
+    Calvin cycle restores the carbon acceptor.
   scope_status: MECHANISTIC
-  scope_notes: This graph combines conserved energy-conservation and carbon-fixation
-    modules while allowing lineage-specific inorganic donors and transporters. The
-    A. ferrooxidans example anchors the CBB/RuBisCO branch and does not imply that
-    every chemolithoautotroph uses form I RuBisCO.
+  scope_notes: Iron oxidation was measured in intact cells. A separate study of uphill
+    electron transfer supplied reduced cytochrome c and generated a gradient by ATP
+    hydrolysis. These observations do not establish the distribution of electrons
+    in growing cells. The sequence study concerns Fe1 and the operon analysis concerns
+    ATCC 23270. The Cupriavidus study supplies comparative reaction chemistry. Neither
+    operon-specific flux nor a full energy balance is inferred.
   nodes:
   - node_id: chemolithoautotrophic_trait
     label: chemolithoautotrophic
     node_type: TRAIT
+    description: Growth with inorganic carbon and energy from oxidation of inorganic
+      compounds.
     grounding: METPO:1000637
-    description: Trophic type using inorganic donor oxidation and CO2 fixation.
-  - node_id: inorganic_electron_donor
-    label: inorganic electron donor
+  - node_id: inorganic_compound_oxidation
+    label: energy derivation by oxidation of reduced inorganic compounds
+    node_type: BIOLOGICAL_PROCESS
+    description: Cells obtain energy from oxidation of electron donors such as ferrous
+      iron.
+    grounding: GO:0015975
+  - node_id: ferrous_iron
+    label: iron(2+)
     node_type: CHEMICAL
-    description: Reduced inorganic compound oxidized for energy.
-    grounding: METPO:1007502
-  - node_id: electron_transport_chain
-    label: electron transport chain
-    node_type: PATHWAY
-    description: Membrane redox chain conserving energy from donor oxidation.
-    grounding: GO:0022900
+    description: Ferrous iron serves as an electron donor.
+    grounding: CHEBI:29033
+  - node_id: molecular_oxygen
+    label: dioxygen
+    node_type: CHEMICAL
+    description: Oxygen serves as terminal acceptor during aerobic respiration on
+      iron.
+    grounding: CHEBI:15379
+  - node_id: ferric_iron
+    label: iron(3+)
+    node_type: CHEMICAL
+    description: The product of one-electron oxidation of ferrous iron.
+    grounding: CHEBI:29034
+  - node_id: ferrous_iron_oxidation
+    label: aerobic ferrous iron oxidation
+    node_type: BIOLOGICAL_PROCESS
+    description: Electron carriers couple the oxidation of ferrous iron to oxygen
+      reduction in intact cells.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A general respiration term leaves the electron donor unspecified.
+      The iron redox couple and oxygen are both required in this example.
+  - node_id: reverse_electron_flow
+    label: reverse electron flow for pyridine nucleotide reduction
+    node_type: BIOLOGICAL_PROCESS
+    description: Energy drives transfer from reduced cytochrome c towards pyridine
+      nucleotides through the bc1 and NADH–quinone oxidoreductase complexes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0022904 covers respiratory electron transfer in general. Here
+      the experimentally inferred direction and acceptor distinguish the process.
   - node_id: proton_motive_force
     label: proton motive force
     node_type: STATE
-    description: Electrochemical gradient generated by energy-conserving electron
-      transfer.
+    description: An electrochemical gradient across a membrane. In the uphill transfer
+      study the gradient was generated by ATP hydrolysis.
     grounding: METPO:1007500
-  - node_id: atp
-    label: ATP
-    node_type: CHEMICAL
-    grounding: CHEBI:30616
-    description: Energy carrier supporting biosynthesis.
+  - node_id: atp_hydrolysis
+    label: ATP hydrolysis in the electron transfer assay
+    node_type: BIOLOGICAL_PROCESS
+    description: The energy source for generating a proton gradient in the experimental
+      system.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observed system used ATP to generate a gradient. A term for
+      oxidative phosphorylation would imply the opposite direction.
   - node_id: reducing_power
     label: reducing power
     node_type: CAPACITY
-    description: NAD(P)H or related reductants supporting CO2 reduction.
+    description: Reducing equivalents carried by reduced pyridine nucleotides for
+      use in biosynthesis.
     grounding: METPO:1007503
   - node_id: carbon_dioxide
     label: carbon dioxide
     node_type: CHEMICAL
+    description: Inorganic carbon incorporated through carboxylation.
     grounding: CHEBI:16526
-    description: Primary carbon source.
-  - node_id: co2_fixation_pathway
-    label: CO2 fixation pathway
-    node_type: PATHWAY
-    description: Autotrophic pathway reducing CO2 into cell carbon.
-    grounding: GO:0015977
-  - node_id: biomass
-    label: biomass
-    node_type: CHEMICAL
-    description: Cellular material generated from fixed carbon.
-    grounding: METPO:1007501
   - node_id: rubisco
-    label: RuBisCO
+    label: ribulose bisphosphate carboxylase complex
     node_type: GENE_OR_PROTEIN
-    description: Ribulose-1,5-bisphosphate carboxylase/oxygenase, the carboxylating
-      enzyme of the CBB cycle.
-    grounding: InterPro:IPR033966
+    description: Rubisco combines carbon dioxide with ribulose bisphosphate. The sequence
+      example identifies a large chain in the form I enzyme.
     protein_examples:
     - uniprot_id: UniProtKB:P0C916
       protein_label: Ribulose bisphosphate carboxylase large chain 1
@@ -95,165 +127,267 @@ causal_graphs:
       taxon_id: NCBITaxon:920
       taxon_label: Acidithiobacillus ferrooxidans
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
+      retrieved_on: '2026-12-17'
       entry_version: 58
       sequence_version: 1
-      role: Large-chain component of form I RuBisCO in the A. ferrooxidans CBB pathway;
-        this accession is not presented as the complete L8S8 enzyme.
+      role: A form I Rubisco large chain from Fe1. The two reported large subunit
+        coding sequences are identical in this strain. This accession does not identify
+        the active operon in ATCC 23270.
       evidence:
-      - reference: DOI:10.1186/1471-2180-10-229
-        snippet: cbbR is divergently transcribed from cbbL1, a gene predicted to encode
-          the large subunit of form I RubisCO
-        notes: The A. ferrooxidans carbon-fixation study identifies cbbL1 and its
-          CBB context; UniProtKB P0C916 is the reviewed species-level cbbL1 entry.
-  - node_id: carbonic_anhydrase
-    label: carbonic anhydrase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme interconverting CO2 and bicarbonate to facilitate dissolved
-      inorganic carbon fixation.
-    grounding: InterPro:IPR001765
-  - node_id: dic_transporter
-    label: dissolved inorganic carbon transporter
-    node_type: GENE_OR_PROTEIN
-    description: Membrane transporter that increases intracellular availability of
-      dissolved inorganic carbon.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This functional node spans unrelated CO2 and bicarbonate uptake
-      systems; the cited graph does not resolve one exact transporter family or complex.
-  - node_id: dissolved_inorganic_carbon
-    label: dissolved inorganic carbon
+      - reference: DOI:10.1128/jb.173.22.7313-7323.1991
+        snippet: rbcL1 and rbcL2 encode the large subunits
+        notes: The authors sequenced both structural gene pairs in Fe1 under the historical
+          name Thiobacillus ferrooxidans. The sequence identifies a component of the
+          enzyme.
+    grounding: GO:0048492
+  - node_id: rubisco_carboxylase_activity
+    label: ribulose-bisphosphate carboxylase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Carboxylation and cleavage of ribulose bisphosphate yield two three-carbon
+      products.
+    grounding: GO:0016984
+  - node_id: ribulose_bisphosphate
+    label: D-ribulose 1,5-bisphosphate(4-)
     node_type: CHEMICAL
-    description: Pool of CO2 and bicarbonate supplied to autotrophic carbon-fixation
-      pathways.
+    description: The five-carbon acceptor that the cycle regenerates.
+    grounding: CHEBI:57870
+  - node_id: three_phosphoglycerate
+    label: 3-phosphonato-D-glycerate(3-)
+    node_type: CHEMICAL
+    description: The three-carbon product of carboxylation.
+    grounding: CHEBI:58272
+  - node_id: calvin_benson_bassham_cycle
+    label: reductive pentose-phosphate cycle
+    node_type: PATHWAY
+    description: Carbon fixation by the Calvin cycle requires energy, reducing equivalents
+      and regeneration of the acceptor.
+    grounding: GO:0019253
+  - node_id: enzymatic_regeneration_of_rubp
+    label: regeneration of ribulose bisphosphate
+    node_type: BIOLOGICAL_PROCESS
+    description: Phosphorylation of ribulose 5-phosphate restores the carbon acceptor.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This node identifies the terminal regeneration step in the cycle.
+      It does not denote the entire pathway.
+  - node_id: atp
+    label: ATP(4-)
+    node_type: CHEMICAL
+    description: Phosphate donor for regeneration of ribulose bisphosphate.
+    grounding: CHEBI:30616
+  - node_id: growth_on_inorganic_carbon
+    label: autotrophic growth supported by inorganic oxidation
+    node_type: BIOLOGICAL_PROCESS
+    description: Cells assimilate inorganic carbon using energy from inorganic electron
+      donors.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This growth process specifies both carbon and energy sources.
+      A generic term for growth would omit the coupling.
   edges:
   - subject: chemolithoautotrophic_trait
+    predicate: has carbon source
+    object: carbon_dioxide
+    description: Carbon dioxide provides the carbon assimilated in this mode.
+    evidence:
+    - reference: DOI:10.1128/JB.182.12.3602-3606.2000
+      snippet: CO(2) fixation to occur
+      notes: The authors studied carbon assimilation in a chemolithoautotrophic bacterium.
+    predicate_id: METPO:2007806
+  - subject: chemolithoautotrophic_trait
     predicate: has electron donor
-    object: inorganic_electron_donor
-    description: Inorganic electron donors supply the energy chemolithoautotrophs
-      conserve.
+    object: ferrous_iron
+    description: Ferrous iron can serve as the donor.
     evidence:
-    - reference: DOI:10.1016/B978-0-12-378630-2.00219-X
-      snippet: growth-supporting reductant and energy source
-      notes: Supports inorganic reductants as energy sources.
+    - reference: DOI:10.1074/jbc.M115.657551
+      snippet: ferrous ions
+      notes: The authors followed reduction of respiratory carriers by ferrous iron.
     predicate_id: METPO:2007701
-  - subject: inorganic_electron_donor
-    predicate: feeds electrons into
-    object: electron_transport_chain
-    description: Donor oxidation supplies electrons to energy-conserving respiratory
-      chains.
+  - subject: ferrous_iron_oxidation
+    predicate: has input
+    object: ferrous_iron
+    description: Ferrous iron reduces cellular electron carriers.
     evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: membrane-bound electron transport chain
-      notes: Supports membrane-bound respiratory chains as redox energy-conserving
-        systems.
-    predicate_id: METPO:2007402
-  - subject: electron_transport_chain
-    predicate: generates
-    object: proton_motive_force
-    description: Respiratory chains generate an electrochemical ion gradient.
+    - reference: DOI:10.1074/jbc.M115.657551
+      snippet: rapidly reduced
+      notes: Absorption measurements detected reduction of three carriers after exposure
+        to ferrous ions.
+    predicate_id: RO:0002233
+  - subject: ferrous_iron_oxidation
+    predicate: has input
+    object: molecular_oxygen
+    description: Oxygen permits reoxidation of the carriers.
     evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: generation of an electrochemical ion gradient
-      notes: Supports proton motive force generation.
-    predicate_id: biolink:produces
-  - subject: proton_motive_force
-    predicate: drives synthesis of
-    object: atp
-    description: The ion gradient drives ATP synthesis.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: drives ATP synthesis
-      notes: Supports ATP synthesis from respiratory ion gradients.
-    predicate_id: biolink:produces
-  - subject: inorganic_electron_donor
-    predicate: supports generation of
-    object: reducing_power
-    description: Electrons from inorganic donors provide reduced cofactors for biosynthesis.
-    evidence:
-    - reference: DOI:10.1016/j.biortech.2021.125768
-      snippet: serve as reductive power
-      notes: Supports reduced cofactors generated from chemolithoautotrophic electron
-        donors.
-  - subject: carbon_dioxide
-    predicate: fixed by
-    object: co2_fixation_pathway
-    description: Chemolithoautotrophs use CO2 fixation pathways for carbon assimilation.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.52.1.191
-      snippet: Carbon Dioxide Fixation in Chemoautotrophs
-      notes: Supports CO2 fixation in chemoautotrophic bacteria.
-    predicate_id: METPO:2007404
-  - subject: atp
-    predicate: enables
-    object: co2_fixation_pathway
-    description: ATP generated from donor oxidation supports autotrophic CO2 fixation.
-    evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: energy required for autotrophic CO2 fixation
-      notes: Supports energy demand of autotrophic CO2 fixation.
-    predicate_id: RO:0002327
-  - subject: reducing_power
-    predicate: enables
-    object: co2_fixation_pathway
-    description: Reducing power supports reductive CO2 assimilation.
-    evidence:
-    - reference: DOI:10.1016/j.biortech.2021.125768
-      snippet: reduction of CO2
-      notes: Supports reductant use in CO2 fixation.
-    predicate_id: RO:0002327
-  - subject: co2_fixation_pathway
+    - reference: DOI:10.1074/jbc.M115.657551
+      snippet: molecular oxygen-dependent oxidation
+      notes: The measured carriers behaved as an ensemble. Their precise order is
+        not inferred here.
+    predicate_id: RO:0002233
+  - subject: ferrous_iron_oxidation
     predicate: has output
-    object: biomass
-    description: CO2 fixation generates cellular biomass.
+    object: ferric_iron
+    description: The oxidation of ferrous iron produces ferric iron.
     evidence:
-    - reference: DOI:10.1146/annurev.micro.52.1.191
-      snippet: physiology ... of chemoautotrophic bacteria
-      notes: Review scope supports chemoautotrophic growth from fixed carbon.
+    - reference: DOI:10.1074/jbc.M115.657551
+      snippet: appearance of product ferric ions
+      notes: The authors related this product to the redox state of the periplasmic
+        carriers.
     predicate_id: RO:0002234
-  - subject: rubisco
-    predicate: catalyzes
-    object: co2_fixation_pathway
-    description: RuBisCO catalyzes the carboxylation step of the Calvin-Benson-Bassham
-      CO2 fixation cycle.
+  - subject: ferrous_iron_oxidation
+    predicate: contributes to
+    object: inorganic_compound_oxidation
+    description: Oxidation of iron supports cellular energy conservation.
     evidence:
-    - reference: DOI:10.1128/aem.01557-23
-      notes: Ribulose 1,5-bisphosphate carboxylase/oxygenase (RuBisCO) drives CBB-cycle
-        CO2 fixation.
-    predicate_id: biolink:catalyzes
-  - subject: carbonic_anhydrase
-    predicate: facilitates supply of
-    object: dissolved_inorganic_carbon
-    description: Carbonic anhydrase interconverts CO2 and bicarbonate to facilitate
-      dissolved inorganic carbon fixation.
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: gains energy and reducing power
+      notes: The study identifies two classes of inorganic donor. This branch follows
+        iron.
+    predicate_id: RO:0002326
+  - subject: atp_hydrolysis
+    predicate: causes
+    object: proton_motive_force
+    description: ATP hydrolysis generated the gradient in the experimental system.
     evidence:
-    - reference: DOI:10.1128/aem.01557-23
-      notes: carbonic anhydrase enzymes (CA) to facilitate DIC fixation.
-  - subject: dic_transporter
-    predicate: increases availability of
-    object: dissolved_inorganic_carbon
-    description: DIC transporters bridge environmental inorganic carbon supply to
-      autotrophic pathway demand.
-    evidence:
-    - reference: DOI:10.1128/aem.01557-23
-      notes: DIC transporters bridge supply from the environment to demand by the
-        autotrophic pathway.
-  - subject: dissolved_inorganic_carbon
-    predicate: supplies substrate to
-    object: co2_fixation_pathway
-    description: Dissolved inorganic carbon supplies the CO2/bicarbonate substrate
-      for autotrophic fixation.
-    evidence:
-    - reference: DOI:10.1128/aem.01557-23
-      notes: DIC supply bridged to demand by the autotrophic pathway.
+    - reference: DOI:10.1128/JB.182.12.3602-3606.2000
+      snippet: generated by ATP hydrolysis
+      notes: The measured uphill transfer required an energy input. This is an experimental
+        source of the gradient.
+    predicate_id: biolink:causes
   - subject: proton_motive_force
-    predicate: drives reverse electron transport for
-    object: reducing_power
-    description: PMF can reverse the electron transport chain to regenerate NADH/NADPH
-      reducing power for fixation.
+    predicate: contributes to
+    object: reverse_electron_flow
+    description: The proton gradient supplies energy for reverse electron transfer.
     evidence:
-    - reference: DOI:10.1038/s41467-023-43524-4
-      notes: The proton motive force drives ATP synthesis and can reverse the electron
-        transport chain to regenerate NADH/NADPH.
+    - reference: DOI:10.1128/JB.182.12.3602-3606.2000
+      snippet: using an electrochemical proton gradient
+      notes: The authors implicated reverse operation of the respiratory complexes.
+    predicate_id: RO:0002326
+  - subject: reverse_electron_flow
+    predicate: contributes to
+    object: reducing_power
+    description: Uphill transfer can provide reduced pyridine nucleotides.
+    evidence:
+    - reference: DOI:10.1128/JB.182.12.3602-3606.2000
+      snippet: complex functioning in reverse
+      notes: The electron transfer study used reduced cytochrome c as donor. It does
+        not measure in vivo partitioning.
+    predicate_id: RO:0002326
+  - subject: reducing_power
+    predicate: contributes to
+    object: calvin_benson_bassham_cycle
+    description: Carbon fixation requires reducing equivalents.
+    evidence:
+    - reference: DOI:10.1128/JB.182.12.3602-3606.2000
+      snippet: required for CO(2) fixation
+      notes: The reductant requirement is distinct from the ATP requirement. The pathway
+        assignment comes from the operon study.
+    predicate_id: RO:0002326
+  - subject: rubisco
+    predicate: enables
+    object: rubisco_carboxylase_activity
+    description: The assembled Rubisco enzyme catalyzes carboxylation.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: RuBisCO catalyzes
+      notes: The operon study assigns Rubisco genes to two operons. The reaction belongs
+        to the complex.
+    predicate_id: RO:0002327
+  - subject: rubisco_carboxylase_activity
+    predicate: has input
+    object: carbon_dioxide
+    description: Carbon dioxide is incorporated into the reaction products.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: CO2 to generate
+      notes: The reaction is described independently for Rubisco in Cupriavidus. The
+        chemistry is used here without transferring its growth measurements.
+    predicate_id: RO:0002233
+  - subject: rubisco_carboxylase_activity
+    predicate: has input
+    object: ribulose_bisphosphate
+    description: Ribulose bisphosphate accepts carbon dioxide.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: converting ribulose-1,5-diphosphate
+      notes: The article uses diphosphate terminology for the Calvin cycle acceptor.
+        The compound has phosphates at positions 1 and 5.
+    predicate_id: RO:0002233
+  - subject: rubisco_carboxylase_activity
+    predicate: has output
+    object: three_phosphoglycerate
+    description: Each carboxylation yields two molecules of 3-phosphoglycerate.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: 2 molecules of 3-phosphoglyceric acid
+      notes: The node denotes the ionized form of the product. Water and protons are
+        omitted from this carbon accounting.
+    predicate_id: RO:0002234
+  - subject: rubisco_carboxylase_activity
+    predicate: part of
+    object: calvin_benson_bassham_cycle
+    description: Carboxylation incorporates new carbon into the Calvin cycle.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: In the CBB cycle, RuBisCO
+      notes: The reaction is one step of a multienzyme cycle.
+    predicate_id: biolink:part_of
+  - subject: enzymatic_regeneration_of_rubp
+    predicate: has input
+    object: atp
+    description: The regeneration reaction consumes ATP.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: 5-phosphate with ATP
+      notes: Phosphoribulokinase adds the second phosphate to ribulose 5-phosphate.
+    predicate_id: RO:0002233
+  - subject: enzymatic_regeneration_of_rubp
+    predicate: has output
+    object: ribulose_bisphosphate
+    description: Regeneration restores the five-carbon acceptor.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: acceptor molecule, RuBP
+      notes: A separate operon encodes phosphoribulokinase.
+    predicate_id: RO:0002234
+  - subject: enzymatic_regeneration_of_rubp
+    predicate: part of
+    object: calvin_benson_bassham_cycle
+    description: Regeneration permits successive rounds of fixation.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: last step of the cycle
+      notes: The study describes the regeneration reaction and assigns phosphoribulokinase
+        to the fourth operon.
+    predicate_id: biolink:part_of
+  - subject: inorganic_compound_oxidation
+    predicate: contributes to
+    object: growth_on_inorganic_carbon
+    description: Oxidizing the inorganic donor supplies energy for growth.
+    evidence:
+    - reference: DOI:10.1074/jbc.M115.657551
+      snippet: aerobic iron respiratory chain
+      notes: Intact-cell measurements provide physiological evidence for respiration
+        on iron. The associated nutritional role is described in the carbon assimilation
+        paper.
+    predicate_id: RO:0002326
+  - subject: calvin_benson_bassham_cycle
+    predicate: contributes to
+    object: growth_on_inorganic_carbon
+    description: Carbon fixation supplies organic carbon for biosynthesis.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: synthesis of cellular building blocks
+      notes: The Cupriavidus comparison addresses the fate of fixed carbon during
+        growth.
+    predicate_id: RO:0002326
+  - subject: growth_on_inorganic_carbon
+    predicate: confers
+    object: chemolithoautotrophic_trait
+    description: The organism grows with an inorganic donor and carbon dioxide.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: obligately chemolithoautotrophic
+      notes: This is the nutritional assignment of the example. Obligate use of this
+        mode is not part of the general trait.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.870482+00:00'
   curator: seed_from_metpo
@@ -431,4 +565,12 @@ curation_history:
     and parent record chemoautotrophic.yaml evidence[0] (Cycle 4 Stage 5 remediation
     of F-C4S4-DEF-SRC-008 in group G-C4S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS,
     issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-18T03:28:54Z'
+  curator: codex
+  action: LINK_IRON_RESPIRATION_TO_REDUCTANT_SUPPLY_AND_CARBON_FIXATION
+  changes: Use intact-cell observations for iron respiration and an independent study
+    for reverse electron transfer. Restrict the ATP hydrolysis result to that experimental
+    system. Distinguish the Fe1 sequence from the ATCC 23270 operon study and separate
+    carboxylation from acceptor regeneration.
   llm_assisted: true

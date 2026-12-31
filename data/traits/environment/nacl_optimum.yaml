@@ -2,7 +2,7 @@ identifier: METPO:1000333
 label: NaCl optimum
 definition: A salinity phenotype with numerical limits that supports the most efficient
   growth and reproduction of an organism.
-definition_source: DOI:10.1093/femsre/fuy009
+definition_source: DOI:10.2323/jgam.48.269
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -11,284 +11,135 @@ parent_traits:
 - METPO:1000536
 created_by: Luke Wang
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: optimal NaCl
-  notes: Osmoadaptation review supports the NaCl concentration at which growth rate
-    is maximal as a standard halophily descriptor.
-- reference: DOI:10.1186/1746-1448-4-2
-  snippet: ways they cope with the high salt concentrations
-  notes: Saline-Systems review supports osmotic balance at the optimal NaCl as the
-    mechanistic basis of the NaCl-optimum phenotype.
+- reference: DOI:10.2323/jgam.48.269
+  snippet: optimum NaCl concentration for growth was 0.75-3.0% (w/v)
+  notes: For O15-7 the optimal concentration is an interval.
+- reference: DOI:10.1111/j.1574-6968.2007.00851.x
+  snippet: 20 and 30 g L(-1) NaCl, respectively
+  notes: Two respiratory conditions gave different optima in the Halomonas study.
 canonical_examples:
 - taxon_id: NCBITaxon:200904
   taxon_label: Paraliobacillus ryukyuensis
   reference: DOI:10.2323/jgam.48.269
-  note: 'Strain O15-7T had a maximum-specific-growth-rate optimum spanning 0.75-3.0%
-    (w/v) NaCl. Because that interval touches the low/mid1 boundary, #591 keeps the
-    complete claim on the parent rather than duplicating it onto a bin.'
+  note: For strain O15-7 the authors identified 0.75–3.0% (w/v) NaCl as optimal by
+    comparing maximum specific growth rates. The interval crosses the boundary at
+    1%. Growth extended over 0–22.0%.
 causal_graphs:
-- graph_id: nacl_optimum_balanced_osmoadaptation
-  title: NaCl optimum with salt-in, salt-out, and transporter support
+- graph_id: nacl_concentration_of_best_growth
+  title: When bacteria grow best across a range of NaCl concentrations
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed nonmechanistic graph connecting ambient NaCl, osmotic balance,
-    salt-in K+ accumulation, acidic-proteome support, compatible-solute accumulation
-    and uptake, cation transport, and maximal growth rate for the NaCl-optimum phenotype.
+  scope_notes: The authors report a small spread of growth rates within the optimal
+    interval for O15-7. The two values in Halomonas belong to different respiratory
+    conditions. They do not define a continuous optimum interval. No single cellular
+    cause of the optimum is inferred.
+  description: Paraliobacillus ryukyuensis O15-7 grew across 0–22% (w/v) NaCl. Growth
+    was fastest over 0.75–3.0%. In Halomonas campisalis, the optimum differed between
+    aerobic and denitrifying conditions.
   nodes:
-  - node_id: nacl_optimum_trait
+  - node_id: nacl_optimum
     label: NaCl optimum
     node_type: TRAIT
+    description: A salinity phenotype with numerical limits that supports the most
+      efficient growth and reproduction of an organism.
     grounding: METPO:1000333
-    description: NaCl concentration at which growth rate is maximal.
-  - node_id: ambient_nacl
-    label: ambient NaCl concentration
+  - node_id: numeric_salinity_parent
+    label: salinity phenotype with numerical limits
+    node_type: TRAIT
+    description: A numerical growth phenotype in which the environmental variable
+      is salinity.
+    grounding: METPO:1000532
+  - node_id: optimum_phenotype
+    label: optimum phenotype with numerical limits
+    node_type: TRAIT
+    description: The value or set of values for which growth is best.
+    grounding: METPO:1000536
+  - node_id: nacl_concentration
+    label: NaCl concentration
     node_type: ENVIRONMENTAL_FACTOR
-    description: Ambient NaCl level imposed on the cell.
-  - node_id: osmotic_balance
-    label: osmotic balance
-    node_type: BIOLOGICAL_PROCESS
-    description: Steady-state matching of intracellular osmotic activity to the external
-      salt concentration.
-  - node_id: compatible_solutes
-    label: compatible solutes
-    node_type: CHEMICAL
-    description: Organic osmolytes (ectoine, glycine betaine) maintaining cytoplasmic
-      osmotic activity.
-    grounding: CHEBI:25728
-  - node_id: na_h_antiporters
-    label: Na+/H+ antiporters
-    node_type: GENE_OR_PROTEIN
+    description: Mass of sodium chloride per volume of medium in the growth comparison.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Membrane antiporters extruding Na+ in exchange for H+ to maintain
-      ion homeostasis.
-  - node_id: maximal_growth_rate
-    label: maximal growth rate
+    grounding_notes: CHEBI:26710 identifies the compound. PATO:0085001 covers the
+      combined contribution of all salts. This variable is the concentration of one
+      salt.
+  - node_id: measured_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Peak specific growth rate achieved at the optimal NaCl.
-  - node_id: osmotic_stress
-    label: osmotic stress
-    node_type: BIOLOGICAL_PROCESS
-    description: Cellular stress imposed by an external salt concentration that perturbs
-      water activity.
-    grounding: GO:0006970
-  - node_id: salt_in_strategy
-    label: salt-in strategy
-    node_type: BIOLOGICAL_PROCESS
-    description: Osmoadaptive strategy of accumulating molar inorganic ions (notably
-      KCl) in the cytoplasm.
-    grounding: METPO:1007720
-  - node_id: intracellular_k_accumulation
-    label: intracellular K+ accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Accumulation of molar concentrations of potassium ions to balance
-      external salt.
-  - node_id: acidic_proteome
-    label: acidic proteome
-    node_type: QUALITY
-    description: Highly acidic proteome adapted to function at high intracellular
-      salt concentrations.
-  - node_id: protein_stability_high_salt
-    label: protein stability at high salt
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of protein folding and enzymatic function under near-saturating
-      intracellular salt.
-  - node_id: compatible_solute_accumulation
-    label: compatible-solute accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Accumulation of organic compatible solutes that do not interfere
-      with enzymatic activity.
-  - node_id: compatible_solute_uptake
-    label: compatible solute uptake
-    node_type: BIOLOGICAL_PROCESS
-    description: Import of compatible solutes from the medium, energetically favored
-      over de novo synthesis.
-  - node_id: lower_energetic_cost
-    label: lower energetic cost than de novo synthesis
-    node_type: QUALITY
-    description: Reduced metabolic energy expenditure relative to synthesizing compatible
-      solutes de novo.
-  - node_id: na_k_h_transport_activity
-    label: Na+/K+/H+ transporter activity
-    node_type: MOLECULAR_FUNCTION
-    description: Cation/proton transporter activity preserving intracellular K+ concentration
-      and broader ion homeostasis under varying salinities.
-  - node_id: cellular_ion_homeostasis
-    label: cellular ion homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of cytoplasmic potassium concentration and broader cellular
-      ion balance during salinity change.
+    description: The growth rate measured under a particular set of conditions.
+    grounding: PATO:0001492
+  - node_id: nacl_range
+    label: NaCl range
+    node_type: TRAIT
+    description: The entire reported range over which the isolate grew.
+    grounding: METPO:1000334
+  - node_id: respiratory_conditions
+    label: respiratory conditions in the salinity comparison
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Availability of oxygen or nitrate as terminal electron acceptor for
+      Halomonas campisalis.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A single chemical class would omit the comparison of respiratory
+      conditions and the role of the electron acceptor.
   edges:
-  - subject: ambient_nacl
-    predicate: causes
-    object: osmotic_balance
-    description: External NaCl level engages the osmoadaptive balance machinery.
-    evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: cope with the high salt concentrations
-      notes: Supports osmotic balance as the response to ambient NaCl.
-    predicate_id: biolink:causes
-  - subject: compatible_solutes
-    predicate: regulates
-    object: osmotic_balance
-    description: Compatible-solute accumulation maintains osmotic balance at the optimal
-      NaCl.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: synthesize organic osmotic solutes
-      notes: Supports compatible solutes as the osmoadaptive osmolyte.
-    predicate_id: RO:0002211
-  - subject: na_h_antiporters
-    predicate: enables
-    object: osmotic_balance
-    description: Na+/H+ antiporters support ion homeostasis underlying osmotic balance.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: Na+/H+ antiporters
-      notes: Supports antiporter-driven Na+ extrusion as an osmoadaptive mechanism.
-    predicate_id: RO:0002327
-  - subject: osmotic_balance
-    predicate: promotes
-    object: maximal_growth_rate
-    description: Maintained osmotic balance promotes peak growth at the optimal NaCl
-      concentration.
-    evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: optimum
-      notes: Supports peak growth at the optimal NaCl as the operational definition
-        of NaCl optimum.
-    predicate_id: RO:0002213
-  - subject: maximal_growth_rate
-    predicate: manifests as
-    object: nacl_optimum_trait
-    description: The NaCl concentration at which peak growth is achieved manifests
-      the NaCl-optimum phenotype.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: optimal NaCl
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: ambient_nacl
-    predicate: causes
-    object: osmotic_stress
-    description: External NaCl creates the osmotic imbalance that requires osmoadaptive
-      compensation.
-    evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: cytoplasm has to be at least isoosmotic
-      notes: Verified against the open Oren review; halophilic cells must osmotically
-        balance the cytoplasm against high-salt medium.
-    predicate_id: biolink:causes
-  - subject: salt_in_strategy
-    predicate: increases
-    object: intracellular_k_accumulation
-    description: The salt-in strategy accumulates molar potassium and chloride concentrations
-      in the cytoplasm.
-    evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: accumulation of molar concentrations of potassium and chloride
-      notes: Verified against the open Oren review; high-salt-in organisms balance
-        external salt primarily with intracellular KCl.
-    predicate_id: RO:0002213
-  - subject: acidic_proteome
-    predicate: enables
-    object: protein_stability_high_salt
-    description: An acidic proteome enables protein folding and enzymatic function
-      under near-saturating intracellular salt.
-    evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: extensive adaptation of the intracellular enzymatic machinery
-      notes: Verified against the open Oren review; high-salt-in strategists require
-        intracellular enzymatic machinery adapted to molar salt.
-    predicate_id: RO:0002327
-  - subject: compatible_solute_accumulation
-    predicate: regulates
-    object: osmotic_balance
-    description: Organic compatible-solute accumulation regulates osmotic balance
-      while limiting inorganic salt in the cytoplasm.
-    evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: exclude salt from their cytoplasm as much as possible
-      notes: Verified against the open Oren review; the salt-out strategy excludes
-        salt from the cytoplasm and accumulates organic solutes that minimally perturb
-        enzymatic activity.
-    predicate_id: RO:0002211
-  - subject: compatible_solute_uptake
+  - subject: nacl_concentration
     predicate: associated with
-    object: lower_energetic_cost
-    description: Compatible-solute uptake is associated with lower energetic cost
-      than de novo compatible-solute synthesis.
+    object: measured_growth_rate
+    description: Growth of O15-7 was compared over a much larger set of NaCl concentrations
+      than those giving the highest rate.
     evidence:
-    - reference: DOI:10.3389/fmicb.2022.846677
-      snippet: uptake of compatible solute from the medium is preferred
-      notes: Verified against the open Halomonas elongata review; external compatible-solute
-        uptake is energetically preferred over de novo synthesis.
+    - reference: DOI:10.2323/jgam.48.269
+      snippet: with a range of 0-22.0%
+      notes: The paper gives this range in the same sentence as the optimum.
     predicate_id: biolink:associated_with
-  - subject: na_k_h_transport_activity
-    predicate: regulates
-    object: cellular_ion_homeostasis
-    description: Na+/K+/H+ transporter activity contributes to cellular ion homeostasis
-      under varying salinities.
+  - subject: measured_growth_rate
+    predicate: defines
+    object: nacl_optimum
+    description: For O15-7 the authors identified optima by comparing the maximum
+      specific growth rate.
     evidence:
-    - reference: DOI:10.1128/aem.00145-24
-      snippet: transport systems that regulate intracellular Na+/K+/H+ concentration
-      notes: Verified against the Xing et al. long-term salinity-stress study; the
-        edge was broadened from Na+ homeostasis to match the reported Na+/K+/H+ transporter
-        and intracellular K+ response.
-    predicate_id: RO:0002211
-  - subject: intracellular_k_accumulation
-    predicate: contributes to
-    object: osmotic_balance
-    description: Intracellular KCl accumulation is a salt-in osmoadaptation route
-      that contributes to balancing external salt.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2013.00315
-      snippet: Extremely halophilic microorganisms that accumulate KCl for osmotic
-        balance
-      notes: Verified against the open Oren minireview; the connector links KCl accumulation
-        to osmotic balance without making the salt-in strategy universal for every
-        NaCl optimum.
-    predicate_id: RO:0002326
-  - subject: salt_in_strategy
+    - reference: DOI:10.2323/jgam.48.269
+      snippet: optima were determined based on the maximum specific growth rate
+      notes: Page 271 specifies the criterion for comparing concentrations.
+    predicate_id: METPO:2007500
+  - subject: nacl_optimum
     predicate: associated with
-    object: acidic_proteome
-    description: Salt-in osmoadaptation is associated with proteome-scale acidic adaptation
-      for molar intracellular KCl.
+    object: nacl_range
+    description: For A10 the NaCl concentration of best growth falls within its observed
+      range.
     evidence:
-    - reference: DOI:10.3389/fmicb.2013.00315
-      snippet: have a large excess of acidic amino acids in their proteins
-      notes: Verified against the open Oren minireview; the connector keeps acidic-proteome
-        composition scoped to salt-in strategists.
+    - reference: DOI:10.1099/ijs.0.001461-0
+      snippet: 5-17.5 % (w/v) with optimum growth at 10 %
+      notes: The two limits and the optimum come from the same isolate.
     predicate_id: biolink:associated_with
-  - subject: compatible_solute_uptake
+  - subject: respiratory_conditions
     predicate: associated with
-    object: compatible_solute_accumulation
-    description: External compatible-solute uptake is associated with the salt-out
-      branch that accumulates organic osmolytes for osmoadaptation.
+    object: nacl_optimum
+    description: Halomonas campisalis grew best at 20 g/L NaCl under aerobic conditions
+      and at 30 g/L under denitrifying conditions.
     evidence:
-    - reference: DOI:10.3389/fmicb.2022.846677
-      snippet: Uptake of ectoine from the medium is facilitated by the osmoregulated
-        TRAP transporter TeaABC
-      notes: Verified against the open Halomonas elongata review; the connector treats
-        uptake as an accumulation branch with a lower energetic cost than de novo
-        synthesis.
+    - reference: DOI:10.1111/j.1574-6968.2007.00851.x
+      snippet: both aerobic and denitrifying conditions
+      notes: The authors list the two conditions and the corresponding optima in that
+        order.
     predicate_id: biolink:associated_with
-  - subject: cellular_ion_homeostasis
-    predicate: associated with
-    object: osmotic_balance
-    description: Na+/K+/H+ transporter control of cellular ion homeostasis is associated
-      with osmotic balancing during salinity change.
+  - subject: nacl_optimum
+    predicate: is a
+    object: numeric_salinity_parent
+    description: The numerical optimum for A10 is reported as a concentration of NaCl.
     evidence:
-    - reference: DOI:10.1128/aem.00145-24
-      snippet: ensuring cellular ion homeostasis under varying salinities
-      notes: Verified against the Xing et al. long-term salinity-stress study; the
-        connector places the species-specific transporter response inside the osmotic-balance
-        context.
-    predicate_id: biolink:associated_with
+    - reference: DOI:10.1099/ijs.0.001461-0
+      snippet: optimum growth at 10 % (w/v) NaCl
+      notes: The unit is percentage by mass per volume.
+    predicate_id: rdfs:subClassOf
+  - subject: nacl_optimum
+    predicate: is a
+    object: optimum_phenotype
+    description: The concentration yielding best growth can be specific to the conditions
+      of the comparison.
+    evidence:
+    - reference: DOI:10.1111/j.1574-6968.2007.00851.x
+      snippet: optimal growth occurring at 20 and 30
+      notes: The study reports two condition-specific values.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.815612+00:00'
   curator: seed_from_metpo
@@ -456,4 +307,11 @@ curation_history:
   changes: 'Addressed PR #664 adversarial review: replaced copied nonmechanistic bridge
     snippets with independent exact source snippets while preserving the existing
     connector edge scope.'
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:42Z'
+  curator: codex
+  action: VERIFY_SALT_OPTIMUM_FROM_MAXIMUM_SPECIFIC_RATE
+  changes: Verify the growth criterion in the original article and the numerical observations
+    in the species description. Distinguish an interval under one set of conditions
+    from separate optima reported for two conditions.
   llm_assisted: true

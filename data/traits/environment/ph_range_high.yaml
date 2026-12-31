@@ -1,8 +1,8 @@
 identifier: METPO:1000464
 label: pH range high
-definition: A pH range phenotype in which the growth-supporting external pH range
-  spans approximately 10–14, characteristic of extreme-alkaliphile physiology.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH range phenotype in which the observed interval of external pH values
+  supporting growth lies within approximately pH 10 to 14.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -22,184 +22,96 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: alkaliphiles
-  notes: pH-homeostasis review supports extreme-alkaliphile physiology growing at
-    external pH above 10.
-- reference: DOI:10.1016/j.tim.2007.02.005
-  snippet: proton motive force
-  notes: pH-homeostasis review supports robust Na+/H+ antiporter activity as the extreme-alkaliphile
-    mechanism sustaining the proton motive force above pH 10.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 6 categories (0–4,≥4-6, ≥6-7,≥7-<8, ≥8-10, ≥10-14)
+  notes: The 2021 table assigns up to five range classes per strain. This record uses
+    the inclusive limits of the pinned ontology.
+- reference: DOI:10.1111/j.1462-2920.2011.02591.x
+  snippet: extreme but facultative alkaliphile
+  notes: The authors describe OF4 as facultative. The lower end of the observed interval
+    matters when assigning a complete range.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Range of pH where a strain can grow (from values labeled as minimum and
+    maximum)
+  notes: The revised database uses the two growth limits. Its five range classes differ
+    from the six in the original table.
+- reference: DOI:10.1128/jb.176.11.3111-3116.1994
+  snippet: external pH values of 7.5 and 10.6
+  notes: The original study records growth below 10 as well as above it. The reported
+    cutoff near 11.4 depends on the doubling time criterion.
+- reference: DOI:10.1007/s007920050003
+  snippet: designation B. pseudofirmus OF4
+  notes: The authors reassigned the isolate previously called Bacillus firmus OF4.
+    The current NCBI name for the species is Alkalihalophilus pseudofirmus.
 causal_graphs:
-- graph_id: ph_range_high_extreme_alkaliphile
-  title: pH-range-high extreme-alkaliphile range
+- graph_id: high_external_ph_interval_and_the_limits_of_the_of4_comparison
+  title: Growth above pH 10 and the limits of the OF4 comparison
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking extreme-alkaliphile Na+/H+ antiporter activity
-    to a pH growth range extending above 10.
+  scope_notes: The evidence for the pH 10 to 14 class comes from the classification
+    and the inclusive METPO bounds. OF4 illustrates the broader pH range trait only.
+    A primary report documenting both limits within this class is still needed for
+    a canonical example.
+  description: The lower end of the OF4 growth interval falls below pH 10. OF4 illustrates
+    how a measured range can overlap the high class without fitting wholly inside
+    it.
   nodes:
-  - node_id: ph_range_high_trait
+  - node_id: ph_range_high
     label: pH range high
     node_type: TRAIT
+    description: A pH range phenotype in which the observed interval of external pH
+      values supporting growth lies within approximately pH 10 to 14.
     grounding: METPO:1000464
-    description: pH growth-supporting range extending above ~10.
+  - node_id: ph_delta
+    label: pH delta
+    node_type: TRAIT
+    description: The difference between the upper and lower pH limits supporting growth.
+    grounding: METPO:1000232
   - node_id: ph_range
     label: pH range
     node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
     grounding: METPO:1000332
-    description: Span of external pH values supporting growth.
-  - node_id: extreme_alkaliphile_antiport
-    label: extreme-alkaliphile Na+/H+ antiport
-    node_type: BIOLOGICAL_PROCESS
-    description: Robust Na+/H+ antiporter activity importing H+ at strongly alkaline
-      external pH.
-  - node_id: mrp_antiporter_complex
-    label: Mrp Na+/H+ antiporter complex
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Hetero-oligomeric CPA3-family Na+/H+ antiporter complex essential
-      at high external pH.
-    gene_symbols:
-    - mrpA
-    - mrpB
-    - mrpC
-    - mrpD
-    - mrpE
-    - mrpF
-    - mrpG
-    operon: mrpA-G
-  - node_id: membrane_potential
-    label: transmembrane potential (delta-psi)
-    node_type: QUALITY
-    description: Large transmembrane electrical potential energizing electrogenic
-      cation/H+ antiport.
-  - node_id: na_solute_symporters
-    label: Na+/solute symporters
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Symporters re-importing Na+ with solutes to supply cytoplasmic Na+
-      for antiport.
-  - node_id: cytoplasmic_na
-    label: cytoplasmic Na+
-    node_type: CHEMICAL
-    description: Intracellular sodium pool required to sustain alkaliphile antiport
-      activity.
-  - node_id: f1fo_atp_synthase
-    label: F1Fo-ATP synthase
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Proton-translocating ATP synthase whose proton uptake contributes
-      to pH homeostasis.
-  - node_id: alkaline_ph_homeostasis
-    label: alkaline pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of a near-neutral cytoplasmic pH against a strongly alkaline
-      exterior.
-  - node_id: external_ph_high
-    label: external pH > 10.3
+  - node_id: external_ph
+    label: external pH
     node_type: ENVIRONMENTAL_FACTOR
-    description: Strongly alkaline external pH above ~10.3.
-  - node_id: carbonate_speciation
-    label: carbonate (CO3 2-) speciation
-    node_type: CHEMICAL
-    description: Shift of dissolved inorganic carbon toward carbonate at high pH.
+    description: The pH of the medium in the reported growth study.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: extreme_alkaliphile_antiport
-    predicate: confers
-    object: ph_range_high_trait
-    description: Robust Na+/H+ antiport enables growth at pH > 10.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: OF4 grew at pH 7.5 and above pH 11.4. The study provides a comparison
+      for the parent trait.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: proton motive force
-      notes: Supports antiporter-driven proton re-import as the extreme-alkaliphile
-        mechanism.
-    predicate_id: METPO:2007700
-  - subject: ph_range_high_trait
+    - reference: DOI:10.1111/j.1462-2920.2011.02591.x
+      snippet: pH range from 7.5 to above 11.4
+      notes: The abstract places the upper limit above 11.4. The lower value of 7.5
+        excludes this strain as a complete pH 10 to 14 example.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: The reported interval spans more than 3.9 pH units.
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2011.02591.x
+      snippet: from 7.5 to above 11.4
+      notes: The difference between 11.4 and 7.5 gives a lower bound on the width.
+        The final upper endpoint remains open.
+    predicate_id: METPO:2007500
+  - subject: ph_range_high
     predicate: is a
     object: ph_range
-    description: pH range high is a quantitative bin of the pH-range phenotype.
+    description: This class describes growth intervals within pH 10 to 14. A single
+      high observation cannot establish both limits.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: alkaliphiles
-      notes: Supports the pH 10–14 range as a value within the pH-range distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: pH_range Range of pH where a strain can grow
+      notes: The table assigns strains to as many as five classes. Whole-interval
+        containment here is a stricter criterion for selecting a canonical example.
     predicate_id: rdfs:subClassOf
-  - subject: mrp_antiporter_complex
-    predicate: confers
-    object: ph_range_high_trait
-    description: The hetero-oligomeric Mrp antiporter has an indispensable role in
-      growth at high pH.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: The unusual hetero-oligomeric Mrp antiporter has an indispensable role
-        at high pH.
-    predicate_id: METPO:2007700
-  - subject: membrane_potential
-    predicate: drives
-    object: mrp_antiporter_complex
-    description: A large transmembrane potential drives electrogenic Na+/H+ antiport
-      that imports H+.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: A large transmembrane potential is essential to drive electrogenic Na+/H+
-        and K+/H+ antiporters that import H+.
-  - subject: na_solute_symporters
-    predicate: supplies
-    object: cytoplasmic_na
-    description: Na+/solute symporters supply the cytoplasmic Na+ required to sustain
-      antiport activity.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: The ongoing requirement for cytoplasmic Na+ to support high levels of
-        alkaliphile antiport activity is met by numerous Na+/solute symporters.
-  - subject: cytoplasmic_na
-    predicate: enables
-    object: extreme_alkaliphile_antiport
-    description: Cytoplasmic Na+ is the substrate that sustains high levels of alkaliphile
-      antiport activity.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: Cytoplasmic Na+ is required to support high levels of alkaliphile antiport
-        activity.
-    predicate_id: RO:0002327
-  - subject: f1fo_atp_synthase
-    predicate: contributes to
-    object: alkaline_ph_homeostasis
-    description: Proton uptake accompanying ATP synthesis contributes to alkaliphile
-      pH homeostasis.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: The proton uptake that accompanies ATP synthesis by the F1Fo-ATP synthase
-        contributes to alkaliphile pH homeostasis.
-    predicate_id: RO:0002326
-  - subject: alkaline_ph_homeostasis
-    predicate: confers
-    object: ph_range_high_trait
-    description: Maintenance of cytoplasmic pH homeostasis enables growth at strongly
-      alkaline external pH.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: Alkaline pH homeostasis underlies extreme-alkaliphile growth above pH
-        10.
-    predicate_id: METPO:2007700
-  - subject: external_ph_high
-    predicate: shifts speciation toward
-    object: carbonate_speciation
-    description: External pH above ~10.3 shifts dissolved inorganic carbon speciation
-      toward carbonate.
-    evidence:
-    - reference: DOI:10.1128/AEM.01557-23
-      notes: DIC speciation shifts strongly with pH, toward CO3= above ~10.3.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.832881+00:00'
   curator: seed_from_metpo
@@ -283,4 +195,11 @@ curation_history:
     contained in pH 10-14. Sources that merely grow above pH 10 also extend below
     the bin and therefore remain parent-level evidence under #591. No paid research
     was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:26Z'
+  curator: codex
+  action: SEPARATE_HIGH_PH_GROWTH_FROM_A_COMPLETE_HIGH_INTERVAL
+  changes: Retain the pH 10 to 14 class without a canonical example. Use OF4 to illustrate
+    the parent interval and a lower bound on its width. Trace the historical change
+    of species name and the doubling time criterion for the earlier growth cutoff.
   llm_assisted: true

@@ -16,43 +16,69 @@ synonyms:
 created_by: Jed Dongjin Kim-Ozaeta
 evidence:
 - reference: DOI:10.1016/j.bbapap.2008.08.012
-  snippet: Acetogenesis and the Wood-Ljungdahl Pathway of CO2 Fixation
-  notes: Review supports acetogenesis via the Wood-Ljungdahl CO2-fixation pathway.
-- reference: DOI:10.1196/annals.1419.015
-  snippet: convert carbon dioxide and CO into acetyl-CoA
-  notes: Supports acetyl-CoA formation from CO2 and CO in acetogens.
+  snippet: acetyl-CoA synthesis
+  notes: Sections III-V support reductive bacterial carbon fixation and distinguish
+    the acetyl-CoA endpoint from subsequent acetate formation. The represented core
+    does not independently establish every variant in the preserved broad definition.
+- reference: DOI:10.1073/pnas.220404397
+  snippet: CO oxidation activity
+  notes: Primary cloning/reconstitution work supports subunit identity, activation
+    and exchange/oxidation activity. It does not directly measure a complete forward
+    CO2-to-acetate pathway. The graph separately cites Seravalli for forward product
+    formation.
+- reference: DOI:10.1128/JB.00357-18
+  snippet: acetate production
+  notes: A. woodii DSM1030 deletion, growth, membrane and resting-cell experiments
+    support conditional physiology. The mutant retains residual acetate production;
+    the tested wild type produces only detectable acetate in the reported fructose
+    product panel.
 canonical_examples:
 - taxon_id: NCBITaxon:1525
   taxon_label: Neomoorella thermoacetica
-  note: THE model acetogen used to elucidate the Wood-Ljungdahl pathway (formerly
-    Moorella/Clostridium thermoaceticum). Acetobacterium woodii is the modern bioenergetics
-    model.
-  reference: DOI:10.1073/pnas.220404397
+  reference: DOI:10.1016/j.bbapap.2008.08.012
+  note: The review describes M. thermoacetica as a model acetogen and the organism
+    used to resolve the bacterial reductive pathway. Current N. thermoacetica naming
+    is independently checked in P27988. Native DSM521 and recombinant host preparations
+    in the separate primary ACS study are not identical stocks.
+- taxon_id: NCBITaxon:33952
+  taxon_label: Acetobacterium woodii
+  reference: DOI:10.1128/JB.00357-18
+  note: DSM1030 wild-type and rnf-deletion experiments distinguish H2/CO2 growth,
+    resting-cell acetate production and fructose product profiles. Acetate-only detection
+    is conditional and is not a complete carbon/electron balance or proof of universal
+    product exclusivity.
 causal_graphs:
 - graph_id: acetogenesis_wood_ljungdahl
-  title: Acetogenesis Wood-Ljungdahl mechanism
-  description: Evidence-backed causal sketch linking anaerobic carbon fixation through
-    the Wood-Ljungdahl pathway to acetate production.
+  title: Acetyl-CoA formation, downstream acetate production and bounded Rnf physiology
+  description: Separate protein, activity, pathway and phenotype evidence while preserving
+    their organism and assay boundaries.
   scope_status: MECHANISTIC
-  scope_notes: The graph represents canonical Wood-Ljungdahl acetogenesis. The AcsB
-    example is one component of the CODH/ACS complex and supports acetyl-CoA formation;
-    it is not presented as a marker sufficient by itself to infer acetogenesis.
+  scope_notes: The folate-dependent bacterial branches are review-supported context;
+    direct primary evidence concerns ACS condensation in native M. thermoacetica DSM521
+    and a distinct recombinant E. coli preparation. Loke exchange assays do not measure
+    net forward acetyl-CoA synthesis. P27988 is a current component reference, not
+    a verified historical construct. The represented chemical inputs/outputs are not
+    a fully speciated carrier equation, and no elementary nickel-state cycle is asserted.
+    The reductive pathway ends at acetyl-CoA; downstream acetate reactions are separate.
+    Where present, Rnf/phenotype edges concern A. woodii DSM1030, not a composite
+    single-organism pathway. Mutant residual acetate, conditional product panels and
+    incomplete assay recovery remain explicit. No fixed ATP yield, universal Rnf/Ech
+    architecture or full archaeal variant coverage is claimed. Source text/captions
+    were inspected with the retained access limitations; original figure pixels and
+    raw data were unavailable.
   nodes:
   - node_id: acetogenesis_trait
     label: Acetogenesis
     node_type: TRAIT
+    description: The maintained trait concept. The represented bacterial examples
+      do not establish every organism, substrate or energetic variant.
     grounding: METPO:1000845
-    description: Acetate-producing anaerobic metabolism.
-  - node_id: anaerobic_condition
-    label: anaerobic condition
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Oxygen-free condition required for many acetogenic enzymes.
-    grounding: PATO:0001456
   - node_id: wood_ljungdahl_pathway
     label: Wood-Ljungdahl pathway
     node_type: PATHWAY
-    description: Reductive acetyl-CoA pathway used by acetogens.
-    grounding: GO:0030634
+    description: Reductive carbon fixation by the acetyl-CoA pathway, ending at acetyl-CoA.
+      The represented folate-dependent bacterial route is distinct from downstream
+      acetate production and reverse acetyl-CoA oxidation.
     related_records:
     - corpus: PathwayMech
       identifier: WikiPathways:WP5019
@@ -62,12 +88,18 @@ causal_graphs:
         for acetogenesis; the bacterial exemplar does not establish archaeal variants.
         No exact equivalence or transfer of organism scope is asserted.'
       source_version: aa305727458c44ab05614901334540e2c87a9f3a
+    grounding: GO:0030634
   - node_id: acetyl_coa_synthase
-    label: acetyl-CoA synthase (ACS)
+    label: ACS catalytic protein component
     node_type: GENE_OR_PROTEIN
-    description: AcsB component of CODH/ACS that forms acetyl-CoA where the carbonyl
-      and methyl branches converge.
-    grounding: GO:0043884
+    description: ACS component performing condensation. The combined CODH/ACS assembly,
+      ACS catalytic activity and reference alpha protein are distinct.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0043884 is an activity, not a protein. The checked IPR004461
+      candidate has divergent subunit nomenclature and mixed functional description,
+      so it is not asserted as an exact component grounding.
+    gene_symbols:
+    - acsB
     protein_examples:
     - uniprot_id: UniProtKB:P27988
       protein_label: Carbon monoxide dehydrogenase/acetyl-CoA synthase subunit alpha
@@ -75,213 +107,362 @@ causal_graphs:
       taxon_id: NCBITaxon:1525
       taxon_label: Neomoorella thermoacetica
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 126
+      retrieved_on: '2026-12-12'
+      entry_version: 127
       sequence_version: 1
-      role: AcsB alpha component that combines CO, CoA, and the CoFeSP-borne methyl
-        group to form acetyl-CoA; this accession is not the complete CODH/ACS complex.
+      role: Reference ACS alpha component from N. thermoacetica; acsB is the paper-based
+        gene name, not a field supplied by this native entry. This is not the full
+        CODH/ACS complex or an authenticated historical construct. Native DSM521 and
+        separately expressed BL21 preparations in Seravalli are distinct from the
+        Loke JM109 preparation.
       evidence:
       - reference: DOI:10.1073/pnas.220404397
-        snippet: Genes acsA and acsB encode the beta and alpha subunits
-        notes: The primary cloning and reconstitution study identifies acsB as the
-          alpha component of active CODH/ACS from C. thermoaceticum; UniProtKB P27988
-          verifies the reviewed current N. thermoacetica taxon mapping.
+        notes: Methods, Table 1 and Results support recombinant subunit identity and
+          activation/exchange assays, not a measured complete forward acetogenic pathway.
+          Historical residue numbering is not mapped to the current reference. Forward
+          product formation is supported separately by the Seravalli edge evidence;
+          this reference does not itself establish net forward synthesis.
+        snippet: CO/acetyl-CoA exchange
+  - node_id: acs_activity
+    label: CO-methylating acetyl-CoA synthase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Forward acetyl-CoA formation in the selected native and recombinant
+      preparations; the native GO/UniProt equation is written in the reverse direction.
+    grounding: GO:0043884
   - node_id: carbon_dioxide
     label: carbon dioxide
     node_type: CHEMICAL
+    description: Carbon source for the two summarized reductive branches.
     grounding: CHEBI:16526
-    description: Carbon substrate fixed by the Wood-Ljungdahl pathway.
   - node_id: carbon_monoxide
     label: carbon monoxide
     node_type: CHEMICAL
+    description: Carbonyl input to ACS. Free CO reference identity does not specify
+      an enzyme-bound metal-carbonyl state or whole-cell CO growth.
     grounding: CHEBI:17245
-    description: Carbon substrate or intermediate in acetyl-CoA synthesis.
-  - node_id: acetyl_coa
-    label: acetyl-CoA
+  - node_id: coa
+    label: coenzyme A(4-)
     node_type: CHEMICAL
-    grounding: CHEBI:15351
-    description: Central product of Wood-Ljungdahl carbon fixation.
+    description: CoA substrate, represented by the checked tetraanion; assay-dominant
+      protonation is not measured.
+    grounding: CHEBI:57287
+  - node_id: acetyl_coa
+    label: acetyl-CoA(4-)
+    node_type: CHEMICAL
+    description: Acetyl-CoA product, represented by the checked tetraanion rather
+      than the older neutral reference.
+    grounding: CHEBI:57288
+  - node_id: methyl_cfesp
+    label: methylated corrinoid iron-sulfur carrier
+    node_type: CHEMICAL
+    description: Protein-bound methyl donor used in the ACS experiment. CHEBI:85035
+      denotes only a methyl-cobalt moiety and is not an exact identity for this complete
+      carrier.
+  - node_id: demethylated_cfesp
+    label: demethylated corrinoid iron-sulfur carrier
+    node_type: CHEMICAL
+    description: Carrier after methyl transfer; the complete ligated protein state
+      is not equated with monatomic cobalt(I) CHEBI:85033. Detailed activation/redox
+      cycling is outside this graph.
+  - node_id: phosphate
+    label: hydrogenphosphate
+    node_type: CHEMICAL
+    description: Reference hydrogenphosphate input to phosphorolysis, without a measured
+      intracellular speciation claim.
+    grounding: CHEBI:43474
+  - node_id: acetyl_phosphate
+    label: acetyl phosphate(2-)
+    node_type: CHEMICAL
+    description: Activated acetyl intermediate in the acetate-forming sequence.
+    grounding: CHEBI:22191
+  - node_id: adp
+    label: ADP(3-)
+    node_type: CHEMICAL
+    description: Reference ADP trianion for substrate-level phosphorylation.
+    grounding: CHEBI:456216
+  - node_id: atp
+    label: ATP(4-)
+    node_type: CHEMICAL
+    description: Reference ATP tetraanion product of acetate kinase; not an assertion
+      of net pathway ATP gain.
+    grounding: CHEBI:30616
   - node_id: acetate
     label: acetate
     node_type: CHEMICAL
+    description: Acetate product in the represented route; exclusivity requires separate
+      condition-specific evidence.
     grounding: CHEBI:30089
-    description: Primary end product of acetogenesis.
-  - node_id: formate
-    label: formate
-    node_type: CHEMICAL
-    description: Methyl-branch intermediate from CO2 reduction.
-  - node_id: formyl_thf
-    label: 10-formyl-tetrahydrofolate
-    node_type: CHEMICAL
-    description: Methyl-branch folate-bound formyl intermediate.
-  - node_id: methylene_thf
-    label: 5,10-methylene-tetrahydrofolate
-    node_type: CHEMICAL
-    description: Methyl-branch folate-bound methylene intermediate.
-  - node_id: methyl_thf
-    label: 5-methyl-tetrahydrofolate
-    node_type: CHEMICAL
-    description: Methyl-branch folate-bound methyl carrier feeding methyl transfer.
-  - node_id: acetyl_phosphate
-    label: acetyl phosphate
-    node_type: CHEMICAL
-    description: Activated acetyl intermediate from phosphotransacetylase.
-    grounding: CHEBI:15350
-  - node_id: acetate_kinase_step
-    label: acetate kinase step
+  - node_id: phosphate_acetyltransferase_activity
+    label: phosphate acetyltransferase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Phosphorolysis of acetyl-CoA to acetyl phosphate and CoA; no exact
+      pta/pduL gene assignment is introduced.
+    grounding: GO:0008959
+  - node_id: acetate_kinase_activity
+    label: acetate kinase activity
+    node_type: MOLECULAR_FUNCTION
+    description: ATP-forming reaction from acetyl phosphate and ADP; distinct from
+      the opposite direction used in the native GO definition.
+    grounding: GO:0008776
+  - node_id: rnf_complex
+    label: Rnf complex
+    node_type: GENE_OR_PROTEIN
+    description: A. woodii DSM1030 membrane complex tested by rnfCDGEAB deletion in
+      a pyrE background; distinct from Ech and from the N. thermoacetica ACS preparation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The selected primary study identifies a multisubunit Rnf assembly.
+      No independently checked exact complex identifier or component accession is
+      supplied for this example.
+    gene_symbols:
+    - rnfC
+    - rnfD
+    - rnfG
+    - rnfE
+    - rnfA
+    - rnfB
+  - node_id: rnf_coupled_transport
+    label: ferredoxin:NAD+ reduction coupled to sodium translocation
     node_type: BIOLOGICAL_PROCESS
-    description: Substrate-level phosphorylation step in which acetate kinase converts
-      acetyl phosphate to acetate, yielding ATP.
-  - node_id: atp
-    label: ATP
-    node_type: CHEMICAL
-    description: Energy currency generated by substrate-level phosphorylation at acetate
-      kinase.
+    description: Membrane and inverted-vesicle assay context. Added CODH/CO supplies
+      reductant in vitro; transport orientation is not silently equated with whole-cell
+      outward pumping.
+  - node_id: h2_co2_growth
+    label: A. woodii growth on H2/CO2
+    node_type: BIOLOGICAL_PROCESS
+    description: Tested growth phenotype. Nongrowing mutant resting cells still retain
+      acetate production, so growth loss is not universal elimination of the acetate
+      reaction.
   edges:
-  - subject: acetogenesis_trait
-    predicate: occurs in
-    object: anaerobic_condition
-    description: Acetogenesis is typically an anaerobic metabolism.
-    evidence:
-    - reference: DOI:10.1016/j.bbapap.2008.08.012
-      snippet: grow organisms and work with enzymes under strictly oxygen-free conditions
-      notes: Review emphasizes oxygen-free handling for acetogenic enzymes and organisms.
-    predicate_id: biolink:occurs_in
-  - subject: acetogenesis_trait
-    predicate: has mechanistic pathway
-    object: wood_ljungdahl_pathway
-    description: The Wood-Ljungdahl pathway is the central acetogenic carbon-fixation
-      route.
-    evidence:
-    - reference: DOI:10.1016/j.bbapap.2008.08.012
-      snippet: Wood-Ljungdahl Pathway of CO2 Fixation
-      notes: Review title and scope support pathway assignment.
-  - subject: carbon_dioxide
-    predicate: participates in
-    object: wood_ljungdahl_pathway
-    description: Carbon dioxide is fixed through the Wood-Ljungdahl pathway.
-    evidence:
-    - reference: DOI:10.1016/j.bbapap.2008.08.012
-      snippet: CO2 Fixation
-      notes: Supports CO2 as a pathway substrate.
-    predicate_id: biolink:participates_in
-  - subject: carbon_monoxide
-    predicate: participates in
-    object: wood_ljungdahl_pathway
-    description: Carbon monoxide can be converted through the acetogenic pathway.
-    evidence:
-    - reference: DOI:10.1196/annals.1419.015
-      snippet: convert carbon dioxide and CO into acetyl-CoA
-      notes: Supports CO as a substrate for acetogenic acetyl-CoA synthesis.
-    predicate_id: biolink:participates_in
   - subject: acetyl_coa_synthase
-    predicate: catalyzes formation of
-    object: acetyl_coa
-    description: The AcsB component of CODH/ACS catalyzes acetyl-CoA formation at
-      convergence of the Wood-Ljungdahl pathway branches.
+    predicate: catalyzes
+    object: acs_activity
+    description: The ACS component catalyzes the condensation reaction.
     evidence:
-    - reference: DOI:10.1073/pnas.220404397
-      snippet: Genes acsA and acsB encode the beta and alpha subunits
-      notes: Active AcsAB was reconstituted in the primary study; the edge is scoped
-        to AcsB acting as a component of CODH/ACS, not as a standalone complete complex.
+    - reference: DOI:10.1074/jbc.M709470200
+      notes: Methods and Results, native and recombinant ACS preparations and radiolabeled
+        product recovery; not sequence authentication.
+      snippet: condensation
     predicate_id: biolink:catalyzes
-  - subject: wood_ljungdahl_pathway
+  - subject: acs_activity
+    predicate: has input
+    object: carbon_monoxide
+    description: Selected substrate of the forward ACS condensation.
+    evidence:
+    - reference: DOI:10.1074/jbc.M709470200
+      notes: Pulse-chase experiments and acetyl-CoA HPLC recovery. Dephospho-CoA is
+        a separate surrogate; isotope recovery is not total net product yield.
+      snippet: carbonylation
+    predicate_id: RO:0002233
+  - subject: acs_activity
+    predicate: has input
+    object: coa
+    description: Selected substrate of the forward ACS condensation.
+    evidence:
+    - reference: DOI:10.1074/jbc.M709470200
+      notes: Pulse-chase experiments and acetyl-CoA HPLC recovery. Dephospho-CoA is
+        a separate surrogate; isotope recovery is not total net product yield.
+      snippet: substrates, CoA
+    predicate_id: RO:0002233
+  - subject: acs_activity
+    predicate: has input
+    object: methyl_cfesp
+    description: Selected substrate of the forward ACS condensation.
+    evidence:
+    - reference: DOI:10.1074/jbc.M709470200
+      notes: Pulse-chase experiments and acetyl-CoA HPLC recovery. Dephospho-CoA is
+        a separate surrogate; isotope recovery is not total net product yield.
+      snippet: methylated CFeSP
+    predicate_id: RO:0002233
+  - subject: acs_activity
     predicate: has output
     object: acetyl_coa
-    description: The Wood-Ljungdahl pathway synthesizes acetyl-CoA.
+    description: Labeled carbon is recovered in acetyl-CoA.
     evidence:
-    - reference: DOI:10.1196/annals.1419.015
-      snippet: convert carbon dioxide and CO into acetyl-CoA
-      notes: Supports acetyl-CoA as pathway product.
+    - reference: DOI:10.1074/jbc.M709470200
+      notes: Results, native/recombinant enzyme pulse-chase assays; distinct from
+        the CO/acetyl-CoA exchange assay and from complete CO2 fixation.
+      snippet: acetyl-CoA synthesis
     predicate_id: RO:0002234
-  - subject: acetyl_coa
-    predicate: precursor of
-    object: acetate
-    description: Acetyl-CoA is converted onward to acetate in acetogenesis.
+  - subject: acs_activity
+    predicate: has output
+    object: demethylated_cfesp
+    description: Methyl transfer leaves the demethylated corrinoid carrier.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043884
+      notes: Native GO reaction definition identifies the demethylated carrier side
+        of the reversible reaction. Forward direction is supported by the separately
+        cited primary condensation experiments; direct isolated carrier-state recovery
+        is not claimed.
+      snippet: Co(I)-[corrinoid Fe-S protein]
+    predicate_id: RO:0002234
+  - subject: acs_activity
+    predicate: part of
+    object: wood_ljungdahl_pathway
+    description: This component belongs to the represented reductive pathway.
     evidence:
     - reference: DOI:10.1016/j.bbapap.2008.08.012
-      snippet: Energy metabolism associated with acetogenesis
-      notes: Review discusses acetogenic energy metabolism downstream of acetyl-CoA
-        synthesis.
-  - subject: carbon_dioxide
-    predicate: is converted to
-    object: formate
-    description: CO2 is reduced to formate by formate dehydrogenase / HDCR, the first
-      methyl-branch step.
+      notes: Sections IV-V and Figure 1 caption; original figure pixels and underlying
+        cited experiments are not independently inspected.
+      snippet: acetyl-CoA synthesis
+    predicate_id: biolink:part_of
+  - subject: wood_ljungdahl_pathway
+    predicate: contributes to
+    object: acetogenesis_trait
+    description: Reductive acetyl-CoA synthesis supplies the represented pathway contribution.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      notes: FDH reduces CO2 to formate; HDCR catalyzes hydrogen-dependent CO2 reduction
-        to formate (methyl-branch core step).
-  - subject: formate
-    predicate: is converted to
-    object: formyl_thf
-    description: Formate is condensed onto tetrahydrofolate by formyl-THF synthetase
-      (Fhs).
+    - reference: DOI:10.1016/j.bbapap.2008.08.012
+      notes: Sections III-V distinguish carbon fixation from acetogenic product and
+        energy phenotypes. The pathway alone is not sufficient to establish acetate
+        exclusivity.
+      snippet: acetogenesis
+    predicate_id: RO:0002326
+  - subject: phosphate_acetyltransferase_activity
+    predicate: has input
+    object: acetyl_coa
+    description: Substrate in the represented acetate-forming direction.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      notes: FTS (formyl-THF synthetase) converts formate to formyl-THF consuming
-        1 ATP; canonical WLP methyl-branch step.
-  - subject: formyl_thf
-    predicate: is converted to
-    object: methylene_thf
-    description: Formyl-THF is processed by cyclohydrolase and methylene-THF dehydrogenase
-      (FolD) to methylene-THF.
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008959
+      notes: Native GO reaction definition and the reviewed downstream acetogenic
+        sequence. The chemical forms are independently checked; no exact protein-gene
+        assignment, flux or assay speciation is inferred.
+      snippet: acetyl-CoA + phosphate
+    predicate_id: RO:0002233
+  - subject: phosphate_acetyltransferase_activity
+    predicate: has input
+    object: phosphate
+    description: Substrate in the represented acetate-forming direction.
     evidence:
-    - reference: DOI:10.34726/hss.2024.114566
-      notes: 5,10-methenyl-THF cyclohydrolase and NAD-dependent 5,10-methylene-THF
-        dehydrogenase convert formyl-THF to methylene-THF.
-  - subject: methylene_thf
-    predicate: is converted to
-    object: methyl_thf
-    description: Methylene-THF is reduced to methyl-THF by methylene-THF reductase
-      (MTHFR).
-    evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      notes: MTHFR reduces methenyl-THF to methylene-THF to methyl-THF; common acetogen
-        methyl-branch step.
-  - subject: carbon_dioxide
-    predicate: is converted to
-    object: carbon_monoxide
-    description: CO2 is reduced to CO by carbon monoxide dehydrogenase (CODH) in the
-      carbonyl branch.
-    evidence:
-    - reference: DOI:10.34726/hss.2024.114566
-      notes: In the carbonyl branch CODH reduces CO2 to CO; central carbonyl-branch
-        step.
-  - subject: acetyl_coa
-    predicate: is converted to
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008959
+      notes: Native GO reaction definition and the reviewed downstream acetogenic
+        sequence. The chemical forms are independently checked; no exact protein-gene
+        assignment, flux or assay speciation is inferred.
+      snippet: acetyl-CoA + phosphate
+    predicate_id: RO:0002233
+  - subject: phosphate_acetyltransferase_activity
+    predicate: has output
     object: acetyl_phosphate
-    description: Acetyl-CoA is converted to acetyl phosphate by phosphotransacetylase
-      (PTA).
+    description: Product in the represented acetate-forming direction.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      notes: PTA and ACK convert acetyl-CoA to acetate; PTA yields acetyl phosphate.
-  - subject: acetyl_phosphate
-    predicate: is converted to
-    object: acetate
-    description: Acetyl phosphate is converted to acetate by acetate kinase (ACK),
-      yielding ATP by substrate-level phosphorylation.
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008959
+      notes: Native GO reaction definition and the reviewed downstream acetogenic
+        sequence. The chemical forms are independently checked; no exact protein-gene
+        assignment, flux or assay speciation is inferred.
+      snippet: acetyl phosphate
+    predicate_id: RO:0002234
+  - subject: phosphate_acetyltransferase_activity
+    predicate: has output
+    object: coa
+    description: Product in the represented acetate-forming direction.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      notes: ACK (acetate kinase) converts acetyl-phosphate to acetate, yielding ATP
-        via SLP; trait-defining end-product step.
-  - subject: acetate_kinase_step
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008959
+      notes: Native GO reaction definition and the reviewed downstream acetogenic
+        sequence. The chemical forms are independently checked; no exact protein-gene
+        assignment, flux or assay speciation is inferred.
+      snippet: phosphate = CoA
+    predicate_id: RO:0002234
+  - subject: acetate_kinase_activity
     predicate: has input
     object: acetyl_phosphate
-    description: Acetate kinase consumes acetyl phosphate in the substrate-level phosphorylation
-      step.
+    description: Substrate in the represented acetate-forming direction.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      notes: ACK convert acetyl-phosphate to acetate, yielding ATP via SLP.
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008776
+      notes: Native GO identifies the reversible activity and its chemical participants.
+        The ATP-forming direction in the acetogenic sequence is supported by Ragsdale2008
+        section V.C and energy-metabolism discussion, rather than inferred from the
+        displayed equation direction alone.
+      snippet: acetyl phosphate
     predicate_id: RO:0002233
-  - subject: acetate_kinase_step
+  - subject: acetate_kinase_activity
+    predicate: has input
+    object: adp
+    description: Substrate in the represented acetate-forming direction.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008776
+      notes: Native GO identifies the reversible activity and its chemical participants.
+        The ATP-forming direction in the acetogenic sequence is supported by Ragsdale2008
+        section V.C and energy-metabolism discussion, rather than inferred from the
+        displayed equation direction alone.
+      snippet: ADP + acetyl phosphate
+    predicate_id: RO:0002233
+  - subject: acetate_kinase_activity
+    predicate: has output
+    object: acetate
+    description: Product in the represented acetate-forming direction.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008776
+      notes: Native GO identifies the reversible activity and its chemical participants.
+        The ATP-forming direction in the acetogenic sequence is supported by Ragsdale2008
+        section V.C and energy-metabolism discussion, rather than inferred from the
+        displayed equation direction alone.
+      snippet: ATP + acetate
+    predicate_id: RO:0002234
+  - subject: acetate_kinase_activity
     predicate: has output
     object: atp
-    description: The acetate kinase step generates ATP via substrate-level phosphorylation.
+    description: Product in the represented acetate-forming direction.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      notes: ACK convert acetyl-phosphate to acetate, yielding ATP via SLP.
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008776
+      notes: Native GO identifies the reversible activity and its chemical participants.
+        The ATP-forming direction in the acetogenic sequence is supported by Ragsdale2008
+        section V.C and energy-metabolism discussion, rather than inferred from the
+        displayed equation direction alone.
+      snippet: acetate kinase activity
     predicate_id: RO:0002234
+  - subject: rnf_complex
+    predicate: catalyzes
+    object: rnf_coupled_transport
+    description: The Rnf-containing membrane preparation supports coupled redox/transport
+      activity.
+    evidence:
+    - reference: DOI:10.1128/JB.00357-18
+      notes: 'Results and Figure 2: loss in rnf-deleted membranes/vesicles. Regional
+        PCR/Sanger and a pyrE control were reported; complementation and genome-wide
+        off-target exclusion were not established by inspected text.'
+      snippet: translocation activity
+    predicate_id: biolink:catalyzes
+  - subject: rnf_complex
+    predicate: contributes to
+    object: h2_co2_growth
+    description: Rnf supports autotrophic growth under the tested conditions.
+    evidence:
+    - reference: DOI:10.1128/JB.00357-18
+      notes: Figure 2 growth comparison and Figure 3 resting-cell experiments. Mutant
+        acetate production remains about one fifth of wild type; it lacks the measured
+        ATP increase under the tested pulse conditions.
+      snippet: rnf deletion mutant
+    predicate_id: RO:0002326
+  - subject: h2_co2_growth
+    predicate: contributes to
+    object: acetogenesis_trait
+    description: This strain-specific growth phenotype contextualizes acetogenic metabolism.
+    evidence:
+    - reference: DOI:10.1128/JB.00357-18
+      notes: A. woodii DSM1030 experiments; neither exact ATP/ion stoichiometry nor
+        universal Rnf dependence across acetogens is asserted.
+      snippet: acetate production
+    predicate_id: RO:0002326
+  - subject: wood_ljungdahl_pathway
+    predicate: has input
+    predicate_id: RO:0002233
+    object: carbon_dioxide
+    description: The referenced reductive pathway fixes CO2.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0030634
+      snippet: carbon dioxide fixation
+      notes: Native GO process definition; identifies pathway scope, not direct isotope
+        recovery, organism-specific flux or net energy conservation. The detailed
+        bacterial branches are represented in the companion Wood-Ljungdahl record.
+  - subject: wood_ljungdahl_pathway
+    predicate: has output
+    predicate_id: RO:0002234
+    object: acetyl_coa
+    description: The referenced reductive pathway ends at acetyl-CoA.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0030634
+      snippet: acetyl-CoA is completely synthesized
+      notes: Native GO process definition; identifies pathway scope, not direct isotope
+        recovery, organism-specific flux or net energy conservation. The detailed
+        bacterial branches are represented in the companion Wood-Ljungdahl record.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.915402+00:00'
   curator: seed_from_metpo
@@ -430,3 +611,46 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P27988 (125 -> 126 on acetyl_coa_synthase).'
   llm_assisted: true
+- timestamp: '2026-12-12T07:34:15Z'
+  curator: codex
+  action: CURATE_ACETOGENIC_CHEMISTRY_AND_PHYSIOLOGY
+  changes: Separated ACS protein from catalytic activity, complete methylated/demethylated
+    corrinoid carriers, CO and CoA inputs, and acetyl-CoA output. Seravalli2008 forward
+    product measurements are distinct from Loke2000 recombinant exchange/oxidation
+    assays; current P27988 is a component reference rather than an authenticated historical
+    construct. Kept bacterial reductive pathway context distinct from downstream acetate
+    formation and organism-specific physiology. Preserved identifiers, definitions
+    and definition sources, hierarchy, synonyms, mapping status, graph IDs, pinned
+    WP5019 links and all prior history. Corrected evidence wording and replaced exemplar
+    references with actually inspected sources without invalidating the older publications.
+    Reviewed 24 locally retained source objects and 71 excerpt occurrences across
+    this three-record batch. Native GO/ChEBI identities are distinguished from organism-specific
+    experiments; IPR004461 and cobalt moieties are not asserted as exact protein/carrier
+    groundings. No exact nickel-state mechanism, historical sequence, fixed ATP/ion
+    yield or universal Rnf architecture is claimed. Source-copy extraction and abstract-only
+    limitations are explicit; original figure pixels and raw measurements were unavailable.
+    Source publication through Drive remains pending. No paid research, delegation
+    or independent sign-off is claimed. Represented ACS condensation, the separate
+    reference phosphotransacetylase/acetate-kinase reactions, and conditional A. woodii
+    DSM1030 Rnf physiology. The tested deletion retains residual resting-cell acetate
+    despite failure of autotrophic growth; no complete cell carbon/energy balance
+    is inferred.
+  llm_assisted: true
+discussions:
+- discussion_id: acetogenesis-primary-chemistry-and-physiology-boundaries
+  status: OPEN
+  kind: KNOWLEDGE_GAP
+  posed_by: codex
+  posed_date: '2026-12-12'
+  prompt: Extend the summarized bacterial branches with organism-matched primary evidence
+    for cofactor coupling, carrier-state identities and energetic variants.
+  rationale: The selected primary evidence separates forward ACS product formation
+    from recombinant exchange assays. The review supports the pathway context but
+    its tentative energy-coupling and gene assignments are not converted into established
+    mechanism. Whole carrier structures, exact historical sequences, uninspected figure
+    pixels and complete product/energy balances remain unresolved. The preserved definition
+    has broader scope than this representative bacterial graph. The A. woodii Rnf
+    physiology is a separate strain-specific evidence layer, not a universal acetogen
+    architecture.
+  attaches_to:
+  - causal_graphs#acetogenesis_wood_ljungdahl

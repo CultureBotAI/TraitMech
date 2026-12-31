@@ -1,8 +1,7 @@
 identifier: METPO:1003023
 label: brown pigmented
-definition: A pigmentation phenotype in which microbial colonies or cells appear brown
-  due to accumulation of brown pigments such as pyomelanin or other melanins.
-definition_source: DOI:10.1128/AEM.67.8.3463-3468.2001
+definition: A pigmentation phenotype in which microbial cells or colonies appear brown.
+definition_source: DOI:10.1073/pnas.2203708119
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,195 +12,187 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1128/AEM.67.8.3463-3468.2001
-  snippet: Brown pigments are produced when homogentisic acid accumulates
-  notes: Supports brown microbial pigmentation as a homogentisic-acid/pyomelanin pathway
-    phenotype.
+- reference: https://w3id.org/metpo/1003023
+  snippet: brown pigmented
+  notes: The METPO label and synonym identify this class. The wording of the definition
+    is a curatorial gloss. METPO supplies no textual definition for this child.
+- reference: DOI:10.1073/pnas.2203708119
+  snippet: appeared brown as wild type
+  notes: The first results section describes the wild type by color and contrasts
+    it with green derivatives. A brown shade alone does not identify the chemical
+    responsible.
 canonical_examples:
-- taxon_id: NCBITaxon:651
-  taxon_label: Aeromonas media
-  note: Species-level pyomelanin model paired to an HppD protein; disruption and heterologous-expression
-    experiments in strain WS establish HppD-dependent pigment production.
-  reference: DOI:10.1371/journal.pone.0120923
+- taxon_id: NCBITaxon:556484
+  taxon_label: Phaeodactylum tricornutum (strain CCAP 1055/1)
+  reference: DOI:10.1073/pnas.2203708119
+  note: Phaeodactylum tricornutum CCAP 1055/1 is the brown wild type in the strain
+    comparison. Green derivatives lack fucoxanthin. The primary study reports the
+    strain in the section on algal cultivation.
 causal_graphs:
-- graph_id: brown_pigmented_pyomelanin_pathway
-  title: Brown pigmentation pyomelanin mechanism
-  description: Evidence-backed causal sketch linking brown microbial pigmentation
-    to tyrosine catabolism, homogentisic acid accumulation, oxidative polymerization
-    into pyomelanin, and visible brown color.
+- graph_id: brown_pigmented_diatom_fucoxanthin
+  title: Fucoxanthin and the brown color of a diatom
+  description: A hydratase converts phaneroxanthin into fucoxanthin. In the photosynthetic
+    apparatus, abundant bound fucoxanthin contributes to absorption of green light
+    and to the brown appearance of the cells.
   scope_status: MECHANISTIC
-  scope_notes: The retained mechanism is the HppD-dependent homogentisate/pyomelanin
-    branch demonstrated in Aeromonas media; HmgA is retained as the opposing degradative
-    branch and is not represented by the HppD example.
+  scope_notes: The reaction and the color comparison come from separate studies of
+    Phaeodactylum tricornutum. The protein accession identifies the locus through
+    a partial sequence. A brown appearance in another microorganism can have a different
+    chemical basis.
   nodes:
   - node_id: brown_pigmented_trait
     label: brown pigmented
     node_type: TRAIT
+    description: A pigmentation phenotype in which microbial cells or colonies appear
+      brown.
     grounding: METPO:1003023
-    description: Microbial pigmentation appearing brown.
-  - node_id: tyrosine_catabolism
-    label: tyrosine catabolism
-    node_type: BIOLOGICAL_PROCESS
-    description: Catabolic pathway generating homogentisic acid intermediates.
-    grounding: GO:0006572
-  - node_id: hppD
-    label: 4-hydroxyphenylpyruvate dioxygenase
+  - node_id: pigmentation_trait
+    label: pigmentation
+    node_type: TRAIT
+    description: A phenotype characterized by the color of pigments produced by a
+      microorganism.
+    grounding: METPO:1003021
+  - node_id: pigment_fucoxanthin_synthase
+    label: fucoxanthin synthase
     node_type: GENE_OR_PROTEIN
-    description: Enzyme that can form homogentisic acid from 4-hydroxyphenylpyruvate.
-    grounding: GO:0003868
+    description: A carotenoid isomerase relative whose measured activity is hydration
+      of an acetylenic precursor.
+    gene_symbols:
+    - CRTISO5
     protein_examples:
-    - uniprot_id: UniProtKB:A0AAE7AGQ2
-      protein_label: 4-hydroxyphenylpyruvate dioxygenase
-      gene_symbol: hppD
-      taxon_id: NCBITaxon:651
-      taxon_label: Aeromonas media
+    - uniprot_id: UniProtKB:B7FQF7
+      protein_label: CRTISO5 carotenoid isomerase 5,phytoene dehydrogenase-related
+        protein
+      gene_symbol: CRTISO5
+      taxon_id: NCBITaxon:556484
+      taxon_label: Phaeodactylum tricornutum (strain CCAP 1055/1)
       entry_status: UNREVIEWED
-      proteome_id: UP000502657
-      retrieved_on: '2026-10-22'
-      entry_version: 9
+      proteome_id: UP000000759
+      entry_version: 64
       sequence_version: 1
-      role: Aeromonas HppD converts 4-hydroxyphenylpyruvate to homogentisate in the
-        pyomelanin-producing branch that generates brown pigmentation.
+      retrieved_on: '2026-12-17'
+      role: The native CRTISO5 gene product catalyzes the final hydration in fucoxanthin
+        synthesis. The UniProt entry is a fragment that identifies the locus.
       evidence:
-      - reference: DOI:10.1371/journal.pone.0120923
-        snippet: disruption of any one of these genes impairs or blocks pigmentation
-        notes: The A. media WS mutagenesis and HppD-expression experiments establish
-          the protein-family role; UniProt supplies a current species-matched HppD
-          entry from a reference proteome.
-  - node_id: homogentisic_acid
-    label: homogentisic acid
-    node_type: CHEMICAL
-    description: HGA precursor that oxidizes and polymerizes to pyomelanin.
-    grounding: CHEBI:44747
-  - node_id: pyomelanin
-    label: pyomelanin
-    node_type: CHEMICAL
-    description: Brown-to-black phenolic polymer pigment.
-  - node_id: visible_brown_color
-    label: visible brown color
+      - reference: DOI:10.1093/plcell/koad116
+        snippet: CRTISO5 as the diatom fucoxanthin synthase
+        notes: The name and locus PHATRDRAFT_9210 agree with Gene 7196241. Both database
+          records flag a partial product. The measured hydratase activity comes from
+          the paper. The assay does not establish activity of this particular fragment.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR045892 groups isomerase-like proteins. Membership
+      does not identify the observed hydration reaction or its substrate.
+  - node_id: pigment_phaneroxanthin_hydration
+    label: hydration of phaneroxanthin
     node_type: MOLECULAR_FUNCTION
-    description: Observed brown colony or medium color.
-  - node_id: four_hydroxyphenylpyruvate
-    label: 4-hydroxyphenylpyruvate
+    description: The reaction adds water across the carbon-carbon triple bond of phaneroxanthin.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The broad carotenoid biosynthetic process does not distinguish
+      the terminal hydration from the preceding reactions. A carotenoid isomerase
+      activity would describe different chemistry.
+  - node_id: pigment_phaneroxanthin
+    label: phaneroxanthin
     node_type: CHEMICAL
-    description: Tyrosine catabolism intermediate converted to homogentisic acid by
-      HppD.
-    grounding: CHEBI:36242
-  - node_id: hmgA
-    label: homogentisate 1,2-dioxygenase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme (HmgA) that degrades homogentisic acid to maleylacetoacetate,
-      diverting flux away from pyomelanin.
-    grounding: GO:0004411
-  - node_id: maleylacetoacetate
-    label: maleylacetoacetate
+    description: An acetylenic carotenoid immediately upstream of fucoxanthin.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The checked ChEBI release distinguishes fucoxanthin from the
+      wider class of carotenoids. The broader class would omit the precursor identity
+      here.
+  - node_id: pigment_fucoxanthin
+    label: fucoxanthin
     node_type: CHEMICAL
-    description: Product of homogentisic acid ring cleavage by HmgA in the tyrosine
-      catabolism pathway.
-  - node_id: benzoquinoneacetic_acid
-    label: benzoquinoneacetic acid
-    node_type: CHEMICAL
-    description: Auto-oxidation product of homogentisic acid that self-polymerizes
-      into pyomelanin.
-    grounding: CHEBI:137246
+    description: A light-harvesting carotenoid in diatoms.
+    grounding: CHEBI:5186
+  - node_id: pigment_brown_antennae
+    label: abundant protein-bound fucoxanthin
+    node_type: STATE
+    description: Fucoxanthin bound in the photosynthetic apparatus contributes strongly
+      to absorption of green light.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The thylakoid light-harvesting complex term does not specify
+      the identity and abundance of its pigments.
+  - node_id: pigment_brown_hue
+    label: brown
+    node_type: QUALITY
+    description: The wild-type diatom has a brown appearance.
+    grounding: PATO:0000952
   edges:
-  - subject: tyrosine_catabolism
+  - subject: brown_pigmented_trait
+    predicate: is a
+    object: pigmentation_trait
+    description: The named phenotype is a subclass of microbial pigmentation.
+    evidence:
+    - reference: https://w3id.org/metpo/1003021
+      snippet: color of pigments produced by a microorganism
+      notes: METPO defines the parent through the color of microbial pigments. The
+        ontology places the named colors and carotenoid pigmentation directly under
+        this class.
+    predicate_id: rdfs:subClassOf
+  - subject: pigment_fucoxanthin_synthase
+    predicate: enables
+    object: pigment_phaneroxanthin_hydration
+    description: CRTISO5 catalyzes hydration of the precursor.
+    evidence:
+    - reference: DOI:10.1093/plcell/koad116
+      snippet: hydrating its carbon-carbon triple bond
+      notes: The reaction was observed in vitro. The older isomerase description reflects
+        sequence similarity.
+    predicate_id: RO:0002327
+  - subject: pigment_phaneroxanthin_hydration
+    predicate: has input
+    object: pigment_phaneroxanthin
+    description: Phaneroxanthin is the substrate.
+    evidence:
+    - reference: DOI:10.1093/plcell/koad116
+      snippet: accumulated the acetylenic carotenoid phaneroxanthin
+      notes: The precursor accumulated when the diatom lacked functional CRTISO5.
+        Its conversion was then demonstrated in vitro.
+    predicate_id: RO:0002233
+  - subject: pigment_phaneroxanthin_hydration
     predicate: has output
-    object: homogentisic_acid
-    description: Tyrosine catabolism can generate homogentisic acid.
+    object: pigment_fucoxanthin
+    description: The product of this reaction is fucoxanthin.
     evidence:
-    - reference: DOI:10.1128/AEM.67.8.3463-3468.2001
-      snippet: homogentisic acid accumulates in the medium
-      notes: Supports HGA accumulation as upstream of brown pigment formation.
+    - reference: DOI:10.1093/plcell/koad116
+      snippet: converted phaneroxanthin into fucoxanthin
+      notes: This later experiment resolves a step that remained hypothetical in the
+        earlier pathway proposal.
     predicate_id: RO:0002234
-  - subject: hppD
-    predicate: catalyzes formation of
-    object: homogentisic_acid
-    description: HppD catalyzes formation of homogentisic acid in pyomelanin pathways.
+  - subject: pigment_fucoxanthin
+    predicate: contributes to
+    object: pigment_brown_antennae
+    description: The diatom contains fucoxanthin bound to photosynthetic proteins.
     evidence:
-    - reference: DOI:10.1371/journal.pone.0120923
-      snippet: catalyzes the reaction from 4-hydroxyphenylpyruvate to HGA
-      notes: Supports HppD-mediated HGA formation in bacterial pyomelanin production.
-    predicate_id: biolink:catalyzes
-  - subject: homogentisic_acid
-    predicate: polymerizes to
-    object: pyomelanin
-    description: HGA oxidizes and polymerizes into pyomelanin.
+    - reference: DOI:10.1073/pnas.2203708119
+      snippet: fucoxanthin bound to the proteins
+      notes: The abstract describes high pigment abundance and association with photosynthetic
+        proteins.
+    predicate_id: RO:0002326
+  - subject: pigment_brown_antennae
+    predicate: contributes to
+    object: pigment_brown_hue
+    description: The pigment composition changes the spectrum of light absorbed by
+      the cells and contributes to their brown color.
     evidence:
-    - reference: DOI:10.1128/AEM.67.8.3463-3468.2001
-      snippet: spontaneously oxidize and polymerize
-      notes: Supports HGA polymerization as the source of pyomelanin.
-  - subject: pyomelanin
-    predicate: causes
-    object: visible_brown_color
-    description: Pyomelanin causes visible brown pigmentation.
-    evidence:
-    - reference: DOI:10.1128/AEM.67.8.3463-3468.2001
-      snippet: Brown pigments are produced
-      notes: Supports brown color as the output of pyomelanin formation.
-    predicate_id: biolink:causes
-  - subject: visible_brown_color
-    predicate: manifests as
+    - reference: DOI:10.1073/pnas.2203708119
+      snippet: efficient absorption of green light
+      notes: The authors connect the brown appearance to the optical properties of
+        bound pigment.
+    - reference: DOI:10.1073/pnas.2203708119
+      snippet: green due to the lack of fucoxanthin
+      notes: Green derivatives give a comparison within this species. Other pigments
+        remain in those cells.
+    predicate_id: RO:0002326
+  - subject: pigment_brown_hue
+    predicate: confers
     object: brown_pigmented_trait
-    description: Visible brown color manifests the brown-pigmented phenotype.
+    description: The wild-type appearance meets the brown color definition.
     evidence:
-    - reference: DOI:10.1016/j.biotechadv.2021.107773
-      snippet: black/brown color to the cells
-      notes: Supports brown microbial cell color as a melanin-related pigmentation
-        phenotype.
-    predicate_id: METPO:2007400
-  - subject: tyrosine_catabolism
-    predicate: has output
-    object: four_hydroxyphenylpyruvate
-    description: Tyrosine catabolism produces 4-hydroxyphenylpyruvate as an intermediate.
-    evidence:
-    - reference: DOI:10.1038/s41564-023-01517-5
-      notes: Tyrosine aminotransferases convert L-tyrosine into 4-hydroxyphenylpyruvate;
-        biochemically generalizable precursor step.
-    predicate_id: RO:0002234
-  - subject: four_hydroxyphenylpyruvate
-    predicate: converted to
-    object: homogentisic_acid
-    description: HppD converts 4-hydroxyphenylpyruvate to homogentisic acid.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00410-24
-      notes: hppD codes for a protein responsible for conversion of 4-hydroxyphenylpyruvate
-        to HGA.
-  - subject: hmgA
-    predicate: converts
-    object: maleylacetoacetate
-    description: HmgA converts homogentisic acid to maleylacetoacetate, the degradative
-      branch.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00410-24
-      notes: Homogentisate 1,2-dioxygenase (hmgA) converts HGA to maleylacetoacetate;
-        core negative branch away from pigment formation.
-  - subject: homogentisic_acid
-    predicate: auto-oxidizes to
-    object: benzoquinoneacetic_acid
-    description: Excreted homogentisic acid spontaneously auto-oxidizes to benzoquinoneacetic
-      acid.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00410-24
-      notes: HGA is excreted and spontaneously auto-oxidizes to form benzoquinoneacetic
-        acid.
-  - subject: benzoquinoneacetic_acid
-    predicate: polymerizes to
-    object: pyomelanin
-    description: Benzoquinoneacetic acid self-polymerizes to produce pyomelanin.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00410-24
-      notes: Auto-oxidation followed by self-polymerization to produce pyomelanin.
-  - subject: homogentisic_acid
-    predicate: converted to
-    object: maleylacetoacetate
-    description: HmgA converts homogentisic acid to maleylacetoacetate, diverting
-      substrate away from pyomelanin formation.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00410-24
-      snippet: converts HGA to maleylacetoacetate
-      notes: Verified against the open primary article; this joins the HmgA catabolic
-        branch to its homogentisate substrate.
+    - reference: DOI:10.1073/pnas.2203708119
+      snippet: brown colored
+      notes: The paper distinguishes the brown color of the diatoms from the wavelengths
+        the pigment absorbs.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.943677+00:00'
   curator: seed_from_metpo
@@ -320,3 +311,32 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:A0AAE7AGQ2 (8 -> 9 on hppD).'
   llm_assisted: true
+- timestamp: '2026-12-18T11:22:22Z'
+  curator: codex
+  action: RESOLVE_DIATOM_BROWN_COLOR_AND_EXTRACELLULAR_PIGMENT
+  changes: Use the wild-type diatom and its color comparison for the definition. Cite
+    the later study for phaneroxanthin hydration. Retain the yeast evidence in a resolved
+    discussion of extracellular color and flag the partial sequence in the diatom
+    protein example.
+  llm_assisted: true
+discussions:
+- discussion_id: brown-pigmented-extracellular-color
+  prompt: Does a brown extracellular product establish the color of the yeast cells?
+  kind: INTERPRETATION
+  status: RESOLVED
+  rationale: In Yarrowia lipolytica, homogentisic acid can accumulate outside cells.
+    The acid can oxidize and polymerize to form brown pyomelanins.
+  evidence:
+  - reference: DOI:10.1128/AEM.67.8.3463-3468.2001
+    snippet: brown extracellular pigments
+    notes: The earlier definition source specifies where the product appears.
+  - reference: DOI:10.1128/AEM.67.8.3463-3468.2001
+    snippet: spontaneously oxidize and polymerize
+    notes: The authors attribute the brown color in the medium to a chemical change
+      in accumulated homogentisic acid.
+  posed_by: codex
+  posed_date: '2026-12-17'
+  resolved_date: '2026-12-17'
+  resolution_note: The study establishes a source of brown pigment in the medium.
+    It leaves the color of the individual cells open. The diatom comparison directly
+    addresses the color of cells and colonies.

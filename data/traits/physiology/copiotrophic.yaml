@@ -17,203 +17,267 @@ created_by: Jed Dongjin Kim-Ozaeta
 evidence:
 - reference: DOI:10.1073/pnas.0903507106
   snippet: high (copiotrophic) or low (oligotrophic) nutrient concentrations
-  notes: Comparative genomics paper defines copiotrophic growth strategy by high-nutrient
-    adaptation.
-- reference: DOI:10.1002/bies.1091
-  snippet: common in environments with greater nutritional opportunities
-  notes: Essay contrasts copiotrophs with oligotrophs in nutrient-rich environments.
+  notes: The ecological comparison classifies marine bacteria by growth under contrasting
+    nutrient supplies.
+- reference: DOI:10.1128/jb.174.21.6780-6788.1992
+  snippet: highly responsive to nutrients
+  notes: The S14 study measures the response to renewed nutrient supply separately
+    from the steady growth rate.
 canonical_examples:
-- taxon_id: NCBITaxon:691
-  taxon_label: Vibrio natriegens
-  note: fast-growing copiotroph
-  reference: PMID:27571549
-- taxon_id: NCBITaxon:562
-  taxon_label: Escherichia coli
-  note: nutrient-rich copiotroph
-  reference: PMID:38762599
+- taxon_id: NCBITaxon:314292
+  taxon_label: Photobacterium angustum S14
+  reference: DOI:10.1073/pnas.0903507106
+  note: The comparative study identifies S14 as a marine copiotroph that grows rapidly
+    when nutrients are plentiful. Earlier physiology papers call this isolate Vibrio
+    sp. S14.
 causal_graphs:
-- graph_id: copiotrophic_high_nutrient_fast_growth
-  title: Copiotrophic high-nutrient rapid-growth strategy
-  description: DOI-backed graph linking nutrient-rich environments, regulatory capacity,
-    transport systems, ribosomal capacity, and rapid growth.
-  scope_status: NONMECHANISTIC
-  scope_notes: This graph summarizes comparative life-history and genomic associations
-    of copiotrophs rather than one concrete molecular mechanism. Its protein-labeled
-    nodes are heterogeneous functional categories or an rRNA copy-number feature,
-    so canonical-taxon and UniProt-example requirements do not apply.
+- graph_id: copiotrophy_growth_and_regulation_during_nutrient_recovery
+  title: How a marine copiotroph resumes growth after carbon limitation
+  description: Photobacterium angustum S14 grows rapidly under nutrient-rich conditions.
+    When carbon returns after a shortage, protein synthesis initially rises. A stringent
+    response then restrains synthesis and can shorten the delay before growth resumes.
+    The cells also retain surplus ribosomes during the shortage.
+  scope_status: MECHANISTIC
+  scope_notes: The ability to grow rapidly when nutrients are abundant defines the
+    ecological example. RelA affects the timing of recovery in one nutrient context.
+    Its contribution depends on amino acid availability. The studies do not show that
+    RelA sets the growth rate or that surplus ribosomes are required for recovery.
+    The range of carbon sources a bacterium can use is a separate observation.
   nodes:
   - node_id: copiotrophic_trait
     label: copiotrophic
     node_type: TRAIT
+    description: A nutrient adaptation in which an organism thrives in environments
+      with high nutrient concentrations, typically exhibiting rapid growth rates and
+      utilizing diverse carbon sources.
     grounding: METPO:1000642
-    description: Nutrient adaptation to high-resource environments.
-  - node_id: high_nutrient_environment
-    label: high nutrient concentration
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Resource-rich condition favoring copiotrophic growth.
-  - node_id: diverse_carbon_sources
-    label: diverse carbon sources
+  - node_id: nutrient_adaptation_trait
+    label: nutrient adaptation
+    node_type: TRAIT
+    description: Physiological adaptation to the availability of nutrients.
+    grounding: METPO:1000731
+  - node_id: rela_spot_family
+    label: RelA/SpoT family protein
+    node_type: GENE_OR_PROTEIN
+    description: A regulator of bacterial alarmone metabolism. The RelA example contributes
+      to synthesis of ppGpp. Members of the broader family can differ in activity.
+    gene_symbols:
+    - relA
+    protein_examples:
+    - uniprot_id: UniProtKB:P55133
+      protein_label: GTP pyrophosphokinase
+      gene_symbol: relA
+      taxon_id: NCBITaxon:314292
+      taxon_label: Photobacterium angustum (strain S14 / CCUG 15956)
+      entry_status: REVIEWED
+      entry_version: 125
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: RelA participates in the rapid accumulation of ppGpp during nutrient limitation
+        in S14. Other processes can contribute to ppGpp accumulation during carbon
+        starvation.
+      evidence:
+      - reference: DOI:10.1128/jb.176.19.5949-5957.1994
+        snippet: Vibrio sp. strain S14
+        notes: The gene study identifies the original isolate. The reviewed protein
+          entry cites this study and links the S14 sequence to U13769.
+    grounding: InterPro:IPR004811
+  - node_id: guanosine_tetraphosphate_biosynthesis
+    label: guanosine tetraphosphate biosynthetic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Production of the signaling nucleotide ppGpp.
+    grounding: GO:0015970
+  - node_id: guanosine_tetraphosphate
+    label: guanosine 3',5'-bis(diphosphate)
     node_type: CHEMICAL
-    description: Multiple available organic substrates.
-  - node_id: membrane_transporters
-    label: membrane transporters
-    node_type: GENE_OR_PROTEIN
-    description: Nutrient-acquisition proteins used during resource pulses.
+    description: The regulatory nucleotide ppGpp. Its abundance can change during
+      nutrient limitation.
+    grounding: CHEBI:17633
+  - node_id: stringent_response
+    label: stringent response
+    node_type: BIOLOGICAL_PROCESS
+    description: A coordinated change in bacterial metabolism that can temporarily
+      restrain macromolecule synthesis.
+    grounding: GO:0015968
+  - node_id: translation
+    label: translation
+    node_type: BIOLOGICAL_PROCESS
+    description: Production of proteins by ribosomes. Its rate can change before cell
+      division resumes.
+    grounding: GO:0006412
+  - node_id: increase_in_carbon_supply
+    label: increase in available carbon
+    node_type: ENVIRONMENTAL_FACTOR
+    description: A rise in available organic carbon following a period of limitation.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This aggregate spans many unrelated transporter families and
-      complexes; the comparative-genomics source does not identify one exact protein
-      entity.
-  - node_id: regulatory_systems
-    label: transcription and signal regulation
+    grounding_notes: This node specifies a change in supply relative to the preceding
+      environment. The identity of one carbon compound would not express that change.
+  - node_id: resumption_of_growth
+    label: resumption of growth after carbon limitation
     node_type: BIOLOGICAL_PROCESS
-    description: Regulatory capacity for responding to changing substrates.
-  - node_id: rapid_growth
-    label: rapid growth
-    node_type: BIOLOGICAL_PROCESS
-    description: Fast biomass accumulation under nutrient-rich conditions.
-  - node_id: genome_size
-    label: genome size
-    node_type: QUALITY
-    description: Total genome length; copiotrophs tend toward larger genomes.
-  - node_id: motility_functions
-    label: cell motility functions
-    node_type: BIOLOGICAL_PROCESS
-    description: Flagellar/motility capacity enriched in copiotrophic genomes.
-  - node_id: chemotaxis
-    label: chemotaxis
-    node_type: BIOLOGICAL_PROCESS
-    description: Directed movement toward nutrients; enriched in copiotrophs.
-    grounding: GO:0006935
-  - node_id: outer_membrane_secreted_proteins
-    label: outer membrane and secreted proteins
-    node_type: GENE_OR_PROTEIN
-    description: Outer-membrane and extracellular proteins enriched in copiotrophic
-      genomes.
+    description: A population of previously nongrowing cells returns to growth. The
+      lag before growth resumes is distinct from the subsequent rate of growth.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This comparative functional category combines many unrelated
-      outer-membrane and secreted protein families and has no single exact grounding.
-  - node_id: catabolite_repression
-    label: catabolite repression / dynamic transcriptional regulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Regulatory mechanism reallocating proteome under nutrient upshift.
-  - node_id: proteome_reallocation
-    label: proteome reallocation
-    node_type: BIOLOGICAL_PROCESS
-    description: Dynamic reallocation of proteome sectors under changing nutrients.
-  - node_id: ribosome_synthesis
-    label: ribosome synthesis / biogenesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maximizing ribosome synthesis in favorable conditions for fast growth.
-  - node_id: minimum_doubling_time
-    label: minimum doubling time
+    grounding_notes: The measured outcome is the end of a lag after carbon limitation.
+      A generic growth term would include uninterrupted growth.
+  - node_id: rapid_growth_under_nutrient_abundance
+    label: rapid growth when nutrients are abundant
     node_type: QUALITY
-    description: Shortest doubling time; shorter values indicate copiotrophic lifestyle.
+    description: A high growth rate under nutrient-rich conditions, as reported for
+      a marine copiotroph.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation is a growth rate in a specified nutrient regime.
+      It does not set a universal rate threshold or describe the maximum rate in every
+      environment.
+  - node_id: ribosome
+    label: ribosome
+    node_type: ORGANELLE
+    description: The cellular machinery that translates messenger RNA into protein.
+      Ribosome abundance and current protein production can change at different rates.
+    grounding: GO:0005840
+  - node_id: reserve_translation_capacity
+    label: spare capacity for protein synthesis
+    node_type: CAPACITY
+    description: The cell retains more ribosomes than the rate of protein synthesis
+      appears to require during starvation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Ribosome content and the rate of translation are both needed
+      to infer a reserve. Neither term by itself captures the comparison.
   edges:
-  - subject: high_nutrient_environment
-    predicate: selects for
-    object: copiotrophic_trait
-    description: Copiotrophs grow optimally in high-nutrient environments.
+  - subject: rela_spot_family
+    predicate: participates in
+    object: guanosine_tetraphosphate_biosynthesis
+    description: RelA contributes to the rapid phase of ppGpp synthesis during carbon
+      depletion.
     evidence:
-    - reference: DOI:10.1073/pnas.0903507106
-      snippet: high (copiotrophic) or low (oligotrophic) nutrient concentrations
-      notes: Supports high nutrient concentration as the environmental driver.
-    predicate_id: METPO:2007401
-  - subject: copiotrophic_trait
-    predicate: uses substrate pool
-    object: diverse_carbon_sources
-    description: Copiotrophs exploit diverse carbon sources under nutrient-rich conditions.
+    - reference: DOI:10.1128/jb.176.19.5949-5957.1994
+      snippet: relA-dependent burst of ppGpp synthesis
+      notes: The study also reports slower accumulation in the absence of RelA.
+    predicate_id: biolink:participates_in
+  - subject: guanosine_tetraphosphate_biosynthesis
+    predicate: has output
+    object: guanosine_tetraphosphate
+    description: The study tracked accumulation of ppGpp in the marine isolate.
     evidence:
-    - reference: DOI:10.1073/pnas.0903507106
-      snippet: grow optimally at either high
-      notes: Supports growth strategy tied to resource-rich habitats.
-  - subject: copiotrophic_trait
-    predicate: associated with
-    object: membrane_transporters
-    description: Copiotrophic genomes encode energetically costly nutrient acquisition
-      systems.
+    - reference: DOI:10.1128/jb.176.19.5949-5957.1994
+      snippet: accumulation of ppGpp
+      notes: The measurement establishes the nucleotide identity and its accumulation
+        during carbon limitation.
+    predicate_id: RO:0002234
+  - subject: guanosine_tetraphosphate
+    predicate: contributes to
+    object: stringent_response
+    description: The S14 studies implicate ppGpp in the stringent response to changes
+      in nutrient supply.
     evidence:
-    - reference: DOI:10.1073/pnas.0903507106
-      snippet: use energetically expensive transporters
-      notes: Supports transporter investment as a genomic feature of copiotrophy.
-    predicate_id: biolink:associated_with
-  - subject: copiotrophic_trait
-    predicate: associated with
-    object: regulatory_systems
-    description: Copiotrophs have regulatory capacity to respond to resource pulses.
+    - reference: DOI:10.1128/jb.176.19.5949-5957.1994
+      snippet: failed to accumulate ppGpp
+      notes: Under amino acid limitation, loss of the ppGpp response coincided with
+        loss of stringent control over RNA synthesis.
+    - reference: DOI:10.1128/jb.176.19.5897-5903.1994
+      snippet: ppGpp and the stringent response
+      notes: The recovery study proposes a role for ppGpp in the response to amino
+        acid shortage.
+    predicate_id: RO:0002326
+  - subject: rela_spot_family
+    predicate: contributes to
+    object: stringent_response
+    description: RelA function was necessary for stringent control in the recovery
+      comparison.
     evidence:
-    - reference: DOI:10.1073/pnas.0903507106
-      snippet: regulate metabolism
-      notes: Supports regulatory systems as part of copiotrophic adaptation.
-    predicate_id: biolink:associated_with
-  - subject: rapid_growth
-    predicate: characteristic of
-    object: copiotrophic_trait
-    description: Rapid growth is a characteristic outcome of copiotrophic strategy.
+    - reference: DOI:10.1128/jb.176.19.5897-5903.1994
+      snippet: abolished stringent control
+      notes: The comparison concerns previously carbon-limited cells, with the response
+        depending on the nutrients available during recovery.
+    predicate_id: RO:0002326
+  - subject: increase_in_carbon_supply
+    predicate: positively regulates
+    object: translation
+    description: The rate of protein synthesis rose soon after carbon became available.
     evidence:
-    - reference: DOI:10.1002/bies.1091
-      snippet: Bacteria can grow rapidly
-      notes: Supports rapid growth as part of the copiotroph/oligotroph contrast.
-  - subject: genome_size
-    predicate: associated with
-    object: copiotrophic_trait
-    description: Larger genome size is associated with the copiotrophic strategy.
-    evidence:
-    - reference: DOI:10.1093/ismeco/ycae081
-      notes: Copiotrophs had larger genomes versus oligotrophs (curate as association).
-    - reference: DOI:10.1073/pnas.0903507106
-      notes: 'Comparative genomics: copiotrophs show larger genomes than oligotrophs.'
-    predicate_id: biolink:associated_with
-  - subject: copiotrophic_trait
-    predicate: associated with
-    object: motility_functions
-    description: Copiotrophic genomes are enriched in cell motility functions.
-    evidence:
-    - reference: DOI:10.1073/pnas.0903507106
-      notes: Cell motility (COG category N) high in copiotrophs vs low in oligotrophs.
-    predicate_id: biolink:associated_with
-  - subject: copiotrophic_trait
-    predicate: associated with
-    object: chemotaxis
-    description: Copiotrophic genomes are enriched in chemotaxis genes/proteins.
-    evidence:
-    - reference: DOI:10.1093/ismeco/ycae081
-      notes: Oligotrophs under-represented in chemotaxis/motility; copiotrophs enriched.
-    predicate_id: biolink:associated_with
-  - subject: copiotrophic_trait
-    predicate: associated with
-    object: outer_membrane_secreted_proteins
-    description: Copiotrophic genomes encode more outer-membrane and secreted proteins.
-    evidence:
-    - reference: DOI:10.1073/pnas.0903507106
-      notes: More outer-membrane and secreted proteins in copiotrophs.
-    predicate_id: biolink:associated_with
-  - subject: catabolite_repression
-    predicate: enables
-    object: proteome_reallocation
-    description: Catabolite repression and dynamic transcriptional regulation enable
-      proteome reallocation under nutrient upshift.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-48591-9
-      notes: Strong transcriptional regulation (e.g. catabolite repression) dynamically
-        reallocates proteome sectors.
-    predicate_id: RO:0002327
-  - subject: ribosome_synthesis
-    predicate: promotes
-    object: rapid_growth
-    description: Proteome allocation maximizing ribosome synthesis in favorable conditions
-      promotes rapid growth.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-48591-9
-      notes: Achieve rapid growth via maximizing ribosome synthesis during favorable
-        conditions.
+    - reference: DOI:10.1128/jb.174.21.6780-6788.1992
+      snippet: increases in the rates of protein synthesis
+      notes: The authors measured a rapid increase in synthesis in cells recovering
+        from carbon starvation.
     predicate_id: RO:0002213
-  - subject: minimum_doubling_time
-    predicate: indicates
-    object: copiotrophic_trait
-    description: Shorter minimum doubling time indicates a more copiotrophic lifestyle.
+  - subject: stringent_response
+    predicate: negatively regulates
+    object: translation
+    description: Stringent control curtailed the initial increase in protein synthesis.
     evidence:
-    - reference: DOI:10.1093/ismeco/ycae081
-      notes: Minimum doubling times shorter in genomes from more copiotrophic environments.
+    - reference: DOI:10.1128/jb.176.19.5897-5903.1994
+      snippet: inhibited 4 to 5 min
+      notes: The initial increase was followed by restraint of both protein and RNA
+        synthesis.
+    predicate_id: RO:0002212
+  - subject: stringent_response
+    predicate: contributes to
+    object: resumption_of_growth
+    description: The regulatory response shortened the delay before growth resumed
+      in one nutrient context.
+    evidence:
+    - reference: DOI:10.1128/jb.176.19.5897-5903.1994
+      snippet: significantly prolonged the lag phase
+      notes: Loss of stringent control prolonged the lag in the carbon-only comparison.
+        The difference disappeared when amino acids were available as well.
+    predicate_id: RO:0002326
+  - subject: resumption_of_growth
+    predicate: associated with
+    object: rapid_growth_under_nutrient_abundance
+    description: Recovery from limitation and rapid growth during abundance occur
+      in the same isolate. The comparison does not assign its high growth rate to
+      RelA.
+    evidence:
+    - reference: DOI:10.1128/jb.176.19.5897-5903.1994
+      snippet: starved cells regrew
+      notes: The time to regrowth was measured in S14.
+    - reference: DOI:10.1073/pnas.0903507106
+      snippet: rapid rates of growth
+      notes: The comparative study describes growth during nutrient abundance in the
+        same strain.
+    predicate_id: biolink:associated_with
+  - subject: rapid_growth_under_nutrient_abundance
+    predicate: confers
+    object: copiotrophic_trait
+    description: Rapid growth under nutrient-rich conditions illustrates the copiotrophic
+      strategy of this marine bacterium.
+    evidence:
+    - reference: DOI:10.1073/pnas.0903507106
+      snippet: copiotroph Photobacterium angustum S14
+      notes: The ecological classification concerns the named isolate and its growth
+        when resources are abundant.
+    predicate_id: METPO:2007700
+  - subject: ribosome
+    predicate: contributes to
+    object: reserve_translation_capacity
+    description: During starvation, ribosome abundance fell more slowly than protein
+      production.
+    evidence:
+    - reference: DOI:10.1128/jb.174.21.6780-6788.1992
+      snippet: large excess over the apparent demand
+      notes: The study compared counts of ribosomal particles with rates of protein
+        production.
+    predicate_id: RO:0002326
+  - subject: reserve_translation_capacity
+    predicate: associated with
+    object: translation
+    description: Retained ribosomes could help explain the initial rise in translation.
+      The measurements leave the size of their contribution uncertain.
+    evidence:
+    - reference: DOI:10.1128/jb.174.21.6780-6788.1992
+      snippet: excess protein synthesis capacity
+      notes: The authors propose spare capacity as an explanation for rapid recovery.
+    predicate_id: biolink:associated_with
+  - subject: copiotrophic_trait
+    predicate: is a
+    object: nutrient_adaptation_trait
+    description: Copiotrophy describes growth favored by abundant nutrients.
+    evidence:
+    - reference: DOI:10.1073/pnas.0903507106
+      snippet: in rich media
+      notes: S14 grew rapidly when nutrients were abundant. Its recovery measurements
+        concern a separate transition.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-08-24T14:00:00-07:00'
   curator: codex
@@ -274,4 +338,12 @@ curation_history:
   action: GROUND_CAUSAL_NODES
   changes: Grounded 1 causal-node grounding field(s) via mappings/node_grounding.tsv
     (GO:0006935×1).
+  llm_assisted: true
+- timestamp: '2026-12-18T18:35:26Z'
+  curator: codex
+  action: DISTINGUISH_GROWTH_RATE_FROM_STRINGENT_CONTROL_DURING_RECOVERY
+  changes: Use the explicitly classified S14 isolate to distinguish growth rate from
+    time to regrowth. Link the stringent response to temporary restraint of translation
+    and to a conditional change in recovery. Treat spare ribosome capacity as a proposed
+    explanation.
   llm_assisted: true

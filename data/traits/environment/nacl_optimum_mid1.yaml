@@ -1,8 +1,8 @@
 identifier: METPO:1000466
 label: NaCl optimum mid1
-definition: A NaCl optimum phenotype with the best-growth NaCl concentration approximately
-  between 1 and 3% (w/v), corresponding to slight-halophile or halotolerant physiology.
-definition_source: DOI:10.1093/femsre/fuy009
+definition: A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations
+  between approximately 1 and 3% (w/v).
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -19,146 +19,87 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: slight halophile
-  notes: Osmoadaptation review supports the 1–3% NaCl optimum range as the slight-halophile
-    category.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 4 categories (<1, ≥1-3, ≥3-8, ≥8)
+  notes: Table 1 lists these cutoffs in the NaCl_opt row. METPO supplies the boundaries
+    used for this record.
+- reference: DOI:10.1099/ijsem.0.003839
+  snippet: designated ALS 84T, was isolated from marine sediment
+  notes: The authors identify ALS 84 as the marine sediment isolate used in the growth
+    study.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Salinity for optimal strain growth
+  notes: The later BactoTraits release distinguishes growth intervals from optima.
+    It uses a boundary at 4% where the earlier classification uses 3%.
 canonical_examples:
 - taxon_id: NCBITaxon:2585141
   taxon_label: Flavicella sediminum
   reference: DOI:10.1099/ijsem.0.003839
-  note: Type strain ALS 84T had a measured NaCl optimum of 2% (w/v), wholly inside
-    the approximately 1-3% bin; growth occurred at 1-3%.
+  note: Flavicella sediminum ALS 84 grew from 1 to 3% (w/v) NaCl. The authors report
+    an optimum of 2%.
 causal_graphs:
-- graph_id: nacl_optimum_mid1_slight_halophile
-  title: NaCl-optimum-mid1 slight-halophile setpoint
+- graph_id: nacl_optimum_of_flavicella_sediminum_als84
+  title: An optimum of 2% NaCl in Flavicella sediminum ALS 84
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking modest osmoadaptive activity at seawater-like
-    NaCl to a 1–3% (w/v) NaCl-optimum (slight halophile).
+  scope_notes: The reported value applies to strain ALS 84. An interval alone would
+    not establish an optimum at its midpoint or identify a specific mechanism of salt
+    tolerance.
+  description: The type strain grew between 1 and 3% (w/v) NaCl. The authors identified
+    2% as the concentration supporting the best growth.
   nodes:
-  - node_id: nacl_optimum_mid1_trait
+  - node_id: nacl_optimum_mid1
     label: NaCl optimum mid1
     node_type: TRAIT
+    description: A NaCl optimum phenotype in which the best growth occurs at NaCl
+      concentrations between approximately 1 and 3% (w/v).
     grounding: METPO:1000466
-    description: NaCl optimum approximately 1–3% w/v.
   - node_id: nacl_optimum
     label: NaCl optimum
     node_type: TRAIT
+    description: The concentration or interval that the study identifies as best for
+      growth.
     grounding: METPO:1000333
-    description: NaCl concentration supporting maximal growth.
-  - node_id: seawater_nacl
-    label: seawater-like NaCl
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Marine or estuarine external NaCl ~1–3% w/v.
-  - node_id: modest_osmoadaptation
-    label: modest osmoadaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Compatible-solute accumulation and ion homeostasis tuned for seawater-range
-      NaCl.
-  - node_id: slight_halophile_physiology
-    label: slight halophile / halotolerant physiology
-    node_type: STATE
-    description: Physiology of microbes with best growth at ~1-3% NaCl.
-  - node_id: salt_in_strategy
-    label: salt-in osmoregulation strategy
-    node_type: BIOLOGICAL_PROCESS
-    description: Accumulation of inorganic ions (notably K+) and exclusion of Na+
-      to balance external salinity.
-  - node_id: compatible_solute_strategy
-    label: compatible-solute osmoregulation strategy
-    node_type: BIOLOGICAL_PROCESS
-    description: Biosynthesis or uptake of small organic osmolytes (salt-out strategy)
-      to offset osmotic stress.
-  - node_id: elevated_nacl
-    label: elevated external NaCl
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Increased external NaCl concentration imposing osmotic stress.
-  - node_id: glycine_betaine
-    label: glycine betaine
+  - node_id: nacl_range
+    label: NaCl range
+    node_type: TRAIT
+    description: The observed interval of NaCl concentrations that permit growth of
+      the study organism.
+    grounding: METPO:1000334
+  - node_id: sodium_chloride
+    label: sodium chloride
     node_type: CHEMICAL
-    description: Compatible solute (CHEBI:17750) accumulated under osmotic stress.
-    grounding: CHEBI:17750
-  - node_id: l_proline
-    label: L-proline
-    node_type: CHEMICAL
-    description: Compatible solute (CHEBI:17203) accumulated under osmotic stress.
+    description: The salt identified in the reported growth comparison.
+    grounding: CHEBI:26710
   edges:
-  - subject: seawater_nacl
-    predicate: engages
-    object: modest_osmoadaptation
-    description: Seawater-like NaCl engages a moderate osmoadaptive program.
+  - subject: sodium_chloride
+    predicate: associated with
+    object: nacl_range
+    description: The growth interval reported for ALS 84 was 1 to 3% (w/v) NaCl.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: slight halophile
-      notes: Supports seawater-range NaCl as the context for slight-halophile optima.
-  - subject: modest_osmoadaptation
-    predicate: confers
-    object: nacl_optimum_mid1_trait
-    description: A modest osmoadaptive program yields a 1–3% NaCl-optimum setpoint.
+    - reference: DOI:10.1099/ijsem.0.003839
+      snippet: Growth occurred in the presence of 1-3 % (w/v) NaCl
+      notes: The authors give a mass per volume concentration for NaCl.
+    predicate_id: biolink:associated_with
+  - subject: nacl_range
+    predicate: associated with
+    object: nacl_optimum
+    description: Growth was best at 2% NaCl, within the reported interval.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: slight halophile
-      notes: Supports the 1–3% optimum as the slight-halophile outcome.
-    predicate_id: METPO:2007700
-  - subject: nacl_optimum_mid1_trait
+    - reference: DOI:10.1099/ijsem.0.003839
+      snippet: (optimum, 2 % NaCl)
+      notes: The measured optimum happens to be the midpoint here. The evidence for
+        it is the stated optimum.
+    predicate_id: biolink:associated_with
+  - subject: nacl_optimum_mid1
     predicate: is a
     object: nacl_optimum
-    description: NaCl optimum mid1 is a quantitative bin of the NaCl-optimum phenotype.
+    description: The best growth at 2% (w/v) NaCl falls between 1 and 3%.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: optimal NaCl
-      notes: Supports the 1–3% optimum as a value within the NaCl-optimum distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: NaCl concentration for optimal strain growth
+      notes: Table 1 gives the optimum its own row. The endpoints of the growth interval
+        need not be optimal.
     predicate_id: rdfs:subClassOf
-  - subject: nacl_optimum_mid1_trait
-    predicate: defines
-    object: slight_halophile_physiology
-    description: A 1-3% (w/v) NaCl optimum defines slight-halophile/halotolerant physiology.
-    evidence:
-    - reference: DOI:10.3390/biotech14020049
-      notes: '"slight halophiles (0.2-0.5 M or 1-3% NaCl)" - supports trait scope/boundary.'
-    predicate_id: METPO:2007500
-  - subject: slight_halophile_physiology
-    predicate: associated with
-    object: salt_in_strategy
-    description: Slight-halophile physiology is broadly associated with the salt-in
-      (K+ accumulation) strategy.
-    evidence:
-    - reference: DOI:10.3389/frmbi.2023.1329925
-      notes: '"The salt-in strategy involves maintaining a high intracellular concentration
-        of inorganic salts, mainly potassium" - general mechanism across halotolerant/halophilic
-        microbes.'
-    predicate_id: biolink:associated_with
-  - subject: slight_halophile_physiology
-    predicate: associated with
-    object: compatible_solute_strategy
-    description: Slight-halophile physiology is broadly associated with the compatible-solute
-      (salt-out) strategy.
-    evidence:
-    - reference: DOI:10.3389/frmbi.2023.1329925
-      notes: '"The salt-out strategy relies on biosynthesis or uptake of compatible
-        solutes" - general osmoadaptation mechanism.'
-    predicate_id: biolink:associated_with
-  - subject: elevated_nacl
-    predicate: induces accumulation of
-    object: glycine_betaine
-    description: Rising external NaCl increases intracellular glycine betaine.
-    evidence:
-    - reference: DOI:10.1128/aem.00145-24
-      notes: '"The intracellular content of compatible solutes, including glycine
-        betaine, glutamate, and proline, increases with rising salinity levels" -
-        directional relationship is broadly applicable.'
-  - subject: elevated_nacl
-    predicate: induces accumulation of
-    object: l_proline
-    description: Rising external NaCl increases intracellular L-proline.
-    evidence:
-    - reference: DOI:10.1128/aem.00145-24
-      notes: '"The intracellular content of compatible solutes, including glycine
-        betaine, glutamate, and proline, increases with rising salinity levels" -
-        proline is a general osmolyte.'
 curation_history:
 - timestamp: '2026-05-05T01:35:46.834129+00:00'
   curator: seed_from_metpo
@@ -236,4 +177,10 @@ curation_history:
     canonical example(s): Flavicella sediminum (NCBITaxon:2585141; DOI:10.1099/ijsem.0.003839).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T06:54:30Z'
+  curator: codex
+  action: VERIFY_FLAVICELLA_SEDIMINUM_OPTIMUM
+  changes: Replace a general account of salt adaptation with the measured 2% optimum
+    and the corresponding 1 to 3% growth interval.
   llm_assisted: true

@@ -1,7 +1,7 @@
 identifier: METPO:1000688
 label: coccobacillus shaped
-definition: A cell shape intermediate between spherical cocci and elongated bacilli,
-  typically appearing as short or plump rods.
+definition: A cell shape resembling a short, plump rod with rounded ends, intermediate
+  in outline between a sphere and an elongated rod.
 definition_source: DOI:10.1128/JB.187.1.54-64.2005
 trait_category: MORPHOLOGY
 term_kind: CLASS
@@ -15,189 +15,160 @@ synonyms:
 evidence:
 - reference: DOI:10.1128/JB.187.1.54-64.2005
   snippet: changes shape, from a rod to coccobacillus
-  notes: Supports coccobacillus morphology as a short-rod state associated with cell-shape
-    control in representative bacteria.
+  notes: The same bacterium can have either outline. Table 2 distinguishes changes
+    in length from the much smaller differences in width.
+- reference: DOI:10.1093/ismeco/ycaf068
+  snippet: bulbous coccobacillus shapes
+  notes: Figure 5 shows short, plump cells alongside other forms in a single clone.
+    The population mean covers all the forms.
 canonical_examples:
-- taxon_id: NCBITaxon:727
-  taxon_label: Haemophilus influenzae
-  note: Textbook coccobacillus (short oval rod); first free-living organism to have
-    its genome sequenced.
-  reference: PMID:7542800
+- taxon_id: NCBITaxon:1063
+  taxon_label: Cereibacter sphaeroides
+  reference: DOI:10.1128/JB.187.1.54-64.2005
+  note: The authors use the name Rhodobacter sphaeroides. They describe coccobacilli
+    among photoheterotrophic cells and rods among aerobic cells.
 causal_graphs:
-- graph_id: coccobacillus_shaped_short_rod_morphogenesis
-  title: Coccobacillus short-rod morphogenesis mechanism
-  description: Evidence-backed causal sketch linking coccobacillus shape to peptidoglycan
-    synthesis, MreB-associated elongation, septal growth, and reduced length-to-width
-    ratio.
+- graph_id: coccobacillary_proportions_at_matched_cell_cycle_stages
+  title: How short rods differ from elongated cells
+  description: In Cereibacter sphaeroides, shorter cells have nearly the same width
+    as longer rods at the same stage of division. In a separate isolate, US3C007,
+    the authors observed plump coccobacilli alongside other cell shapes.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: The graph compares outlines and dimensions. The ratio is calculated
+    from group means and supplies no universal cutoff. The location of MreB in cells
+    of different lengths does not explain the shortening. A change in length alone
+    cannot identify a coccobacillus.
   nodes:
   - node_id: coccobacillus_shaped_trait
     label: coccobacillus shaped
     node_type: TRAIT
+    description: A cell shape resembling a short, plump rod with rounded ends, intermediate
+      in outline between a sphere and an elongated rod.
     grounding: METPO:1000688
-    description: Short, plump rod morphology intermediate between coccus and bacillus.
-  - node_id: mreB
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: MreB
-    node_type: GENE_OR_PROTEIN
-    description: Actin-like bacterial cytoskeletal protein involved in cell-shape
-      control.
-  - node_id: peptidoglycan_synthesis
-    label: peptidoglycan synthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Cell-wall synthesis and remodeling process.
-    grounding: GO:0009252
-  - node_id: septal_growth
-    label: septal growth
-    node_type: BIOLOGICAL_PROCESS
-    description: Division-associated cell-wall synthesis.
-  - node_id: short_rod_geometry
-    label: short-rod geometry
-    node_type: BIOLOGICAL_PROCESS
-    description: Cell geometry with reduced length-to-width ratio.
-  - node_id: rodA_pbp3_elongasome
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: RodA/PBP3 elongasome
-    node_type: GENE_OR_PROTEIN
-    description: SEDS/PBP pair RodA/PBP3 mediating lateral cell-wall elongation.
-  - node_id: length_to_width_ratio
-    label: cell length-to-width ratio
+  - node_id: coccobacillus_shaped
+    label: length
     node_type: QUALITY
-    description: Geometric ratio of long to short cell axes that distinguishes rods
-      from cocci.
-  - node_id: gpsB
+    description: The long dimension of an individual cell.
+    grounding: PATO:0000122
+  - node_id: cell_width
+    label: width
+    node_type: QUALITY
+    description: The transverse dimension of the same cell.
+    grounding: PATO:0000921
+  - node_id: reduced_coccobacillus_shaped
+    label: decreased length
+    node_type: QUALITY
+    description: At the same stage of division, the mean cell length was smaller in
+      the photoheterotrophic groups than in the aerobic group.
+    grounding: PATO:0000574
+  - node_id: lower_ratio_of_length_to_width
+    label: lower ratio of mean length to mean width
+    node_type: QUALITY
+    description: Within each cell cycle stage, a comparison of the two group means
+      shows a shift toward more nearly equal dimensions.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: GpsB
-    node_type: GENE_OR_PROTEIN
-    description: Cell-cycle regulator coordinating peptidoglycan synthase localization.
-  - node_id: pbp2_localization
-    label: PBP2 localization
-    node_type: CELLULAR_LOCALIZATION
-    description: Spatial distribution of penicillin-binding protein 2 between periphery
-      and septum.
-  - node_id: ftsZ_filament
+    grounding_notes: PATO:0000122 and PATO:0000921 refer to the separate dimensions.
+      The comparison divides one group mean by the other.
+  - node_id: short_rounded_rod
+    label: short rod with a rounded outline
+    node_type: QUALITY
+    description: The cell still has a longer axis but appears plump in comparison
+      with the elongated rods.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FtsZ filament properties
-    node_type: GENE_OR_PROTEIN
-    description: Divisome tubulin-homolog FtsZ filament conformation affecting cell-wall
-      insertion geometry.
-  - node_id: pbp2_elongasome
+    grounding_notes: PATO:0002226 describes an approximately cylindrical shape without
+      indicating relative length or rounded ends.
+  - node_id: shape_variation_in_a_clone
+    label: variation in outline among cells of one clone
+    node_type: QUALITY
+    description: A single clonal population includes plump cells as well as straight
+      and curved rods.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: PBP2 (elongasome transpeptidase)
-    node_type: GENE_OR_PROTEIN
-    description: Penicillin-binding protein 2, transpeptidase of the RodA-PBP2 elongasome
-      supporting rod shape.
+    grounding_notes: The observation concerns variation within a population. A term
+      for a single shape would describe only some of these cells.
+  - node_id: variation_within_the_cell_cycle
+    label: stage of the cell cycle
+    node_type: QUALITY
+    description: The comparison distinguishes newly formed cells, elongating cells
+      and two stages of septation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: These are the four morphological groups distinguished in Table
+      2. They span both growth and division.
   edges:
-  - subject: mreB
-    predicate: controls
-    object: peptidoglycan_synthesis
-    description: MreB contributes to control of peptidoglycan synthetic complexes.
+  - subject: variation_within_the_cell_cycle
+    predicate: associated with
+    object: coccobacillus_shaped
+    description: Mean length varied with division stage within each group. Comparisons
+      across groups use cells at corresponding stages.
     evidence:
     - reference: DOI:10.1128/JB.187.1.54-64.2005
-      snippet: control of the peptidoglycan synthetic complexes
-      notes: Supports MreB involvement in shape-related PG synthesis.
-    predicate_id: RO:0002211
-  - subject: peptidoglycan_synthesis
-    predicate: causes
-    object: short_rod_geometry
-    description: Wall synthesis patterns determine whether cells remain rod-like or
-      become short coccobacilli.
+      snippet: cell cycle stage
+      notes: For example, the newly formed aerobic cells averaged 1.73 µm in length
+        and those nearing the end of septation averaged 3.01 µm.
+    predicate_id: biolink:associated_with
+  - subject: coccobacillus_shaped
+    predicate: associated with
+    object: reduced_coccobacillus_shaped
+    description: The groups differed in length at corresponding stages.
     evidence:
     - reference: DOI:10.1128/JB.187.1.54-64.2005
-      snippet: conditions causing changes in cell shape
-      notes: Supports PG-associated shape changes to a coccobacillus state.
-    predicate_id: biolink:causes
-  - subject: septal_growth
+      snippet: cell length changed significantly
+      notes: Table 2 gives mean lengths of 1.73, 1.52 and 1.40 µm for the three groups
+        of newly formed cells.
+    predicate_id: biolink:associated_with
+  - subject: reduced_coccobacillus_shaped
     predicate: contributes to
-    object: short_rod_geometry
-    description: Division-associated septal growth contributes to the short-rod intermediate
-      geometry.
+    object: lower_ratio_of_length_to_width
+    description: Shorter cells at nearly the same width give a smaller ratio of the
+      two means.
     evidence:
     - reference: DOI:10.1128/JB.187.1.54-64.2005
-      snippet: role at mid-cell ... in early septation
-      notes: Supports a septation-linked role for MreB in representative coccobacillus-forming
-        cells.
+      snippet: in cell length
+      notes: The order of the three groups by this calculated ratio is the same at
+        all four stages.
     predicate_id: RO:0002326
-  - subject: short_rod_geometry
+  - subject: cell_width
+    predicate: associated with
+    object: lower_ratio_of_length_to_width
+    description: The mean widths used as denominators vary little compared with the
+      lengths.
+    evidence:
+    - reference: DOI:10.1128/JB.187.1.54-64.2005
+      snippet: width remained fairly constant
+      notes: Table 2 gives mean widths of 1.13 to 1.20 µm. The text gives 1.14 as
+        the lower value, omitting the aerobic group at the start of septation.
+    predicate_id: biolink:associated_with
+  - subject: lower_ratio_of_length_to_width
+    predicate: associated with
+    object: short_rounded_rod
+    description: The authors describe the more compact forms as tending toward a sphere.
+    evidence:
+    - reference: DOI:10.1128/JB.187.1.54-64.2005
+      snippet: pronounced spherical shape
+      notes: A ratio closer to one describes the proportions. It cannot establish
+        the shape of the ends.
+    predicate_id: biolink:associated_with
+  - subject: short_rounded_rod
     predicate: confers
     object: coccobacillus_shaped_trait
-    description: Short-rod geometry produces the coccobacillus-shaped trait.
+    description: The short rounded outline identifies the coccobacillary form.
     evidence:
-    - reference: DOI:10.1128/JB.187.1.54-64.2005
-      snippet: from a rod to coccobacillus
-      notes: Supports the trait endpoint as a short-rod morphology.
+    - reference: DOI:10.1093/ismeco/ycaf068
+      snippet: bacillus-shaped, with some displaying more curved rod morphology or
+        bulbous coccobacillus shapes
+      notes: The authors distinguish the plump cells from both ordinary and curved
+        rods.
     predicate_id: METPO:2007700
-  - subject: rodA_pbp3_elongasome
-    predicate: increases
-    object: length_to_width_ratio
-    description: Elongasome-driven lateral wall synthesis increases the long-to-short
-      axis ratio, opposing a coccoid shape.
+  - subject: shape_variation_in_a_clone
+    predicate: associated with
+    object: coccobacillus_shaped_trait
+    description: In US3C007 the designation applies to particular cells within the
+      clone.
     evidence:
-    - reference: DOI:10.1128/mBio.03235-23
-      notes: This elongation depends on the SEDS/PBP pair RodA/PBP3 and is seen as
-        an increased ratio of long to short cell axes.
-    predicate_id: RO:0002213
-  - subject: length_to_width_ratio
-    predicate: determines
-    object: short_rod_geometry
-    description: A reduced but non-coccoid length-to-width ratio defines the short-rod
-      geometry of coccobacilli.
-    evidence:
-    - reference: DOI:10.1128/mBio.03235-23
-      notes: Long-to-short cell axis ratio quantifies the elongation state intermediate
-        between coccus and rod.
-  - subject: gpsB
-    predicate: regulates
-    object: pbp2_localization
-    description: GpsB regulates the localization of PBP2 between cell periphery and
-      division septum.
-    evidence:
-    - reference: DOI:10.1128/mBio.03235-23
-      notes: a gpsB mutant shows the strongest morphological phenotype, driven by
-        partial delocalization of PBP2 and PBP4 away from the division septum.
-    predicate_id: RO:0002211
-  - subject: pbp2_localization
-    predicate: controls
-    object: peptidoglycan_synthesis
-    description: Spatial localization of PBP2 controls where peptidoglycan insertion
-      and crosslinking occur, biasing cells toward elongation or rounding.
-    evidence:
-    - reference: DOI:10.1128/mBio.03235-23
-      notes: Increased PBP2/PBP4 at the cell periphery raises peptidoglycan insertion
-        and crosslinking throughout the cell, impairing elongation.
-    predicate_id: RO:0002211
-  - subject: ftsZ_filament
-    predicate: directs
-    object: peptidoglycan_synthesis
-    description: FtsZ filament geometry directs asymmetric, helical patterns of cell-wall
-      insertion.
-    evidence:
-    - reference: DOI:10.1128/mBio.00908-16
-      notes: altered FtsZ filaments direct asymmetric, helical cell-wall insertion,
-        generating elongation; this helical pattern of wall insertion leads to elongation.
-    predicate_id: RO:0002211
-  - subject: pbp2_elongasome
-    predicate: required for
-    object: short_rod_geometry
-    description: PBP2 transpeptidase activity within the RodA-PBP2 elongasome is required
-      to maintain non-spherical rod/short-rod geometry.
-    evidence:
-    - reference: DOI:10.1073/pnas.2215237120
-      notes: Loss of RodA-PBP2 elongasome activity drives a rod-to-sphere transition;
-        PBP2 transpeptidase activity is required for rod-shape maintenance.
+    - reference: DOI:10.1093/ismeco/ycaf068
+      snippet: multiple morphologies within a single clonal culture
+      notes: The distribution in Figure 5A covers 24 cells of different shapes. Panels
+        B to E show representative outlines.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-05T01:35:46.897227+00:00'
   curator: seed_from_metpo
@@ -291,4 +262,13 @@ curation_history:
     the tranche: set graph scope coccobacillus_shaped_short_rod_morphogenesis=NONMECHANISTIC
     with scope_notes; marked 5 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (mreB, rodA_pbp3_elongasome, gpsB, ftsZ_filament, pbp2_elongasome).'
+  llm_assisted: true
+- timestamp: '2026-12-18T21:54:47Z'
+  curator: codex
+  action: REVIEW_COCCOBACILLUS_SHAPE_AND_DIMENSIONS
+  changes: Retain the passage that names the coccobacillus. Compare length and width
+    at each stage of division and check the individual entries in Table 2 against
+    the text. Use the independent micrographs to distinguish a short rounded cell
+    from an average across different shapes. Remove the attribution of the natural
+    difference in length to MreB localization.
   llm_assisted: true

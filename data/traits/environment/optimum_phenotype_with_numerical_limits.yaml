@@ -2,223 +2,143 @@ identifier: METPO:1000536
 label: optimum phenotype with numerical limits
 definition: A phenotype characterized by the value at which an organism exhibits maximum
   growth rate or activity.
-definition_source: DOI:10.1093/femsre/fuy009
+definition_source: DOI:10.1128/jb.187.3.923-929.2005
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000059
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: optimal NaCl
-  notes: Osmoadaptation review supports the environmental value at which growth is
-    maximal as a standard quantitative descriptor.
-- reference: DOI:10.1038/nrmicro2549
-  snippet: cytoplasmic pH
-  notes: pH-homeostasis review supports the external pH at which cytoplasmic homeostasis
-    sustains peak growth as an analogous optimum on the pH axis.
+- reference: DOI:10.1128/jb.187.3.923-929.2005
+  snippet: a single temperature optimum
+  notes: Nine of the 14 archaeal representatives had a single best temperature. The
+    other five had more than one.
+- reference: DOI:10.1007/s10482-024-01948-y
+  snippet: optimally at 30 °C
+  notes: The study of a marine isolate identifies a temperature within its growth
+    range.
 canonical_examples:
 - taxon_id: NCBITaxon:3028314
   taxon_label: Oceanimonas pelagia
   reference: DOI:10.1007/s10482-024-01948-y
-  note: The type-strain description separately reports optima of 30 degrees C and
-    pH 7-8 while retaining the associated growth ranges, directly exemplifying a measured
-    best-growth value rather than tolerance at one condition.
+  note: The same isolate, NTOU-MSR1, has a single reported best temperature of 30
+    °C and an interval of best growth at pH 7.0–8.0. This comparison shows how the
+    form of the optimum differs between variables.
 causal_graphs:
-- graph_id: optimum_phenotype_descriptor
-  title: Optimum phenotype descriptor across environmental axes
+- graph_id: environmental_values_at_peak_growth
+  title: Where microbial growth is fastest
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph framing the optimum phenotype as a generic peak-growth
-    setpoint over any numerical environmental axis, with `is a` edges to the axis-specific
-    optimum phenotypes for NaCl, pH, and temperature.
+  scope_notes: The graph describes growth optima. An activity optimum requires its
+    own response measurement. A reported interval need not mean that every intermediate
+    value was tested. The observations do not imply a shared molecular cause.
+  description: A growth rate tells how fast cells grow. An optimum identifies the
+    condition at which they grow fastest. In a marine isolate the best temperature
+    was 30 °C even though growth extended to 45 °C. A study of halophilic archaea
+    found several best temperatures for some species.
   nodes:
-  - node_id: optimum_phenotype_trait
+  - node_id: optimum_phenotype
     label: optimum phenotype with numerical limits
     node_type: TRAIT
+    description: A phenotype characterized by the value at which an organism exhibits
+      maximum growth rate or activity.
     grounding: METPO:1000536
-    description: Phenotype defined by the value of an environmental variable at which
-      growth rate is maximal.
-  - node_id: numerical_environmental_axis
-    label: numerical environmental axis
+  - node_id: measured_growth_rate
+    label: growth rate
+    node_type: QUALITY
+    description: Growth per unit time, compared across values of one environmental
+      variable.
+    grounding: PATO:0001492
+  - node_id: condition_at_peak_growth
+    label: condition at the highest growth rate
     node_type: ENVIRONMENTAL_FACTOR
-    description: Any continuous environmental variable (NaCl, pH, temperature, etc.)
-      on which microbial growth can be measured quantitatively.
-  - node_id: nacl_optimum
-    label: NaCl optimum
-    node_type: TRAIT
-    grounding: METPO:1000333
-    description: NaCl concentration supporting maximal growth.
-  - node_id: ph_optimum
-    label: pH optimum
-    node_type: TRAIT
-    grounding: METPO:1000331
-    description: External pH supporting maximal growth.
-  - node_id: temperature_optimum
+    description: The value or values of the environmental variable where growth is
+      fastest in the comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001492 describes the response rate. This node identifies
+      where the highest rate occurs.
+  - node_id: growth_temperature_optimum
     label: temperature optimum
     node_type: TRAIT
+    description: The temperature or set of temperatures supporting the fastest growth.
     grounding: METPO:1000304
-    description: Ambient temperature supporting maximal growth.
-  - node_id: na_h_antiporters
-    label: Na+/H+ antiporters
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Cation/proton antiporters that exchange cytoplasmic Na+ (or K+) for
-      protons.
-  - node_id: intracellular_ph_homeostasis
-    label: intracellular pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of cytoplasmic pH within a narrow range (~7.0-7.5) despite
-      external pH.
-  - node_id: f1f0_atp_synthase
-    label: F1F0-ATP synthase
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Membrane ATP synthase coupling proton flux to ATP synthesis/hydrolysis.
-  - node_id: opua_transporter
-    label: OpuA compatible-solute transporter
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: ABC importer accumulating compatible solutes such as glycine betaine
-      to high levels.
-  - node_id: intracellular_glycine_betaine
-    label: intracellular glycine betaine
-    node_type: CHEMICAL
-    description: Compatible solute accumulated in the cytoplasm to counter osmotic
-      stress.
-  - node_id: hyperosmotic_stress
-    label: hyperosmotic stress
+  - node_id: growth_ph_optimum
+    label: pH optimum
+    node_type: TRAIT
+    description: The pH value or interval the study reports for best growth.
+    grounding: METPO:1000331
+  - node_id: growth_nacl_optimum
+    label: NaCl optimum
+    node_type: TRAIT
+    description: The concentration of sodium chloride at which growth is best, in
+      the units reported.
+    grounding: METPO:1000333
+  - node_id: upper_temperature_limit
+    label: upper temperature limit for growth
     node_type: ENVIRONMENTAL_FACTOR
-    description: External hypertonicity causing cell shrinkage and plasmolysis.
-  - node_id: compatible_solute_accumulation
-    label: compatible-solute accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Active import/synthesis of compatible solutes to restore turgor under
-      osmotic stress.
-  - node_id: amino_acid_decarboxylation
-    label: amino-acid decarboxylation
-    node_type: BIOLOGICAL_PROCESS
-    description: Decarboxylase activity that consumes cytoplasmic protons, raising
-      internal pH under acid stress.
-  - node_id: proton_motive_force
-    label: proton motive force
-    node_type: STATE
-    description: Electrochemical proton gradient across the membrane used for energy
-      coupling.
-    grounding: METPO:1007500
+    description: The highest temperature at which growth is reported in the same comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0000146 gives the temperature variable without specifying
+      the upper endpoint for growth.
   edges:
-  - subject: numerical_environmental_axis
+  - subject: measured_growth_rate
+    predicate: associated with
+    object: condition_at_peak_growth
+    description: The measured rate ranks the conditions. Generation time at an optimum
+      describes the speed of growth.
+    evidence:
+    - reference: DOI:10.1128/jb.187.3.923-929.2005
+      snippet: Generation times at these optimal temperatures
+      notes: The study reports generation times separately from temperatures.
+    predicate_id: biolink:associated_with
+  - subject: condition_at_peak_growth
     predicate: defines
-    object: optimum_phenotype_trait
-    description: A numerical environmental axis defines the values whose peak-growth
-      setting yields the optimum phenotype.
+    object: optimum_phenotype
+    description: A comparison can identify several conditions that give equally good
+      growth.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: optimal NaCl
-      notes: Supports a numerical environmental axis as the axis on which an optimum
-        is identified.
+    - reference: DOI:10.1128/jb.187.3.923-929.2005
+      snippet: five grew optimally at more than one temperature
+      notes: The five observations permit several optima without assuming growth was
+        equally fast between them.
     predicate_id: METPO:2007500
-  - subject: nacl_optimum
+  - subject: upper_temperature_limit
+    predicate: associated with
+    object: growth_temperature_optimum
+    description: The upper temperature and the optimum are separate observations.
+      For NTOU-MSR1 the former is 45 °C and the latter is 30 °C.
+    evidence:
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: 10 to 45 °C, optimally at 30 °C
+      notes: Both values describe the same strain.
+    predicate_id: biolink:associated_with
+  - subject: growth_temperature_optimum
     predicate: is a
-    object: optimum_phenotype_trait
-    description: NaCl optimum is an axis-specific optimum phenotype.
+    object: optimum_phenotype
+    description: Temperature is the variable in a thermal optimum.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: optimal NaCl
-      notes: Supports NaCl optimum as an optimum phenotype defined over the salinity
-        axis.
+    - reference: DOI:10.1099/ijsem.0.000883
+      snippet: 4-40 °C (optimum 28-32 °C)
+      notes: The study reports an interval for the best growth of G18.
     predicate_id: rdfs:subClassOf
-  - subject: ph_optimum
+  - subject: growth_ph_optimum
     predicate: is a
-    object: optimum_phenotype_trait
-    description: pH optimum is an axis-specific optimum phenotype.
+    object: optimum_phenotype
+    description: A pH optimum can also be an interval.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: cytoplasmic pH
-      notes: Supports pH optimum as an optimum phenotype defined over the external-pH
-        axis.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: optimal growth at pH 7.0-8.0
+      notes: These are the pH values reported for best growth.
     predicate_id: rdfs:subClassOf
-  - subject: temperature_optimum
+  - subject: growth_nacl_optimum
     predicate: is a
-    object: optimum_phenotype_trait
-    description: Temperature optimum is an axis-specific optimum phenotype.
+    object: optimum_phenotype
+    description: A sodium chloride optimum retains the concentration scale of the
+      comparison.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Membrane-adaptation review supports temperature optima as a homoviscous-adaptation-tuned
-        setpoint on the temperature axis.
+    - reference: DOI:10.1099/ijsem.0.000883
+      snippet: 0-12 % (w/v) NaCl (optimum 3-4 %)
+      notes: The NaCl optimum for G18 occupies only part of the growth range.
     predicate_id: rdfs:subClassOf
-  - subject: na_h_antiporters
-    predicate: contributes to
-    object: intracellular_ph_homeostasis
-    description: Na+/H+ (and K+/H+) antiporters are key regulators of bacterial pH
-      homeostasis.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Key regulators of bacterial pH homeostasis are Na+/H+ and K+/H+ antiporters;
-        stabilizes internal pH at the external-pH optimum.
-    predicate_id: RO:0002326
-  - subject: f1f0_atp_synthase
-    predicate: contributes to
-    object: intracellular_ph_homeostasis
-    description: F1F0-ATP synthase activity contributes to pH homeostasis via proton
-      translocation.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: F1F0-ATP synthase activity contributes to pH homeostasis; general bacterial
-        bioenergetic mechanism.
-    predicate_id: RO:0002326
-  - subject: opua_transporter
-    predicate: increases
-    object: intracellular_glycine_betaine
-    description: OpuA accumulates the compatible solute glycine betaine to (sub)molar
-      levels.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: OpuA can accumulate the compatible solute glycine betaine to (sub)molar
-        levels; mechanism for osmolarity optimum.
-    predicate_id: RO:0002213
-  - subject: hyperosmotic_stress
-    predicate: activates
-    object: compatible_solute_accumulation
-    description: Hypertonicity drives active import of compatible solutes to restore
-      turgor.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Hypertonicity causes shrinkage/plasmolysis; active importers accumulate
-        compatible solutes in response.
-    predicate_id: RO:0002213
-  - subject: amino_acid_decarboxylation
-    predicate: contributes to
-    object: intracellular_ph_homeostasis
-    description: Amino-acid decarboxylase activity rises when internal pH drops, raising
-      cytoplasmic pH under acid stress.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Amino-acid decarboxylases have low pH optima and activity increases when
-        internal pH drops, contributing to pH homeostasis.
-    predicate_id: RO:0002326
-  - subject: amino_acid_decarboxylation
-    predicate: generates
-    object: proton_motive_force
-    description: Decarboxylation coupled to antiporter exchange generates a proton
-      motive force.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Decarboxylation plus antiporter exchange generates PMF, ~1 proton per
-        molecule decarboxylated.
-    predicate_id: biolink:produces
 curation_history:
 - timestamp: '2026-05-05T01:35:46.848187+00:00'
   curator: seed_from_metpo
@@ -306,4 +226,11 @@ curation_history:
     canonical example(s): Oceanimonas pelagia (NCBITaxon:3028314; DOI:10.1007/s10482-024-01948-y).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:40Z'
+  curator: codex
+  action: REVIEW_GROWTH_OPTIMA_ACROSS_ENVIRONMENTAL_VARIABLES
+  changes: Keep the METPO definition. Use published temperature, sodium chloride and
+    pH comparisons to distinguish a single best value from several optima or a reported
+    interval. Compare optima and generation times in halophilic archaea.
   llm_assisted: true

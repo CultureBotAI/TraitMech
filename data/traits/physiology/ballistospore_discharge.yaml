@@ -56,6 +56,124 @@ canonical_examples:
     was read directly; no engineered-strain origin is inferred. NCBI Taxonomy resolves
     the species ID and label. This example concerns NPM01 under the reported conditions,
     not every strain or life stage.
+causal_graphs:
+- graph_id: ballistospore_coalescence_and_motion
+  title: Physical basis of ballistospore discharge
+  description: As Buller’s drop grows, it meets liquid on the spore. The decrease
+    in surface free energy on fusion powers the movement of liquid that imparts momentum
+    to the spore.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: The physical explanation covers a mature spore up to detachment. Stolze-Rybczynski
+    et al. observed launches in seven species. Their images show a drop traveling
+    with Armillaria tabescens. They inferred the energy change from drop shape. The
+    yeast measurements concern Sporobolomyces salmonicolor NPM01. Drop shape varies
+    among species, and the fraction of energy spent on detachment remains uncertain.
+  physical_driver: ballistospore_drop_coalescence
+  nodes:
+  - node_id: ballistospore_drop_growth
+    label: Growth of Buller's drop toward liquid on the spore
+    node_type: BIOLOGICAL_PROCESS
+    description: Water condenses at the base of a mature spore and on the adjacent
+      surface. The growing drop brings the two liquid surfaces into contact.
+  - node_id: ballistospore_drop_coalescence
+    label: Coalescence of liquid on the spore surface
+    node_type: BIOLOGICAL_PROCESS
+    description: Buller’s drop merges with liquid on the adjacent spore surface. That
+      liquid need not form a conspicuous lens.
+  - node_id: ballistospore_surface_energy_decrease
+    label: Decrease in surface free energy
+    node_type: STATE
+    description: The merged liquid has less surface free energy than the separate
+      drops. The difference supplies energy for motion.
+  - node_id: ballistospore_liquid_displacement
+    label: Rapid movement of liquid onto the spore
+    node_type: BIOLOGICAL_PROCESS
+    description: Buller’s drop moves from the small projection at the base of the
+      spore onto the adjacent wet surface. This redistributes mass.
+  - node_id: ballistospore_momentum
+    label: Momentum imparted to a mature spore
+    node_type: STATE
+    description: The rapid redistribution of liquid imparts forward momentum to the
+      mature spore.
+  - node_id: ballistospore_release_trait
+    label: ballistospore discharge
+    node_type: TRAIT
+    grounding: traitmech:000661
+  edges:
+  - subject: ballistospore_drop_growth
+    predicate: causes
+    predicate_id: biolink:causes
+    object: ballistospore_drop_coalescence
+    description: The growing drop merges with the adjacent liquid when the two surfaces
+      meet.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: the expanding drops coalesce when their surfaces make contact
+      notes: Stolze-Rybczynski et al. describe contact as the onset of fusion. Figure
+        1a shows the starting geometry in Tilletia caries. It is a still image from
+        a different species than the sequence in Figure 1c.
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: Buller's drop forms by condensation of water upon the spore surface
+      notes: The authors identify condensation as the source of the growing drop.
+        Its size at contact depends on the shape and wetting of the spore surface.
+  - subject: ballistospore_drop_coalescence
+    predicate: causes
+    predicate_id: biolink:causes
+    object: ballistospore_surface_energy_decrease
+    description: Coalescence reduces the surface free energy of the liquid.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: the collapse of the drop is associated with at least a 20% decrease
+        in surface free energy
+      notes: The authors estimate this change for Armillaria tabescens, in which the
+        departing spore carries a distinct hemisphere of liquid. The estimate applies
+        to that geometry. They did not measure this percentage in the yeast.
+  - subject: ballistospore_surface_energy_decrease
+    predicate: causes
+    predicate_id: biolink:causes
+    object: ballistospore_liquid_displacement
+    description: The decrease in surface free energy powers the movement of liquid.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: fluid movement is powered by the reduction in free energy (surface
+        tension) when the two drops fuse
+      notes: This is the physical explanation for the movement. The images show positions
+        of the liquid and spore. They do not measure energy.
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: Buller's drop flips onto the spore and is carried as a discrete hemisphere
+        during the launch
+      notes: In Armillaria tabescens the liquid on the spore lacks the prominent lens
+        seen in Figure 1a. The authors identify the drop in the departing pair in
+        Figure 1c.
+  - subject: ballistospore_liquid_displacement
+    predicate: causes
+    predicate_id: biolink:causes
+    object: ballistospore_momentum
+    description: The sudden shift of liquid imparts momentum to the spore.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: This fluid movement causes a fast redistribution of mass, which imparts
+        momentum to the spore
+      notes: The authors connect the motion of the liquid to that of the spore. Table
+        1 gives initial speeds for six launches in Sporobolomyces salmonicolor. The
+        yeast flight distance is a calculation.
+  - subject: ballistospore_momentum
+    predicate: causes
+    predicate_id: biolink:causes
+    object: ballistospore_release_trait
+    description: The impulse from the moving liquid propels the spore away from its
+      support.
+    evidence:
+    - reference: DOI:10.1242/jeb.029975
+      snippet: creates a momentum that propels the spore forward
+      notes: Noblin, Yang and Dumais describe propulsion and distinguish the work
+        of detachment from the kinetic energy of the departing spore. Their abstract
+        identifies Sporobolomyces yeasts without specifying strain NPM01.
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: the formation and collapse of the Buller's drop on the wet spore surface
+      notes: Stolze-Rybczynski et al. attribute discharge in all seven species to
+        this process. Figure 1c shows the drop departing with the spore in Armillaria
+        tabescens. Figure 3 shows calculated trajectories.
 discussions:
 - discussion_id: ballistospore-discharge-scope-and-hierarchy
   prompt: Review dispersal hierarchy without equating formation and discharge.
@@ -76,7 +194,7 @@ discussions:
 - discussion_id: ballistospore-discharge-mechanism-and-readouts
   prompt: Keep measured discharge, formation defects and physical models distinct.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   rationale: 'The cited studies support a surface-tension mechanism, not an unknown-mechanism
     claim. A causal graph is deferred until the full mechanical study and supplementary
     observations are inspected and the repository''s protein-required MECHANISTIC
@@ -90,6 +208,13 @@ discussions:
     is not counted as verified evidence.'
   posed_by: codex
   posed_date: '2026-10-07'
+  resolved_date: '2026-12-20'
+  resolution_note: The 2017 paper and its written supplement were subsequently reviewed
+    (DOI:10.1098/rsif.2017.0083). The model particles and simulations provide physical
+    context. The graph uses the fungal observations and their mechanical interpretation
+    in the 2009 studies. Evidence for a developmental role of Phs1 does not establish
+    its involvement in the release of a mature spore. The physical mechanism is now
+    represented separately from protein-mediated mechanisms.
 curation_history:
 - timestamp: '2026-10-07T08:42:05Z'
   curator: codex
@@ -106,4 +231,20 @@ curation_history:
   changes: Replaced the subjectless Results fragment with a complete, exact Introduction
     sentence describing Buller's-drop fusion (#1781). Updated the section locator;
     retained the original minting event and all experimental and source-access qualifications.
+  llm_assisted: true
+- timestamp: '2026-12-20T19:22:19Z'
+  curator: codex
+  action: CURATE_PHYSICAL_MECHANISM
+  changes: Link observed spore release to its physical explanation with separate edge
+    citations. Resolve the discussion about the physical model and developmental readouts
+    after checking the primary reports, written supplement and source taxonomy. Keep
+    the hierarchy question open. Preserve the definition, canonical example and all
+    existing evidence.
+  llm_assisted: true
+- timestamp: '2026-12-27T07:49:34Z'
+  curator: codex
+  action: TRACE_DROP_CONTACT_AND_MOMENTUM_TRANSFER
+  changes: Trace the movement of liquid between coalescence and momentum transfer.
+    Distinguish species in the images and yeast measurements. Keep the energy estimate
+    specific to Armillaria tabescens and leave the work of detachment unresolved.
   llm_assisted: true

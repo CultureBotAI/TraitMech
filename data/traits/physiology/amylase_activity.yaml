@@ -14,32 +14,33 @@ synonyms:
   source: DOI:10.3389/fbioe.2020.00871
 evidence:
 - reference: DOI:10.3389/fbioe.2020.00871
-  snippet: All enzymes capable of degrading starch are collectively indicated as amylolytic
-    enzymes.
-  notes: Sidar et al. frame amylolytic enzymes as starch-degrading enzymes, grounding
-    the organism-level phenotype as active amylase production rather than starch catabolism
-    itself.
+  snippet: enzymes capable of degrading starch
+  notes: The review groups enzymes by what they do to starch. A cell can display the
+    trait by producing any of several such enzymes.
 - reference: DOI:10.1007/s00018-023-04812-w
-  snippet: the Bacteroides ovatus (Bo) extracellular α-amylase, BoGH13ASus
-  notes: Brown et al. characterized BoGH13A_Sus as a Bacteroides ovatus extracellular
-    alpha-amylase in a starch utilization system, supporting B. ovatus as a source-backed
-    amylase activity example.
+  snippet: extracellular α-amylase, BoGH13ASus
+  notes: The study identifies BoGH13ASus as an extracellular amylase and tests its
+    activity on several carbohydrates.
 - reference: DOI:10.1128/jb.166.2.635-643.1986
-  snippet: The genes encoding the thermostable alpha-amylases of Bacillus stearothermophilus
-    and B. licheniformis were cloned in Escherichia coli, and their DNA sequences
-    were determined.
-  notes: Gray et al. cloned and sequenced the Bacillus licheniformis amyS gene encoding
-    thermostable alpha-amylase (UniProtKB:P06278).
+  snippet: thermostable alpha-amylases of Bacillus stearothermophilus and B. licheniformis
+  notes: Gray and colleagues compare two enzyme genes. The second supplies the Bacillus
+    example here.
+- reference: DOI:10.1021/bp060057a
+  snippet: iodometric method for measuring alpha-amylase activity
+  notes: The authors monitored the reaction with soluble starch. This measurement
+    does not identify individual products.
 canonical_examples:
 - taxon_id: NCBITaxon:28116
   taxon_label: Bacteroides ovatus
-  note: Brown et al. characterized the extracellular alpha-amylase BoGH13A_Sus from
-    the Bacteroides ovatus starch utilization system.
+  note: Brown and colleagues detected maltose and larger products after BoGH13ASus
+    acted on accessible glucans. Granular potato starch resisted breakdown in their
+    comparison.
   reference: DOI:10.1007/s00018-023-04812-w
 - taxon_id: NCBITaxon:1402
   taxon_label: Bacillus licheniformis
-  note: Gray et al. cloned and sequenced the Bacillus licheniformis gene encoding
-    thermostable extracellular alpha-amylase (AmyS).
+  note: Gray and colleagues identified the thermostable alpha-amylase gene from Bacillus
+    licheniformis. The reviewed AmyS entry links that gene study with independent
+    evidence of catalytic activity.
   reference: DOI:10.1128/jb.166.2.635-643.1986
 discussions:
 - discussion_id: amylase-activity-xref-gap
@@ -137,44 +138,47 @@ curation_history:
     licheniformis (NCBITaxon:1402) protein_examples UniProtKB:P06278 (AmyS) backed
     by DOI:10.1128/jb.166.2.635-643.1986; resolved amylase-activity-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-26T11:07:22Z'
+  curator: codex
+  action: REVIEW_AMYLASE_CLEAVAGE_EVIDENCE
+  changes: Distinguish soluble starch hydrolysis from the main products of maltononaose
+    cleavage and the maltose detected with BoGH13ASus. Link the Bacillus licheniformis
+    AmyS example to experimental evidence for its catalytic function. Keep sugar uptake
+    and growth outside the graph.
+  llm_assisted: true
 causal_graphs:
 - graph_id: amylase_starch_hydrolysis_sketch
-  title: Extracellular amylase catalysis and starch catabolism
-  description: Evidence-backed physiological mechanism sketch linking extracellular
-    amylase catalytic activity and starch catabolism to the amylase activity phenotype.
+  title: How alpha-amylases split glucan chains
+  description: Alpha-amylases cut internal alpha-1,4 bonds. When a Bacillus licheniformis
+    enzyme cut maltononaose, the main products contained three and six glucose units.
+    The extracellular Bacteroides ovatus enzyme released maltose and larger sugars
+    in a separate study. It left granular potato starch intact.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by EC 3.2.1.1, DOI:10.1155/2013/150656, and
-    DOI:10.1128/jb.166.2.635-643.1986; exemplified on amylase_amys with Bacillus licheniformis
-    (NCBITaxon:1402) thermostable alpha-amylase AmyS (UniProtKB:P06278).
+  scope_notes: The three branches distinguish soluble starch hydrolysis, cleavage
+    of a nine-unit chain and the product survey for BoGH13ASus. The AmyS accession
+    supports the shared catalytic function. Neither the commercial starch preparation
+    nor the enzyme in the nine-unit chain study was assigned that accession. The graph
+    ends at enzyme activity. Sugar uptake and growth on starch require separate evidence.
   nodes:
   - node_id: amylase_activity_trait
     label: amylase activity
     node_type: TRAIT
+    description: The cell produces an enzyme that can hydrolyze starch.
     grounding: traitmech:000162
-    description: Physiological enzyme-activity phenotype in which a cell produces
-      active amylolytic enzymes that hydrolyze starch.
   - node_id: amylase_catalytic_activity
     label: amylase activity
     node_type: MOLECULAR_FUNCTION
+    description: Amylases hydrolyze amylose or its derivatives. Some enzymes cleave
+      internal bonds and others act at chain ends.
     grounding: GO:0016160
-    description: Amylolytic glycoside hydrolase activity catalyzing the endohydrolysis
-      or exohydrolysis of starch polysaccharides.
-  - node_id: amylase_starch_catabolism
-    label: starch catabolic process
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0005983
-    description: Enzymatic breakdown and degradation of starch polysaccharides by
-      amylolytic enzymes.
   - node_id: amylase_amys
     label: thermostable alpha-amylase AmyS
     node_type: GENE_OR_PROTEIN
-    grounding: InterPro:IPR013776
+    description: A thermostable alpha-amylase that cleaves internal alpha-1,4 bonds
+      in glucan chains.
     gene_symbols:
     - amyS
     - amyL
-    description: Glycoside hydrolase family 13 (GH13) thermostable alpha-amylase (AmyS/AmyL)
-      that endohydrolyzes (1->4)-alpha-D-glucosidic linkages in starch and related
-      polysaccharides.
     protein_examples:
     - uniprot_id: UniProtKB:P06278
       protein_label: Alpha-amylase
@@ -182,50 +186,215 @@ causal_graphs:
       taxon_id: NCBITaxon:1402
       taxon_label: Bacillus licheniformis
       entry_status: REVIEWED
-      retrieved_on: '2026-10-26'
-      entry_version: 174
+      retrieved_on: '2026-12-17'
+      entry_version: 175
       sequence_version: 1
-      role: AmyS is the Bacillus licheniformis thermostable extracellular alpha-amylase
-        that endohydrolyzes (1->4)-alpha-D-glucosidic linkages in starch.
+      role: AmyS catalyzes the hydrolysis of internal alpha-1,4 bonds. The reviewed
+        entry cites work on modified maltooligosaccharides for this activity.
       evidence:
-      - reference: DOI:10.1128/jb.166.2.635-643.1986
-        snippet: The genes encoding the thermostable alpha-amylases of Bacillus stearothermophilus
-          and B. licheniformis were cloned in Escherichia coli, and their DNA sequences
-          were determined.
-        notes: Gray et al. cloned and sequenced the Bacillus licheniformis thermostable
-          alpha-amylase gene amyS (UniProtKB:P06278).
+      - reference: DOI:10.1016/s0014-5793(02)02649-2
+        snippet: Bacillus licheniformis alpha-amylase (BLA)
+        notes: UniProtKB P06278 links the reaction to PMID:11997021. The paper identifies
+          the enzyme by species and name. The accession comes from UniProt.
+    grounding: InterPro:IPR013776
+  - node_id: amylase_alpha_activity
+    label: alpha-amylase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Cleavage of an internal alpha-1,4 linkage splits a glucan into shorter
+      chains.
+    grounding: GO:0004556
+  - node_id: amylase_substrate
+    label: starch
+    node_type: CHEMICAL
+    description: Starch contains amylose and amylopectin. Physical accessibility affects
+      which chains an enzyme can reach.
+    grounding: CHEBI:28017
+  - node_id: amylase_starch_catabolism
+    label: starch catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: The breakdown of starch can involve several complementary enzyme
+      activities.
+    grounding: GO:0005983
+  - node_id: amylase_maltose
+    label: maltose
+    node_type: CHEMICAL
+    description: A two-unit sugar identified among the products of BoGH13ASus.
+    grounding: CHEBI:17306
+  - node_id: amylase_soluble_starch_cleavage
+    label: alpha-amylase hydrolysis of soluble starch
+    node_type: MOLECULAR_FUNCTION
+    description: A commercial Bacillus licheniformis enzyme preparation hydrolyzed
+      soluble starch. The iodine assay followed starch loss.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The general alpha-amylase term covers many substrates. This branch
+      describes cleavage of soluble starch alone.
+  - node_id: amylase_g9_cleavage
+    label: alpha-amylase cleavage of maltononaose
+    node_type: MOLECULAR_FUNCTION
+    description: On a chain of nine glucose units, the Bacillus licheniformis enzyme
+      yielded a predominant pair of fragments. Their lengths sum to nine.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The parent function does not specify a nine-unit substrate or
+      its cleavage pattern.
+  - node_id: amylase_extracellular_glucan_cleavage
+    label: extracellular alpha-amylase cleavage of accessible glucans
+    node_type: MOLECULAR_FUNCTION
+    description: Brown and colleagues compared the products of BoGH13ASus from Bacteroides
+      ovatus across several substrates. The enzyme could hydrolyze maltotetraose and
+      left granular potato starch intact.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The general alpha-amylase term does not distinguish this extracellular
+      activity or its substrate range.
+  - node_id: amylase_maltononaose
+    label: maltononaose
+    node_type: CHEMICAL
+    description: The nine-unit substrate, abbreviated G9.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The study does not specify the form of the reducing end. The
+      local ChEBI entry for Maltononaose describes an aldehyde.
+  - node_id: amylase_maltotriose
+    label: maltotriose trisaccharide
+    node_type: CHEMICAL
+    description: A chain of three glucose residues, abbreviated G3.
+    grounding: CHEBI:61991
+  - node_id: amylase_maltohexaose
+    label: maltohexaose hexasaccharide
+    node_type: CHEMICAL
+    description: A chain of six glucose residues, abbreviated G6.
+    grounding: CHEBI:62007
   edges:
-  - subject: amylase_catalytic_activity
-    predicate: confers
-    predicate_id: METPO:2007700
-    object: amylase_activity_trait
-    description: Production of extracellular alpha-amylase enzymes such as BoGH13ASus
-      confers the amylase activity phenotype.
-    evidence:
-    - reference: DOI:10.1007/s00018-023-04812-w
-      snippet: the Bacteroides ovatus (Bo) extracellular α-amylase, BoGH13ASus
-      notes: Brown et al. characterize the Bacteroides ovatus extracellular alpha-amylase
-        BoGH13ASus in starch utilization.
-  - subject: amylase_catalytic_activity
-    predicate: causally upstream of
-    predicate_id: RO:0002411
-    object: amylase_starch_catabolism
-    description: Amylolytic enzymes catalyze the degradation of starch polysaccharides.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2020.00871
-      snippet: All enzymes capable of degrading starch are collectively indicated
-        as amylolytic enzymes.
-      notes: Sidar et al. define all enzymes capable of degrading starch collectively
-        as amylolytic enzymes.
   - subject: amylase_amys
     predicate: enables
-    predicate_id: RO:0002327
-    object: amylase_catalytic_activity
-    description: Thermostable alpha-amylase AmyS enables alpha-amylase catalytic activity.
+    object: amylase_alpha_activity
+    description: The Bacillus licheniformis enzyme catalyzes internal cleavage of
+      alpha-1,4 bonds.
     evidence:
+    - reference: DOI:10.1016/s0014-5793(02)02649-2
+      snippet: product pattern and cleavage frequencies
+      notes: The authors measured cleavage of a series of modified maltooligosaccharides.
+        The reviewed entry links these measurements to the catalytic function of AmyS.
     - reference: DOI:10.1128/jb.166.2.635-643.1986
-      snippet: The genes encoding the thermostable alpha-amylases of Bacillus stearothermophilus
-        and B. licheniformis were cloned in Escherichia coli, and their DNA sequences
-        were determined.
-      notes: Gray et al. cloned and sequenced the Bacillus licheniformis amyS gene
-        encoding thermostable alpha-amylase.
+      snippet: synthesis and secretion of active enzymes
+      notes: Gray and colleagues showed that each gene specified an active enzyme.
+        The cleavage measurements come from Kandra and colleagues.
+    predicate_id: RO:0002327
+  - subject: amylase_alpha_activity
+    predicate: is a
+    object: amylase_catalytic_activity
+    description: Alpha-amylase acts within starch chains. Other amylases can act from
+      chain ends.
+    evidence:
+    - reference: DOI:10.3389/fbioe.2020.00871
+      snippet: Endo-amylases, mainly α-amylases
+      notes: The enzyme review includes alpha-amylases within the endo-acting group.
+        GO:0004556 has GO:0016160 as a direct parent.
+    predicate_id: rdfs:subClassOf
+  - subject: amylase_catalytic_activity
+    predicate: confers
+    object: amylase_activity_trait
+    description: Production of an active amylase gives the cell an ability to hydrolyze
+      starch.
+    evidence:
+    - reference: DOI:10.3389/fbioe.2020.00871
+      snippet: collectively indicated as amylolytic enzymes
+      notes: Sidar and colleagues group these enzymes by the capacity to degrade starch.
+    - reference: DOI:10.1128/jb.166.2.635-643.1986
+      snippet: active enzymes similar to those produced by the parental organisms
+      notes: The enzyme comparison connects production of the enzyme to measurable
+        activity.
+    predicate_id: METPO:2007700
+  - subject: amylase_soluble_starch_cleavage
+    predicate: is a
+    object: amylase_alpha_activity
+    description: The preparation used for the soluble starch comparison had alpha-amylase
+      activity.
+    evidence:
+    - reference: DOI:10.1021/bp060057a
+      snippet: alpha-amylase from Bacillus licheniformis
+      notes: The authors measured activity of a preparation from this species. The
+        test concerns the enzyme and does not measure growth.
+    predicate_id: rdfs:subClassOf
+  - subject: amylase_soluble_starch_cleavage
+    predicate: has input
+    object: amylase_substrate
+    description: The commercial preparation acted on soluble starch.
+    evidence:
+    - reference: DOI:10.1021/bp060057a
+      snippet: hydrolysis of soluble starch
+      notes: This experiment used soluble starch and a commercial preparation. Its
+        exact sequence was not reported in the abstract.
+    predicate_id: RO:0002233
+  - subject: amylase_soluble_starch_cleavage
+    predicate: part of
+    object: amylase_starch_catabolism
+    description: Cleaving internal bonds in soluble starch contributes to starch breakdown.
+    evidence:
+    - reference: DOI:10.3389/fbioe.2020.00871
+      snippet: internal α-1,4-glucan chains
+      notes: The review distinguishes internal cuts from subsequent removal of terminal
+        sugars.
+    predicate_id: biolink:part_of
+  - subject: amylase_g9_cleavage
+    predicate: is a
+    object: amylase_alpha_activity
+    description: Tran and colleagues measured the action of a thermostable alpha-amylase
+      on chains of different lengths.
+    evidence:
+    - reference: DOI:10.1016/j.febslet.2013.12.032
+      snippet: Bacillus licheniformis thermostable α-amylase (BLA)
+      notes: The abstract identifies the enzyme by species and function. It does not
+        give a protein accession.
+    predicate_id: rdfs:subClassOf
+  - subject: amylase_g9_cleavage
+    predicate: has input
+    object: amylase_maltononaose
+    description: Maltononaose was the preferred substrate in the series of short chains.
+    evidence:
+    - reference: DOI:10.1016/j.febslet.2013.12.032
+      snippet: Maltononaose (G9) was the preferred substrate
+      notes: The comparison covers chains from two to twelve glucose units.
+    predicate_id: RO:0002233
+  - subject: amylase_g9_cleavage
+    predicate: has output
+    object: amylase_maltotriose
+    description: Maltotriose was the shorter member of the main product pair.
+    evidence:
+    - reference: DOI:10.1016/j.febslet.2013.12.032
+      snippet: producing maltotriose (G3)
+      notes: The G9 result describes a major pair. Other substrate lengths gave different
+        products.
+    predicate_id: RO:0002234
+  - subject: amylase_g9_cleavage
+    predicate: has output
+    object: amylase_maltohexaose
+    description: Maltohexaose was the longer member of the same pair.
+    evidence:
+    - reference: DOI:10.1016/j.febslet.2013.12.032
+      snippet: maltohexaose (G6) as the major product pair
+      notes: The authors report G6 together with G3 for G9. The soluble starch experiment
+        did not identify this pair.
+    predicate_id: RO:0002234
+  - subject: amylase_extracellular_glucan_cleavage
+    predicate: is a
+    object: amylase_alpha_activity
+    description: The Bacteroides ovatus enzyme BoGH13ASus acts outside the cell.
+    evidence:
+    - reference: DOI:10.1007/s00018-023-04812-w
+      snippet: Bacteroides ovatus (Bo) extracellular α-amylase
+      notes: Brown and colleagues identify the activity of BoGH13ASus. The Bacillus
+        protein example applies only to AmyS.
+    - reference: DOI:10.1007/s00018-023-04812-w
+      snippet: does not break down granular potato starch
+      notes: In a separate study the Bacteroides ovatus enzyme acted on accessible
+        polysaccharides but failed on intact potato starch granules.
+    predicate_id: rdfs:subClassOf
+  - subject: amylase_extracellular_glucan_cleavage
+    predicate: has output
+    object: amylase_maltose
+    description: The product survey detected maltose along with larger sugars.
+    evidence:
+    - reference: DOI:10.1007/s00018-023-04812-w
+      snippet: releases maltose and larger oligosaccharides
+      notes: Figure 2 compares substrates and products with sugar standards. The authors
+        report no detectable glucose release by this enzyme in this comparison.
+    predicate_id: RO:0002234

@@ -1,9 +1,8 @@
 identifier: METPO:1000485
 label: temperature delta mid1
-definition: A temperature delta phenotype with a growth-supporting temperature breadth
-  of approximately 10–20 °C, characteristic of organisms with moderate thermal-tolerance
-  breadth.
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature delta phenotype in which the highest and lowest temperatures
+  reported to support growth differ by approximately 10–20 °C.
+definition_source: DOI:10.1099/ijsem.0.006018
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,174 +13,84 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports moderate homoviscous remodeling capacity
-    as common among generalist mesophiles.
+- reference: DOI:10.1099/ijsem.0.006018
+  snippet: grew at 20-35 °C (optimum, 28 °C)
+  notes: The endpoints differ by 15 °C for this sediment isolate. The temperature
+    of best growth is a separate measurement.
+- reference: DOI:10.3389/fmicb.2021.642811
+  snippet: the lowest tested temperature
+  notes: A separate comparison of benthic diatoms illustrates how the tested temperatures
+    can limit an estimate of breadth.
 canonical_examples:
 - taxon_id: NCBITaxon:2781979
   taxon_label: Pontibacterium sinense
   reference: DOI:10.1099/ijsem.0.006018
-  note: Pontibacterium sinense N1Y112T grew from 20 to 35 degrees C, a 15-degree breadth
-    wholly inside the approximately 10-20-degree delta bin.
+  note: Strain N1Y112 grew at 20–35 °C, a breadth of 15 °C. Its reported optimum was
+    28 °C.
 causal_graphs:
-- graph_id: temperature_delta_mid1_moderate_breadth
-  title: Temperature-delta-mid1 moderate-breadth thermal adaptation
+- graph_id: pontibacterium_sinense_observed_thermal_breadth
+  title: A 15 °C difference between the growth limits of Pontibacterium sinense N1Y112
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking moderate thermal-adaptation flexibility to
-    a 10–20 °C temperature growth breadth.
+  scope_notes: The difference describes the reported interval for N1Y112. Neither
+    endpoint identifies a molecular cause of the observed span. The report does not
+    establish how closely the two observations approach absolute growth limits.
+  description: The coastal sediment isolate grew from 20 to 35 °C. The authors report
+    best growth at 28 °C. Only the lower and upper growth temperatures enter the calculation
+    of breadth.
   nodes:
-  - node_id: temperature_delta_mid1_trait
+  - node_id: temperature_delta_mid1
     label: temperature delta mid1
     node_type: TRAIT
+    description: A temperature delta phenotype in which the highest and lowest temperatures
+      reported to support growth differ by approximately 10–20 °C.
     grounding: METPO:1000485
-    description: Temperature growth-supporting breadth approximately 10–20 °C.
   - node_id: temperature_delta
     label: temperature delta
     node_type: TRAIT
+    description: The difference between the two reported growth temperatures at the
+      ends of an interval.
     grounding: METPO:1000303
-    description: Breadth of the growth-supporting ambient-temperature range.
-  - node_id: moderate_thermal_adaptation
-    label: moderate thermal-adaptation flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Mid-range capacity to remodel membrane lipids and enzymes across
-      temperature shifts of ~10–20 °C.
-  - node_id: temperature_decrease
-    label: decrease in ambient temperature
-    node_type: ENVIRONMENTAL_FACTOR
-    description: A drop in ambient growth temperature, the proximal cue for cold membrane
-      adaptation.
-  - node_id: membrane_unsaturated_fatty_acids
-    label: membrane unsaturated fatty acids
-    node_type: CHEMICAL
-    description: Cis-unsaturated acyl chains in membrane phospholipids whose abundance
-      sets membrane fluidity.
-  - node_id: membrane_fluidity
-    label: membrane fluidity
-    node_type: QUALITY
-    description: Physical fluid state of the lipid bilayer that must be maintained
-      across temperature shifts.
-    grounding: METPO:1007505
-  - node_id: ufa_biosynthesis
-    label: cis-unsaturated fatty acid biosynthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Synthesis of cis-unsaturated fatty acids that remodel membrane lipids
-      during cooling.
-  - node_id: membrane_physical_state_change
-    label: membrane physical-state change
-    node_type: BIOLOGICAL_PROCESS
-    description: Cold-induced change in the liquid-crystalline state of the membrane
-      acting as a sensor event.
-  - node_id: two_component_cold_signaling
-    label: two-component cold signaling
-    node_type: BIOLOGICAL_PROCESS
-    description: Two-component signal transduction triggering the cold-adaptation
-      transcriptional response.
-  - node_id: thermal_niche_breadth
-    label: thermal niche / temperature breadth
-    node_type: QUALITY
-    description: Thermal tolerance niche operationally bounded by growth-supporting
-      Tmin and Tmax.
-  - node_id: tmin_tmax
-    label: Tmin and Tmax growth boundaries
-    node_type: QUALITY
-    description: Minimum and maximum growth-supporting temperatures that flank the
-      thermal niche.
+  - node_id: growth_temperature_interval
+    label: temperature range
+    node_type: TRAIT
+    description: The temperatures from 20 to 35 °C at which the study reports growth
+      of Pontibacterium sinense.
+    grounding: METPO:1000306
+  - node_id: growth_temperature_optimum
+    label: temperature optimum
+    node_type: TRAIT
+    description: The temperature or temperatures at which the authors report best
+      growth for this isolate.
+    grounding: METPO:1000304
   edges:
-  - subject: moderate_thermal_adaptation
-    predicate: confers
-    object: temperature_delta_mid1_trait
-    description: Moderate thermal-adaptation flexibility yields a 10–20 °C temperature-delta
-      breadth.
+  - subject: growth_temperature_optimum
+    predicate: associated with
+    object: growth_temperature_interval
+    description: The reported optimum of 28 °C lies inside the 20–35 °C interval.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports moderate remodeling flexibility as the basis of an intermediate
-        breadth.
-    predicate_id: METPO:2007700
-  - subject: temperature_delta_mid1_trait
-    predicate: is a
-    object: temperature_delta
-    description: Temperature delta mid1 is a quantitative bin of the temperature-delta
-      phenotype.
-    evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 10–20 °C breadth as a value within the temperature-delta
-        distribution.
-    predicate_id: rdfs:subClassOf
-  - subject: temperature_decrease
-    predicate: increases
-    object: ufa_biosynthesis
-    description: Colder temperature shifts fatty-acid synthesis toward cis-unsaturated
-      products to preserve membrane function.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: 'Ramon 2023 review: increased unsaturation (especially cis-MUFA) on temperature
-        decrease; broad review support.'
-    predicate_id: RO:0002213
-  - subject: ufa_biosynthesis
-    predicate: increases
-    object: membrane_unsaturated_fatty_acids
-    description: Cis-unsaturated fatty acid biosynthesis raises the unsaturated acyl-chain
-      content of membrane lipids.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: 'Ramon 2023: microbes increase cis-unsaturation to remodel membranes,
-        a general cold-adaptation output.'
-    predicate_id: RO:0002213
-  - subject: membrane_unsaturated_fatty_acids
-    predicate: increases
-    object: membrane_fluidity
-    description: More unsaturated acyl chains counteract cold-induced rigidification
-      and restore membrane fluidity.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03925-23
-      notes: 'Sidarta 2024: desaturation fluidizes membranes; central homeoviscous-adaptation
-        edge, generalizable.'
-    predicate_id: RO:0002213
-  - subject: membrane_physical_state_change
-    predicate: activates
-    object: two_component_cold_signaling
-    description: Cold-induced changes in the membrane liquid-crystalline state act
-      as the upstream sensor activating two-component cold signaling.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: 'Ramon 2023: cold sensing via changes in liquid-crystalline state of
-        membranes that activate two-component signalling.'
-    predicate_id: RO:0002213
-  - subject: membrane_fluidity
-    predicate: enables
-    object: moderate_thermal_adaptation
-    description: Maintained membrane fluidity across temperature shifts underlies
-      the moderate thermal-adaptation flexibility that supports the breadth.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03925-23
-      notes: 'Sidarta 2024: homeoviscous adaptation restores fluidity, the membrane-target
-        of thermal adaptation.'
-    predicate_id: RO:0002327
-  - subject: tmin_tmax
+    - reference: DOI:10.1099/ijsem.0.006018
+      snippet: optimum, 28 °C
+      notes: The same sentence distinguishes the optimum from the growth limits.
+    predicate_id: biolink:associated_with
+  - subject: growth_temperature_interval
     predicate: defines
-    object: thermal_niche_breadth
-    description: Growth-supporting minimum and maximum temperatures flank the thermal
-      function and mark the thermal niche/breadth.
+    object: temperature_delta_mid1
+    description: The two limits for N1Y112 give a breadth of 35 − 20 = 15 °C.
     evidence:
-    - reference: DOI:10.3390/pr8010121
-      notes: 'Noll 2020: Tmin and Tmax for growth flank the function and mark the
-        thermal tolerance/niche of an organism.'
+    - reference: DOI:10.1099/ijsem.0.006018
+      snippet: The strain grew at 20-35 °C
+      notes: Both reported temperatures belong to the same isolate.
     predicate_id: METPO:2007500
-  - subject: thermal_niche_breadth
+  - subject: temperature_delta_mid1
     predicate: is a
     object: temperature_delta
-    description: The Tmin/Tmax-bounded thermal niche is the breadth quantity captured
-      by the temperature-delta phenotype.
+    description: The 15 °C difference falls within the 10–20 °C class of temperature
+      delta.
     evidence:
-    - reference: DOI:10.3390/pr8010121
-      notes: 'Noll 2020: thermal breadth treated as a cardinal-temperature bounded
-        niche property.'
+    - reference: DOI:10.1099/ijsem.0.006018
+      snippet: The type strain is N1Y112T
+      notes: The numerical difference is specific to the type strain in the species
+        description. The class boundaries come from METPO.
     predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.844372+00:00'
@@ -247,4 +156,11 @@ curation_history:
     canonical example(s): Pontibacterium sinense (NCBITaxon:2781979; DOI:10.1099/ijsem.0.006018).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T03:58:55Z'
+  curator: codex
+  action: CHECK_TEMPERATURE_DELTA_AGAINST_BOTH_GROWTH_LIMITS_OF_N1Y112
+  changes: Verify the interval for N1Y112 and link the 10–20 °C temperature delta
+    class to both ends of the reported interval. Distinguish the derived width from
+    the optimum.
   llm_assisted: true

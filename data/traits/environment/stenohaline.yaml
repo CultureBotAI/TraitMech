@@ -12,277 +12,325 @@ parent_traits:
 created_by: Luke Wang
 evidence:
 - reference: DOI:10.1186/s40168-024-01817-w
-  snippet: narrow range of salinity
-  notes: Supports stenohaline microorganisms as organisms thriving within a narrow
-    salinity range.
+  snippet: Organisms thriving within a narrow range of salinity are regarded as stenohaline
+  notes: Wu et al. define the ecological category by the range in which an organism
+    thrives. The METPO definition also refers to survival after a change in salinity.
+    The field survey measures relative abundance across sites.
+- reference: DOI:10.1128/msystems.01106-22
+  snippet: HK05 could grow at both salinities but displayed a higher growth rate and
+    photosynthesis efficiency at 13 ppt
+  notes: Xia et al. compare HK05 with YX04-3 at 13 and 32 ppt. Figure S3A shows the
+    two growth curves for YX04-3. Only HK05 has photochemical measurements in panel
+    E.
+- reference: DOI:10.1099/ijs.0.052894-0
+  snippet: A halo- and organo-sensitive oligotrophic bacterium, designated strain
+    SY-6T
+  notes: Han et al. report a narrow range of sodium chloride concentrations for growth
+    of Sphingomonas oligoaromativorans SY-6. Their abstract gives both endpoints and
+    the optimum. It leaves survival after an abrupt change open.
+- reference: DOI:10.1111/1758-2229.70273
+  snippet: At 28°C, RS9907 was able to grow between 15 and 50 PSU under our experimental
+    conditions
+  notes: Escribano-Gómez et al. measured growth after acclimation. Although the series
+    for the marine strain RS9907 starts at a higher salinity than the series for WH5701,
+    RS9907 grew across a wide interval. The authors tested eight salinities for RS9907
+    at 28 °C.
+- reference: DOI:10.1186/s40168-024-01817-w
+  snippet: 33 MAGs were classified as low-salinity stenohaline, 36 MAGs as intermediate-salinity
+    stenohaline, and 44 MAGs as high-salinity stenohaline
+  notes: These groups account for 113 of 127 metagenome-assembled genomes (MAGs).
+    Wu et al. placed the remaining 14 in the euryhaline group. The numbers count genomes
+    assigned by relative abundance.
+- reference: DOI:10.1186/s40168-024-01817-w
+  snippet: a similar abundance pattern was not observed in the stenohaline MAGs
+  notes: The abundance of the water channel gene group COG0580 declined with salinity
+    in the metagenomes. The trend differed between two phyla in the stenohaline subset.
+    Gene counts alone cannot establish the rate of water movement across the membrane.
+- reference: DOI:10.1128/msystems.01106-22
+  snippet: we indeed found more msc genes (mscS, ynaI, mscK, mscL) in the genomes
+    of euryhaline clade CB4 than in clade III
+  notes: The authors propose a role for mechanosensitive channels. The clades differ
+    at many loci. Their comparison cannot assign the response of YX04-3 to a particular
+    channel.
 canonical_examples:
 - taxon_id: NCBITaxon:1979153
   taxon_label: Synechococcus sp. YX04-3
   reference: DOI:10.1128/msystems.01106-22
-  note: Marine clade III cyanobacterium that grew at 32 ppt but could not survive
-    at 13 ppt, while the euryhaline strain HK05 grew at both; the only culture-based
-    narrow-salinity growth evidence in this trait's research artifact. Only two salinity
-    points were assayed and the artifact states the complete tolerated interval remains
-    unknown.
+  note: Xia et al. identify YX04-3 as a South China Sea isolate of clade III. Figure
+    S3A shows sustained growth at 32 ppt and little change in optical density after
+    the first day at 13 ppt. The authors report failure to survive at 13 ppt. This
+    example illustrates sensitivity to lower salinity. The full tolerated interval
+    and a direct count of viable cells remain unavailable.
+- taxon_id: NCBITaxon:575322
+  taxon_label: Sphingomonas oligoaromativorans
+  reference: DOI:10.1099/ijs.0.052894-0
+  note: Han et al. report growth of the forest soil type strain SY-6 from 0 to 0.5%
+    NaCl by weight per volume, with an optimum of 0.01%. This narrow growth interval
+    illustrates the range criterion. The published abstract leaves viability after
+    a salinity shift unresolved.
 causal_graphs:
 - graph_id: stenohaline_narrow_salinity_tolerance
-  title: Stenohaline narrow-salinity tolerance mechanism
-  description: Evidence-backed causal sketch linking stenohalinity to narrow salinity
-    niches, osmotic imbalance during salinity shifts, and constrained salinity-adaptation
-    capacity.
+  title: Growth and survival across salinities in bacterial cultures
+  description: The strains YX04-3 and HK05 respond differently at 13 ppt. A separate
+    comparison shows how widely two other strains can grow after acclimation. The
+    forest soil isolate SY-6 has a reported NaCl growth interval only half a percentage
+    point wide.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: The graph compares measurements used to recognize restricted tolerance.
+    Two salinities can reveal a contrast without locating either boundary of a continuous
+    growth range. Optical density, population growth rate and recovery of viable cells
+    answer different questions. The gene comparison leaves the cause of the difference
+    between strains open.
   nodes:
   - node_id: stenohaline_trait
     label: stenohaline
     node_type: TRAIT
     grounding: METPO:1000626
-    description: Tolerance is limited to a narrow range of salinity concentrations.
-  - node_id: narrow_salinity_range
-    label: narrow salinity range
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Restricted salinity interval that supports growth.
-  - node_id: salinity_shift
-    label: salinity shift
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Environmental increase or decrease in salt concentration.
-  - node_id: osmotic_imbalance
-    label: osmotic imbalance
+    description: Restricted tolerance of environmental salinity.
+  - node_id: salinity_in_bacterial_cultures
+    label: salinity
+    node_type: QUALITY
+    grounding: PATO:0085001
+    description: Total salinity of the medium, as reported in ppt or practical salinity
+      units in the two studies.
+  - node_id: growth_of_cyanobacterial_populations
+    label: cell population proliferation
     node_type: BIOLOGICAL_PROCESS
-    description: Difference between external and internal osmotic potential.
-  - node_id: water_flux
-    label: water flux across cytoplasmic membrane
-    node_type: BIOLOGICAL_PROCESS
-    description: Osmotically driven water movement across the cell membrane.
-  - node_id: salinity_adaptation_genes
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: salinity-adaptation protein repertoire
-    node_type: GENE_OR_PROTEIN
-    description: Protein repertoires associated with adaptation along salinity gradients.
-  - node_id: c_di_amp
-    label: cyclic di-AMP
+    grounding: GO:0008283
+    description: Growth of a population in culture. Xia et al. followed optical density
+      as an indirect measure.
+  - node_id: reported_survival_at_lower_salinity
+    label: viability
+    node_type: QUALITY
+    grounding: PATO:0000169
+    description: Capacity to survive the lower salinity. The interpretation of the
+      optical density curve comes from the authors.
+  - node_id: growth_rates_after_salinity_acclimation
+    label: population growth rate
+    node_type: QUALITY
+    grounding: PATO:0040045
+    description: Rate of increase in cell numbers during exponential growth after
+      acclimation.
+  - node_id: sodium_chloride_in_a_growth_interval
+    label: sodium chloride
     node_type: CHEMICAL
-    description: Second messenger nucleotide that regulates osmolyte and K+ transport
-      in bacteria.
-    grounding: CHEBI:71578
-  - node_id: k_import_systems
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: K+ import systems
-    node_type: GENE_OR_PROTEIN
-    description: Potassium uptake transporters (Trk/Ktr/Kup/Kdp-type) mediating salt-in
-      osmoadaptation.
-  - node_id: opua_importer
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: compatible-solute importer OpuA
-    node_type: GENE_OR_PROTEIN
-    description: ABC-type transporter importing compatible solutes such as glycine
-      betaine.
-  - node_id: low_c_di_amp_state
-    label: low c-di-AMP state
-    node_type: STATE
-    description: Cellular condition of reduced c-di-AMP, derepressing osmolyte and
-      K+ uptake.
-  - node_id: k_solute_uptake
-    label: K+ and compatible-solute uptake
-    node_type: BIOLOGICAL_PROCESS
-    description: Combined import of potassium and compatible solutes for osmotic adjustment.
-  - node_id: osmotic_upshift
-    label: osmotic upshift
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Increase in external osmolarity, e.g. a rise in environmental salinity.
-  - node_id: rapid_k_import
-    label: rapid K+ import
-    node_type: BIOLOGICAL_PROCESS
-    description: Fast potassium influx mounted as an early osmoadaptation response.
-  - node_id: compatible_solute_accumulation
-    label: compatible-solute accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Intracellular buildup of compatible solutes (proline, ectoine, trehalose).
-  - node_id: salt_out_osmoadaptation
-    label: salt-out osmoadaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Long-term osmoadaptation via synthesis/import of compatible solutes.
-  - node_id: aquaporin_water_channel
-    label: aquaporin water-channel activity
-    node_type: MOLECULAR_FUNCTION
-    description: Channel activity (COG0580 / GO:0015250) enabling facilitated water
-      diffusion.
-  - node_id: facilitated_water_diffusion
-    label: facilitated water diffusion
-    node_type: BIOLOGICAL_PROCESS
-    description: Passive water movement across the membrane through aquaporin channels.
+    grounding: CHEBI:26710
+    description: Salt whose concentration varies across the reported interval for
+      the forest soil isolate.
+  - node_id: nacl_interval_for_a_salt_sensitive_isolate
+    label: NaCl range
+    node_type: TRAIT
+    grounding: METPO:1000334
+    description: Lowest and highest concentrations of sodium chloride that support
+      growth.
+  - node_id: narrow_nacl_growth_interval
+    label: NaCl delta low
+    node_type: TRAIT
+    grounding: METPO:1000479
+    description: A difference of at most approximately one percentage point by weight
+      per volume between the two NaCl endpoints.
   edges:
-  - subject: narrow_salinity_range
-    predicate: defines
+  - subject: salinity_in_bacterial_cultures
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: growth_of_cyanobacterial_populations
+    description: Xia et al. compared the growth of two cyanobacteria at the same pair
+      of salinities.
+    evidence:
+    - reference: DOI:10.1128/msystems.01106-22
+      snippet: the growth rates of HK05 and YX04-3 in modified f/2 medium with a salinity
+        of 13 ppt or 32 ppt
+      notes: The authors measured culture optical density at 440 nm daily.
+    - reference: DOI:10.1128/msystems.01106-22
+      snippet: (A) The growth of YX04-3. (B) The growth of HK05.
+      notes: Panel A ends on day 9. The curve for 32 ppt reaches about 0.51 and the
+        curve for 13 ppt ends around 0.06. The two curves in panel B rise through
+        day 10.
+  - subject: growth_of_cyanobacterial_populations
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: reported_survival_at_lower_salinity
+    description: The authors interpreted the absence of sustained growth at 13 ppt
+      as a failure to survive.
+    evidence:
+    - reference: DOI:10.1128/msystems.01106-22
+      snippet: whereas YX04-3 could not survive at a salinity of 13 ppt
+      notes: The text gives the survival interpretation. The figure shows absorbance
+        and leaves the fraction of cells that could recover unresolved.
+  - subject: reported_survival_at_lower_salinity
+    predicate: associated with
+    predicate_id: biolink:associated_with
     object: stenohaline_trait
-    description: Stenohaline microorganisms thrive within a narrow salinity range.
+    description: The response of YX04-3 illustrates a restriction at low salinity
+      relative to HK05.
     evidence:
+    - reference: DOI:10.1128/msystems.01106-22
+      snippet: SC5.1 clade III and SC5.2-CB4 Synechococcus have different abilities
+        to cope with variations in salinity
+      notes: The two representatives differ at the low test point. This comparison
+        alone cannot determine the total range of either strain.
     - reference: DOI:10.1186/s40168-024-01817-w
-      snippet: narrow range of salinity
-      notes: Microbiome study explicitly defines stenohaline microorganisms by a narrow
-        salinity range.
-    predicate_id: METPO:2007500
-  - subject: salinity_shift
-    predicate: causes
-    object: osmotic_imbalance
-    description: Salinity shifts create osmotic imbalance across the membrane.
+      snippet: their life processes are confined to environments where salinity remains
+        relatively stable
+      notes: The classification concerns limited tolerance. Applying that concept
+        to the asymmetric response is a qualified interpretation.
+  - subject: salinity_in_bacterial_cultures
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: growth_rates_after_salinity_acclimation
+    description: The acclimation study measured population growth rate at multiple
+      salinities.
     evidence:
-    - reference: DOI:10.1186/s40168-024-01817-w
-      snippet: In response to osmotic imbalance
-      notes: Supports osmotic imbalance as a response to salinity change.
-    predicate_id: biolink:causes
-  - subject: osmotic_imbalance
-    predicate: regulates
-    object: water_flux
-    description: Osmotic imbalance drives water flux across the membrane.
-    evidence:
-    - reference: DOI:10.1186/s40168-024-01817-w
-      snippet: water immediately rushes into the cell
-      notes: Supports water flux during osmotic imbalance.
-    predicate_id: RO:0002211
-  - subject: salinity_adaptation_genes
-    predicate: regulates
+    - reference: DOI:10.1111/1758-2229.70273
+      snippet: 'a range of eight salinities: 15, 18, 20, 25, 36, 42, 47 and 50 PSU'
+      notes: These were the values for RS9907 at 28 °C. The 20 °C comparison used
+        three values.
+    - reference: DOI:10.1111/1758-2229.70273
+      snippet: calculated as the slope of Ln (Nt) versus time during exponential phase
+      notes: The authors estimated the rate from cell abundance. They measured photosynthetic
+        efficiency separately.
+  - subject: growth_rates_after_salinity_acclimation
+    predicate: associated with
+    predicate_id: biolink:associated_with
     object: stenohaline_trait
-    description: Salinity adaptation gene repertoires help determine salinity niche
-      breadth; limited repertoires can correspond to narrow tolerance.
+    description: Lower growth away from the optimum can coexist with growth over a
+      wide interval.
     evidence:
-    - reference: DOI:10.1186/s40168-024-01817-w
-      snippet: genes associated with microbial salinity adaptation
-      notes: The constraint direction is inferred from the study's salinity adaptation
-        analysis; kept broad because organism-specific gene sets vary.
-    predicate_id: RO:0002211
-  - subject: salinity_shift
-    predicate: exceeds tolerance of
+    - reference: DOI:10.1111/1758-2229.70273
+      snippet: down to 1.17 day−1 at 15 PSU and 1.93 day−1 at 50 PSU
+      notes: RS9907 grew at both endpoints and reached 2.16 per day at 36 PSU. The
+        authors describe lower tolerance of freshening relative to other strains.
+        A peak alone cannot identify a stenohaline organism.
+    - reference: DOI:10.1111/1758-2229.70273
+      snippet: growth rates of WH5701 remained relatively high (ca. 1.8 day−1) over
+        a wide range of salinities from 1.5 to 25 PSU
+      notes: WH5701 also showed positive growth at 50 PSU. The text and plot key disagree
+        on temperatures for WH5701. Neither strain serves here as a stenohaline example.
+  - subject: sodium_chloride_in_a_growth_interval
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: nacl_interval_for_a_salt_sensitive_isolate
+    description: Han et al. report the NaCl concentrations that supported growth of
+      SY-6.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.052894-0
+      snippet: at salinities of 0-0.5% (w/v) NaCl, growing optimally at 0.01% (w/v)
+        NaCl
+      notes: The concentration at the optimum lies within the reported interval.
+  - subject: nacl_interval_for_a_salt_sensitive_isolate
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: narrow_nacl_growth_interval
+    description: Subtracting the endpoints gives a width of 0.5 percentage points.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.052894-0
+      snippet: at salinities of 0-0.5% (w/v) NaCl
+      notes: The difference falls within the METPO low NaCl delta class. The calculation
+        uses weight per volume.
+  - subject: narrow_nacl_growth_interval
+    predicate: associated with
+    predicate_id: biolink:associated_with
     object: stenohaline_trait
-    description: Large salinity changes can exceed the narrow tolerance range of stenohaline
-      organisms.
+    description: A narrow NaCl growth interval provides one line of evidence for restricted
+      salt tolerance.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.052894-0
+      snippet: A halo- and organo-sensitive oligotrophic bacterium, designated strain
+        SY-6T
+      notes: This application of the ecological term rests on growth across a narrow
+        interval. The authors characterize the isolate as sensitive to salt.
+    - reference: DOI:10.1186/s40168-024-01817-w
+      snippet: Organisms thriving within a narrow range of salinity are regarded as
+        stenohaline
+      notes: The ecological definition leaves the numerical cutoff open. Total environmental
+        salinity also depends on other salts.
+- graph_id: estuarine_salinity_and_relative_abundance
+  title: How a field study classified genomes by salinity
+  description: Wu et al. compared the mean relative abundance of each metagenome-assembled
+    genome across three groups of sampling stations. They assigned a salinity category
+    to genomes concentrated in one group.
+  scope_status: NONMECHANISTIC
+  scope_notes: This classification describes the distribution of DNA across the estuary.
+    Growth, mortality and movement of cells can all influence that distribution. The
+    survey cannot establish the concentrations at which an isolate grows or survives.
+  nodes:
+  - node_id: stenohaline_trait
+    label: stenohaline
+    node_type: TRAIT
+    grounding: METPO:1000626
+    description: Field designation for a genome concentrated in one salinity category.
+  - node_id: salinity_at_estuarine_sampling_stations
+    label: salinity
+    node_type: QUALITY
+    grounding: PATO:0085001
+    description: Salinity measured at the eleven sampling stations.
+  - node_id: genome_copies_per_million_reads
+    label: ratio
+    node_type: QUALITY
+    grounding: PATO:0001470
+    description: Relative abundance of a genome, expressed as genome copies per million
+      reads.
+  - node_id: euryhaline_category_in_the_estuary
+    label: euryhaline
+    node_type: TRAIT
+    grounding: METPO:1000627
+    description: Alternative designation in the study when no salinity category met
+      the abundance criterion.
+  edges:
+  - subject: salinity_at_estuarine_sampling_stations
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: genome_copies_per_million_reads
+    description: The study grouped stations by salinity before comparing the relative
+      abundance of each genome.
     evidence:
     - reference: DOI:10.1186/s40168-024-01817-w
-      snippet: Organisms thriving within a narrow range of salinity
-      notes: Supports the ecological interpretation that large salinity excursions
-        exceed stenohaline niche breadth.
-  - subject: c_di_amp
-    predicate: inhibits
-    object: k_import_systems
-    description: c-di-AMP binds RCK-type gating subunits to inhibit potassium influx.
-    evidence:
-    - reference: DOI:10.1128/mmbr.00181-23
-      notes: c-di-AMP binds RCK-type gating subunits inhibiting potassium influx;
-        broad regulatory principle across c-di-AMP bacteria.
-    predicate_id: RO:0002212
-  - subject: c_di_amp
-    predicate: inhibits
-    object: opua_importer
-    description: c-di-AMP binds CBS-containing compatible-solute importers and negatively
-      regulates their transport.
-    evidence:
-    - reference: DOI:10.1128/mmbr.00181-23
-      notes: Binds CBS-containing compatible-solute importers (OpuA, OpuC, OpuD) and
-        negatively regulates transport; general osmoadaptation regulation.
-    predicate_id: RO:0002212
-  - subject: low_c_di_amp_state
-    predicate: increases
-    object: k_solute_uptake
-    description: Low c-di-AMP increases uptake of K+ and compatible solutes.
-    evidence:
-    - reference: DOI:10.1128/mmbr.00181-23
-      notes: Low c-di-AMP mutants show increased uptake of K+ and compatible solutes;
-        broad bacterial principle.
-    predicate_id: RO:0002213
-  - subject: osmotic_upshift
-    predicate: triggers
-    object: rapid_k_import
-    description: Osmotic upshift triggers rapid K+ import as an early osmoadaptation
-      response.
-    evidence:
-    - reference: DOI:10.1093/femsml/uqad020
-      notes: Many bacteria mount a rapid K+ import upon osmotic upshift; canonical
-        osmoadaptation edge, not specific to stenohaline microbes.
-  - subject: compatible_solute_accumulation
-    predicate: supports
-    object: salt_out_osmoadaptation
-    description: Accumulation of compatible solutes supports the salt-out osmoadaptation
-      strategy.
-    evidence:
-    - reference: DOI:10.1093/femsml/uqad020
-      notes: Longer-term strategy is salt-out via synthesis/import of compatible solutes
-        (proline, ectoine, trehalose); general mechanistic edge.
-  - subject: aquaporin_water_channel
-    predicate: enables
-    object: facilitated_water_diffusion
-    description: Aquaporin water-channel activity enables facilitated diffusion of
-      water.
+      snippet: stations with salinities ranging from 10‰ to 30‰
+      notes: Three intermediate stations fell between four low and four high salinity
+        stations.
+    - reference: DOI:10.1186/s40168-024-01817-w
+      snippet: relative abundance of each MAG here was expressed as genome copies
+        per million reads
+      notes: The denominator accounts for sequencing depth. The measurements concern
+        environmental DNA.
+  - subject: genome_copies_per_million_reads
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: stenohaline_trait
+    description: Wu et al. assigned a genome to a stenohaline group if its mean relative
+      abundance in one category exceeded the others by an order of magnitude.
     evidence:
     - reference: DOI:10.1186/s40168-024-01817-w
-      notes: COG0580 linked to GO:0015250 and described as enabling facilitated diffusion
-        of water; functional edge.
-    predicate_id: RO:0002327
-  - subject: k_import_systems
-    predicate: enables
-    object: rapid_k_import
-    description: Potassium-import systems enable the rapid K+ uptake used as an early
-      bacterial response to osmotic upshift.
-    evidence:
-    - reference: DOI:10.1128/mmbr.00181-23
-      snippet: Bacterial cells commonly import a lot of potassium during an osmotic
-        upshift
-      notes: Supports a generic bacterial osmoadaptation relationship; it does not
-        establish potassium import as a cause of stenohaly.
-    predicate_id: RO:0002327
-  - subject: osmotic_upshift
-    predicate: causes
-    object: osmotic_imbalance
-    description: An increase in external osmolarity causes cellular water loss and
-      an osmotic imbalance.
-    evidence:
-    - reference: DOI:10.1128/mmbr.00181-23
-      snippet: Under hypertonic conditions, water leaves the cell
-      notes: Supports the physical consequence of a generic osmotic upshift; it does
-        not establish osmotic upshift as specific to stenohaline organisms.
-    predicate_id: biolink:causes
-  - subject: k_solute_uptake
-    predicate: mitigates
-    object: osmotic_imbalance
-    description: Uptake of potassium and compatible solutes helps cells survive changes
-      in external osmolality.
-    evidence:
-    - reference: DOI:10.1128/mmbr.00181-23
-      snippet: potassium and compatible solute transport are vital for bacteria to
-        survive changes in external osmolality
-      notes: Supports a generic bacterial osmoadaptation relationship; it does not
-        establish this uptake process as a cause of stenohaly.
-    predicate_id: METPO:2007407
-  - subject: salt_out_osmoadaptation
-    predicate: mitigates
-    object: osmotic_imbalance
-    description: Salt-out osmoadaptation replaces accumulated K+ with compatible solutes
-      to restore osmotic balance.
-    evidence:
-    - reference: DOI:10.1128/mmbr.00181-23
-      snippet: neutral compatible solutes such as glycine betaine, trehalose, and
-        other osmolytes to replace K+ ions
-      notes: Supports the generic salt-out strategy; it does not establish compatible-solute
-        accumulation as a cause of stenohaly.
-    predicate_id: METPO:2007407
-  - subject: facilitated_water_diffusion
-    predicate: part of
-    object: water_flux
-    description: Aquaporin-facilitated diffusion is one route of water flux across
-      the cytoplasmic membrane.
+      snippet: surpassed the average abundance in the other two categories by an order
+        of magnitude, then this MAG was classified as stenohaline
+      notes: The rule compares category means. The authors counted 113 genomes that
+        met it.
+  - subject: genome_copies_per_million_reads
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: euryhaline_category_in_the_estuary
+    description: The remaining genomes received the euryhaline designation.
     evidence:
     - reference: DOI:10.1186/s40168-024-01817-w
-      snippet: enabling the facilitated diffusion of water
-      notes: Connects the contextual aquaporin process to the record's existing water-flux
-        process without asserting a direct effect on stenohaly.
-    predicate_id: biolink:part_of
+      snippet: MAGs failing to meet this classification criterion were categorized
+        as euryhaline MAGs
+      notes: The rule assigns a category without testing the viability of isolates.
+  - subject: euryhaline_category_in_the_estuary
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: stenohaline_trait
+    description: The authors distinguish broad and narrow distributions by a common
+      rule for the same set of genomes.
+    evidence:
+    - reference: DOI:10.1186/s40168-024-01817-w
+      snippet: Moreover, 14 MAGs were classified as euryhaline.
+      notes: The two categories are alternatives. The 14 broadly distributed genomes
+        and 113 assigned to one salinity class account for all 127.
+    - reference: DOI:10.1186/s40168-024-01817-w
+      snippet: Stenohaline and euryhaline are classical categorizations used to describe
+        the tolerance of organisms to salinity
+      notes: In the field survey the labels refer to patterns of abundance. The comparison
+        implies no biological transition between classes.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.864123+00:00'
   curator: seed_from_metpo
@@ -390,3 +438,37 @@ curation_history:
     remain supporting YAML fields rather than primary TraitRecord entries. Addresses
     issues 426 and 183.
   llm_assisted: true
+- timestamp: '2026-12-28T04:20:50Z'
+  curator: codex
+  action: DISTINGUISH_SALINITY_LIMITS_FROM_ACCLIMATION
+  changes: Keep the METPO definition and parent. Qualify the salinity response of
+    YX04-3 and add the NaCl growth interval of SY-6. Separate growth after acclimation
+    from the distribution of genomes in an estuary. Remove unsupported causal links
+    from general osmotic responses to the breadth of tolerance.
+  llm_assisted: true
+discussions:
+- discussion_id: stenohaline-growth-and-recovery
+  prompt: How wide is the range in which YX04-3 grows, and which cells recover after
+    a change in salinity?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Growth at 32 ppt and a nearly flat optical density curve at 13 ppt leave
+    both endpoints unresolved. The authors attribute the contrast with HK05 in part
+    to differences in mechanosensitive channels. They compare genomes from two clades
+    and follow changes in gene expression in HK05. Those observations do not isolate
+    a channel effect in YX04-3. Direct evidence connecting a particular channel to
+    recovery in that strain would be needed for a causal edge.
+  posed_by: codex
+  posed_date: '2026-12-28'
+- discussion_id: stenohaline-abundance-and-tolerance
+  prompt: Which observations would connect a genome concentrated in one salinity class
+    to the growth range of an isolate?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The estuary study classifies metagenome-assembled genomes by their mean
+    relative abundance. The observed distribution can also reflect transport and the
+    composition of the community. A comparison with a matched isolate would require
+    an identity link and independent measurements of growth and survival across salinities.
+    The named cultures here come from separate studies.
+  posed_by: codex
+  posed_date: '2026-12-28'

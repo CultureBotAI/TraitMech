@@ -1,0 +1,7 @@
+# Rpl12 cargo-adaptor mechanism in microbial ribophagy
+
+[Chen et al.](https://doi.org/10.1038/s41556-024-01598-2) support a representative budding-yeast branch connecting Rpl12 machinery binding to selective ribosomal macroautophagy. Depletion/rescue and interaction-site experiments retain residual processing and distinct reporter, microscopy and ultrastructure backgrounds. Atg1 phosphorylation remains qualified context because kinase preparation, retained recombinant 2A binding and source discrepancies limit stronger mechanistic claims.
+
+[Ossareh-Nazari et al.](https://doi.org/10.1083/jcb.201308139) provide conditional 60S ubiquitin-regulation context. [Minami et al.](https://doi.org/10.1016/j.jbc.2025.108554) describe partially Rsa1-dependent turnover with their own terminology. Their relationship to Rpl12 is unresolved; the graph does not equate every ribosome-degradation pathway.
+
+The four-node, three-edge graph has a reviewed S288c protein reference and a separate qualified BY4741 reporter example. Twelve native source objects, seven verified excerpt occurrences, source-specific inspection limits and actual publication receipts preserve provenance. The public-hosted Chen PDF has an unresolved production stage; official publisher HTML and the native strain workbook corroborate identity and selected context. Two legacy citations retain their historical scope. Definition, hierarchy and PROPOSED status remain unchanged.

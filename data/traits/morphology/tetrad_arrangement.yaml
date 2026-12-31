@@ -1,8 +1,8 @@
 identifier: traitmech:000119
 label: tetrad arrangement
-definition: A cell arrangement in which cocci divide in two perpendicular planes and
-  remain attached as groups of four (tetrads).
-definition_source: DOI:10.1128/MMBR.00001-06
+definition: An arrangement of four attached cocci in two pairs. In Deinococcus radiodurans,
+  successive divisions in perpendicular planes produce this arrangement.
+definition_source: DOI:10.1038/s41467-019-11725-5
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -11,128 +11,238 @@ parent_traits:
 synonyms:
 - synonym_text: tetrad-forming cocci
   synonym_type: RELATED_SYNONYM
-  source: DOI:10.1128/MMBR.00001-06
+  source: DOI:10.1038/s41467-019-11725-5
 evidence:
-- reference: DOI:10.1128/MMBR.00001-06
-  notes: Young's review treats the tetrad as a division-plane-determined coccal arrangement.
-- reference: DOI:10.1038/ncomms4842
-  notes: Two-plane division with incomplete daughter-cell separation yields four-cell
-    tetrads.
+- reference: DOI:10.1038/s41467-019-11725-5
+  snippet: transiently form tetrads
+  notes: Figure 1 connects the four-cell arrangement to division of both members of
+    the pair. The related synonym describes cocci that form these groups.
+- reference: DOI:10.1073/pnas.2425047122
+  snippet: tetrad (four-cell unit)
+  notes: The caption of Figure 1A identifies the unit formed at the end of the cycle.
+- reference: DOI:10.1111/j.1348-0421.1990.tb00992.x
+  snippet: Tetrads-forming mutant MT cells of Micrococcus luteus
+  notes: The study identifies a particular mutant and examines the surface of its
+    four-cell units.
 canonical_examples:
+- taxon_id: NCBITaxon:243230
+  taxon_label: Deinococcus radiodurans (strain ATCC 13939 / DSM 20539 / JCM 16871
+    / CCUG 27074 / LMG 4051 / NBRC 15346 / NCIMB 9279 / VKM B-1422 / R1)
+  reference: DOI:10.1073/pnas.2425047122
+  note: The four cells remain attached briefly in the last stage of the cycle during
+    exponential growth. Figure 1A distinguishes this stage from the subsequent separation
+    into two pairs.
 - taxon_id: NCBITaxon:1270
   taxon_label: Micrococcus luteus
-  note: tetrad/packet cocci
-  reference: PMID:2325580
-- taxon_id: NCBITaxon:1377
-  taxon_label: Aerococcus viridans
-  note: tetrad-forming coccus
-  reference: PMID:25919289
+  reference: DOI:10.1111/j.1348-0421.1990.tb00992.x
+  note: The scanning electron micrographs concern the tetrad-forming MT mutant. This
+    example is limited to its morphology.
 causal_graphs:
-- graph_id: tetrad_two_plane_division
-  title: Tetrad arrangement via two-plane perpendicular division
-  description: Evidence-backed causal sketch linking division in two perpendicular
-    planes with incomplete separation to four-cell tetrads.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: perpendicular_septation_in_deinococcus_pairs
+  title: How two dividing cocci form a tetrad
+  description: The two cells of a Deinococcus pair divide in planes nearly perpendicular
+    to the older septum. When both new partitions close, one four-cell unit remains
+    until the older junction splits.
+  scope_status: MECHANISTIC
+  scope_notes: The graph describes Deinococcus radiodurans. The timing comes from
+    cells in exponential growth. Stationary-phase cells can remain in tetrads. The
+    evidence links DivIVA to division plane orientation and places FtsZ at growing
+    edges. It does not establish that either protein separates the older junction.
   nodes:
   - node_id: tetrad_trait
     label: tetrad arrangement
     node_type: TRAIT
+    description: An arrangement of four attached cocci in two pairs. In Deinococcus
+      radiodurans, successive divisions in perpendicular planes produce this arrangement.
     grounding: traitmech:000119
-    description: Cocci attached as groups of four (tetrads).
-  - node_id: cell_division
-    label: cell division
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0051301
-    description: Bacterial binary fission.
-  - node_id: two_plane_perpendicular_division
-    label: two perpendicular division planes
-    node_type: QUALITY
-    description: Successive division planes oriented perpendicular to each other.
-  - node_id: ftsz_z_ring
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FtsZ Z-ring assembly
+  - node_id: cell_shape_trait
+    label: cell shape
+    node_type: TRAIT
+    description: A phenotype that describes the characteristic three-dimensional morphological
+      form of a microbial cell, determined by cell wall structure, cytoskeletal elements,
+      and environmental factors.
+    grounding: METPO:1000666
+  - node_id: ftsz
+    label: Cell division protein FtsZ
     node_type: GENE_OR_PROTEIN
-    description: FtsZ polymerizes into a Z-ring that scaffolds the divisome at the
-      division site.
+    description: The division protein marks the growing edge of the septum.
+    gene_symbols:
+    - ftsZ
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9RWN5
+      protein_label: Cell division protein FtsZ
+      taxon_id: NCBITaxon:243230
+      taxon_label: Deinococcus radiodurans (strain ATCC 13939 / DSM 20539 / JCM 16871
+        / CCUG 27074 / LMG 4051 / NBRC 15346 / NCIMB 9279 / VKM B-1422 / R1)
+      entry_status: UNREVIEWED
+      proteome_id: UP000002524
+      entry_version: 154
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: FtsZ assembles at the site where the new septum grows.
+      evidence:
+      - reference: DOI:10.1073/pnas.2425047122
+        snippet: R1 ATCC 13939
+        notes: The paper identifies the parental strain for Figure 6. The accession
+          represents the native protein at DR_0631. The two tagged forms used for
+          imaging differ in their effects on cell shape.
+      gene_symbol: ftsZ
+    grounding: InterPro:IPR000158
   - node_id: septation
     label: division septum assembly
     node_type: BIOLOGICAL_PROCESS
-    description: Assembly of the septal cell-wall and membrane between daughter cells.
+    description: Two fronts grow inward from opposite sides of each cell and meet
+      to form a partition.
     grounding: GO:0000917
-  - node_id: cell_wall_hydrolases
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: cell wall hydrolases (autolysins)
+  - node_id: new_septum
+    label: division septum
+    node_type: CELLULAR_LOCALIZATION
+    description: The new partition separates the contents of the two daughter cells.
+      They remain attached across this partition.
+    grounding: GO:0000935
+  - node_id: division_orientation_diviva
+    label: DivIVA
     node_type: GENE_OR_PROTEIN
-    description: Peptidoglycan hydrolases/autolysins that cleave the septal cell wall
-      to separate daughter cells.
-  - node_id: daughter_cell_splitting
-    label: daughter-cell splitting
-    node_type: BIOLOGICAL_PROCESS
-    description: Rapid physical separation of daughter cells following septation.
+    description: A protein involved in the spatial organization of cell division.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9RUL5
+      protein_label: Minicell-associated protein DivIVA
+      taxon_id: NCBITaxon:243230
+      taxon_label: Deinococcus radiodurans (strain ATCC 13939 / DSM 20539 / JCM 16871
+        / CCUG 27074 / LMG 4051 / NBRC 15346 / NCIMB 9279 / VKM B-1422 / R1)
+      entry_status: UNREVIEWED
+      proteome_id: UP000002524
+      entry_version: 125
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: DivIVA helps orient the new division plane relative to the previous septum.
+      evidence:
+      - reference: DOI:10.1128/spectrum.03141-22
+        snippet: drDivIVA (DR_1369)
+        notes: The paper identifies the locus. UniProt supplies the submitted protein
+          name in R1. The reference protein is distinct from the fusion observed in
+          the study.
+    grounding: InterPro:IPR007793
+  - node_id: successive_septal_angle
+    label: near perpendicular orientation of successive septa
+    node_type: QUALITY
+    description: The new plane of division is close to a right angle to the previous
+      septum.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation relates two successive division planes in the
+      same lineage. The shape of either septum alone cannot express that relation.
+  - node_id: retention_at_old_junction
+    label: continued attachment at the older wall
+    node_type: STATE
+    description: The members of the original pair have yet to separate when their
+      own divisions finish.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The relevant feature is persistence of a particular connection
+      across rounds of division. A cell septum term identifies a structure without
+      this timing.
+  - node_id: four_cell_unit
+    label: four attached cells in two pairs
+    node_type: STATE
+    description: The older junction still connects the two pairs whose new septa have
+      just closed.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation identifies the daughters of two adjacent cells.
+      A general aggregate can have any number of cells and need not arise by division.
   edges:
-  - subject: two_plane_perpendicular_division
-    predicate: causes
-    object: tetrad_trait
-    description: Two perpendicular division planes with incomplete daughter separation
-      yield four-cell tetrads.
+  - subject: tetrad_trait
+    predicate: is a
+    object: cell_shape_trait
+    description: TraitMech groups this arrangement with cell shape.
     evidence:
-    - reference: DOI:10.1038/ncomms4842
-      notes: Two-plane division with incomplete daughter-cell separation yields four-cell
-        tetrads.
-    predicate_id: biolink:causes
-  - subject: cell_division
-    predicate: confers
-    object: tetrad_trait
-    description: Bacterial cell division underlies tetrad formation.
-    evidence:
-    - reference: DOI:10.1128/MMBR.00001-06
-      notes: Young treats the tetrad as a division-plane-determined coccal arrangement.
-    predicate_id: METPO:2007700
-  - subject: ftsz_z_ring
-    predicate: scaffolds
+    - reference: https://w3id.org/metpo/1000666
+      snippet: three-dimensional morphological form of a microbial cell
+      notes: This annotation defines the parent only. TraitMech supplies the local
+        placement of an arrangement involving several cells.
+    predicate_id: rdfs:subClassOf
+  - subject: ftsz
+    predicate: participates in
     object: septation
-    description: FtsZ assembles into a Z-ring that scaffolds the divisome and initiates
-      septation.
+    description: FtsZ tracks the advancing septal edges during assembly.
     evidence:
-    - reference: DOI:10.1042/bst20240956
-      notes: FtsZ polymerizes into a Z-ring that scaffolds membrane-associated division
-        factors, forming the divisome that drives septation.
+    - reference: DOI:10.1073/pnas.2425047122
+      snippet: leading edge of growing septa
+      notes: Figure 6B places FtsZ at the advancing edges. The authors report a morphological
+        defect with one reporter. The observations do not establish that FtsZ drives
+        alignment.
+    predicate_id: biolink:participates_in
   - subject: septation
-    predicate: precedes
-    object: daughter_cell_splitting
-    description: Septum assembly precedes the splitting step that physically separates
+    predicate: has output
+    object: new_septum
+    description: Where the two growing fronts meet, they close the gap between future
       daughter cells.
     evidence:
-    - reference: DOI:10.1042/bst20240956
-      notes: After septation the cell splits into two daughter cells; splitting is
-        a distinct, very fast step following septation.
-  - subject: cell_wall_hydrolases
-    predicate: mediates
-    object: daughter_cell_splitting
-    description: Cell wall hydrolases/autolysins cleave septal peptidoglycan to drive
-      rapid daughter-cell splitting.
+    - reference: DOI:10.1038/s41467-019-11725-5
+      snippet: grows from both sides
+      notes: The images show the remaining opening between the two fronts.
+    - reference: DOI:10.1073/pnas.2425047122
+      snippet: septal fusion
+      notes: Figure 4 shows changes in alignment and closure of the remaining gap.
+    predicate_id: RO:0002234
+  - subject: division_orientation_diviva
+    predicate: contributes to
+    object: successive_septal_angle
+    description: DivIVA helps orient new septa. Other aspects of growth also differed
+      in the comparison.
     evidence:
-    - reference: DOI:10.1042/bst20240956
-      notes: After septation the cell splits into two daughter cells very fast (within
-        milliseconds) and requires the actions of cell wall hydrolases.
-  - subject: daughter_cell_splitting
-    predicate: prevents
+    - reference: DOI:10.1128/JB.00163-21
+      snippet: tilted septum orientation
+      notes: The phenotype included slower growth and smaller cells. The authors report
+        recovery of the usual features. This comparison does not establish a direct
+        mechanical effect.
+    predicate_id: RO:0002326
+  - subject: successive_septal_angle
+    predicate: contributes to
+    object: four_cell_unit
+    description: The new divisions cross the axis of the previous division at about
+      a right angle, placing two daughters beside each other on each side of the older
+      wall.
+    evidence:
+    - reference: DOI:10.1038/s41467-019-11725-5
+      snippet: 90° ± 7° angle
+      notes: The measurement compares the new septa with the preceding septum. The
+        angle helps explain the layout. It cannot on its own explain attachment.
+    predicate_id: RO:0002326
+  - subject: new_septum
+    predicate: contributes to
+    object: four_cell_unit
+    description: When the partitions in both original cells close, there are four
+      cellular compartments.
+    evidence:
+    - reference: DOI:10.1038/s41467-019-11725-5
+      snippet: septal growth is complete and tetrads are formed
+      notes: Figure 1 shows the transition to phase 6. Septal growth in the two cells
+        can begin at different times.
+    predicate_id: RO:0002326
+  - subject: retention_at_old_junction
+    predicate: contributes to
+    object: four_cell_unit
+    description: The older junction connects the two newly divided pairs until it
+      splits.
+    evidence:
+    - reference: DOI:10.1073/pnas.2425047122
+      snippet: separate cell cycles
+      notes: The study separates formation of each wall from splitting of that same
+        wall during the next cycle.
+    - reference: DOI:10.1038/s41467-019-11725-5
+      snippet: no longer separate into diads
+      notes: Groups of four can persist during stationary phase.
+    predicate_id: RO:0002326
+  - subject: four_cell_unit
+    predicate: confers
     object: tetrad_trait
-    description: Incomplete or delayed daughter-cell splitting after two-plane division
-      leaves cells attached as four-cell tetrads.
+    description: The attached groups of four are visible as tetrads until the older
+      wall splits.
     evidence:
-    - reference: DOI:10.1042/bst20240956
-      notes: Tetrads arise when a spherical cell divides in one plane and then again
-        in a perpendicular plane, producing four cells arranged as a square due to
-        incomplete separation; failure to complete splitting yields the tetrad.
-    predicate_id: RO:0002212
+    - reference: DOI:10.1073/pnas.2425047122
+      snippet: rapidly split into two diads
+      notes: In exponential phase this arrangement is brief. Neither a stable packet
+        nor permanent failure of separation is implied.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -182,4 +292,12 @@ curation_history:
     the tranche: set graph scope tetrad_two_plane_division=NONMECHANISTIC with scope_notes;
     marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (ftsz_z_ring,
     cell_wall_hydrolases).'
+  llm_assisted: true
+- timestamp: '2026-12-18T16:02:21Z'
+  curator: codex
+  action: LINK_TETRAD_FORMATION_TO_THE_ORIENTATION_AND_TIMING_OF_COCCAL_DIVISIONS
+  changes: Distinguish near-perpendicular planes of division from persistence of the
+    older junction. Track the separate evidence for DivIVA and FtsZ, describe the
+    growth phase dependence of the four-cell state and limit the Micrococcus example
+    to the reported MT mutant. Update the definition and related synonym citations.
   llm_assisted: true

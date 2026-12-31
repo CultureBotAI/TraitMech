@@ -25,38 +25,135 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (punctiform-colony-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-17T14:11:07Z'
+  curator: codex
+  action: CLASSIFY_PINPOINT_COLONIES_BY_OBSERVED_DIAMETER
+  changes: Compare the two published size cutoffs. Add two timed measurements from
+    species descriptions and connect one of them to circular colony form. Keep the
+    cause of the small diameter open.
+  llm_assisted: true
 definition_source: http://purl.obolibrary.org/obo/OMP_0000240
 evidence:
+- reference: http://purl.obolibrary.org/obo/OMP_0000240
+  snippet: small, but not microscopic, with a diameter of <1 mm.
+  notes: OMP:0000240 defines a visible colony strictly below 1 mm in diameter. The
+    numerical boundary in this record follows that definition.
 - reference: DOI:10.7759/cureus.374
-  snippet: Colony morphology is one among the various characters of bacteria, which
-    is also unique to a particular genus of bacteria that could be instrumental in
-    preliminary identification. Size (measured in millimetres - pinpoint (≤ 1 mm),
-    small (2-3 mm), medium (4-5 mm), and large (> 5 mm) colonies), shape (circular,
-    irregular, rhomboid, umbonate, umbonate, filamentous, or rhizoid)
-  notes: Kandi lists pinpoint as the smallest bacterial colony-size descriptor, matching
-    the size component of the OMP-derived punctiform colony definition.
+  snippet: pinpoint (≤ 1 mm)
+  notes: The overview includes a colony exactly 1 mm wide in its smallest size category.
+    A colony at that endpoint would fall outside the stricter OMP definition.
 discussions:
 - discussion_id: punctiform-colony-causal-graph-source-gap
-  prompt: Add primary literature evidence for slow growth rate, microcolony confinement,
-    or metabolic constraints underlying pinpoint (<1 mm) punctiform colonies before
-    constructing causal_graphs.
+  prompt: How much of the small diameter at the time of observation reflects the onset
+    of growth or the subsequent rate of radial expansion?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries a single general colony-morphology overview
-    snippet (DOI:10.7759/cureus.374) without specific genetic or physiological mechanism
-    quotes.
+  - causal_graphs#punctiform_colony_diameter_and_outline
+  rationale: A colony can have a small diameter at a particular time for several reasons.
+    The descriptions do not track individual colonies through time or establish a
+    cause for the observed dimensions.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.7759/cureus.374
-    supports: PARTIAL
-    snippet: Colony morphology is one among the various characters of bacteria, which
-      is also unique to a particular genus of bacteria that could be instrumental
-      in preliminary identification. Size (measured in millimetres - pinpoint (≤ 1
-      mm), small (2-3 mm), medium (4-5 mm), and large (> 5 mm) colonies), shape (circular,
-      irregular, rhomboid, umbonate, umbonate, filamentous, or rhizoid)
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+  - reference: DOI:10.3389/fmicb.2021.632361
+    snippet: after 4 days of growth
+    notes: The authors specify a time for the observation of AF73-05CM02. This single
+      observation cannot separate a delay in growth from slow expansion.
+canonical_examples:
+- taxon_id: NCBITaxon:1851429
+  taxon_label: Christensenella intestinihominis
+  reference: DOI:10.3389/fmicb.2021.632361
+  note: Type strain AF73-05CM02 produced colonies approximately 0.2 mm across after
+    four days. The authors also described a circular outline.
+- taxon_id: NCBITaxon:2787628
+  taxon_label: Treponema peruense
+  reference: DOI:10.1099/ijsem.0.005050
+  note: The species description gives a diameter of approximately 0.5 mm after 48
+    hours for translucent colonies of RCC2812. The results discuss observations over
+    48 to 72 hours.
+causal_graphs:
+- graph_id: punctiform_colony_diameter_and_outline
+  title: Diameter and outline of pinpoint colonies
+  description: Two species descriptions report visible colonies below 1 mm in diameter.
+    The smaller of the two examples also has a circular outline.
+  scope_status: NONMECHANISTIC
+  scope_notes: The graph classifies observations at stated times. A single diameter
+    does not establish a growth rate. The two reports concern different isolates observed
+    at different times, so their measurements cannot rank the organisms by speed of
+    growth.
+  nodes:
+  - node_id: punctiform_colony_form
+    label: punctiform colony
+    node_type: TRAIT
+    description: A colony shape that is very small (pinpoint), typically <1 mm in
+      diameter.
+    grounding: METPO:1007067
+  - node_id: outline_form
+    label: colony shape
+    node_type: TRAIT
+    description: A colony morphology characterized by the overall macroscopic colony
+      outline as observed on solid medium.
+    grounding: METPO:1007063
+  - node_id: roundcol_form
+    label: circular colony
+    node_type: TRAIT
+    description: A colony shape that has a regular round outline.
+    grounding: METPO:1007064
+  - node_id: punctiform_af_diameter
+    label: colony diameter near 0.2 mm
+    node_type: QUALITY
+    description: The reported colony diameter of strain AF73-05CM02 at four days.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The value and time point identify a particular observation. A
+      general size term would omit both.
+  - node_id: punctiform_rc_diameter
+    label: colony diameter near 0.5 mm
+    node_type: QUALITY
+    description: The reported colony diameter of strain RCC2812 at 48 hours.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This measurement combines a colony diameter, a time point and
+      a named isolate. A general diameter term does not identify this result.
+  edges:
+  - subject: punctiform_colony_form
+    predicate: is a
+    object: outline_form
+    description: Punctiform is a colony form defined by the small diameter of an individual
+      colony.
+    evidence:
+    - reference: http://purl.obolibrary.org/obo/OMP_0000240
+      snippet: A colony form phenotype where a colony or colonies are small
+      notes: OMP places this category under colony form. The ASM illustrations show
+        the same grouping. OMP uses a separate term for a decrease in size relative
+        to a control.
+    predicate_id: rdfs:subClassOf
+  - subject: punctiform_af_diameter
+    predicate: confers
+    object: punctiform_colony_form
+    description: The colonies of AF73-05CM02 fall below both published size limits.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.632361
+      snippet: punctiform colonies (approximately 0.2 mm in diameter)
+      notes: The observation concerns the whole colony. Individual cells are measured
+        separately in micrometers.
+    predicate_id: METPO:2007700
+  - subject: punctiform_rc_diameter
+    predicate: confers
+    object: punctiform_colony_form
+    description: RCC2812 provides a second observation below 1 mm.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.005050
+      snippet: with a diameter of approximately 0.5 mm
+      notes: Both the phenotypic results and the formal description call these translucent
+        colonies punctiform.
+    predicate_id: METPO:2007700
+  - subject: punctiform_af_diameter
+    predicate: associated with
+    object: roundcol_form
+    description: The colonies of AF73-05CM02 also had a round outline.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.632361
+      snippet: punctiform with a circular shape
+      notes: The same description records diameter and outline independently. A small
+        diameter alone cannot predict the shape of the margin.
+    predicate_id: biolink:associated_with

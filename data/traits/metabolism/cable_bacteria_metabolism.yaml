@@ -10,34 +10,52 @@ parent_traits:
 - METPO:1000060
 evidence:
 - reference: DOI:10.1073/pnas.1800367115
-  snippet: Long-distance electron transport in individual, living cable bacteria
-  notes: Study directly demonstrates long-distance electron transport in cable bacteria.
+  snippet: electron transport in living multicellular bacteria
+  notes: Bjerg et al. 2018, abstract and Figures 1–4. Redox gradients in living filaments
+    depend on continuity and access to oxygen. The individual-filament observations
+    span millimeters. The centimeter scale also draws on sediment evidence and measurements
+    of electrical conduction in isolated material.
 - reference: DOI:10.3389/fmars.2017.00028
   snippet: oxidize sulfide in deeper sediments
-  notes: Study supports electrogenic sulfur oxidation with sulfide oxidation and oxygen
-    reduction zones.
+  notes: The 2017 field study describes the spatial coupling and measures porewater
+    profiles and cable bacterium abundance at bivalve reefs. Net rates depend on transport
+    assumptions, location and sampling date.
+- reference: DOI:10.1038/s41467-019-12115-7
+  snippet: conduct electrons over centimetre distances
+  notes: Meysman et al. 2019, abstract and Results. Washed and dried filaments conducted
+    current under external bias over distances reaching 10.1 mm. These measurements
+    establish a conductive path without testing respiration in living cells.
 canonical_examples:
 - taxon_id: NCBITaxon:1859128
   taxon_label: Candidatus Electrothrix
-  note: Marine cable bacteria conducting electrons over centimetre distances along
-    filaments (long-distance electron transport).
+  note: The 2016 phylogeny places mostly marine cable bacteria in this candidate genus.
+    The paper describes centimeter-scale conduction as a feature of the group. It
+    does not report an individual electrical test of each proposed species.
   reference: DOI:10.1016/j.syapm.2016.05.006
 - taxon_id: NCBITaxon:2005002
   taxon_label: Candidatus Electronema aureum
-  note: Freshwater cable bacterium strain GS with a closed genome, electrogenic sulfur
-    oxidation physiology, and expressed dissimilatory sulfur-metabolism machinery.
+  note: The 2021 description reports long-distance electron transport in a freshwater
+    sediment community containing a single cable bacterium strain, GS. Its metagenome-assembled
+    genome was estimated to be 93% complete. Later closed genomes and the separate
+    expression studies have their own provenance.
   reference: DOI:10.1016/j.syapm.2021.126236
 causal_graphs:
 - graph_id: cable_bacteria_long_distance_electron_transport
-  title: Cable bacteria long-distance electron transport
-  description: DOI-backed graph linking sulfide oxidation, conductive multicellular
-    filaments, centimeter-scale electron transport, and oxygen reduction.
+  title: Long-distance electron transport in cable bacteria
+  description: Cell-envelope fibers conduct electrons along multicellular filaments.
+    This permits spatially separated sulfur oxidation and oxygen reduction in the
+    represented sediment system.
   scope_status: MECHANISTIC
-  scope_notes: The long-distance electron-transport mechanism is experimentally established.
-    DsrAB is included as an expressed E. aureum sulfur-metabolism complex, but its
-    precise reaction direction and causal position in electrogenic sulfur oxidation
-    remain genomic/transcriptomic inferences. No protein identity is assigned to the
-    conductive fibers.
+  scope_notes: The oxygen-coupled route is one documented case. Electron acceptors
+    can differ. The living-filament experiments monitor redox changes across millimeters.
+    Separate measurements on dried filaments establish conduction over a centimeter,
+    and sediment studies support longer ecological connections. Fiber composition,
+    whole-filament current and cytochrome redox state are distinct observations. The
+    Dsr branch records protein detection, gene expression and association with sulfur
+    metabolism. The direction of DsrAB catalysis in vivo remains open. The graph does
+    not identify an individual protein as the conductor, assign a terminal oxidase
+    or treat the sulfate budget of a microbial community as a direct assay of a single
+    cell.
   nodes:
   - node_id: cable_bacteria_trait
     label: Cable bacteria metabolism
@@ -48,73 +66,117 @@ causal_graphs:
   - node_id: sulfidic_sediment_zone
     label: sulfidic sediment zone
     node_type: ENVIRONMENTAL_FACTOR
-    description: Anoxic sediment layer containing sulfide.
+    description: Deeper sediment supplying reduced sulfur to the anodic part of the
+      filament.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The source defines the zone through a local chemical profile
+      and its position relative to the filament. A general sediment or anoxia term
+      would lose these criteria.
   - node_id: oxic_sediment_zone
     label: oxic sediment zone
     node_type: ENVIRONMENTAL_FACTOR
-    description: Surface sediment layer containing oxygen.
-  - node_id: sulfide
-    label: sulfide
+    description: Oxygenated surface region contacting the cathodic part of the filament.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The boundary is defined by the measured oxygen profile at a sediment
+      interface. A bulk sediment class would lose the local redox boundary.
+  - node_id: hydrogen_sulfide
+    label: hydrogen sulfide
     node_type: CHEMICAL
-    description: Electron donor oxidized by anodic cable bacteria cells.
-    grounding: CHEBI:15138
+    description: H₂S, the donor named in the chamber study and the formal anodic half-reaction.
+      Dissolved sulfide includes interconverting species. This node leaves enzyme-level
+      specificity for H₂S versus HS⁻ open.
+    grounding: CHEBI:16136
   - node_id: molecular_oxygen
     label: molecular oxygen
     node_type: CHEMICAL
     grounding: CHEBI:15379
-    description: Electron acceptor reduced by cathodic cable bacteria cells.
+    description: O₂ serves as the terminal electron acceptor in the represented oxic
+      surface zone.
   - node_id: multicellular_filament
     label: multicellular filament
     node_type: CELLULAR_LOCALIZATION
-    description: Chain of cable bacteria cells spanning redox-separated zones.
+    description: A continuous chain of cells connecting regions of different redox
+      potential.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This node represents the complete multicellular filament, including
+      its junctions. An intracellular filament, a single cell or an extracted sheath
+      has a different scope.
   - node_id: conductive_fiber_network
     label: conductive fiber network
     node_type: CELLULAR_LOCALIZATION
-    description: Conductive cell-envelope structure supporting long-distance electron
-      transport.
+    description: Longitudinal, electrically conductive periplasmic fibers in the common
+      cell envelope.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The anatomical network includes the conducting fibers and their
+      continuity along a filament. Neither a generic pilus nor a specific candidate
+      protein identifies that network.
   - node_id: long_distance_electron_transport
     label: long-distance electron transport
     node_type: BIOLOGICAL_PROCESS
-    description: Electron transport across millimeter-to-centimeter distances.
+    description: Movement of electrons along a continuous cable across physically
+      separated redox zones.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This step specifically concerns transport along a multicellular
+      cable. Generic transmembrane electron transfer and transport across an individual
+      cell boundary have different scopes.
   - node_id: electrogenic_sulfur_oxidation
     label: electrogenic sulfur oxidation
     node_type: BIOLOGICAL_PROCESS
-    description: Spatially separated sulfide oxidation and oxygen reduction connected
-      by electrical current.
+    description: Net sulfide oxidation electrically coupled to reduction of a spatially
+      separated terminal acceptor.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0019418 covers sulfide oxidation more broadly. The observed
+      process requires longitudinal electrical coupling between spatially separated
+      half-reactions.
   - node_id: sulfate
     label: sulfate
     node_type: CHEMICAL
     grounding: CHEBI:16189
-    description: Oxidized sulfur product.
+    description: SO₄²⁻ is a product in the net oxidation model. Porewater accumulation
+      also reflects transport, retention and consumption.
   - node_id: cell_envelope
     label: cell envelope
     node_type: CELLULAR_LOCALIZATION
-    description: Outer cell-envelope structure in which conductive fibers are embedded.
+    description: The envelope includes the periplasmic compartment housing longitudinal
+      conductive fibers.
     grounding: GO:0030313
   - node_id: nickel_cofactor
     label: sulfur-ligated nickel cofactor
     node_type: CHEMICAL
-    description: Novel nickel-containing cofactor (NiBiD) associated with the conductive
-      fibers.
+    description: Sulfur-coordinated nickel centers in the fiber nanoribbons. Structural
+      evidence supports a nickel bis(dithiolene) framework. Exact ligand composition
+      and packing remain model dependent.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Free nickel, a simple nickel sulfide salt and individual synthetic
+      comparison compounds do not identify this fiber-associated coordination environment.
   - node_id: cytochrome_redox_gradient
     label: cytochrome redox gradient
     node_type: STATE
-    description: Redox state gradient of cytochromes maintained along the conductive
-      filament.
+    description: Variation in the oxidation state of cytochromes along an intact filament
+      between electron source and sink.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This spatial redox state is inferred from Raman bands. A named
+      cytochrome, a molecular activity or a membrane potential would describe a different
+      entity.
   - node_id: sulfur_oxidation_pathway
-    label: Dsr-Apr-Qmo-Sqr-Psr/Phs sulfur oxidation pathway
+    label: Dsr-associated sulfur metabolism module
     node_type: PATHWAY
-    description: Genomically predicted dissimilatory sulfur oxidation pathway supporting
-      sulfide oxidation.
+    description: A Dsr-associated sulfur metabolism module represented in competing
+      models of net sulfide oxidation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A reductive-type gene repertoire is compatible with more than
+      one model. Neither a complete reverse Dsr route nor a specific disproportionation
+      cycle is established by these observations.
   - node_id: dsrab_complex
     label: DsrAB dissimilatory sulfite reductase complex
     node_type: GENE_OR_PROTEIN
-    description: Expressed alpha/beta dissimilatory sulfite-reductase complex implicated
-      in the cable-bacterium sulfur-metabolism repertoire.
+    description: Dissimilatory sulfite reductase contains DsrA and DsrB subunits.
+      Peptide assignments support the presence of both subunits in the GS enrichment.
+      They leave physical assembly and catalytic direction unresolved.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This node denotes the DsrA-DsrB heteromeric complex and its unresolved
-      direction in cable bacteria; no one verified family or activity term captures
-      that complete, direction-neutral entity.
+    grounding_notes: This node describes the DsrA–DsrB heteromer. Neither an individual
+      subunit family nor an activity term that assigns a particular reaction direction
+      describes the complete entity at this specificity.
     protein_examples:
     - uniprot_id: UniProtKB:A0A521G5H7
       protein_label: Dissimilatory sulfite reductase alpha subunit
@@ -123,17 +185,23 @@ causal_graphs:
       taxon_label: Candidatus Electronema aureum
       entry_status: UNREVIEWED
       proteome_id: UP000316238
-      retrieved_on: '2026-10-22'
+      retrieved_on: '2026-12-16'
       entry_version: 25
       sequence_version: 1
-      role: DsrA alpha component of the E. aureum DsrAB complex; this accession is
-        not the complete complex and does not by itself establish pathway direction.
+      role: The 426-residue GS reference for DsrA (CDV28_10159, assembly GCA_004284765.1)
+        matches the complete sequence of G_00174 in the deposited search database.
+        Peptide coverage is partial. The assignments do not determine the allele in
+        every filament or the direction of catalysis.
       evidence:
-      - reference: DOI:10.1186/s12864-026-12675-1
-        snippet: They encode a complete reductive-type Dsr pathway
-        notes: Comparative genomics plus transcriptomic/proteomic reanalysis supports
-          expression of the Dsr repertoire in cable bacteria; UniProtKB maps this
-          reference-proteome entry to the E. aureum DsrA locus.
+      - reference: DOI:10.1073/pnas.1903514116
+        snippet: Top 50 most abundant proteins detected
+        notes: Kjeldsen et al. (2019), Figure 2 and Proteome Analysis. The plot identifies
+          DsrA in the GS enrichment. In PRIDE PXD012775, the deposited MaxQuant proteinGroups
+          row with id 40 assigns 11 unique peptides to G_00174, covering 142 of 426
+          residues (33.3%). The peptides and msms tables support these sequences.
+          Uniqueness refers to the submitted GS database. Experiment 4 uses matching
+          for this group. Other runs have direct MS/MS assignments. The later transcript
+          comparison uses a different assembly, GCA_942492785.1.
     - uniprot_id: UniProtKB:A0A521G566
       protein_label: Dissimilatory sulfite reductase beta subunit
       gene_symbol: CDV28_10160
@@ -141,153 +209,228 @@ causal_graphs:
       taxon_label: Candidatus Electronema aureum
       entry_status: UNREVIEWED
       proteome_id: UP000316238
-      retrieved_on: '2026-10-22'
+      retrieved_on: '2026-12-16'
       entry_version: 25
       sequence_version: 1
-      role: DsrB beta component of the E. aureum DsrAB complex; this accession is
-        not the complete complex and does not by itself establish pathway direction.
+      role: The 380-residue GS reference for DsrB (CDV28_10160, assembly GCA_004284765.1)
+        matches the complete sequence of G_00173 in the deposited search database.
+        Peptide coverage is partial. The assignments do not determine the allele in
+        every filament or the direction of catalysis.
       evidence:
-      - reference: DOI:10.1186/s12864-026-12675-1
-        snippet: They encode a complete reductive-type Dsr pathway
-        notes: Comparative genomics plus transcriptomic/proteomic reanalysis supports
-          expression of the Dsr repertoire in cable bacteria; UniProtKB maps this
-          reference-proteome entry to the E. aureum DsrB locus.
+      - reference: DOI:10.1073/pnas.1903514116
+        snippet: detected in the proteome of Ca. Electronema sp. GS
+        notes: Kjeldsen et al. (2019), Figure 2 and Proteome Analysis. The plot identifies
+          DsrB in the GS enrichment. In PRIDE PXD012775, the deposited MaxQuant proteinGroups
+          row with id 39 assigns 9 unique peptides to G_00173, covering 104 of 380
+          residues (27.4%). The peptides and msms tables support these sequences.
+          Uniqueness refers to the submitted GS database. The later transcript comparison
+          uses a different assembly, GCA_942492785.1.
   edges:
   - subject: cable_bacteria_trait
     predicate: occurs in
     object: multicellular_filament
-    description: Cable bacteria metabolism is performed by long multicellular filaments.
+    description: The metabolism spans multiple cells of one filament.
     evidence:
-    - reference: DOI:10.1073/pnas.1800367115
-      snippet: centimeter-long, multicellular filamentous bacteria
-      notes: Supports multicellular filament organization.
+    - reference: DOI:10.1016/j.syapm.2016.05.006
+      snippet: long, multicellular filaments
+      notes: The 2016 taxonomic study describes the cable organization and evaluates
+        the phylogeny of individual filaments. The abstract supplies group-level context.
     predicate_id: biolink:occurs_in
   - subject: sulfidic_sediment_zone
     predicate: provides electron donor
-    object: sulfide
-    description: Deeper sulfidic sediment provides sulfide for oxidation.
+    object: hydrogen_sulfide
+    description: Sulfidic sediment supplies the reduced sulfur pool at the electron-donating
+      end.
     evidence:
-    - reference: DOI:10.3389/fmars.2017.00028
-      snippet: oxidize sulfide in deeper sediments
-      notes: Supports sulfide oxidation in deeper sediment.
+    - reference: DOI:10.1073/pnas.1800367115
+      snippet: sulfide source (sediment)
+      notes: Methods and Figure 1 identify the sediment source and the opposing concentration
+        profiles. The introduction names H₂S. The measured pool does not specify which
+        protonation state an enzyme binds.
   - subject: oxic_sediment_zone
     predicate: provides electron acceptor
     object: molecular_oxygen
-    description: The oxic sediment zone provides oxygen for electron acceptance.
+    description: The oxic end of the filament has access to oxygen near the sediment
+      surface.
     evidence:
-    - reference: DOI:10.3389/fmars.2017.00028
-      snippet: oxic zone
-      notes: Supports electron transfer from deeper sediments to oxic zones.
+    - reference: DOI:10.1186/s12864-026-12675-1
+      snippet: oxygen reduction near the surface
+      notes: This is the environmental context in the 2026 study. The living-filament
+        manipulations independently test dependence on access to oxygen.
   - subject: conductive_fiber_network
     predicate: located in
     object: multicellular_filament
-    description: Conductive fibers run along the cable bacteria filament.
+    description: The conductive network extends along the multicellular cable.
     evidence:
-    - reference: DOI:10.1073/pnas.1800367115
-      snippet: conductive fibers
-      notes: Supports conductive filament structures.
+    - reference: DOI:10.1038/s41467-021-24312-4
+      snippet: run along the whole length of the filament
+      notes: The paper describes longitudinal fibers and their continuity through
+        the common periplasm. Its sheath experiments test conductance separately.
     predicate_id: biolink:located_in
-  - subject: sulfide
+  - subject: hydrogen_sulfide
     predicate: oxidized during
     object: electrogenic_sulfur_oxidation
-    description: Sulfide oxidation supplies electrons to the cable.
+    description: The formal anodic reaction releases electrons during oxidation of
+      reduced sulfur.
     evidence:
+    - reference: DOI:10.1073/pnas.1800367115
+      snippet: electron donor H2S
+      notes: The introduction identifies the donor in the chamber system. Alternative
+        sulfur intermediates and HS⁻ in proposed enzymatic models remain distinct.
     - reference: DOI:10.3389/fmars.2017.00028
-      snippet: Electrogenic Sulfur Oxidation
-      notes: Supports sulfide oxidation as the anodic process.
+      snippet: electrons from sulfide by anodic half-reactions
+      notes: The field paper writes an H₂S half-reaction yielding sulfate. It gives
+        the net reaction without a specific catalytic pathway.
   - subject: electrogenic_sulfur_oxidation
     predicate: has output
     object: sulfate
-    description: Sulfide oxidation can yield sulfate.
+    description: Net electrogenic sulfur oxidation can yield sulfate in the anodic
+      zone.
     evidence:
     - reference: DOI:10.3389/fmars.2017.00028
-      snippet: sulfide
-      notes: Source supports electrogenic sulfide oxidation; sulfate is the oxidized
-        sulfur end product in the modeled sulfur oxidation route.
+      snippet: net sulfate production in the anodic zone
+      notes: The September signal at the oyster reef edge was inferred from profiles
+        and fluxes. It differed among sites and was absent in the June comparison.
+        The calculation accounts for ionic drift and does not trace an individual
+        filament.
+    - reference: DOI:10.1038/s41396-020-0607-5
+      snippet: enhanced retention of sulfate
+      notes: The freshwater comparison also attributes sulfate accumulation to electric-field
+        retention. A concentration difference alone cannot quantify production.
     predicate_id: RO:0002234
   - subject: conductive_fiber_network
     predicate: mediates
     object: long_distance_electron_transport
-    description: Conductive fibers mediate long-distance electron transport.
+    description: The continuous periplasmic network provides a conductive path along
+      the cable.
     evidence:
-    - reference: DOI:10.1073/pnas.1800367115
-      snippet: long-distance electron transport
-      notes: Supports electron transport over millimeter-to-centimeter distances.
+    - reference: DOI:10.1038/s41467-019-12115-7
+      snippet: periplasmic fibres displays a high conductivity
+      notes: Isolated sheaths retained electrical conductance. The comparison supports
+        the network as a conduit and does not resolve current through one fiber.
+    - reference: DOI:10.1038/s41467-019-12115-7
+      snippet: the current ceased immediately
+      notes: Cutting an externally biased, dried filament interrupted current. These
+        are electrical measurements on isolated material.
   - subject: long_distance_electron_transport
     predicate: transfers electrons to
     object: molecular_oxygen
-    description: Long-distance electron transport connects sulfide oxidation to oxygen
-      reduction.
+    description: In the represented system long-distance transfer delivers electrons
+      for terminal oxygen reduction.
     evidence:
     - reference: DOI:10.1073/pnas.1800367115
-      snippet: sulfide as an electron source at one end and oxygen as an electron
-        acceptor at the other
-      notes: Supports redox-separated sulfide-to-oxygen electron flow.
+      snippet: electron acceptor O2
+      notes: The chamber connected a sulfide source to oxygen. Removal and restoration
+        altered distant redox states. The terminal enzyme was not identified.
     predicate_id: METPO:2007403
   - subject: molecular_oxygen
     predicate: reduced during
     object: electrogenic_sulfur_oxidation
-    description: Oxygen reduction is the cathodic half reaction in many cable bacteria
-      systems.
+    description: Oxygen reduction supplies the cathodic half of the represented coupling.
     evidence:
     - reference: DOI:10.3389/fmars.2017.00028
-      snippet: reduction of oxygen
-      notes: Supports oxygen reduction coupled to sulfide oxidation.
+      snippet: cathodic oxygen reduction consumes protons
+      notes: The surface pH maximum and oxygen profiles inform the field estimates.
+        The oxygen-coupled case leaves alternative electron acceptors open.
   - subject: conductive_fiber_network
     predicate: part of
     object: cell_envelope
-    description: Conductive fibers are embedded in and run along the cell envelope.
+    description: The network is embedded in the envelope of the multicellular filament.
     evidence:
-    - reference: DOI:10.1186/s12864-024-10594-7
-      notes: Fibers are "embedded in the cell envelope" and run along filament length.
+    - reference: DOI:10.1038/s41467-019-12115-7
+      snippet: highly conductive fibres embedded in the cell envelope
+      notes: The article locates the fibers in the envelope and tests conductivity
+        after extraction of the sheath.
     predicate_id: biolink:part_of
   - subject: nickel_cofactor
     predicate: component of
     object: conductive_fiber_network
-    description: A sulfur-ligated nickel cofactor is a component of the conductive
-      fibers.
+    description: Fiber nanoribbons contain nickel coordinated by sulfur.
     evidence:
-    - reference: DOI:10.1186/s12864-024-10594-7
-      notes: Conductive fibers "harbour a novel nickel-containing cofactor"; Raman/extraction
-        data show Ni-cofactor-associated modes.
+    - reference: DOI:10.1038/s41467-026-76989-0
+      snippet: ribbons are strongly enriched in Ni and S
+      notes: Figure 2 combines microscopy with elemental mapping. Further spectroscopy
+        supports a bis(dithiolene) environment. The proposed precise molecular arrangement
+        is less certain than the localization.
   - subject: nickel_cofactor
-    predicate: mediates
+    predicate: participates in
     object: long_distance_electron_transport
-    description: The nickel cofactor supports/mediates long-range electron transport.
+    description: The state of the nickel–sulfur material influences conductance through
+      the fiber sheath.
     evidence:
-    - reference: DOI:10.3389/fmicb.2024.1208033
-      notes: Authors link a "Ni-based, long-range electron transport pathway" to the
-        cofactor; orientation-dependent Raman aligns cofactor with electron path.
+    - reference: DOI:10.1038/s41467-021-24312-4
+      snippet: reversibly affected by the redox state of the Ni/S group
+      notes: Figure 4B reports reversible changes in isolated sheaths. The chelator
+        comparison cannot exclude perturbations of other metals or protein structure.
+        The contribution to living transport is inferred across assays.
+    predicate_id: biolink:participates_in
   - subject: long_distance_electron_transport
     predicate: maintains
     object: cytochrome_redox_gradient
-    description: An intact electrical connection along the filament maintains the
-      cytochrome redox gradient.
+    description: Longitudinal transfer between accessible source and sink helps maintain
+      a spatial redox gradient.
     evidence:
     - reference: DOI:10.1073/pnas.1800367115
-      notes: A redox gradient along filaments immediately broke down upon removal
-        of oxygen or laser cutting, showing dependence on intact long-distance transport.
+      snippet: broke down upon removal of oxygen or laser cutting
+      notes: Figures 2–4 show the Raman gradient and the responses to oxygen withdrawal,
+        reintroduction and cutting. Cytochrome reduction reports an interrupted connection.
+        It does not establish a cytochrome wire.
   - subject: dsrab_complex
     predicate: part of
     object: sulfur_oxidation_pathway
-    description: DsrAB is an expressed component of the predicted sulfur-metabolism
-      repertoire associated with electrogenic sulfur oxidation in cable bacteria.
+    description: DsrA and DsrB belong to the proposed sulfur metabolism module.
     evidence:
     - reference: DOI:10.1186/s12864-026-12675-1
-      snippet: Transcriptomic and proteomic reanalyses confirm expression of this
-        full repertoire
-      notes: This edge records complex membership and expression, not a proven reaction
-        direction; the source explicitly leaves central aspects of cable-bacterium
-        sulfur metabolism unresolved.
+      snippet: The Dsr pathway genes dsrAB, dsrTMK, dsrN were expressed
+      notes: Figure 5A reports transcripts mapped to the E. aureum reference used
+        in that analysis. The proteomics comparison in Figure 5C concerns a different
+        organism. The GS protein evidence comes from a separate study.
+    - reference: DOI:10.1073/pnas.1903514116
+      snippet: bisulfite reductase DsrAB
+      notes: The 2019 study labels the two detected subunits in Figure 2 and depicts
+        the complex in the model in Figure 3. Neither detection nor transcript abundance
+        determines reaction direction.
     predicate_id: biolink:part_of
   - subject: sulfur_oxidation_pathway
-    predicate: supports
+    predicate: associated with
     object: electrogenic_sulfur_oxidation
-    description: The Dsr-Apr-Qmo-Sqr-Psr/Phs pathway supports sulfide oxidation metabolism.
+    description: The gene repertoire is associated with electrogenic sulfide oxidation.
+      Its precise contribution remains under investigation.
     evidence:
     - reference: DOI:10.1186/s12864-024-10594-7
-      notes: Comparative genomics predicts sulfur oxidation through a Dsr-Apr-Qmo-Sqr-Psr/Phs
-        pathway with DsrMKJOPG across closed genomes.
+      snippet: suggests that sulphur oxidation is based on a Dsr-Apr-Qmo-Sqr-Psr/Phs
+        pathway
+      notes: The 2024 genome comparison proposes a pathway from gene content. The
+        authors did not measure reaction direction.
+    - reference: DOI:10.1186/s12864-026-12675-1
+      snippet: disproportionation through the Dsr pathway
+      notes: Figures 6 and 7 contrast the earlier reversal model with a cycle in which
+        DsrAB acts reductively. The proposals share the net sulfide oxidation endpoint
+        but differ in the role of DsrAB.
+    predicate_id: biolink:associated_with
+  - subject: long_distance_electron_transport
+    predicate: confers
+    object: cable_bacteria_trait
+    description: Electron transfer between distant cells supplies the defining capacity
+      of cable bacteria metabolism.
+    evidence:
+    - reference: DOI:10.1016/j.syapm.2016.05.006
+      snippet: conduct electric currents over centimeter-scale distances
+      notes: The group-level description gives the scale of the phenotype. Measurements
+        on living filaments establish continuity dependence, and separate electrode
+        experiments establish centimeter-scale conduction.
+    predicate_id: METPO:2007700
+  - subject: long_distance_electron_transport
+    predicate: part of
+    object: electrogenic_sulfur_oxidation
+    description: Longitudinal electron transfer couples the two spatially separated
+      half-reactions.
+    evidence:
+    - reference: DOI:10.1038/s41396-020-0607-5
+      snippet: oxidize sulfide with oxygen or nitrate by transferring electrons
+      notes: The freshwater sediment study describes coupling through long-distance
+        electron transport. Its experimental sulfate budget concerns a microbial community.
+    predicate_id: biolink:part_of
 curation_history:
 - timestamp: '2026-05-05T01:35:46.935199+00:00'
   curator: seed_from_metpo
@@ -378,4 +521,11 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:A0A521G566 (24 -> 25 on dsrab_complex), UniProtKB:A0A521G5H7 (24 ->
     25 on dsrab_complex).'
+  llm_assisted: true
+- timestamp: '2026-12-16T16:23:19Z'
+  curator: codex
+  action: REVISE_CABLE_BACTERIA_ELECTRON_TRANSPORT
+  changes: Correct the sulfur donor, reassess the evidence for the fibers and distinguish
+    living filaments from isolated material. Trace two sulfur enzyme subunits to the
+    freshwater strain. Recheck both examples and verify twenty-seven excerpt occurrences.
   llm_assisted: true

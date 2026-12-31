@@ -45,10 +45,14 @@ window.searchData = [
   "source_id": "traitmech:000626",
   "source_file": "bacterial_cannibalism.yaml",
   "attaches_to": [],
-  "rationale": "The cited studies support the term and sibling-killing biology but do not justify treating every toxin-positive population as a demonstrated nutritional cannibal. Obtain direct conspecific nutrient-use evidence, inspect the supplements and verify natural strain provenance before adding canonical examples. Gene presence, expression, inhibition zones, membrane damage and delayed sporulation alone are insufficient. Do not infer a protein-resolved causal graph from toxin names or sequence profiles. Mechanistic edges, protein accessions and canonical taxa are deliberately deferred.",
+  "rationale": "Direct conspecific nutrient-use evidence and natural-strain provenance remain required for canonical examples. A source-checked research draft resolves a bounded SDP production, recipient-protection and killing/lysis component using primary experiments and native protein identities; it does not close the nutritional definition. The ten-node/nine-edge draft and four qualified reference proteins are retained in research/cannibalism-causal-sources-2026-12-10.json rather than applied to this record: the maintained mechanistic coverage gate requires a cited canonical trait taxon, which these inspected sources do not establish. Do not relabel the mechanism as nonmechanistic or add a killing-only exemplar to bypass that requirement. Gene presence, inhibition zones, membrane damage, reporter coexpression, biofilm architecture and delayed sporulation are insufficient. Zhu 2023 demonstrates growth on dead-cell lysate but explicitly distinguishes its late starvation autolysis from cannibalism, so Dpp/App recycling is not joined to toxin killing without a demonstrated bridge. SdpAB biochemical activities, source mature-peptide coordinate discrepancies, unresolved supplements and experimental stock/construct identity remain qualified. No universal killing-to-sporulation-delay edge is added in the face of Friebel 2026 counterevidence.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1128/JB.00407-13",
+   "DOI:10.1111/j.1365-2958.2012.08038.x",
+   "DOI:10.1126/sciadv.adg9733"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/bacterial_cannibalism.html#bacterial-cannibalism-feeding-evidence"
  },
@@ -79,12 +83,29 @@ window.searchData = [
   "source_id": "traitmech:000696",
   "source_file": "bacterial_mycophagy.yaml",
   "attaches_to": [],
-  "rationale": "Causal graphs and protein examples are deferred, not claimed absent. Separate fungal damage, nutrient release and bacterial assimilation; require functional evidence and taxon-paired accessions before encoding protein mechanisms. CommunityMech CommunityMech:000364 led to DOI:10.1093/ismejo/wrag201 (PMID:42523014, PMC13615538). Its Abstract, antagonistic-assay Methods and mycophagy Results/Discussion passages were read: CFU after five days with sclerotia is compared with glass beads. This is a follow-up lead, not counted evidence of active feeding rather than released-nutrient consumption. Figures and supplement remain unread; no additional canonical taxon or independent replication is inferred from the assay name.",
+  "rationale": "Causal graphs and protein examples are deferred, not claimed absent. Separate fungal damage, nutrient release and bacterial assimilation; require functional evidence and taxon-paired accessions before encoding protein mechanisms. CommunityMech CommunityMech:000364 led to DOI:10.1093/ismejo/wrag201 (PMID:42523014, PMC13615538). Its Abstract, antagonistic-assay Methods and mycophagy Results/Discussion passages were read: CFU after five days with sclerotia is compared with glass beads. This is a follow-up lead, not counted evidence of active feeding rather than released-nutrient consumption. Figures and supplement remain unread; no additional canonical taxon or independent replication is inferred from the assay name. Fresh 2026-12-14 review of Swain2017, Yadav2020 and Das2023 main texts and complete supplements establishes molecular intervention evidence in NGJ1; lack of a graph must not be described as lack of such studies. Preserve scoped contributions of Bg_9562/T3SS, the reported glucanase candidate and nicotinate-associated perturbations, while separating fungal damage, foraging, bacterial growth and directly demonstrated nutrient transfer. Exact protein-instance representation and source-specific construct/locus conflicts remain unresolved. Regulatory models, sequence annotation and co-varying motility/biofilm phenotypes are not sufficient for every intermediate causal arrow. The historical CommunityMech lead remains a follow-up, not a newly assessed source.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/bacterial_mycophagy.html#bacterial-mycophagy-mechanisms-and-assays"
+ },
+ {
+  "discussion_id": "bacterial-mycophagy-protein-and-construct-mapping",
+  "prompt": "Resolve the exact experimentally studied NGJ1 protein references and construct conflicts.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "bacterial mycophagy",
+  "source_id": "traitmech:000696",
+  "source_file": "bacterial_mycophagy.yaml",
+  "attaches_to": [],
+  "rationale": "KX620741.1/AOO34660.1 has a native five-prime partial-CDS flag; its 111-aa translation matches nonredundant WP_047836209.1, which does not itself identify one strain/proteome. Primer comparisons support specified cloning boundaries but do not authenticate the actual constructs. UniProt F2LI97/WP_013689095.1 is a BSR3 HrcC reference; F2LD87/WP_013697295.1 and F2LD81/WP_013697289.1 are also BSR3 instances. Their proteome membership cannot silently stand in for the NGJ1 source organism. The positive NGJ1 WGS master LEKY00000000.1 establishes a sequenced genome; bounded unsuccessful UniProt queries do not establish genome/proteome absence. Resolve the 2017/2020 complementation-background differences, 2023 nicX locus discrepancy and strain-table labels before exact instance/construct claims. The 2021-online/2022-issue rpoN1/rpoN2 study DOI:10.1111/1462-2920.15836 is an Abstract-read follow-up; full experimental and accession review remains open. Keep qualified causal candidates in research until a defensible exact mapping is established; do not substitute a convenient ortholog or label this protein mechanism nonmechanistic to satisfy coverage.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/bacterial_mycophagy.html#bacterial-mycophagy-protein-and-construct-mapping"
  },
  {
   "discussion_id": "kgscan-aa46cc9b34ab",
@@ -207,18 +228,23 @@ window.searchData = [
  },
  {
   "discussion_id": "collective-predation-examples-and-mechanism",
-  "prompt": "Resolve natural examples and mechanism breadth without inferring feeding from sequence.",
+  "prompt": "Resolve nutrient-transfer and mechanism breadth beyond the representative Myxococcus graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "collective bacterial predation",
   "source_id": "traitmech:000701",
   "source_file": "collective_bacterial_predation.yaml",
-  "attaches_to": [],
-  "rationale": "The directly inspected collective-imaging evidence concerns DZ2 laboratory material, engineered reporters and motility perturbations. Canonical examples remain unset pending natural material provenance and independently checked taxon identity. A- and S-motility contribute to the studied M. xanthus assay, but their combination is not imposed on every possible bearer of this trophic phenotype. A causal graph and protein examples are deferred until taxon-scoped machinery and mechanism boundaries are grounded. Motility genes, secretion systems, hydrolases or other sequence features alone do not establish coordinated prey consumption. Direct nutrient assimilation and individual fitness benefits require evidence beyond the reported fluorescence-loss readout. These limits are not evidence that collective predation is absent.",
+  "attaches_to": [
+   "causal_graphs#myxococcus_collective_predation"
+  ],
+  "rationale": "The representative graph now combines directly observed collective movement with taxon-scoped killing/lysis perturbations and separate prey-supported growth evidence. A qualified species-level canonical example uses laboratory material openly; the former blanket deferral pending natural material was too restrictive for this qualitative reference-taxon field. Native DK1622 protein identities remain distinct from DZ2 and GJV2 experimental lineages. A/S motility contributions do not make them universal requirements, and solitary killing does not negate coordinated group feeding. Herrou2025 identifies KilP rather than KilK as the major pilin and revises the earlier interdependent-assembly interpretation; T3SS* requirements depend on Tip context and prey. Direct nutrient flux into individual group members, nutrient uptake machinery, secreted effectors and evolutionary fitness benefits remain unresolved. Natural-isolate assay breadth is supported by Morgan2010 but swarm distance alone is not assimilatory proof. No sequence-only inference, fixed scout cell type, universal cooperation or nonmechanistic relabeling is used.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-025-58967-0",
+   "DOI:10.1007/s00248-012-0135-6"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/collective_bacterial_predation.html#collective-predation-examples-and-mechanism"
  },
@@ -277,7 +303,7 @@ window.searchData = [
  },
  {
   "discussion_id": "kgscan-a6758e26f5a6",
-  "prompt": "Two edges reach genome reduction here: confined habitat through metabolic gene loss, and the trait itself, whose description bundles drift in as `with small Ne`. The nodes that would give drift a mechanism -- transmission bottleneck, limited recombination -- connect to neither. Should they feed the drift edge, and which mechanism dominates?",
+  "prompt": "In lineages with reduced genomes, how much do transmission bottlenecks and host provision of metabolites each contribute to gene loss?",
   "kind": "CONTROVERSY",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -285,12 +311,9 @@ window.searchData = [
   "source_id": "traitmech:000045",
   "source_file": "endosymbiosis.yaml",
   "attaches_to": [
-   "causal_graphs#reductive_genome_evolution",
-   "causal_graphs#transmission_bottleneck",
-   "causal_graphs#limited_recombination",
-   "causal_graphs#metabolic_gene_loss"
+   "causal_graphs#endosymbiosis_trait"
   ],
-  "rationale": "The record asserts both mechanisms but at different resolutions, which is what makes them impossible to weigh. Drift arrives bundled into a trait-level edge as a parenthetical -- `with small Ne` inside a description -- while selection is spelled out as a two-step path through metabolic_gene_loss. transmission_bottleneck and limited_recombination attach to each other and to nothing else, so the drift claim has no mechanism under it, and host_symbiont_aa_complementarity -> nutritional_compensation is likewise its own disconnected pair, so compensation is not wired into reduction either. The two predict opposite loss spectra -- drift removes genes roughly regardless of function, compensation removes exactly the genes whose products the host supplies -- so until they are stated at the same resolution the graph cannot say what a newly sequenced symbiont will have lost, which is most of what a reduction model is for.",
+  "rationale": "Residence within a host is observable even when its evolutionary consequences remain unknown. Comparative evidence would be needed to separate drift during transmission from changes in selection on metabolic functions. The cellular examples in this graph cannot decide their relative contributions.",
   "num_experiments": 1,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -324,12 +347,29 @@ window.searchData = [
   "source_id": "traitmech:000697",
   "source_file": "epibiotic_bacterial_predation.yaml",
   "attaches_to": [],
-  "rationale": "Causal graphs and protein examples are deferred, not claimed absent. An external predator cell body does not exclude envelope-crossing feeding structures or secreted effectors. JSS imaging supports a feeding junction but does not identify its molecular machinery; fluorescence loss is not direct nutrient tracing. Comparative gene content is not functional causality. Do not require polar attachment, binary division, fixed progeny number, a universal prey range, or obligate dependence merely because particular models exhibit them. The corrected 2024 S-layer experiments concern tested prey backgrounds, not all predators or all S-layers. The 2013/2014 studies share authors and JSS material; three citations are not three independent laboratory replications.",
+  "rationale": "Keep the full attached-feeding phenotype distinct from attachment, prey killing, fluorescence loss and a feeding-junction image. Corrected JSS imaging supports external growth and reproduction but does not identify transport machinery or direct nutrient flux. A 2010 pilus-antibody study is a lead; its Abstract combines JSS and periplasmic strains, while original figures and supplements were not obtained in this review. Do not infer JSS genetic essentiality, specific PilA identity or a retraction mechanism from that mixed summary. The inspected Garcia2018 experiments establish prey-side serralysin inhibitory contributions to Micavibrio interaction endpoints; they do not identify predator feeding machinery or an ecological cleavage substrate. Causal graph integration remains unresolved for the exact reference and phenotype-bridge reasons documented separately, not because molecular perturbation evidence is absent. Avoid universal polarity, binary division, progeny count, prey range, obligate dependence or S-layer-defense claims. The older JSS studies share authors and material and are not independent-laboratory replication.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/epibiotic_bacterial_predation.html#epibiotic-predation-mechanism-limits"
+ },
+ {
+  "discussion_id": "epibiotic-predation-protein-reference-eligibility",
+  "prompt": "Resolve exact prey-protein representation before promoting the inhibitory graph candidate.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "epibiotic bacterial predation",
+  "source_id": "traitmech:000697",
+  "source_file": "epibiotic_bacterial_predation.yaml",
+  "attaches_to": [],
+  "rationale": "Native UniProt A0A346M6V2 (K904 PrtS; entry version30, sequence version1) maps to GenBank MG020512.1/AXQ06505.1 with an identical complete 504-residue translation. The unreviewed entry has no Proteomes or experimental PDB cross-reference and reports homology-level protein existence, so it does not satisfy the maintained protein-example routes. Reviewed P23694 is a distinct 487-residue SM6 reference, not an exact full-sequence or substring match, and cannot silently replace K904. Preserve the source-supported prey-side inhibitory candidate in research while resolving an eligible exact mapping or a separately reviewed representation policy. Do not add Serratia as a canonical predator, infer a missing proteome, borrow another entry\u2019s structure, or label a protein mechanism nonmechanistic merely to pass coverage. The native GenBank and UniProt submission-author fields disagree and remain separately preserved. The cited Butterworth et al. 2014 purification Methods (DOI:10.1371/journal.pone.0100313) specify a pBAD-expressed Serratia serralysin but do not resolve its exact strain/accession or insert sequence in the inspected material. Do not assume the purified Garcia 2018 enzyme is either the K904 sequence or reviewed SM6 P23694 solely from the method citation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/epibiotic_bacterial_predation.html#epibiotic-predation-protein-reference-eligibility"
  },
  {
   "discussion_id": "kgscan-d5aefedf82bb",
@@ -441,7 +481,7 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-nematode-endoparasitism-evidence-limits",
-  "prompt": "Resolve assay endpoints and strain provenance before adding rates, canonical taxa or causal proteins.",
+  "prompt": "Keep infection-stage observations separate from attachment scores, strain identity and proposed molecular effectors.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -449,12 +489,36 @@ window.searchData = [
   "source_id": "traitmech:000727",
   "source_file": "fungal_nematode_endoparasitism.yaml",
   "attaches_to": [],
-  "rationale": "Sun's Methods 2.6 counts attached spores or colonization; reported parasitism percentages are not curated as internal infection rates. Its imaged HR-eGFP1 is engineered, and morphological similarity to the wild type does not establish unchanged virulence. Its intestinal-route suggestion remains tentative; the distinct 1997 primary abstract supports ingestion in Harposporium cycloides. Lebrigand's S1 Text reports long laboratory passage and related isolate provenance, so these are not independent natural-strain exemplars. Predicted genes, expression and disputed assembly or mating-type interpretations are not required causal effectors. No canonical taxa, proteins or causal graph are asserted without further authority and strain-provenance work. Microscopy does not measure nutrient flux; no quantitative threshold, field efficacy or safety is inferred. The verification sidecar retains actual source locators, hashes and native verdicts; direct matching does not upgrade NOT_IN_ABSTRACT or UNRESOLVED. Full Glockling Methods and all raw experimental data were not accessed, and bounded notice checks are not comprehensive correction/retraction clearance.",
+  "rationale": "The new qualified H. minnesotensis example is supported by original infection imaging and the published host-label correction. Sun2015 and the retained Sun2024 evidence use plate scores that can include attached conidia; neither is curated as an internal-infection rate. Engineered AS3G1, HR-eGFP1 and the long-passaged Drechmeria laboratory lines have distinct provenance and are not independent natural-strain exemplars. The retained Harposporium abstract supports an ingestion route without establishing its full Methods or molecular machinery. The 2024 and 1997 evidence blocks retain their historical NOT_IN_ABSTRACT and UNRESOLVED outcomes; their original sources were not freshly reassessed in this pass. Predicted genes, expression, fluorescence and microscopy do not establish a specific effector, nutrient flux, field efficacy or safety. Exact protein-to-entry/internal-growth links remain open in the causal-graph discussion. Bounded publication-notice checks are not comprehensive correction/retraction clearance.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/fungal_nematode_endoparasitism.html#fungal-nematode-endoparasitism-evidence-limits"
+ },
+ {
+  "discussion_id": "fungal-nematode-endoparasitism-causal-graph-source-gap",
+  "prompt": "Resolve the specific fungal protein-to-entry or internal-growth mechanism with assay and strain boundaries intact.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "fungal nematode endoparasitism",
+  "source_id": "traitmech:000727",
+  "source_file": "fungal_nematode_endoparasitism.yaml",
+  "attaches_to": [
+   "causal_graphs"
+  ],
+  "rationale": "Selected studies establish real molecular effects, but the complete causal bridge to this spore-initiated internal-infection phenotype remains unresolved. Drechmeria Dso deletion removes observed hyphal fusion while mutant hyphae still grow inside worms; SapA localization and co-precipitation with host SPP-5 do not establish antimicrobial inhibition or an in-vivo infection role. DcEntA/B expressed as signal-peptide-deleted chimeras in the host epidermis alter immunity and host health; those experiments do not establish fungal effector necessity during natural infection. Hirsutella HIM-SKN7 deletion and overexpression change conidiation and the reported parasitism assay, but hosts are added after 14 days of fungal culture without demonstrated equalization of the actual exposure, and no specific downstream target or isolated entry mediator is established. Purified Hasp proteolysis and juvenile killing in the primary abstract are not a demonstrated fungal-invasion mechanism. No cross-strain composite, generic protease placeholder or NONMECHANISTIC graph is added. This is a bounded source gap, not a claim that such mechanisms do not exist.",
+  "num_experiments": 0,
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pgen.1006017",
+   "DOI:10.1371/journal.pgen.1009600",
+   "DOI:10.1038/srep30047",
+   "DOI:10.1016/j.micres.2009.01.003"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/fungal_nematode_endoparasitism.html#fungal-nematode-endoparasitism-causal-graph-source-gap"
  },
  {
   "discussion_id": "fungal-nematophagy-scope-and-hierarchy",
@@ -499,13 +563,34 @@ window.searchData = [
   "source_name": "fungal nematophagy",
   "source_id": "traitmech:000719",
   "source_file": "fungal_nematophagy.yaml",
-  "attaches_to": [],
-  "rationale": "Marlin's Table 2 conflicts with its Introduction on two host responses; Table 3 and Results differ for P. artyukhovskii. Those disputed host ranges are not imported. den Belder's Figure 2 panel labels/caption, Table 3 direction and significance notation disagree with prose; no numerical rates are adopted. Lin's Results uses mep1 where Table 1 and Figure 5 use mcp1; no protein identity is silently reconciled. Its linked DOI:10.1371/journal.pbio.3003178 is a later Update Article, not a correction or independent laboratory replication. Capture and digestion have distinct assays; expression associations do not establish universal effectors. No causal graph, protein example or chemical mechanism is asserted. Source-status checks are bounded: MDPI's notice page returned 403, and no comprehensive notice clearance is claimed. Source hashes, inspected sections and actual native verdicts are retained in the verification sidecar.",
+  "attaches_to": [
+   "causal_graphs#fungal_nematophagy_pii_and_proteolysis"
+  ],
+  "rationale": "Historical Marlin host-response and den Belder panel/table inconsistencies remain as recorded in the October verification sidecar; no disputed host ranges or rates are imported. The new graph represents PII-associated proteolysis and immobilization in ATCC24927 plus a separately qualified class-level protease contribution to TWF154 internal colonization. These are distinct strain and assay systems; the graph does not demonstrate PII mediation of the TWF154 inhibitor or knockout phenotypes. Native CAA63841.1 and UniProt G1X8P8 establish a mature-sequence match with explicit precursor/processing differences. TWF154 EYR41_010712 and EYR41_005433 loci are identified, while the mcp1/mep1 naming conflict and eligible exact UniProt mappings remain unresolved. TEP1 capture genetics and Sso2 secretion hypotheses are not imported as protein nodes without suitable reference mapping and assay reconciliation. No specific nutrient transporter, in-vivo cleavage target, complete assimilation pathway or universal effector is asserted. The linked2025 Update Article remains distinct from a correction or independent replication.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/fungal_nematophagy.html#fungal-nematophagy-source-and-mechanism-limits"
+ },
+ {
+  "discussion_id": "fungal-nematophagy-source-data-and-processing",
+  "prompt": "Resolve source-data and protein-processing discrepancies before stronger mechanistic claims.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "fungal nematophagy",
+  "source_id": "traitmech:000719",
+  "source_file": "fungal_nematophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#fungal_nematophagy_pii_and_proteolysis"
+  ],
+  "rationale": "Lin S1 Data and the original S4 plot contain materially different WT trap values and mutant sample patterns; Fig4H names differ between workbook and article, Fig3G escape values differ from the reported summary, and nominal6h Fig5 controls are separate experiments with different endpoint wording and values. Missing workbook cells are not zeros, and biological-replicate allocation is not resolved. The milk control uses a rich-broth mycelial extract and does not prove isolated extracellular-protease action in vivo. In Ahman2002, insertion rearrangements and unequal trap abundance limit the multicopy experiment; the plotted significance tests are treatment-versus-control comparisons. Recombinant PII processing and apparent mass differ from the earlier native preparation; the native HTML concentration-to-molarity conversion is inconsistent with the stated mass. Preserve these limits without inventing reconciled data or a precise potency.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/fungal_nematophagy.html#fungal-nematophagy-source-data-and-processing"
  },
  {
   "discussion_id": "kgscan-4fc1a06fa1e3",
@@ -553,13 +638,34 @@ window.searchData = [
   "source_name": "ixotrophy",
   "source_id": "traitmech:000698",
   "source_file": "ixotrophy.yaml",
-  "attaches_to": [],
-  "rationale": "The 2024 CCB-QB1 study provides a mechanism lead, but a protein-resolved graph and protein examples are deferred, not claimed absent. Verify exact accession identities, taxon pairing and all relevant figures/supplements before curating those edges. Do not infer this feeding phenotype from secretion-system genes, profile matches or an insertion sequence alone, or generalize the CCB-QB1 machinery to every ixotrophic lineage. Environmental sequence covariation is not direct field predation.",
+  "attaches_to": [
+   "causal_graphs#ixotrophy_ghpa_capture_and_feeding"
+  ],
+  "rationale": "The CCB-QB1 graph now represents source-backed GhpA-assisted capture and the measured feeding stages. The exact native GhpA sequence is paired with a structure-qualified UniProt example. The T6SS-dependent killing process is supported by microscopy and insertion-bearing derivatives, but a protein-component-resolved T6SS branch remains open. Bounded accession and exact-strain queries did not supply Cis11/Cis14 examples; this is not proof of global accession or genome absence. Direct GhpA genetic perturbation, exact other protein/construct identities, antenna triggering, Gh18 function, nutrient transport and assimilation chemistry remain unresolved. Do not infer predation from gene presence or transfer this mechanism to all ixotrophic lineages. Environmental covariation remains observational.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/ixotrophy.html#ixotrophy-mechanism-grounding"
+ },
+ {
+  "discussion_id": "ixotrophy-nutrient-response-and-assay-limits",
+  "prompt": "Keep the two strain systems and their measured endpoints separate.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ixotrophy",
+  "source_id": "traitmech:000698",
+  "source_file": "ixotrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#ixotrophy_ghpa_capture_and_feeding"
+  ],
+  "rationale": "In CCB-QB1, cis11/cis14 insertion derivatives lose assembled T6SS and efficient killing while retaining contact; these are not clean allele-specific knockouts, and the thesis records other insertion-copy differences. Raman label transfer supports uptake but not a named transporter, carbon mass balance or predator reproduction. The thesis boiled-prey comparison is a nonsignificant difference, not proof of zero transfer under every condition. In CCB-QB6, nutrient-dependent plaques and cis8 transcripts do not identify a direct sensing regulator or prove T6SS function. Crude secretome activity cannot be assigned to a single candidate hydrolase without further experiments. Retain paper/thesis/accepted-manuscript versions and their figure or construct discrepancies.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/ixotrophy.html#ixotrophy-nutrient-response-and-assay-limits"
  },
  {
   "discussion_id": "kin-discrimination-scope-and-hierarchy",
@@ -580,15 +686,17 @@ window.searchData = [
  },
  {
   "discussion_id": "kin-discrimination-evidence-and-mechanism-limits",
-  "prompt": "Resolve strain, assay and source gaps before assigning canonical taxa or molecular mechanisms.",
+  "prompt": "Resolve construct, strain and broader-mechanism gaps beyond the bounded SunA-dependent graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "kin discrimination",
   "source_id": "traitmech:000716",
   "source_file": "kin_discrimination.yaml",
-  "attaches_to": [],
-  "rationale": "The QS45 strain-table gap and WNC032 figure-label conflict remain unresolved. The 2015 scientific abstract was read directly, but full text was not. The 2017 scientific abstract and IMPORTANCE summary were distinguished; the corrected excerpt is from the scientific abstract, not IMPORTANCE. Selected supplemental spreadsheet checks are not raw-image reanalysis or a statistical replication; supplementary EPS figures remain unread. Bounded MED, PLOS and NLM metadata checks are not exhaustive clearance of corrections or retractions; some publisher routes were inaccessible. No canonical taxa, exact external mappings, protein examples or causal graph are asserted. Allele-specific adhesion in engineered systems requires separate provenance and mechanism review, not inference of natural species-wide possession. Source URLs, hashes, access limits and native snippet outcomes are retained in the source-verification sidecar.",
+  "attaches_to": [
+   "causal_graphs#bacillus_suna_dependent_swarm_discrimination"
+  ],
+  "rationale": "The QS45 strain-table gap and WNC032 figure-label conflict remain unresolved. The 2015 full text and selected actual figures now replace the earlier abstract-only access limit, but its housekeeping-gene distances are not whole-genome relatedness and its text/Figure 4 boundary counts disagree. The representative graph combines sublancin biochemistry in strain 168 with a reported NCIB3610 sunA deletion phenotype against PS216. The mature-product contribution to swarm discrimination is an inference from the genetic result and established precursor identity; purified-peptide rescue, native product measurement at the boundary, deletion polarity and exact 2016 construct details were not independently verified. The 2016 main text and selected figures were read, while its extended Methods and strain supplement remain inaccessible through the routes tried. Oman2011 Methods S1-S15, construct panel S14A/B, activity panels S15/S19 and main figures support the biochemical branch; other supplementary spectra were not exhaustively reanalysed. A reviewed strain168 precursor reference matches the complete annotated NCIB3610 translation but does not certify experimental stocks or mature modifications. The 2017 nearby-species evidence retains its earlier partial inspection and source conflicts. Tgr allele-dependent sorting is not substituted for genome-relatedness sensing: the inspected natural-isolate study distinguishes these distances. No universal recognition locus, killing pathway, ecological fitness benefit or complete mechanistic coverage is asserted. These limits remain open for further curation.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -622,12 +730,35 @@ window.searchData = [
   "source_id": "traitmech:000717",
   "source_file": "nutritional_fungal_mycoparasitism.yaml",
   "attaches_to": [],
-  "rationale": "The 2013 abstract reports inhibition of 80 +/- 0.19%; thesis Results gives 88 +/- 0.24% and Table 1 gives 80 +/- 0.29%. Fluorogenic-assay sampling days differ between Methods and Figure 2; soil-control isotope values differ between Results and Table 3. A no-difference statement is paired with P < 0.05, and abstract versus Results pathogen exclusions differ. These are unresolved, not silently harmonized. Selected thesis Methods, Results, Discussion and actual pages 69, 73, 75, 86 and 89 were inspected, not all figures, tables or raw data. Ground inoculum may include nonviable material; no killed-host control was inspected, which is not proof none exists. Table accessions identify BLAST reference strains, not experimental isolate deposits. No canonical taxa, exact external mappings, protein examples or causal graph are asserted. The measured enzyme activity is not a molecular effector identification. Metadata and notice checks were bounded; some publisher endpoints failed. Source URLs, hashes, version distinctions and native verification results are retained in the sidecar.",
+  "rationale": "The 2013 abstract reports inhibition of 80 +/- 0.19%; thesis Results gives 88 +/- 0.24% and Table 1 gives 80 +/- 0.29%. Fluorogenic-assay sampling days differ between Methods and Figure 2; soil-control isotope values differ between Results and Table 3. A no-difference statement is paired with P < 0.05, and abstract versus Results pathogen exclusions differ. These are unresolved, not silently harmonized. Selected thesis Methods, Results, Discussion and actual pages 69, 73, 75, 86 and 89 were inspected, not all figures, tables or raw data. Ground inoculum may include nonviable material; no killed-host control was inspected, which is not proof none exists. Table accessions identify BLAST reference strains, not experimental isolate deposits. No canonical taxa, exact external mappings, protein examples or causal graph are asserted. The measured enzyme activity is not a molecular effector identification. Metadata and notice checks were bounded; some publisher endpoints failed. Source URLs, hashes, version distinctions and native verification results are retained in the sidecar. These three legacy evidence blocks and their historical source-verification statuses are retained unchanged; the original isotope-study sources and review were not freshly reassessed in this pass. Newly inspected yeast and RNAi studies are assessed separately in the causal-graph gap. A predation genotype, overgrowth, expression change or species registry match alone does not resolve the nutritional endpoint or identify an exact eligible protein example.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/nutritional_fungal_mycoparasitism.html#nutritional-fungal-mycoparasitism-source-and-mechanism-limits"
+ },
+ {
+  "discussion_id": "nutritional-fungal-mycoparasitism-causal-graph-source-gap",
+  "prompt": "Connect an eligible exact protein example to fungal host-derived nutrition while retaining genotype, assay and inferred-step boundaries.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "nutritional fungal mycoparasitism",
+  "source_id": "traitmech:000717",
+  "source_file": "nutritional_fungal_mycoparasitism.yaml",
+  "attaches_to": [
+   "causal_graphs"
+  ],
+  "rationale": "Rij2024 establishes Kil1/Ste12-dependent penetration-peg formation and predation in S. schoenii, including Kil1 complementation. Direct Kil1 phosphorylation of Ste12 and individual hydrolase necessity are not demonstrated. Predator growth resumption and prey shrinkage support a nutritional interpretation, but do not quantify traced transfer. The strain table assigns the H4-GFP imaging predator G164 to NRRL YB-2401 and the knockout strains to CBS7425; these contexts must remain distinct. Both the exact species-name and taxonomy_id:44080 UniProt queries returned no entries on 2026-12-13, providing no qualifying exact Kil1/Ste12 example; this does not assert that the proteins or sequences do not exist. The RNAi study in T. atroviride IMI206040 supports Dcr2/Ago3 effects on confrontation, small-RNA profiles and expression modules, while host-derived nutrient flux, individual target mediation and cross-species RNA transfer remain unvalidated in those experiments. Predicted-network edges cannot be substituted for causal edges. These selected studies do not yet close the molecular-to-nutrition path; no cross-species composite, proxy ortholog, generic placeholder or NONMECHANISTIC classification is used. This is a bounded unresolved source gap, not exhaustive literature absence.",
+  "num_experiments": 0,
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1371/journal.ppat.1012503",
+   "DOI:10.1371/journal.ppat.1007692",
+   "DOI:10.1128/spectrum.03165-23"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/nutritional_fungal_mycoparasitism.html#nutritional-fungal-mycoparasitism-causal-graph-source-gap"
  },
  {
   "discussion_id": "periplasmic-predation-boundaries-and-mappings",
@@ -655,13 +786,616 @@ window.searchData = [
   "source_name": "periplasmic bacterial predation",
   "source_id": "traitmech:000699",
   "source_file": "periplasmic_bacterial_predation.yaml",
-  "attaches_to": [],
-  "rationale": "A protein-resolved graph and protein examples are deferred, not claimed absent. The 2025 proteome and perturbation experiments provide leads, but protein abundance, gene presence and predicted sequence function do not establish the complete feeding mechanism. Heterologous prey lysis does not establish predator invasion or nutrient uptake. Verify exact accessions, taxon pairing and relevant supplements before curating machinery; do not transfer the HD100 mechanism to every periplasmic predator.",
+  "attaches_to": [
+   "causal_graphs#periplasmic_predation_entry_exit_contributions"
+  ],
+  "rationale": "A representative HD100 graph now links native protein perturbations to entry and escape stages, with separate Bd3459 enzymology and three versioned reference sequences. Generic family identity does not imply predatory function in all members. Stage membership in the cycle is contextual, not proof that entry or exit alone confers feeding. Nutrient release, transport, assimilation and their specific mediators remain unresolved by the selected experiments. Bd0816 direct catalysis, genetic rescue of entry mutants, exact stocks and constructs, and native Bd2269 substrate/localization remain gaps; no mechanism is transferred to every periplasmic predator.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/periplasmic_bacterial_predation.html#periplasmic-predation-mechanism-grounding"
+ },
+ {
+  "discussion_id": "periplasmic-predation-stage-evidence-limits",
+  "prompt": "Resolve stage-specific mediation, substrate identity and native nutritional consequences.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "periplasmic bacterial predation",
+  "source_id": "traitmech:000699",
+  "source_file": "periplasmic_bacterial_predation.yaml",
+  "attaches_to": [
+   "causal_graphs#periplasmic_predation_entry_exit_contributions"
+  ],
+  "rationale": "Entry deletions lack successful genetic complementation and do not abolish growth or change measured progeny yield. Bd2269 rescue uses an added C-terminal FLAG tag and native upstream fragment; it is not an untagged native-locus restoration. Escape times use two cultures with nested selected events and do not directly measure new feeding cycles. Heterologous lysis is not a native nutrition assay. Full-family identifiers are broader than these roles; IPR050131 explicitly labels its descriptive prose as LLM-generated and reviewed, and that prose is not used as functional evidence. The reviewed label-only crosslink-cleavage function avoids obsolete GO:0008717 and the non-equivalent carboxypeptidase GO:0009002.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/periplasmic_bacterial_predation.html#periplasmic-predation-stage-evidence-limits"
+ },
+ {
+  "discussion_id": "aerobic-growth-and-oxygen-requirement",
+  "prompt": "Which observations distinguish aerobic growth from an absolute oxygen requirement?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "aerobic",
+  "source_id": "METPO:1000602",
+  "source_file": "aerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#aerobic_trait_mechanism"
+  ],
+  "rationale": "The chapter uses a narrower definition of aerobe than this record. Growth under both oxygen conditions shows why absence of growth without oxygen needs a separate test. Measurements of reactive oxygen species or their removal address oxygen stress and cannot settle this classification on their own.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/aerobic.html#aerobic-growth-and-oxygen-requirement"
+ },
+ {
+  "discussion_id": "aerobic-growth-and-coupling",
+  "prompt": "How much ATP does each respiratory branch supply during aerobic growth?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "aerobic",
+  "source_id": "METPO:1000602",
+  "source_file": "aerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#aerobic_ecoli_respiratory_coupling"
+  ],
+  "rationale": "The fraction attributed to respiration depends on the assumed yield of ATP per oxygen reduced. Strains with similar oxygen consumption can show different changes in membrane potential. The sugar growth measurements do not resolve the contribution of each oxidase or the ATP used for maintenance.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/aerobic.html#aerobic-growth-and-coupling"
+ },
+ {
+  "discussion_id": "anaerobic-growth-and-oxygen-sensitivity",
+  "prompt": "What additional observations establish sensitivity to oxygen?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "anaerobic",
+  "source_id": "METPO:1000603",
+  "source_file": "anaerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#anaerobic_growth_across_oxygen_preferences"
+  ],
+  "rationale": "Growth without oxygen is compatible with growth in air. Oxygen exposure can affect enzyme activity, growth and survival differently. The roles of reactive oxygen species, sensitive catalytic sites and antioxidant enzymes require separate comparisons within the organism being described.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/anaerobic.html#anaerobic-growth-and-oxygen-sensitivity"
+ },
+ {
+  "discussion_id": "anaerobic-growth-and-reductase-activity",
+  "prompt": "Why does higher reductase activity coexist with slower growth in the DmsE comparison?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "anaerobic",
+  "source_id": "METPO:1000603",
+  "source_file": "anaerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#anaerobic_growth_mr1_dmso"
+  ],
+  "rationale": "The artificial donor assay and the growth comparison give different rankings. The authors propose a change in physiological electron transfer. The available comparisons do not resolve which transfers limit growth or establish their contribution to energy conservation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/anaerobic.html#anaerobic-growth-and-reductase-activity"
+ },
+ {
+  "discussion_id": "desiccation-envelope-and-recovery",
+  "prompt": "How do the laminated layers protect a drying akinete?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "desiccation tolerant",
+  "source_id": "traitmech:000010",
+  "source_file": "desiccation_tolerant.yaml",
+  "attaches_to": [
+   "causal_graphs#desiccation_akinete_envelope"
+  ],
+  "rationale": "The study connects a missing lipid band and two missing layers with reduced outgrowth after drying. The authors suggest that the layers slow water loss. They did not measure water flow. How much of the difference arises during drying, during rehydration or during subsequent growth remains open. The effect of the insertion on neighboring genes also limits assignment of the entire phenotype to HglB.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/desiccation_tolerant.html#desiccation-envelope-and-recovery"
+ },
+ {
+  "discussion_id": "desiccation-other-organisms",
+  "prompt": "Which protective processes account for recovery in other organisms?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "desiccation tolerant",
+  "source_id": "traitmech:000010",
+  "source_file": "desiccation_tolerant.yaml",
+  "attaches_to": [
+   "causal_graphs#desiccation_recovery_observations"
+  ],
+  "rationale": "DNA repair, antioxidant activity, chaperones, trehalose, glass formation and disordered proteins remain candidates in other systems. Their contributions to survival need organism-specific comparisons that distinguish damage during drying from growth after rehydration. A positive membrane test or a persistent pigment signal alone cannot establish that a cell will divide. Growth at low water activity is a separate observation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/desiccation_tolerant.html#desiccation-other-organisms"
+ },
+ {
+  "discussion_id": "salinity-series-temperature",
+  "prompt": "Which temperatures belong to the two WH5701 growth curves in Figure 1b?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "euryhaline",
+  "source_id": "METPO:1000627",
+  "source_file": "euryhaline.yaml",
+  "attaches_to": [
+   "causal_graphs#euryhaline_wide_salinity_tolerance"
+  ],
+  "rationale": "The caption agrees with the strain-specific Results, but the key beside panel b gives the temperatures used for RS9907. Both WH5701 series show positive growth at the seven salinities. A correction or the underlying data could resolve the labels.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/euryhaline.html#salinity-series-temperature"
+ },
+ {
+  "discussion_id": "glycerol-and-colony-founders",
+  "prompt": "How well does the glycerol content of an individual cell predict whether it will form a colony at high salinity?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "euryhaline",
+  "source_id": "METPO:1000627",
+  "source_file": "euryhaline.yaml",
+  "attaches_to": [
+   "causal_graphs#glycerol_and_breadth_of_colony_formation"
+  ],
+  "rationale": "Table S2 gives averages from separate cultures. The colony counts in Figure 6A cannot connect those averages to a particular founding cell. Figure 7 measures recovery after brief exposure, which differs from growth in salt.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/euryhaline.html#glycerol-and-colony-founders"
+ },
+ {
+  "discussion_id": "extreme-halophily-minimum",
+  "prompt": "Where is the lower NaCl limit for growth of each archaeal strain?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "extremely halophilic",
+  "source_id": "METPO:1000628",
+  "source_file": "extremely_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#extreme_halophily_growth_limits_and_survival"
+  ],
+  "rationale": "The reported interval for CBA1114 begins at 15% NaCl. The NRC-1 study compares two concentrations. The separate range for Halobacterium salinarum does not specify a strain in the abstract. To test the approximate 12% boundary in METPO, the relevant evidence would bracket growth and failure to grow for the same strain.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/extremely_halophilic.html#extreme-halophily-minimum"
+ },
+ {
+  "discussion_id": "extreme-halophily-solutes",
+  "prompt": "What controls the relative accumulation of potassium and glycine betaine at high external sodium?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "extremely halophilic",
+  "source_id": "METPO:1000628",
+  "source_file": "extremely_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#extreme_halophile_salt_in_acidic_proteome"
+  ],
+  "rationale": "In Natranaerobius thermophilus both concentrations increase, but the change in abundance of TrkH is greatest at 3.1 M sodium relative to 2.5 M. The three NhaC proteins also differ in their responses. Table 2 reports abundance ratios. A role in ion transport does not establish which protein controls the measured pools. Figure 8 describes 28 hours for the solute series. The growth section gives 36 hours as the optimal harvest time at 4.3 M. The relationship between these sampling times remains unclear.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/extremely_halophilic.html#extreme-halophily-solutes"
+ },
+ {
+  "discussion_id": "facultative-growth-acceptors",
+  "prompt": "How does the availability of other electron acceptors affect the comparison of growth with and without oxygen?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultative oxygen preference",
+  "source_id": "METPO:1000612",
+  "source_file": "facultative_oxygen_preference.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_oxygen_preference_switching"
+  ],
+  "rationale": "The capacity to grow in both conditions leaves the preferred condition open. An organism can use fermentation in one comparison and anaerobic respiration in another. In the Pd1222 study the initial nitrate concentrations differed. The cultures document growth in each condition but cannot isolate the effect of oxygen on the growth rate.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultative_oxygen_preference.html#facultative-growth-acceptors"
+ },
+ {
+  "discussion_id": "facultative-growth-branches",
+  "prompt": "How much respiratory flux passes through the aa\u2083 oxidase during the transition to denitrification?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultative oxygen preference",
+  "source_id": "METPO:1000612",
+  "source_file": "facultative_oxygen_preference.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_oxygen_paracoccus_respiration"
+  ],
+  "rationale": "The oxygen reduction measurements cover several possible oxidases. The two forms of subunit I provide a further source of variation. At the other end of the transition, the gas used to estimate growth changes when nitrous oxide replaces dinitrogen as the final product. The wild type and the strains deficient in individual proteins also differ in genetic background.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultative_oxygen_preference.html#facultative-growth-branches"
+ },
+ {
+  "discussion_id": "facultative-aerobic-carbon-flow",
+  "prompt": "Which reactions carry carbon from propionate to acetate after lactate runs out?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultatively aerobic",
+  "source_id": "METPO:1000608",
+  "source_file": "facultatively_aerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_aerobe_propionate_use"
+  ],
+  "rationale": "When oxygen was limited, cells consumed propionate after releasing it. The authors proposed that the Wood\u2013Werkman cycle runs in reverse. Similar protein abundance in the two phases cannot establish reaction direction. In a separate aerobic comparison, cells accumulated little propionate and depleted lactate more slowly than the anaerobic cultures. The timing of acid consumption therefore matters when comparing yields.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultatively_aerobic.html#facultative-aerobic-carbon-flow"
+ },
+ {
+  "discussion_id": "facultative-aerobic-respiration",
+  "prompt": "How much of the oxygen uptake during propionate consumption passes through cytochrome bd?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultatively aerobic",
+  "source_id": "METPO:1000608",
+  "source_file": "facultatively_aerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_aerobe_propionate_use"
+  ],
+  "rationale": "The proteome included CydA under both oxygen conditions. The independent transcript study also found expression of the respiratory genes. Neither measurement assigns oxygen flux to a single oxidase. The growth data for Anoxybacillus establish the same phenotype without identifying its respiratory chain.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultatively_aerobic.html#facultative-aerobic-respiration"
+ },
+ {
+  "discussion_id": "facultative-respiration-and-growth",
+  "prompt": "When does growth in air establish the use of oxygen for respiration?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultatively anaerobic",
+  "source_id": "METPO:1000605",
+  "source_file": "facultatively_anaerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_anaerobe_oxygen_switch"
+  ],
+  "rationale": "The growth criterion overlaps with facultatively aerobic and facultative oxygen preference. Some classifications require respiratory use of oxygen to distinguish this group from aerotolerant organisms. The two growth measurements alone leave that distinction open. FNR and ArcB\u2013ArcA regulation in E. coli could explain specific transitions, but the evidence here does not isolate each regulatory step.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultatively_anaerobic.html#facultative-respiration-and-growth"
+ },
+ {
+  "discussion_id": "facultative-acetate-growth-rate",
+  "prompt": "Why did the strain lacking AckA grow most slowly without oxygen despite its residual acetate production?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultatively anaerobic",
+  "source_id": "METPO:1000605",
+  "source_file": "facultatively_anaerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_mg1655_acetate"
+  ],
+  "rationale": "The strain lacking AckA produced more acetate than either strain lacking Pta. The authors report lower cellular ATP in the strain lacking AckA than in the parent or the double mutant. ATP concentration alone cannot resolve how energy production, acetyl phosphate accumulation and other changes in metabolism each affected growth.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultatively_anaerobic.html#facultative-acetate-growth-rate"
+ },
+ {
+  "discussion_id": "halophilic-salt-and-survival",
+  "prompt": "How long must a population remain viable at low salinity to rule out a salt requirement for survival?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "halophilic",
+  "source_id": "METPO:1000620",
+  "source_file": "halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#halophilic_osmoadaptation"
+  ],
+  "rationale": "The growth comparison reports where the organisms multiplied. The dilution study follows different isolates over time. A strain may remain viable briefly in a medium that cannot support sustained growth. A paired growth and survival series would help interpret the definition.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/halophilic.html#halophilic-salt-and-survival"
+ },
+ {
+  "discussion_id": "halophilic-anion-uptake",
+  "prompt": "Which protein carries chloride across the membrane in Halobacillus halophilus?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "halophilic",
+  "source_id": "METPO:1000620",
+  "source_file": "halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#halobacillus_anion_dependence_and_growth"
+  ],
+  "rationale": "The authors proposed proteins with apparent masses of 31 and 16 kDa. They did not assign transport to either in the abstract. The bromide substitution result concerns growth. It leaves open whether the same protein transports both ions.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/halophilic.html#halophilic-anion-uptake"
+ },
+ {
+  "discussion_id": "halotolerant-salt-requirement",
+  "prompt": "Does the evidence for Halobacillus halophilus establish that it grows without a high salt requirement?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "halotolerant",
+  "source_id": "METPO:1000622",
+  "source_file": "halotolerant.yaml",
+  "attaches_to": [],
+  "rationale": "The former example cited a review of chloride dependence. Growth under high salinity establishes only one part of this phenotype. A measurement of chloride dependence alone cannot establish the full range of NaCl concentrations compatible with growth.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1186/1746-1448-4-4",
+   "DOI:10.1128/aem.64.10.3813-3817.1998"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/halotolerant.html#halotolerant-salt-requirement"
+ },
+ {
+  "discussion_id": "moderately-halophilic-lower-bound",
+  "prompt": "How close is the lowest reported positive concentration to the true minimum for A10?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "moderately halophilic",
+  "source_id": "METPO:1000623",
+  "source_file": "moderately_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#moderate_halophily_and_the_lower_salt_limit"
+  ],
+  "rationale": "The authors report growth from 5 to 17.5% NaCl by weight per volume. The abstract leaves the concentrations tested below 5% unspecified. The change in the minimum for K-15 illustrates why the temperature matters. The older strain names also need confirmation before assigning current species identifiers.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/moderately_halophilic.html#moderately-halophilic-lower-bound"
+ },
+ {
+  "discussion_id": "moderately-halophilic-ectoine-and-growth",
+  "prompt": "What lower salt limit applies to Halomonas elongata DSM 2581 in the studies of ectoine metabolism?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "moderately halophilic",
+  "source_id": "METPO:1000623",
+  "source_file": "moderately_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#moderate_halophile_compatible_solutes"
+  ],
+  "rationale": "The species comparison gives a lower bound of 0.05 M on complex media without identifying the strain. Evidence for ectoine accumulation in DSM 2581 explains how it copes with high salt. It leaves the cause and value of any minimum in that strain unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/moderately_halophilic.html#moderately-halophilic-ectoine-and-growth"
+ },
+ {
+  "discussion_id": "non-halophilic-measurement-scope",
+  "prompt": "Which salt measurements can distinguish preference from tolerance?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "non halophilic",
+  "source_id": "METPO:1000624",
+  "source_file": "non_halophilic.yaml",
+  "attaches_to": [],
+  "rationale": "A concentration that permits growth can differ from the concentration at which growth peaks. The SY-6 description supplies both measurements. The E. coli comparison gives viable counts at four supplementation levels. A time course with measured total salinity would help separate the maximum rate of growth from the final number of viable cells. The two numerical conventions cited in the evidence differ for optima above 1% and below 2%. The Methods and Results for the soil isolates need reconciliation before their reported maxima can be used.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/non_halophilic.html#non-halophilic-measurement-scope"
+ },
+ {
+  "discussion_id": "non-halophilic-protection-and-preference",
+  "prompt": "What sets the low salt optima of TAPY6 and SY-6?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "non halophilic",
+  "source_id": "METPO:1000624",
+  "source_file": "non_halophilic.yaml",
+  "attaches_to": [],
+  "rationale": "The species descriptions report where growth peaks. Neither identifies the cause of the peak. Proline release in Bacillus subtilis explains one route to osmotic protection. The use of ectoine by a halophile shows that a protective response can also occur in an organism adapted to high salt. Evidence for the responses in these particular isolates and their relation to growth at low salinity is still needed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/non_halophilic.html#non-halophilic-protection-and-preference"
+ },
+ {
+  "discussion_id": "oxygen-growth-and-survival",
+  "prompt": "Which observations separate survival after oxygen exposure from growth in its presence?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "oxygen preference",
+  "source_id": "METPO:1000601",
+  "source_file": "oxygen_preference.yaml",
+  "attaches_to": [
+   "causal_graphs#oxygen_preference_o2_availability_axis"
+  ],
+  "rationale": "Recovery after exposure can show that some cells survived. A change in population size during exposure answers a different question. The soil isolate illustrates a third distinction between tolerance and appreciable oxygen use.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/oxygen_preference.html#oxygen-growth-and-survival"
+ },
+ {
+  "discussion_id": "oxygen-formate-balance",
+  "prompt": "How much of the observed change in formate reflects production and how much reflects subsequent consumption?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "oxygen preference",
+  "source_id": "METPO:1000601",
+  "source_file": "oxygen_preference.yaml",
+  "attaches_to": [
+   "causal_graphs#oxygen_preference_pyruvate_partition"
+  ],
+  "rationale": "The gas and medium measurements cover a changing environment. Formate rose and then declined in the same culture. The carbon flux estimates and the enzyme assays came from separate experiments. Neither gives a time course of intracellular lyase activity in that culture.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/oxygen_preference.html#oxygen-formate-balance"
+ },
+ {
+  "discussion_id": "slight-halophily-optimum-and-zero",
+  "prompt": "How should a growth optimum that overlaps only part of the METPO interval be classified?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "slightly halophilic",
+  "source_id": "METPO:1000625",
+  "source_file": "slightly_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#slight_halophily_growth_interval_and_ions"
+  ],
+  "rationale": "GTA13 and JSM 070026 have reported optima within the interval. O15-7 has a wider optimum that extends below 0.3 M. The authors also report growth at zero added NaCl for both bacterial isolates. The parent class describes a salt requirement. These comparisons leave open how to apply that broader requirement when an organism grows at zero added NaCl.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/slightly_halophilic.html#slight-halophily-optimum-and-zero"
+ },
+ {
+  "discussion_id": "slight-halophily-electron-acceptor",
+  "prompt": "What links the shift in the NaCl optimum to the change in ectoine production?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "slightly halophilic",
+  "source_id": "METPO:1000625",
+  "source_file": "slightly_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#slight_halophile_low_salt_osmoadaptation"
+  ],
+  "rationale": "In Halomonas campisalis, the denitrifying condition had the higher salt optimum and the lower ectoine production. Solute concentrations also varied with growth rate and salinity. The comparison leaves the effect of ectoine on the position of the optimum unresolved. The three example strains lack that paired comparison in the checked abstracts.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/slightly_halophilic.html#slight-halophily-electron-acceptor"
+ },
+ {
+  "discussion_id": "stenohaline-growth-and-recovery",
+  "prompt": "How wide is the range in which YX04-3 grows, and which cells recover after a change in salinity?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "stenohaline",
+  "source_id": "METPO:1000626",
+  "source_file": "stenohaline.yaml",
+  "attaches_to": [],
+  "rationale": "Growth at 32 ppt and a nearly flat optical density curve at 13 ppt leave both endpoints unresolved. The authors attribute the contrast with HK05 in part to differences in mechanosensitive channels. They compare genomes from two clades and follow changes in gene expression in HK05. Those observations do not isolate a channel effect in YX04-3. Direct evidence connecting a particular channel to recovery in that strain would be needed for a causal edge.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/stenohaline.html#stenohaline-growth-and-recovery"
+ },
+ {
+  "discussion_id": "stenohaline-abundance-and-tolerance",
+  "prompt": "Which observations would connect a genome concentrated in one salinity class to the growth range of an isolate?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "stenohaline",
+  "source_id": "METPO:1000626",
+  "source_file": "stenohaline.yaml",
+  "attaches_to": [],
+  "rationale": "The estuary study classifies metagenome-assembled genomes by their mean relative abundance. The observed distribution can also reflect transport and the composition of the community. A comparison with a matched isolate would require an identity link and independent measurements of growth and survival across salinities. The named cultures here come from separate studies.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/stenohaline.html#stenohaline-abundance-and-tolerance"
+ },
+ {
+  "discussion_id": "xerophily-growth-limits",
+  "prompt": "How close is the observation at 0.66 to the growth limit of FRR 2347?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "xerophilic",
+  "source_id": "traitmech:000011",
+  "source_file": "xerophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#xerophilic_low_water_activity_growth"
+  ],
+  "rationale": "The indexed abstract gives a rate at 0.66 and cites 0.62 as a species observation. It does not attribute that lower value to FRR 2347 or report a lower point at which this strain stopped growing.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/xerophilic.html#xerophily-growth-limits"
+ },
+ {
+  "discussion_id": "xerophily-salt-and-water",
+  "prompt": "Which changes in the growing hyphae reflect water availability, and which reflect the specific effects of salt?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "xerophilic",
+  "source_id": "traitmech:000011",
+  "source_file": "xerophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#fungal_growth_and_solute_responses_at_low_water_activity"
+  ],
+  "rationale": "The two media differ in salt concentration as well as water activity. The observed changes in cell shape and glycerol content do not identify the process that sustains growth.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/xerophilic.html#xerophily-salt-and-water"
  },
  {
   "discussion_id": "abi2-family-boundary-gap",
@@ -3127,15 +3861,17 @@ window.searchData = [
  },
  {
   "discussion_id": "druantia-subtype-mechanism-gap",
-  "prompt": "Resolve Druantia subtype mechanisms separately from architecture-based possession classes.",
+  "prompt": "Which findings about individual Druantia types apply to the whole family?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Druantia system",
   "source_id": "traitmech:000234",
   "source_file": "druantia_system.yaml",
-  "attaches_to": [],
-  "rationale": "Doron et al. separated Type I DruABCDE, Type II DruMFGE, and Type III DruHE architectures and validated one Type I locus, while Wu et al. define a Type III mechanism in which DruH likely senses infection and DruE engages ssDNA-containing intermediates. Druantia III system now captures the DruE/DruH Type III branch from the pinned Druantia_III DefenseFinder row, but the parent record remains at the DruE-core family level until separate review resolves Type I and Type II partner functions, Type IV partner functions represented by the pinned Druantia_IV HMM rows, exact phage triggers, native host breadth, and Zorya-coupled versus standalone outputs across Druantia loci. Druantia type IV system (traitmech:000577) now captures the DruE/F/L architecture described by Payne et al. (DOI:10.1093/nar/gkab883), without the type-II DruM/G components. This resolves the architectural child, not type-IV experimental defense or partner chemistry. The family definition no longer requires universal helicase-nuclease DNA processing. Wu et al.'s family-wide conservation claim is a hypothesis in a type-III preprint. The overgeneralized parent graph is removed; the characterized III branch remains at traitmech:000560. New proposal v454 replaces the unminted v111 family row without changing the local family identifier or historical TSV. Type I architecture is now represented by traitmech:000578 Druantia type I system: DruB/C/D/E with optional DruA. Doron's optional DUF4338 component and the Ralstonia study's mapping of that domain to DruA qualify the earlier five-gene shorthand. The five-profile PADLOC rule and three-match DefenseFinder threshold are detection criteria, not identical biological definitions. This resolves the type-I architecture lead, not its partner functions or native-host mechanism. Type II architecture is now represented by traitmech:000579 Druantia type II system, defined by DruM/F/G/E possession using DOI:10.1093/nar/gkab883. Hou et al. version 2 (DOI:10.65215/LTSpreprints.2026.06.18.000273, 2026-07-08 preprint) adds Pf-5 DruE biochemistry and a limited heterologous assay, not full-system or native-host phage-defense validation. The architectural lead is resolved; accessory roles and the transition from DNA unwinding to phage restriction remain open.",
+  "attaches_to": [
+   "causal_graphs#druantia_family"
+  ],
+  "rationale": "The four records describe what an organism carries. They share a DruE-family component. Whether it has the same role in each type is an open question. The earlier family graph extended an interpretation of type III to the other types. The Wu et al. preprint presents that extension as a hypothesis.\n\nThe example on this record comes from a type I study. It cannot establish activity in every host or subtype. For type II, the second version of the Hou et al. preprint (DOI:10.65215/LTSpreprints.2026.06.18.000273) examines one component. That evidence leaves the contribution of its partners and the behavior of the complete system in its native host unresolved. The type III record discusses the evidence for that branch, including the open question of activity with and without Zorya. Payne et al. distinguish type IV by comparative analysis. The functional tests they report for other families cannot establish type IV activity.\n\nKeep the roles of the partners, the events that initiate each response and the range of native hosts open for each type. A database match alone answers none of these questions.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -3146,15 +3882,17 @@ window.searchData = [
  },
  {
   "discussion_id": "druantia-type-i-components-and-mechanism",
-  "prompt": "Resolve type-I partner functions and reconcile incomplete detector calls.",
+  "prompt": "Which findings apply across the reported forms of Druantia type I?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Druantia type I system",
   "source_id": "traitmech:000578",
   "source_file": "druantia_type_i_system.yaml",
-  "attaches_to": [],
-  "rationale": "DruB/C/D/E with optional DruA is a literature-based architecture class. The five-gene Ralstonia description and PADLOC rule do not override Doron's optional DUF4338 component. Conversely, DefenseFinder's three-match threshold does not establish a complete locus. Missing profiles, incomplete assemblies and engineered deletions do not by themselves establish natural component absence or a new subtype. Full locus context is required, and a genome may encode several Druantia subtypes. The specific functions of type-I partners, the phage trigger, native-host activity and defense breadth remain open. Do not transfer the DruH/type-III helicase-nuclease mechanism to type I, or infer biochemical activity from a DruE profile. No protein examples or causal graph are added without component-resolved functional evidence and accession anchors.",
+  "attaches_to": [
+   "causal_graphs#druantia_i"
+  ],
+  "rationale": "DruB/C/D/E with optional DruA is a literature-based architecture class. The five-gene Ralstonia description and PADLOC rule do not override Doron's optional DUF4338 component. Conversely, DefenseFinder's three-match threshold does not establish a complete locus. Missing profiles, incomplete assemblies and engineered deletions do not by themselves establish natural component absence or a new subtype. Full locus context is required, and a genome may encode several Druantia subtypes. The specific functions of type-I partners, the phage trigger, native-host activity and defense breadth remain open. Do not transfer the DruH/type-III helicase-nuclease mechanism to type I, or infer biochemical activity from a DruE profile.\n\nThe graph explains the scope of the name. The table and figure describe a particular form, while the authors qualify its distribution in the text. The example identifies the source of the locus. Assigning a molecular mechanism still requires direct evidence for the roles of individual components and verified protein identifiers.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -3163,15 +3901,17 @@ window.searchData = [
  },
  {
   "discussion_id": "druantia-type-ii-full-system-defense-gap",
-  "prompt": "Resolve full-system defense and accessory functions beyond isolated DruE assays.",
+  "prompt": "What evidence connects the complete type II locus to defense in its source organism?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Druantia type II system",
   "source_id": "traitmech:000579",
   "source_file": "druantia_type_ii_system.yaml",
-  "attaches_to": [],
-  "rationale": "DruM/F/G/E possession is an architecture class, not an assay result or a universal helicase mechanism. Hou et al. version 2 provides real DruE biochemistry; the remaining gap is not absence of protein evidence. RCSB entry 9WAE entity 1 maps Pf-5 PFL_3016 to UniProtKB:Q4KCB1, a live unreviewed entry checked 2026-10-03. No full-system causal graph is asserted because native-host phage restriction, accessory regulation and the unwinding-to-restriction transition are unresolved. The measured isolated-protein results remain in the evidence notes. Do not transfer type-III nuclease chemistry to type II or turn mitomycin-C growth effects into an infection trigger. A missing profile or incomplete assembly cannot establish component absence; inspect complete locus context. Organism-level subtype possession classes are not disjoint because a genome may encode several loci.",
+  "attaches_to": [
+   "causal_graphs#druantia_ii"
+  ],
+  "rationale": "Doron and colleagues list type II directly in Table 1. Payne and colleagues use it as the point of comparison for a different variant. These passages establish the classification. The full system remains an open question.\n\nDruM/F/G/E possession is an architecture class, not an assay result or a universal helicase mechanism. Hou et al. version 2 provides real DruE biochemistry; the remaining gap is not absence of protein evidence. RCSB entry 9WAE entity 1 maps Pf-5 PFL_3016 to UniProtKB:Q4KCB1, a live unreviewed entry checked 2026-10-03. No full-system causal graph is asserted because native-host phage restriction, accessory regulation and the unwinding-to-restriction transition are unresolved. The measured isolated-protein results remain in the evidence notes. Do not transfer type-III nuclease chemistry to type II or turn mitomycin-C growth effects into an infection trigger. A missing profile or incomplete assembly cannot establish component absence; inspect complete locus context. Organism-level subtype possession classes are not disjoint because a genome may encode several loci.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -3180,15 +3920,17 @@ window.searchData = [
  },
  {
   "discussion_id": "druantia-type-iv-functional-and-architecture-gap",
-  "prompt": "Resolve type-IV defense activity, DruL function and complete locus boundaries.",
+  "prompt": "Which organism carries the complete type IV locus, and what evidence connects it to defense?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Druantia type IV system",
   "source_id": "traitmech:000577",
   "source_file": "druantia_type_iv_system.yaml",
-  "attaches_to": [],
-  "rationale": "The sources support a recurring organism-level DruE/F/L locus architecture distinct from type-II DruM/F/G/E, not a measured resistance phenotype. A complete accession-resolved natural locus, independently resolved taxon and type-IV-specific functional assays remain to be curated before adding a canonical example or causal mechanism graph. DruE helicase/nuclease activity established for type III is not generalized to type IV. DruL and optional DruK roles remain unresolved by this evidence bundle. Neither executable detector forbids DruM/G; mixed or incomplete calls require biological locus review, not automatic conversion to this absence-qualified class. No individual protein, HMM hit, source key, unverified xref or mutually disjoint organism-level possession is asserted.",
+  "attaches_to": [
+   "causal_graphs#druantia_iv"
+  ],
+  "rationale": "The sources support a recurring organism-level DruE/F/L locus architecture distinct from type-II DruM/F/G/E, not a measured resistance phenotype. A complete accession-resolved natural locus, independently resolved taxon and type-IV-specific functional assays remain to be curated before adding a canonical example or causal mechanism graph. DruE helicase/nuclease activity established for type III is not generalized to type IV. DruL and optional DruK roles remain unresolved by this evidence bundle. Neither executable detector forbids DruM/G; mixed or incomplete calls require biological locus review, not automatic conversion to this absence-qualified class. No individual protein, HMM hit, source key, unverified xref or mutually disjoint organism-level possession is asserted.\n\nThe family example concerns type I. The comparison with type II supplies no taxon for type IV, and the two catalog entries describe how the systems are classified. A verified example and evidence of activity remain separate questions.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -5305,15 +6047,17 @@ window.searchData = [
  },
  {
   "discussion_id": "hachiman-type-i-absence-and-subtype-scope",
-  "prompt": "Resolve type-I subtype mechanisms without equating missing hits with component absence.",
+  "prompt": "Which observations apply across Hachiman type I, and which are specific to a subtype or strain?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Hachiman type I system",
   "source_id": "traitmech:000575",
   "source_file": "hachiman_type_i_system.yaml",
-  "attaches_to": [],
-  "rationale": "Type I denotes the literature-defined HamAB architecture without HamC, not an isolated HamA/HamB hit, an incomplete assembly, a purified-complex omission or automatic reclassification of a type-II HamC knockout. A genome may possess both type-I and type-II loci, so these possession traits are not disjoint. Cui et al. separate four HamA-domain subtypes within type I; experimental support for I-A/I-B does not validate every predicted subtype or establish one universal nuclease domain, DNA substrate, trigger or antiviral spectrum. Subtype classes remain discovery leads requiring separate source review. The broader Hachiman record already retains source-qualified I-A/I-B mechanism evidence; no duplicate or universal causal graph is added here. Native-locus activity and broader accession-resolved functional generalization remain open.",
+  "attaches_to": [
+   "causal_graphs#hachiman_i"
+  ],
+  "rationale": "Type I denotes the literature-defined HamAB architecture without HamC, not an isolated HamA/HamB hit, an incomplete assembly, a purified-complex omission or automatic reclassification of a type-II HamC knockout. A genome may possess both type-I and type-II loci, so these possession traits are not disjoint. Cui et al. separate four HamA-domain subtypes within type I; experimental support for I-A/I-B does not validate every predicted subtype or establish one universal nuclease domain, DNA substrate, trigger or antiviral spectrum. Subtype classes remain discovery leads requiring separate source review.\n\nThe family record summarizes findings for I-A and I-B. The example here concerns I-B in MG1655. The family example cites other strains of the same species. The shared species name gives no reason to transfer those observations to MG1655. Activity in the original strain and the extent to which results apply across subtypes remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -5322,15 +6066,17 @@ window.searchData = [
  },
  {
   "discussion_id": "hachiman-type-ii-component-and-mechanism-scope",
-  "prompt": "Resolve HamC function and type-II mechanisms beyond heterologous defense assays.",
+  "prompt": "Which findings apply specifically to Hachiman type II?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Hachiman type II system",
   "source_id": "traitmech:000574",
   "source_file": "hachiman_type_ii_system.yaml",
-  "attaches_to": [],
-  "rationale": "Type II denotes the HamABC locus architecture, not a HamC hit alone, a source database row or a fixed phage-protection phenotype. Type-I DNA-damage sensing and DNA-cleavage mechanisms are not generalized to this class; HamC's biochemical role and necessity remain unresolved by these sources. No causal mechanism graph or unverified protein accession is asserted. Native-host assays and accession-resolved functional evidence remain desirable. DefenseFinder and PADLOC have different component-count rules; inspect complete locus context before converting calls into trait assertions. Component absence cannot be inferred from a failed hit or incomplete assembly. Type I remains a separate discovery lead, and coexisting loci would not make organism-level type-I and type-II possession traits disjoint. The type-I lead is now represented by traitmech:000575 Hachiman type I system for the literature-defined HamC-lacking HamAB architecture. This does not imply organism-level disjointness, turn missing detector hits into absence evidence, or transfer type-I chemistry to type II. HamC function and type-II mechanisms remain unresolved.",
+  "attaches_to": [
+   "causal_graphs#hachiman_ii"
+  ],
+  "rationale": "Type I already has its own record, traitmech:000575. Payne and colleagues named the two types together. Cui and colleagues use the same classification. Their account of the names does not add a second experiment on type II.\n\nThe type II definition concerns a complete locus. An isolated match cannot establish the class. Differences between database rules, an incomplete assembly or a missing match can leave the assignment uncertain. A genome could contain separate loci of both types.\n\nThe source organism in the example and the host used in the reported assay are different. The assay leaves activity in the source organism unresolved. The type I studies cited on the family record cannot establish the mechanism of type II. The role of HamC and whether it is necessary remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -5566,7 +6312,7 @@ window.searchData = [
  },
  {
   "discussion_id": "heterokaryosis-mechanism-and-readouts",
-  "prompt": "Resolve molecular mechanisms and nuclear identity with independent readouts.",
+  "prompt": "Distinguish the initial fusion event from long-term retention of both nuclear genotypes.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -5574,7 +6320,7 @@ window.searchData = [
   "source_id": "traitmech:000608",
   "source_file": "heterokaryosis.yaml",
   "attaches_to": [],
-  "rationale": "Complete unread figures and supplements before extending quantitative or causal claims. Fluorescent protein localization, DNA genotype and RNA expression are different readouts; label exchange must not be interpreted as nuclear fusion. Negative allele detection does not by itself prove biological absence. Resolve native protein identities and experimentally supported edges before adding a mechanistic graph; do not use NONMECHANISTIC to bypass missing grounding. Keep the 2014 natural P581 example separate from reconstituted 2022 cultures and engineered 2018 imaging strains. Verify current taxonomic placement and strain provenance before adding further taxa.",
+  "rationale": "SO supports vegetative fusion in the tested N. crassa backgrounds. A mutant may still contribute nuclei when the other partner is wild type. The causal link between network connectivity and local mixing warrants comparisons with the same marker backgrounds. The marker controls in Figure S7 and the small discrepancies between the text, Figure 2a annotations and its worksheet limit quantitative interpretation. Distinguish histone exchange from genotype, expression from DNA proportions and fertility from the mere presence of different nuclei. The natural origin of P581 remains a separate question.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -5884,7 +6630,9 @@ window.searchData = [
   "source_name": "Lamassu-HNH system",
   "source_id": "traitmech:000568",
   "source_file": "lamassu_hnh_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#lamassu_hnh_class"
+  ],
   "rationale": "The paper identifies HNH as a short-Lamassu effector type, and all 281 HNH calls in Dataset S1 contain short LmuB. The pinned executable XML nevertheless permits long LmuB, so the detector name is not an exact biological equivalence. At the same commit, the legacy DefenseFinder_rules.tsv and Liste_hmm_system.md lack an HNH-system entry even though the executable XML and HNH profile exist. Summary-table absence is not model absence. HNH-specific experimental antiviral validation, exact substrates, activation order, and accession-level protein anchors remain unresolved. Cap4 and Lipase experiments do not establish HNH chemistry or its phage spectrum. No protein-resolved causal graph or functional equivalence to standalone HNH proteins is asserted. The direct parent is now traitmech:000570 short Lamassu system, matching the short-form LmuB restriction already present in this record's definition. This hierarchy refinement does not narrow the executable detector, resolve the functional gaps, or reinterpret computational calls as measured antiviral phenotypes. A second direct parent, traitmech:000572 Lamassu type II system, now captures the LmuC component already required by this definition. The short-family parent is retained because component presence and LmuB-length family are separate axes. Neither hierarchy relation experimentally validates HNH antiviral activity or narrows the detector's broader scope.",
   "num_experiments": 0,
   "num_evidence": 0,
@@ -5901,7 +6649,9 @@ window.searchData = [
   "source_name": "Lamassu Hydrolase-Protease system",
   "source_id": "traitmech:000567",
   "source_file": "lamassu_hydrolase_protease_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#lamassu_pair_class"
+  ],
   "rationale": "The pinned XML uses four mandatory components and newer Lamassu__ profile names, but its companion TSV uses three mandatory legacy profiles and accessory LmuC. The inventory's Hydrolase_protease LmuB and hydrolase_protease LmuC rows also differ from both representations. Model-summary reconciliation is required before using that TSV for genotype calls. The definition follows the biological paired architecture and executable model, not the table's thresholds. Exact substrates, activation order, native-host activity, and accession-level protein examples remain unresolved. No causal mechanism graph is asserted without those molecular anchors. The single-effector table-defined siblings are not asserted to be parents or equivalents of this paired system. The direct parent is now traitmech:000572 Lamassu type II system because the biological definition already includes LmuC. The paired effector architecture illustrates why type II is not restricted to exactly three genes. This refinement does not resolve the legacy detector-summary drift or assign the whole trait to one LmuB-length family.",
   "num_experiments": 0,
   "num_evidence": 0,
@@ -6065,7 +6815,9 @@ window.searchData = [
   "source_name": "Lamassu-SMEK system",
   "source_id": "traitmech:000569",
   "source_file": "lamassu_smek_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#lamassu_smek_class"
+  ],
   "rationale": "The paper describes SMEK as short-Lamassu-specific, while Dataset S1 has 124 short-profile calls and one long-profile call with two distinct LmuB hits. The pinned model accepts both lengths. Reconcile that exceptional call with phylogeny and locus context before claiming a biological long-LmuB subtype or short-only distribution. The definition therefore captures architecture without a length restriction. The pinned legacy summary TSV and HMM inventory lack SMEK entries although the executable model and SMEK profile exist. This whole-system trait is not equivalent to DS-27 (traitmech:000451), whose existing definition denotes a single-gene transcriptional unit with the working label SMEK. No DS-27 assay phenotype or exact synonym is transferred. SMEK-specific Lamassu antiviral validation, substrates, activation order, domain-name expansion and accession-level protein mechanisms remain unresolved. Cap4 and Lipase experiments do not establish SMEK chemistry. No causal graph is asserted from these computational architecture calls alone. The direct parent is now traitmech:000572 Lamassu type II system because this definition already includes LmuC. This component-based refinement neither resolves the long-profile exception nor restricts the trait to short Lamassu, and does not confer experimental validation on the computational calls.",
   "num_experiments": 0,
   "num_evidence": 0,
@@ -6099,7 +6851,9 @@ window.searchData = [
   "source_name": "Lamassu type I system",
   "source_id": "traitmech:000573",
   "source_file": "lamassu_type_i_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#lamassu_type_i_class"
+  ],
   "rationale": "Type I denotes the literature-supported LmuA/LmuB architecture without LmuC, not an isolated LmuB hit, a failed LmuC detector call, an incomplete assembly or a knockout of a type-II locus. Component absence must be established in the biological locus; absence from a purified complex alone is insufficient. The reported clade S is in the short family, but the component definition is not equated with that whole family or a protein length bin. Keep the broad Lamassu parent until wider phylogenetic scope is established; no existing detector-defined effector subtype is reparented from an optional LmuC rule. Type-II loci can coexist in the same genome, so these organism-level possession traits are not asserted disjoint. Source-specific nuclease activity is not generalized to all type-I effectors. A family-wide mechanism, native-host activity and the paper's B. cellulasensis nomenclature relative to current NCBI naming remain unresolved. No causal mechanism graph is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
@@ -6116,7 +6870,9 @@ window.searchData = [
   "source_name": "Lamassu type II system",
   "source_id": "traitmech:000572",
   "source_file": "lamassu_type_ii_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#lamassu_type_ii_class"
+  ],
   "rationale": "Type II classifies LmuC-containing Lamassu architecture, not an isolated LmuC hit, a fixed three-gene count, a long-LmuB clade, or a universal LmuC-dependence phenotype. The effector module can include more than one gene. Existing HNH, SMEK and Hydrolase-Protease definitions require LmuC and therefore fall below this class; HNH also retains its short-family parent. This is a definition-based hierarchy inference, not new experimental validation of those children. Legacy detector-defined effector records and the complete long/short families are not reparented merely from model labels or optional LmuC calls. The V. cholerae nuclease mechanism does not establish chemistry for every effector module. Native-host activity, protein accessions and broader mechanistic generalization remain unresolved; no causal mechanism graph is asserted. Type I remains a separate discovery lead. That discovery lead is now represented by traitmech:000573 Lamassu type I system for LmuA/LmuB loci without LmuC. The two component architectures do not establish disjoint organism-level possession classes: one genome could encode both. LmuC absence is not inferred from a missing model hit or a type-II knockout. This record's definition, child classification and unresolved mechanism questions are unchanged.",
   "num_experiments": 0,
   "num_evidence": 0,
@@ -6179,7 +6935,9 @@ window.searchData = [
   "source_name": "long Lamassu system",
   "source_id": "traitmech:000571",
   "source_file": "long_lamassu_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#long_lamassu_family"
+  ],
   "rationale": "Long denotes a phylogenetic and structural family, not an isolated protein, a fixed amino-acid threshold, an effector name, or the component-number type II category. A raw long-profile hit alone does not settle membership of an ambiguous locus. The published detection sheet uses gene_name for actual hits and hit_gene_ref for potentially exchangeable model slots; these fields must not be conflated. Hydrolase-Protease spans both length families; the legacy FMO record's detector-defined scope and SMEK's long-profile exception need separate reconciliation before reparenting. No universal effector chemistry, LmuC requirement, zinc-hook count, or stoichiometry is imposed. The experimentally resolved short Vc-Cap4 activation mechanism is not transferred to this family. Native-host activity, accession-level protein anchors and family-wide activation remain open, so no causal mechanism graph is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
@@ -8333,7 +9091,9 @@ window.searchData = [
   "source_name": "short Lamassu system",
   "source_id": "traitmech:000570",
   "source_file": "short_lamassu_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#short_lamassu_family"
+  ],
   "rationale": "Short denotes the phylogenetic and structural LmuB family, not an arbitrary amino-acid cutoff or an isolated short protein. LmuC-loss clade S and effector-domain-loss clade O preclude requiring one universal three-component effector architecture. Type I/II component classifications and effector names are not exact synonyms for this family. HNH's explicitly short-form definition supports its new parent; SMEK's unresolved long-profile call prevents the same inference. Other table-defined subtypes require their own scope review before reparenting. The Vc-Cap4 mechanism already described on the Lamassu parent is not assumed universal across short-family effectors, so no duplicate or universal mechanism graph is asserted here. A registry Hypothetical label must not be equated with clade O's effector-domain loss without explicit evidence. The LmuC-loss architecture is now represented separately by traitmech:000573 Lamassu type I system. The paper identifies clade S as type I; clade O's effector-domain loss remains a distinct question. The new component class is not treated as a synonym for this whole length family, and its broader phylogenetic distribution is left open rather than inferred from one clade. Existing hierarchy and mechanism scope are unchanged.",
   "num_experiments": 0,
   "num_evidence": 0,
@@ -9430,15 +10190,17 @@ window.searchData = [
  },
  {
   "discussion_id": "zorya-type-iii-component-and-mechanism-scope",
-  "prompt": "Resolve type-III component roles without transferring type-I/II mechanisms.",
+  "prompt": "Which observations apply specifically to Zorya III?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Zorya type III system",
   "source_id": "traitmech:000576",
   "source_file": "zorya_type_iii_system.yaml",
-  "attaches_to": [],
-  "rationale": "The accepted architecture follows Payne Figure 2C and Discussion plus Mariano Figure 1 and Introduction, not Payne's conflicting Results wording or a detector key alone. ZorF/ZorG regulation of ZorAB is a proposal; no direct component-resolved mechanism is asserted here. Neither type-I phage-DNA degradation nor type-II ZorE nickase activity is assigned to type III. The ion substrate, activation trigger, native-host activity, individual component dependence and antiviral breadth remain open. The four-component definition is not weakened to match DefenseFinder's three-match threshold, and a missing hit or incomplete assembly is not proof of biological component absence. Multiple subtype loci may coexist in a genome; no organism-level disjointness is asserted. No mechanistic graph or protein examples are added without accession-resolved functional evidence.",
+  "attaches_to": [
+   "causal_graphs#zorya_iii"
+  ],
+  "rationale": "Payne and colleagues use \u201cZorya type III\u201d and Mariano and colleagues use \u201cZorya III\u201d for the same class. The earlier review of Payne found a conflict within the paper. The Results paragraph says zorBC. The Discussion and Figure 2C agree with the later description in the Introduction and Figure 1 of Mariano. The definition follows those concordant passages.\n\nThe label describes a locus. Separate loci can give one organism more than one possession trait. A partial database match cannot establish the complete class. A missing match in an incomplete assembly cannot establish absence.\n\nThe example identifies the strain of origin. The reported assay used a different host. Mariano cites Payne for the classification and studies types I and II. Those experiments leave the roles of the type III components, their proposed regulation, the trigger, ion specificity, activity in the source strain and breadth of protection unresolved. A functional account needs evidence specific to type III and verified protein identities.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -9449,7 +10211,7 @@ window.searchData = [
   "discussion_id": "acetoclastic-methanogenesis-xref-gap",
   "prompt": "Resolve an exact external ontology xref for acetate-splitting methanogenesis before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Other discussion",
   "source_name": "acetoclastic methanogenesis",
   "source_id": "traitmech:000191",
@@ -9464,7 +10226,7 @@ window.searchData = [
  },
  {
   "discussion_id": "acetoclastic-methanogenesis-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for acetate activation (AckA-Pta or Acs), acetyl-CoA decarbonylase/synthase (CdhCDE), and methyl-CoM reductase (McrABG) plus a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the supported Methanosarcina activation/ACDS branch through methyl-carrier transfer, Mtr/Mcr and energy conservation, and separately assess Methanothrix Acs routes.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -9472,9 +10234,9 @@ window.searchData = [
   "source_id": "traitmech:000191",
   "source_file": "acetoclastic_methanogenesis.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#methanosarcina_acetate_activation_acds"
   ],
-  "rationale": "The current record carries two broad overview snippets (DOI:10.1007/s00253-023-12700-3, DOI:10.3389/fmicb.2017.01198) stating that acetoclastic methanogens split acetate to CH4 and CO2, without enzymatic step quotes or a cited canonical example.",
+  "rationale": "Primary biochemical and genetic studies now support Ack/Pta chemistry, ACDS carbonyl cleavage, C2A locus-matched protein examples and a derivative-qualified canonical example. The graph does not certify a complete net acetate-to-methane reaction sequence, terminal Mcr chemistry, native electron-transfer stoichiometry or universal genus-wide activation rules.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -9482,6 +10244,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/acetoclastic_methanogenesis.html#acetoclastic-methanogenesis-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "acetogenesis-primary-chemistry-and-physiology-boundaries",
+  "prompt": "Extend the summarized bacterial branches with organism-matched primary evidence for cofactor coupling, carrier-state identities and energetic variants.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Acetogenesis",
+  "source_id": "METPO:1000845",
+  "source_file": "acetogenesis.yaml",
+  "attaches_to": [
+   "causal_graphs#acetogenesis_wood_ljungdahl"
+  ],
+  "rationale": "The selected primary evidence separates forward ACS product formation from recombinant exchange assays. The review supports the pathway context but its tentative energy-coupling and gene assignments are not converted into established mechanism. Whole carrier structures, exact historical sequences, uninspected figure pixels and complete product/energy balances remain unresolved. The preserved definition has broader scope than this representative bacterial graph. The A. woodii Rnf physiology is a separate strain-specific evidence layer, not a universal acetogen architecture.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/acetogenesis.html#acetogenesis-primary-chemistry-and-physiology-boundaries"
  },
  {
   "discussion_id": "acetone-butanol-ethanol-fermentation-xref-gap",
@@ -9543,6 +10324,44 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/acetone_butanol_ethanol_fermentation.html#acetone-butanol-ethanol-fermentation-protein-example-gap"
  },
  {
+  "discussion_id": "abe-enzyme-flux-and-culture-access-boundaries",
+  "prompt": "Resolve strain-matched CoA-transferase and alcohol-production chemistry, regulation and complete ABE flux beyond the bounded Adc reaction.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "acetone-butanol-ethanol fermentation",
+  "source_id": "traitmech:000180",
+  "source_file": "acetone_butanol_ethanol_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#acetone_butanol_ethanol_fermentation_pathway_sketch"
+  ],
+  "rationale": "The inspected Adc experiments establish local decarboxylation and partial sequence correspondence. The culture branch uses authoritative abstract quotations with separately read web context; full-text and figure downloads remain limited. Complete pathway flux, genetic necessity and regulation require additional directly assessed primary evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/acetone_butanol_ethanol_fermentation.html#abe-enzyme-flux-and-culture-access-boundaries"
+ },
+ {
+  "discussion_id": "aerobic-oxidase-construct-and-energy-boundaries",
+  "prompt": "Resolve additional organism-matched terminal oxidases, exact constructs and direct cellular energy yields.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Aerobic respiration",
+  "source_id": "METPO:1000801",
+  "source_file": "aerobic_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#aerobic_respiration_terminal_oxidase"
+  ],
+  "rationale": "The supported bo3 core does not exhaust aerobic respiratory mechanisms. A bacterial cytochrome-c-oxidase complex requires an appropriate protein-class identity and verified source/stock correspondence; the checked thirteen-subunit GO term and P08306 abstract pairing do not resolve this. Exact bo3 subunit references, historical tagged-construct alignments, measured proton/ATP ratios and intact-cell ATP flux remain separate questions. Source-specific unread figure pixels, supplements and raw data remain explicitly bounded.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/aerobic_respiration.html#aerobic-oxidase-construct-and-energy-boundaries"
+ },
+ {
   "discussion_id": "anaerobic-ammonium-oxidation-xref-gap",
   "prompt": "Resolve an exact external ontology class for anaerobic ammonium oxidation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -9561,7 +10380,7 @@ window.searchData = [
  },
  {
   "discussion_id": "anaerobic-ammonium-oxidation-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for nitrite reduction to nitric oxide (NirS), hydrazine synthase (HzsABC), and hydrazine dehydrogenase (Hdh) plus a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Resolve the upstream nitrite-reducing carrier, native electron-transfer and energy-coupling machinery, experimental stock identity and lineage-specific alternatives.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -9569,9 +10388,9 @@ window.searchData = [
   "source_id": "traitmech:000188",
   "source_file": "anaerobic_ammonium_oxidation.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#anammox_kuenenia_hydrazine_pathway"
   ],
-  "rationale": "The current record carries overall stoichiometry and substrate-affinity snippets (DOI:10.1038/22749, DOI:10.1128/AEM.65.7.3248-3250.1999, DOI:10.1038/nature10453) without intermediate hydrazine-pathway enzyme quotes or a cited canonical example.",
+  "rationale": "The bounded Kuenenia hydrazine pathway now has source-backed protein-family, activity and chemical nodes plus a species-matched enrichment example. NirS expression is not a necessity test. Exact stock identity, missing original figures/supplementary material, physiological donor/acceptor partners and proposed intracomplex chemistry remain unresolved; do not promote these to established edges.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -9581,16 +10400,96 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/anaerobic_ammonium_oxidation.html#anaerobic-ammonium-oxidation-causal-graph-source-gap"
  },
  {
+  "discussion_id": "aom-native-catalysis-oxygen-source-and-lineage-boundaries",
+  "prompt": "Resolve native ANME catalysis, nitrite-derived oxygen formation and lineage-specific electron transfer.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "anaerobic oxidation of methane",
+  "source_id": "traitmech:000033",
+  "source_file": "anaerobic_oxidation_of_methane.yaml",
+  "attaches_to": [
+   "causal_graphs#aom_anme_sulfate_consortium"
+  ],
+  "rationale": "The graph separates archaeal reverse-methanogenesis and bacterial intra-aerobic routes. Scheller2010 measures purified methanogen MCR isotope exchange; Muller2025 structures do not demonstrate reactivated ANME turnover. The active McrA reference is an annotation-level example, not any experimental stock. Haroon2013 supplementary community mass balances do not isolate every organismal flux; main full Methods and separate Excel tables remain unassessed. Ettwig2010 leaves the NO-dismutating enzyme unidentified and does not reconstitute the complete methane-to-methanol pathway. Its negative nitrate/N2O tests apply to Ooij under the tested conditions, not all Methylomirabilis. Native electron transfer, measured energy coupling, alternative acceptors and other lineages require separate evidence. The comparative-genomic DIET sufficiency claim is removed; conserved proteins and co-aggregation alone do not establish it. Inherited definition-context references and the canonical example are retained without a new full assessment.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/anaerobic_oxidation_of_methane.html#aom-native-catalysis-oxygen-source-and-lineage-boundaries"
+ },
+ {
+  "discussion_id": "anaerobic-respiration-acceptor-and-energy-boundaries",
+  "prompt": "Resolve additional acceptor branches, native electron donors, exact stock identities and organism-specific energy coupling.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Anaerobic respiration",
+  "source_id": "METPO:1000802",
+  "source_file": "anaerobic_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#anaerobic_respiration_denitrification"
+  ],
+  "rationale": "The selected Paracoccus NO/N2O preparations support representative non-oxygen respiratory mechanisms. They do not establish a universal denitrification pathway, oxygen regulation, ATP yield or every alternative acceptor route. Earlier broad nitrate/reductase-umbrella and community-regulatory assertions are replaced by bounded experiments; removal does not establish biological absence. Preserved definition, xref, canonical examples and older overview evidence are historical context rather than newly authenticated claims.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/anaerobic_respiration.html#anaerobic-respiration-acceptor-and-energy-boundaries"
+ },
+ {
+  "discussion_id": "anoxygenic-source-localization-and-fd-identities",
+  "prompt": "Resolve the source conflicts in Type II hole localization and Type I ferredoxin fraction identities.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "anoxygenic photosynthesis",
+  "source_id": "traitmech:000035",
+  "source_file": "anoxygenic_photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#anoxygenic_type_ii_charge_separation",
+   "causal_graphs#anoxygenic_type_i_ferredoxin"
+  ],
+  "rationale": "Pawlowicz 2008 names PL in its abstract/discussion but PM in Conclusions. The Seo 2001 author-manuscript Summary reverses FdA/B gene labels relative to Results and official repository metadata; FdC/D share an N-terminal sequence but their relationship is unresolved. These exact identities are excluded from the graph pending independent resolution.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/anoxygenic_photosynthesis.html#anoxygenic-source-localization-and-fd-identities"
+ },
+ {
+  "discussion_id": "anoxygenic-native-energy-and-donor-modules",
+  "prompt": "Extend the representative reaction-center branches with directly supported native donor oxidation and energy-conservation modules.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "anoxygenic photosynthesis",
+  "source_id": "traitmech:000035",
+  "source_file": "anoxygenic_photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#anoxygenic_type_ii_charge_separation",
+   "causal_graphs#anoxygenic_type_i_ferredoxin"
+  ],
+  "rationale": "The selected primary experiments resolve early Type II charge separation, mutant/suppressor physiology and Type I coupled ferredoxin transfer. They do not establish complete native cyclic flow, proton/ATP yields, native Type I FNR identity, donor-specific oxidation routes, sulfur product speciation or carbon/energy budgets across all anoxygenic lineages.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/anoxygenic_photosynthesis.html#anoxygenic-native-energy-and-donor-modules"
+ },
+ {
   "discussion_id": "aromatic-compound-degradation-causal-graph-source-gap",
-  "prompt": "Add multi-step ring-cleavage pathway evidence (e.g. catechol or protocatechuate dioxygenase enzymes, substrates, and products) and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the supported PcaG/PcaH activity and nutritional-catabolism route with directly verified product chemistry, downstream assimilation and other aromatic pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "aromatic compound degradation",
   "source_id": "traitmech:000130",
   "source_file": "aromatic_compound_degradation.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single broad FAPROTAX review snippet (DOI:10.3390/ijerph6010278) naming bacterial degradation pathways of aromatic compounds without specific enzyme or intermediate claims; constructing a multi-edge causal graph from that single 60-character phrase would require clause-splitting or unsupported edges.",
+  "attaches_to": [
+   "causal_graphs#aromatic_compound_degradation_pcagh"
+  ],
+  "rationale": "Primary genetic perturbation and suppression, native extract enzyme activity and aromatic-substrate growth support one representative protocatechuate route. Complete ring-cleavage product identification, downstream enzymes, transport/regulation and carbon fate require further primary sources. The selected genetic article does not provide purified kinetics for every mutant, and modeled structural consequences are not direct measurements. The current alpha reference differs from deposited AAC37154.1 at linear position 64; historical structural residue numbering and exact assay stocks remain separate. Current family descriptions contain an erroneous protocatechuate chemical gloss and inconsistent electronic alpha iron-binding annotation; these are not imported as chemical or cofactor claims. Historical broad-review excerpts below remain unchanged and are not freshly full-text verified.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -9601,15 +10500,17 @@ window.searchData = [
  },
  {
   "discussion_id": "aromatic-hydrocarbon-degradation-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for aromatic-ring hydroxylation and cleavage enzymes (e.g. benzene/biphenyl dioxygenase) and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the supported toluene-dioxygenase entry route with directly verified downstream ring-cleavage and assimilation steps.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "aromatic hydrocarbon degradation",
   "source_id": "traitmech:000129",
   "source_file": "aromatic_hydrocarbon_degradation.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single substrate-list snippet (DOI:10.1007/BF00058836) enumerating benzene, arenes, biphenyl, and fused aromatic hydrocarbons without catalytic or pathway-step assertions.",
+  "attaches_to": [
+   "causal_graphs#aromatic_hydrocarbon_degradation_tod"
+  ],
+  "rationale": "Primary extract complementation, purified-subunit reconstitution and parental toluene-supported growth now support one representative aromatic-hydrocarbon mechanism. The selected studies do not resolve every downstream enzyme, complete carbon/energy balance or mechanisms for other aromatic hydrocarbons. The pathway diagram in Tecon and Or is adapted from earlier work, and acetate cross-feeding is a candidate rather than an identified exchanged metabolite. Native beta-subunit cofactor annotations conflict with the purified-protein report; retain the experimental distinction and do not infer a beta Rieske center or substrate-specificity mechanism. Complete historical construct sequences and the inaccessible original PDFs of the older biochemical papers remain unverified. Existing broad-review excerpts below remain historical and are not relabeled freshly verified.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -9657,6 +10558,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/arsenate_respiration.html#arsenate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "arsenate-respiration-arr-scope-limits",
+  "prompt": "Extend the ANA-3 ArrAB branch only after checking primary evidence for physiological electron-transfer partners and energy coupling.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "arsenate respiration",
+  "source_id": "traitmech:000195",
+  "source_file": "arsenate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#arsenate_respiration_arr_pathway_sketch"
+  ],
+  "rationale": "The applied graph distinguishes assembled ArrAB activity, aqueous arsenic pools and an experimentally rescued respiratory phenotype. Actual 2008 Figure 6 has low positive individual-subunit signals despite stronger no-activity wording in the main text. The 2018 study revises earlier kinetic conditions and phosphate effects; its detailed SI Methods and actual figures were not inspected. Specific native electron-transfer contacts, ATP yield, transport mechanism, every organismal variant and environmental-rate extrapolations remain outside the graph. The 2003 phenotype abstract/Discussion contain generation-time and cell-density wording discrepancies; no disputed quantitative value is encoded.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/arsenate_respiration.html#arsenate-respiration-arr-scope-limits"
+ },
+ {
   "discussion_id": "arsenite-oxidation-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level arsenite oxidation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -9677,13 +10597,13 @@ window.searchData = [
   "discussion_id": "arsenite-oxidation-causal-graph-source-gap",
   "prompt": "Add primary literature evidence for periplasmic arsenite oxidase (AioAB or ArxAB), electron transfer to c-type cytochrome/azurin, and a strain-matched canonical example before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "arsenite oxidation",
   "source_id": "traitmech:000189",
   "source_file": "arsenite_oxidation.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#arsenite_oxidation_aio_cytochrome"
   ],
   "rationale": "The current record carries general detoxification/energy and strain-isolation snippets (DOI:10.3389/fmicb.2020.569282, DOI:10.1128/AEM.66.1.92-97.2000, DOI:10.1186/s12866-024-03676-9) without enzyme-level catalytic quotes or a cited canonical example.",
   "num_experiments": 0,
@@ -9693,6 +10613,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/arsenite_oxidation.html#arsenite-oxidation-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "arsenite-oxidation-aio-scope-limits",
+  "prompt": "Extend the aerobic AioAB mechanism only after checking primary evidence for alternative acceptors, downstream energy coupling or anaerobic Arx oxidation.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "arsenite oxidation",
+  "source_id": "traitmech:000189",
+  "source_file": "arsenite_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#arsenite_oxidation_aio_cytochrome"
+  ],
+  "rationale": "The represented branch is supported by purified-component kinetics, experimental structure and NT-26 phenotype text. The older publisher extracts are bounded; complete original downloads and actual older figures were unavailable. The 2004 aroA single-crossover mutant used a rifampin-resistant background; complementation and polarity controls were not established in the inspected text. The 2004 reported AroA length/N-terminal sequence differ from the current reference and the 2023 construct table; the graph uses the explicitly accession-matched 2023 material. Other electron acceptors, terminal oxidases, ATP yields, Arx pathways and organism-wide detoxification benefit require separate source review.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/arsenite_oxidation.html#arsenite-oxidation-aio-scope-limits"
  },
  {
   "discussion_id": "butanediol-fermentation-xref-gap",
@@ -9754,6 +10693,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/butanediol_fermentation.html#butanediol-fermentation-protein-example-gap"
  },
  {
+  "discussion_id": "butanediol-stereochemistry-and-preparation-boundaries",
+  "prompt": "Resolve strain-specific stereochemistry, residual routes and exact upstream protein examples.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "2,3-butanediol fermentation",
+  "source_id": "traitmech:000181",
+  "source_file": "butanediol_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#butanediol_fermentation_acetoin_sketch"
+  ],
+  "rationale": "The representative mechanism combines explicitly separate preparations; it is not a universal single-strain reconstruction. Wardwell2001 GC coelutes the three butanediol stereoisomers and its residual-acetoin text/table values differ. Chen2014 Results assigns R-acetoin to diacetyl reduction, while Figure6A, Abstract and Discussion assign S-acetoin; that diacetyl branch remains outside the graph. Its Figures2H/4H acetoin-axis labels conflict with marker captions, so exact isomer titres are not adopted. Residual mutant products and the unrescued B.subtilis insertion preclude universal sole-enzyme necessity. The CG21 UniProt example does not authenticate the CGMCC1.6366 proteins. Exact upstream accessions, native energy coupling, acid protection and other lineages remain unassessed. The original generic product grounding CHEBI:16982 is replaced because that identifier denotes the R,R isomer; CHEBI:62064 represents the generic product.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/butanediol_fermentation.html#butanediol-stereochemistry-and-preparation-boundaries"
+ },
+ {
   "discussion_id": "butyric-acid-fermentation-xref-gap",
   "prompt": "Resolve an exact external ontology class for butyric acid fermentation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -9813,6 +10771,63 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/butyric_acid_fermentation.html#butyric-acid-fermentation-protein-example-gap"
  },
  {
+  "discussion_id": "butyrate-route-and-energy-boundaries",
+  "prompt": "Resolve upstream butyryl-CoA synthesis, alternative terminal routes and direct energy coupling in additional butyrate-producing strains.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "butyric acid fermentation",
+  "source_id": "traitmech:000179",
+  "source_file": "butyric_acid_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#butyric_acid_fermentation_pathway_sketch"
+  ],
+  "rationale": "The supported Roseburia terminal transfer reaction and culture phenotype do not establish complete flux, ATP yield, pathway exclusivity or a Clostridium tyrobutyricum mechanism. Earlier resolved discussions describe historical work but do not close these broader scientific questions. Direct mutant/flux evidence and separately matched enzyme examples are needed for further branches.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/butyric_acid_fermentation.html#butyrate-route-and-energy-boundaries"
+ },
+ {
+  "discussion_id": "calvin-benson-bassham-cycle-reaction-and-organism-scope",
+  "prompt": "Add organism-matched primary measurements for unresolved pathway variants and compartment effects without transferring construct or growth-condition scope.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Calvin-Benson-Bassham cycle",
+  "source_id": "traitmech:000020",
+  "source_file": "calvin_benson_bassham_cycle.yaml",
+  "attaches_to": [
+   "causal_graphs#cbb_rubisco_co2_fixation"
+  ],
+  "rationale": "This graph distinguishes native reference chemistry from physiological evidence. Current P42721 identifies a plasmid large chain, not a complete assayed enzyme or authenticated historical stock. The 2020 main text and supplement differ in stock naming; substrate or growth effects cannot establish equal operon flux. Selected main-text representations, captions and the H16 supplement were inspected, but most figure pixels, raw data and sequence reads were not reanalyzed. The generic enzyme nodes remain reviewed label-only because the tested InterPro families are not exact identities for the functional proteins. Database reaction forms do not establish dominant intracellular ionization or a complete whole-cell energy balance. The composite combines separate organisms and constructs. H. neapolitanus shell deletion supports a diffusion-barrier interpretation; recombinant Cyanobium RuBP-dependent CA activation does not establish an in vivo growth benefit or the same effect in H. neapolitanus. Ectopic cytoplasmic CA effects remain explicitly secondary and context-dependent. Original figure pixels, exact shell permeability and matched in vivo allosteric perturbations remain open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/calvin_benson_bassham_cycle.html#calvin-benson-bassham-cycle-reaction-and-organism-scope"
+ },
+ {
+  "discussion_id": "carbon-fixation-reaction-and-organism-scope",
+  "prompt": "Add organism-matched primary measurements for unresolved pathway variants and compartment effects without transferring construct or growth-condition scope.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "carbon fixation",
+  "source_id": "traitmech:000019",
+  "source_file": "carbon_fixation.yaml",
+  "attaches_to": [
+   "causal_graphs#carbon_fixation_co2_assimilation"
+  ],
+  "rationale": "This graph distinguishes native reference chemistry from physiological evidence. Current P42721 identifies a plasmid large chain, not a complete assayed enzyme or authenticated historical stock. The 2020 main text and supplement differ in stock naming; substrate or growth effects cannot establish equal operon flux. Selected main-text representations, captions and the H16 supplement were inspected, but most figure pixels, raw data and sequence reads were not reanalyzed. The generic enzyme nodes remain reviewed label-only because the tested InterPro families are not exact identities for the functional proteins. Database reaction forms do not establish dominant intracellular ionization or a complete whole-cell energy balance. The selected routes are non-exhaustive. The G11 glycine-reductase route is supported by growth, omics and formate labeling; its inferred acetyl-CoA/pyruvate alternatives and predicted wider occurrence are not universal enzyme requirements. Detailed CBB chemistry is represented in the companion CBB record.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/carbon_fixation.html#carbon-fixation-reaction-and-organism-scope"
+ },
+ {
   "discussion_id": "chlorate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level chlorate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -9849,6 +10864,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/chlorate_respiration.html#chlorate-respiration-protein-example-gap"
+ },
+ {
+  "discussion_id": "chlorate-native-donor-and-coupling-gap",
+  "prompt": "Resolve c-Id1 complete gene identity, native necessity and membrane electron supply, plus direct energetic and regulatory coupling.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "chlorate respiration",
+  "source_id": "traitmech:000198",
+  "source_file": "chlorate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#chlorate_respiration_pathway_sketch"
+  ],
+  "rationale": "The selected terminal-enzyme experiments support chemistry and an in-vitro donor capability. They do not establish native deletion/complementation dependence, donor exclusivity, complete ATP/ion balance, direct regulatory interactions or ClrD assembly. No neighboring cytochrome accession is assigned by proximity.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/chlorate_respiration.html#chlorate-native-donor-and-coupling-gap"
  },
  {
   "discussion_id": "citrate-fermentation-xref-gap",
@@ -9910,6 +10944,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/citrate_fermentation.html#citrate-fermentation-protein-example-gap"
  },
  {
+  "discussion_id": "citrate-cleavage-and-energy-boundaries",
+  "prompt": "Resolve source-matched uptake, maturation, oxaloacetate decarboxylation and energy conservation beyond the supported citrate-cleavage branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "citrate fermentation",
+  "source_id": "traitmech:000182",
+  "source_file": "citrate_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#citrate_fermentation_pathway_sketch"
+  ],
+  "rationale": "The mature-complex reaction and separate growth observations do not measure sodium coupling, complete products or ATP balance. Current CitE sequence annotation and historical residue wording remain discrepant. Older resolved discussions do not close these source-specific boundaries, and the exact trait ontology xref remains a separate existing OPEN task.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/citrate_fermentation.html#citrate-cleavage-and-energy-boundaries"
+ },
+ {
   "discussion_id": "complete-ammonia-oxidation-xref-gap",
   "prompt": "Resolve an exact external ontology class for one-organism complete ammonia oxidation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -9969,16 +11022,39 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/complete_ammonia_oxidation.html#complete-ammonia-oxidation-protein-example-gap"
  },
  {
+  "discussion_id": "complete-ammonia-oxidation-comammox-intermediate-enzymology",
+  "prompt": "Resolve comammox HAO products and the NO-to-nitrite catalyst before adding individual catalytic edges.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "complete ammonia oxidation",
+  "source_id": "traitmech:000187",
+  "source_file": "complete_ammonia_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#complete_ammonia_oxidation_comammox_sketch"
+  ],
+  "rationale": "Kits et al. 2019 infers a likely NO-forming comammox HAO from homology and reports NO-scavenger sensitivity, but explicitly calls for protein characterization. PTIO inhibition has alternative cytotoxic explanations. The present graph therefore retains an aggregate ammonia-to-nitrite process and does not assign a direct HAO product or invent a nitric oxide oxidoreductase accession. This limitation applies to the representative Nitrospira branch, not to every nitrification lineage.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-019-09790-x"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/complete_ammonia_oxidation.html#complete-ammonia-oxidation-comammox-intermediate-enzymology"
+ },
+ {
   "discussion_id": "dark-hydrogen-oxidation-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for uptake [NiFe]-hydrogenase catalysis, terminal electron-acceptor coupling, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the bounded Huc branch to other hydrogenases and terminal acceptors, and resolve native electron-transfer organization and Huc-specific energetic flux.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "dark hydrogen oxidation",
   "source_id": "traitmech:000131",
   "source_file": "dark_hydrogen_oxidation.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single ecological review snippet (DOI:10.3389/fmicb.2018.02873) describing hydrothermal-vent biomass production by hydrogen-oxidizing organisms without enzyme-level or electron-transport claims.",
+  "attaches_to": [
+   "causal_graphs#huc_hydrogen_oxidation_energy_coupling"
+  ],
+  "rationale": "Primary studies now support Huc subunit identity, H2/quinone chemistry, cellular respiratory coupling and ATP synthesis in a separately scoped reconstitution. Native bcc-aa3 exclusivity/physical association, atomistic oxygen-exclusion and quinone-transport models, exact cellular ATP yield, Hhy and other physiological branches remain outside the established graph.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -9989,15 +11065,17 @@ window.searchData = [
  },
  {
   "discussion_id": "dark-oxidation-of-sulfur-compounds-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for sulfur-oxidizing enzyme complexes (e.g. Sox, Sqr, or Dsr pathways) and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the Sox thiosulfate branch to directly supported sulfur-carrier chemistry, product balance, native electron transport and energy conservation; assess other dark sulfur-oxidation pathways separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "dark oxidation of sulfur compounds",
   "source_id": "traitmech:000132",
   "source_file": "dark_oxidation_of_sulfur_compounds.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single physiological rate snippet (DOI:10.1111/1462-2920.14543) coupling dark sulfide oxidation to oxygen consumption without enzyme or intermediate assertions.",
+  "attaches_to": [
+   "causal_graphs#paracoccus_sox_thiosulfate_cytochrome"
+  ],
+  "rationale": "Two primary native studies support component reconstitution, electron-transfer inputs/output and a Paracoccus growth example. They do not directly establish sulfate mass balance, carrier intermediates, native acceptor identity or ATP yield. Direct light-versus-dark controls, Sqr/Dsr routes and the inherited phototroph observation remain outside this branch.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10005,6 +11083,44 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/dark_oxidation_of_sulfur_compounds.html#dark-oxidation-of-sulfur-compounds-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "denitrification-lineages-regulation-and-stock-boundaries",
+  "prompt": "Extend native donor, energy-coupling and regulatory mechanisms across denitrification lineages with explicit strain and assay boundaries.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "denitrification",
+  "source_id": "traitmech:000104",
+  "source_file": "denitrification.yaml",
+  "attaches_to": [
+   "causal_graphs#denitrification_stepwise_nitrate_to_n2"
+  ],
+  "rationale": "The representative graph now separates nitrate, nitrite, NO, N2O and N2, using whole-cell, purified cd1 and membrane-vesicle evidence. The isotope-independent trapping experiments support diffusible NO in one system; they do not exclude channeling in every lineage. qNor, fungal pathways, NirK and alternative nitrate reductases remain outside scope. Oxygen legacy and differently loaded media do not establish universal repression; pathway gene inventories do not alone establish community flux. Full Haltia text, raw data, original-stock sequences and a purified terminal-NosZ kinetic assessment remain unresolved. A whole-chain vesicle ATP result does not assign proton pumping to Nor.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/denitrification.html#denitrification-lineages-regulation-and-stock-boundaries"
+ },
+ {
+  "discussion_id": "dchb-native-donors-and-enzyme-assignments",
+  "prompt": "Resolve physiological electron donors and remaining I. hospitalis enzyme identities with organism-matched biochemical evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dicarboxylate/4-hydroxybutyrate cycle",
+  "source_id": "traitmech:000025",
+  "source_file": "dicarboxylate_four_hydroxybutyrate_cycle.yaml",
+  "attaches_to": [
+   "causal_graphs#dc_four_hb_anaerobic_archaeal_co2_fixation"
+  ],
+  "rationale": "Methyl viologen was an artificial assay donor for the native reductive activities; physiological ferredoxin assignments remain inferred. Succinyl-CoA reductase and 4-hydroxybutyrate-CoA ligase gene identities are not established here. Igni_0256/0257 failed to act on 4-hydroxybutyrate, while Igni_0341 was catalytically inactive after recombinant preparation. NADH/NADPH preferences are assay-specific and are not exclusive physiological cofactor assignments. Only four proteins were localized; whole-cycle peripheral localization and nucleic-acid protection remain inferences. Mixed reference species and omitted redox/adenylate participants prevent a complete stoichiometric energy model. Recent tested Pyrobaculum phenotypes show why homolog presence and partial carbon labeling are insufficient for trait assignment. Jahn2007 was inspected as a partial publisher-text extraction. Figure pixels, supplements and raw data were not independently inspected.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dicarboxylate_four_hydroxybutyrate_cycle.html#dchb-native-donors-and-enzyme-assignments"
  },
  {
   "discussion_id": "dimethyl-sulfoxide-respiration-xref-gap",
@@ -10045,6 +11161,178 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/dimethyl_sulfoxide_respiration.html#dimethyl-sulfoxide-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "dmso-respiration-electron-transfer-energy-gaps",
+  "prompt": "Resolve physiological electron transfer, complete reductase architecture and energetic coupling with primary measurements.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dimethyl sulfoxide respiration",
+  "source_id": "traitmech:000201",
+  "source_file": "dimethyl_sulfoxide_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#dmso_respiration_reductase_sketch"
+  ],
+  "rationale": "The selected studies support native genetic contributions, tagged-DmsB localization, activity induction and conditional growth. Direct partner-to-partner electron transfer, whole-complex structure, direct DMS/ATP balances and proton stoichiometry remain unresolved. Moorella dmsAB omics associations do not prove which system is necessary or sufficient.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dimethyl_sulfoxide_respiration.html#dmso-respiration-electron-transfer-energy-gaps"
+ },
+ {
+  "discussion_id": "metal-native-chain-and-route-boundaries",
+  "prompt": "Resolve native upstream electron delivery, direct energetic coupling and additional microbial routes using independently tested strain and substrate contexts.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dissimilatory iron reduction",
+  "source_id": "traitmech:000031",
+  "source_file": "dissimilatory_iron_reduction.yaml",
+  "attaches_to": [
+   "causal_graphs#dir_ferric_iron_respiration"
+  ],
+  "rationale": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. Purified/reconstituted MtrCAB establishes terminal transmembrane iron reduction, with substrate-dependent MtrC requirements; it does not establish native upstream donors or energetic stoichiometry. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed. Existing definition sources and non-MR-1 canonical examples were retained outside the focused graph reassessment.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dissimilatory_iron_reduction.html#metal-native-chain-and-route-boundaries"
+ },
+ {
+  "discussion_id": "metal-native-chain-and-route-boundaries",
+  "prompt": "Resolve native upstream electron delivery, direct energetic coupling and additional microbial routes using independently tested strain and substrate contexts.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dissimilatory manganese reduction",
+  "source_id": "traitmech:000108",
+  "source_file": "dissimilatory_manganese_reduction.yaml",
+  "attaches_to": [
+   "causal_graphs#dmr_mn_oxide_respiration"
+  ],
+  "rationale": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. MtrC/OmcA perturbations retain Mn reduction and include localization confounds; they do not establish a unique isolated manganese reductase. Two printed primer discrepancies remain unresolved. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed. Existing definition sources and non-MR-1 canonical examples were retained outside the focused graph reassessment.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dissimilatory_manganese_reduction.html#metal-native-chain-and-route-boundaries"
+ },
+ {
+  "discussion_id": "metal-native-chain-and-route-boundaries",
+  "prompt": "Resolve native upstream electron delivery, direct energetic coupling and additional microbial routes using independently tested strain and substrate contexts.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dissimilatory metal reduction",
+  "source_id": "traitmech:000039",
+  "source_file": "dissimilatory_metal_reduction.yaml",
+  "attaches_to": [
+   "causal_graphs#metal_reduction_anaerobic_respiration"
+  ],
+  "rationale": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. Purified/reconstituted MtrCAB establishes terminal transmembrane iron reduction, with substrate-dependent MtrC requirements; it does not establish native upstream donors or energetic stoichiometry. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed. Existing definition sources and non-MR-1 canonical examples were retained outside the focused graph reassessment.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dissimilatory_metal_reduction.html#metal-native-chain-and-route-boundaries"
+ },
+ {
+  "discussion_id": "dnra-alternative-routes-regulation-energy-source-gap",
+  "prompt": "Source-check alternative Nar/NirBD routes, lineage-specific regulators, environmental competition and complete native electron/energy coupling before extending the bounded Wolinella Nap/Nrf graph.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dissimilatory nitrate reduction to ammonium",
+  "source_id": "traitmech:000030",
+  "source_file": "dissimilatory_nitrate_reduction_to_ammonium.yaml",
+  "attaches_to": [
+   "causal_graphs#dnra_napa_nrfah_ammonification"
+  ],
+  "rationale": "The legacy graph mixed a generic Nar/FNR/NarXL narrative with Wolinella Nrf evidence and incorrectly labelled nitrate-to-ammonium conversion as oxidation. Its replacement separates families, catalytic activities and substrates/products, preserving unsupported generalizations as follow-up scope. Source-check the existing definition and donor-to-acceptor selection claims separately; this mechanism curation does not certify every pre-existing record-level claim.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dissimilatory_nitrate_reduction_to_ammonium.html#dnra-alternative-routes-regulation-energy-source-gap"
+ },
+ {
+  "discussion_id": "sulfate-native-donors-energetics-and-lineage-boundaries",
+  "prompt": "Extend sulfate transport, native electron delivery and measured energy coupling across sulfate-reducing lineages.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dissimilatory sulfate reduction",
+  "source_id": "traitmech:000105",
+  "source_file": "dissimilatory_sulfate_reduction.yaml",
+  "attaches_to": [
+   "causal_graphs#sulfate_reduction_to_sulfide"
+  ],
+  "rationale": "The representative activation\u2013Apr\u2013Dsr pathway combines distinct bacterial and archaeal preparations. Artificial methyl-viologen and menadiol donors do not establish complete physiological electron routing. Ramos2012 demonstrates binding and conditional qmoA growth phenotypes but failed to detect native quinol/APS transfer; its confurcation mechanism remains a proposal. Barbosa2024 does not measure proton translocation or ATP yield, and DsrJOP function remains unresolved. Full Santos2015, Fritz2002 and Duarte2016 papers and unassessed supplements remain outside the evidence claim. Alternative DsrMK architectures, reverse sulfur oxidation and original-stock equivalence require their own evidence. The two inherited definition-context reviews and canonical genome citation are retained without a new full review.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dissimilatory_sulfate_reduction.html#sulfate-native-donors-energetics-and-lineage-boundaries"
+ },
+ {
+  "discussion_id": "ethanol-isoform-and-flux-boundaries",
+  "prompt": "Resolve exact native ADH isoforms and their cellular flux contributions across microbial ethanologens, with independently measured carbon and redox balances.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ethanol fermentation",
+  "source_id": "traitmech:000028",
+  "source_file": "ethanol_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#ethanol_fermentation_pyruvate_to_ethanol"
+  ],
+  "rationale": "The Pdc assay uses added yeast ADH, while separate native-ADH experiments report different activities in the two reaction directions. Historical ZM4/ZM6 preparations are not exact current accession or construct sequences. Quantitative isoform contributions are estimated from extract and purified activities. Formal proton and NAD bookkeeping is not direct measurement of intracellular pools or membrane transport. Cofactor binding does not imply net cofactor consumption; the graph does not assign ATP production to either enzyme. Other microbial ethanologens, complete glycolytic energy coupling and physical Pdc/ADH channeling remain outside the assessed mechanism.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/ethanol_fermentation.html#ethanol-isoform-and-flux-boundaries"
+ },
+ {
+  "discussion_id": "fermentation-lineage-and-energy-route-boundaries",
+  "prompt": "Resolve additional fermentation lineages, complete organism-specific redox/energy balances and the prior clostridial ferredoxin and ion-gradient branches.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Fermentation",
+  "source_id": "METPO:1002005",
+  "source_file": "fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#fermentation_redox_energy",
+   "causal_graphs#fermentation_lactococcal_nad_regeneration"
+  ],
+  "rationale": "The two graphs cover specific E. coli energy and MG1363 redox mechanisms. They do not establish one universal pathway, complete ATP yield or exclusive enzyme necessity. Older generic PFOR/FNOR, bifurcation and ion-gradient edges are replaced by explicitly supported reactions; their removal is not evidence of biological absence. The retained ATCC824 canonical PFOR example and its earlier sequence claim require separate current source and accession review before a new clostridial graph is added. Definition, hierarchy, canonical examples and older record-level overview evidence are preserved as existing context rather than newly verified claims.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/fermentation.html#fermentation-lineage-and-energy-route-boundaries"
+ },
+ {
+  "discussion_id": "fh2-carrier-and-physiological-boundaries",
+  "prompt": "Resolve internal HydABC electron transfer, exact experimental ferredoxin identity, distinct coculture hydrogen versus formate flux, and pressure/pH effects across additional fermenters.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "fermentative hydrogen production",
+  "source_id": "traitmech:000109",
+  "source_file": "fermentative_hydrogen_production.yaml",
+  "attaches_to": [
+   "causal_graphs#fermentative_h2_production"
+  ],
+  "rationale": "The HydABC assay includes POR, added flavin and native ferredoxin; direct POR donation and residual dithionite complicate absolute carrier necessity. The assigned reaction is distinct from complete simultaneous carrier-pool measurements. The FHL studies use different preparations and do not prove ion pumping or ATP coupling. NK3A20 added-H2 treatment also changes total pressure and gas composition; coculture methane reports combined hydrogen/formate equivalents. Predicted Ech/Rnf activities and ATP yields are not direct measurements. Figure pixels, supplements and raw data remain outside the stated source assessments. No universal pH optimum, hydrogen threshold, protein-marker sufficiency or four-H2 culture yield is asserted.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/fermentative_hydrogen_production.html#fh2-carrier-and-physiological-boundaries"
+ },
+ {
   "discussion_id": "fumarate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level fumarate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -10065,7 +11353,7 @@ window.searchData = [
   "discussion_id": "fumarate-respiration-protein-example-gap",
   "prompt": "Add strain-matched UniProtKB protein_examples for Bacteroides fragilis fumarate reductase subunits (FrdCAB) so fumarate_respiration_frd_pathway_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
   "kind": "CURATION_TODO",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Other discussion",
   "source_name": "fumarate respiration",
   "source_id": "traitmech:000196",
@@ -10083,16 +11371,56 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/fumarate_respiration.html#fumarate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "fumarate-native-energy-and-flux-gap",
+  "prompt": "Resolve physiological quinol transfer and direct product, ion and ATP balances for the native FrdCAB pathway.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "fumarate respiration",
+  "source_id": "traitmech:000196",
+  "source_file": "fumarate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#fumarate_respiration_frd_pathway_sketch"
+  ],
+  "rationale": "Native deletion/rescue and extract or membrane donor-oxidation assays establish a bounded mechanism and conditional growth contribution. They do not directly measure native quinol flux, full complex architecture or ATP/proton coupling. Succinate rescue does not distinguish its biosynthetic and energetic contributions. The exact whole-module ontology identity remains unresolved because the checked GO complex definition specifies four subunits.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/fumarate_respiration.html#fumarate-native-energy-and-flux-gap"
+ },
+ {
+  "discussion_id": "homoacetogenesis-primary-chemistry-and-physiology-boundaries",
+  "prompt": "Extend the summarized bacterial branches with organism-matched primary evidence for cofactor coupling, carrier-state identities and energetic variants.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Homoacetogenesis",
+  "source_id": "METPO:1000846",
+  "source_file": "homoacetogenesis.yaml",
+  "attaches_to": [
+   "causal_graphs#homoacetogenesis_wood_ljungdahl_acetate"
+  ],
+  "rationale": "The selected primary evidence separates forward ACS product formation from recombinant exchange assays. The review supports the pathway context but its tentative energy-coupling and gene assignments are not converted into established mechanism. Whole carrier structures, exact historical sequences, uninspected figure pixels and complete product/energy balances remain unresolved. The preserved definition has broader scope than this representative bacterial graph. The A. woodii Rnf physiology is a separate strain-specific evidence layer, not a universal acetogen architecture. The 2019 author abstract alone does not establish universal acetate exclusivity. The exemplar citation now points to the directly inspected 2018 conditional experiment rather than the historically restored 2012 reference; that does not invalidate the older publication.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/homoacetogenesis.html#homoacetogenesis-primary-chemistry-and-physiology-boundaries"
+ },
+ {
   "discussion_id": "hydrocarbon-degradation-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for alkane monooxygenase or anaerobic hydrocarbon-activating enzymes and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the experimentally supported CHA0 AlkB contribution with direct chemical and downstream-pathway evidence.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "hydrocarbon degradation",
   "source_id": "traitmech:000128",
   "source_file": "hydrocarbon_degradation.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single high-level review snippet (DOI:10.1128/MR.54.3.305-315.1990) stating that hydrocarbons are degraded primarily by bacteria and fungi, which is insufficient to ground a multi-edge mechanism graph without inventing unsupported edges.",
+  "attaches_to": [
+   "causal_graphs#hydrocarbon_degradation_cha0_alkb"
+  ],
+  "rationale": "The former primary-source and strain-example gap is addressed by Smits et al.2002 and current CHA0 reference mapping. The representative graph now links the whole AlkB protein to nutritional alkane catabolism and the broader trait. Direct CHA0 alcohol-product identification, native electron-transfer partner identities, downstream oxidation and assimilation, and the separate longer-chain oxidation system remain unresolved in the inspected primary study. Residual polar effects and lag differences constrain the genetic interpretation. The separate Fontimonas structure and coupled NADH-loss assay do not demonstrate native Fontimonas hydrocarbon growth or identify CHA0 intermediates. The historical broad review evidence below remains unchanged and is not upgraded to fresh full-text verification.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10103,15 +11431,17 @@ window.searchData = [
  },
  {
   "discussion_id": "hydrogenotrophic-methanogenesis-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the H2/CO2 methanogenesis pathway steps (e.g. Fmd/Fwd, Mch, Mtd, Mer, Mtr, Mcr, and energy-converting hydrogenases) and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the supported Mvh-Hdr/Fmd branch through downstream methyl-carrier reactions, Mtr/Mcr and energy conservation; resolve the native electron-transfer route and isoform-specific roles.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "hydrogenotrophic methanogenesis",
   "source_id": "traitmech:000127",
   "source_file": "hydrogenotrophic_methanogenesis.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 26-character phrase ('from CO2 and H2 to methane' in DOI:10.1146/annurev-micro-011720-122807); building a multi-edge graph from one short phrase would violate the snippet-diversity and anti-clause-splitting rules.",
+  "attaches_to": [
+   "causal_graphs#mvh_hdr_formylmethanofuran_branch"
+  ],
+  "rationale": "Two primary studies now support hydrogen-dependent electron coupling and native assembly-associated CO2 reduction to formylmethanofuran, with strain-matched reference proteins. Native ferredoxin or MvhB-specific necessity, exact assembly/energy stoichiometry and the complete downstream methane-producing sequence remain unestablished within this graph.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10180,6 +11510,63 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/iodate_respiration.html#iodate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "iodate-native-electron-chain-and-intermediate-gap",
+  "prompt": "Resolve native electron delivery, purified-enzyme products and the individual roles of IdrB, IdrP1 and IdrP2.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "iodate respiration",
+  "source_id": "traitmech:000203",
+  "source_file": "iodate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#iodate_respiration_reduction_sketch"
+  ],
+  "rationale": "IR-12 idrA deletion and complementation support its contribution to respiratory growth; SCT gel activity and protein detection do not establish every component as necessary or a purified stoichiometric complex. Hypoiodous acid, peroxide-handling assignments, Cld-like oxygen production, the upstream cytochrome route, cotransport and direct ATP/proton stoichiometry remain proposed or unresolved. Chemical iodate reduction or gene presence alone does not establish respiration in other taxa.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/iodate_respiration.html#iodate-native-electron-chain-and-intermediate-gap"
+ },
+ {
+  "discussion_id": "iron-oxidation-native-chain-stock-and-lineage-gaps",
+  "prompt": "Resolve native Cyc2 carriers, acidophile stock identity, energetic coupling and independently supported lineage alternatives.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "iron oxidation",
+  "source_id": "traitmech:000107",
+  "source_file": "iron_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#iron_oxidation_ferrous_to_ferric"
+  ],
+  "rationale": "The graph represents PV1 physiology and two bounded Cyc2 biochemical contexts. Castelle2008 provides partial reference-sequence identifications and heterogeneous complexes, not a complete experimental-stock genome, universal stoichiometry or measured uphill/ATP coupling. Its historical Cyc2 reference differs from inherited B7JAQ7. Keffer2021 uses an engineered enriched preparation and leaves native downstream transfer unresolved. Li2023, Hoover2023 and Tothero2024 support comparative/predicted or field-expression context; their generic cbb3/bd niche, combined nitrite/NO and multiheme-route assertions have been removed from the demonstrated graph pending direct source-specific testing. Photoferrotrophic, nitrate-linked, other Cyc2 clusters and other iron-oxidation mechanisms remain outside these representative branches.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/iron_oxidation.html#iron-oxidation-native-chain-stock-and-lineage-gaps"
+ },
+ {
+  "discussion_id": "lactate-stereochemistry-and-energy-boundaries",
+  "prompt": "Resolve the additional D-lactate and heterolactic branches, direct upstream energy coupling and isoform-resolved cellular flux across lactate fermenters.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "lactic acid fermentation",
+  "source_id": "traitmech:000026",
+  "source_file": "lactic_acid_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#lactic_acid_fermentation_lactate"
+  ],
+  "rationale": "The selected L-LDH reaction does not directly make ATP. MG1363 tagged-enzyme kinetics, culture products and IL1403 sequence/phenotype abstracts are distinct evidence tiers. Exact full experimental sequence, physiological control, culture stereoisomer fractions, oxygen wording and quantitative intracellular pools remain limited. Low-pH inhibition of other organisms requires separate organism and assay evidence; no such broad edge is retained.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/lactic_acid_fermentation.html#lactate-stereochemistry-and-energy-boundaries"
+ },
+ {
   "discussion_id": "lipolysis-xref-gap",
   "prompt": "Resolve an exact external ontology xref for organism-level microbial lipolysis before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -10206,28 +11593,90 @@ window.searchData = [
   "source_id": "traitmech:000190",
   "source_file": "lipolysis.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#lipolysis_extracellular_lipa_hydrolysis"
   ],
-  "rationale": "The current record carries two general definition snippets for microbial lipases EC 3.1.1.3 (DOI:10.1186/s12934-020-01428-8, DOI:10.1007/s00253-004-1568-8) without a cited canonical example or multi-step catabolic mechanism quotes.",
+  "rationale": "The LipA graph now has primary secretion and purified-enzyme evidence plus a strain-matched protein and canonical example. The original request also included uptake and complete downstream metabolism: these remain unestablished in the inspected sources. The graph stops at observed partial glycerides and fatty-acid release; do not add glycerol production, transport or growth edges without direct evidence.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 2,
   "evidence_refs": [
-   "DOI:10.1186/s12934-020-01428-8"
+   "DOI:10.1186/s12934-020-01428-8",
+   "DOI:10.1111/j.1432-1033.1993.tb18127.x"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/lipolysis.html#lipolysis-causal-graph-source-gap"
  },
  {
+  "discussion_id": "manganese-oxidation-intermediates-stock-and-physiology",
+  "prompt": "Resolve protein-bound manganese intermediates,native physiological benefit and experimental stock/construct identities across distinct oxidation routes.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "manganese oxidation",
+  "source_id": "traitmech:000032",
+  "source_file": "manganese_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#manganese_oxidation_multicopper_oxidase"
+  ],
+  "rationale": "The representative assays establish recombinant PL-12 Mnx and SG-1 exosporium MnII/MnIII oxidation,and fungal MnP chemistry. PP/malonate pools are not direct structural observations of protein-bound binuclear intermediates. The2024 H340A structure rationalizes proposed transit/disproportionation/condensation without locating Mn substrate. Earlier shuttle/alternative-site models and detailed chemical steps remain hypotheses,not disproved biology. Native growth,ATP coupling,other lineages,complete original-stock/construct sequences,supplements/raw datasets and the thesis peroxide-concentration discrepancy remain outside the resolved scope.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/manganese_oxidation.html#manganese-oxidation-intermediates-stock-and-physiology"
+ },
+ {
+  "discussion_id": "metabolism-definition-and-representative-branch-boundaries",
+  "prompt": "Extend organism-matched metabolic mechanisms, resolve the historical overview citation and connect flux to physiological outcomes with direct evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "metabolism",
+  "source_id": "METPO:1000060",
+  "source_file": "metabolism.yaml",
+  "attaches_to": [
+   "causal_graphs#metabolism_substrate_to_growth",
+   "causal_graphs#metabolism_direct_phosphoryl_transfer",
+   "causal_graphs#metabolism_cyanophycin_polymer_biosynthesis"
+  ],
+  "rationale": "The prior Science DOI resolves to a gut-villification paper and is retracted as metabolic evidence; the separate Annual Review DOI remains unresolved, not proven nonexistent. Three representative graphs keep respiratory, kinase and polymer-synthesis experiments separate. The former generic substrate-uptake, reducing-power, carbon-allocation and growth composite is outside this bounded replacement; omission does not establish biological absence. Exact constructs, intact-cell flux, complete energy balances, native primer generation and alternative anabolic pathways need additional primary evidence. Upstream METPO and source-specific unread components remain outside the change.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/metabolism.html#metabolism-definition-and-representative-branch-boundaries"
+ },
+ {
+  "discussion_id": "methanogenesis-terminal-reaction-and-classical-scope",
+  "prompt": "Extend the terminal MCR example with organism-matched upstream pathways, activation and native energy coupling, and reassess the broad definition against complete sources.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Methanogenesis",
+  "source_id": "METPO:1000844",
+  "source_file": "methanogenesis.yaml",
+  "attaches_to": [
+   "causal_graphs#methanogenesis_c1_reduction"
+  ],
+  "rationale": "The prior McrA preparation claim misread a sulfite-reductase study: its proteomics identifies Fsr, whereas MCR band assignments are suggested. Current P11558 provides a bounded replacement reference. The paper-based complex, molecular function, substrates and products do not establish a universal mcrABG operon, exact isoform, elementary radical mechanism, complete cofactor cycle or ATP stoichiometry. Existing definition wording and GO synonym/xref scope need full-source reconciliation beyond the newly authenticated hydrogenotrophic review abstract. Generic alternative branches, F420 intermediate reductions and free-CoM recycling remain outside this terminal graph, without asserting absence. Raw figures, exact historical stock sequences and a direct native heterodisulfide product balance remain unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/methanogenesis.html#methanogenesis-terminal-reaction-and-classical-scope"
+ },
+ {
   "discussion_id": "methanol-oxidation-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for PQQ- or NAD-dependent methanol dehydrogenase (MxaFI/XoxF/Mdh), formaldehyde oxidation, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend evidence to alternative MxaFI/NAD-dependent routes, downstream formaldehyde oxidation and native electron transfer; resolve remaining construct and lineage boundaries.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "methanol oxidation",
   "source_id": "traitmech:000133",
   "source_file": "methanol_oxidation.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 37-character phrase ('methanol utilization in methylotrophy' in DOI:10.3389/fbioe.2021.787791) without verbatim catalytic or electron-transfer quotes in the evidence block.",
+  "attaches_to": [
+   "causal_graphs#am1_xoxf_xoxg_methanol_oxidation"
+  ],
+  "rationale": "A source-backed AM1 XoxF/XoxG branch is now represented. The original request for all alternative dehydrogenases and downstream formaldehyde oxidation remains broader than this graph. XoxJ activation and native XoxG-to-cH transfer are proposed, not established here; inaccessible supplements and stock differences are retained as limitations.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10235,6 +11684,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/methanol_oxidation.html#methanol-oxidation-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "methanol-oxidation-ontology-scope",
+  "prompt": "Identify an exact ontology equivalent for the formaldehyde-producing methanol-oxidation capability.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "methanol oxidation",
+  "source_id": "traitmech:000133",
+  "source_file": "methanol_oxidation.yaml",
+  "attaches_to": [],
+  "rationale": "Removed GO:0015946 from exact-equivalence xrefs: its current native definition describes conversion to methyl-Coenzyme M, unlike this record and represented branch. The activity is separately grounded to GO:0052933; the trait identifier, definition and PROPOSED status remain unchanged.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "GO:0015946"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/methanol_oxidation.html#methanol-oxidation-ontology-scope"
  },
  {
   "discussion_id": "methyl-based-methanogenesis-xref-gap",
@@ -10246,7 +11714,7 @@ window.searchData = [
   "source_id": "traitmech:000192",
   "source_file": "methyl_based_methanogenesis.yaml",
   "attaches_to": [],
-  "rationale": "The pinned METPO snapshot contains only obsolete METPO:1000866 Methylotrophic methanogenesis. The existing methylotrophic record is the broader reduced-one-carbon trophic type, and GO:0015948 methane biosynthetic process is exact only for the broader methanogenesis parent, so no exact active external class has yet been resolved for this methyl-substrate branch.",
+  "rationale": "The pinned METPO snapshot contains only obsolete METPO:1000866 Methylotrophic methanogenesis. The existing methylotrophic record is the broader reduced-one-carbon trophic type, and GO:0015948 methane biosynthetic process is exact only for the broader methanogenesis parent, so no exact active external class has yet been resolved for this methyl-substrate branch. Native GO:0019387 specifically denotes methanogenesis from methanol and is narrower than this record; it is not added as an exact xref.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -10255,7 +11723,7 @@ window.searchData = [
  },
  {
   "discussion_id": "methyl-based-methanogenesis-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for substrate-specific methyltransferases (MtaABC/MtmBC/MtbA/MttBC), methyl-CoM reductase (McrABG), and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the supported methanol methyl-transfer branch through Mcr, redox balance and energy conservation, and assess other methylated substrates and hydrogen-dependent methyl-reducing routes separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -10263,9 +11731,9 @@ window.searchData = [
   "source_id": "traitmech:000192",
   "source_file": "methyl_based_methanogenesis.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#methanosarcina_methanol_methyl_transfer"
   ],
-  "rationale": "The current record carries two pathway-classification snippets (DOI:10.1128/mmbr.00024-22, DOI:10.3389/fmicb.2017.01198) without enzymatic step quotes or a cited canonical example.",
+  "rationale": "Primary native biochemistry and C2A-derived genetics now support the MtaBC/MtaA coupled entry reaction, three locus-matched protein examples and a derivative-qualified methane-producing canonical example. Downstream chemistry and broader substrate/physiological routes remain unreviewed. Current MtaA1 reference sequence-start uncertainty is explicitly retained; the MtaA example is the separately tested MtaA2 isozyme.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10275,16 +11743,37 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/methyl_based_methanogenesis.html#methyl-based-methanogenesis-causal-graph-source-gap"
  },
  {
+  "discussion_id": "mixedacid-preparation-and-residual-route-boundaries",
+  "prompt": "Resolve exact stocks, residual routes and quantitative energy coupling without imposing universal branch necessity.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "mixed-acid fermentation",
+  "source_id": "traitmech:000027",
+  "source_file": "mixed_acid_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#mixed_acid_fermentation_enterobacterial"
+  ],
+  "rationale": "This representative E. coli graph combines explicitly separate experiments. Knappe (1969) measures formate and a coupled acetyl-product pool in partially purified K12 preparations, not an exact sequenced P09373 construct; activation and catalysis remain distinct. Fox (1986) is available only as the author abstract, so exact AckA preparation conditions are unresolved. AdhE assays follow cofactor turnover without independently measuring every product; Bunch (1997) uses extracts and contains unit/incubation inconsistencies, so exact rates are excluded. Gokarn (2000) flux and ATP outputs are model-derived. Zhang (2011) engineered E. coli C residual routes are not silently transferred to K12 or named as new enzymes. Extracellular pH and headspace oxygen do not establish cytoplasmic pH or purified-enzyme oxygen sensitivity. Exact Pta, AckA, AdhE, LdhA, FHL and Ppc accessions, full succinate substeps, whole-cell energy yields and other microbial lineages remain unresolved. Definition, hierarchy, canonical examples and REVIEWED status are preserved without renewed complete validation of their sources.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/mixed_acid_fermentation.html#mixedacid-preparation-and-residual-route-boundaries"
+ },
+ {
   "discussion_id": "nitrate-reduction-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence distinguishing assimilatory (Nas), respiratory (Nar), and dissimilatory/periplasmic (Nap) nitrate reductase reactions and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the representative NarGHI branch with primary evidence for native electron-transfer and energy-coupling steps and additional relevant pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "nitrate reduction",
   "source_id": "traitmech:000134",
   "source_file": "nitrate_reduction.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single overview snippet (DOI:10.1128/JB.181.21.6573-6584.1999) noting that nitrate reduction serves three purposes, without verbatim quotes for the individual reductase branches.",
+  "attaches_to": [
+   "causal_graphs#nitrate_reduction_narghi_reduction"
+  ],
+  "rationale": "A source-backed NarGHI catalytic and conditional growth branch is now represented. The broader mechanism gap remains open for the upstream donor chain, direct energy-coupling measurements and other pathways. The 2014 supplementary growth/construct details remain uninspected; the graph uses a separately inspected 2002 growth comparison. Assimilatory nitrate reduction and other respiratory nitrate reductases remain outside this representative branch.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10295,15 +11784,17 @@ window.searchData = [
  },
  {
   "discussion_id": "nitrate-respiration-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for respiratory nitrate reductase (NarGHI/NapAB), electron-transport phosphorylation, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the representative NarGHI branch with primary evidence for native electron-transfer and energy-coupling steps and additional relevant pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "nitrate respiration",
   "source_id": "traitmech:000122",
   "source_file": "nitrate_respiration.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single snippet (DOI:10.1126/science.1254070) contrasting denitrification and ammonification endpoints without enzyme-level nitrate-to-nitrite respiratory mechanism quotes.",
+  "attaches_to": [
+   "causal_graphs#nitrate_respiration_narghi_reduction"
+  ],
+  "rationale": "A source-backed NarGHI catalytic and conditional growth branch is now represented. The broader mechanism gap remains open for the upstream donor chain, direct energy-coupling measurements and other pathways. The 2014 supplementary growth/construct details remain uninspected; the graph uses a separately inspected 2002 growth comparison. Nap and NarZ branches, the upstream donor chain and downstream energy coupling remain outside this representative branch.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10333,13 +11824,13 @@ window.searchData = [
   "discussion_id": "nitrification-causal-graph-source-gap",
   "prompt": "Add a second independent evidence snippet covering ammonia monooxygenase / hydroxylamine oxidoreductase and nitrite oxidoreductase steps plus a strain-matched canonical example before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "nitrification",
   "source_id": "METPO:1005001",
   "source_file": "nitrification.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#nitrification_coupled_oxidation"
   ],
   "rationale": "The current record carries a single overview snippet (DOI:10.3389/fmicb.2020.01900) describing two-step oxidation of ammonia to nitrite and nitrate; a connected multi-edge graph requires at least two independent verbatim snippets without clause-splitting.",
   "num_experiments": 0,
@@ -10351,16 +11842,39 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/nitrification.html#nitrification-causal-graph-source-gap"
  },
  {
+  "discussion_id": "nitrification-comammox-intermediate-enzymology",
+  "prompt": "Resolve comammox HAO products and the NO-to-nitrite catalyst before adding individual catalytic edges.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "nitrification",
+  "source_id": "METPO:1005001",
+  "source_file": "nitrification.yaml",
+  "attaches_to": [
+   "causal_graphs#nitrification_coupled_oxidation"
+  ],
+  "rationale": "Kits et al. 2019 infers a likely NO-forming comammox HAO from homology and reports NO-scavenger sensitivity, but explicitly calls for protein characterization. PTIO inhibition has alternative cytotoxic explanations. The present graph therefore retains an aggregate ammonia-to-nitrite process and does not assign a direct HAO product or invent a nitric oxide oxidoreductase accession. This limitation applies to the representative Nitrospira branch, not to every nitrification lineage.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-019-09790-x"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/nitrification.html#nitrification-comammox-intermediate-enzymology"
+ },
+ {
   "discussion_id": "nitrite-respiration-causal-graph-source-gap",
-  "prompt": "Add a second independent evidence snippet covering electron donation or proton-motive-force coupling alongside NrfA/NirS/NirK nitrite reduction and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the representative NrfAH branch with source-backed alternative nitrite-respiration pathways and complete native donor-chain/energy-coupling steps.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "nitrite respiration",
   "source_id": "traitmech:000123",
   "source_file": "nitrite_respiration.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single evidence item (DOI:10.1074/jbc.M709090200) on Escherichia coli NrfA reduction of nitrite to ammonium; a connected multi-edge graph requires at least two independent verbatim snippets so no single quote is reused or clause-split across edges.",
+  "attaches_to": [
+   "causal_graphs#nitrite_respiration_nrfah_ammonification"
+  ],
+  "rationale": "The source-backed Wolinella NrfAH catalytic, electron-delivery and conditional respiratory branch is now represented. The broader gap remains open for NirS/NirK routes, complete native donor chains, direct energy-coupling measurements and experimentally verified stock identities. Do not generalize the purified E. coli electrochemistry in the older record evidence to the Wolinella mutant experiments.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10370,16 +11884,37 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/nitrite_respiration.html#nitrite-respiration-causal-graph-source-gap"
  },
  {
+  "discussion_id": "nitrogen-fixation-carriers-and-context-boundaries",
+  "prompt": "Extend physiological reductant supply, maturation and alternative-nitrogenase mechanisms with organism-matched primary evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "nitrogen fixation",
+  "source_id": "traitmech:000103",
+  "source_file": "nitrogen_fixation.yaml",
+  "attaches_to": [
+   "causal_graphs#nitrogen_fixation_nitrogenase"
+  ],
+  "rationale": "The present graph covers the Mo-nitrogenase reaction, a purified-protein electron-delivery sequence, and two bounded A.vinelandii protection mechanisms. Dithionite assays do not identify physiological carriers or their regeneration. The GO/Rhea reference ferredoxin pair is not transferred to this organism. Atomic conformational gating, full cellular energy/ion budgets, alternative nitrogenase cycles and regulatory/maturation pathways remain outside scope. Cytochrome bd protection is inferred from genetics, respiration and growth without direct intracellular oxygen measurement. FeSII extract activity and starvation protein stability are separate outcomes; ordinary growth does not require FeSII in the selected study. Two older papers were inspected as complete native abstracts, without detailed Methods or strain-accession resolution. The unchanged diazotrophy synonym source was not newly reviewed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/nitrogen_fixation.html#nitrogen-fixation-carriers-and-context-boundaries"
+ },
+ {
   "discussion_id": "nitrogen-respiration-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for nitrogen-oxide respiratory reductases, electron-transport chains, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the representative NarGHI branch with primary evidence for native electron-transfer and energy-coupling steps and additional relevant pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "nitrogen respiration",
   "source_id": "traitmech:000121",
   "source_file": "nitrogen_respiration.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 38-character snippet ('N oxides as terminal electron acceptors' in DOI:10.1128/mmbr.61.4.533-616.1997), which supports the upper-level class definition but not a multi-edge mechanism graph.",
+  "attaches_to": [
+   "causal_graphs#nitrogen_respiration_narghi_reduction"
+  ],
+  "rationale": "A source-backed NarGHI catalytic and conditional growth branch is now represented. The broader mechanism gap remains open for the upstream donor chain, direct energy-coupling measurements and other pathways. The 2014 supplementary growth/construct details remain uninspected; the graph uses a separately inspected 2002 growth comparison. Other oxidized nitrogen acceptors, denitrification and ammonification steps remain outside this nitrate-specific representative branch.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10448,6 +11983,82 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/organohalide_respiration.html#organohalide-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "organohalide-native-carriers-pcea-and-energy-gap",
+  "prompt": "Resolve the native electron-delivery chain, direct DET0318 catalytic identity and energetic coupling of individual reductive steps.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "organohalide respiration",
+  "source_id": "traitmech:000204",
+  "source_file": "organohalide_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#organohalide_respiration_pce_sketch"
+  ],
+  "rationale": "The represented terminal reactions were assayed with artificial donors using preparations from a strain195-containing enrichment. Fung2007 supports DET0318/PceA proteomic and cellular activity association, not isolated-locus sufficiency or knockout necessity. The assessed sources do not establish the physiological hydrogenase/carrier route, TceB anchoring, exact TceA iron-sulfur stoichiometry, direct proton/ATP yield, or growth on every biochemical substrate. Slow VC turnover in strain195 is distinct from demonstrated VC-respiring organisms; other taxa and organohalide mechanisms remain outside this representative branch.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/organohalide_respiration.html#organohalide-native-carriers-pcea-and-energy-gap"
+ },
+ {
+  "discussion_id": "oxphos-construct-coupling-and-alternative-chain-boundaries",
+  "prompt": "Resolve exact construct correspondences, direct proton-to-ATP stoichiometry and additional organism-matched respiratory entry branches.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Oxidative phosphorylation",
+  "source_id": "METPO:1000803",
+  "source_file": "oxidative_phosphorylation.yaml",
+  "attaches_to": [
+   "causal_graphs#oxidative_phosphorylation_chemiosmotic_coupling"
+  ],
+  "rationale": "The supported core distinguishes ATP synthesis from reverse hydrolysis, chemical proton bookkeeping from vectorial transport, and synthetic membranes from intact cells. Exact historical reference alignments, bo3 subunit accessions, physiological ATP yield, a narrower bacterial complex-IV ontology identity and source-matched complex-I or succinate-dehydrogenase branches remain separate follow-up. NDH-2 and the in vitro FRD preparation must not be silently substituted for those complexes. Unread supplementary files, figure pixels and raw measurements retain their source-specific access limits.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/oxidative_phosphorylation.html#oxphos-construct-coupling-and-alternative-chain-boundaries"
+ },
+ {
+  "discussion_id": "oxygenic-psi-independent-route",
+  "prompt": "Resolve the electron-transfer route supporting PSI-independent oxygenic photoautotrophy.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "oxygenic photosynthesis",
+  "source_id": "traitmech:000034",
+  "source_file": "oxygenic_photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#oxygenic_photosynthesis_water_splitting"
+  ],
+  "rationale": "Ludwiczak 2026 supports an engineered/evolved phenotype with background-dependent FusA substitutions and an incompletely segregated ndhB disruption. Reverse NDH-1 transfer, oxidase allocation and FusA/LmbP molecular effects remain proposed. Resolve direction-specific flux, co-mutation dependence and supplementary construct/segregation evidence before adding an alternative mechanistic graph; natural occurrence remains open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/oxygenic_photosynthesis.html#oxygenic-psi-independent-route"
+ },
+ {
+  "discussion_id": "oxygenic-d1-processing-source-limits",
+  "prompt": "Extend the bounded D1-processing branch with original assay and construct evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "oxygenic photosynthesis",
+  "source_id": "traitmech:000034",
+  "source_file": "oxygenic_photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#oxygenic_photosynthesis_water_splitting"
+  ],
+  "rationale": "The inspected 1994/2004 native abstracts support genetic/immunoblot and isolated-PSII dependencies. Full Methods/figures, exact D1 isoform/stock, detection limits, direct cleavage kinetics and temporal assembly order were not inspected because selected full-text routes failed. Preserve the distinction between isolated PSII and mutant membranes; Psb27 association alone is not a demonstrated causal step.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/oxygenic_photosynthesis.html#oxygenic-d1-processing-source-limits"
+ },
+ {
   "discussion_id": "perchlorate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level perchlorate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -10486,6 +12097,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/perchlorate_respiration.html#perchlorate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "perchlorate-physiological-electron-and-coupling-gap",
+  "prompt": "Resolve native electron delivery, internal oxygen utilization, direct energy coupling and regulatory signals with primary experiments.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "perchlorate respiration",
+  "source_id": "traitmech:000197",
+  "source_file": "perchlorate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#perchlorate_respiration_reduction_sketch"
+  ],
+  "rationale": "The selected native genetics and terminal chemistry support the core mechanism. They do not establish physiological electron partners, a complete ATP/ion balance, direct PcrPSR signaling or PcrD assembly steps. The checked perchlorate-activity GO term is obsolete; exact whole-module and Cld protein identities require separate curation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/perchlorate_respiration.html#perchlorate-physiological-electron-and-coupling-gap"
+ },
+ {
   "discussion_id": "photoferrotrophy-xref-gap",
   "prompt": "Resolve an exact external ontology class for photoferrotrophy before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -10506,7 +12136,7 @@ window.searchData = [
   "discussion_id": "photoferrotrophy-protein-example-gap",
   "prompt": "Resolve a live, audit-clean UniProt protein example for a taxon-specific photoferrotrophy branch.",
   "kind": "CURATION_TODO",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Other discussion",
   "source_name": "photoferrotrophy",
   "source_id": "traitmech:000193",
@@ -10520,16 +12150,171 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/photoferrotrophy.html#photoferrotrophy-protein-example-gap"
  },
  {
+  "discussion_id": "photoferrotrophy-pio-handoff-and-energy-budget",
+  "prompt": "Resolve PioA-to-PioC electron transfer, PioA processing/assembly and native photoferrotrophic energy/carbon budgets.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photoferrotrophy",
+  "source_id": "traitmech:000193",
+  "source_file": "photoferrotrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#photoferrotrophy_light_feii_oxidation"
+  ],
+  "rationale": "The selected studies support processing, PioAB-dependent FeII oxidation and PioC reaction-center donation in distinct assays. Direct PioA/PioC transfer, the processing protease, native assembly chronology, the reason for 2007/2019 PioB activity differences and quantitative cell budgets remain unmeasured or unresolved. A predicted conduit model and single-turnover redox equilibration cannot close these gaps.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/photoferrotrophy.html#photoferrotrophy-pio-handoff-and-energy-budget"
+ },
+ {
+  "discussion_id": "photosynthesis-terminology-and-hierarchy",
+  "prompt": "Reconcile the broad reaction-center parent label with carbon-fixation-specific photosynthesis terminology.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photosynthesis",
+  "source_id": "traitmech:000038",
+  "source_file": "photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#photosynthesis_chlorophyll_reaction_center"
+  ],
+  "rationale": "The maintained parent and anoxygenic child use a reaction-center umbrella. Bryant-Frigaard Box1 and GO0015979 instead require light-powered CO2 reduction. The exact trait xref is retracted and the narrower GO node is explicitly scoped. A future coordinated rename or hierarchy/definition revision must consider photoheterotrophs and existing child membership; do not silently narrow this parent alone.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/photosynthesis.html#photosynthesis-terminology-and-hierarchy"
+ },
+ {
+  "discussion_id": "photosynthesis-cross-branch-energy-limits",
+  "prompt": "Extend native branch-specific energy and carbon coupling with matched experimental preparations.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photosynthesis",
+  "source_id": "traitmech:000038",
+  "source_file": "photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#photosynthesis_chlorophyll_reaction_center"
+  ],
+  "rationale": "Early RC spectroscopy, isolated-chromatophore ATP/proton measurements, membrane-potential perturbations and cyanobacterial carbon incorporation come from different preparations. Native TypeI cyclic energy conservation, reverse transfer, complete donor/acceptor budgets and taxon-specific carbon pathways require their own evidence. The Altamura and Bryant bodies were accessed only as bounded text extractions, with no original PDF pixels or supplemental data.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/photosynthesis.html#photosynthesis-cross-branch-energy-limits"
+ },
+ {
+  "discussion_id": "phototrophy-native-context-and-energy-budgets",
+  "prompt": "Extend phototrophic energy conservation with matched native physiology and branch-specific coupling evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phototrophy",
+  "source_id": "traitmech:000037",
+  "source_file": "phototrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#phototrophy_light_energy_capture"
+  ],
+  "rationale": "The graph combines recombinant pumping/ATP evidence, isolated chromatophores and canonical cyanobacterial context. Native MED134 growth is conditional and includes sodium-linked metabolism. Other rhodopsin ion specificities, direct native ATP/PMF fluxes, complete carbon-assimilation budgets, light-damage chemistry and detailed photocycles need separately matched evidence. Do not infer energy conservation from pigmentation, a generic rhodopsin label or gene presence alone.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/phototrophy.html#phototrophy-native-context-and-energy-budgets"
+ },
+ {
+  "discussion_id": "propionate-cycle-energy-and-stock-boundaries",
+  "prompt": "Resolve complete strain-matched propionate-cycle flux, energy coupling and alternative routes beyond the supported transfer chemistry and culture products.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "propionic acid fermentation",
+  "source_id": "traitmech:000029",
+  "source_file": "propionic_acid_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#propionic_acid_fermentation_propionate"
+  ],
+  "rationale": "Primary enzyme reconstitution stops at malate and contains contamination-limited omission assays. Modern culture acids do not measure every intermediate, CO2 or ATP, while the Hall structure and current 12S reference retain accession/sequence differences. Additional primary enzyme, genetic and flux evidence is needed before restoring a complete cycle or fixed energy yield.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/propionic_acid_fermentation.html#propionate-cycle-energy-and-stock-boundaries"
+ },
+ {
+  "discussion_id": "proteorhodopsin-context-and-coupling-boundaries",
+  "prompt": "Extend native-host energy budgets, photocycle steps and growth mechanisms with organism-matched primary evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "proteorhodopsin phototrophy",
+  "source_id": "traitmech:000036",
+  "source_file": "proteorhodopsin_phototrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#proteorhodopsin_light_driven_proton_pump"
+  ],
+  "rationale": "The graph distinguishes direct pump assays, ATP-pool/inhibitor evidence and motor-based PMF readouts in different recombinant systems. It does not assign a universal transport direction across pH, photon/ATP or H+/ATP ratio, native-host ATP flux, reducing-equivalent limitation or growth benefit. The two formal chemical balances omit transported protons and Mg coordination. Blh and MED134 evidence is limited to complete native abstracts; detailed Methods, figures, inhibitor conditions and physiological coupling require further inspection. MED134 growth also depends on sodium-linked metabolism and is not attributed to PR alone. The unchanged rhodopsin-based-phototrophy synonym source was not newly reviewed. The broader retinal term and electronic channel annotation were rejected as exact graph groundings; detailed retinal-isomerization and residue-relay mechanisms remain outside scope.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/proteorhodopsin_phototrophy.html#proteorhodopsin-context-and-coupling-boundaries"
+ },
+ {
+  "discussion_id": "rtca-reaction-variants-and-assay-scope",
+  "prompt": "Resolve organism-matched flux, ferredoxin partners and reaction variants using full primary experiments.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "reductive tricarboxylic acid cycle",
+  "source_id": "traitmech:000021",
+  "source_file": "reductive_tca_cycle.yaml",
+  "attaches_to": [
+   "causal_graphs#rtca_reverse_tricarboxylic_acid_co2_fixation"
+  ],
+  "rationale": "The For/Kor carboxylation paper is available here only as a primary abstract; exact kinetics, controls and figures remain unverified. Prioretti2023 measured oxidative Aquifex reactions: OGOR transferred electrons through Fd6/Fd7, but PFOR-coupled MTZ activity was not detected. Fd7 pull-down of both enzymes does not establish separate Fd6 binding; narrative/table rate assignments disagree. Air inhibition of extract enzymes and stability of a ferredoxin are different measurements. Kim2006 does not authenticate a TLS stock, and current component accessions do not identify the whole enzyme. CCS product mass values disagree; CCL assay-volume prose and POR detector wording are not adopted as protocols. GO0003878 includes a proton absent from the UniProt/Rhea-linked reference equation; the chosen ACL ion forms balance without it. Other projected reactions omit complete carrier/proton accounting. Figure pixels, raw data and current primary validation of the aggregate isocitrate-forming alternatives remain open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/reductive_tca_cycle.html#rtca-reaction-variants-and-assay-scope"
+ },
+ {
+  "discussion_id": "respiration-branch-stock-and-ion-coupling-boundaries",
+  "prompt": "Extend organism-matched respiratory branches and resolve exact stocks, ion coupling and cellular energy yields.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "respiration",
+  "source_id": "METPO:1000800",
+  "source_file": "respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#respiration_electron_acceptor_energy_conservation",
+   "causal_graphs#respiration_paracoccus_no_energy_conservation"
+  ],
+  "rationale": "The two examples preserve oxygen versus non-oxygen experimental boundaries. They do not exhaust donor/acceptor diversity, native electron-entry routes, regulatory switching, complete redox/energy balances, ion specificity or cellular ATP flux. The generic complex-I, nitrate and anoxic-microsite assertions are outside these bounded examples without being declared absent. Exact historical constructs and the NosZ insertion/stock limitations remain open. The Simon overview is checked as an author abstract only; unread source components remain bounded.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/respiration.html#respiration-branch-stock-and-ion-coupling-boundaries"
+ },
+ {
   "discussion_id": "respiration-of-sulfur-compounds-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for dissimilatory sulfur/sulfate/thiosulfate reductases (e.g. DsrAB, PsrABC, PhsABC) and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the experimentally supported branch to native electron transport, energy conservation, soluble sulfur intermediates and directly measured product balance; assess other taxa and sulfur substrates separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "respiration of sulfur compounds",
   "source_id": "traitmech:000124",
   "source_file": "respiration_of_sulfur_compounds.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 42-character snippet ('sulfate, sulfur, or thiosulfate respiration' in DOI:10.3389/fmicb.2023.1108245) enumerating the respiratory subclasses without enzymatic mechanism quotes.",
+  "attaches_to": [
+   "causal_graphs#mr1_psra_sulfur_compound_respiration"
+  ],
+  "rationale": "Primary native deletion and chromosomal rescue now support a strain-matched mechanism branch. Direct PsrA catalysis, sulfur intermediate cycling and energy/product stoichiometry remain unresolved by the selected experiments. Supplemental specificity results and native figure pixels were not independently assessed.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10598,16 +12383,94 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/selenate_respiration.html#selenate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "selenate-native-donor-coupling-and-example-gap",
+  "prompt": "Resolve native cytochrome c4 necessity and eligible example metadata, membrane electron delivery and directly measured energy coupling.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "selenate respiration",
+  "source_id": "traitmech:000202",
+  "source_file": "selenate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#selenate_respiration_reduction_sketch"
+  ],
+  "rationale": "GU570563/ADD80241.1 matches D4P4Y6 exactly, but the current native entry is unreviewed PE4 without Proteomes or experimental PDB metadata, so it cannot satisfy the maintained ProteinExample route. Purified donor capability does not prove in-vivo necessity or exclusivity. Growth-inhibitor results support QCR participation indirectly; the alternative QDH identity, physical donor chain, SerD assembly and ATP/proton stoichiometry remain unresolved. Source supplements and full older Methods were unavailable.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/selenate_respiration.html#selenate-native-donor-coupling-and-example-gap"
+ },
+ {
+  "discussion_id": "slp-construct-flux-and-alternative-route-boundaries",
+  "prompt": "Resolve exact construct correspondences, in vivo ATP flux and additional microbial SLP routes beyond the two supported local transfers.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Substrate-level phosphorylation",
+  "source_id": "METPO:1000804",
+  "source_file": "substrate_level_phosphorylation.yaml",
+  "attaches_to": [
+   "causal_graphs#substrate_level_phosphorylation_direct_atp"
+  ],
+  "rationale": "The selected evidence distinguishes purified tagged YbcF, archaeal crude-extract chemistry and E. coli gene-deletion ATP pools. Exact historical sequence alignments, complete metabolic energy balances, additional kinase routes and the HSC5 ArcC biochemical mechanism require separate primary evidence. Source-specific figure and supplementary access limits remain explicit.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/substrate_level_phosphorylation.html#slp-construct-flux-and-alternative-route-boundaries"
+ },
+ {
+  "discussion_id": "sulfur-oxidation-unresolved-native-pathway-coupling",
+  "prompt": "Resolve native sulfur transfer, transport and energy coupling without treating genetic contribution or a proposed model as direct intermediate evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "sulfur oxidation",
+  "source_id": "traitmech:000106",
+  "source_file": "sulfur_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#sulfur_oxidation_sox"
+  ],
+  "rationale": "JMP134 mutant phenotypes support roles for SQR, PDO and Sox, but supernatant sulfite was undetected at a10microM limit and intracellular GSSH/flux was not measured. Partial complementation, possible polar effects, residual pathways, abiotic sulfide loss and incomplete sulfur recovery remain. The nonenzymatic sulfite-to-thiosulfate edge and Tth product balance are withheld; physiological electron acceptors/ATP yield, FCSD molecular transfer and other bacterial/archaeal routes need distinct primary evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/sulfur_oxidation.html#sulfur-oxidation-unresolved-native-pathway-coupling"
+ },
+ {
+  "discussion_id": "sulfur-oxidation-protein-identity-and-inherited-scope",
+  "prompt": "Resolve exact active bacterial SQR/PDO example identities and assess the inherited broad definition independently.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "sulfur oxidation",
+  "source_id": "traitmech:000106",
+  "source_file": "sulfur_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#sulfur_oxidation_sox"
+  ],
+  "rationale": "Q3SJ10/Tbd1407 is an unreviewed predicted protein with conflicting NADH-quinone annotations; transcription does not prove catalytic SQR identity, so the former example is retracted. The exact JMP134 SQR accession Q46V88 is archived/deleted and is not silently replaced. Broad protein families/complex candidates were rejected where not exact. The inherited Ghosh definition and Friedrich review-level evidence are preserved outside this focused primary mechanism review; REVIEWED status is retained without new human sign-off.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/sulfur_oxidation.html#sulfur-oxidation-protein-identity-and-inherited-scope"
+ },
+ {
   "discussion_id": "sulfur-respiration-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for polysulfide/elemental-sulfur reductase (PsrABC or SreABC), sulfide production, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the experimentally supported branch to native electron transport, energy conservation, soluble sulfur intermediates and directly measured product balance; assess other taxa and sulfur substrates separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "sulfur respiration",
   "source_id": "traitmech:000125",
   "source_file": "sulfur_respiration.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 48-character snippet ('using sulfur as an alternative electron acceptor' in DOI:10.3389/fmicb.2023.1108245) without a second independent mechanistic quote to support a connected multi-edge graph.",
+  "attaches_to": [
+   "causal_graphs#mr1_psra_elemental_sulfur_growth"
+  ],
+  "rationale": "Primary native deletion and chromosomal rescue now support a strain-matched mechanism branch. Direct PsrA catalysis, sulfur intermediate cycling and energy/product stoichiometry remain unresolved by the selected experiments. Supplemental specificity results and native figure pixels were not independently assessed.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10655,16 +12518,37 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/tetrathionate_respiration.html#tetrathionate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "tetrathionate-respiration-energetic-regulatory-limits",
+  "prompt": "Resolve physiological electron donation, direct regulatory chemistry and energy coupling with primary measurements.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "tetrathionate respiration",
+  "source_id": "traitmech:000200",
+  "source_file": "tetrathionate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#tetrathionate_respiration_ttr_pathway_sketch"
+  ],
+  "rationale": "The inspected sources support native genetic contributions, substrate/product chemistry and expression/growth phenotypes. Direct phosphotransfer, ligand binding, localization, proton coupling and ATP yield are not demonstrated; regulatory bypass, TtrS start-site differences and growth-readout confounding remain explicit.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/tetrathionate_respiration.html#tetrathionate-respiration-energetic-regulatory-limits"
+ },
+ {
   "discussion_id": "thiosulfate-respiration-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for thiosulfate reductase (PhsABC), sulfite/sulfide products, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the experimentally supported branch to native electron transport, energy conservation, soluble sulfur intermediates and directly measured product balance; assess other taxa and sulfur substrates separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "thiosulfate respiration",
   "source_id": "traitmech:000126",
   "source_file": "thiosulfate_respiration.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 45-character snippet ('sulfur- and thiosulfate reducing type strain' in DOI:10.3389/fmicb.2023.1108245) without enzymatic or product-level quotes needed for a multi-edge causal graph.",
+  "attaches_to": [
+   "causal_graphs#mr1_and_salmonella_thiosulfate_respiration"
+  ],
+  "rationale": "Primary native deletion and chromosomal rescue now support a strain-matched mechanism branch. Direct PsrA catalysis, sulfur intermediate cycling and energy/product stoichiometry remain unresolved by the selected experiments. Supplemental specificity results and native figure pixels were not independently assessed.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10672,6 +12556,44 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/thiosulfate_respiration.html#thiosulfate-respiration-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "threehp-loop-boundaries-and-evidence-scope",
+  "prompt": "Resolve remaining organism-matched flux, detailed enzyme architecture and primary assay gaps.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "3-hydroxypropionate bicycle",
+  "source_id": "traitmech:000023",
+  "source_file": "three_hydroxypropionate_bicycle.yaml",
+  "attaches_to": [
+   "causal_graphs#three_hp_bicycle_chloroflexus"
+  ],
+  "rationale": "PCS was available only as a primary abstract; its full Methods and exact stock remain unverified. The 2009 supplement was inaccessible, so detailed NMR assignments, supplementary controls and some purification data were not inspected. MCR peakX was not matched to an authentic semialdehyde standard; metal stimulation does not identify a unique physiological cofactor. ACC/PCC roles do not establish a common or distinct polypeptide architecture. Grouped epimerase/mutase and malate-regeneration steps need targeted primary review for finer granularity. Mct intermediate proposals, adjacent-gene cotranscription and partial gene presence do not establish a solved catalytic mechanism, common regulator or complete autotrophy. Selected reference-ion balances are not measured intracellular speciation, and graph projections omit complete cofactors and whole-cell energy costs.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/three_hydroxypropionate_bicycle.html#threehp-loop-boundaries-and-evidence-scope"
+ },
+ {
+  "discussion_id": "threehpfourhb-enzyme-variants-and-evidence-scope",
+  "prompt": "Resolve remaining native flux, cofactor and enzyme-assignment limits without collapsing archaeal variants.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "3-hydroxypropionate/4-hydroxybutyrate cycle",
+  "source_id": "traitmech:000024",
+  "source_file": "three_hydroxypropionate_four_hydroxybutyrate_cycle.yaml",
+  "attaches_to": [
+   "causal_graphs#three_hp_four_hb_sulfolobales"
+  ],
+  "rationale": "Msed_2001/Msed_1423 dominance is supported by kinetics, genomic context and measured or prior expression evidence, not deletion mutants or direct intracellular flux partition. Msed_0399 remains catalytically verified; Msed_0394 also has ligase activity. Detailed purified reductase measurements sometimes used S.tokodaii homologs, and the native 3HP ligase paper used an engineered homolog for recombinant measurements. Oxygen stability, metal stimulation and modeled oligomer/active-site structures are condition-bounded observations or hypotheses. Nmar proteins and ADP-forming ligases require a separate organism-matched mechanism. Mixed reference protonation states, omitted oxidized cofactors and adenylate products preclude a complete atom/charge-balanced graph or universal energy budget. Figure pixels, supplements and raw data were not independently inspected; the 2003 carboxylase source was accessible as retained publisher text extraction, not native HTML/PDF.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/three_hydroxypropionate_four_hydroxybutyrate_cycle.html#threehpfourhb-enzyme-variants-and-evidence-scope"
  },
  {
   "discussion_id": "trimethylamine-n-oxide-respiration-xref-gap",
@@ -10712,6 +12634,44 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/trimethylamine_n_oxide_respiration.html#trimethylamine-n-oxide-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "tmao-native-coupling-and-pressure-causality-gap",
+  "prompt": "Establish native TorCA genetic necessity, membrane electron transfer and energy coupling, and test the proposed pressure-adaptation role directly.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "trimethylamine N-oxide respiration",
+  "source_id": "traitmech:000199",
+  "source_file": "trimethylamine_n_oxide_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#tmao_respiration_tor_pathway_sketch"
+  ],
+  "rationale": "The selected culture perturbation and purified engineered-system experiments support complementary physiological and biochemical claims. Their linkage does not prove module-only growth sufficiency, native energetic stoichiometry or the predicted TorC domain motion. YLB-09 pressure-associated omics require TMA product, growth and genetic intervention evidence before a causal survival mechanism is assigned.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/trimethylamine_n_oxide_respiration.html#tmao-native-coupling-and-pressure-causality-gap"
+ },
+ {
+  "discussion_id": "wood-ljungdahl-pathway-primary-chemistry-and-physiology-boundaries",
+  "prompt": "Extend the summarized bacterial branches with organism-matched primary evidence for cofactor coupling, carrier-state identities and energetic variants.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Wood-Ljungdahl pathway",
+  "source_id": "traitmech:000022",
+  "source_file": "wood_ljungdahl_pathway.yaml",
+  "attaches_to": [
+   "causal_graphs#wood_ljungdahl_reductive_acetyl_coa"
+  ],
+  "rationale": "The selected primary evidence separates forward ACS product formation from recombinant exchange assays. The review supports the pathway context but its tentative energy-coupling and gene assignments are not converted into established mechanism. Whole carrier structures, exact historical sequences, uninspected figure pixels and complete product/energy balances remain unresolved. The preserved definition has broader scope than this representative bacterial graph. The exemplar now uses the inspected review instead of treating the previously linked genome paper as newly authenticated.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/wood_ljungdahl_pathway.html#wood-ljungdahl-pathway-primary-chemistry-and-physiology-boundaries"
+ },
+ {
   "discussion_id": "akinete-exact-xref-gap",
   "prompt": "Resolve exact external ontology xrefs for the cyanobacterial akinete morphology trait.",
   "kind": "CURATION_TODO",
@@ -10730,7 +12690,7 @@ window.searchData = [
  },
  {
   "discussion_id": "akinete-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for cyanobacterial akinete differentiation regulators (e.g. AvaK, HepA) and envelope glycolipid/polysaccharide biosynthesis before constructing causal_graphs.",
+  "prompt": "Resolve insertion polarity, HglB reaction chemistry and additional akinete differentiation pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -10738,13 +12698,13 @@ window.searchData = [
   "source_id": "traitmech:000185",
   "source_file": "akinete.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#akinete_envelope_glycolipid_formation"
   ],
-  "rationale": "The current record carries morphological and ecological-survival snippets in Nostocales (DOI:10.1159/000517443, DOI:10.3389/fmicb.2025.1677844) without developmental gene or biosynthetic pathway quotes.",
+  "rationale": "Primary main texts, Garg2021 Figures3\u20135 and the complete three-page supplement now support a bounded envelope-layer graph and an exact Ava_2595 reference. The insertion-only HglB evidence lacks rescue and alters downstream hetN expression during heterocyst induction. Nonpolar alleles, complementation and matched developmental-stage controls would resolve specific contributions to lipid synthesis, deposition, differentiation timing and stress survival. The catalytic reaction and proposed water-efflux or mechanical-protection mechanism were not directly measured. AvaK expression is not by itself proof of regulatory causality. HepA, hopanoid, peptidoglycan and upstream signaling branches require separate primary-source and native-identity review; their discovery leads are not encoded here. The canonical example, definition and PROPOSED status remain unchanged.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1159/000517443"
+   "DOI:10.3389/fmicb.2021.645028"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/morphology/akinete.html#akinete-causal-graph-source-gap"
@@ -10768,7 +12728,7 @@ window.searchData = [
  },
  {
   "discussion_id": "baeocyte-formation-mechanism",
-  "prompt": "Resolve developmental mechanisms without inferring them from sequence features.",
+  "prompt": "What initiates partitioning, and how do the division planes develop in each strain?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -10776,12 +12736,70 @@ window.searchData = [
   "source_id": "traitmech:000672",
   "source_file": "baeocyte_formation.yaml",
   "attaches_to": [],
-  "rationale": "Formation, release and subsequent growth are distinct stages. Do not impose an invariant cell count, diameter, release route, motility, dormancy, sheath state or lack of growth between divisions on the whole class. Gene predictions and static morphology do not establish a protein-resolved formation mechanism. A causal graph is deferred pending direct perturbation evidence and authority-verified protein examples; the mechanism is not claimed biologically absent.",
+  "rationale": "In Pleurocapsa sp. CALU 1126, Pinevich et al. describe multiple chromatin regions before the cell partitions. Repeated divisions without intervening growth account for the small size of the products. The observations leave open what initiates division and how the cell positions each new partition. The sequence study of CALU 1126 identifies a division gene but does not test its role in baeocyte formation.\n\nIn Waterburya agarophytonicola KI4, the daughters are already present when the outer wall breaks. Images of different cells do not establish the order or spacing of divisions. The CALU 1126 sequence cannot resolve those questions for KI4. The class requires no fixed number, size threshold, release route, motility, dormancy, sheath state or interval between divisions.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/baeocyte_formation.html#baeocyte-formation-mechanism"
+ },
+ {
+  "discussion_id": "brown-pigmented-extracellular-color",
+  "prompt": "Does a brown extracellular product establish the color of the yeast cells?",
+  "kind": "INTERPRETATION",
+  "status": "RESOLVED",
+  "is_gap": "Other discussion",
+  "source_name": "brown pigmented",
+  "source_id": "METPO:1003023",
+  "source_file": "brown_pigmented.yaml",
+  "attaches_to": [],
+  "rationale": "In Yarrowia lipolytica, homogentisic acid can accumulate outside cells. The acid can oxidize and polymerize to form brown pyomelanins.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1128/AEM.67.8.3463-3468.2001",
+   "DOI:10.1128/AEM.67.8.3463-3468.2001"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/brown_pigmented.html#brown-pigmented-extracellular-color"
+ },
+ {
+  "discussion_id": "capsule-assembly-scope-and-binding-mechanism",
+  "prompt": "Resolve Wzi binding-to-organization chemistry and add independently supported upstream and alternative capsule assembly pathways.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "capsule",
+  "source_id": "traitmech:000063",
+  "source_file": "capsule.yaml",
+  "attaches_to": [
+   "causal_graphs#capsule_polysaccharide_protection"
+  ],
+  "rationale": "The representative graph supports direct binding and cell-surface organization, not all capsule biogenesis. Wzx/Wzy synthesis, Wza export, Wzc autophosphorylation/Wzb dephosphorylation and ABC-dependent or polypeptide capsule systems need separate primary evidence and native identities. The previous wording incorrectly attributed the phosphorylation cycle to Wzb alone. Dong2006 Wza structure is inspected background, not direct proof of proposed gating or polymer flux. Wzi nucleation kinetics, exact polymer contacts and continuing anchor requirements remain unresolved. Quantitative mutant complementation can depend on expression conditions. Singh2022 (DOI:10.1128/spectrum.01517-21) supports additional WaaL/O-antigen-dependent retention in B5055, with unresolved forces and no direct proof of capsule-polymer ligation. This independent pathway needs a separately grounded graph; Chedid, B5055 and 889/50 proteins must not be silently substituted. The unchanged definition, canonical example and record-level evidence are outside this graph-focused review.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/capsule.html#capsule-assembly-scope-and-binding-mechanism"
+ },
+ {
+  "discussion_id": "carboxysome-assembly-and-permeability-scope",
+  "prompt": "Resolve native transport, assembly chronology and lineage-specific carbon-concentrating mechanisms.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "carboxysome",
+  "source_id": "traitmech:000072",
+  "source_file": "carboxysome.yaml",
+  "attaches_to": [
+   "causal_graphs#carboxysome_co2_concentrating"
+  ],
+  "rationale": "Imaging in PCC 7942 places a detectable RuBisCO focus before a clear CcmK4 signal. The timing of the other shell proteins, the cause of shell recruitment and the point of complete closure remain open. CcmN-associated CcaA was not detected in the represented pulldown, and CcmM carbonic-anhydrase activation is not established. The S39A phenotype does not isolate flux from shell organization. Engineered alpha-shell pH measurements and synthetic whole-shell gas simulations cannot set universal native permeability, internal pH or CO2-retention values. Complete alpha assembly and carbonic-anhydrase chemistry need separate directly supported branches.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/carboxysome.html#carboxysome-assembly-and-permeability-scope"
  },
  {
   "discussion_id": "coenobium-formation-scope-and-hierarchy",
@@ -10804,7 +12822,7 @@ window.searchData = [
   "discussion_id": "coenobium-formation-development-and-mechanism",
   "prompt": "Resolve organism-specific colony development before graphing.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "coenobium formation",
   "source_id": "traitmech:000655",
@@ -10816,6 +12834,28 @@ window.searchData = [
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/coenobium_formation.html#coenobium-formation-development-and-mechanism"
+ },
+ {
+  "discussion_id": "curved-shaped-after-release",
+  "prompt": "Why does a bend persist after a cell leaves the chamber?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "curved shaped",
+  "source_id": "METPO:1000670",
+  "source_file": "curved_shaped.yaml",
+  "attaches_to": [
+   "causal_graphs#caulobacter_curvature_under_confinement"
+  ],
+  "rationale": "A rod that simply springs back would straighten as soon as the constraint disappears. In Figure 4, released cells lost curvature gradually during growth and retained it when growth stopped. The authors suggest that confinement changes how the wall grows. Their measurements of unequal wall extension in Figure 3 concern other cells. How much new wall accumulated along each side of a confined rod remains unknown.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1038/emboj.2009.61",
+   "DOI:10.1038/emboj.2009.61"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/curved_shaped.html#curved-shaped-after-release"
  },
  {
   "discussion_id": "multiseriate-trichome-scope",
@@ -10836,15 +12876,17 @@ window.searchData = [
  },
  {
   "discussion_id": "multiseriate-trichome-mechanism",
-  "prompt": "Resolve native division-plane control without conflating experimental states.",
+  "prompt": "What controls division orientation during native multiseriate growth?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "cyanobacterial multiseriate trichome formation",
   "source_id": "traitmech:000676",
   "source_file": "cyanobacterial_multiseriate_trichome_formation.yaml",
-  "attaches_to": [],
-  "rationale": "The cited studies distinguish natural developmental states, environment-associated changes and engineered protein overexpression. Do not transfer an engineered phenotype to a natural canonical example or infer a gene mechanism from transcript correlations. Neither salt exposure, a fixed row number, a persistent filament length nor a fitness benefit defines the whole class. No causal graph is proposed pending a protein-resolved native mechanism with verified accessions; mechanism is deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#division_planes_and_adjacent_rows_in_fischerella"
+  ],
+  "rationale": "The expression experiment supports a contribution of FtsZ to the observed change in division planes. It leaves the relationship between abundance and orientation unresolved. The separate environmental and field comparisons do not establish an FtsZ mechanism. Chlorogloeopsis already formed multiseriate trichomes in the reference condition. Neither the transcript correlations nor the proposed interaction with MreB establishes a native switch.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -10886,6 +12928,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/cyanophycin_granule.html#cyanophycin-granule-mechanism-scope"
  },
  {
+  "discussion_id": "cyanophycin-granule-priming-and-architecture",
+  "prompt": "Resolve native primer-generating protein identity and distinguish granule architecture from polymer-pathway physiology.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "cyanophycin granule",
+  "source_id": "traitmech:000673",
+  "source_file": "cyanophycin_granule.yaml",
+  "attaches_to": [
+   "causal_graphs#cyanophycin_synthesis_and_storage"
+  ],
+  "rationale": "The SuCphA1 construct supports N-domain primer release, but two bounded UniProt queries did not establish a native accession and no accession is inferred. The first de novo seed reaction remains a model. CphA-eGFP localization in a wild-type background and cphA-deletion physiology do not isolate nucleation, fusion, material phase or architectural necessity. Direct catabolic enzymes, isotope-traced nitrogen mobilization and distinct native lineages require additional evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/cyanophycin_granule.html#cyanophycin-granule-priming-and-architecture"
+ },
+ {
   "discussion_id": "expansion-sliding-scope-and-naming",
   "prompt": "Retain the qualified expansion-driven scope without settling broader sliding terminology.",
   "kind": "CONTROVERSY",
@@ -10924,18 +12985,23 @@ window.searchData = [
  },
  {
   "discussion_id": "expansion-sliding-examples-and-mechanisms",
-  "prompt": "Ground taxon-specific examples and causal branches before adding a graph.",
+  "prompt": "Resolve physical and lineage-specific mechanism gaps beyond the representative Bacillus graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "expansion-driven sliding motility",
   "source_id": "traitmech:000703",
   "source_file": "expansion_driven_sliding_motility.yaml",
-  "attaches_to": [],
-  "rationale": "DS64 is engineered hag-replacement material. For mc2 155, the first-person provenance account DOI:10.1128/microbiolspec.MGM2-0037-2013 describes a laboratory-selected, plasmid-cured mutant derivative. Neither is presented as an unqualified natural canonical example. These qualifications do not invalidate the observed phenotype. No exact taxon-paired protein branch is established here, and the hydraulic molecular mechanism remains unresolved. Defer the graph rather than impose one lineage's mechanism or use NONMECHANISTIC to bypass grounding. Gene presence, appendage absence and predicted motility annotations cannot establish observed passive surface expansion. External equivalences remain unasserted.",
+  "attaches_to": [
+   "causal_graphs#bacillus_matrix_assisted_passive_expansion"
+  ],
+  "rationale": "Primary NCIB3610 and DK1042 studies now support a bounded surfactin/EPS/TasA/BslA graph with loss, rescue and imaging evidence. The unmodified NCIB3610 control provides a qualified canonical phenotype example; DS64, DK1042 hag and mc2 155 retain their engineered or laboratory-selected provenance. Reviewed strain168 proteins exactly match selected full-length NCIB3610 genome translations, without certifying experimental stock alleles or the tagged/truncated constructs. TasA effects are partial and phase-dependent; chemical EPS rescue fails in sliding, and BslA lysate rescue is partial. Quantitative friction, adhesion, bending rigidity, diffusion and private benefits remain unresolved. Pollitt2025 main figures and the actual supplement were rechecked: digitate-colony extension is interpreted hydraulically, without direct force measurement, and unobserved division does not mean absent growth. Pellicle removal does not prevent extension. Channel metabolites remain tentative mass matches, not identified causal molecules; conventional circular-colony GPL genetics are not transferred to the digitate mechanism. Raw movies were not reanalysed. No universal microbial protein pathway, gravity-only surfing equivalence or NONMECHANISTIC bypass is asserted.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pbio.1002141",
+   "DOI:10.1038/s41396-022-01279-8"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/expansion_driven_sliding_motility.html#expansion-sliding-examples-and-mechanisms"
  },
@@ -10958,7 +13024,7 @@ window.searchData = [
  },
  {
   "discussion_id": "false-branching-mechanism",
-  "prompt": "Resolve mechanisms separately for each developmental mode.",
+  "prompt": "What makes a trichome or its sheath break at a particular site?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -10966,7 +13032,7 @@ window.searchData = [
   "source_id": "traitmech:000675",
   "source_file": "false_branching.yaml",
   "attaches_to": [],
-  "rationale": "The inspected microscopy supports a phenotype and cellular developmental routes, not an accession-resolved protein mechanism. Taxonomic sequence markers do not establish causality. Do not require necridia, heterocytes, a fixed branch count, one division plane, a universal trigger or a fitness benefit. No causal graph is proposed pending direct mechanistic evidence and verified protein examples; a mechanism is not claimed biologically absent.",
+  "rationale": "In Scytonema foetidum the authors describe breaks at lateral loops and separation near necridia. The geometry explains how a false branch can arise. The sequence markers used to identify the species do not identify the cause of breakage. Neither a necridium nor a heterocyte is obligatory. Bundle partitioning remains a separate route. The images do not establish a universal number of branches, division plane, trigger or fitness effect.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -10991,6 +13057,67 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/ferrosome.html#ferrosome-xref-gap"
  },
  {
+  "discussion_id": "ferrosome-protein-chemistry-and-membrane-biogenesis",
+  "prompt": "Resolve individual Fez activities, membrane formation and iron remobilization.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ferrosome",
+  "source_id": "traitmech:000527",
+  "source_file": "ferrosome.yaml",
+  "attaches_to": [
+   "causal_graphs#ferrosome_iron_storage"
+  ],
+  "rationale": "Collective genetic requirements and protein co-fractionation do not establish stoichiometry, isolated transporter substrate/direction, iron oxidation chemistry, membrane budding or release of stored iron. The component roster and conditional physiological phenotype differ across lineages. Current CD196 protein accessions are deleted; active R20291 entries have identical sequences but a different strain identity. Recent unassessed preprint leads remain follow-up rather than evidence for this graph.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/ferrosome.html#ferrosome-protein-chemistry-and-membrane-biogenesis"
+ },
+ {
+  "discussion_id": "flagellated-primary-assembly-scope",
+  "prompt": "Extend primary-supported flagellar biogenesis beyond the represented cap and junction branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "flagellated",
+  "source_id": "METPO:1000704",
+  "source_file": "flagellated.yaml",
+  "attaches_to": [
+   "causal_graphs#flagellated_cap_assembly_and_filament_retention"
+  ],
+  "rationale": "The representative graph replaces broad review-led motor, export and chemotaxis branches with directly assessed structural assembly and retention phenotypes. Motor switching and locomotion are not encoded as causes of appendage possession. This is not a finding that prior export or basal-body mechanisms are false; those assembly stages, other flagellins and taxa require separately bounded primary evidence. Domain-binding, fusion structures and ensemble maps do not establish a unique native kinetic cycle or a universal rigidity requirement. A single-replicate FlgK shearing result remains explicitly qualified. Existing definition, hierarchy, record-level evidence, mapping status and prior canonical examples are retained; the malformed inherited definition wording is outside this graph curation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/flagellated.html#flagellated-primary-assembly-scope"
+ },
+ {
+  "discussion_id": "flask-shaped-neck-width",
+  "prompt": "What sets the width of the neck as Lacrymaria olor extends?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "flask shaped",
+  "source_id": "METPO:1000675",
+  "source_file": "flask_shaped.yaml",
+  "attaches_to": [
+   "causal_graphs#lacrymaria_neck_unfolding"
+  ],
+  "rationale": "Qin et al. distinguish helical folding of the neck from small local bends in its supporting fibers. The authors report that the neck widens as the helix folds during contraction. Their images compare cell states. They leave open how much each type of folding changes the width of a given segment as it extends again. The physical models of Flaum and Prakash explain how folds guide extension. A further question is how the cell first establishes a narrow neck next to a broad body.",
+  "num_experiments": 0,
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1016/j.cub.2024.09.003",
+   "DOI:10.1016/j.cub.2024.09.003",
+   "DOI:10.1126/science.adk5511"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/flask_shaped.html#flask-shaped-neck-width"
+ },
+ {
   "discussion_id": "adhesive-column-scope-and-parent",
   "prompt": "Resolve a closer fungal trap-morphology parent.",
   "kind": "CURATION_TODO",
@@ -11009,18 +13136,26 @@ window.searchData = [
  },
  {
   "discussion_id": "adhesive-column-strains-and-mechanism",
-  "prompt": "Resolve natural strain provenance and column-specific mechanisms.",
+  "prompt": "Resolve column-specific molecular causation and remaining YMF strain provenance.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal adhesive-column trap formation",
   "source_id": "traitmech:000681",
   "source_file": "fungal_adhesive_column_trap_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Live NCBI https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=taxonomy&id=47266 resolves Dactylellina cionopaga at species rank, with Monacrosporium cionopagum and Dactylella cionopaga synonyms. It does not identify YMF1.01472 as a strain accession or establish its origin. The 2020 paper's cionopagum spelling and experimental strain must be reconciled before a canonical example is added; do not conflate strains across these papers. Formation, adhesion, capture, penetration and digestion are separate endpoints; formation alone does not guarantee capture in every condition. Protein-resolved causal graphs require column-specific perturbation/complementation evidence and taxon-paired accessions. Sequence features and expression correlations are not validated phenotype predictors. No mechanism is transferred from nets, knobs or rings; mechanism is deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs"
+  ],
+  "rationale": "Fresh NCBI taxon 47266 resolves Dactylellina cionopaga at species rank and retains Monacrosporium cionopagum and Dactylella cionopaga synonyms. The 2012 AS3.6776 (SQ27-3) soil-isolate example is now explicitly supported, but it is not equated to the 2020 YMF1.00569 or 2016 YMF1.01472 stock. Full Su2016 Methods establish a reported culture-collection context for YMF1.01472, not its isolation origin. Snodprot is a specific sequence-defined lead: current unreviewed UniProt G3FEJ1 (143 residues, entry 22/sequence 1) links AS3.6776, JF699730/AEN99945.1 and the 2012 paper. Current automatic signal-peptide prediction spans residues 1-19 whereas the paper predicted 17; neither is a measured cleavage site. Its temporal expression, fixed-sample localization and recombinant effects on nematode behavior do not establish fungal column formation. There is no column-specific Snodprot deletion/rescue or direct receptor interaction in the inspected paper; its proposed neuronal targets are hypotheses. Ji2020 adhesion-gene expansion and upregulation are correlations, with the cited perturbation performed in a network-former. Ammonia induction provides environmental-response evidence but no column-specific molecular sensor or signaling chain. Formation, adhesion, capture, penetration and digestion remain separate. A qualified natural phenotype example and an exact protein-reference lead do not close the graph gap; no mechanism is transferred from nets, knobs or rings and no generic placeholder is added. This is a bounded unresolved gap, not an assertion that no relevant mechanism exists anywhere.\n\nWhat did the authors count? In Figure 1B of Yu et al., the two curves represent traps and adhering nematodes. The graph gives no separate count for columns. The two arrows in Figure 5B identify examples of columns in the same isolate. The image does not show the order in which the cells formed. In Su et al., the graph of trap counts concerns another species. Neither graph tracks the appearance of a column in an individual hypha.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 5,
+  "evidence_refs": [
+   "DOI:10.1271/bbb.120173",
+   "DOI:10.1111/lam.12557",
+   "DOI:10.1016/j.isci.2020.101057",
+   "DOI:10.1271/bbb.120173",
+   "DOI:10.1111/lam.12557"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_adhesive_column_trap_formation.html#adhesive-column-strains-and-mechanism"
  },
@@ -11034,11 +13169,14 @@ window.searchData = [
   "source_id": "traitmech:000681",
   "source_file": "fungal_adhesive_column_trap_formation.yaml",
   "attaches_to": [],
-  "rationale": "The current definition retains serially arranged cells, supported by Ji's Introduction. The newly inspected 2020 Transparent Methods, Fungal strains, PDF page 12, describes columns containing one or more cells. Preserve this source-level difference pending review of single-cell columns versus knobs; do not silently broaden the child or make cell number the sole discriminator. Both usages fit fungal nematode-trap formation, so this question does not reopen the resolved parent gap. The supplement names YMF1.00569 from Deqin soil, not the 2016 paper's YMF1.01472. That provenance does not establish identity between the strains or a canonical example. The earlier evidence notes record limited supplement access at initial curation; this follow-up adds the inspected page without claiming a complete supplement audit.",
+  "rationale": "The current definition retains serially arranged cells, supported by Ji's Introduction. The newly inspected 2020 Transparent Methods, Fungal strains, PDF page 12, describes columns containing one or more cells. Preserve this source-level difference pending review of single-cell columns versus knobs; do not silently broaden the child or make cell number the sole discriminator. Both usages fit fungal nematode-trap formation, so this question does not reopen the resolved parent gap. The supplement names YMF1.00569 from Deqin soil, not the 2016 paper's YMF1.01472. That provenance does not establish identity between the strains or a canonical example. The earlier evidence notes record limited supplement access at initial curation; this follow-up adds the inspected page without claiming a complete supplement audit.\n\nThe position of the adhesive surface helps distinguish the forms. Ji et al. describe a series of cells in a column and a bulb at the end of a stalk in a knob. Figure 1G shows several columns. The number of columns in view gives no cell count for any one of them. The measurements in Figure 2 concern the thickness of material on the surface. Even the word \u201cbranch\u201d is ambiguous. Two papers call structures in Monacrosporium haptotylum branches and knobs, respectively. A report of a single cell needs enough detail to tell where the adhesive surface lies and how that cell relates to the supporting hypha.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 4,
   "evidence_refs": [
-   "DOI:10.1016/j.isci.2020.101057"
+   "DOI:10.1016/j.isci.2020.101057",
+   "DOI:10.1016/j.isci.2020.101057",
+   "DOI:10.1371/journal.pgen.1006017",
+   "DOI:10.1271/bbb.120173"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_adhesive_column_trap_formation.html#adhesive-column-cell-count-scope"
@@ -11070,10 +13208,15 @@ window.searchData = [
   "source_id": "traitmech:000679",
   "source_file": "fungal_adhesive_knob_trap_formation.yaml",
   "attaches_to": [],
-  "rationale": "Sequence features and expression correlations alone do not establish a necessary or sufficient gene effect. A protein-resolved causal graph requires perturbation and complementation evidence, relevant remaining figures and supplements, and taxon-paired accessions. Formation, adhesion, capture, penetration and digestion remain separate endpoints. No universal lectin, WSC-domain protein or signaling-gene requirement is asserted; mechanism is deferred, not claimed absent. Taxonomic membership alone does not establish this phenotype.",
+  "rationale": "Sequence features and expression correlations alone do not establish a necessary or sufficient gene effect. A protein-resolved causal graph requires perturbation and complementation evidence, relevant remaining figures and supplements, and taxon-paired accessions. Formation, adhesion, capture, penetration and digestion remain separate endpoints. No universal lectin, WSC-domain protein or signaling-gene requirement is asserted; mechanism is deferred, not claimed absent. Taxonomic membership alone does not establish this phenotype.\n\nWhat does a change in knob density tell us? Lei et al. count knobs per square centimetre. A field containing more hyphae could contain more knobs even if the fraction of tips forming knobs stayed the same. The images do not follow an identified tip through the change. Ji et al. describe the shape of a knob and measure the material on its surface. These observations leave open how the tip acquires that shape.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.1128/aem.02446-25",
+   "DOI:10.1016/j.isci.2020.101057",
+   "DOI:10.1111/lam.12557",
+   "DOI:10.1111/lam.12557"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_adhesive_knob_trap_formation.html#adhesive-knob-mechanism"
  },
@@ -11096,15 +13239,17 @@ window.searchData = [
  },
  {
   "discussion_id": "adhesive-net-mechanism",
-  "prompt": "Separate network morphogenesis from adhesion and predation mechanisms.",
+  "prompt": "Extend the supported Fus3 contribution while resolving signaling, fusion and adhesion mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal adhesive-net trap formation",
   "source_id": "traitmech:000678",
   "source_file": "fungal_adhesive_net_trap_formation.yaml",
-  "attaches_to": [],
-  "rationale": "The 2011 genomic/proteomic study contains mechanistic leads, but expression changes alone do not establish necessary or sufficient gene effects. Protein-resolved causal graphs require perturbation/complementation evidence, relevant remaining figures/supplements and taxon-paired accessions. Formation, adhesion, capture, penetration and digestion must remain separate endpoints. No universal lectin, signaling or fusion-gene requirement is asserted; mechanism is deferred, not claimed absent. Sequence annotation or taxonomic membership alone does not establish this phenotype.",
+  "attaches_to": [
+   "causal_graphs#fungal_adhesive_net_trap_formation_fus3"
+  ],
+  "rationale": "A representative Fus3 genetic contribution to adhesive-net morphogenesis now has two independent ATCC24927 deletion isolates and a separate TWF154 deletion/complementation study, with a taxon-paired ATCC24927 reference. Sparse coils and absent traps are strain/condition-specific outcomes. No activity-mediated or direct kinase-substrate pathway is asserted without the relevant perturbation/biochemistry. Nox-dependent receiving-site redox/polarity recruitment is a separate supported model; MAPK-to-Nox regulation, complete mediation, suitable TWF154 protein accessions and original figure/statistics checks remain open. Taxon2813651 is the species, not a TWF154-specific strain. Formation remains distinct from adhesive chemistry, capture, penetration, killing, digestion and nutrient assimilation. Historical definition, example and boundary-source inspections retain their earlier scope.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -11130,15 +13275,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-appressorium-function-and-mechanism",
-  "prompt": "Separate formation, functional penetration and regulatory mechanisms.",
+  "prompt": "Extend the supported Pmk1 contribution while separating formation, penetration and regulatory mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal appressorium formation",
   "source_id": "traitmech:000659",
   "source_file": "fungal_appressorium_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Formation does not guarantee successful penetration, host entry, invasion or disease. Do not require one shape, cell number, pigmentation, turgor level, surface chemistry or nutritional regime. Cellophane penetration is not evidence of natural-host infection or of a functional haustorium. The Colletotrichum cell-cycle results and the Guy11 Pmk1 comparison do not support a universal mitosis, autophagy or kinase dependency. A causal graph awaits review of primary perturbation/complementation experiments, remaining figures and supplements, and taxon-paired protein accessions. Transcriptional association or possession of a candidate gene is not proof of this formation phenotype. Keep the unresolved 3.1.3 provenance/species assignment and all unverified survey strains out of canonical examples.",
+  "attaches_to": [
+   "causal_graphs#fungal_appressorium_formation_pmk1"
+  ],
+  "rationale": "A representative Guy11 Pmk1 pathway now has direct biochemical and genetic support. Broader fungal mechanisms, downstream substrates and upstream signaling order remain open. Formation remains distinct from penetration, host invasion and disease; no universal mitosis, autophagy, pigmentation or turgor requirement is imposed. Artificial-surface development is not silently equated with host-restricted GO process scope. Current sequence and historical taxonomic/coordinate discrepancies remain documented. Earlier definition, canonical-example and boundary-source inspections are retained as historical, without fresh full-text verification in this pass.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -11164,15 +13311,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-arbuscule-formation-and-function",
-  "prompt": "Separate formation, timing and nutrient-exchange mechanisms.",
+  "prompt": "Resolve arbuscule initiation, maintenance and downstream signaling separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal arbuscule formation",
   "source_id": "traitmech:000664",
   "source_file": "fungal_arbuscule_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Do not infer nutrient flux, obligatory benefit, universal onset or lifespan from these morphology observations. Keep the 2019 main-text/supplement timing discrepancy open. The 2009 host membrane markers do not identify a fungal formation pathway. A protein-resolved causal graph needs direct perturbation evidence and authority-verified protein examples; it is deferred, not claimed absent. Extraradical branching alone does not satisfy this intracellular morphology definition.",
+  "attaches_to": [
+   "causal_graphs#fungal_arbuscule_formation_hog1"
+  ],
+  "rationale": "The Wang et al. (2023) fungal RNAi study now supports a conditional protein-resolved graph for normal arbuscule development/maintenance, with exact strain-reference examples. Endpoint morphology does not separate failed initiation from later collapse; missing native rescue, unseparated silencing-region phenotypes and secondary host responses remain limitations. Direct Ste11-to-Pbs2-to-Hog1 phosphorylation, fungal transcription-factor targets, nutrient flux and mediation of host drought tolerance remain open. The historical 2019 onset discrepancy and the 2009 host-marker scope are unchanged. This graph does not generalize the Rhizophagus mechanism to the existing Entrophospora canonical example or to liverwort-associated fungi.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -11198,7 +13347,7 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-auxiliary-cell-function",
-  "prompt": "Separate auxiliary-cell morphology, counting and function.",
+  "prompt": "What starts the local swelling that produces an auxiliary cell on a fungal hypha?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -11206,10 +13355,18 @@ window.searchData = [
   "source_id": "traitmech:000671",
   "source_file": "fungal_auxiliary_cell_formation.yaml",
   "attaches_to": [],
-  "rationale": "Keep individual compartments, clusters, hyphal biomass and spore counts distinct. Morphology or lipid content does not establish universal nutrient transfer, propagule function, lifespan, wall-layer number or obligate host dependence. Hyphal regrowth and root colonization are different endpoints. A protein-resolved formation graph is deferred pending direct causal perturbations and authority-verified fungal protein examples; it is not claimed biologically absent. Host transformation and sequence-profile assignments alone do not demonstrate the fungal formation mechanism.",
+  "rationale": "Kuga and colleagues examined auxiliary cells of Gigaspora margarita MAFF520054 after the swellings had formed. Their electron microscopy account describes few vacuoles compared with germ tubes. Their fluorescence account describes many stained vacuoles in a field with several auxiliary cells. The two descriptions give no common count per cell. Even a count per cell would leave the volume of each vacuole unknown. The sections cannot show whether vacuoles enlarge as a swelling begins or whether they change size at all.\n\nIn a different isolate, K-1 (MAFF520052), Sugiura and colleagues observed auxiliary cells both with and without added myristate. They reported longer runner hyphae with myristate. Hyphal length cannot tell us how often or where a swelling begins. Counts of cells, clusters, spores and measurements of hyphal biomass describe different features.\n\nDeclerck and colleagues followed Dentiscutata reticulata under the name Scutellospora reticulata. Late in the study, the number of auxiliary cells fell while the fungus continued to produce spores. Did new cells stop forming? The count could also fall if existing cells disappeared faster than new ones formed. The abstract gives no histories of individual cells. The authors propose that the fungus reallocates resources during spore production. They did not report a direct measurement of transfer from an auxiliary cell to a spore in the abstract.\n\nIsolated auxiliary cells supported hyphal regrowth without root colonization in the reported assays. Their lifespan, wall structure and dependence on the host remain open. A physical explanation needs a direct link between a local change and formation of the swelling. A molecular explanation needs causal evidence for an identified fungal protein. Host transformation and sequence profiles alone leave that link unresolved.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 7,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2006948117",
+   "DOI:10.1111/j.1469-8137.2007.02345.x",
+   "DOI:10.1111/j.1469-8137.2007.02345.x",
+   "DOI:10.1111/j.1469-8137.2007.02345.x",
+   "DOI:10.1111/j.1469-8137.2007.02345.x",
+   "DOI:10.1017/S0953756203008761",
+   "DOI:10.1017/S0953756203008761"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_auxiliary_cell_formation.html#fungal-auxiliary-cell-function"
  },
@@ -11232,7 +13389,7 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-bas-formation-and-function",
-  "prompt": "Separate formation from absorption, host dependence and mechanism.",
+  "prompt": "Which observations show how a cluster of branches forms on a runner hypha?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -11240,10 +13397,26 @@ window.searchData = [
   "source_id": "traitmech:000665",
   "source_file": "fungal_branched_absorbing_structure_formation.yaml",
   "attaches_to": [],
-  "rationale": "Absorbing is the established structure name, not a required flux measurement. Do not infer mineral uptake, obligatory host contact, universal timing, inevitable degeneration or sporulation from morphology. Bago et al.'s host-dependence interpretation describes their tested media; later asymbiotic growth work DOI:10.1073/pnas.2006948117 remains a BAS-specific full-text/figure follow-up, not counted BAS evidence here. Transcriptional associations in Kameoka et al. do not identify a causal formation pathway. Their in vitro host system also does not establish expression patterns in soil-grown intact plants. A protein-resolved graph is deferred pending direct perturbation evidence and authority-verified protein anchors; it is not claimed biologically absent.",
+  "rationale": "The defining pattern is repeated branching into two progressively finer hyphae. A cluster of short branches on a runner is consistent with this pattern. The views in Sugiura et al. (2020), Figure 1, do not follow one cluster through development. In liquid culture, overlapping hyphae also made clusters difficult to recognize. The absence of a recognizable cluster in that setting leaves its formation uncertain. The observations without a host qualify the earlier evidence on host dependence. Neither uptake by an existing branch nor the reported increase in NMT1 expression establishes what initiates a fork. The earlier leads on SISP1, MST2 and DES2 still need evidence specific to formation of these clusters. Observations of arbuscules inside roots or transport in yeast cannot settle this question. Two branches at one point can also arise hours apart, as Richter et al. observed after a hypha encountered an obstacle. A view of the final shape alone cannot establish that a single tip split. For the MST2 lead, Wang et al. measured the time course of RiMST2 expression in colonized roots. Figure 2a\u2013c compares RiSte11, RiPbs2 and RiHog1 across tissues. These proteins contribute to arbuscule development or persistence inside roots (traitmech:000664). Figure S3 reports their expression in mycelium outside roots but does not locate any of them at a new fork.\n\nMUCL 43194 is another name for DAOM 197198. In this strain, Richter et al. counted hyphae near the site of germination. They also saw the tip of one hypha join the side of another. Counting arms at a junction can therefore confuse fusion with branching. Sugiura et al. propose that use of myristate promotes cluster formation. Their fluorescent probes first reveal uptake at tips that already exist. The order of events before the first fork remains unknown.\n\nThree studies of Gigaspora margarita examined different isolates. In K-1, the authors saw clusters resembling branched absorbing structures on long runners. In BEG 34, they located three branches at different distances from one tip. Those distances describe where branches grew along a hypha. They give no count of successive forks within a cluster. In MAFF520054, a fluorescent stain marked the tip of a branch that was already visible. These observations cannot establish a sequence from a local change in the wall to the first fork and then to finer branches.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 15,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2006948117",
+   "DOI:10.1073/pnas.2006948117",
+   "DOI:10.1073/pnas.2006948117",
+   "DOI:10.1039/d3lc00859b",
+   "DOI:10.1111/pbi.14006",
+   "DOI:10.1039/d3lc00859b",
+   "DOI:10.1039/d3lc00859b",
+   "DOI:10.1073/pnas.2006948117",
+   "DOI:10.1073/pnas.2006948117",
+   "DOI:10.1094/mpmi-01-22-0026-r",
+   "DOI:10.1073/pnas.2006948117",
+   "DOI:10.1039/d3lc00859b",
+   "DOI:10.1111/j.1469-8137.2007.02345.x",
+   "DOI:10.1111/j.1469-8137.2007.02345.x",
+   "DOI:10.1111/pbi.14006"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_branched_absorbing_structure_formation.html#fungal-bas-formation-and-function"
  },
@@ -11266,18 +13439,22 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-chlamydospore-function-and-mechanism",
-  "prompt": "Separate morphological identification from survival and regulation.",
+  "prompt": "Resolve downstream morphogenesis and other fungal mechanisms while preserving phenotype boundaries.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal chlamydospore formation",
   "source_id": "traitmech:000658",
   "source_file": "fungal_chlamydospore_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Wall thickening alone does not establish long-term survival, dormancy, infectivity or a dispersal function. Preserve species-, strain-, age- and medium-specific endpoints. Do not require one arrangement, nucleus count, nutrient trigger or illumination regime. The USDA Phytophthora report documents a nonfungal terminology boundary, not additional fungal replication. Formation and later germination are different observations. A causal graph is deferred pending reconciliation of primary perturbations and supplementary strain identities with natural-host provenance and taxon-paired protein accessions. Gene possession alone is not a chlamydospore phenotype. Li et al. (2012), PMID:22932866, report formation inside conidia as well as from hyphae and germ tubes under the tested treatment. Issue #1772 corrected the initial hypha-only restriction; retain formation-site neutrality and do not promote the separately reported chlamydospore-like structures to confirmed chlamydospores.",
+  "attaches_to": [
+   "causal_graphs#chlamydospore_candida_regulation"
+  ],
+  "rationale": "The added Candida graph resolves a bounded genetic mechanism using primary perturbations, supplementary strain identities and four native protein references. RME1 RNA, protein fusion localization, promoter reporters, ChIP association and morphology remain distinct. Sfl1/Ndt80 RNA effects are conditional and do not establish direct promoter binding. Rme1-dependent marker expression does not show that each marker is necessary for wall formation. The Nrg1 branch combines controlled expression/promoter comparisons with deletion phenotypes while retaining donor-host distinctions, background differences and medium-specific exceptions. Positive RME1 feedback is supported by separate reporter experiments but is not expanded into a complete molecular feedback model here. Downstream wall synthesis, environmental sensing and additional fungal lineages require further primary evidence. Formation, later germination and survival remain different observations. Preserve the conidial-route correction from issue1772, the existing Candida dubliniensis natural-isolate example and the nonfungal Phytophthora boundary. No universal nutrient trigger, illumination regime, durable dormancy or infectivity is inferred.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-020-20010-9"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_chlamydospore_formation.html#fungal-chlamydospore-function-and-mechanism"
  },
@@ -11300,18 +13477,22 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-conidiation-development-and-mechanism",
-  "prompt": "Separate developmental routes and organism-specific mechanisms.",
+  "prompt": "Resolve other conidiation routes and the molecular basis of genetic regulation.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal conidiation",
   "source_id": "traitmech:000657",
   "source_file": "fungal_conidiation.yaml",
-  "attaches_to": [],
-  "rationale": "The class covers outgrowth and conversion of existing hyphal cells, rather than only one Aspergillus-like conidiophore architecture. Do not require an aerial stalk, a synnema, one cell or nucleus per conidium, a particular pigment, immediate detachment, dormancy or a universal nutritional trigger. Early proconidial chains alone need not establish committed development. Distinguish production from conidial germination, sexual spore formation and spores formed by cleavage within a sporangium. Do not infer the trait from a gene inventory or ordinary yeast budding without source identification of conidial production. A causal graph is deferred pending direct perturbation details, natural-strain provenance and taxon-paired protein accessions; no universal BrlA, WetA or autophagy dependence is asserted.",
+  "attaches_to": [
+   "causal_graphs#fungal_conidiation_central_regulators"
+  ],
+  "rationale": "The added representative A. nidulans graph separates development, transcript-dependence evidence and late conidial maturation. Direct promoter occupancy, protein-abundance changes and precise zinc-binding chemistry were not established by the selected genetic experiments. Current P10069 is a 432-residue regulator; Q12474 is a 41-residue upstream ORF and is excluded. The 1990 paper names a second mutated cysteine at 353, whereas the current native annotation maps that experiment to 357 and residue 353 is tryptophan; specific mutant-sequence encoding requires adjudication. the 2018 UrdA study shows that brlA overexpression does not restore normal conidiation in a delta-urdA veA+ background, limiting claims of universal sufficiency. Other fungi can produce conidia through different outgrowth or hyphal-conversion routes. An aerial stalk, synnema, one nucleus, pigmentation, detachment, dormancy, a nutritional trigger and universal BrlA/WetA dependence are not required by the trait. Germination, sexual spores, sporangial cleavage and ordinary yeast budding remain distinct. The original hierarchy and prior Cephalotrichum example are preserved.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.3390/genes9120570"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_conidiation.html#fungal-conidiation-development-and-mechanism"
  },
@@ -11334,18 +13515,23 @@ window.searchData = [
  },
  {
   "discussion_id": "constricting-ring-mechanism-and-taxonomy",
-  "prompt": "Separate trap formation, inflation mechanism and nomenclatural validity.",
+  "prompt": "Resolve remaining molecular and protein-identity gaps while retaining formation, inflation and taxonomic boundaries.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal constricting-ring trap formation",
   "source_id": "traitmech:000677",
   "source_file": "fungal_constricting_ring_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Chen et al. investigate membrane reservoirs and SNARE-dependent inflation, but a protein-resolved causal graph requires review of the remaining perturbation/complementation figures, supplements and taxon-paired accessions. No universal SNARE requirement is inferred from morphology; mechanism is deferred, not claimed absent. Native provenance of laboratory strain 29 has not been established here, so it remains qualified evidence rather than a natural canonical example. NCBI's nom. inval. qualifier for D. daliensis concerns nomenclature, not absence of the observed trap; retain it pending nomenclatural review.",
+  "attaches_to": [
+   "causal_graphs#constricting_ring_development_and_maturation"
+  ],
+  "rationale": "The representative graph now includes primary perturbation/complementation evidence for ring development and a separate membrane-reservoir/inflation branch. It does not equate completed immature rings with mature capture competence. Exo70 has a complete published/reference sequence match; Ste2 has matching study locus and GenBank identity. The published Snc1 sequence matches only a segment of the longer native model, while Snc2 source cDNA and amino-acid entries disagree. Vam7/Crz1 native YMF1.00031 references are not silently substituted for strain 29 alleles. Crz1, Vam7 and Exo70 retain growth/pleiotropy limitations; receptor ligand, direct targets, cargo and fusion partners remain unresolved. The 2021 Ste12 source remains abstract-only after the maintained access ladder, so no detailed Ste12 branch was added. Zhao2022 Methods identifies strain 29/CGMCC3.20198 as a soil isolate from Motuo, Tibet, resolving the earlier source-provenance question; no new natural canonical example is added. The existing D. daliensis nomenclature qualifier remains separate from the observed trapping phenotype.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-023-43235-w",
+   "DOI:10.3390/jof8070750"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_constricting_ring_formation.html#constricting-ring-mechanism-and-taxonomy"
  },
@@ -11368,15 +13554,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-hartig-net-mechanism-and-culture-identity",
-  "prompt": "Keep morphogenesis, symbiotic function and sequence identity separate.",
+  "prompt": "Resolve native-root mediation and experimental sequence identity beyond the scoped MiSSP7 mechanism.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal Hartig net formation",
   "source_id": "traitmech:000667",
   "source_file": "fungal_hartig_net_formation.yaml",
-  "attaches_to": [],
-  "rationale": "No universal nutrient-transfer rate, mutualistic outcome or cell-wall mechanism is part of the definition. Native RNAi perturbations are evidence leads, not proof that the entire network is absent; heterologous and purified-protein assays are separate. DOI:10.1111/nph.18358, directly read main text and actual Figures 3 and 8, reports shallower RNAi networks and deeper overexpression networks despite lower overall ectomycorrhizal frequency. Its T89 host is not INRA 717-1-B4, and Figure 8a/c are schematics. A causal graph is deferred pending authority-verified proteins and sequence-to-culture links, not because mechanisms are biologically absent. Keep S238N distinct from H82 reference/progeny material. The laboratory history calls an Oregon-derived antecedent S238-O, whereas DOI:10.7150/jgen.130158 assigns S238O to Quebec; those source-specific aliases are not silently equated.",
+  "attaches_to": [
+   "causal_graphs#fungal_hartig_net_formation_missp7"
+  ],
+  "rationale": "The MiSSP7 graph now records the source-backed fungal contribution, host JAZ repression and conditional morphological response. Primary 2020 locus 298595 supports a qualified H82 reference example, without equating H82 with the phenotyped S238N culture or claiming complete construct sequence identity. Original 2014 figure pixels/SI, native-root JAZ6 turnover, downstream cell-wall mediation, independent replication and other fungal effectors remain open. Existing LbGH28A corrected-cDNA and LbPME culture/sequence leads remain uncurated; DOI:10.1111/nph.18358 uses T89 and distinguishes depth from ectomycorrhizal frequency. The S238-O/S238O alias discrepancy is not resolved by this graph. No nutrient-transfer rate or mutualistic outcome becomes part of the trait definition.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -11402,18 +13590,22 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-internal-mycorrhizal-vesicle-readouts",
-  "prompt": "Separate vesicle formation, storage and causal mechanisms.",
+  "prompt": "Which fungal processes initiate a storage swelling independently of changes in total colonization?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal internal mycorrhizal vesicle formation",
   "source_id": "traitmech:000670",
   "source_file": "fungal_internal_mycorrhizal_vesicle_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Require a vesicle-specific morphological observation; pooled spores-and-vesicles or colonized-root-length percentages must not become vesicle counts or fungal-cell fractions. Neither these images nor the lipid-storage terminology establish universal lifespan, wall layers, infectivity, nutrient transfer, reciprocal benefit or developmental timing. Host signaling mutants and lipid-transfer assays are not fungal gene perturbations. A protein-resolved formation graph is deferred pending direct causal evidence and authority-verified fungal protein examples; it is not claimed biologically absent.",
+  "attaches_to": [
+   "causal_graphs#plant_lipid_supply_and_internal_fungal_vesicles"
+  ],
+  "rationale": "The host lipid comparison supports a contribution to vesicle development. Retain the distinction between root length bearing vesicles, individual vesicle counts and the fraction of fungal cells that form them. Host lipid supply and uptake assays leave the fungal control of local hyphal shape unresolved. Formation alone does not establish a lifespan, infectivity or later mobilization of stored lipid.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1094/MPMI-01-22-0026-R"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_internal_mycorrhizal_vesicle_formation.html#fungal-internal-mycorrhizal-vesicle-readouts"
  },
@@ -11429,25 +13621,34 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "Use phenotype METPO:1000059. The definition adopts the developmental cord sense in the cited terminology source; it does not claim every historical cord, strand or rhizomorph label has this meaning. The broad root-like formation record traitmech:000662 retains its Koch (2017) unmelanized culture usage and Oliveira (2024) narrower organized-tip usage. Its scope discussion is linked, not declared solved. No exact synonyms, xrefs, parent-child or disjointness axioms between these records are asserted. Mycelial growth 000074 is bacterial; hyphal anastomosis 000605 requires cytoplasmic continuity; filament shaped 1000674 describes a cell, while filamentous colony 1007066 and rhizoid colony 1007068 describe colony outlines. Those are not this multihyphal developmental architecture. No universal pigment, rind, vessel-hypha, diameter or habitat condition is imposed.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1007/s10267-008-0450-4"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_mycelial_cord_formation.html#fungal-mycelial-cord-scope-and-hierarchy"
  },
  {
   "discussion_id": "fungal-mycelial-cord-mechanism-and-readout",
-  "prompt": "Separate cord formation from network function and total hyphal coverage.",
+  "prompt": "Where do hyphae first touch, and when does matrix begin to hold them together?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal mycelial cord formation",
   "source_id": "traitmech:000669",
   "source_file": "fungal_mycelial_cord_formation.yaml",
-  "attaches_to": [],
-  "rationale": "A formation-regulatory protein graph is deferred pending primary perturbation evidence and authority-verified protein anchors, not because mechanisms are absent. Visible cords alone do not prove transport efficiency, resource sensing or a universal foraging response. The 1986 authors describe variable curvature and did not discriminate soluble, volatile and other microenvironmental causes. Numerical network edges are not molecular causal edges. Total hyphal image coverage is not a cord-specific formation count or fraction.",
+  "attaches_to": [
+   "causal_graphs#fungal_mycelial_cord_formation_matrix"
+  ],
+  "rationale": "How do vegetative hyphae produce the first material that holds them together? In Agaricus bisporus, Umar and van Griensven describe cell death during initial matrix production. The abstract leaves open whether the dying cells supply the adhesive themselves. The comparison with programmed cell death in plants and animals is tentative. Once small cords form, differentiated cells maintain matrix production. The authors suggest that these cells secrete the material.\n\nWhat brings the hyphae into contact in the first place, and where does this happen relative to the advancing margin?\n\nVan Iersel and colleagues observed new cords within an established network as well as in newly colonized regions. Their study provides spatial context for the species. Their abstract does not report tracking matrix deposition at individual contacts. An increase in cord area can also reflect widening. Total hyphal coverage cannot distinguish these events.\n\nThe role of ABH3 in cord assembly remains unresolved. The 1986 study of other fungi also left the cause of variable curvature open. Cord formation alone does not establish a particular rate of transport or a response to a specific resource cue.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.5943/mycosphere/9/5/3",
+   "DOI:10.1016/j.funbio.2026.101799",
+   "DOI:10.1099/00221287-144-8-2345",
+   "DOI:10.1017/s0953756297005893"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_mycelial_cord_formation.html#fungal-mycelial-cord-mechanism-and-readout"
  },
@@ -11470,15 +13671,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-nematode-trap-mechanism-and-source-limits",
-  "prompt": "Resolve trap-specific mechanisms and provenance without universalizing correlations.",
+  "prompt": "Resolve FIG2 developmental mediation and the remaining trap-specific mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal nematode-trap formation",
   "source_id": "traitmech:000718",
   "source_file": "fungal_nematode_trap_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Genomic homology, gene-family expansion and expression changes do not validate sequence-only phenotype predictions. Formation, adhesion, ring inflation and subsequent infection require separate functional evidence. No common protein inventory, inducer or mechanism is inferred across traps; protein examples and causal graphs remain unset. Existing narrow children retain their qualified canonical examples; none is duplicated onto the parent. Ji's ring isolate is described first as derived from a teleomorph and later as soil-derived, and Results/caption adhesive-layer measurements differ. Do not silently reconcile them. Its column strain is not the 2016 child's strain. Notice checks were bounded: Cell and Crossmark access failed, while PubMed, Crossref and three publisher records were inspected. Yang's linked CommentIn is commentary, not a correction designation or independent experiment. Source hashes, exact query outcomes and inspection limits are in the sidecar.",
+  "attaches_to": [
+   "causal_graphs#fungal_nematode_trap_formation_fig2"
+  ],
+  "rationale": "A representative FIG2-associated developmental contribution is now supported by targeted disruption in a net-forming fungus and RNAi in a constricting-ring fungus. The evidence supports conditional contribution, with growth pleiotropy, replicate independence, missing rescue and RNAi off-target limitations. It does not identify a common calcium-flux mechanism, complete signaling chain or universal protein inventory across every trap type. FIG1 is a separate homolog, and an organism-specific AoFIG2 reference does not identify DdaFIG2 or prove sequence-only phenotype prediction. Formation remains separate from adhesion, inflation, capture, killing, digestion and assimilation. Knob, column and nonconstricting-ring mechanisms remain separately open. Existing child examples remain unchanged. The parent gains the separate2019 phenotype-positive WT observation, qualified to the source strain and induction conditions. Historical definition, morphological-boundary and notice-check evidence retains its earlier scope. Ji source-specific isolate/adhesive-layer discrepancies are not silently reconciled.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -11504,7 +13707,7 @@ window.searchData = [
  },
  {
   "discussion_id": "nonconstricting-ring-mechanism",
-  "prompt": "Separate ring morphogenesis from adhesion and infection mechanisms.",
+  "prompt": "What evidence shows how the tip of the curved branch closes a nonconstricting ring?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -11512,10 +13715,14 @@ window.searchData = [
   "source_id": "traitmech:000680",
   "source_file": "fungal_nonconstricting_ring_trap_formation.yaml",
   "attaches_to": [],
-  "rationale": "The observed developmental sequence is not evidence that a particular protein is necessary or sufficient. Formation, adhesion, capture, penetration and digestion are separate endpoints; formation alone does not guarantee capture in every condition. A protein-resolved causal graph needs direct perturbation/complementation evidence and taxon-paired accessions. Do not transfer inflation mechanisms from constricting rings or adhesion proteins from knobs and nets. No universal stalk length, detachment, induction medium or prey requirement is asserted; mechanism is deferred, not claimed absent.",
+  "rationale": "Saikawa and Takahashi describe the tip joining without the opposing bud seen in their constricting comparator. Their time series for the TGU isolate covers development. The quoted caption for Figure 8 describes a ring already in use. It cannot show what brought the tip into contact or caused fusion.\n\nAn uninflated loop is ambiguous. A constricting ring can already be closed while it is still immature. Likewise, a species name in a list of strains gives no result for ring formation. The studies below illustrate both limits.\n\nKeep ring closure separate from adhesion, capture, penetration and digestion. The studies leave open how stalk length and detachment vary and whether all rings require the same growth conditions or the presence of prey. A molecular explanation needs direct evidence for a protein in this type of ring and a verified identity in the same organism. Results for inflating rings, adhesive knobs and nets cannot supply that link.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1111/lam.12557",
+   "DOI:10.1111/lam.12557",
+   "DOI:10.1038/s41467-023-43235-w"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_nonconstricting_ring_trap_formation.html#nonconstricting-ring-mechanism"
  },
@@ -11538,18 +13745,22 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-peloton-formation-versus-function",
-  "prompt": "Separate formation from nutrient transfer and proposed regulation.",
+  "prompt": "What controls hyphal bending after the fungus enters a host cell?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal peloton formation",
   "source_id": "traitmech:000666",
   "source_file": "fungal_peloton_formation.yaml",
-  "attaches_to": [],
-  "rationale": "The phenotype does not require a measured nutrient flux, exclusive mutualism, a universal lifespan, or a specific plant-driven mechanism. Transcript associations and isolated transporter complementation do not establish the native formation pathway. Nutrient transfer before or during coil degeneration is a separate question from morphogenesis. A protein-resolved causal graph is deferred pending direct formation perturbations and authority-verified protein anchors; a mechanism is not claimed biologically absent. Keep the example's MUT4182 separate from Tulasnella sp. SV6 (MUT4178) studied in DOI:10.1186/s43008-024-00165-6: that paper uses AL13/4D as a reference genome, not as its culture.",
+  "attaches_to": [
+   "causal_graphs#intracellular_coils_in_orchids_and_ericoid_roots"
+  ],
+  "rationale": "A reduction in occupied cells can reflect changes in colonization, host development or fungal fitness. In the ericoid study, Sod1 loss also affected conidiation. Direct control of bending by a fungal protein remains unresolved. In orchids, nutrient transport measurements concern established coils. Keep the Serapias microscopy strain MUT4182 distinct from HR1-1 and the separate SV6 strain MUT4178.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.3389/fpls.2026.1924430"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_peloton_formation.html#fungal-peloton-formation-versus-function"
  },
@@ -11572,7 +13783,7 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-rhizomorph-formation-and-function",
-  "prompt": "Separate formation from transport, invasion and gene mechanisms.",
+  "prompt": "What brings separate hyphae together at the growing tip of a rhizomorph?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -11580,12 +13791,43 @@ window.searchData = [
   "source_id": "traitmech:000662",
   "source_file": "fungal_rhizomorph_formation.yaml",
   "attaches_to": [],
-  "rationale": "Formation does not by itself prove pathogenicity, low-oxygen adaptation, a fixed invasion force or a universal hollow canal. Pareek et al. distinguish air pores from rhizomorphs; oxygen measurements on cut structures do not show intact-rind permeability. Their Results/Table 1 onset discrepancy remains unresolved. Culture versus field observations and hyphal/tip counts require explicit conditions and denominators. Physical growth and aeration have experimental support, but a formation-regulatory graph requires further primary perturbation evidence and authority-verified protein examples. No complete protein pathway is inferred from expression, gene possession, osmolyte composition or structure alone. The graph is deferred, not claimed to be biologically absent.",
+  "rationale": "How does a strand grow once the hyphae share a tip? In Armillaria gallica the hyphae at the apex extend together. The strand advanced faster than individual hyphae, even though the two exerted comparable pressures. Faster advance therefore need not mean higher pressure. The graph covers this phase of growth. The earlier step of assembling the tip is a separate question.\n\nIn Armillaria luteobubalina, rhizomorphs arise from air pores. The extracellular patches joining parallel hyphae belong to the pore. In A. gallica, the tip bears a cup of mucilage. A sheath extends along the strand. The images leave open whether either structure holds neighboring hyphae together. The force measurements describe how hard the tip pushes against its surroundings. They give no measure of adhesion between hyphae. In Pusillomyces cuieirasensis, a branched aerial network can bear structures that the authors attribute to an unidentified colonist. None of these observations shows how hyphae first assemble into a common tip. A causal account needs evidence linking a local interaction to that transition in the same fungus. The reported onset dates for A. luteobubalina still disagree. Oxygen transport through cut structures leaves the permeability of the intact rind unresolved. Formation alone establishes neither an ability to cause disease nor an adaptation to low oxygen.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 10,
+  "evidence_refs": [
+   "DOI:10.1016/j.mycres.2005.09.006",
+   "DOI:10.1016/j.fgb.2009.04.005",
+   "DOI:10.3114/fuse.2024.14.03",
+   "DOI:10.3114/fuse.2024.14.03",
+   "DOI:10.3114/fuse.2024.14.03",
+   "DOI:10.3114/fuse.2024.14.03",
+   "DOI:10.5943/mycosphere/9/5/3",
+   "DOI:10.1016/j.fgb.2009.04.005",
+   "DOI:10.5943/mycosphere/9/5/3",
+   "DOI:10.1016/j.fgb.2009.04.005"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_rhizomorph_formation.html#fungal-rhizomorph-formation-and-function"
+ },
+ {
+  "discussion_id": "fungal-rhizomorph-central-cavity",
+  "prompt": "How does the central cavity of a rhizomorph form?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "fungal rhizomorph formation",
+  "source_id": "traitmech:000662",
+  "source_file": "fungal_rhizomorph_formation.yaml",
+  "attaches_to": [],
+  "rationale": "In Armillaria gallica, the transverse sections show a central space bordered by vessel hyphae. Other views show wrinkled or collapsed walls. Yafetto suggests that loss of these hyphae could create the cavity. The images show different regions of fractured material. They cannot establish whether collapse preceded the opening of the cavity. The origin of this space is a separate question from how the hyphae first form a common tip.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.5943/mycosphere/9/5/3",
+   "DOI:10.5943/mycosphere/9/5/3"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/fungal_rhizomorph_formation.html#fungal-rhizomorph-central-cavity"
  },
  {
   "discussion_id": "fungal-root-mantle-scope-and-hierarchy",
@@ -11606,15 +13848,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-root-mantle-mechanism-and-readout",
-  "prompt": "Separate mantle morphogenesis from bulk expression and perturbation effects.",
+  "prompt": "Resolve molecular mediation and experimental controls beyond the MiSSP8 contribution.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal root mantle formation",
   "source_id": "traitmech:000668",
   "source_file": "fungal_root_mantle_formation.yaml",
-  "attaches_to": [],
-  "rationale": "A protein-resolved causal graph is deferred pending authority-verified proteins, sequence-to-culture links and inspection of the relevant perturbation images, not because mechanisms are absent. DOI:10.1128/AEM.01991-15 reports a thicker mantle in native ald1 overexpression; it does not establish an obligatory universal pathway. Its mte1 evidence is heterologous yeast growth rescue, not a native mantle-formation knockout. Keep increased thickness, first sheath formation, branching and plant responses separate. DOI:10.3390/microorganisms9122612 uses an EcM transcriptomic sample containing all fungal and mixed plant-fungal material within 0.5 cm of a root. Coexpression in that bulk sample is not mantle-specific localization or functional validation. The paper explicitly presents working models for future experimental tests.",
+  "attaches_to": [
+   "causal_graphs#fungal_root_mantle_formation_missp8"
+  ],
+  "rationale": "The MiSSP8 graph records a qualified sequence-backed reference and perturbation-supported contribution to external mantle development. It does not establish an adhesion partner, native peptide processing, receptor, universal requirement or exact experimental-stock identity. Original supplemental growth and insertion controls remain inaccessible, and the published expression timing and plot-caption discrepancies remain unresolved. The historical Ald1 overexpression and Mte1 yeast-rescue leads remain distinct: increased mantle thickness is not proof of an obligatory universal pathway, and heterologous yeast rescue is not a native mantle knockout. Bulk ectomycorrhizal coexpression from DOI:10.3390/microorganisms9122612 remains a candidate-generating observation rather than mantle-specific localization or functional validation.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -11640,20 +13884,80 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-sclerotium-formation-and-function",
-  "prompt": "Separate formation from maturation, survival and mechanism.",
+  "prompt": "Resolve how the supported SSA contribution affects sclerotium development.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal sclerotium formation",
   "source_id": "traitmech:000660",
   "source_file": "fungal_sclerotium_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Initiation, maturation, persistence and germination are distinct readouts. Formation of a named resting body does not establish a particular dormancy duration, survival after stress or later germinability. Size, pigmentation, nutrient regime and density responses are not universal defining requirements. Do not infer plant pathogenicity, aflatoxin production or a sexual/asexual reproductive mode from formation alone. The SSA study separates delayed maturation from a complete block, and total mass per flask from body number. A causal graph awaits taxon-specific perturbation/complementation assessment, remaining figures/supplements and authority-verified protein accessions. Candidate gene possession or expression of ROS, pigmentation or signaling genes is not itself the formation phenotype.",
+  "attaches_to": [
+   "causal_graphs#fungal_sclerotium_formation_ssa"
+  ],
+  "rationale": "A representative SSA graph now separates measured carbohydrate-binding capability from a genetically supported contribution to sclerotium development. Whether binding mediates development remains open; no binding-to-development edge, obligatory cell adhesion, secretion or universal fungal dependence is asserted. Delayed maturation, body number and total mass are different readouts. Strain1980 mutants still form sclerotia, and fewer bodies can coexist with greater total mass. Survival, germination and reproductive mode remain separate. Current protein sequences agree across the selected references, but stock provenance and assembly history differ. Original2023 figure pixels were not reacquired in this pass; earlier figure inspection remains historical. Other definition and boundary sources retain their prior scope.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_sclerotium_formation.html#fungal-sclerotium-formation-and-function"
+ },
+ {
+  "discussion_id": "gas-vesicle-assembly-and-taxonomic-scope",
+  "prompt": "Resolve assembly dynamics and accessory-protein roles in explicitly identified native systems.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "gas vesicle",
+  "source_id": "traitmech:000070",
+  "source_file": "gas_vesicle.yaml",
+  "attaches_to": [
+   "causal_graphs#gas_vesicle_buoyancy"
+  ],
+  "rationale": "The represented architecture and GvpC reinforcement do not establish molecular nucleation, the proposed ratcheting cycle or universal accessory requirements. The Microcystis gvpN insertion is polar, and its GvpV/W effects do not resolve direct biochemical roles. GvpC repeat identity is not whole-protein identity. Further branches require direct organism- and assay-specific evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/gas_vesicle.html#gas-vesicle-assembly-and-taxonomic-scope"
+ },
+ {
+  "discussion_id": "gliding-lineage-mechanism-scope",
+  "prompt": "Extend lineage-specific gliding mechanisms without conflating predictions with observed force coupling.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "gliding",
+  "source_id": "METPO:1000706",
+  "source_file": "gliding.yaml",
+  "attaches_to": [
+   "causal_graphs#gliding_surface_motility",
+   "causal_graphs#gliding_myxococcus_adhesion_coupling"
+  ],
+  "rationale": "The graphs distinguish F. johnsoniae UW101/CJ1827 SprB biology from DK1622 AglZ genetics and DZ2 CglB traction. Exact motor-to-adhesin hardware, CglB surface-export machinery, lineage-specific adhesins and other microbial gliding systems remain open. The former genome-complement prediction edge is removed from the causal mechanism; prediction of capacity does not establish expression or movement. Helical-track models are not treated as a resolved universal structure, and T9SS presence alone is not a gliding phenotype.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/gliding.html#gliding-lineage-mechanism-scope"
+ },
+ {
+  "discussion_id": "heterocyst-native-signals-and-maturation-scope",
+  "prompt": "Resolve native inhibitory signal processing and downstream heterocyst maturation with separate primary evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "heterocyst",
+  "source_id": "traitmech:000073",
+  "source_file": "heterocyst.yaml",
+  "attaches_to": [
+   "causal_graphs#heterocyst_microoxic_nitrogen_fixation"
+  ],
+  "rationale": "The bounded graph separates synthetic PatS5 and PatS6 from the physiological PatS-derived signal. The mature species, processing, intercellular transfer and in-vivo allosteric sequence remain unresolved in the inspected experiments. Orozco2006 supports distinct early PatS and later HetN genetic effects, but those do not identify direct contacts or a mature HetN peptide. HetR DNA binding, turnover and transcriptional control require further separation-of-function evidence before a specific molecular path to differentiation is asserted. Risser2007 clean replacements contradict earlier C48/S152 essentiality claims; Kim2011 Fischerella structure is supporting context, not the PCC 7120 protein. Nitrogen-status regulation, HGL/HEP assembly, respiratory oxygen consumption, photosystem changes, intercellular metabolism and nitrogenase activity need independently grounded primary-source branches. Morphology alone must not certify successful nitrogen fixation. Unchanged definition, hierarchy, canonical example and record-level evidence are outside this graph-focused curation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/heterocyst.html#heterocyst-native-signals-and-maturation-scope"
  },
  {
   "discussion_id": "holdfast-exact-xref-gap",
@@ -11715,6 +14019,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/holdfast.html#holdfast-protein-example-gap"
  },
  {
+  "discussion_id": "holdfast-anchoring-chemistry-and-sequence-boundaries",
+  "prompt": "Resolve the native anchor linkage, HfaB additional function, HfaD/HfaE sequence and strain matches, and independently supported upstream synthesis/export steps.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "holdfast",
+  "source_id": "traitmech:000184",
+  "source_file": "holdfast.yaml",
+  "attaches_to": [
+   "causal_graphs#holdfast_polar_adhesion_sketch"
+  ],
+  "rationale": "The graph now supports cell anchoring but leaves its molecular linkage and broader biogenesis incomplete. Q45977 has a 303-residue sequence with initiation/frameshift cautions, whereas Hardy2010 discusses 415-residue HfaD. CC_2639 entry Q9A530 is unreviewed and differs in length from the 2022 alignment; its experimental stock match is unresolved. No HfaD/HfaE experimental accession example is added. IPR059261 is a partial domain. Published aggregation/localization observations do not alone prove amyloid structure, direct HfaA\u2013HfaD binding or HfaB transport of HfaE. The definition and legacy record-level evidence, including Hershey2019 composition, remain outside this mechanism update.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/holdfast.html#holdfast-anchoring-chemistry-and-sequence-boundaries"
+ },
+ {
   "discussion_id": "hormogonium-formation-scope-and-hierarchy",
   "prompt": "Review the developmental scope independently of motility and mature cell shape.",
   "kind": "CURATION_TODO",
@@ -11733,20 +14056,62 @@ window.searchData = [
  },
  {
   "discussion_id": "hormogonium-formation-stage-and-mechanism-grounding",
-  "prompt": "Resolve strain and protein anchors before adding a causal graph or canonical example.",
+  "prompt": "Resolve direct regulatory steps, additional developmental effectors and natural exemplar scope.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "hormogonium formation",
   "source_id": "traitmech:000651",
   "source_file": "hormogonium_formation.yaml",
-  "attaches_to": [],
-  "rationale": "The cited studies support an observed developmental phenotype and genetic dependence, not merely sequence-feature possession. Before adding a mechanistic graph, inspect actual panels and supplements, resolve accession-level sigma-factor examples, and distinguish induction, morphological differentiation and motility readouts. Transcript changes or homologous sig genes alone do not establish the phenotype or the complete cascade. Canonical examples are deferred pending strain-table and taxon verification with natural provenance and explicit life-stage qualifiers; engineered deletion strains must not be presented as unqualified natural exemplars. The known mechanism is not claimed to be absent, and natural transient stages remain valid trait evidence without a canonical row.",
+  "attaches_to": [
+   "causal_graphs#hormogonium_sigma_development"
+  ],
+  "rationale": "The 2026-12-10 graph curation inspected all Gonzalez2019 main scientific text, Figures1/3, FiguresS1/S3 and all TableS1 pages. Exact Npun_F0996/SigC, Npun_R1337/SigJ and Npun_F4811/SigF references now resolve to native UniProt entries. The original need to distinguish induction, morphology and locomotion is retained in the graph. Direct promoter recognition, posttranscriptional activation, signal perception and specific downstream cell-division mechanisms need separate primary-source evidence. Motility complementation does not establish quantified morphological rescue. The main/supplement sigF deletion-plasmid naming discrepancy remains unresolved; the locus mapping is concordant. A life-stage-qualified wild-type ATCC29133 canonical example is now supported by the strain table, morphology and concordant native reference identity. The UCD153 transposon-screen derivative is distinct from the targeted mutant backgrounds. No engineered mutant is asserted as an unqualified natural exemplar. The trait remains PROPOSED and exact ontology/hierarchy review remains open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/hormogonium_formation.html#hormogonium-formation-stage-and-mechanism-grounding"
+ },
+ {
+  "discussion_id": "inclusion-representative-mechanisms-and-boundaries",
+  "prompt": "Extend the upper inclusion record with separately evidenced mechanisms for additional inclusion types.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "intracellular inclusion",
+  "source_id": "traitmech:000066",
+  "source_file": "intracellular_inclusion.yaml",
+  "attaches_to": [
+   "causal_graphs#inclusion_phb_polymerization",
+   "causal_graphs#inclusion_gas_shell_reinforcement",
+   "causal_graphs#inclusion_carboxysome_assembly"
+  ],
+  "rationale": "The graphs represent PHB storage granules, gas vesicles and beta-carboxysomes. The carboxysome example distinguishes an organized compartment from a polar mass whose appearance alone does not establish its identity. The evidence leaves mechanisms for other inclusions open, including polyphosphate and cyanophycin granules, mineral-bearing organelles and sulfur bodies. For each extension, distinguish the formation of the material from the organization of a discrete body.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/intracellular_inclusion.html#inclusion-representative-mechanisms-and-boundaries"
+ },
+ {
+  "discussion_id": "magnetosome-primary-biogenesis-scope",
+  "prompt": "Extend primary-supported magnetosome biogenesis beyond the representative MamB branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "magnetosome",
+  "source_id": "traitmech:000071",
+  "source_file": "magnetosome.yaml",
+  "attaches_to": [
+   "causal_graphs#magnetosome_mamb_membrane_and_mineral_biogenesis"
+  ],
+  "rationale": "The revised graph separates experimentally supported membrane and mineral contributions without turning inferred transport, recruitment, membrane scission or DMM maturation into demonstrated molecular steps. It replaces a broader review-led sketch; this scope change is not a finding that all former contextual claims are false. The mamAB sufficiency claim needs explicit host/background and phenotype criteria: the seven-gene membrane cassette in Raschdorf 2016 retains other MAI genes, produces irregular compartments and does not restore normal magnetic mineralization. Greigite and environmental mineral-selection branches require taxon-specific primary evidence. Awal 2023 supports bounded MamK-related chain organization and heterologous complementation, but chain organization is not necessary for the existence of every magnetosome; the companion magnetotaxis graph represents its navigation consequence. Native MamB reference identity is not exact experimental-allele identity. Definition, prior record-level evidence, mapping status and canonical example remain preserved context.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/magnetosome.html#magnetosome-primary-biogenesis-scope"
  },
  {
   "discussion_id": "microbial-haustorium-scope-and-hierarchy",
@@ -11783,6 +14148,45 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/microbial_haustorium_formation.html#microbial-haustorium-formation-and-function"
  },
  {
+  "discussion_id": "microbial-haustorium-yeast-peg-evidence",
+  "prompt": "Do the reported yeast penetration pegs form a haustorial interface?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "microbial haustorium formation",
+  "source_id": "traitmech:000663",
+  "source_file": "microbial_haustorium_formation.yaml",
+  "attaches_to": [],
+  "rationale": "Junker and colleagues compare yeast penetration pegs with haustoria in their introduction. The comparison describes a resemblance. Rij and colleagues show a peg in Saccharomycopsis schoenii and identify a feature of its wall. Neither passage establishes that the peg forms the specialized interface with a living host cell that defines this trait.\n\nIn the field material of Tremella mesenterica, the authors describe a connection between two cells. That observation illustrates one kind of interface. A micropore need not occur in every haustorium. The yeast observations leave the identity of the structure and the cause of haustorium formation open.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1371/journal.ppat.1007692",
+   "DOI:10.1371/journal.ppat.1012503"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/microbial_haustorium_formation.html#microbial-haustorium-yeast-peg-evidence"
+ },
+ {
+  "discussion_id": "motile-mechanism-scope",
+  "prompt": "Extend source-bounded motility mechanisms without conflating propulsion and regulation.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "motile",
+  "source_id": "METPO:1000702",
+  "source_file": "motile.yaml",
+  "attaches_to": [
+   "causal_graphs#motile_energy_dependent_locomotion"
+  ],
+  "rationale": "The revised graph supports representative bacterial swimming, PAO1-derived twitching and UW101 gliding. It replaces the reversed switch-to-chemotaxis edge and removes unsupported precision about generic metabolic-energy, stator-channel/torque and CheA steps from this synthesis. Those finer steps, sodium-driven motors, other gliding systems, archaella and microbial eukaryotic propulsion require their own source-specific curation. Older examples and the broad definition are retained as context, not claimed as newly reviewed here.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/motile.html#motile-mechanism-scope"
+ },
+ {
   "discussion_id": "necridium-formation-scope",
   "prompt": "Review a closer parent and separation-cell terminology.",
   "kind": "CURATION_TODO",
@@ -11801,7 +14205,7 @@ window.searchData = [
  },
  {
   "discussion_id": "necridium-formation-mechanism",
-  "prompt": "Resolve the formation mechanism without inferring protein causality.",
+  "prompt": "What selects a cell for degeneration, and what starts membrane breakdown?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -11809,7 +14213,7 @@ window.searchData = [
   "source_id": "traitmech:000674",
   "source_file": "necridium_formation.yaml",
   "attaches_to": [],
-  "rationale": "Cell degeneration, communication loss and fragmentation are observed, but the inspected evidence does not establish a protein-resolved necridium-formation mechanism. SepJ sequence similarity and septal localization in the 2014 paper do not establish its causal role in necridium formation. Programmed cell death is an interpretation, not proof of conserved apoptosis machinery. Do not impose a fixed cell shape, spacing, cold trigger, adhesion function or fitness benefit. A causal graph is deferred pending direct mechanism evidence and authority-verified protein examples; the mechanism is not claimed biologically absent.",
+  "rationale": "In Mastigocladus laminosus SAG 4.84, the authors infer that membrane breakdown proceeds mainly from one end of the separation cell. That observation explains how a local break can form. The identity of the initiating signal and the cause of the asymmetry remain open. SepJ sequence similarity and localization at cell junctions do not establish a role in selecting or dismantling the cell. A molecular mechanism requires functional evidence and verified protein examples in the same organism. The observations do not imply conserved apoptosis machinery, fixed cell shape or spacing, a cold trigger, adhesion or a fitness benefit.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -11837,7 +14241,7 @@ window.searchData = [
   "discussion_id": "palmelloid-formation-mechanism-scope",
   "prompt": "Resolve organism-specific cell-release mechanisms before graphing.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "palmelloid formation",
   "source_id": "traitmech:000654",
@@ -11868,6 +14272,65 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/palmelloid_formation.html#palmelloid-formation-cc4414-provenance"
  },
  {
+  "discussion_id": "pha-granule-lineage-regulation-and-mobilization",
+  "prompt": "Extend PHA granule mechanisms beyond H16 PHB and resolve regulation, surface composition and mobilization.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "polyhydroxyalkanoate granule",
+  "source_id": "traitmech:000067",
+  "source_file": "polyhydroxyalkanoate_granule.yaml",
+  "attaches_to": [
+   "causal_graphs#pha_granule_carbon_energy_storage"
+  ],
+  "rationale": "The position of visible granules helps explain inheritance in H16. It remains unclear what limits the growth of an individual granule and how often two granules fuse. Beeby et al. (DOI:10.1128/JB.06125-11) describe a discontinuous surface layer. A phospholipid reporter did not detect a native coating in the comparisons of Bresan et al. (DOI:10.1038/srep26612). Neither observation establishes universal surface chemistry. The monolayer in the definition of GO:0070088 remains a limitation of the legacy cross-reference. The regulatory model of Santolin et al. (DOI:10.1016/j.jbc.2024.107523) combines several experimental systems. Phasin and PhaR regulation, depolymerization, nutrient responses, fitness effects and other PHA lineages still require separate evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/polyhydroxyalkanoate_granule.html#pha-granule-lineage-regulation-and-mobilization"
+ },
+ {
+  "discussion_id": "polyphosphate-granule-architecture-and-native-enzymes",
+  "prompt": "Separate polymer-pathway effects from granule architecture and resolve organism-specific synthesis and mobilization.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "polyphosphate granule",
+  "source_id": "traitmech:000068",
+  "source_file": "polyphosphate_granule.yaml",
+  "attaches_to": [
+   "causal_graphs#polyphosphate_granule_storage"
+  ],
+  "rationale": "The PA14 knockout comparisons establish a polymer-pathway contribution without identifying a direct cell-cycle target or independently testing granule architecture. Condensation chemistry, spatial organization, membrane status, mobilization and energy transfer require direct evidence in each organism. The NM-1 genome source predicts multiple PPKs but does not establish their individual flux directions or granule contributions. Broad PPX, cation-binding and stress-survival claims remain outside the represented mechanism.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/polyphosphate_granule.html#polyphosphate-granule-architecture-and-native-enzymes"
+ },
+ {
+  "discussion_id": "prosthecate-mechanism-scope",
+  "prompt": "Resolve the polar recruitment cue, lineage-specific accessory mechanisms and functional consequences of stalks.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "prosthecate",
+  "source_id": "traitmech:000065",
+  "source_file": "prosthecate.yaml",
+  "attaches_to": [
+   "causal_graphs#prosthecate_polar_cell_wall_growth"
+  ],
+  "rationale": "The primary-backed formation graph replaces the disconnected review-derived sketch. The upstream cue that recruits the machinery, accessory enzyme chemistry, crossband barriers and nutrient-acquisition benefits require distinct causal assessments. Jacq2025 is the published successor to the older Asticcacaulis preprint and distinguishes BacA-dependent elongation from absolute polymerization-dependent initiation: F134R cells can still make short stalks. Its main text and captions were read, but panels, strain table and native experimental-stock linkage were not reviewed for an additional graph. Caulobacter BacA and Asticcacaulis BacA are not assumed to have identical roles. The broader definition, original evidence and REVIEWED mapping status are preserved.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pgen.1011542"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/prosthecate.html#prosthecate-mechanism-scope"
+ },
+ {
   "discussion_id": "pseudohyphal-growth-scope-and-hierarchy",
   "prompt": "Review a yeast growth-form parent and exact external mappings.",
   "kind": "CURATION_TODO",
@@ -11886,18 +14349,22 @@ window.searchData = [
  },
  {
   "discussion_id": "pseudohyphal-growth-mechanism-scope",
-  "prompt": "Resolve organism-specific morphogenesis mechanisms before graphing.",
+  "prompt": "Resolve molecular steps and additional lineage-specific pseudohyphal mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "pseudohyphal growth",
   "source_id": "traitmech:000653",
   "source_file": "pseudohyphal_growth.yaml",
-  "attaches_to": [],
-  "rationale": "A causal graph is deferred pending full perturbation and protein-accession review, not because mechanisms are unknown. Do not transfer the 1992 budding-pattern or ploidy constraints to all yeasts, or treat the Candida comparison mutants as natural canonical examples. Gene possession alone does not establish pseudohyphal growth. Serum exposure, branching, agar invasion, numerical aspect-ratio cutoffs and virulence are not universal requirements. The 2013 study's bloodstream pathogenesis discussion does not directly demonstrate a pseudohypha-specific virulence mechanism. Additional Saccharomyces examples need direct strain-provenance review.",
+  "attaches_to": [
+   "causal_graphs#pseudohyphal_flo11_contribution"
+  ],
+  "rationale": "The added Flo11 graph resolves a conditional genetic contribution in two Saccharomyces backgrounds and verifies the S288c reference protein against the actual BY-series deletion study. It does not establish a complete adhesion-to-morphogenesis chain. Lo1998 presents mother-daughter adhesion as a model, while its STE12/FLO11 epistasis and rescue assays measure agar invasion. Fichtner2007 distinguishes diploid pseudohyphae from haploid adhesion and flocculation. Barua2016 documents strain-specific Flo11 sequences and binding behavior; homotypic bead binding is not itself a pseudohyphal development assay. Direct promoter regulation, polarity and elongation mechanisms, and Candida-specific routes require their own primary evidence and native identity review. Gene possession is not phenotype evidence. Serum exposure, nitrogen limitation, diploidy, branching, agar invasion and virulence remain context-dependent. No engineered stock is added as a natural canonical example, and the original trait identity and Candida provenance are preserved.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1128/mSphere.00129-16"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/pseudohyphal_growth.html#pseudohyphal-growth-mechanism-scope"
  },
@@ -11920,20 +14387,107 @@ window.searchData = [
  },
  {
   "discussion_id": "rosette-cell-arrangement-mechanism-scope",
-  "prompt": "Keep organism-specific developmental and adhesion mechanisms separate.",
+  "prompt": "Resolve molecular activities and additional lineage-specific rosette mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "rosette cell arrangement",
   "source_id": "traitmech:000652",
   "source_file": "rosette_cell_arrangement.yaml",
-  "attaches_to": [],
-  "rationale": "The two primary studies support a shared morphological description, not one homologous developmental program. Wetzel et al.'s exclusion of aggregation concerns S. rosetta rosettes, whereas Fiebig describes polar adhesion in Caulobacter. Do not require clonal division or a bacterial holdfast for all rosettes. A causal graph is deferred pending separate organism-scoped perturbation and accession reviews, not because mechanisms are unknown. Holdfast-associated genes or predicted glycosyltransferases alone do not establish the observed arrangement. Quantitative shear, growth and cell-number thresholds are assay-specific. Additional bacterial canonical examples require strain-provenance and taxon verification; the CB15 evidence is retained without an unverified taxon row.",
+  "attaches_to": [
+   "causal_graphs#rosette_rosetteless_development"
+  ],
+  "rationale": "The added Rosetteless graph is bounded to S. rosetta developmental experiments and exact native reference identity. Direct ligand recognition, specific sugar binding, ECM crosslinking and secretion machinery remain unresolved in the selected studies. Wetzel2018 supports Jumble/Couscous genetic contributions and altered basal glycan staining, but specific glycosyltransferase substrates and direct Rosetteless glycosylation are hypotheses rather than measured reactions. Its Figure2 caption and Results also differ in the written direction of the Jumble amino-acid substitution, requiring adjudication before allele encoding. The final Combredet2025 paper, DOI10.1016/j.celrep.2025.116345, is a follow-up lead for independent knockouts and Hippo regulation; its published full text was not acquired, and its abstract is not used for graph edges. Caulobacter polar adhesion remains a distinct branch requiring its own perturbation and accession review. Shear, growth and cell-number thresholds are assay-specific, and the preserved hierarchy and canonical-example provenance are not re-adjudicated here.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.7554/eLife.04070"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/rosette_cell_arrangement.html#rosette-cell-arrangement-mechanism-scope"
+ },
+ {
+  "discussion_id": "s-layer-taxonomic-assembly-and-attachment-diversity",
+  "prompt": "Add separately supported S-layer assembly and anchoring mechanisms beyond the representative RsaA branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "S-layer",
+  "source_id": "traitmech:000064",
+  "source_file": "s_layer.yaml",
+  "attaches_to": [
+   "causal_graphs#s_layer_rsaa_assembly_and_attachment"
+  ],
+  "rationale": "Sagmeister2024 distinguishes Lactobacillus SlpA N-terminal assembly regions from C-terminal teichoic-acid-binding domains, while related lineages may reverse that arrangement. Its detailed lattice is a model combining crystal contacts, predictions and earlier experimental data. Recombinant-domain binding to commercial B. subtilis LTA and synthetic glycerol-phosphate fragments does not alone resolve the native anchoring polymer or establish complete cell-surface assembly. The earlier Smit2001 full-text acquisition attempts did not yield an inspected original in this review. Preserve bacterial and archaeal diversity; do not generalize the former class-wide N-terminal assembly assertion. The legacy Geobacillus canonical example and unchanged definition sources remain outside this graph-focused review.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2401686121"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/s_layer.html#s-layer-taxonomic-assembly-and-attachment-diversity"
+ },
+ {
+  "discussion_id": "star-shaped-local-growth-arrest",
+  "prompt": "What stops expansion at the sites where the new lobes separate?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "star shaped",
+  "source_id": "METPO:1000685",
+  "source_file": "star_shaped.yaml",
+  "attaches_to": [
+   "causal_graphs#micrasterias_semicell_growth"
+  ],
+  "rationale": "The normal series in Micrasterias denticulata starts with a smooth bulge. The first pair of recesses leaves three lobes. A second pair leaves five. The order describes how the outline develops. Vannerum et al. time the first recesses from completion of the septum. Felhofer et al. count from mitosis. Those intervals have different starting points.\n\nA change in the plane of growth can change the entire outline. In Figure 8 of Vannerum et al., line 13 grew in several planes with few indentations. Those panels compare altered cells and focal sections. They cannot supply a time series for normal development or isolate a single cause of growth arrest.\n\nFelhofer et al. found a thicker primary wall even at a shallow new recess. Their Raman measurements leave open whether the wall became less extensible before growth stopped. The measurements concern the alga. The six points of Stella need a separate explanation.",
+  "num_experiments": 0,
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.1186/1471-2229-11-128",
+   "DOI:10.1186/1471-2229-11-128",
+   "DOI:10.1186/1471-2229-11-128",
+   "DOI:10.1007/s00709-021-01685-3"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/star_shaped.html#star-shaped-local-growth-arrest"
+ },
+ {
+  "discussion_id": "sulfur-globule-lineage-specific-formation-and-mobilization",
+  "prompt": "Resolve lineage-specific sulfur deposition, envelope function and stored-sulfur mobilization.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "sulfur globule",
+  "source_id": "traitmech:000069",
+  "source_file": "sulfur_globule.yaml",
+  "attaches_to": [
+   "causal_graphs#sulfur_globule_sulfur_oxidation_intermediate"
+  ],
+  "rationale": "The former PDO oxidizes sulfite edge pointed to a product rather than the GSSH substrate and joined unrelated experimental contexts. Rudenko et al. (DOI:10.3390/ijms252010962) measures recombinant Beggiatoa PDO activity and native expression during sulfur use, but the route from stored globules to PDO substrate and its physiological necessity remain proposed. Do not infer exclusive flux from expression or proteomic nondetection. SgpD association does not establish necessity; earlier SgpABC primary genetics still requires full-text review. Precise SQR paralog roles, native donor accession continuity, sulfur allotrope/chain distributions and envelope composition remain lineage-specific research needs.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
-  "page_url": "../../pages/traits/morphology/rosette_cell_arrangement.html#rosette-cell-arrangement-mechanism-scope"
+  "page_url": "../../pages/traits/morphology/sulfur_globule.html#sulfur-globule-lineage-specific-formation-and-mobilization"
+ },
+ {
+  "discussion_id": "swarming-lineage-surface-and-sensing-boundaries",
+  "prompt": "Extend swarming mechanisms by lineage and resolve extracellular-response and surface-condition effects.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "swarming motility",
+  "source_id": "traitmech:000062",
+  "source_file": "swarming_motility.yaml",
+  "attaches_to": [
+   "causal_graphs#swarming_hyperflagellation_surfactant"
+  ],
+  "rationale": "This graph covers a representative PA14 mechanism. Proteus hyperflagellation, other bacterial surfactants and direct quorum-sensing regulation require separate source-backed branches. The RhlB/RhlC biosynthetic steps, export, exact mixture composition and SadB-linked sensing chemistry are not resolved by the represented colony assays. Gel-dependent spreading cannot be assigned canonical swarming solely by colony expansion. Preserve these boundaries rather than requiring HAAs, rhamnolipids, SadB or a particular tendril pattern in every swarming bacterium.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/swarming_motility.html#swarming-lineage-surface-and-sensing-boundaries"
  },
  {
   "discussion_id": "swimming-motility-scope-and-assays",
@@ -11961,8 +14515,10 @@ window.searchData = [
   "source_name": "swimming motility",
   "source_id": "traitmech:000702",
   "source_file": "swimming_motility.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical examples are assigned in this first pass: the haloarchaeal isolates lack resolved species identities in the study, and exact taxon anchors for the bacterial experimental background have not been independently verified here. Engineered material remains valid qualified phenotype evidence, not an unmodified natural exemplar. A causal graph is deferred pending source-bounded branches and eligible taxon-paired protein examples. Do not impose one lineage's motor or chemotaxis machinery on all swimming organisms, or use a NONMECHANISTIC graph to bypass grounding requirements. A flagellin, archaellin, motor gene or predicted motility system alone does not establish liquid propulsion under a tested condition. The present evidence covers bacterial and archaeal cases, not a systematic survey of eukaryotic propulsion or every swimming mechanism.",
+  "attaches_to": [
+   "causal_graphs#swimming_motility_proton_driven_flagellar_propulsion"
+  ],
+  "rationale": "The proton-driven bacterial branch now has a verified MG1655 canonical example, native K-12 MotA protein example and source-specific motor, structural and liquid-tracking evidence. The differing UniProt K-12 and canonical MG1655 taxon IDs are intentional and reflect their verified parent-child relationship. The original broader gap remains open for archaeal archaella, unresolved haloarchaeal isolate identities, sodium-driven systems and other microbial propulsion mechanisms. Neither sequence possession nor a soft-agar halo establishes swimming; no lineage-specific motor or chemotaxis machinery is imposed on all swimming organisms.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -11988,7 +14544,7 @@ window.searchData = [
  },
  {
   "discussion_id": "synnema-formation-development-and-mechanism",
-  "prompt": "Resolve stage-specific mechanisms before adding a causal graph.",
+  "prompt": "How do hyphae begin to adhere as the stalk grows from a knot?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -11996,12 +14552,76 @@ window.searchData = [
   "source_id": "traitmech:000656",
   "source_file": "synnema_formation.yaml",
   "attaches_to": [],
-  "rationale": "The fertile-form qualifier preserves the documented sporeless synnemata of the brlA-null P. expansum strain. Formation does not require already mature conidiophores or conidia, a universal shape, size, color, spore wetness, growth medium or nutritional trigger. BrlA perturbation separates developmental stages in that experiment; it does not establish a universal stalk-formation gene or a mechanism in Cephalotrichum. Defer a causal graph pending organism-specific perturbations and accession-level review. Gene possession alone does not establish this phenotype. Use the 2017 paper's directly examined CBS 209.63 material, not older sequences attributed to CBS 159.66 that the authors identify as erroneous.",
+  "rationale": "Li and colleagues describe hyphae growing side by side and adhering in wild-type Cordyceps cicadae strain 2-2, reported as Isaria cicadae. The developmental comparison implicates IcFBR1 but leaves open whether it acts directly at contacts between hyphae. A molecular graph needs a verified protein accession and functional evidence for the proposed step in the same organism. The sporeless stalks in a Penicillium expansum mutant distinguish stalk formation from completed conidiation. Neither experiment establishes how Cephalotrichum lignatile produces its stalk. Keep the 2017 observations with CBS 209.63 because the authors flagged a discrepancy in older sequences attributed to CBS 159.66.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/synnema_formation.html#synnema-formation-development-and-mechanism"
+ },
+ {
+  "discussion_id": "twitching-mechanism-scope",
+  "prompt": "Extend twitching with experimentally resolved motor coupling and taxon-specific regulation.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "twitching motility",
+  "source_id": "traitmech:000061",
+  "source_file": "twitching_motility.yaml",
+  "attaches_to": [
+   "causal_graphs#twitching_type_iv_pilus_retraction"
+  ],
+  "rationale": "The graph now distinguishes pilus-dependent motility from assembly and supports PAO1 exposure, attachment and retraction with primary evidence. Guo et al. integrate cryo-ET with fitted models; detailed motor contacts and PilY1 gate-keeping are not fully resolved by those data. Direct ATPase coupling, directional signaling, load-dependent PilU mechanisms and other taxa remain separate curation tasks. The broad definition and older species-level example are retained as context, not newly reviewed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/twitching_motility.html#twitching-mechanism-scope"
+ },
+ {
+  "discussion_id": "type-iv-pilus-mechanism-scope",
+  "prompt": "Extend the pilus graph with source-specific assembly-platform and lineage mechanisms.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "type IV pilus",
+  "source_id": "traitmech:000175",
+  "source_file": "type_iv_pilus.yaml",
+  "attaches_to": [
+   "causal_graphs#type_iv_pilus_extension_retraction_sketch"
+  ],
+  "rationale": "The graph supports the PAO1 PilA/PilB/PilT core using genetic and imaging evidence. The complete PilMNOP/PilQ/PilC assembly platform, purified ATPase mechanisms, regulatory cofactors, and non-PAO1 bacterial or archaeal systems need separate primary-source curation. The broad record definition and mapping status remain unchanged. GO:0071972 was removed because live QuickGO identifies an unrelated peptidoglycan enzyme activity; no exact process identity is forced onto extension-retraction dynamics.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/type_iv_pilus.html#type-iv-pilus-mechanism-scope"
+ },
+ {
+  "discussion_id": "white-am1-pigment-identity",
+  "prompt": "Which change in carotenoid production accounts for the white colonies of CM502?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "white pigmented",
+  "source_id": "METPO:1003029",
+  "source_file": "white_pigmented.yaml",
+  "attaches_to": [
+   "causal_graphs#white_pigmented_low_chromophore"
+  ],
+  "rationale": "Mo and colleagues found that two other AM1 derivatives retained a light pink color after losing the major carotenoid. Extracts of both strains contained other compounds with absorption characteristic of carotenoids. The composition of the pigment mixture in CM502 remains uncertain. The 2003 abstract identifies four candidate genes, and the publication record lists GenBank AY331188. The archived AM1 protein entries use similar names at different loci. None of the three entries checked links the deposited accession to CM502. Assigning a particular enzyme to the white phenotype requires a direct identification of the historical allele.",
+  "num_experiments": 0,
+  "num_evidence": 6,
+  "evidence_refs": [
+   "DOI:10.1016/j.synbio.2023.08.002",
+   "DOI:10.1016/j.synbio.2023.08.002",
+   "DOI:10.1016/j.synbio.2023.08.002",
+   "DOI:10.1016/j.synbio.2023.08.002",
+   "DOI:10.1128/AEM.69.12.7563-7566.2003",
+   "DOI:10.1128/AEM.69.12.7563-7566.2003"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/white_pigmented.html#white-am1-pigment-identity"
  },
  {
   "discussion_id": "catalase-negative-assay-parent-gap",
@@ -12022,7 +14642,7 @@ window.searchData = [
  },
  {
   "discussion_id": "catalase-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the genetic or biochemical basis of catalase absence and alternative H2O2 scavenging (e.g. NADH peroxidase Npx) before constructing causal_graphs.",
+  "prompt": "Which negative results reflect reduced catalase activity, and which reflect the detection limit?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12030,9 +14650,9 @@ window.searchData = [
   "source_id": "METPO:1007084",
   "source_file": "catalase_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#catalase_below_visual_detection"
   ],
-  "rationale": "This record represents a negative catalase-test outcome phenotype; its evidence pairs an assay-foam snippet (DOI:10.1038/srep03081) with a single sentence noting that Enterococcus faecium is catalase negative (DOI:10.1128/iai.72.8.4512-4520.2004), which does not ground a multi-edge causal graph for the negative test state.",
+  "rationale": "The katA comparison and the cofactor response support two routes to a low signal in a particular food isolate. The study supplies no image of the mutant bubble test. A negative observation does not establish gene loss. A remaining isozyme can also preserve activity. The causes of other negative observations and the contribution of other peroxide-consuming reactions remain open.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12045,26 +14665,26 @@ window.searchData = [
   "discussion_id": "catalase-test-causal-graph-source-gap",
   "prompt": "Add multi-step mechanistic evidence or keep causal mechanism curation on the corresponding enzyme-activity record (catalase_positive / catalase activity) rather than the diagnostic assay class.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "catalase test",
   "source_id": "METPO:1007080",
   "source_file": "catalase_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#catalase_bubble_detection"
   ],
   "rationale": "METPO:1007080 represents a diagnostic biochemical test protocol (ASM catalase test protocol; DOI:10.1038/srep03081) rather than a cellular physiological pathway; the underlying H2O2 disproportionation mechanism is curated on catalase_positive.yaml.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/protocols/catalase-test-protocol"
+   "https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/catalase_test.html#catalase-test-causal-graph-source-gap"
  },
  {
   "discussion_id": "circular-colony-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the cellular growth, surface-motility, and extracellular-matrix determinants of circular colony morphology before constructing causal_graphs.",
+  "prompt": "How broadly does the round outline of the illustrated deletion colony recur?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12072,20 +14692,20 @@ window.searchData = [
   "source_id": "METPO:1007064",
   "source_file": "circular_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#yeast_colony_roundcol"
   ],
-  "rationale": "The current record carries descriptive ASM colony-morphology protocol snippets defining macroscopic circular colony form without genetic, regulatory, or biophysical mechanism quotes.",
+  "rationale": "The study reports changes in circularity rather than counts of categorical forms. Scoring individual outlines at comparable ages would establish how often a nearly uniform radius corresponds to the round category. The experiment does not isolate matrix or surface motility effects.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf"
+   "DOI:10.1371/journal.pcbi.1003979"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/circular_colony.html#circular-colony-causal-graph-source-gap"
  },
  {
   "discussion_id": "coagulase-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the absence of coagulase genes (coa/vwb) in coagulase-negative staphylococci before considering any mechanism representation.",
+  "prompt": "What explains a negative coagulase result in an individual isolate?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12093,9 +14713,9 @@ window.searchData = [
   "source_id": "METPO:1007091",
   "source_file": "coagulase_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#coagulase_negative_result"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype uniting coagulase-negative staphylococci (DOI:10.3390/microorganisms9040830; NBK563240) by the absence of plasma clotting rather than an active multi-step biochemical pathway.",
+  "rationale": "METPO defines the class by the test result. A negative reading alone cannot establish whether an isolate lacks a particular gene. A molecular explanation would need evidence connecting the activity measurement to the proposed cause in that isolate. The parent record describes production of active factors. Its position in the hierarchy should not be read as evidence of activity in a negative sample.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12127,7 +14747,7 @@ window.searchData = [
  },
  {
   "discussion_id": "colony-morphology-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for extracellular matrix, cell-surface appendage, and multicellular morphogenesis pathways before constructing causal_graphs on this upper colony-morphology class.",
+  "prompt": "Extend the representative BslA mechanism to other colony descriptors and resolve its physical mediation.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12135,9 +14755,9 @@ window.searchData = [
   "source_id": "METPO:1007062",
   "source_file": "colony_morphology.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#bsla_interfacial_assembly_colony_architecture"
   ],
-  "rationale": "The current record carries descriptive ASM protocol snippets enumerating macroscopic colony form, elevation, and margin categories without molecular or cellular mechanism quotes.",
+  "rationale": "A bounded primary-evidence BslA graph now links protein assembly with NCIB3610 wrinkled colony architecture. Colour, margin, size, cell-surface appendages and other organisms remain outside this path. The2023 D1/D2 asymmetry and 2017 cysteine mutants separate film stability, architecture and wetting. Exact in-vivo force transmission, matrix-partner specificity and atomic lattice details remain unresolved; proposed bilayers and direct TasA binding are not asserted. Selected Methods and original figures support the represented comparisons, but the complete2023 supplemental strain table remains unavailable. A supported example does not close all molecular explanations for this upper phenotype class.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12148,7 +14768,7 @@ window.searchData = [
  },
  {
   "discussion_id": "colony-shape-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the biophysical and genetic determinants of macroscopic colony outline before constructing causal_graphs on this grouping class.",
+  "prompt": "Does preferential surface growth explain how Flo11 changes the colony boundary?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12156,20 +14776,20 @@ window.searchData = [
   "source_id": "METPO:1007063",
   "source_file": "colony_shape.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#yeast_colony_outline"
   ],
-  "rationale": "The current record carries descriptive ASM protocol snippets illustrating colony form diagrams without molecular, regulatory, or biomechanical mechanism quotes.",
+  "rationale": "The deletion comparison links FLO11 to the outline. The model assumes a change in the balance of surface and vertical growth. Direct observation of local growth in three dimensions would help distinguish that explanation from other effects of adhesion.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf"
+   "DOI:10.1371/journal.pcbi.1003979"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/colony_shape.html#colony-shape-causal-graph-source-gap"
  },
  {
   "discussion_id": "epibiont-phenotype-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for surface attachment adhesins, biofilm formation, and host-epibiont interactions in Epibacterium ulvae before constructing causal_graphs.",
+  "prompt": "What keeps Epibacterium ulvae attached to the surface of living Ulva?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12177,9 +14797,9 @@ window.searchData = [
   "source_id": "METPO:1007093",
   "source_file": "epibiont_phenotype.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#approach_and_attachment_to_diatoms"
   ],
-  "rationale": "The current record carries two strain-isolation habitat snippets from the surface of the marine alga Ulva australis (DOI:10.1099/ijs.0.042838-0; BacDive 24523) without molecular colonization or attachment mechanism quotes.",
+  "rationale": "Isolation from the alga locates the organism. A separate study of DSM 24752 (DOI:10.1186/s40793-019-0343-5) reports biofilm formation on plastic. Neither result identifies an adhesin that mediates binding to living Ulva. The chemotaxis evidence comes from a different bacterium and host.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12192,26 +14812,45 @@ window.searchData = [
   "discussion_id": "filamentous-colony-causal-graph-source-gap",
   "prompt": "Add primary literature evidence for filamentous cell-chain growth, extracellular matrix, and swarming/sliding determinants of filamentous colony outline before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "filamentous colony",
+  "source_id": "METPO:1007066",
+  "source_file": "filamentous_colony.yaml",
+  "attaches_to": [
+   "causal_graphs#filamentous_colony_flo11_contribution"
+  ],
+  "rationale": "The original descriptive citation lacked an experimentally supported route. Two inspected primary yeast studies now support a conditional FLO11-to-pseudohyphal-colony contribution with an eligible current reference protein.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1111/j.1365-2958.2007.06014.x"
+  ],
+  "posed_by": "claude",
+  "page_url": "../../pages/traits/other/filamentous_colony.html#filamentous-colony-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "filamentous-colony-mechanism-and-boundary-scope",
+  "prompt": "Resolve additional colony-development routes and the context-specific boundary between filamentous and rhizoid outline.",
+  "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "filamentous colony",
   "source_id": "METPO:1007066",
   "source_file": "filamentous_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#filamentous_colony_flo11_contribution"
   ],
-  "rationale": "The current record carries a single general colony-morphology overview snippet (DOI:10.7759/cureus.374) without specific genetic or cellular morphogenesis quotes.",
+  "rationale": "The graph is one conditional yeast route. The inherited OMP definition distinguishes individual projections from rhizoid branching, while the papers describe branched pseudohyphal colony growth; do not infer a universal morphology rule or collapse the terms. Further bacterial, true-hyphal, extracellular-matrix and motility routes require their own primary causal evidence. Flo11 participation does not establish that homotypic binding is the sole mediator. Strain backgrounds, engineered FLO8 restoration, native reference sequences, microscopy and agar-wash endpoints remain distinct. Original main figures relevant to the colony comparisons were inspected; other figure pixels, Fichtner supplements, raw data and independent resequencing remain outside this review. No exhaustive literature or correction clearance is claimed.",
   "num_experiments": 0,
-  "num_evidence": 1,
-  "evidence_refs": [
-   "DOI:10.7759/cureus.374"
-  ],
-  "posed_by": "claude",
-  "page_url": "../../pages/traits/other/filamentous_colony.html#filamentous-colony-causal-graph-source-gap"
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/other/filamentous_colony.html#filamentous-colony-mechanism-and-boundary-scope"
  },
  {
   "discussion_id": "fried-egg-shaped-colony-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for central agar penetration versus peripheral surface growth determinants of fried-egg colony morphology before constructing causal_graphs.",
+  "prompt": "When colonies show a central spot and halo from above, which have a raised upper surface before specimen preparation?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12219,20 +14858,20 @@ window.searchData = [
   "source_id": "METPO:1007069",
   "source_file": "fried_egg_shaped_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#eggprofile_contrast_and_section"
   ],
-  "rationale": "The current record carries a single morphological description snippet (DOI:10.1371/journal.pone.0068373) describing the opaque center and translucent peripheral zone without molecular or cellular mechanism quotes.",
+  "rationale": "A section can show greater central thickness extending into the substrate. In a microscopy report on A PG 8 the authors attributed some apparent elevations to shrinkage during specimen preparation. The report leaves open when and how the two regions form.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1371/journal.pone.0068373"
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2590563/"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/fried_egg_shaped_colony.html#fried-egg-shaped-colony-causal-graph-source-gap"
  },
  {
   "discussion_id": "generalist-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for metabolic versatility, regulatory network plasticity, and broad resource-utilization pathways in a cited exemplar taxon before constructing causal_graphs.",
+  "prompt": "Which other metabolic steps and regulatory responses account for the range of carbon sources used by isolate 34659?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12240,9 +14879,9 @@ window.searchData = [
   "source_id": "METPO:1005040",
   "source_file": "generalist.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#xylose_use_within_a_broad_carbon_profile"
   ],
-  "rationale": "The current record carries two high-level ecological classification snippets (DOI:10.1093/femsec/fiaa240; DOI:10.1038/s41559-023-02027-7) contrasting niche breadth in generalists vs specialists without molecular mechanism quotes or a canonical example.",
+  "rationale": "The transport and metabolism studies explain how cells of this species can use xylose. The survey supplies the broader growth phenotype. It leaves the contributions of individual pathways in this isolate and their effect on habitat breadth open.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12261,7 +14900,7 @@ window.searchData = [
   "source_id": "METPO:1005025",
   "source_file": "hemolysis.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#hemolysis_trait"
   ],
   "rationale": "The current record carries a single 54-character phrase ('hemolysis to toxigenic substances secreted by S. aureus' in DOI:10.3390/toxins5061140); constructing a multi-edge graph from one short phrase would violate the snippet-diversity and anti-clause-splitting rules.",
   "num_experiments": 0,
@@ -12273,8 +14912,31 @@ window.searchData = [
   "page_url": "../../pages/traits/other/hemolysis.html#hemolysis-causal-graph-source-gap"
  },
  {
+  "discussion_id": "hemolysis-outcome-parent",
+  "prompt": "Which parent can accommodate both presence and absence of hemolysis?",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "hemolysis",
+  "source_id": "METPO:1005025",
+  "source_file": "hemolysis.yaml",
+  "attaches_to": [
+   "causal_graphs#hemolysis_class_hierarchy"
+  ],
+  "rationale": "METPO:1005025 describes a positive ability and cites OMP:0005117. METPO also places the negative class METPO:1005027 beneath it. In TraitMech the negative class remains under METPO:1000059, as recorded in non-hemolytic-parent-gap. Before changing either parent, check whether a later METPO release supplies a neutral class for test outcomes. The OMP hierarchy illustrates that distinction without establishing an exact mapping.",
+  "num_experiments": 0,
+  "num_evidence": 3,
+  "evidence_refs": [
+   "http://purl.obolibrary.org/obo/OMP_0000099",
+   "http://purl.obolibrary.org/obo/OMP_0000208",
+   "http://purl.obolibrary.org/obo/OMP_0000206"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/other/hemolysis.html#hemolysis-outcome-parent"
+ },
+ {
   "discussion_id": "hemolytic-causal-graph-source-gap",
-  "prompt": "Add a second independent primary literature snippet covering erythrocyte membrane lysis by secreted Staphylococcus aureus hemolysins (e.g. alpha-hemolysin Hla) before constructing causal_graphs.",
+  "prompt": "What accounts for the observed red cell lysis in the organism under study?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12282,9 +14944,9 @@ window.searchData = [
   "source_id": "METPO:1005026",
   "source_file": "hemolytic.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#hemolytic_result"
   ],
-  "rationale": "The current record carries a single 54-character phrase ('hemolysis to toxigenic substances secreted by S. aureus' in DOI:10.3390/toxins5061140); constructing a multi-edge graph from one short phrase would violate the snippet-diversity and anti-clause-splitting rules.",
+  "rationale": "The beta category identifies a positive observation. A classification cannot tell us which process caused the lysis. The earlier review concerns one species. A causal explanation would need independent primary evidence linking the proposed cause to the observation in the same organism. The hemolytic label alone carries no such attribution.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12297,19 +14959,19 @@ window.searchData = [
   "discussion_id": "indole-test-causal-graph-source-gap",
   "prompt": "Keep causal mechanism curation on the positive phenotype record (indole_test_positive) or add primary literature evidence for tryptophanase (TnaA) catalysis alongside Kovac's/Ehrlich's reagent detection.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "indole test",
   "source_id": "METPO:1005010",
   "source_file": "indole_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#indole_color_detection"
   ],
   "rationale": "METPO:1005010 represents the diagnostic indole test assay protocol (ASM indole test protocol) rather than the organismal tryptophan-to-indole catabolic phenotype curated on indole_test_positive.yaml.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/protocols/indole-test-protocol"
+   "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/indole_test.html#indole-test-causal-graph-source-gap"
@@ -12333,7 +14995,7 @@ window.searchData = [
  },
  {
   "discussion_id": "indole-test-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the absence or inactivation of tryptophanase (tnaA) in indole-negative Klebsiella pneumoniae isolates before considering a mechanism representation.",
+  "prompt": "Which observations distinguish reduced indole production from a result limited by assay sensitivity or specificity?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12341,9 +15003,9 @@ window.searchData = [
   "source_id": "METPO:1005012",
   "source_file": "indole_test_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#tryptophanase_and_negative_indole_test"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype (DOI:10.1128/AEM.02787-15; DOI:10.1128/JCM.00940-06) defined by the absence of indole production from tryptophan.",
+  "rationale": "The E. coli evidence explains one route to a negative score. The earlier survey describes biochemical phenotypes without establishing why individual samples scored negative. The test can also respond to related compounds. Molecular explanations for the earlier observations remain open.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12373,7 +15035,7 @@ window.searchData = [
   "discussion_id": "indole-test-positive-protein-example-gap",
   "prompt": "Add strain-matched UniProtKB protein_examples for Escherichia coli tryptophanase (TnaA) so indole_test_positive_tryptophan_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
   "kind": "CURATION_TODO",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Other discussion",
   "source_name": "indole test positive",
   "source_id": "METPO:1005011",
@@ -12381,18 +15043,37 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#indole_test_positive_tryptophan_sketch"
   ],
-  "rationale": "The record's primary literature (DOI:10.1128/AEM.02787-15) establishes L-tryptophan degradation to indole in enterotoxigenic Escherichia coli strain H10407 (NCBITaxon:316401), but a verified UniProtKB accession for tryptophanase (TnaA) on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "The earlier record had an H10407 assay observation but no protein-supported catalytic path. Primary MG1655-derived experiments and current P0A853 identity metadata now supply that path with explicit construct and strain boundaries.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/AEM.02787-15"
+   "DOI:10.1186/s12866-015-0346-3"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/indole_test_positive.html#indole-test-positive-protein-example-gap"
  },
  {
+  "discussion_id": "indole-test-positive-assay-and-regulatory-scope",
+  "prompt": "Keep assay specificity, exact experimental constructs and proposed TnaA regulation distinct from the supported catalytic path.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "indole test positive",
+  "source_id": "METPO:1005011",
+  "source_file": "indole_test_positive.yaml",
+  "attaches_to": [
+   "causal_graphs#indole_test_positive_tryptophan_sketch"
+  ],
+  "rationale": "Indole production and its detection depend on growth conditions and assay chemistry. The sources do not establish universal test sensitivity, all interfering compounds, a protein intervention in H10407, a literal zero signal for every catalytic mutant, or deterministic regulation by focus assembly. Native Li tables provide key perturbation evidence, while original figure pixels, the primer supplement and the detailed earlier assay method remain uninspected. GO and UniProt supply reference chemistry rather than an independently inspected Rhea RXN file. Additional strain mechanisms may exist; no exhaustive literature or correction/retraction clearance is claimed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/other/indole_test_positive.html#indole-test-positive-assay-and-regulatory-scope"
+ },
+ {
   "discussion_id": "irregular-colony-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for asymmetric edge expansion, nutrient-diffusion limitation, or extracellular matrix determinants of irregular colony outline before constructing causal_graphs.",
+  "prompt": "How do local growth and nutrient availability contribute to the broad lobes in this example?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12400,13 +15081,13 @@ window.searchData = [
   "source_id": "METPO:1007065",
   "source_file": "irregular_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#yeast_colony_irregcol"
   ],
-  "rationale": "The current record carries a single general colony-morphology overview snippet (DOI:10.7759/cureus.374) without specific genetic or biophysical morphogenesis quotes.",
+  "rationale": "The authors measured variation around the circumference and proposed a role for constrained expansion. The geometry cannot identify a local nutrient gradient, and departures from a circle can occur in several colony forms.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.7759/cureus.374"
+   "DOI:10.1371/journal.pcbi.1003979"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/irregular_colony.html#irregular-colony-causal-graph-source-gap"
@@ -12415,13 +15096,13 @@ window.searchData = [
   "discussion_id": "methyl-red-test-causal-graph-source-gap",
   "prompt": "Keep causal mechanism curation on mixed_acid_fermentation.yaml or add organism-level enzymatic evidence for mixed-acid pyruvate catabolism alongside the pH-indicator protocol.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "methyl red test",
   "source_id": "METPO:1005013",
   "source_file": "methyl_red_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#methyl_red_ph_indicator"
   ],
   "rationale": "METPO:1005013 represents the diagnostic methyl red pH-indicator assay protocol (ASM Methyl Red and Voges-Proskauer protocol), whereas the underlying metabolic pathway is curated on mixed_acid_fermentation.yaml.",
   "num_experiments": 0,
@@ -12451,7 +15132,7 @@ window.searchData = [
  },
  {
   "discussion_id": "methyl-red-test-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for neutral fermentation end-product routing (acetoin/2,3-butanediol conversion) in methyl-red-negative Klebsiella pneumoniae before constructing causal_graphs.",
+  "prompt": "What accounts for the negative reactions in the historical K. pneumoniae panel?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12459,9 +15140,9 @@ window.searchData = [
   "source_id": "METPO:1005015",
   "source_file": "methyl_red_test_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#mr_negative_limited_acidification"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype supported by ASM protocol color-threshold and clinical panel reproducibility snippets (DOI:10.1128/JCM.42.8.3665-3669.2004) without enzymatic pathway quotes.",
+  "rationale": "A panel frequency does not establish which substrates the strains consumed or which products they formed. The B. subtilis comparison supplies a separate example of limited net acidification.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12489,7 +15170,7 @@ window.searchData = [
  },
  {
   "discussion_id": "methyl-red-test-positive-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for mixed-acid fermentation enzymes (e.g. PflB, LdhA, AckA-Pta) producing stable organic acids in Klebsiella ornithinolytica before constructing causal_graphs.",
+  "prompt": "Which pathways account for the acid remaining in the K. ornithinolytica panel cited here?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12497,9 +15178,9 @@ window.searchData = [
   "source_id": "METPO:1005014",
   "source_file": "methyl_red_test_positive.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#mr_positive_net_acidification"
   ],
-  "rationale": "The current record pairs an ASM pH-indicator color-change snippet with a clinical identification panel count snippet (DOI:10.1128/JCM.42.8.3665-3669.2004), lacking enzymatic or metabolic pathway quotes for the exemplar taxon.",
+  "rationale": "The panel study documents test reactions. The B. subtilis evidence describes an independent mechanism and does not resolve the identity of the acid-producing enzymes in the historical panel.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12527,7 +15208,7 @@ window.searchData = [
  },
  {
   "discussion_id": "non-hemolytic-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the genetic absence of hemolysin/cytolysin operons in gamma-hemolytic strains before considering a mechanism representation.",
+  "prompt": "What explains the absence of detectable red cell lysis in an individual strain?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12535,9 +15216,9 @@ window.searchData = [
   "source_id": "METPO:1005027",
   "source_file": "non_hemolytic.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#non_hemolytic_result"
   ],
-  "rationale": "This record represents a negative diagnostic phenotype (gamma-hemolysis / absence of red-blood-cell lysis in DOI:10.14202/vetworld.2025.3622-3630) supported by a single screening snippet without a canonical example.",
+  "rationale": "The scoring rule explains how the authors classified the observation. The same classification can apply to different organisms. The result alone does not identify a missing gene, establish what happens under other conditions or demonstrate that an organism is harmless. A biological explanation requires independent evidence in the strain where the observation was made.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12550,13 +15231,13 @@ window.searchData = [
   "discussion_id": "osmotic-tolerance-causal-graph-source-gap",
   "prompt": "Add a second independent primary literature snippet covering compatible-solute uptake/synthesis (e.g. glycine betaine, trehalose, proline) and osmosensory regulation plus a canonical example before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "osmotic tolerance",
   "source_id": "METPO:1007073",
   "source_file": "osmotic_tolerance.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#yeast_glycerol_and_glucose_stress"
   ],
   "rationale": "The current record carries a single 49-character snippet ('tolerance against hyperosmotic conditions (400 mM sorbitol)' in DOI:10.1128/mBio.00390-21) without a second mechanistic quote or canonical example.",
   "num_experiments": 0,
@@ -12569,7 +15250,7 @@ window.searchData = [
  },
  {
   "discussion_id": "oxidase-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for cytochrome c oxidase absence and alternative terminal oxidases (e.g. cytochrome bd or bo3 quinol oxidases) in oxidase-negative taxa before considering a mechanism representation.",
+  "prompt": "Which negative scores reflect defective oxidase assembly, and which have other causes?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12577,13 +15258,13 @@ window.searchData = [
   "source_id": "METPO:1007086",
   "source_file": "oxidase_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#heme_a_and_oxidase_response"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype (ASM oxidase test protocol; DOI:10.5812/chbs-160199) defined by the absence of cytochrome c oxidase indicator oxidation.",
+  "rationale": "The CtaA comparison connects cofactor supply to one oxidase and to the negative reaction. Membrane spectra indicate that another terminal oxidase remained. A negative score alone cannot identify the affected step, exclude residual cytochrome c oxidase activity or establish how other taxa respire.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/protocols/oxidase-test-protocol"
+   "DOI:10.1128/JB.187.24.8361-8369.2005"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/oxidase_negative.html#oxidase-negative-causal-graph-source-gap"
@@ -12592,26 +15273,26 @@ window.searchData = [
   "discussion_id": "oxidase-test-causal-graph-source-gap",
   "prompt": "Keep causal mechanism curation on the positive enzyme-activity record (oxidase_positive) rather than the diagnostic redox-indicator assay class.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "oxidase test",
   "source_id": "METPO:1007081",
   "source_file": "oxidase_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#oxidase_reporter_oxidation"
   ],
   "rationale": "METPO:1007081 represents the diagnostic oxidase test protocol (ASM oxidase test protocol; DOI:10.5812/chbs-160199), whereas the cytochrome c oxidase respiratory mechanism is curated on oxidase_positive.yaml.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/protocols/oxidase-test-protocol"
+   "DOI:10.5812/chbs-160199"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/oxidase_test.html#oxidase-test-causal-graph-source-gap"
  },
  {
   "discussion_id": "punctiform-colony-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for slow growth rate, microcolony confinement, or metabolic constraints underlying pinpoint (<1 mm) punctiform colonies before constructing causal_graphs.",
+  "prompt": "How much of the small diameter at the time of observation reflects the onset of growth or the subsequent rate of radial expansion?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12619,20 +15300,20 @@ window.searchData = [
   "source_id": "METPO:1007067",
   "source_file": "punctiform_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#punctiform_colony_diameter_and_outline"
   ],
-  "rationale": "The current record carries a single general colony-morphology overview snippet (DOI:10.7759/cureus.374) without specific genetic or physiological mechanism quotes.",
+  "rationale": "A colony can have a small diameter at a particular time for several reasons. The descriptions do not track individual colonies through time or establish a cause for the observed dimensions.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.7759/cureus.374"
+   "DOI:10.3389/fmicb.2021.632361"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/punctiform_colony.html#punctiform-colony-causal-graph-source-gap"
  },
  {
   "discussion_id": "rhizoid-colony-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for branching multicellular filamentation, surfactant production, or sliding motility underlying rhizoid colony morphology before constructing causal_graphs.",
+  "prompt": "What controls the persistence of end-to-end attachments and the direction of bundle growth in different isolates?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12640,20 +15321,20 @@ window.searchData = [
   "source_id": "METPO:1007068",
   "source_file": "rhizoid_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#rhizoid_colony_growth_of_branching_cell_chains"
   ],
-  "rationale": "The current record carries a single general colony-morphology overview snippet (DOI:10.7759/cureus.374) without specific genetic or cellular morphogenesis quotes.",
+  "rationale": "The cell and colony images show how projecting strands create a branching outline. Similar transcription patterns in DX and SIN do not explain their opposite curvature, and the compact derivative shows that bundling alone is insufficient.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.7759/cureus.374"
+   "DOI:10.1186/1471-2180-2-33"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/rhizoid_colony.html#rhizoid-colony-causal-graph-source-gap"
  },
  {
   "discussion_id": "specialist-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for genome reduction, narrow substrate-transport specificity, or strict host/habitat adaptation in a cited exemplar taxon before constructing causal_graphs.",
+  "prompt": "Which steps limit growth on the other carbon sources in isolate 34863?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12661,9 +15342,9 @@ window.searchData = [
   "source_id": "traitmech:000177",
   "source_file": "specialist.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#fructose_use_within_a_narrow_carbon_profile"
   ],
-  "rationale": "The current record carries two high-level ecological classification snippets (DOI:10.1093/femsec/fiaa240; DOI:10.1038/s41559-023-02027-7) contrasting niche breadth in generalists vs specialists without molecular mechanism quotes or a canonical example.",
+  "rationale": "The uptake and growth studies help explain how this species uses fructose. The survey measures the breadth of carbon use. The data leave open whether other substrates fail because of transport, metabolism, regulation or the conditions and duration of the assay.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12674,7 +15355,7 @@ window.searchData = [
  },
  {
   "discussion_id": "urease-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the absence of urease structural/accessory genes (ureABC/ureDEFG) in urease-negative taxa before considering a mechanism representation.",
+  "prompt": "Which negative scores reflect failed enzyme activation, and which reflect other causes of a weak pH response?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12682,13 +15363,13 @@ window.searchData = [
   "source_id": "METPO:1007088",
   "source_file": "urease_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#urease_activation_and_negative_indicator"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype supported by phenol-red urease medium indicator snippets (DOI:10.5812/chbs-160199) without a canonical example or active enzymatic pathway.",
+  "rationale": "The yeast studies support an accessory requirement and a dependence on nickel supply. They do not directly compare mutant activity with the color threshold of the phenol red test. Keep any organism-level absence claim separate from an assay score.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.5812/chbs-160199"
+   "DOI:10.1007/s00438-002-0769-z"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/urease_negative.html#urease-negative-causal-graph-source-gap"
@@ -12697,19 +15378,19 @@ window.searchData = [
   "discussion_id": "urease-test-causal-graph-source-gap",
   "prompt": "Keep causal mechanism curation on the positive enzyme-activity record (urease_positive) rather than the diagnostic urea-broth/agar assay class.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "urease test",
   "source_id": "METPO:1007082",
   "source_file": "urease_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#urease_indicator_response"
   ],
   "rationale": "METPO:1007082 represents the diagnostic urease test protocol (DOI:10.5812/chbs-160199), whereas the nickel-metalloenzyme urea hydrolysis mechanism is curated on urease_positive.yaml.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.5812/chbs-160199"
+   "DOI:10.1111/1751-7915.13630"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/urease_test.html#urease-test-causal-graph-source-gap"
@@ -12718,13 +15399,13 @@ window.searchData = [
   "discussion_id": "voges-proskauer-test-causal-graph-source-gap",
   "prompt": "Keep causal mechanism curation on the metabolic pathway record (butanediol_fermentation) or add enzymatic evidence for alpha-acetolactate synthase (BudB) and decarboxylase (BudA) alongside the KOH/alpha-naphthol assay protocol.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "Voges-Proskauer test",
   "source_id": "METPO:1005016",
   "source_file": "voges_proskauer_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#voges_proskauer_acetoin_detection"
   ],
   "rationale": "METPO:1005016 represents the diagnostic Voges-Proskauer assay protocol (ASM Methyl Red and Voges-Proskauer protocol) detecting acetoin oxidation to diacetyl in KOH rather than a standalone organismal gene-to-trait mechanism.",
   "num_experiments": 0,
@@ -12737,7 +15418,7 @@ window.searchData = [
  },
  {
   "discussion_id": "voges-proskauer-test-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the absence of the alpha-acetolactate-to-acetoin pathway in Voges-Proskauer-negative Escherichia coli before considering a mechanism representation.",
+  "prompt": "What accounts for the negative reaction in the E. coli control shown in Figure 2B?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12745,9 +15426,9 @@ window.searchData = [
   "source_id": "METPO:1005018",
   "source_file": "voges_proskauer_test_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#vp_negative_limited_acetoin"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype supported by a single ASM protocol color-comparison snippet without enzymatic pathway quotes.",
+  "rationale": "A yellow sample does not establish that a pathway is missing. The existing control lacks strain-specific evidence on acetoin synthesis, turnover and assay sensitivity. The mechanism in B. subtilis cannot establish the cause in E. coli.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12775,7 +15456,7 @@ window.searchData = [
  },
  {
   "discussion_id": "voges-proskauer-test-positive-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for alpha-acetolactate synthase (BudB) and alpha-acetolactate decarboxylase (BudA) acetoin biosynthesis in Klebsiella oxytoca before constructing causal_graphs.",
+  "prompt": "Which enzymes account for acetoin production in the K. oxytoca panel cited here?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12783,9 +15464,9 @@ window.searchData = [
   "source_id": "METPO:1005017",
   "source_file": "voges_proskauer_test_positive.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#vp_positive_acetoin_supply"
   ],
-  "rationale": "The current record pairs an ASM KOH-oxidation reagent chemistry snippet with a clinical identification panel count snippet (DOI:10.1128/JCM.42.8.3665-3669.2004), lacking organismal enzymatic catalysis quotes for acetoin biosynthesis.",
+  "rationale": "The panel study measured test outcomes. The enzyme assignments below come from B. subtilis. A mechanism for the panel organisms would need independent support.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -12815,22 +15496,86 @@ window.searchData = [
   "discussion_id": "acid-phosphatase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for secreted or periplasmic acid phosphatase catalysis (EC 3.1.3.2, e.g. SapM, AphA, PhoN) and substrate dephosphorylation products before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "acid phosphatase activity",
+  "source_id": "traitmech:000142",
+  "source_file": "acid_phosphatase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#apha_acid_phosphatase_mechanism"
+  ],
+  "rationale": "The current record carries one culture-filtrate detection snippet and one API ZYM profile snippet (DOI:10.1128/JB.182.23.6850-6853.2000, DOI:10.1155/2021/8888641) without distinct catalytic substrate/product quotes for a multi-edge graph.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1016/j.bbapap.2005.08.028"
+  ],
+  "posed_by": "claude",
+  "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#acid-phosphatase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "acid-phosphatase-apha-physiological-role",
+  "prompt": "Determine the contribution of AphA to native nucleotide scavenging and growth relative to CpdB and UshA.",
+  "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "acid phosphatase activity",
   "source_id": "traitmech:000142",
   "source_file": "acid_phosphatase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#apha_acid_phosphatase_mechanism"
   ],
-  "rationale": "The current record carries one culture-filtrate detection snippet and one API ZYM profile snippet (DOI:10.1128/JB.182.23.6850-6853.2000, DOI:10.1155/2021/8888641) without distinct catalytic substrate/product quotes for a multi-edge graph.",
+  "rationale": "Biochemical hydrolysis does not establish a nonredundant nutritional role in vivo. Native metal occupancy and detailed substrate-binding mechanism are also outside this graph.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/JB.182.23.6850-6853.2000"
+   "DOI:10.1016/j.bbapap.2005.08.028"
   ],
-  "posed_by": "claude",
-  "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#acid-phosphatase-activity-causal-graph-source-gap"
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#acid-phosphatase-apha-physiological-role"
+ },
+ {
+  "discussion_id": "acid-phosphatase-apha-glucose6p-conflict",
+  "prompt": "Reconcile the UniProt P0AE22 substrate summary with the primary glucose-6-phosphate kinetic result.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "acid phosphatase activity",
+  "source_id": "traitmech:000142",
+  "source_file": "acid_phosphatase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#apha_phosphatase_family"
+  ],
+  "rationale": "P0AE22 entry 148 reports no glucose-6-phosphate activity, while the 2006 Table 1 gives low nonzero activity. The graph does not copy the blanket negative; its selected reaction is AMP hydrolysis.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1016/j.bbapap.2005.08.028",
+   "https://rest.uniprot.org/uniprotkb/P0AE22.json"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#acid-phosphatase-apha-glucose6p-conflict"
+ },
+ {
+  "discussion_id": "apha-amp-hydrolysis-rate-comparison",
+  "prompt": "How do the reported rates of AMP hydrolysis relate to the kinetic estimates?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "acid phosphatase activity",
+  "source_id": "traitmech:000142",
+  "source_file": "acid_phosphatase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#apha_acid_phosphatase_mechanism"
+  ],
+  "rationale": "Table 2 identifies the same products for 3\u2032-AMP and 5\u2032-AMP. It gives activities of 23.4 and 3.9 \u00b5mol per minute per nmol of enzyme at 5 mM substrate. The table does not specify the enzyme counting unit as clearly as the kinetic methods do. The values cannot be substituted for the turnover numbers in Table 1.\n\nFor 3\u2032-AMP, Table 1 gives 33 per second and 0.9 \u00b5M. Their quotient is about 3.7 \u00d7 10\u2077 M\u207b\u00b9 s\u207b\u00b9. The extracted table gives 4.1 \u00d7 10\u2077. The original page and underlying estimates are needed to reconcile the numbers. The graph records the two reactions without assigning a fold difference in efficiency.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1016/j.bbapap.2005.08.028"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#apha-amp-hydrolysis-rate-comparison"
  },
  {
   "discussion_id": "stress-resistance-memory-scope-and-hierarchy",
@@ -12851,15 +15596,17 @@ window.searchData = [
  },
  {
   "discussion_id": "stress-resistance-memory-evidence-limits",
-  "prompt": "Resolve natural strain provenance and assay-specific mechanisms before extending this draft.",
+  "prompt": "Resolve other causal mechanisms and precise inheritance steps.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "memory of acquired stress resistance",
   "source_id": "traitmech:000712",
   "source_file": "acquired_stress_resistance_memory.yaml",
-  "attaches_to": [],
-  "rationale": "Neither a uniform species-wide phenotype nor a shared molecular mechanism is established. Laboratory backgrounds and engineered reporters remain qualified evidence, not natural canonical taxa. No causal graph, exact synonym or external equivalence is asserted. MED/Crossref and visible publisher notice checks on 2026-10-12 exposed no linked correction or retraction for the retained sources; this bounded check does not prove notice absence. Guan's Crossref has-review relation is not a correction or independent experiment. The publisher HTML was directly retrieved through its public redirect after other endpoints failed. Source access limits and section-specific assay descriptions are retained rather than silently harmonized.",
+  "attaches_to": [
+   "causal_graphs#stress_memory_ctt1_persistence"
+  ],
+  "rationale": "A conditional Ctt1 graph and qualified BY4741 laboratory example are supported. Protein production, abundance, catalase function, division-associated dilution and retained protection remain distinct, with composite-inference limits on partition and detoxification during memory. Berry initial acquired resistance is not the Guan post-removal persistence assay; heat/DTT and bacterial aggregates need their own mechanisms. Chaperone enrichment in the bacterial study does not establish direct memory-specific causality. Direct native Ctt1 partition, selective degradation, absolute threshold and natural-strain provenance remain unresolved. Broader October ontology/notice checks remain historical; current DOI-keyed web searches did not establish a linked notice, but are not comprehensive surveillance. Source-specific genotype, dose, timing and denominator discrepancies are retained. Definition, parent and PROPOSED status remain unchanged.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -12901,6 +15648,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/aerobic_anoxygenic_phototrophy.html#aerobic-anoxygenic-phototrophy-xref-gap"
  },
  {
+  "discussion_id": "aap-matched-energy-carbon-budget",
+  "prompt": "Extend matched AAP ATP, membrane and carbon-flux measurements without merging organisms or assay endpoints.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "aerobic anoxygenic phototrophy",
+  "source_id": "traitmech:000194",
+  "source_file": "aerobic_anoxygenic_phototrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#aerobic_anoxygenic_phototrophy_light_organic_carbon"
+  ],
+  "rationale": "OCh114 supplies direct light ATP/proton responses and a reviewed reaction-center component; NAP1 supplies conditional carbon-yield and respiration evidence. The ATP synthase identity, complete carrier chain, quantitative coupling, same-cell ATP/carbon balance, direct carboxylase flux and proposed redox explanation for anaerobic failure remain unresolved here. An empty bounded UniProt pufL/pufM query does not establish gene absence in NAP1.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/aerobic_anoxygenic_phototrophy.html#aap-matched-energy-carbon-budget"
+ },
+ {
   "discussion_id": "aerobic-overflow-scope-and-parent",
   "prompt": "Retain oxygen-sufficient overflow as a conditional phenotype with an explicit hierarchy boundary.",
   "kind": "CURATION_TODO",
@@ -12919,15 +15685,17 @@ window.searchData = [
  },
  {
   "discussion_id": "aerobic-overflow-examples-and-mechanism",
-  "prompt": "Resolve natural strain provenance and taxon-specific mechanisms before adding canonical examples or a graph.",
+  "prompt": "Resolve other product branches, natural isolate provenance and conditional regulatory control.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "aerobic overflow metabolism",
   "source_id": "traitmech:000705",
   "source_file": "aerobic_overflow_metabolism.yaml",
-  "attaches_to": [],
-  "rationale": "Laboratory reference strains and engineered perturbations are qualified evidence, not proof that every member of a species has this phenotype under all conditions. Canonical taxa require primary strain provenance and authority-resolved identities. No common protein-resolved causal graph is established here; bacterial and yeast mechanisms must retain their experimental scope. Gene presence and predicted flux alone do not demonstrate overflow. Canonical examples, causal graphs and external xrefs are therefore unasserted. Qualified MED and Crossref records for all three citations exposed no linked correction or retraction on 2026-10-12; this bounded check is not a guarantee that no notice exists. Basan's publisher access remains unavailable.",
+  "attaches_to": [
+   "causal_graphs#aerobic_overflow_pta_acka_acetate"
+  ],
+  "rationale": "A representative Pta-AckA acetate graph and a qualified K12 laboratory example are now supported. The composite separates purified-protein chemistry, gene-dependent net excretion, isotope/model-derived gross exchange and an independent oxygen-controlled chemostat phenotype. Natural strain provenance, the transport step and a complete causal account of flux allocation remain unresolved. Pta deletion can divert products toward lactate; AckA loss leaves residual acetate; the reversible route can mediate uptake. Acs, proteome allocation and redox regulation differ across conditions, and the studies do not establish one necessary mechanism for all microbes. Yeast glucose-pulse ethanol formation remains a separate route requiring its own enzyme-resolved evidence. Existing identifier, phenotype parent and PROPOSED status remain unchanged. The 2026-10-12 correction/retraction check was historical and was not rerun as a comprehensive notice audit here.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -12969,6 +15737,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/aerotaxis.html#aerotaxis-mechanism-and-isolate-grounding"
  },
  {
+  "discussion_id": "aerotaxis-redox-donor-and-tsr-sensing-boundaries",
+  "prompt": "Resolve physiological Aer redox coupling and the molecular basis of Tsr energy sensing.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "aerotaxis",
+  "source_id": "traitmech:000589",
+  "source_file": "aerotaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#aerotaxis_aer_redox_tsr_motor_response"
+  ],
+  "rationale": "The representative E. coli graph supports Aer-bound FAD control of reconstituted phosphotransfer and parallel Tsr-associated oxygen behavior. The physiological Aer donor/oxidant and any third cofactor signaling state remain unassigned here. Edwards et al. correlate Tsr behavior with PMF changes across respiratory mutants in separate assays; this is not direct proton-binding evidence or a universal respiratory-complex requirement. Maschmann et al. distinguish native full-length nanodiscs, overexpression ENDOR and an engineered PAS triple mutant. Additional taxa, native single-cell oxygen/redox/motor coupling and the existing unnamed Burkholderia isolate need separate evidence. Detailed domain rearrangements are outside this graph; no claim is made that all later structural literature is unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/aerotaxis.html#aerotaxis-redox-donor-and-tsr-sensing-boundaries"
+ },
+ {
   "discussion_id": "aerotropism-direction-and-stimulus-boundaries",
   "prompt": "Keep oxygen-directed growth distinct from oxygen demand, taxis and flow.",
   "kind": "CURATION_TODO",
@@ -12980,14 +15767,16 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "The class includes positive or negative directional growth, without requiring both in one organism. This is a polarity-neutral scope decision, not verification of a negative response: the avoidance lead below is unread. Aerotaxis denotes locomotion, not growth orientation. Oxygen tolerance, oxygen requirement, biomass, germination and extension rate alone are insufficient. This record uses the oxygen-gradient sense of aerotropism; air-flow-directed growth belongs to rheotropism, not this class solely because air supplies oxygen. Resolve external phenotype mappings and variant-label scopes before adding xrefs or synonyms. The local parent is chemotropism (traitmech:000597); its v474 METPO:1055100 proposal is not released. The v478 proposal therefore uses the existing METPO:1000059 phenotype parent; reconcile the narrower hierarchy when chemotropism is accepted.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/aerotropism.html#aerotropism-direction-and-stimulus-boundaries"
  },
  {
   "discussion_id": "aerotropism-controls-and-native-mechanism",
-  "prompt": "Resolve gradient controls, strain provenance and native causal mechanisms.",
+  "prompt": "How strong is the evidence that oxygen directed growth toward the opening?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -12995,10 +15784,23 @@ window.searchData = [
   "source_id": "traitmech:000601",
   "source_file": "aerotropism.yaml",
   "attaches_to": [],
-  "rationale": "Unverified research leads: Aoki et al. (1998), DOI:10.1007/BF02464003, and Carlile and Tew (1988), DOI:10.1016/S0007-1536(88)80071-8. Crossref and Elsevier API retrievals confirmed metadata only; publisher retrieval returned 403. Search-index-limited summaries suggest positive Candida hyphal reorientation and negative aerotropism in Phytophthora germ tubes, respectively. Original wording, full text, figures and controls remain unverified. These are research leads, not definition authority or counted trait evidence (#1680, #1681). Inspect the older full texts and orientation readouts, and discriminate tip reorientation from preferential growth or survival in oxygen-rich regions. Resolve natural strain provenance and NCBI identity before canonical examples. The current evidence does not establish a universal oxygen sensor or a taxon-independent protein mechanism. Do not transfer pheromone chemotropism or aerotaxis mechanisms without direct evidence. Defer causal graphs until native causal evidence and taxon-paired protein accessions support them; NONMECHANISTIC is not a grounding bypass.",
+  "rationale": "Robinson observed Geotrichum candidum growing toward an opening. Aoki et al. later described this as positive aerotropism. Their statement about Geotrichum cites Robinson. It adds no independent observation of that species.\n\nIn Robinson\u2019s Table 1 the third and fifth rows compare different groups of single spores. For spores aligned radially, 85 of 100 in the third row and 48 of 100 in the fifth produced a tube at the nearer end. For spores aligned tangentially, the counts at the two nearer corners were 78 and 30 out of 100. The reported 95% germination refers to the entire test layer. The orientation counts concern selected spores in a narrow ring. Those numbers cannot give the probability that a spore in the ring germinated and subsequently turned.\n\nThe paired spores in Table 2 help distinguish two possible cues. In a radial pair, the free end of the nearer spore faces the opening and points away from its partner. All 50 nearer spores in each row produced a tube there. Either cue predicts that site. For the farther spore the two predictions diverge. In the first row 37 of 50 tubes emerged at a corner beside the partner, on the side nearer the opening. In the last row only 1 of 50 did so. The table records where growth began. It leaves open which cue the cells sensed.\n\nCould grouping the single spores into pairs account for the pattern? In the third row of Table 1, 85 of 100 radial spores started growth at the nearer end. Even if all 15 others had different partners, at least 35 of 50 hypothetical pairs would have both starts on the nearer side. In Table 2 every nearer member started at that end, but only eight farther members started at the corners beside their partners. That gives eight pairs with both starts on the nearer side, assuming the two columns describe the same 50 complete pairs. The counts also fall below every regrouping of the single spores in the first two radial rows. For tangential spores the possible ranges overlap in all five rows. The two tables concern different samples and different available sites. The comparison cannot isolate an effect of contact or identify oxygen as the cue.\n\nThe third row for the farther spore has no asterisk. Treating the last row as a second sample reproduces the printed pattern of asterisks. Taking its counts as fixed expectations would flag that row too, but the expected count at the contact corners would be just one. The footnote gives the reference row without specifying the calculation.\n\nThe oxygen profile in Figure 3 is a hypothesis. The observations leave the identity of the cue and the role of local growth differences open. An exact species name cannot resolve the identity of the stock culture. No strain or protein accession is assigned to this material or to the K strain in the later paper.\n\nAoki et al. studied a different fungus. Neither report identifies a protein that links oxygen sensing to a change in direction. The Rsr1 statement in Brand (2012) still needs verification against the primary paper by Brand et al. (2008). The available evidence does not justify transferring a response to touch, electrical fields or pheromones to oxygen sensing. The papers by Carlile and Tew (1988, DOI:10.1016/S0007-1536(88)80071-8) and Tayagui et al. (2023, DOI:10.1109/MEMS49605.2023.10052442) remain unread leads. A negative response remains unverified.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 12,
+  "evidence_refs": [
+   "DOI:10.1007/BF02464003",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1007/BF02464003",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/aerotropism.html#aerotropism-controls-and-native-mechanism"
  },
@@ -13028,13 +15830,34 @@ window.searchData = [
   "source_name": "aggrephagy",
   "source_id": "traitmech:000646",
   "source_file": "aggrephagy.yaml",
-  "attaches_to": [],
-  "rationale": "Do not make Cue5, Cct2, Atg11, ubiquitination, heat shock or one aggregate reporter universal requirements. The 2026 autophagy-independent turnover result does not negate the 2024 nutrient-rich solid-aggrephagy assay. Keep experimental cargo, conditions and readouts distinct. Resolve the 2024 Synopsis/Results residue discrepancy and inspect actual panels before accession-level mechanism curation. Canonical examples remain unset pending independent natural-strain provenance; engineered cargo and reporter/deletion assays are not natural exemplars. A protein graph requires native taxon-paired accessions and functional evidence. Recombinant E. coli protein production is not an aggrephagy observation, and human disease outcomes are not microbial trait evidence.",
+  "attaches_to": [
+   "causal_graphs#aggrephagy_cct2_nutrient_rich_yeast"
+  ],
+  "rationale": "One conditional mechanism is now supported by inspected 2024 main figures, yeast expanded-view figures, strain table, peptide dataset and current taxon-paired references. Do not universalize Cct2, Atg1, Atg11, ubiquitination, heat shock or one reporter. An explicitly engineered CT31 laboratory phenotype example is now recorded. Unmodified natural-isolate examples remain unresolved. The S142/S412 mismatch is resolved for the native S288c sequence, but the ambiguous peptide-localization evidence prevents asserting complete loss of S470 phosphorylation. Supplementary strain names do not resolve every construct-to-panel mapping. Source Appendix, raw archives and experimental stock sequencing remain uninspected. The separate Cue5, heat-stress and IBophagy questions require additional primary evidence.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/aggrephagy.html#aggrephagy-context-exemplars-and-mechanisms"
+ },
+ {
+  "discussion_id": "aggrephagy-cct2-assay-and-mediation-limits",
+  "prompt": "Resolve cargo-specific mediation and the remaining biochemical and source inconsistencies.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "aggrephagy",
+  "source_id": "traitmech:000646",
+  "source_file": "aggrephagy.yaml",
+  "attaches_to": [
+   "causal_graphs#aggrephagy_cct2_nutrient_rich_yeast"
+  ],
+  "rationale": "Do not equate Ape1 maturation with complete destruction, receptor localization with cargo flux, low FRAP recovery with a universal phase boundary, PSM counts with site occupancy, or pulldown band intensity with affinity. Figure EV2 panel letters differ from some prose; Figure 5D caption comparison wording differs from the displayed cargo groups. Table EV1 uses the opposite GFP/polyQ tag order from figure text and omits a Cct2 construct in the ATG11-deletion strain row. Protein concentration units in Methods conflict; no inferred correction or quantitative affinity is adopted. Main Figures 1-5 and EV1-4 were visually inspected, but mammalian panels, Appendix, source-data archives, peer-review files and Dataset EV2 were not. No exhaustive literature or correction/retraction clearance, independent scientific sign-off or generalization to human disease is claimed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/aggrephagy.html#aggrephagy-cct2-assay-and-mediation-limits"
  },
  {
   "discussion_id": "alanine-arylamidase-activity-xref-gap",
@@ -13055,7 +15878,7 @@ window.searchData = [
  },
  {
   "discussion_id": "alanine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for alanine aminopeptidase/arylamidase catalysis and physiological peptide cleavage in the exemplar taxon before constructing causal_graphs.",
+  "prompt": "Support the representative alanyl-reporter branch while separating diagnostic positivity from native peptide physiology.",
   "kind": "KNOWLEDGE_GAP",
   "status": "RESOLVED",
   "is_gap": "Knowledge gap",
@@ -13065,18 +15888,18 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alanine_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.4.11.2 reaction snippet with a multi-enzyme API ZYM species-description list (DOI:10.1099/ijsem.0.006017), leaving only one mechanistic quote.",
+  "rationale": "The earlier sketch relied on enzyme nomenclature, a structural abstract and a species-description list without an explicit reporter input or complete net products. Primary recombinant-enzyme data and the dissertation now support a bounded reporter branch; Table 3 corrects the phenotype panel attribution to API Rapid 32A.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/4/11/2.html"
+   "DOI:10.1016/j.pep.2005.11.012"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alanine_arylamidase_activity.html#alanine-arylamidase-activity-causal-graph-source-gap"
  },
  {
   "discussion_id": "alanine-arylamidase-activity-protein-example-gap",
-  "prompt": "Add strain-matched UniProtKB protein_examples for Escherichia coli K-12 aminopeptidase N PepN (UniProtKB:P04825) so alanine_arylamidase_hydrolysis_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
+  "prompt": "Maintain the K-12 PepN reference with explicit donor, host and historical-allele boundaries.",
   "kind": "CURATION_TODO",
   "status": "RESOLVED",
   "is_gap": "Other discussion",
@@ -13086,11 +15909,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alanine_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.4.11.2, DOI:10.1099/ijsem.0.006017) establishes N-terminal amino-acid release preferentially cleaving L-alanine from peptides, amides, or arylamides and positive alanine arylamidase activity in Amygdalobacter indicium (NCBITaxon:3029272), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "The reviewed P04825 reference has W3110 genomic and original structural literature links. Golich\u2019s dissertation identifies W3110 donor DNA and BL21(DE3) expression, while the reporter assay and diagnostic-isolate phenotypes remain separate experiments.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=miami1143229893&disposition=inline"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alanine_arylamidase_activity.html#alanine-arylamidase-activity-protein-example-gap"
@@ -13116,22 +15939,65 @@ window.searchData = [
   "discussion_id": "alkaline-phosphatase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for PhoA/PhoX alkaline phosphatase catalysis (EC 3.1.3.1), phosphate-ester hydrolysis products, and PhoBR regulation before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "alkaline phosphatase activity",
+  "source_id": "traitmech:000141",
+  "source_file": "alkaline_phosphatase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#phoa_alkaline_phosphatase_mechanism"
+  ],
+  "rationale": "The current record carries one constitutive-expression snippet and one API ZYM profile list (DOI:10.1128/JB.185.16.4983-4991.2003, DOI:10.1155/2021/8888641) without distinct catalytic reaction/product quotes for a multi-edge graph.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1128/JB.185.16.4983-4991.2003",
+   "DOI:10.1128/JB.00190-07"
+  ],
+  "posed_by": "claude",
+  "page_url": "../../pages/traits/physiology/alkaline_phosphatase_activity.html#alkaline-phosphatase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "alkaline-phosphatase-phosphate-sensing-boundary",
+  "prompt": "Resolve direct phosphate sensing, PhoU contacts and the context-dependent SenX3 phosphorylation balance before extending the upstream regulatory chain.",
+  "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "alkaline phosphatase activity",
   "source_id": "traitmech:000141",
   "source_file": "alkaline_phosphatase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#alph_regx3"
   ],
-  "rationale": "The current record carries one constitutive-expression snippet and one API ZYM profile list (DOI:10.1128/JB.185.16.4983-4991.2003, DOI:10.1155/2021/8888641) without distinct catalytic reaction/product quotes for a multi-edge graph.",
+  "rationale": "The 2025 pstB-deletion and soluble-SenX3 experiments challenge an obligatory membrane Pst-PhoU-SenX3 model. Purified-protein phosphotransfer assays support a PhoU/Pi-dependent shift in net RegX3 phosphorylation, while proposed binding residues, interfaces and conformational steps remain models. Intracellular Pi changes were inferred rather than directly measured.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1016/j.jbc.2025.110435"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/alkaline_phosphatase_activity.html#alkaline-phosphatase-phosphate-sensing-boundary"
+ },
+ {
+  "discussion_id": "alkaline-phosphatase-phoa-native-role",
+  "prompt": "Resolve PhoA maturation, native substrates and the source of residual phosphatase activity in the deletion strain.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "alkaline phosphatase activity",
+  "source_id": "traitmech:000141",
+  "source_file": "alkaline_phosphatase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#alph_phoa_family"
+  ],
+  "rationale": "Acylation and membrane association were tested, but exact processing and activating modifications remain unresolved. pNPP is an assay substrate; no universal growth benefit, metal occupancy, catalytic residue mechanism or contribution of every phosphatase follows. The sequence-matched A0QR75 entry lists two loci, which the protein-level attribution does not disambiguate.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
    "DOI:10.1128/JB.185.16.4983-4991.2003"
   ],
-  "posed_by": "claude",
-  "page_url": "../../pages/traits/physiology/alkaline_phosphatase_activity.html#alkaline-phosphatase-activity-causal-graph-source-gap"
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/alkaline_phosphatase_activity.html#alkaline-phosphatase-phoa-native-role"
  },
  {
   "discussion_id": "alpha-chymotrypsin-activity-xref-gap",
@@ -13221,11 +16087,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_fucosidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.2.1.51 reaction snippet with a diagnostic assay-panel list (DOI:10.1128/jcm.22.3.333-335.1985), leaving only one mechanistic quote.",
+  "rationale": "Historical mechanism/protein gap reassessed with primary bacterial hydrolysis, a printed construct matching the current reference, native family/function/chemical identities and a separately scoped diagnostic cohort.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/51.html"
+   "https://etheses.whiterose.ac.uk/id/eprint/11552/"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alpha_fucosidase_activity.html#alpha-fucosidase-activity-causal-graph-source-gap"
@@ -13242,11 +16108,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_fucosidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.51, DOI:10.1128/jcm.22.3.333-335.1985) establishes hydrolytic cleavage of alpha-L-fucosides with H2O to L-fucose and an alcohol and positive alpha-fucosidase activity in Tannerella forsythia (NCBITaxon:28112), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Historical mechanism/protein gap reassessed with primary bacterial hydrolysis, a printed construct matching the current reference, native family/function/chemical identities and a separately scoped diagnostic cohort.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/jcm.22.3.333-335.1985"
+   "https://etheses.whiterose.ac.uk/id/eprint/11552/"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alpha_fucosidase_activity.html#alpha-fucosidase-activity-protein-example-gap"
@@ -13280,7 +16146,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_galactosidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one EC 3.2.1.22 catalytic definition snippet (DOI:10.3109/07388551.2013.794124) with a diagnostic assay-panel list (DOI:10.1128/jcm.22.3.333-335.1985), leaving only one mechanistic quote.",
+  "rationale": "Historical mechanism/protein gap, reassessed with primary Bacillus enzyme experiments, current native reference proteins and exact substrate/product identities. The review, diagnostic phenotype and historical sequence report remain distinct evidence tiers and organism contexts.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -13301,7 +16167,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_galactosidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.22, DOI:10.3109/07388551.2013.794124, DOI:10.1128/jcm.22.3.333-335.1985) establishes alpha-galactosidase hydrolysis of alpha-1,6-linked galactose residues in oligosaccharides and galactomannan and positive alpha-galactosidase activity in Selenomonas sputigena (NCBITaxon:69823), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Historical mechanism/protein gap, reassessed with primary Bacillus enzyme experiments, current native reference proteins and exact substrate/product identities. The review, diagnostic phenotype and historical sequence report remain distinct evidence tiers and organism contexts.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -13331,22 +16197,65 @@ window.searchData = [
   "discussion_id": "alpha-glucosidase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for alpha-glucosidase (EC 3.2.1.20) catalysis of terminal alpha-D-glucosidic linkages and maltose/oligosaccharide utilization before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "alpha-glucosidase activity",
+  "source_id": "traitmech:000145",
+  "source_file": "alpha_glucosidase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#hag_alpha_glucosidase_mechanism"
+  ],
+  "rationale": "The current record carries two API ZYM enzyme-panel survey snippets (DOI:10.1371/journal.pone.0322500, DOI:10.3390/microorganisms13092005) without verbatim catalytic reaction or pathway quotes.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1128/AEM.07514-11"
+  ],
+  "posed_by": "claude",
+  "page_url": "../../pages/traits/physiology/alpha_glucosidase_activity.html#alpha-glucosidase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "alpha-glucosidase-hag-native-role",
+  "prompt": "Resolve HaG physiological substrates, expression control and contribution to H11 growth or osmotic adaptation.",
+  "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "alpha-glucosidase activity",
   "source_id": "traitmech:000145",
   "source_file": "alpha_glucosidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#aglu_hag_enzyme"
   ],
-  "rationale": "The current record carries two API ZYM enzyme-panel survey snippets (DOI:10.1371/journal.pone.0322500, DOI:10.3390/microorganisms13092005) without verbatim catalytic reaction or pathway quotes.",
+  "rationale": "Mixed-medium enzyme recovery does not demonstrate starch utilization. The H11 phenotype panel reports negative use of maltose/glucose and negative starch hydrolysis. Derivative-dependent induction and physiological glucosylglycerol synthesis remain hypotheses. Alpha-glucosidase activity in the independent API ZYM taxa does not establish the same enzyme.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1371/journal.pone.0322500"
+   "DOI:10.1128/AEM.07514-11"
   ],
-  "posed_by": "claude",
-  "page_url": "../../pages/traits/physiology/alpha_glucosidase_activity.html#alpha-glucosidase-activity-causal-graph-source-gap"
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/alpha_glucosidase_activity.html#alpha-glucosidase-hag-native-role"
+ },
+ {
+  "discussion_id": "alpha-glucosidase-hag-atomic-mechanism",
+  "prompt": "Review complete HaG structural and kinetic primary evidence before adding catalytic-residue or cation-binding steps.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "alpha-glucosidase activity",
+  "source_id": "traitmech:000145",
+  "source_file": "alpha_glucosidase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#aglu_potassium",
+   "causal_graphs#aglu_catalytic_function"
+  ],
+  "rationale": "The2012 model fits conditional activation but does not directly locate an ion site. The2015 structural paper was inspected at abstract level only; native PDB/citation links establish the protein example route without supplying a complete atomic-mechanism review. Direct product-anomer measurement and an independently retrieved full deposited sequence remain outside this assessment.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1107/S139900471500721X"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/alpha_glucosidase_activity.html#alpha-glucosidase-hag-atomic-mechanism"
  },
  {
   "discussion_id": "alpha-mannosidase-activity-xref-gap",
@@ -13377,11 +16286,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_mannosidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.2.1.24 reaction snippet with a diagnostic strain-discrimination snippet (DOI:10.1128/jcm.32.3.854-855.1994), leaving only one mechanistic quote.",
+  "rationale": "The historical mechanism and protein-example gap has been reassessed against the primary SpGH38 study, native reference/family/chemical identities and the diagnostic letter and reply. Earlier organism/accession wording remains historical provenance; the maintained example is S. pyogenes SF370 Q99YP5.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/24.html"
+   "DOI:10.1371/journal.pone.0009006"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alpha_mannosidase_activity.html#alpha-mannosidase-activity-causal-graph-source-gap"
@@ -13398,11 +16307,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_mannosidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.24, DOI:10.1128/jcm.32.3.854-855.1994) establishes alpha-mannosidase hydrolysis of terminal non-reducing alpha-D-mannose residues in alpha-D-mannosides and positive alpha-mannosidase activity in Arcanobacterium haemolyticum (NCBITaxon:28264), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "The historical mechanism and protein-example gap has been reassessed against the primary SpGH38 study, native reference/family/chemical identities and the diagnostic letter and reply. Earlier organism/accession wording remains historical provenance; the maintained example is S. pyogenes SF370 Q99YP5.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/jcm.32.3.854-855.1994"
+   "DOI:10.1371/journal.pone.0009006"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alpha_mannosidase_activity.html#alpha-mannosidase-activity-protein-example-gap"
@@ -13485,7 +16394,7 @@ window.searchData = [
  },
  {
   "discussion_id": "anisogamy-mechanism-and-provenance",
-  "prompt": "Resolve size-control mechanisms and strain discrepancies before extension.",
+  "prompt": "Identify what controls final gamete size and resolve the remaining strain and sequence discrepancies.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -13493,7 +16402,7 @@ window.searchData = [
   "source_id": "traitmech:000620",
   "source_file": "anisogamy.yaml",
   "attaches_to": [],
-  "rationale": "The observed gamete phenotype is not a literal MID locus, a sequence profile, an expanded mating-type region, or an expression signature. Comparative genomic associations and the proposed evolutionary role of MID do not justify causal edges for size dimorphism. Resolve native protein accessions and perturbation evidence before a causal graph; no NONMECHANISTIC graph bypasses this gap. Keep the 2018 Results/Methods strain mismatch unresolved until primary metadata reconciles it. Collection date conflicts do not invalidate the directly observed 2014 phenotype, but constrain strain-history claims. A collection's blank mutation field is not proof of an unmutated genome. Read remaining source material before quantitative or evolutionary extensions; preserve actual abstract-resolver verdicts separately from manual full-text checks.",
+  "rationale": "The male differentiation experiments establish a contribution to sperm production. They do not isolate quantitative size control. Keep mating-region architecture, expression and the frequency of colonies bearing sperm packets separate from gamete dimensions. In Eudorina the checked scaffold metadata support the Methods assignment, while the Results name other siblings. Preserve the collection-date uncertainty for Colemanosphaera. Resolve the Volvox VSR1 sequence differences before identifying an exact experimental product. The data do not establish an evolutionary sequence among these algae.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -13519,7 +16428,7 @@ window.searchData = [
  },
  {
   "discussion_id": "arginine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for aminopeptidase B (EC 3.4.11.6) catalysis and physiological peptide cleavage in the exemplar taxon before constructing causal_graphs.",
+  "prompt": "Maintain a source-backed representative reporter-hydrolysis branch while separating native diagnostic phenotypes.",
   "kind": "KNOWLEDGE_GAP",
   "status": "RESOLVED",
   "is_gap": "Knowledge gap",
@@ -13529,18 +16438,18 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#arginine_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.4.11.6 reaction snippet with two multi-enzyme diagnostic profile lists (DOI:10.3389/fgene.2023.1240581, DOI:10.1099/ijsem.0.006017), leaving only one mechanistic quote.",
+  "rationale": "Primary purified E. coli PepN results now support the exact arginyl AMC branch. Reporter identity and balanced net chemistry are explicit; diagnostic positivity alone does not identify a causal enzyme.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/4/11/6.html"
+   "DOI:10.1099/mic.0.26518-0"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/arginine_arylamidase_activity.html#arginine-arylamidase-activity-causal-graph-source-gap"
  },
  {
   "discussion_id": "arginine-arylamidase-activity-protein-example-gap",
-  "prompt": "Add strain-matched UniProtKB protein_examples for Lactococcus lactis subsp. cremoris MG1363 aminopeptidase C PepC (UniProtKB:Q48677) or Escherichia coli K-12 aminopeptidase B PepB (UniProtKB:P37095) so arginine_arylamidase_hydrolysis_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
+  "prompt": "Maintain the characterized PepN reference without reassigning unrelated PepA or PepB proteins.",
   "kind": "CURATION_TODO",
   "status": "RESOLVED",
   "is_gap": "Other discussion",
@@ -13550,11 +16459,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#arginine_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.4.11.6, DOI:10.3389/fgene.2023.1240581) establishes N-terminal L-arginine and L-lysine release from oligopeptides and arylamides and positive L-arginine arylamidase activity in Helicobacter zhangjianzhongii (NCBITaxon:2974574), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Native P04825 entry218/sequence2 links Chandu2003 through GO evidence. The current reference and the historical DH5alpha/pBM15 preparation remain distinct; structural amino-acid binding alone is not an exact reporter-turnover assay.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.3389/fgene.2023.1240581"
+   "DOI:10.1099/mic.0.26518-0"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/arginine_arylamidase_activity.html#arginine-arylamidase-activity-protein-example-gap"
@@ -13616,7 +16525,7 @@ window.searchData = [
  },
  {
   "discussion_id": "autogamy-mechanism-and-coverage",
-  "prompt": "Resolve molecular mechanisms and broader taxon coverage before extension.",
+  "prompt": "Resolve how the gametic nuclei are selected and fuse in different ciliates.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -13624,7 +16533,7 @@ window.searchData = [
   "source_id": "traitmech:000622",
   "source_file": "autogamy.yaml",
   "attaches_to": [],
-  "rationale": "This is an organismal reproductive phenotype, not the literal mt marker locus or a heat-shock expression signature. Nuclear-selection inference, nutritional commitment and survival associations do not supply a universal protein-resolved mechanism. No causal graph bypasses missing accession-level and perturbation evidence. Keep macronuclear-fragmentation scoring separate from directly observed fusion. The earlier metadata-only lead DOI:10.1080/0269249X.2013.791344 is now resolved by direct reading of sections 5.2.1-5.2.2: paedogamy traitmech:000624 is distinct and automixis broader. Molecular mechanisms, wider taxon coverage and external equivalences remain open; the terminology source alone does not establish them. Preserve actual abstract-resolver verdicts separately from direct full-text checks.",
+  "rationale": "The strain 51 study supports Tfdp-dependent meiotic progression in Paramecium. Separate the contributions of the two paralogs and seek direct tests of downstream selection and fusion. The mt marker study in Moneuplotes suggests another route to gametic nuclei. The mechanism of preferential union in A-25 remains unresolved. Preserve the distinction from paired cytogamy and from fusion of separate gametes.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -13650,7 +16559,7 @@ window.searchData = [
  },
  {
   "discussion_id": "automixis-mechanism-and-coverage",
-  "prompt": "Resolve route-specific mechanisms without universal genetic claims.",
+  "prompt": "Resolve the other routes to ploidy restoration and the determinants of sibling mating.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13658,10 +16567,14 @@ window.searchData = [
   "source_id": "traitmech:000625",
   "source_file": "automixis.yaml",
   "attaches_to": [],
-  "rationale": "A reproductive phenotype, not a literal mating locus or sequence feature. No single protein pathway is established for all fusion and non-fusion routes, so no causal graph or protein accessions are asserted. Do not infer universal homozygosity, central fusion, absence of outcrossing, or disjoint taxa from event-level distinctions. Retain actual snippet-resolver outcomes separately from direct source checks.",
+  "rationale": "The budding yeast graph covers one fusion route. The spore production and sibling mating studies use different strains and endpoints. The pheromone reporter association cannot establish a unique cause of the strain differences in mating. Seek direct tests of the transition from spore availability to partner choice, and independent evidence for microbial routes without fusion. The existing record does not require a particular recombination pattern or genetic outcome. In the time series, the first visible bud marks one possible first action. The same spore can mate later. Conversely, a diploid endpoint cannot establish who mated. Establishing this route requires evidence about the origin of both nuclei.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1091/mbc.E18-08-0528",
+   "DOI:10.1083/jcb.200507168",
+   "DOI:10.1083/jcb.200507168"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/automixis.html#automixis-mechanism-and-coverage"
  },
@@ -13684,7 +16597,7 @@ window.searchData = [
  },
  {
   "discussion_id": "autophagic-glycogen-degradation-assays-and-exemplars",
-  "prompt": "Resolve polymer turnover, natural exemplars and mechanisms.",
+  "prompt": "Which measurements show the fate of glycogen after it enters a vacuole?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13692,10 +16605,20 @@ window.searchData = [
   "source_id": "traitmech:000647",
   "source_file": "autophagic_glycogen_degradation.yaml",
   "attaches_to": [],
-  "rationale": "Keep glycogen-bound reporter cleavage, vacuolar localization, glycogen content and polymer hydrolysis as distinct readouts. Do not impose universal Sga1, Atg45, Atg11, starvation, sporulation, selectivity or a macroautophagic route. Yeast species and nutrient conditions can differ. The Atg45 storage result is a boundary, not positive evidence of this endpoint. Canonical examples remain unset pending independent natural-strain provenance and direct endpoint support; reporter and deletion strains are qualified evidence, not natural exemplars. Protein graphs require native taxon-paired accessions and functional evidence. Human disease models and an Aspergillus enzyme used as an assay reagent are not microbial observations of this trait. Inspect actual panels before protein-level curation.",
+  "rationale": "A cell can deliver glycogen to a vacuole and store it there. The yeast observations during sporulation illustrate this possibility. Cleavage of a protein attached to glycogen does not establish cleavage of the polymer. Whole-cell measurements combine material from different compartments. The yeast enzyme study and the amoeba sections below address different parts of the question in different organisms. Neither traces the fate of the same cargo from enclosure through hydrolysis. Keep the candidate enzyme, autophagy route and nutrient conditions specific to each study. The earlier Magnaporthe assessment remains limited to an abstract. Evidence for the complete process in a named organism is still needed for an example or a molecular mechanism. Reporter domains and assay enzymes from other organisms cannot identify an endogenous catalyst.\n\nIn sporulating Saccharomyces cerevisiae, Isoda et al. observed glycogen both inside autophagic bodies and in the surrounding vacuolar fluid. A change in the amount of Atg45 or in the delivery of its cargo cannot establish where the cell consumes that cargo. The authors also considered breakdown near the developing spore membrane. That possibility remains open. The microscopy and the whole-cell measurements do not distinguish it from later use of stored glycogen.\n\nWhat can the yeast enzyme annotations tell us? The S288c reference for Sga1 (UniProtKB P08019, locus YIL099W) links four experimental Gene Ontology annotations to three papers. Pugh et al. examined enzyme activity and location in different cell states. Lam et al. studied protein localization during sporulation. Wang et al. measured glycogen stores in stationary phase. None of these annotations links a particular pool of glycogen to the enzyme that consumed it. The annotation for glycogen catabolism (GO:0005980) is broader than selective degradation by macroautophagy (GO:0061723).",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 9,
+  "evidence_refs": [
+   "DOI:10.1016/0167-4838(89)90294-X",
+   "DOI:10.1016/0167-4838(89)90294-X",
+   "DOI:10.1083/jcb.75.1.218",
+   "DOI:10.1083/jcb.75.1.218",
+   "DOI:10.1016/j.isci.2024.109810",
+   "DOI:10.1016/j.isci.2024.109810",
+   "DOI:10.1128/EC.00333-13",
+   "DOI:10.1128/MCB.21.17.5742-5752.2001",
+   "DOI:10.1016/j.isci.2024.109810"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/autophagic_glycogen_degradation.html#autophagic-glycogen-degradation-assays-and-exemplars"
  },
@@ -13725,13 +16648,59 @@ window.searchData = [
   "source_name": "autophagy",
   "source_id": "traitmech:000638",
   "source_file": "autophagy.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples remain unset because reference-strain provenance and historical yeast taxonomy have not been independently verified. Do not infer natural or engineered origin from a mutant label. Retain the qualified experimental evidence without treating inhibited or knockout cells as positive completed-flux exemplars. Route-specific proteins, their accessions and taxon-paired functional evidence need review before adding a causal graph. The amoeba infection studies do not establish one universal microbial host-defense mechanism or prove that autophagy always eliminates an intracellular pathogen.",
+  "attaches_to": [
+   "causal_graphs#autophagy_atg15_body_membrane_disassembly",
+   "causal_graphs#autophagy_glycogen_associated_gsy2"
+  ],
+  "rationale": "One representative Atg15-dependent late membrane-disassembly mechanism is supported by complete primary main-text reading, original figures, strain/plasmid tables and a current reference protein. A separate original 1992 whole-cell study supplies a qualified YPH499 laboratory phenotype example, based on washout/refeeding and tracer comparisons rather than enzyme eluates or inhibited accumulation alone. The example is not a natural-isolate claim and does not authenticate S288c reference identity. Other cargo-selection and initiation routes, microautophagy and amoeba host-defense mechanisms remain outside this branch. The first legacy evidence entry now has freshly checked original-source context; four other legacy evidence entries remain unchanged without source reacquisition. A second study follows turnover of Gsy2, a protein associated with glycogen. The receptor Atg45 promotes this route. The fraction of free Gsy2 and the fate of the carbohydrate after delivery remain unresolved. See traitmech:000647 for the separate question of polymer breakdown.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1016/j.isci.2024.109810",
+   "DOI:10.1016/j.isci.2024.109810"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/autophagy.html#autophagy-exemplar-and-mechanism"
+ },
+ {
+  "discussion_id": "autophagy-atg15-activation-and-assay-boundaries",
+  "prompt": "Resolve native processing details and preserve assay/construct distinctions.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "autophagy",
+  "source_id": "traitmech:000638",
+  "source_file": "autophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#autophagy_atg15_body_membrane_disassembly"
+  ],
+  "rationale": "Pep4/Prb1 dependence does not by itself identify individual direct cleavage sites or order. The CPY-targeted luminal domain separates delivery from activation, while immunopurified eluates contain multiple processed species. Original source-data PDFs, videos, primer Table S3 and raw construct sequences remain uninspected. The paper prints AUT5/CVT1; native ATG15 aliases are AUT5/CVT17. Registry membrane coordinates 15-35 differ from the paper 13-35; no silent correction is made. Figure S5 caption and panel/Methods preparation names differ. S288c reference P25641 is not X2180-1B stock identity. IPR033819 is a saccharopepsin domain and is not used as a whole-Pep4 grounding; broad Prb1 families are likewise not exact identities. The separately inspected 2023 Chaetomium and 2026 follow-up scientific abstracts provide bounded context. Their complete Methods, figures and precise mutation/processing claims require primary-source inspection before expanding the graph. No exhaustive literature/notice clearance or independent scientific sign-off is claimed.\n\nFigure 2B and Figure S2D label the comparison strain WT. The captions and Table S1 identify SMY476, which lacks chromosomal ATG15 and carries tagged Atg15 on a plasmid. Both strains in that comparison also lack APE1. Figure 1F uses a separate set of strains. It establishes a requirement for each protease in the activity assay. Neither comparison identifies the protease that makes an activating cut.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1083/jcb.202306120"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/autophagy.html#autophagy-atg15-activation-and-assay-boundaries"
+ },
+ {
+  "discussion_id": "autophagy-yph499-assay-conditions",
+  "prompt": "Preserve the original whole-cell assay and medium boundaries.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "autophagy",
+  "source_id": "traitmech:000638",
+  "source_file": "autophagy.yaml",
+  "attaches_to": [
+   "discussions#autophagy-exemplar-and-mechanism"
+  ],
+  "rationale": "Figure 7 combines restoration after irreversible PMSF inhibition with rich-medium refeeding; disappearance is not an inhibitor-only or continued-starvation experiment. The Results/figure and tracer Methods use differing medium names. Figure 8 reports released radiolabel without a stated replicate count or error bars, not complete protein degradation or direct identification of released chemical species. Exact stock sequences and quantitative cargo mass balance remain unresolved.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
-  "page_url": "../../pages/traits/physiology/autophagy.html#autophagy-exemplar-and-mechanism"
+  "page_url": "../../pages/traits/physiology/autophagy.html#autophagy-yph499-assay-conditions"
  },
  {
   "discussion_id": "bacterial-flagellar-internalization-scope",
@@ -13771,7 +16740,7 @@ window.searchData = [
  },
  {
   "discussion_id": "bacterial-flagellar-internalization-mechanism",
-  "prompt": "Separate observed internalization from universal molecular mechanisms.",
+  "prompt": "What moves the assembled filament into the periplasm of Bdellovibrio bacteriovorus HD100?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13779,16 +16748,22 @@ window.searchData = [
   "source_id": "traitmech:000735",
   "source_file": "bacterial_flagellar_filament_internalization.yaml",
   "attaches_to": [],
-  "rationale": "Motor displacement and P/L-ring separation are structural observations, not universal requirements. Sheath/outer-membrane zippering and lipid effects are hypotheses. A missing motor can reflect the cryo-ET missing wedge; vesicles may reflect sample preparation. No universal force, protease, complete digestion, recycling, rate or order of events is asserted. A sequence feature or flagellin expression alone does not establish this phenotype. A protein-resolved causal graph requires edge-specific evidence and authority-checked, taxon-paired accessions; mechanism curation is deferred, not claimed absent.",
+  "rationale": "Kaplan et al. show the L-ring in the outer membrane and the displaced motor inside the cell envelope. They propose that the flagellar sheath joins the outer membrane like a closing zipper and pushes the filament inward. The images capture different cells. They leave the source of force and any contribution of sheath lipids open.\n\nTwo distances of about 20 nm refer to different structures. In Figure S15B the authors measure from the P-ring to the outer membrane. In Figure S19 they measure from the P-ring to the MS-ring in the inner membrane. Comparing those numbers cannot tell us how far the motor moved.\n\nLai et al. measured the abundance of two flagellins in whole samples. Moving an assembled filament across the outer membrane could leave the total amount of both proteins unchanged. A fall in abundance alone cannot locate the filament or establish that it was degraded.\n\nThe stator study addresses motility and signalling. The Bd0967 preprint reports cleavage of soluble flagellins. Its authors propose that disruption of the filament exposes those substrates. Neither establishes that the proteins drive withdrawal. A causal explanation needs evidence linking a force or a molecular activity to movement of the assembled filament into the cell body.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 5,
+  "evidence_refs": [
+   "DOI:10.1128/mbio.00715-24",
+   "DOI:10.1038/s41564-023-01401-2",
+   "DOI:10.1038/s41564-023-01401-2",
+   "DOI:10.1038/s41564-023-01401-2",
+   "DOI:10.1038/s42003-025-09010-x"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/bacterial_flagellar_filament_internalization.html#bacterial-flagellar-internalization-mechanism"
  },
  {
   "discussion_id": "bacterial-flagellar-internalization-provenance",
-  "prompt": "Preserve transient-state, source-version and replication limits.",
+  "prompt": "Which strain shows withdrawal, where does the filament go, and how often does this occur?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13796,12 +16771,37 @@ window.searchData = [
   "source_id": "traitmech:000735",
   "source_file": "bacterial_flagellar_filament_internalization.yaml",
   "attaches_to": [],
-  "rationale": "HD100 is a qualified experimental observation, not an unqualified archetypal taxon assertion. Canonical examples remain omitted pending strain-provenance and representative-state review. The 2024 perspective and 2023 study satisfy two distinct supporting citations, not two independent experiments; supplements are part of the same study. Crossref and qualified MED identities and returned notice fields were checked, not comprehensive correction/retraction clearance. The 2023 linked post-publication review remains unread; unsuccessful publisher/PubMed access does not prove that no notice exists. Source scale-bar and preparation discrepancies are retained rather than silently harmonized. No raw-data reanalysis, exact synonym, equivalent external mapping, paid research or human scientific approval is implied.",
+  "rationale": "Kaplan et al. identify the imaged strain as HD100. Two strain tables establish its type status. The DSM 50701 designation helps identify HD100 but leaves the source of the particular microscopy stock open. The evidence for withdrawal comes from the 2023 study. Its supplement and the same author's 2024 perspective describe that experiment. Independent replication and the frequency of withdrawal remain open.\n\nIn Figure S20, slices at different depths and rotated views show how the filament wraps around one cell inside its envelope. Figure S21 combines slices from another volume. An external segment can remain visible even in the late example. Table S2 lists 8 early, 4 intermediate and 30 late absorbed flagellum features. It gives no denominator for prevalence. Six unidentified periplasmic filamentous structures form a separate category. The images establish neither the force that moves the filament inward nor its eventual fate.\n\nThe main scale bar in Figure 3 differs from its caption. Preparation differences and possible effects of minicell enrichment also limit comparisons. The 2026-12-15 review covered selected 2023 structures, a 2024 stator study and a 2026 protease preprint. The 2006 comparison and 2024 perspective retain their earlier verification scope. Previous Crossref and MED checks did not exhaust correction or retraction notices. The linked post-publication review remains unread. No raw volumes were reanalysed. The strain evidence does not identify a protein responsible for withdrawal.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 5,
+  "evidence_refs": [
+   "DOI:10.1038/s41564-023-01401-2",
+   "DOI:10.1038/s41564-023-01401-2",
+   "DOI:10.1038/s42003-025-09010-x",
+   "DOI:10.1371/journal.ppat.1002524",
+   "DOI:10.1007/s11745-011-3614-5"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/bacterial_flagellar_filament_internalization.html#bacterial-flagellar-internalization-provenance"
+ },
+ {
+  "discussion_id": "bacterial-flagellar-internalization-bd0967-boundary",
+  "prompt": "Distinguish downstream flagellin turnover from the mechanism that internalizes an assembled filament.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "bacterial flagellar filament internalization",
+  "source_id": "traitmech:000735",
+  "source_file": "bacterial_flagellar_filament_internalization.yaml",
+  "attaches_to": [],
+  "rationale": "The June 2026 bioRxiv preprint reports cleavage of purified soluble flagellins by Bd0967 and morphology/prey-lysis defects after bd0967 deletion. Its tested soluble substrates and signal-peptide-deleted recombinant enzyme do not reproduce withdrawal of an assembled external filament. The authors place protease access after motor/hook disassembly and exposure of flagellin termini; the initiating disruption remains unresolved. The fusion microscopy cannot definitively assign a compartment and is not proof of location within the predator cell-body periplasm. Deletion-associated prey-OD decline measures predation/development, not withdrawal frequency or kinetics. Complementation construction is described, but supplementary observations and a demonstrated rescue were not obtained in this review. The study therefore informs a downstream mechanism without supplying a supported edge from Bd0967 to the defining physical withdrawal event.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.64898/2026.06.08.730854"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/bacterial_flagellar_filament_internalization.html#bacterial-flagellar-internalization-bd0967-boundary"
  },
  {
   "discussion_id": "bacterial-polar-flagellar-ejection-scope",
@@ -13839,15 +16839,17 @@ window.searchData = [
  },
  {
   "discussion_id": "bacterial-polar-flagellar-ejection-mechanism",
-  "prompt": "Keep organismal ejection separate from universal molecular and sequence claims.",
+  "prompt": "Resolve the downstream developmental release machinery and other ejection pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "bacterial polar flagellar ejection",
   "source_id": "traitmech:000732",
   "source_file": "bacterial_polar_flagellar_ejection.yaml",
-  "attaches_to": [],
-  "rationale": "The 2026 structures assign closure to FlgI conformational changes in V. cholerae; the 2019 interpretation of an unidentified added plug is not imposed as a universal mechanism. Assembly defects in gate-deletion mutants do not by themselves demonstrate failure of ejection. Cryo-ET states are not a longitudinal trajectory of the same motor. A protein-resolved causal graph needs taxon-paired authority-checked accessions and edge-specific evidence. Gene, motif and domain presence alone do not establish this organism-level phenotype. Mechanisms are deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#polar_flagellar_ejection_pled_development"
+  ],
+  "rationale": "The bounded PleD graph now separates direct protein perturbation, purified cyclase output, an explicit inferred c-di-GMP-to-release bridge and phenotype realization. The downstream receptor and basal release machinery remain unresolved. FliF turnover is not a demonstrated prerequisite, and FlgI closure is downstream with assembly-confounded mutants. Nutrient-induced pathways in other taxa are not generalized from this developmental system. Static cryo-ET, motility, daughter-cell dilution and stalk percentages remain distinct from measured release. No native exact construct sequence, universal cleavage site or exhaustive literature coverage is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -13856,7 +16858,7 @@ window.searchData = [
  },
  {
   "discussion_id": "bacterial-polar-flagellar-ejection-provenance",
-  "prompt": "Resolve assay-specific strain provenance before asserting canonical taxa.",
+  "prompt": "Retain assay-specific provenance limits for additional taxa and structures.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13864,7 +16866,7 @@ window.searchData = [
   "source_id": "traitmech:000732",
   "source_file": "bacterial_polar_flagellar_ejection.yaml",
   "attaches_to": [],
-  "rationale": "Source organism names remain qualified observations, not independently resolved canonical taxon assertions. Engineered structural samples and source-designated wild-type nutrient assays must not be conflated. MED metadata and accessible publisher text were checked; unavailable publisher or PubMed pages are access limits, not evidence that no notice exists. This is not comprehensive correction/retraction clearance, raw-data reanalysis, independent replication, paid research or human sign-off.",
+  "rationale": "NA1000 is now a qualified, independently taxon-checked laboratory exemplar from Aldridge1999, with B8GZM2 as a current primary-source-backed PleD reference. The exemplar is a laboratory developmental phenotype, not a claim about an unmodified field isolate. CB15, NA1000, engineered strains and tagged recombinant proteins remain distinct. Current B8GZM2/Q9A5I5 sequence equality does not identify the original cloning template. Kaplan2021 supplementary Methods were inaccessible via PMC, Europe PMC and Caltech; wild-type/CapF sample composition is unresolved. Other papers retain assay-specific strain/assembly confounds. Bounded notice searches do not establish absence of corrections or retractions. This is author self-review, not independent replication or human sign-off.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -13892,7 +16894,7 @@ window.searchData = [
   "discussion_id": "ballistospore-discharge-mechanism-and-readouts",
   "prompt": "Keep measured discharge, formation defects and physical models distinct.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "ballistospore discharge",
   "source_id": "traitmech:000661",
@@ -13924,7 +16926,7 @@ window.searchData = [
  },
  {
   "discussion_id": "habituation-evidence-and-mechanism-limits",
-  "prompt": "Resolve source discrepancies and culture provenance before adding taxa or mechanisms.",
+  "prompt": "Why does the same mechanical stimulus become less likely to trigger an action potential in Stentor?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13932,7 +16934,7 @@ window.searchData = [
   "source_id": "traitmech:000714",
   "source_file": "behavioral_habituation.yaml",
   "attaches_to": [],
-  "rationale": "Different taxa and assays support the phenotype, not independent replication of each experiment. Laboratory culture provenance has not been independently resolved for natural canonical taxa; no species-wide assignment follows. Unread supplements, raw data and statistical reanalysis remain gaps. The 2025 control cadence, 2026 cycloheximide timing and electrical-control locators remain unresolved source discrepancies. Retained public PDFs and author manuscripts are not verified equivalent to current corrected publisher versions. Bounded MED/Crossref checks are not proof of notice absence. Modeled receptor internalization, exploratory omics and drug/RNAi effects do not justify a universal protein-resolved mechanism. No causal graph, protein examples, canonical taxa or exact external mappings are asserted. Access failures, source hashes and actual snippet-verifier results are in the sidecar.",
+  "rationale": "Wood distinguished whether an action potential occurred from how large it was. Fewer mechanical stimuli triggered a spike and contraction later in the series. The spikes that still occurred retained their amplitude. This accounts for the immediate loss of the contraction trigger. It leaves open how the cell acquires and retains the change in responsiveness.\n\nThe receptor potential became smaller as contractions became less frequent. Wood also showed that prior electrical excitation reduced later receptor responses in separate, chilled cells. Those experiments measured electrical responses. They did not show that restoring the receptor potential in a habituated cell restores its response to the same mechanical stimulus.\n\nRajan and Marshall saw responses to strong taps persist as responses to weaker taps declined. They modeled a loss of available receptors without counting them. Rajan and colleagues subsequently tested contraction to electrical stimulation after mechanical training. The Results cite Figure S1D, while the Methods and later account point to Figure S2. The text supports preserved contractility. The panel numbering and underlying response fractions still need verification.\n\nThe receptor and feedback mediator remain unidentified. Native records map all seven newer RNAi targets and likely cross-targets to unreviewed reference proteins. Automated calmodulin/CDPK annotations and multi-target perturbations do not establish the channel mechanism or a particular protein's causal role. No demonstrated phosphorylation, receptor-internalization or universal microbial pathway follows. Original Wood figure pixels remain uninspected despite complete extracted text and captions. Modern Stentor RNAi/drug and model studies retain their source discrepancies, off-target/depletion limits and nonunique mechanistic interpretations. Physarum salt pretreatment and bulk sodium assays do not establish a sodium-exclusive intracellular mediator; nesting, panel/denominator discrepancies and unread supplemental statistics remain open. The selected Figshare metadata confirms deposits, but direct item requests failed and the statistical-file response was empty. Laboratory cultures are not species-wide prevalence evidence. Bounded notice searches do not establish exhaustive notice clearance.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -13955,6 +16957,27 @@ window.searchData = [
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/behavioral_habituation.html#habituation-historical-identity"
+ },
+ {
+  "discussion_id": "habituation-slime-mould-responses",
+  "prompt": "Which part of the slime mould response changes with experience?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "behavioral habituation",
+  "source_id": "traitmech:000714",
+  "source_file": "behavioral_habituation.yaml",
+  "attaches_to": [],
+  "rationale": "The bridge study separates the delay before first contact from the time spent crossing. The plasmodia still avoided an unfamiliar repellent, so a general loss of movement cannot explain the pattern. Recovery depended on the repellent and on which response the authors measured.\n\nA separate study of salt measured when exploration began and how quickly it spread. Salt exposure affected the later expansion. The data leave open whether internal sodium accounts for the change. The study used a different culture source and a different stimulus. Its results cannot explain the quinine and caffeine responses by themselves.",
+  "num_experiments": 0,
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1098/rspb.2016.0446",
+   "DOI:10.1098/rspb.2016.0446",
+   "DOI:10.1098/rstb.2018.0368"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/behavioral_habituation.html#habituation-slime-mould-responses"
  },
  {
   "discussion_id": "beta-galactosidase-activity-xref-gap",
@@ -13985,7 +17008,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_galactosidase_lacz_sketch"
   ],
-  "rationale": "The current record pairs one EC 3.2.1.23 reaction snippet (DOI:10.3389/fmicb.2021.742300) with a diagnostic assay-panel list (DOI:10.1128/jcm.22.3.333-335.1985), leaving only one mechanistic quote.",
+  "rationale": "Historical source/protein gap, now reassessed. The earlier sequence and diagnostic citations support distinct evidence contexts and do not alone establish every LacZ mechanism or an exact strain-matched assay allele. The current graph uses the primary Juers structure study, verified family/reference identities and explicit substrate/product chemistry, with bounded limitations.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -14006,7 +17029,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_galactosidase_lacz_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.23, DOI:10.3389/fmicb.2021.742300, DOI:10.1128/jcm.22.3.333-335.1985) establishes beta-galactosidase hydrolysis of lactose O-glycosidic bonds to glucose and galactose and positive beta-galactosidase activity in Selenomonas sputigena (NCBITaxon:69823), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Historical source/protein gap, now reassessed. The earlier sequence and diagnostic citations support distinct evidence contexts and do not alone establish every LacZ mechanism or an exact strain-matched assay allele. The current graph uses the primary Juers structure study, verified family/reference identities and explicit substrate/product chemistry, with bounded limitations.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -14014,6 +17037,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_galactosidase_activity.html#beta-galactosidase-activity-protein-example-gap"
+ },
+ {
+  "discussion_id": "beta-galactosidase-lacz-construct-and-atomic-scope",
+  "prompt": "Resolve exact experimental construct sequences and obtain direct biochemical support before adding residue-specific kinetic, proton-transfer or native transport/regulation edges.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "beta-galactosidase activity",
+  "source_id": "traitmech:000148",
+  "source_file": "beta_galactosidase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#beta_galactosidase_lacz_sketch"
+  ],
+  "rationale": "Juers et al. (2001) uses native and altered preparations, modified substrate traps and mechanistic interpretation. Native P00722 links the traditional catalytic-residue numbering to current positions, but a complete construct alignment was not performed. The present graph captures the supported net hydrolysis reaction; assay-specific quantitative kinetics, transgalactosylation regulation and transport require their own source checks.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/beta_galactosidase_activity.html#beta-galactosidase-lacz-construct-and-atomic-scope"
  },
  {
   "discussion_id": "beta-glucosidase-activity-xref-gap",
@@ -14044,7 +17086,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_glucosidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one EC 3.2.1.21 definition snippet (DOI:10.1007/s13205-015-0328-z) with two API ZYM diagnostic survey snippets (DOI:10.2323/jgam.60.59, DOI:10.3390/microorganisms12040776), leaving only one mechanistic quote.",
+  "rationale": "The original gap arose from a review-level definition and two strain-level API ZYM observations. PMID:37736388 now supplies primary BglX aryl-glucoside evidence. Cellobiose activity is not established by that study, and glucose release from pNPGlc is chemically inferred rather than independently measured. The original resolution is retained as historical provenance.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -14065,7 +17107,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_glucosidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.21, DOI:10.1007/s13205-015-0328-z, DOI:10.2323/jgam.60.59) establishes beta-glucosidase hydrolysis of carbohydrate glycosidic bonds to release nonreducing terminal glycosyl residues and oligosaccharides and positive beta-glucosidase activity in Flavobacterium panaciterrae (NCBITaxon:1222002), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "The Singh2016 source is a review; Jin2014 supplies an API ZYM phenotype without identifying an enzyme. Current reviewed P33363 and the K-12-derived BglX experiment in PMID:37736388 support the representative protein example, while exact assay-stock sequence identity remains unresolved. NCBIfam:NF011678 replaces the broad domain grounding. The original promotion rationale is retained only in the historical resolution and curation events.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -14073,6 +17115,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_glucosidase_activity.html#beta-glucosidase-activity-protein-example-gap"
+ },
+ {
+  "discussion_id": "beta-glucosidase-physiological-substrate-and-allele-gap",
+  "prompt": "Resolve the physiological substrate and exact assayed BglX allele before adding native substrate-use, growth or atomic-mechanism claims.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "beta-glucosidase activity",
+  "source_id": "traitmech:000146",
+  "source_file": "beta_glucosidase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#beta_glucosidase_hydrolysis_sketch"
+  ],
+  "rationale": "PMID:37736388 uses K-12 genomic DNA from ATCC without a reported substrain/catalog identifier and expresses BglX in BL21(DE3). P33363 is the current K-12 reference, but complete construct-to-reference identity was not independently verified. The enzyme prefers the tested galactosides, and cellobiose was negative under the disaccharide assay. Physiological substrate, direct D111/D287/E293 catalytic assignments, and endogenous growth or biofilm roles remain unresolved; model predictions and overexpression observations do not settle them.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/beta_glucosidase_activity.html#beta-glucosidase-physiological-substrate-and-allele-gap"
  },
  {
   "discussion_id": "beta-glucuronidase-activity-xref-gap",
@@ -14103,11 +17164,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_glucuronidase_uida_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.2.1.31 reaction snippet with one fluorogenic MUG-assay snippet (DOI:10.1128/aem.50.6.1383-1387.1985) without physiological pathway or UniProtKB protein grounding.",
+  "rationale": "Historical mechanism/protein gap reassessed with primary purified-enzyme MUG hydrolysis, the K-12 cloning abstract, current family/function/chemical identities and a separately scoped diagnostic cohort. Native physiological catabolism and historical construct identity are not inferred.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/31.html"
+   "DOI:10.1126/science.1191175"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_glucuronidase_activity.html#beta-glucuronidase-activity-causal-graph-source-gap"
@@ -14124,11 +17185,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_glucuronidase_uida_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.31, DOI:10.1128/aem.50.6.1383-1387.1985) establishes beta-D-glucuronoside hydrolysis to D-glucuronate and alcohol and MUG substrate cleavage in Escherichia coli (NCBITaxon:562), but a verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Historical mechanism/protein gap reassessed with primary purified-enzyme MUG hydrolysis, the K-12 cloning abstract, current family/function/chemical identities and a separately scoped diagnostic cohort. Native physiological catabolism and historical construct identity are not inferred.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/aem.50.6.1383-1387.1985"
+   "DOI:10.1126/science.1191175"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_glucuronidase_activity.html#beta-glucuronidase-activity-protein-example-gap"
@@ -14162,11 +17223,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_n_acetylhexosaminidase_chb_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.2.1.52 reaction snippet with a strain enzyme-production snippet (DOI:10.1021/jf020965x) that does not state a distinct second mechanistic step.",
+  "rationale": "Historical Chb mechanism and protein gap reassessed against purified aryl-substrate kinetics, mutant structures, primary retention abstract and native family/function/chemical identities. The historical prompt does not establish NagZ equivalence, muropeptide cleavage or YS-1 sequence identity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/52.html"
+   "DOI:10.1042/bj3280945"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_n_acetylhexosaminidase_activity.html#beta-n-acetylhexosaminidase-activity-causal-graph-source-gap"
@@ -14183,11 +17244,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_n_acetylhexosaminidase_chb_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.52, DOI:10.1021/jf020965x) establishes hydrolytic release of terminal non-reducing N-acetyl-D-hexosamine residues and N-acetylhexosaminidase production in Serratia marcescens (NCBITaxon:615), but a verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Historical Chb mechanism and protein gap reassessed against purified aryl-substrate kinetics, mutant structures, primary retention abstract and native family/function/chemical identities. The historical prompt does not establish NagZ equivalence, muropeptide cleavage or YS-1 sequence identity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1021/jf020965x"
+   "DOI:10.1042/bj3280945"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_n_acetylhexosaminidase_activity.html#beta-n-acetylhexosaminidase-activity-protein-example-gap"
@@ -14211,15 +17272,17 @@ window.searchData = [
  },
  {
   "discussion_id": "biomineralization-exemplars-and-mechanisms",
-  "prompt": "Resolve assay-specific exemplars and distinct mineral-forming mechanisms.",
+  "prompt": "Resolve additional mineral-specific mechanisms and Sin1 molecular partners.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "biomineralization",
   "source_id": "traitmech:000690",
   "source_file": "biomineralization.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical examples are assigned before strain provenance and current taxonomy are reconciled with the original assays. A community precipitation assay cannot be assigned wholesale to each community member. Substrate, medium, mineral phase, location and life stage qualify observations. No universal benefit, growth dependence, genetic control, obligatory enzyme or shared protein pathway follows from this umbrella. Separate controlled deposition from metabolically induced precipitation and organic-matrix effects when adding mechanisms. Functional evidence and taxon-paired accessions are required for protein edges; sequence features or mineral co-localization alone are insufficient. Mechanism is deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#biomineral_sin1_silica_deposition"
+  ],
+  "rationale": "One representative Sin1 contribution to silica deposition now has an assay-qualified diatom example and a source-paired protein reference. Substantial mineral formation persists in the three knockout lines, and the cell-free Sin1/polyamine mixture does not establish an obligatory intracellular intermediate. Native partners, cross-link chemistry, exact proteolysis, release route and compensatory pathways remain unresolved. Other controlled, induced and organic-matrix-mediated mineral-forming modes need their own primary evidence. A community precipitation result cannot be assigned wholesale to every member. Substrate, medium, mineral phase, location and life stage qualify each observation. No universal benefit, growth dependence, obligatory enzyme or common pathway follows from the umbrella. Broader coverage and the scope of any transferable mechanism remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -14245,15 +17308,17 @@ window.searchData = [
  },
  {
   "discussion_id": "bipolar-mating-mechanism-and-examples",
-  "prompt": "Resolve native mechanisms and taxon authority before adding graphs or examples.",
+  "prompt": "Resolve native alternative mechanisms, Sxi1 sequence models and fertility modifiers.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "bipolar mating system",
   "source_id": "traitmech:000616",
   "source_file": "bipolar_mating_system.yaml",
-  "attaches_to": [],
-  "rationale": "Complete unread source sections and inspect actual figures and supplements before extending mechanistic claims. Loss of mating-type specificity is not absence of receptor genes or loss of every cellular function. Keep native compatibility assays, genetic segregation, heterologous responses and completed fertile reproduction distinct. Resolve NCBI taxon authority and strain scope before canonical examples, and native protein accessions plus tested dependencies before causal edges. No NONMECHANISTIC graph bypasses grounding. Manual full-text checks do not replace the abstract resolver's actual verdict.",
+  "attaches_to": [
+   "causal_graphs#bipolar_mating_engineered_mat_linkage"
+  ],
+  "rationale": "The new graph records a bounded engineered linkage route and separately supported Sxi1/Sxi2 developmental contributions. It explicitly distinguishes parental gene perturbations from relocated intact-pair experiments, marker-only controls, unilateral tripolar crosses, bilateral fusion defects and selected selfing diploids. All six main and seven supplemental figures plus native strain rows were checked. The current CBS6039 Sxi2 reference is qualified; the 101-residue UniProt/RefSeq Sxi1-associated predictions conflict with the study model labeled residues 1-270 and are not accepted as functional Sxi1 examples. Preserve the Table 2 difference between 284 germinated and 279 genotype-column assignments, Figure S5 caption counts of 15/20 versus 15/25 displayed panels, Methods germination-time descriptions, and Results/Methods significance-threshold wording. Direct Sxi binding, DNA occupancy, chromatin causation and raw omics reanalysis remain unresolved or unperformed. The 1994 source remains abstract-only; the 2006 source has bounded current text extraction and historical pixel scope. A source-qualified natural C. disseminatus example is now supported by the 2006 crosses and current NCBI identity, with the Japanese group excluded and exact historical-voucher reassignment under the 2024 taxonomic study unresolved. This phenotype example is independent of the engineered Cryptococcus mechanism. Alternative specificity-loss mechanisms still require their own source checks; no canonical bipolar C. amylolentus example is added.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -14279,15 +17344,17 @@ window.searchData = [
  },
  {
   "discussion_id": "carbon-memory-examples-and-mechanisms",
-  "prompt": "Resolve natural strain provenance and assay-specific causal branches before adding exemplars or a graph.",
+  "prompt": "Resolve other causal branches and natural-strain provenance.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "carbon-source memory",
   "source_id": "traitmech:000706",
   "source_file": "carbon_source_memory.yaml",
-  "attaches_to": [],
-  "rationale": "The retained observations do not establish a uniform species-wide phenotype or a common protein-resolved mechanism. Canonical taxa require primary provenance and authority-resolved taxon identity; no canonical_examples, causal_graphs or external xrefs are asserted. Source-qualified MED and Crossref records were checked on 2026-10-12. Lambert's linked correction was read and retained in evidence notes; no other linked correction or retraction was exposed by these bounded records. Publisher/full-text access limits are recorded per source, not treated as absence of notices. The pinned and current upstream METPO releases contain no exact memory class found by the ignored/hidden lexical and RDF assessment; the ontology baseline remains unchanged.",
+  "attaches_to": [
+   "causal_graphs#carbon_memory_lac_protein_persistence"
+  ],
+  "rationale": "A conditional lac-protein persistence graph and qualified engineered F3 laboratory example are now supported. Protein production, dilution, fluorescence, overexpression and history-dependent growth retain their assay boundaries; direct native-protein inheritance, exact threshold and complete molecular recovery remain unresolved. Yeast respiratory-history mechanisms and GAL induction are distinct branches, not evidence that all memory requires retained sugar-specific proteins. Residual-inducer response memory and stringent-response barriers require stronger direct measurements before adding their molecular edges. Protein references and K12 taxonomy do not authenticate exact experimental clones or natural origins. The October ontology and notice searches remain historical; the Lambert correction was freshly reread, but no comprehensive new notice or ontology-absence audit is claimed. Definition, parent and PROPOSED status are retained.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -14374,22 +17441,62 @@ window.searchData = [
   "discussion_id": "caseinase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for secreted extracellular caseinolytic protease identification, peptide release, and strain-matched UniProtKB protein accessions before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "caseinase activity",
+  "source_id": "traitmech:000137",
+  "source_file": "caseinase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#prtp_caseinase_mechanism"
+  ],
+  "rationale": "The current record carries two general casein-hydrolysis screening snippets (DOI:10.3389/fmicb.2018.01148, DOI:10.2174/1874285801408010025) without specific protease gene/enzyme or multi-step mechanism quotes.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1128/AEM.66.12.5134-5140.2000"
+  ],
+  "posed_by": "claude",
+  "page_url": "../../pages/traits/physiology/caseinase_activity.html#caseinase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "caseinase-rc6-protein-identity",
+  "prompt": "Identify the proteins responsible for caseinolytic activity in the RC6 fractions by direct sequence or recombinant evidence.",
+  "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "caseinase activity",
   "source_id": "traitmech:000137",
   "source_file": "caseinase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#casi_activity_phenotype"
   ],
-  "rationale": "The current record carries two general casein-hydrolysis screening snippets (DOI:10.3389/fmicb.2018.01148, DOI:10.2174/1874285801408010025) without specific protease gene/enzyme or multi-step mechanism quotes.",
+  "rationale": "The2018paper directly measures casein hydrolysis and a casein-derived peptide, but bac4240/P1 and bac3135/P2 are structural-model/docking assignments. Fraction combination is not gene-level essentiality. RC6was identified by16S similarity; no modern genomic species or exact protein-stock authentication is supplied here. The PrtP graph is an independent example and does not resolve those identities.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/caseinase_activity.html#caseinase-rc6-protein-identity"
+ },
+ {
+  "discussion_id": "caseinase-prtp-allele-and-atomic-scope",
+  "prompt": "Resolve historical PrtP allele/construct sequences and direct atomic evidence before adding specific catalytic or autoproteolysis-site steps.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "caseinase activity",
+  "source_id": "traitmech:000137",
+  "source_file": "caseinase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#casi_prtp_enzyme"
+  ],
+  "rationale": "CurrentP15292sequence2 has conflict features against the original sequence. The assay distinguishes anchored, autoproteolyzed and anchor-truncated preparations. The calcium/conformation and specific autoproteolysis-site explanations are hypotheses or secondary citations; exact peptide profiles are condition-dependent. No full sequence comparison or original figure-pixel review was performed.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.3389/fmicb.2018.01148"
+   "DOI:10.1128/AEM.66.12.5134-5140.2000"
   ],
-  "posed_by": "claude",
-  "page_url": "../../pages/traits/physiology/caseinase_activity.html#caseinase-activity-causal-graph-source-gap"
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/caseinase_activity.html#caseinase-prtp-allele-and-atomic-scope"
  },
  {
   "discussion_id": "cell-body-contraction-scope-and-parent",
@@ -14427,18 +17534,24 @@ window.searchData = [
  },
  {
   "discussion_id": "cell-body-contraction-mechanism-and-provenance",
-  "prompt": "Resolve study-isolate and protein identities before adding canonical examples or a mechanistic graph.",
+  "prompt": "Resolve native force generation, exact assay-stock sequences and remaining body-contraction routes.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "cell-body contraction",
   "source_id": "traitmech:000728",
   "source_file": "cell_body_contraction.yaml",
-  "attaches_to": [],
-  "rationale": "Keep study-named cultures as qualified evidence pending exact isolate/current-taxonomy correspondence. No canonical taxa, protein accessions or causal graph are asserted. Zhang's localization, RNAi and structural models support source-bounded mechanistic hypotheses, not a common protein mechanism inferred from sequence features. Category-E twisted cells were rare; other abnormal forms also occurred in controls. Figure 9's calcium-storage and energy-coupling scheme is not wholly demonstrated. A protein graph needs authority-checked taxon-paired accessions and edge-specific perturbation evidence; its omission does not claim that mechanisms are unknown. Do not generalize ATP independence or calcium concentrations to the whole class. Floyd's five traces have unresolved organism-level replication. Katoh's full Methods were not accessed. The verification sidecar retains actual sections, hashes, source-status checks and native verdicts; bounded notice checks are not comprehensive clearance.",
+  "attaches_to": [
+   "causal_graphs#bodycon_stentor_protein_contributions"
+  ],
+  "rationale": "A bounded Stentor graph now records Sfi1 and centrin3 genetic contributions with current taxon-paired reference proteins and a qualified laboratory example. Reference sequences belong to WM001, not an authenticated sequence of Carolina stock 131598. Original final-paper figure pixels and supplemental controls were unavailable; cross-RNAi and antibody limitations remain as reported in the manuscript. No mediation from cortical redistribution to contraction, direct calcium-to-protein force mechanism, protein sufficiency or recovery pathway is asserted. The Spirostomum studies retain their distinct stocks, rare selected RNAi phenotype, engineered constructs, nested sampling, prediction-versus-experiment boundaries and panel/vector/epitope inconsistencies. The bounded UniProt queries did not establish exact Spirostomum centrin/Sfi1 examples; tubulin fragments are not substitutes. Floyd event-level replication and Katoh full-method/strain provenance remain unresolved. Additional source-specific mechanisms can be added without narrowing the broad phenotype.\n\nIn Spirostomum ambiguum, small displacements along a row of bundles could add up to substantial shortening of the body. Lannan et al. imposed shortening in their model. The orientation of the surface helices helps distinguish the proposed arrangements, but fixed cells cannot show what moved first. Floyd et al. followed the outline of a living Spirostomum without identifying the species. That sequence cannot establish the motion of individual bundles in either named species.\n\nThe duration in Figure 6C runs from the first movement to completion. It cannot measure the delay before movement begins. Panel C reports a timing difference and describes the final-to-initial length ratios as nonsignificant. The caption does not say how to interpret the spread values. Treating them all as standard deviations or all as standard errors in independent two-sided t tests gives different conclusions. Neither reading reproduces both reported patterns. Keep the timing observation separate from claims of equal final length. The Methods also cite Video S1 for the full response, while the supplementary list describes S1 as a localization series and S2 as a full mechanical response. The original images, movies and analysis units still need checking.\n\nHow many trials contributed to Figure 6B? Exactly 50 cells per trial would give a change of two percentage points per cell in one trial. With three or four equally weighted trials of that size, the means cannot round to 24.3% for Sfi1-1 or 46.3% for Sfi1-2. If each trial could include 49 to 51 cells, both trial counts admit the reported percentages and standard errors for each group. This arithmetic leaves the actual counts and the unit used for testing open. The frequency comparison concerns pipetting. The durations in panel C describe a different response after a tap.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2601408123",
+   "DOI:10.1016/j.cub.2026.06.062",
+   "DOI:10.1016/j.cub.2026.06.062"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/cell_body_contraction.html#cell-body-contraction-mechanism-and-provenance"
  },
@@ -14495,18 +17608,26 @@ window.searchData = [
  },
  {
   "discussion_id": "cellular-contraction-provenance-and-mechanism",
-  "prompt": "Resolve isolate identities and endpoint-specific mechanisms before adding exemplars or causal proteins.",
+  "prompt": "Resolve additional contraction systems, native force generation and exact assay-stock sequences.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "cell body or cytoplasmic projection contraction",
   "source_id": "traitmech:000729",
   "source_file": "cellular_contraction.yaml",
-  "attaches_to": [],
-  "rationale": "Keep source-named organisms as qualified observations, not species-wide canonical exemplars. Verify culture provenance and current taxonomic identity before adding canonical_examples. Calcium dependence, microtubule breakdown, contractile fibers and fitted calcium-wave models must not be combined into one universal mechanism. Protein sequence features alone cannot establish this phenotype. A protein-resolved graph requires authority-checked taxon-paired accessions and edge-specific perturbation evidence. No graph is asserted; mechanisms are deferred, not claimed absent. Source checks covered identified metadata fields and selected text/figures, not comprehensive correction or retraction clearance.",
+  "attaches_to": [
+   "causal_graphs#cellcon_stentor_protein_contributions",
+   "causal_graphs#cellcon_vorticella_projection_geometry",
+   "causal_graphs#cellcon_heliozoan_projection_withdrawal"
+  ],
+  "rationale": "The Stentor example links Sfi1 and centrin 3 to active body shortening. The WM001 reference sequences do not establish the complete sequences in Carolina stock 131598. The author manuscript provides the experimental comparisons. Figures 1 and 3 show localization and antibody bands. The original contraction panels in Figure 6 and supplementary controls still need inspection. The Figure 6J control conflicts with the direction stated in its caption. Sfi1 cross-depletion and antibody specificity complicate attribution. How these proteins generate force, whether centrin redistribution mediates the phenotype and how the cell recovers remain open.\n\nTwo other cells reduce the reach of a projection in different ways. In Vorticella, coiling brings the ends of the stalk closer together. In Raphidocystis contractilis, a mechanical disturbance triggers withdrawal of the axopodia around the cell. Both responses leave the source of the inward force open.\n\nIkeda et al. recorded the living heliozoan before and after stimulation. Their Figure 4 shows why the live observation matters. Several ways of preserving cells also left short axopodia. Figures 5 and 7 show a change in the distribution of tubulin in fixed cells. They cannot establish whether microtubules broke before the projections began to shorten. The earlier study by Khan et al. reports a requirement for extracellular calcium under its own test conditions. Only its abstract was available for this comparison.\n\nIn Stentor, partial shortening counts as contraction under this definition. Figure 6F groups partial responses with absent responses when counting full contractions. A decline in the fraction of full responses could reflect more partial responses, more failures to shorten or both. The ratios of final to initial length describe only cells that shortened. They cannot supply the missing counts for the whole population. Panel E gives three trials per sample, while H gives four biological replicates for each control and six for each Sfi1 comparison. The captions do not establish which cells the two panels share.\n\nWhat was the unit of analysis for the electrical responses? In Figure 6I, the caption reports three biological replicates with three technical repeats each. Taking the three biological replicates as independent observations per group gives a two-sided p value of about 0.032 with equal variances and 0.069 with unequal variances for centrin 3. The caption gives 0.0000053. Rounding the displayed means and standard errors cannot explain that difference. The comparisons for Sfi1-1 and Sfi1-2 in D and E also give larger p values than the captions under these assumptions. The individual counts, weighting and any pairing remain open.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.2108/zsj.20.1367",
+   "DOI:10.1016/j.cub.2026.06.062",
+   "DOI:10.1016/j.cub.2026.06.062"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/cellular_contraction.html#cellular-contraction-provenance-and-mechanism"
  },
@@ -14529,15 +17650,17 @@ window.searchData = [
  },
  {
   "discussion_id": "cellular-rejuvenation-mechanism-and-example-limits",
-  "prompt": "Resolve strain provenance and endpoint-specific mechanisms before adding examples or causal edges.",
+  "prompt": "Resolve exact experimental proteins, ER cargo and additional functional rejuvenation routes.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "functional cellular rejuvenation",
   "source_id": "traitmech:000710",
   "source_file": "cellular_rejuvenation.yaml",
-  "attaches_to": [],
-  "rationale": "This is a reusable physiological outcome, not a gene, protein, sequence feature or intervention. No canonical example or protein-resolved graph is asserted pending strain provenance and mechanistic review. Bacterial model-derived damage and fluorescent aggregates are not direct proof of a universal rejuvenation chemistry. Studies need not share a mechanism. The 2011 PDF/metadata byte mismatch is retained, not explained away by its added cover. MED/Crossref notice fields and accessible primary pages were checked on 2026-10-12; incomplete publisher access prevents an exhaustive notice-absence claim. Ignored/hidden local and pending-source searches plus pinned and current released METPO found no exact term in the inspected scope. No ontology upgrade or discovery-exhaustion claim follows.",
+  "attaches_to": [
+   "causal_graphs#rejuv_er_phagy_gamete_reset"
+  ],
+  "rationale": "The new graph represents a source-qualified yeast ER-phagy contribution to gamete division-potential resetting. The complete assayed SK1 receptor sequences and specific ER damage responsible for the lifespan effect remain unresolved. Q99325 is a qualified S288c molecular-role reference, not the assayed rescue allele. The 2026 strain table duplicates yUB49061 for ER-reporter control and mutant, its PMA2 plasmid marker differs from the strain table, and its mean/median summary wording is inconsistent; these discrepancies are retained. No canonical natural-isolate example is added from engineered assay controls. Other bacterial, ciliate and same-cell recovery routes remain distinct. Four earlier root sources are preserved without fresh reacquisition, while the 2011 manuscript and 2026 sources receive the stated checks. The 2011 PDF/metadata discrepancy and unavailable supplement remain unresolved. Bounded notice searches and historical CBORG budget failures are not exhaustive clearance or independent sign-off. The complete 2021 strain workbook does not list strain 14554, which the 2026 supplement attributes to that study; this bounded cross-source discrepancy remains unresolved. Original 2021 Figures 5-7/S5-S7 and all 80 strain rows were checked, while movies, source-blot PDFs and Tables S2-S4 were not inspected. A separately cited reference-model example is limited to the source-designated wild-type A702/W303 gamete-reset assay in Unal 2011. It does not claim natural-isolate provenance, exact genotype or the same mechanistic perturbation in that background.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -14565,7 +17688,7 @@ window.searchData = [
   "discussion_id": "chemokinesis-mechanism-grounding",
   "prompt": "Distinguish observed behavior from model ablations and molecular hypotheses.",
   "kind": "CURATION_TODO",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Other discussion",
   "source_name": "chemokinesis",
   "source_id": "traitmech:000586",
@@ -14577,6 +17700,25 @@ window.searchData = [
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/chemokinesis.html#chemokinesis-mechanism-grounding"
+ },
+ {
+  "discussion_id": "chemotaxis-lineage-and-assay-boundaries",
+  "prompt": "Extend chemotaxis mechanisms with explicit lineage, phosphostate and behavioral evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "chemotaxis",
+  "source_id": "traitmech:000086",
+  "source_file": "chemotaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#chemotaxis_gradient_response"
+  ],
+  "rationale": "The revised graph is an E. coli attractant pathway assembled from distinct reconstitution, attached-cell FRET, motor perturbation and free-swimming studies. Alternative phosphatases, adaptation routes, receptor architectures and non-enterobacterial navigation remain outside this graph. CheB phosphorylation and individual receptor modification chemistry require dedicated primary curation; whole-domain identifiers are not substitutes for full adaptation proteins. Temporal signaling alone does not establish spatial navigation, and the exact motor conformational transition remains unresolved here.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/chemotaxis.html#chemotaxis-lineage-and-assay-boundaries"
  },
  {
   "discussion_id": "chemotropism-growth-and-source-boundaries",
@@ -14597,15 +17739,17 @@ window.searchData = [
  },
  {
   "discussion_id": "chemotropism-strain-and-mechanism-grounding",
-  "prompt": "Resolve natural strain provenance and accession-level mechanism evidence.",
+  "prompt": "Resolve native signaling and strain boundaries beyond the Ste2 contribution.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "chemotropism",
   "source_id": "traitmech:000597",
   "source_file": "chemotropism.yaml",
-  "attaches_to": [],
-  "rationale": "Keep laboratory-strain observations as qualified evidence. Verify natural provenance and NCBI identities before adding canonical examples; wild-type labels and no-auxotrophy controls do not establish an unengineered strain. The Aspergillus PmaA perturbation also affects growth and acid tolerance, so it does not isolate a dedicated chemical sensor. Inspect remaining figures and supplements and resolve taxon-paired protein accessions before adding a causal graph. Do not generalize stimulus-specific perturbations into a universal pathway or use a NONMECHANISTIC graph to bypass missing molecular evidence.",
+  "attaches_to": [
+   "causal_graphs#chemotropism_ste2_contribution"
+  ],
+  "rationale": "The source-backed Ste2 graph now includes original deletion/complementation figures, a sequence- and primer-linked PH-1 reference, and explicit GZ-3639 experimental scope. The peroxidase-generated signal, direct ligand interaction and ordered native signaling cascade remain unresolved. Primer, genotype, unit and replication descriptions differ within the source and are not silently repaired. A qualified canonical example is now supported by the measured wild-type response, the separate Kansas wheat-isolate provenance and species-level taxonomy. These do not prove stock identity or phenotype equivalence with PH-1. The Aspergillus PmaA lead also affects growth and acid tolerance and remains a separate unresolved mechanism. Retain both directional polarities at the class level and do not generalize this conditional contribution to every stimulus or fungus.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -14631,15 +17775,17 @@ window.searchData = [
  },
  {
   "discussion_id": "coccolith-production-exemplars-and-mechanism",
-  "prompt": "Reconcile assay strains, life stages and production-specific mechanisms.",
+  "prompt": "Resolve native Hv1 isoform roles and the vesicle-to-cytoplasm proton route without conflating calcification and covering integrity.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "coccolith production",
   "source_id": "traitmech:000689",
   "source_file": "coccolith_production.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical examples are assigned pending joint strain-provenance and current-taxonomy verification. Skeffington et al., DOI:10.1111/jpy.12942, p. 239, explicitly derives calcifying AWI1516 from CCMP1516; this does not make all descendants equivalent. The current collection https://ncma.bigelow.org/CCMP1516, read 2026-10-10, labels it Gephyrocapsa huxleyi and reports lost coccolith production. Keep historical assay observations separate from this current catalog state; loss alone does not establish engineering. PLY182g provenance remains unresolved here. No universal silicon requirement, ploidy restriction, growth dependence or protective function is inferred. Separate mineral deposition, transport, secretion and covering integrity before adding causal edges. A protein mechanism needs direct functional evidence and taxon-paired accessions; sequence features alone are insufficient. Mechanism is deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#coccolith_hv1_ph_calcification"
+  ],
+  "rationale": "A bounded family-level channel mechanism and a qualified C. braarudii PLY182g laboratory example are now represented. The current EhHv1 reference is linked to the exact reported JGI locus and a live reference proteome; its primary role is heterologous channel function, not all downstream C. braarudii experiments. The exact CpHv1 sequence maps to unreviewed E2IJ90, but that entry lacks the proteome or experimental-structure route required for a maintained example. Native isoform-specific perturbation/rescue, the route across the coccolith-vesicle membrane, channel regulation during low-pH acclimation and exclusive causal mediation remain unresolved. The earlier October note about current CCMP1516 culture loss remains historical and was not freshly rechecked; AWI1516 and all CCMP1516 descendants are not equated. No universal silicon dependence, ploidy restriction, growth dependence or protective function is inferred. Source discrepancies and sampling limits are retained in the research assessment.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -14682,15 +17828,17 @@ window.searchData = [
  },
  {
   "discussion_id": "outer-membrane-exchange-strain-and-mechanism-grounding",
-  "prompt": "Ground strain-specific transfer machinery beyond sequence predictions.",
+  "prompt": "Resolve remaining fusion and strain-specific extensions of the TraAB mechanism.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "contact-dependent outer membrane exchange",
   "source_id": "traitmech:000650",
   "source_file": "contact_dependent_outer_membrane_exchange.yaml",
-  "attaches_to": [],
-  "rationale": "TraA/TraB dependence and live material transfer are supported, but no accession-resolved universal fusogen pathway is asserted. Before adding causal graphs, resolve protein accessions, inspect remaining supplements and distinguish measured transfer, binding and fusion-model steps. PA14/MYXO-CTERM/OmpA-like sequence features or a traAB annotation alone do not establish the phenotype. Reporter-bearing and deletion strains remain qualified evidence, not unqualified natural exemplars. Natural provenance and direct positive transfer evidence must be paired before adding canonical examples; the 2019 negative kin-discrimination result cannot supply that positive anchor. These are outstanding grounding tasks, not a claim that no mechanism is known.",
+  "attaches_to": [
+   "causal_graphs#outer_membrane_exchange_traab_recognition"
+  ],
+  "rationale": "Native DK1622 TraA/TraB references, primary locus assignments, strain tables and allele-specific recognition support the representative graph. A condition-qualified DK1622 canonical example is supported by native Table S1 and the directly inspected positive recognition matrix; it is explicitly a wild-type laboratory strain. New natural-isolate examples still need separately resolved taxa and direct-positive endpoints. Remaining gaps include purified fusion mechanism, adhesin stoichiometry, the indirect motility requirement and sequence-resolved DZ2/HW-1 examples. Narrow tubes, slime trails and ecological antagonism do not substitute for direct transfer evidence. Other supplement pixels, movies and raw data remain uninspected.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -14716,24 +17864,28 @@ window.searchData = [
  },
  {
   "discussion_id": "anticipation-evidence-and-mechanism-limits",
-  "prompt": "Resolve assay-specific mechanisms, natural strain provenance and broader terminology before extending the record.",
+  "prompt": "Which changes at the GAL3 locus alter preparation in natural environments?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "cue-triggered environmental anticipation",
   "source_id": "traitmech:000707",
   "source_file": "cue_triggered_environmental_anticipation.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical_examples, causal_graphs, exact synonyms or xrefs are asserted. The studies do not establish a uniform species-wide phenotype or a common protein mechanism; strain provenance and authority-resolved taxa require further review. Source-qualified MED, Crossref and visible publisher notice links were checked on 2026-10-12; their commentary/review links are not corrections or independent experiments. No correction or retraction was exposed for the two retained papers in these bounded checks. The separate Tagkopoulos 2008 lead (DOI:10.1126/science.1154456) is not counted evidence: its main PMC text was readable, but the indexed 9 June 2008 supplement correction could not be directly inspected. Broad environmental anticipation and adaptive prediction are not assumed exactly equivalent to this qualified class. No exact candidate was found in the pinned/current METPO RDF and ignored/hidden novelty searches; the pinned ontology remains unchanged.",
+  "attaches_to": [
+   "causal_graphs#yeast_preparation_for_glucose_exhaustion"
+  ],
+  "rationale": "Whole-locus replacements include flanking sequences. Separate the effects of sensor abundance and protein sequence before attributing the onset of induction to an amino acid change. The Wang timing comparison, the Venturelli population measurements and the S288C induction experiment address different questions. Preserve that distinction when comparing predictive responses with metabolic memory or stochastic diversification. The other examples in the record do not establish a shared molecular pathway.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pgen.1006766"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/cue_triggered_environmental_anticipation.html#anticipation-evidence-and-mechanism-limits"
  },
  {
   "discussion_id": "cystine-arylamidase-activity-xref-gap",
-  "prompt": "Resolve an exact external ontology class for cystine arylamidase activity before adding a TraitRecord xref.",
+  "prompt": "Which ontology term describes a cell\u2019s ability to produce an enzyme that hydrolyzes cystine arylamides?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -14741,16 +17893,19 @@ window.searchData = [
   "source_id": "traitmech:000147",
   "source_file": "cystine_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0004177 covers aminopeptidase activity at molecular-function scope and no live GO class provides an exact residue-specific cystine arylamidase production phenotype at organism-level scope.",
+  "rationale": "GO:0004177 covers aminopeptidase activity broadly. MicrO distinguishes the molecular function (MICRO:0001254) from the assay (MICRO:0000674). Both specify the diamide. This phenotype describes a cell that produces active enzyme and includes other cystine arylamides. Neither term is an exact match.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/cystine_arylamidase_activity.html#cystine-arylamidase-activity-xref-gap"
  },
  {
   "discussion_id": "cystine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for cystinyl aminopeptidase/arylamidase (EC 3.4.11.3) catalysis in the exemplar taxon before constructing causal_graphs.",
+  "prompt": "Which reporter did each enzyme hydrolyze, and can the activity be assigned to a protein sequence?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -14760,11 +17915,21 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.4.11.3 reaction snippet with two multi-enzyme API ZYM diagnostic lists, leaving only one mechanistic quote.",
+  "rationale": "The June 2009 API ZYM insert and the diagnostic study both name L-cystyl-2-naphthylamide. MicrO lists that name as a related synonym for an assay using the diamide (CHEBI:90428). Neither diagnostic table distinguishes the diamide from the monoamide (CHEBI:90427). A positive result cannot establish how many bonds the enzyme cleaved or identify it as EC 3.4.11.3.\n\nStreptomyces septatus TH-2 secretes SSAP. The purified recombinant wild-type enzyme released p-nitroaniline from cystinyl-pNA. The biochemical example identifies the organism that supplied the enzyme. It gives no API ZYM result for TH-2. The strain comment for Q75V72 belongs to the nucleotide sequence citation. SignalP predicts the boundary between the signal peptide and the mature chain. The unreviewed entry (version 46, sequence 1) lacks a proteome or experimental structure link. Matching the source taxon leaves that gap open.\n\nWhat does the first cleavage release? The substrate notation in Table 1 of Arima et al. (2006) places a 4-nitroanilide on each side of cystine. If the disulfide stays intact, one hydrolysis releases one 4-nitroaniline and leaves a cystine monoamide. A second hydrolysis would release the other amine and yield free cystine. The authors did not identify the monoamide or measure free cystine in this assay. The same amount of amine could come from one cut on each of two molecules or two cuts on one molecule.\n\nTisljar and Wolf found that metal chelation suppressed cystinyl reporter hydrolysis by the purified yeast enzyme yscXVI. Activity returned with several different metal ions. The native ion remains unknown. Activity persisted in YHH26, which lacks yscII. The authors excluded yscII and did not test yscI in that comparison.\n\nCould yscXVI be Ape1? The yeast study reports a 45 kDa band under denaturing conditions and estimates 52 kDa for the active preparation by gel filtration. UniProtKB P14904 identifies Ape1 as yscI in S288C and describes a mature complex of twelve subunits. A size near that of one Ape1 subunit cannot identify the active preparation as that complex. Assigning yscXVI to a sequence still requires direct evidence.\n\nSong and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa. The abbreviation leaves the oxidation state unclear. The paper supplies no positive link between this enzyme and cystinyl reporter turnover. A sequence assignment for one purified enzyme would still require separate evidence before it could explain the diagnostic result in another organism.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 11,
   "evidence_refs": [
-   "DOI:10.14202/vetworld.2024.143-149"
+   "DOI:10.1128/AEM.01460-06",
+   "DOI:10.3389/fmicb.2023.1285950",
+   "DOI:10.1016/0014-5793(93)81566-i",
+   "DOI:10.1007/s10068-020-00813-8",
+   "DOI:10.1016/0014-5793(93)81566-i",
+   "DOI:10.1016/j.bbrc.2004.03.082",
+   "DOI:10.1128/AEM.01460-06",
+   "DOI:10.1128/AEM.01460-06",
+   "DOI:10.1128/AEM.01460-06",
+   "DOI:10.1016/0014-5793(93)81566-i",
+   "https://www.uniprot.org/uniprotkb/P14904/entry"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/cystine_arylamidase_activity.html#cystine-arylamidase-activity-causal-graph-source-gap"
@@ -14788,18 +17953,22 @@ window.searchData = [
  },
  {
   "discussion_id": "cytogamy-mechanism-and-provenance",
-  "prompt": "Resolve original cytology, strain provenance and molecular mechanisms.",
+  "prompt": "Resolve the molecular switch between exchange, self-fertilization and persistence of separate pronuclei.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "cytogamy",
   "source_id": "traitmech:000623",
   "source_file": "cytogamy.yaml",
-  "attaches_to": [],
-  "rationale": "The 1967 definitional passage is not a direct cytogamy experiment, the 1958 observation is tentative, and the 1979 evidence here is limited to its scientific abstract. Retrieve the original primary study DOI:10.1002/jmor.1050660303 (Wichterman, 1940) and the remaining experimental material before stronger cytological or natural-strain claims. That 1940 DOI is a metadata-verified research lead, not counted trait evidence. No canonical example is assigned from unresolved provenance or tentative marker explanations. Induced transmission outcomes do not identify a molecular causal pathway; graphs and protein accessions remain deferred. Retain actual snippet-resolver outcomes separately from direct source checks.",
+  "attaches_to": [
+   "causal_graphs#tetrahymena_paired_sister_nuclear_fusion"
+  ],
+  "rationale": "Rad5 and germline Iswi contribute to forming gametic nuclei in ordinary conjugation. The induced cytogamy reports do not identify a protein that redirects the sisters toward each other. Seek direct tests of that transition, strain provenance and the original Wichterman (1940) cytology, DOI:10.1002/jmor.1050660303. The 1958 account remains tentative. Hamilton et al. (1988), DOI:10.1093/genetics/118.4.627, show that even progeny homozygosity does not by itself establish this route.\n\nExchange and fusion can fail independently. In the positioning study by Akematsu et al. (2025), the partners did not exchange pronuclei. After separation each cell had two micronuclei and retained its old macronucleus. In the earlier study by Hamilton et al., the partners exchanged pronuclei but those nuclei divided separately. Half the progeny had a macronucleus and a micronucleus of different genetic origins. Evidence of cytogamy needs to distinguish both alternatives from fusion of sisters in their original cell.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1093/genetics/118.4.627"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/cytogamy.html#cytogamy-mechanism-and-provenance"
  },
@@ -14822,15 +17991,17 @@ window.searchData = [
  },
  {
   "discussion_id": "diatom-frustule-production-exemplars-and-mechanisms",
-  "prompt": "Resolve assay-strain provenance and production-specific causal evidence.",
+  "prompt": "Resolve Sin1 molecular partners and the distinct deposition, shaping and release steps.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "diatom frustule production",
   "source_id": "traitmech:000691",
   "source_file": "diatom_frustule_production.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical examples are assigned before reconciling study strains, collection provenance and current taxonomy. The two studies support wall-element formation but do not establish a conserved protein mechanism. The contact-site transport model and actin-associated expansion in Aram et al. remain proposals; unobserved vesicle fusion is not proof of its absence. Separate silica deposition, shaping, exocytosis and wall assembly when evaluating perturbation evidence. Functional evidence and taxon-paired accessions are required for protein edges; sequence features alone are insufficient. Mechanism is deferred, not claimed absent, and no universal intracellular route is imposed on all diatom silica structures.",
+  "attaches_to": [
+   "causal_graphs#frustule_sin1_silica_deposition"
+  ],
+  "rationale": "The graph now represents a source-backed, nonessential Sin1 contribution in CCMP1335, with a separately checked unreviewed reference protein and a qualified wild-type taxon example. Native polyamine binding, causal mediation through z-axis expansion, Sin2 compensation, precise proteolysis and cross-link chemistry remain unestablished. No rescue was found within the inspected 2019 main article, ten-page supplement and nine-page peer-review file; the four-site off-target check applies only to knockout-1. Morphology counts and height profiles are nested and reported as unreplicated. The 2017 construct-length and figure-locator discrepancies remain explicit. Aram contact-site transport and actin-force models are hypotheses, and Bedoshvili abstract observations do not establish a universal release route. Exact family/process grounding remains bounded rather than forced to obsolete or overly broad terms.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -14849,14 +18020,17 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "Biomineralization traitmech:000690 is strictly broader. This is production, not a material band, inherited band possession, silica uptake, or auxosporulation alone. Incunabular scales, epizonium, initial valve/girdle frustules and setae are not automatically this endpoint. Scaly bands in mediophytes do not justify universal parenting to siliceous scale production. Existing frustule/seta boundary notes are not unresolved exact perizonium groundings. No requirement for both transverse and longitudinal bands, a single geometry, one-at-a-time secretion, deposition during expansion, or sexual origin is imposed. No organism-level disjointness or fitness effect is asserted. Exact synonyms, properizonium terminology and external phenotype equivalences remain unasserted pending authority review; structure terms are not automatically phenotype xrefs.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pone.0272778",
+   "DOI:10.1371/journal.pone.0272778"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/diatom_perizonium_production.html#diatom-perizonium-production-scope-and-mappings"
  },
  {
   "discussion_id": "diatom-perizonium-production-exemplars-and-mechanisms",
-  "prompt": "Resolve canonical study material and formation-specific causal evidence.",
+  "prompt": "What positions the bands, and why do their ends meet in some parts of the wall but leave gaps elsewhere?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -14864,10 +18038,16 @@ window.searchData = [
   "source_id": "traitmech:000693",
   "source_file": "diatom_perizonium_production.yaml",
   "attaches_to": [],
-  "rationale": "No canonical examples are assigned: source clone origins were read, but current taxonomy and figure-to-mating-pair attribution need reconciliation, including atypical or aged cultures. Keep mineral deposition, band patterning and shape control separate. Static microscopy, PDMPO/EDS observations and sequence features alone do not establish a conserved causal protein mechanism or necessity for shape control. Protein edges require functional evidence and taxon-paired accessions. Mechanism is deferred, not claimed absent.",
+  "rationale": "In Plagiogramma tsawwassen the ends of successive open bands meet along the ventral side. Their contacts form the seam visible in Figure 5B. The image cannot tell us how the cell positions the ends or whether they adhere. The timing model in the 2017 paper draws on an early stage of P. staurophorum. It cannot establish the interval between deposits in P. tsawwassen.\n\nThe distinction between alignment and contact matters in the 2022 study of clone HK328. The transverse bands usually leave a gap along the ventral surface, but the authors report contact nearer the ends of the cell. Mather and colleagues describe a longitudinal perizonium in Tabularia fasciculata even in the absence of transverse bands. A ventral seam is therefore one arrangement within the trait.\n\nFigures 4 and 5 identify the species of each illustrated Plagiogramma auxospore. The captions leave the parental clones unspecified. The authors name pairs in Figures 14D and 16E, where they show valves of the progeny. Those pair assignments cannot be transferred to the earlier band images. Table 2 distinguishes the original isolates, the same clones after years in culture and their progeny.\n\nThe silica label helps locate a band relative to the first valve. What initiates silica deposition and whether the bands constrain the shape of the growing cell remain separate questions.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 5,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pone.0272778",
+   "DOI:10.1371/journal.pone.0272778",
+   "DOI:10.1371/journal.pone.0181413",
+   "DOI:10.1371/journal.pone.0181413",
+   "DOI:10.1371/journal.pone.0272778"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/diatom_perizonium_production.html#diatom-perizonium-production-exemplars-and-mechanisms"
  },
@@ -14890,7 +18070,7 @@ window.searchData = [
  },
  {
   "discussion_id": "diatom-seta-production-exemplars-and-mechanisms",
-  "prompt": "Resolve study-strain provenance and formation-specific causal evidence.",
+  "prompt": "How does the growing tip acquire silicon and maintain the shape of a seta?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -14898,7 +18078,7 @@ window.searchData = [
   "source_id": "traitmech:000692",
   "source_file": "diatom_seta_production.yaml",
   "attaches_to": [],
-  "rationale": "No canonical examples are assigned before checking collection provenance and current taxonomy. The two studies support seta formation, but structural localization alone does not establish a conserved protein mechanism. Microtubule pushing, a guiding organic scaffold and a diffusion-based silicon route remain hypotheses in Mayzel et al.; unobserved vesicle transport is not proof of its absence. Separate mineral deposition, shape control and organic-sheath assembly when evaluating functional perturbations. Protein edges require direct causal evidence and taxon-paired accessions; sequence features alone are insufficient. Mechanism is deferred, not claimed absent.",
+  "rationale": "The culture name in Mayzel et al. matches Chaetoceros tenuissimus (NCBITaxon:426638). A strain accession remains unresolved. Labeling identifies where the growing wall gains silica. The origin of the extension force, the supply route for silicon and the control of the helical pattern remain open. The authors propose microtubule growth and an organic scaffold. Pickett-Heaps proposes a role for actin in C. decipiens. Neither model identifies a causal protein in C. tenuissimus. A protein assignment needs direct functional evidence and a taxon-matched accession.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -14924,15 +18104,17 @@ window.searchData = [
  },
  {
   "discussion_id": "diauxie-provenance-and-mechanism",
-  "prompt": "Ground conditional examples and taxon-specific mechanisms before adding canonical taxa or a graph.",
+  "prompt": "Resolve other nutrient-specific mechanisms and natural strain provenance.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "diauxic growth",
   "source_id": "traitmech:000704",
   "source_file": "diauxic_growth.yaml",
-  "attaches_to": [],
-  "rationale": "The studies include laboratory strains and engineered reporter derivatives. No natural canonical example is asserted without primary strain provenance and authority-resolved taxon identity. No shared universal molecular mechanism or taxon-paired protein branch is established here. Gene presence, lac-locus annotation, RpoS expression or predicted flux alone cannot establish observed diauxic growth. It is conditional on culture and nutrients, not a fixed species identity or sequence-feature trait. Qualified MED and Crossref metadata for all five sources exposed no linked correction or retraction at the 2026-10-11 check; available primary pages were also inspected. This bounded check does not guarantee absence of notices; Wang's preprint link is not a correction. Canonical examples, causal graphs and external equivalences remain unasserted rather than being inferred from these observations.",
+  "attaches_to": [
+   "causal_graphs#diauxic_growth_lac_pts"
+  ],
+  "rationale": "A representative lac/PTS graph and qualified W3110 laboratory phenotype example are now supported. The composite distinguishes direct mixed-species transport inhibition, genetic contributions, indirectly estimated inducer feedback and population growth. No common universal molecular mechanism is established for bacterial, yeast, acetate-first or nitrogen-source diauxie. Gene presence, reporter expression and model fluxes alone do not establish the phenotype. Protein accessions illustrate reviewed K12 references and are not proofs of exact historical clone identity. Natural isolate provenance, a complete molecular account of the transition and other nutrient branches remain open. The 2026-10-11 correction/retraction check is historical; no comprehensive notice audit was repeated. The definition, phenotype parent and PROPOSED mapping status remain unchanged.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -14958,18 +18140,27 @@ window.searchData = [
  },
  {
   "discussion_id": "bet-hedging-evidence-and-mechanism-limits",
-  "prompt": "Assess adaptive origin, natural exemplars and molecular mechanisms separately from the operational phenotype.",
+  "prompt": "What causes cells in a clonal lineage to change state before the environment changes?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "diversifying bet hedging",
   "source_id": "traitmech:000708",
   "source_file": "diversifying_bet_hedging.yaml",
-  "attaches_to": [],
-  "rationale": "This first-pass class does not assert that every cited system was selected for diversification or has a measured long-term fitness advantage. Levy et al. Box 1 distinguishes those stronger claims from its operational usage; testing arithmetic and geometric mean fitness requires an explicit environmental distribution and comparison strategy. No fixed switching rate, binary state space or universal protein mechanism is asserted. Canonical taxa await strain-provenance and taxonomy checks; causal_graphs, xrefs and synonyms are omitted. MED, Crossref and visible publisher links checked on 2026-10-12 exposed no correction or retraction for the three retained papers; commentary, review and preprint links are not independent experiments. This bounded check does not exclude every possible notice. Pinned/current METPO RDF and ignored/hidden novelty searches found no exact active or deprecated term; earlier research mentions remain leads, not primary records. The pinned ontology is unchanged.",
+  "attaches_to": [
+   "causal_graphs#diversifying_bet_hedging_yeast_heat_survival"
+  ],
+  "rationale": "How common a state is depends both on how cells enter and leave it and on how rapidly cells in that state grow. In budding yeast, pedigrees support transitions in both directions before glucose withdrawal. The later response helps infer the earlier state. In a separate study, Msn2 and Msn4 each affected the distribution of growth rates. Neither comparison counted changes of state within families. Tsl1 contributed to survival after heat stress. Whether any of the three proteins controls a transition remains open.\n\nIn Haematococcus pluvialis, each starting population appeared to contain only one green form under the microscope. If the populations were pure and closed and the scoring was accurate, differential growth alone could not produce a missing form. Once both forms were present, differences in growth could alter their proportions. Fresh medium could itself have prompted a change. Which cells changed, when they did so and whether non-mobile cells reproduced directly remain open.\n\nThe origin of diversification by selection and its long-term advantage require separate evidence about environmental frequencies and competing strategies. No fixed switching rate, binary state space or universal protein mechanism is assumed. MED, Crossref and visible publisher links checked on 2026-10-12 exposed no correction or retraction for the three retained papers; commentary, review and preprint links are not independent experiments. This bounded check does not exclude every possible notice. Pinned/current METPO RDF and ignored/hidden novelty searches found no exact active or deprecated term; earlier research mentions remain leads, not primary records. The pinned ontology is unchanged.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 6,
+  "evidence_refs": [
+   "DOI:10.1016/j.cub.2020.08.092",
+   "DOI:10.1371/journal.pbio.1001325",
+   "DOI:10.1371/journal.pgen.1007744",
+   "DOI:10.1038/s41467-024-46297-6",
+   "DOI:10.3390/pr14081230",
+   "DOI:10.3389/fcell.2021.607628"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/diversifying_bet_hedging.html#bet-hedging-evidence-and-mechanism-limits"
  },
@@ -14994,19 +18185,19 @@ window.searchData = [
   "discussion_id": "dnase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for secreted extracellular deoxyribonuclease (e.g. Nuc, EndA) phosphodiester cleavage and oligonucleotide products before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "DNase activity",
   "source_id": "traitmech:000138",
   "source_file": "dnase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#dnase_nuca_hydrolysis"
   ],
-  "rationale": "The current record carries two general DNase agar-screening snippets (DOI:10.3389/fmicb.2019.00969, DOI:10.22207/JPAM.14.1.44) without specific nuclease enzyme or catalytic product quotes.",
+  "rationale": "The historical source gap is addressed for a representative Serratia route with primary biochemical, product-text and versioned protein evidence. This does not establish every microbial nuclease mechanism or a strain-matched protein for the Bacillus example.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.3389/fmicb.2019.00969"
+   "DOI:10.1016/S0021-9258(18)63649-X"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/dnase_activity.html#dnase-activity-causal-graph-source-gap"
@@ -15030,15 +18221,17 @@ window.searchData = [
  },
  {
   "discussion_id": "durotaxis-strain-and-mechanism-grounding",
-  "prompt": "Resolve experimental strains and microbial protein evidence before graphing.",
+  "prompt": "Does the myosin II heavy chain affect directional bias independently of crawling speed?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "durotaxis",
   "source_id": "traitmech:000596",
   "source_file": "durotaxis.yaml",
-  "attaches_to": [],
-  "rationale": "Kang's methods cite Li et al. (DOI:10.3389/fcell.2022.835185), whose cell-culture methods describe Ax2-derived cells and expression constructs. That citation does not uniquely identify the cells used for Kang's Figure 4 or establish natural-strain provenance. Resolve that identity and inspect the Physarum full methods before adding NCBI-grounded canonical examples. Dictyostelium inhibitor/activator responses support a contractility-related interpretation, not a resolved protein-level sensing pathway. Do not transfer mammalian NMIIA polarization or knockdown effects to an unverified microbial accession, or treat the active gel model as a biological perturbation. Mechanistic graphs are deferred pending taxon-paired proteins and bounded causal evidence; NONMECHANISTIC is not a workaround.",
+  "attaches_to": [
+   "causal_graphs#amoeboid_migration_stiffness_bias"
+  ],
+  "rationale": "The deletion evidence concerns confined chemotaxis in D. discoideum. The stiffness study identifies its cells to genus. A culture-method citation alone does not establish which strain or construct was imaged in Figure 4. The inhibitor affects both speed and directional bias and has other targets. Direct genetic evidence for gradient sensing in identified cells is still needed. Keep the mammalian NMIIA localization data separate. For Physarum, inspect the full methods to distinguish node migration from local growth before adding an example.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15071,13 +18264,55 @@ window.searchData = [
   "source_name": "endocytosis",
   "source_id": "traitmech:000636",
   "source_file": "endocytosis.yaml",
-  "attaches_to": [],
-  "rationale": "The two independent studies both concern laboratory Saccharomyces cerevisiae, not independent taxon replication. BHY10.5's reporter background is not a natural isolate; the 1994 full methods and strain provenance remain unread. Canonical examples are left unset rather than generalize these assays to every strain or claim a wild-type provenance. Membrane-tracer transport, receptor uptake and fluid uptake need not report identical routes. The 1995 authors discuss nonvesicular alternatives and qualify endosome identity. No complete molecular mechanism, protein accessions or causal graph are inferred from tracer behavior or abstracts. Obtain taxon-paired functional and strain-provenance evidence before adding those fields.",
+  "attaches_to": [
+   "causal_graphs#endocytosis_sla2_pip2_uptake"
+  ],
+  "rationale": "A representative yeast Sla2 branch now combines native domain-binding experiments, cellular internalization assays, membrane-bending qualifications, family identity and a reviewed protein reference. The canonical species example is a qualified laboratory ANTH reporter, not a universal strain claim. Table S1 distinguishes DDY3444 from bar1-marked DDY3471 without assigning every stock to a figure; duplicate, incomplete and double-escaped genotype text remains unresolved. S288c reference P33338 is not an authenticated assay construct. Earlier 1995/1994 evidence and its historical inspection/access notes remain unchanged. Other membrane uptake routes, exact stock sequences and independent scientific sign-off remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/endocytosis.html#endocytosis-exemplar-and-mechanism"
+ },
+ {
+  "discussion_id": "endocytosis-binding-coupling-and-uptake-limits",
+  "prompt": "Separate lipid binding, mechanical coupling and completed uptake.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "endocytosis",
+  "source_id": "traitmech:000636",
+  "source_file": "endocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#endocytosis_sla2_pip2_uptake"
+  ],
+  "rationale": "Soluble-lipid binding by an isolated Sla2 ANTH domain contributes within a cellular endocytic route but is insufficient alone for vesicle formation. Endocytic machinery, partner proteins, actin coupling and lipid turnover remain required context. The 2007 ANTH fragment partly rescues uptake, whereas 2018 coupling mutants retain flat membranes at selected sites under different conditions; these constructs and assays are not equivalent. Growth rescue, fluorescent patches, open invaginations, scission proxies, acid-resistant ligand and vacuolar dye delivery report different events. The 2018 biochemical study models cooperativity and oligomer geometry under in-vitro conditions. Fungal and metazoan family members, exact constructs and alternative microbial routes must not be collapsed into a universal mechanism. Raw data, exact assay-stock mapping and full access to the earlier 2012 coupling paper remain open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/endocytosis.html#endocytosis-binding-coupling-and-uptake-limits"
+ },
+ {
+  "discussion_id": "endocytosis-cup-contributions",
+  "prompt": "How much of the effect of RasG on fluid uptake depends on ForG?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "endocytosis",
+  "source_id": "traitmech:000636",
+  "source_file": "endocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#endocytosis_amoeba_cups"
+  ],
+  "rationale": "Junemann et al. detected an association with the N-terminal region of ForG. Several Ras proteins gave a signal. The active Ras probe also recognizes more than one protein. A signal at a cup cannot identify the effector responsible for fluid uptake. The particle comparison in Figure 6H concerns RasB. Veltman et al. found lower fluid uptake in two lines lacking RasG and discuss disagreement with earlier work. The experiments leave the order of the two contributions open.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.1611024113"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/endocytosis.html#endocytosis-cup-contributions"
  },
  {
   "discussion_id": "energy-taxis-stimulus-and-mapping-boundaries",
@@ -15106,12 +18341,31 @@ window.searchData = [
   "source_id": "traitmech:000590",
   "source_file": "energy_taxis.yaml",
   "attaches_to": [],
-  "rationale": "Electron-transport perturbations support energy-dependent locomotor control without identifying one universal receptor or deciding redox-state versus ion-motive-force sensing. Inspect full mutant, complementation and domain-function evidence and resolve taxon-paired protein accessions before adding causal edges. Do not substitute a protein/domain sequence feature for this organismal phenotype or use a NONMECHANISTIC graph to bypass molecular grounding.",
+  "rationale": "The added graph now represents inspected mutant, complementation, binding and optogenetic evidence, with native Tlp1 Q64I05 resolved through the original sequence deposit and current reference proteome. The primary molecular input linking electron transport to Tlp1 remains unspecified; redox-state versus ion-motive-force sensing and other microbial branches need separate evidence. Partial domains remain distinct from whole-receptor identity.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/energy_taxis.html#energy-taxis-signal-and-protein-grounding"
+ },
+ {
+  "discussion_id": "energy-taxis-primary-input-and-mediation",
+  "prompt": "Resolve the primary Tlp1 input and quantitative coupling of energy sensing to migration.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "energy taxis",
+  "source_id": "traitmech:000590",
+  "source_file": "energy_taxis.yaml",
+  "attaches_to": [
+   "causal_graphs#energy_taxis_sp7_transport_tlp1_modulation"
+  ],
+  "rationale": "The represented experiments support electron-transport-dependent locomotor control and Tlp1 modulation by c-di-GMP, without identifying the molecular link between electron transport and the primary periplasmic input of Tlp1. Mutant baseline behavior, other receptors and global second-messenger effects remain relevant. Carbon-history effects do not by themselves prove exclusive c-di-GMP mediation. Exact experimental stocks, unavailable supplementary controls and calibrated spatial energy/oxygen measurements require separate evidence; no complete Che phosphorelay or universal c-di-GMP motility law is asserted.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/energy_taxis.html#energy-taxis-primary-input-and-mediation"
  },
  {
   "discussion_id": "transcriptional-memory-endpoint-and-hierarchy",
@@ -15132,15 +18386,17 @@ window.searchData = [
  },
  {
   "discussion_id": "transcriptional-memory-evidence-limits",
-  "prompt": "Resolve strain provenance and assay-specific mechanisms before extending this draft.",
+  "prompt": "Resolve additional assay mechanisms and precise inheritance chemistry.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "enhanced transcriptional reactivation memory",
   "source_id": "traitmech:000713",
   "source_file": "enhanced_transcriptional_reactivation_memory.yaml",
-  "attaches_to": [],
-  "rationale": "Sump and Guan report different laboratory assays, not independent replication of the same experiment. Laboratory and engineered yeast backgrounds are qualified evidence, not natural canonical taxa. Sump's retrieved v2 strain table has a CHO1 DBY1428 figure locator and an HTA1-mCherry versus Methods Pho88 description discrepancy; no strain-wide extrapolation follows. Selected publisher and XML text agrees after normalization, not complete byte-level version equivalence. Publisher figure images were inspected at limited resolution, without numerical reanalysis. Bounded publisher, qualified MED and Crossref checks on 2026-10-12 exposed no linked correction or retraction; this does not prove notice absence. No causal graph, exact synonym, external equivalence or species-wide phenotype is asserted. Source access challenges and caption discrepancies are retained in the source-verification sidecar.",
+  "attaches_to": [
+   "causal_graphs#transcriptional_memory_ino1_chromatin_poising"
+  ],
+  "rationale": "One conditional INO1 chromatin/poising graph and qualified engineered ADY40 example are supported. Establishment, maintenance, polymerase occupancy and later transcript response remain distinct. Mark persistence after Sfl1 loss does not preserve every memory feature. Direct reader-writer copying, exact kinase substrate, Nup100-COMPASS binding and Guan stress-response mechanisms remain unresolved. The native v2 strain table was fully read and rendered: Figure5 clone mapping, duplicated JMY049 rows, DBY1428 reporter/figure conflicts and several panel locators remain inconsistent. Do not reconstruct missing genotype details or infer a precise ADY40 lineage. Native PDF authorship/date differs from some discovery metadata without a verified explanation. Bounded current DOI-keyed searches did not establish a linked notice but are not exhaustive surveillance; older XML/publisher comparisons and supplement inspections remain historical. Definition, conservative phenotype parent and PROPOSED status remain unchanged.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15190,13 +18446,53 @@ window.searchData = [
   "source_name": "ER-phagy",
   "source_id": "traitmech:000642",
   "source_file": "er_phagy.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples remain unset because natural strain provenance has not been independently verified for the laboratory reporter and perturbation strains. Do not infer natural or engineered origin from a mutant label. The yeast doing the degradation carries this phenotype; a bacterium eliciting an animal-host response does not. Resolve native taxon-paired protein accessions and direct functional evidence before adding a causal graph. Neither Atg39/Atg40 nor Nem1-Spo7/ESCRT dependence is an unconditional definition of ER-phagy across all routes and microbial taxa. Keep reduced rates, residual turnover and complete absence distinct, and do not equate impaired vacuolar function with selective loss of this phenotype.",
+  "attaches_to": [
+   "causal_graphs#er_phagy_atg40_membrane_remodeling"
+  ],
+  "rationale": "A representative Atg40-dependent yeast macro-ER-phagy branch and a qualified laboratory reporter example are now supported by primary whole-text, original figure, strain-table and protein-reference inspection. Natural-isolate prevalence and exact physical-stock identity remain unresolved. Atg8/receptor assembly, membrane deformation, cargo capture, vacuolar reporter processing and complete degradation remain distinct. Atg40 dependence is not an unconditional definition across micro/macro routes or taxa. Three legacy evidence entries are preserved without fresh source reacquisition.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/er_phagy.html#er-phagy-exemplars-and-route-mechanisms"
+ },
+ {
+  "discussion_id": "er-phagy-atg40-remodeling-boundaries",
+  "prompt": "Resolve direct scission, cargo coupling and construct-dependent rescue.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ER-phagy",
+  "source_id": "traitmech:000642",
+  "source_file": "er_phagy.yaml",
+  "attaches_to": [
+   "causal_graphs#er_phagy_atg40_membrane_remodeling"
+  ],
+  "rationale": "Direct Atg40 scission remains unresolved. The 2020 reticulon-40C rescue and 2026 Rtn1-Atg40Ct failure to rescue independent cargo processing require construct/background/condition reconciliation. Neutral-lipid depletion and lst1 deletion demonstrate receptor-cargo uncoupling; lipid-ratio effects on bendability remain a proposed explanation. Preserve original caption, construct-order, table-filename, medium and statistical-reporting differences. Original source-data archives, raw images, full lipid-matrix reanalysis, stock sequences and 2020 analysis scripts remain outside the inspection. No independent scientific sign-off or exhaustive literature/notice clearance is claimed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/er_phagy.html#er-phagy-atg40-remodeling-boundaries"
+ },
+ {
+  "discussion_id": "er-phagy-hva22-membrane",
+  "prompt": "Which membrane does Hva22 remodel during cortical ER turnover?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ER-phagy",
+  "source_id": "traitmech:000642",
+  "source_file": "er_phagy.yaml",
+  "attaches_to": [
+   "causal_graphs#er_phagy_epr1_hva22"
+  ],
+  "rationale": "The Rtn1 comparison supports a defect in cargo enclosure. It does not distinguish remodeling of ER cargo from remodeling of the surrounding membrane. The extent of the bulk defect also differs among studies. The names Hva22, Yep1 and Rop1 refer to the same locus. These differences cannot be resolved by treating them as separate proteins.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/er_phagy.html#er-phagy-hva22-membrane"
  },
  {
   "discussion_id": "eukaryotic-flagellar-autotomy-scope",
@@ -15234,15 +18530,17 @@ window.searchData = [
  },
  {
   "discussion_id": "eukaryotic-flagellar-autotomy-mechanism",
-  "prompt": "Keep the shedding phenotype separate from universal katanin or sequence-based mechanism claims.",
+  "prompt": "Resolve molecular ordering, the native severing catalyst and stimulus-specific protein roles.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "eukaryotic flagellar autotomy",
   "source_id": "traitmech:000731",
   "source_file": "eukaryotic_flagellar_autotomy.yaml",
-  "attaches_to": [],
-  "rationale": "A protein-resolved graph requires taxon-paired authority-checked accessions and edge-specific experiments. Domain, motif, gene or mutant names alone do not establish the organismal phenotype. The p60 study constrains a proposed universal severing mechanism; it does not establish dispensability of every katanin function. No universal FA1, FA2, TRP15, IFT or calcium requirement is asserted. Mechanisms are deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#eukauto_chlamydomonas_genetic_contributions"
+  ],
+  "rationale": "The genetic comparisons implicate Fa2, TRP15 and FAP16. Their order of action remains unknown. The K46R mutation may impair kinase activity, TRP15 may carry calcium and FAP16 may serve a docking function. None of these molecular steps was measured directly. Rescue with multigene fragments leaves the sufficiency of the individual genes unresolved. Cells still shed flagella in the tested p60 mutants and after transcript knockdown. Residual protein function remains possible. Identifying the severing enzyme, kinase substrate and calcium sensor will require separate evidence for each step, taxon and stimulus.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -15253,7 +18551,7 @@ window.searchData = [
  },
  {
   "discussion_id": "eukaryotic-flagellar-autotomy-provenance",
-  "prompt": "Resolve strain provenance and preserve source-access limits before adding canonical taxa.",
+  "prompt": "Resolve historical experimental-stock sequences and retain source-access and annotation limits.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -15261,7 +18559,7 @@ window.searchData = [
   "source_id": "traitmech:000731",
   "source_file": "eukaryotic_flagellar_autotomy.yaml",
   "attaches_to": [],
-  "rationale": "Study organism and strain names remain qualified observations, not canonical taxon assertions. Distinct papers from the Quarmby group are not independent-laboratory replication. MED/Crossref fields and available PubMed/publisher records were checked for notices; this is not comprehensive correction/retraction clearance. Publisher DOI requests failed in the follow-up, some PMC requests returned challenge pages, and the 2003 PubMed page yielded no usable text. Those failures do not negate earlier directly retrieved primary materials, but are not successful source checks. The 2016 supplementary index digest mismatch remains recorded; nine substantive assets matched supplied digests. No paid research, human sign-off or raw-data reanalysis is implied.",
+  "rationale": "The phenotype example comes from 137c/CC-125. The Fa2 reference comes from CC-503/cw92 mt+ (GCA_000002595.3). Neither identifies the sequences of S1D2/CC-2290, B214/G1 or all mutant stocks. The review covered the article text, selected original figures, the complete Hilton PDF and all three supplementary tables. The new full archive listing and selected PDF digests were checked separately from the earlier index discrepancy. Allele numbering, gene models, splice sites, predicted lengths, primer positions and variant calls still need reconciliation. Some Fa2 and Dymek panels and the Dymek supplements remain outside this review. Metadata and access challenges were excluded. The papers overlap in authorship. Independent replication, raw-data reanalysis, exhaustive notice checks and human review remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15331,7 +18629,7 @@ window.searchData = [
   "source_id": "traitmech:000734",
   "source_file": "eukaryotic_flagellar_axoneme_internalization.yaml",
   "attaches_to": [],
-  "rationale": "The named laboratory strains remain qualified life-stage observations, not authority-verified canonical taxa or proof of natural provenance. Two distinct supporting publications are not a claim of independent-lab replication. The 2025 follow-up shares authors with earlier work and is scope context, not a third definition citation. Qualified MED/Crossref identities and available notice fields were checked, not comprehensive correction/retraction clearance. The linked 2017 Comment/Editorial, DOI:10.1080/15384101.2017.1360655, PMID:28820330, PMC5628642, has no returned abstract and its content remains unread; it is not counted evidence. Publisher/PMC access failures remain failures. The 2020 supplement endpoint returned an API error with HTTP 200, not a ZIP; no actual supplement contents are inferred. No raw-data reanalysis, paid research or human scientific sign-off is implied.",
+  "rationale": "The DAOM BR117 designation now matches the strain taxon and reference proteome. This check does not establish natural provenance or authenticate the other named strains. Two distinct supporting publications are not a claim of independent-lab replication. The 2025 follow-up shares authors with earlier work and is scope context, not a third definition citation. Qualified MED/Crossref identities and available notice fields were checked, not comprehensive correction/retraction clearance. The linked 2017 Comment/Editorial, DOI:10.1080/15384101.2017.1360655, PMID:28820330, PMC5628642, has no returned abstract and its content remains unread; it is not counted evidence. Publisher/PMC access failures remain failures. The 2020 supplement endpoint returned an API error with HTTP 200, not a ZIP; no actual supplement contents are inferred. No raw-data reanalysis, paid research or human scientific sign-off is implied.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15348,7 +18646,7 @@ window.searchData = [
   "source_id": "traitmech:000733",
   "source_file": "eukaryotic_flagellar_resorption.yaml",
   "attaches_to": [],
-  "rationale": "This physiological phenotype concerns shortening of a previously assembled eukaryotic axoneme. Static short flagella, failed assembly, nonmotility, bending or coiling, passive breakage, or shedding a largely intact organelle alone do not establish it. Neither complete structural disappearance nor complete protein recycling is required. Basal severing and residual transition zones can accompany resorption; the class does not require an intact base or the absence of severing. Eukaryotic flagellar autotomy traitmech:000731 and bacterial polar flagellar ejection traitmech:000732 have different endpoints. Bacterial periplasmic resorption involves a different apparatus. No organism-level disjointness is asserted. Phenotype METPO:1000059 is the definition-based parent; locomotion is not required. Palmelloid formation traitmech:000654 does not require flagellar loss.",
+  "rationale": "This physiological phenotype concerns shortening of a previously assembled eukaryotic axoneme. Static short flagella, failed assembly, nonmotility, bending or coiling, passive breakage, or shedding a largely intact organelle alone do not establish it. Neither complete structural disappearance nor complete protein recycling is required. Basal severing and residual transition zones can accompany resorption. The class does not require an intact base or the absence of severing. Eukaryotic flagellar autotomy traitmech:000731 and bacterial polar flagellar ejection traitmech:000732 have different endpoints. Bacterial periplasmic resorption involves a different apparatus. No organism-level disjointness is asserted. Phenotype METPO:1000059 is the definition-based parent. Locomotion is not required. Palmelloid formation traitmech:000654 does not require flagellar loss.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -15376,15 +18674,17 @@ window.searchData = [
  },
  {
   "discussion_id": "eukaryotic-flagellar-resorption-mechanism",
-  "prompt": "Keep the phenotype separate from universal disassembly or sequence-based mechanisms.",
+  "prompt": "Resolve native FLS2 targets and the molecular connection from transport to axonemal shortening.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "eukaryotic flagellar resorption",
   "source_id": "traitmech:000733",
   "source_file": "eukaryotic_flagellar_resorption.yaml",
-  "attaches_to": [],
-  "rationale": "The studies discuss different models of axonemal disassembly. Do not require a universal tip-to-base direction, basal severing site, tubulin modification, IFT defect, calcium threshold, stimulus or cell-cycle transition. Induced and mutant observations support the phenotype without becoming natural canonical exemplars. A protein-resolved graph requires taxon-paired authority-checked accessions and edge-specific experiments. A gene, domain, motif or sequence profile alone does not establish organelle resorption. Mechanisms are deferred, not claimed absent. No exact synonyms or mappings are asserted.",
+  "attaches_to": [
+   "causal_graphs#eukresorp_fls2_transport_activity"
+  ],
+  "rationale": "The C-terminal deletion may impair functions beyond transport, and the IFT70 deletions also disrupt interactions within the transport complex. The timing of CrKinesin13 phosphorylation and the selected CALK and IFT blots leave the native FLS2 substrate unresolved. FLS1 knockdown in fls2 produced a stronger defect, but the experiment did not establish a double knockout. The 2009 kinesin study provides context on RNA interference, initial length and transport. The review covered its main HTML text. Access challenges prevented checks of the original figures and supplementary methods. Stimulus, direction of disassembly, basal structures and recycling may differ in other contexts.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15393,7 +18693,7 @@ window.searchData = [
  },
  {
   "discussion_id": "eukaryotic-flagellar-resorption-provenance",
-  "prompt": "Resolve strain provenance and preserve source-access limits before adding canonical taxa.",
+  "prompt": "Retain experimental-stock, source-representation and numerical-data limits.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -15401,7 +18701,7 @@ window.searchData = [
   "source_id": "traitmech:000733",
   "source_file": "eukaryotic_flagellar_resorption.yaml",
   "attaches_to": [],
-  "rationale": "Source-designated strain names remain qualified observations; laboratory wild type is not proof of natural provenance, and a mutant label alone does not establish genetic engineering. Two distinct supporting publications are not a claim of independent-laboratory replication. The 2010 context paper shares authors with the 2003 study and is not a third definition citation. MED/Crossref identities and available publisher/PubMed notice fields were checked; this is not comprehensive correction/retraction clearance. Some publisher, PMC and PubMed attempts failed or returned challenge pages. Public PMC cloud assets and the directly retrieved 2003 PDF/XML retain their own successful provenance; failed requests are not relabeled as successful source checks. No raw-data reanalysis, paid research or human scientific sign-off is implied.",
+  "rationale": "The experimental strain was 21gr mt+ (CC-1690). The CC-503/cw92 reference assembly GCA_000002595.3 cannot authenticate that stock. The review covered all 19 pages, seven figures and 575 populated cells across five sheets of the Zhao supplement. The stored workbook values were read without rendering or recalculation. They report summary means, SD and division percentages. Individual measurements, replicate identifiers and raw blots remain unavailable from these summaries. Figure 1 counts cilia while the Methods count cells. The independent culture count, Figure 6 panel labels, overlapping construct boundaries, Figure 7 comparator labels, an untimed zero pair and offset time columns remain unresolved. Earlier visual checks of the definition sources were retained. The source manifest records the checks on each file. Independent review and exhaustive checks for subsequent notices remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15427,18 +18727,23 @@ window.searchData = [
  },
  {
   "discussion_id": "exocytosis-exemplar-and-mechanism",
-  "prompt": "Resolve natural strain provenance and route-specific mechanisms.",
+  "prompt": "Extend route coverage and resolve remaining experimental and natural-strain scope.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "exocytosis",
   "source_id": "traitmech:000637",
   "source_file": "exocytosis.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples remain unset: the historical Tetrahymena strain needs modern taxonomy and provenance review, the yeast experiment uses conditional sec mutants, and the origin of the Paramecium tnd1 mutant has not been independently checked. Do not infer natural or engineered provenance from a mutant label. The fusion-only mutant is boundary evidence, not a positive secretion exemplar. These studies support phenotype scope across experimental systems, not one conserved protein mechanism. Obtain taxon-paired functional evidence and verified accessions before adding protein examples or a causal graph.",
+  "attaches_to": [
+   "causal_graphs#exocy_yeast_snare_secretion",
+   "causal_graphs#exocy_ciliate_matrix_expansion"
+  ],
+  "rationale": "In Paramecium caudatum, opening a pore and releasing cargo are separable events. The new ciliate graph covers the rapid expansion of trichocyst contents. What controls expansion and how does the slower extrusion reported by Knoll et al. occur? The observations leave both questions open. The ciliate example concerns a wild type laboratory stock. The yeast and ciliate studies address different mechanisms.\n\nA source-qualified yeast Sec3/Sso2 mechanism and a laboratory secretion reference now support one causal branch. Full 2017 main and supplemental sources, the 2022 follow-up and a current Sso2 sequence reference were assessed. Natural strain provenance for the historical ciliates remains unresolved; the fusion-only tnd1 mutant is still boundary evidence. The yeast data do not establish regulated release in ciliates. The graph preserves cross-assay inference, construct/protocol and statistical inconsistencies, partial structural models and distinct experimental backgrounds. The 2022 NPY recruitment model and exclusive Sec3 mediation remain unproven, and no M7 liposome-fusion assay was performed. Sec3 lacks an accepted exact experimental protein example. The historical CBORG budget failures and bounded notice searches are access limitations, not independent scientific sign-off or exhaustive notice clearance. The 2022 table places the M7 cellular strains in MATalpha backgrounds while WT/M5/M6 controls are MATa; these comparisons are not asserted to be otherwise-identical genotypes. Co-IP strain names are HY3447/HY3448 in the table versus NY3447/NY3448 in the caption. The initial text extractor omitted alpha symbols; raw OOXML and rendered tables resolve that extraction defect. M5/M7 include a flanking E8 substitution. All nine follow-up main figures and both strain tables were inspected, but supplemental figure pixels and raw gels were not. Reported binding uncertainties and malformed statistical/normalization descriptions are not converted into exact quantitative graph parameters.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "PMID:7684653"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/exocytosis.html#exocytosis-exemplar-and-mechanism"
  },
@@ -15461,15 +18766,17 @@ window.searchData = [
  },
  {
   "discussion_id": "extracellular-vesicle-production-route-mechanisms",
-  "prompt": "Ground separate biogenesis mechanisms without universalizing them.",
+  "prompt": "Extend the supported lytic route with separately resolved biogenesis mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "extracellular membrane vesicle production",
   "source_id": "traitmech:000649",
   "source_file": "extracellular_membrane_vesicle_production.yaml",
-  "attaches_to": [],
-  "rationale": "The bacterial sources support distinct endolysin-associated routes; the yeast work supports trafficking contributions; the methanogen's budding and large-vesicle lysis models remain qualified. No common protein apparatus follows from these observations. Before adding route-specific causal graphs, inspect the remaining panels, supplements and strain provenance and resolve the relevant protein accessions with taxon-paired functional evidence. The verified PS exemplar does not ground bacterial Lys or yeast SEC proteins. Do not infer vesicle production from a sequence feature, cargo annotation, membrane blebbing alone or an isolation protocol that mechanically manufactures particles from cells.",
+  "attaches_to": [
+   "causal_graphs#vesicle_lys_explosive_lysis"
+  ],
+  "rationale": "A representative Lys-associated graph now separates muramidase chemistry, peptidoglycan breakdown, rupture, fragments and closed vesicles. Native PAO1 and PA14 references, the primary construct methods, selected main figures and all ten pages of the 2016 supplement resolve those bounded links. Remaining gaps include exact full-length Lys-family grounding, endogenous substrate-access machinery under each condition, direct spanin tests and sequence-resolved machinery for the distinct Bacillus, yeast and archaeal routes. Static archaeal wall passage does not identify a bacterial Lys homologue. Broader natural-isolate examples need direct particle evidence and resolved provenance. Original movies, raw microscopy, raw biochemical data and the 2025 supplement remain uninspected; no common apparatus follows from a shared phenotype.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15495,15 +18802,17 @@ window.searchData = [
  },
  {
   "discussion_id": "trail-memory-source-and-mechanism-limits",
-  "prompt": "Resolve source versions, assay discrepancies and culture provenance before assigning taxa or mechanisms.",
+  "prompt": "Which component of the trace affects route choice, and how does a plasmodium sense it?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "extracellular-trail-based spatial memory",
   "source_id": "traitmech:000715",
   "source_file": "extracellular_trail_based_spatial_memory.yaml",
-  "attaches_to": [],
-  "rationale": "Coated-versus-blank substrates manipulate spatial trace information along with the environment, not exclusively a memory molecule. The 2017 significance-statistic discrepancy and 2024 group-size discrepancy remain visible source gaps. The 2024 arXiv v1 was posted after journal publication; its seven-per-group wording and differing illumination details do not silently correct the publisher-formatted PDF. Supplement illustrations do not establish crossing frequencies. Bounded Crossref/MED and publisher checks do not establish exhaustive absence of notices or corrected-version equivalence. The evidence concerns cultured Physarum, not species-wide possession or all microbes. Natural culture provenance remains unverified. No canonical taxa, exact external mappings, protein examples or molecular causal graph are asserted. Unknown trail components, sensory mechanisms, unread supplements and raw-data reanalysis remain research gaps. Source hashes, access limits and actual native snippet-verifier outcomes are retained in the source-verification sidecar.",
+  "attaches_to": [
+   "causal_graphs#plasmodial_path_marking_and_route_choice"
+  ],
+  "rationale": "Coating changes the substrate as well as the contrast between a trail and its surroundings. The network that generates movement is distinct from the unresolved sensory step. The 2017 statistical discrepancy, conflicting 2024 group sizes and culture provenance still need independent resolution. Earlier preprint wording cannot correct the published article. The species example identifies the organism in the choice test. The evidence does not identify its strain or show that every isolate avoids trails. The sequence example concerns actin in the motile stage. The earlier verification record documents checks of author-hosted copies. The new readings also confirm the conflicting group sizes in the archived 2024 text. The new analysis does not reanalyse raw trajectories or supplementary recordings.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15580,15 +18889,17 @@ window.searchData = [
  },
  {
   "discussion_id": "galvanotropism-stage-and-mechanism-grounding",
-  "prompt": "Resolve natural-strain evidence and distinguish emergence from maintenance.",
+  "prompt": "Resolve downstream electrical-polarity ordering and additional strain-specific mechanisms.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "galvanotropism",
   "source_id": "traitmech:000595",
   "source_file": "galvanotropism.yaml",
-  "attaches_to": [],
-  "rationale": "The full fungal study distinguishes establishment of cathodal growth from maintenance of tip orientation. Do not turn its aggregate abstract claim into a requirement for calcium influx at every stage. Its supplemental Table S1 and methods identify an engineered CAI4/CIp10 control and mutant or complemented derivatives; a wild-type label alone does not establish natural provenance. Inspect the older studies' full methods and resolve natural strains with NCBI identities before adding canonical examples. Resolve taxon-paired protein accessions and stage-specific causal claims before adding a mechanism graph. Do not transfer fungal channel dependence to bacteria or adopt the 1994 paper's historical actin-absence premise. A NONMECHANISTIC graph must not bypass missing protein grounding.",
+  "attaches_to": [
+   "causal_graphs#galvanotropism_cch1_polarity_establishment"
+  ],
+  "rationale": "The bounded Cch1 graph now separates direct emergence perturbation, bulk calcium-uptake evidence, an explicit inferred transport-to-polarity connection and phenotype realization. The study does not directly measure local channel opening or calcium microdomains. Calcineurin and Crz1 have source-backed perturbation effects, but the paper leaves their ordering relative to transport unresolved; these additional branches are not assigned speculative edges. Later cathodal orientation can recover despite CCH1 loss. MID1/FIG1 touch-response requirements do not transfer to electrical emergence, and fungal Cch1 is not generalized to bacterial anodal growth. CAI4/CIp10 and its engineered derivatives are qualified laboratory backgrounds; a current SC5314 protein reference does not identify every experimental stock sequence. No exact NCBI strain identity was established for the control stock, so it is not silently relabeled as a canonical SC5314 exemplar. Additional source-backed qualitative laboratory examples need appropriate taxon identity, rather than an unconditional natural-isolate requirement. A species-level Candida albicans example now records the documented laboratory control without assigning an unverified strain identifier.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15675,26 +18986,26 @@ window.searchData = [
   "discussion_id": "gelatinase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for secreted GelE/metalloprotease gelatin cleavage, peptide products, and quorum-sensing regulation before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "gelatinase activity",
   "source_id": "traitmech:000136",
   "source_file": "gelatinase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#gelatinase_gele_hydrolysis_regulation"
   ],
-  "rationale": "The current record carries two diagnostic gelatin-liquefaction assay snippets without specific protease identity or multi-step catalytic quotes.",
+  "rationale": "Primary biochemical and regulatory evidence now supports a representative GelE route with explicit substrate, product-class, maturation and quorum-regulation boundaries. The graph does not claim an exact protein allele for every historical experiment or complete microscopic catalytic chemistry.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/JB.01311-07"
+   "DOI:10.1016/S0021-9258(18)94069-X"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/gelatinase_activity.html#gelatinase-activity-causal-graph-source-gap"
  },
  {
   "discussion_id": "glutamyl-glutamic-acid-arylamidase-activity-xref-gap",
-  "prompt": "Resolve an exact external ontology class for glutamyl glutamic acid arylamidase activity before adding a TraitRecord xref.",
+  "prompt": "Which ontology term describes the cellular Glu-Glu arylamidase phenotype?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -15702,16 +19013,20 @@ window.searchData = [
   "source_id": "traitmech:000173",
   "source_file": "glutamyl_glutamic_acid_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0016805 covers broad dipeptidase activity at molecular-function scope, and no live GO class provides an exact glutamyl-glutamic-acid-specific arylamidase production phenotype at organism-level scope.",
+  "rationale": "MicrO defines the test (MICRO:0000814) and an activity on a particular substrate (MICRO:0000322). Neither term denotes the ability of a cell to produce an enzyme with this activity. The assay links to a defined alpha-linked compound. A historical reagent name alone leaves that bond uncertain.\n\nThe activity sits under aminopeptidase activity (GO:0004177). Glutamyl aminopeptidase activity (GO:0004230) describes release of an N-terminal glutamate. Dipeptidyl-peptidase activity (GO:0008239) describes removal of a pair. These definitions do not establish which reaction accounts for the signal.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "https://www.ebi.ac.uk/chebi/CHEBI:90727",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/glutamyl_glutamic_acid_arylamidase_activity.html#glutamyl-glutamic-acid-arylamidase-activity-xref-gap"
  },
  {
   "discussion_id": "glutamyl-glutamic-acid-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for glutamyl aminopeptidase (EC 3.4.11.7) catalysis and N-terminal dicarboxylic amino-acid cleavage before constructing causal_graphs.",
+  "prompt": "Which protein acts on a Glu-Glu arylamide of known linkage, and what are the first products?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -15721,11 +19036,23 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The current record carries two diagnostic enzyme-panel survey snippets (DOI:10.1099/ijsem.0.006017, DOI:10.1099/ijs.0.63642-0) without verbatim catalytic reaction or enzyme-mechanism quotes.",
+  "rationale": "The reference substrate (CHEBI:90727) contains two glutamates and a 2-naphthylamine group. If the enzyme cuts next to the aromatic group first, it releases Glu-Glu (CHEBI:5390) and 2-naphthylamine (CHEBI:27878). If it cuts between the two residues first, it releases glutamic acid (CHEBI:16015) and leaves the aromatic group on the alpha carboxyl of the second residue (CHEBI:90440).\n\nThe position of that bond matters. The gamma isomer (CHEBI:90444) carries the aromatic group on the side chain. Both neutral compounds have formula C15H16N2O3. Only the alpha isomer preserves the bond in the reference substrate. MicrO lists the conjugate base of the alpha isomer (CHEBI:90439) and the gamma isomer as substrates of separate assays. These entries identify possible comparison compounds. They do not show which products appeared in the Glu-Glu assay.\n\nAfter complete hydrolysis, either route can give two glutamates and the same amine. The free alpha and gamma dipeptides (CHEBI:5390 and CHEBI:73705) both have formula C10H16N2O7. Even an accurate mass for a released dipeptide cannot identify the linkage.\n\nThe historical panel does not identify the first products. Its glutamine substrate differs from the possible glutamate intermediate. The EcoCyc annotations in the E. coli K-12 Ggt entry (UniProtKB:P18956) cover gamma-linked cleavage and glutathione hydrolysis. The cited studies do not connect that protein or a glutamyl aminopeptidase to the two-residue reporter. An assignment requires direct evidence linking a microbial protein to that specific substrate and reaction.\n\nThe Glu-Glu and Leu-Gly results matched for all five strains in Na et al. They differed for Fastidiosipila sanguinis CCUG 47711 in Srinivasan et al. The pyroglutamic acid reaction was negative in every column of both tables, including strains with opposite Glu-Glu readings. Neither comparison identifies the protein that cleaved the Glu-Glu reporter or shows which bond it cleaved first.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 13,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1007/BF00429320",
+   "DOI:10.1099/ijs.0.63642-0",
+   "DOI:10.1128/jb.168.3.1325-1331.1986",
+   "DOI:10.1073/pnas.0511020103",
+   "DOI:10.1371/journal.pone.0251791",
+   "DOI:10.1099/ijsem.0.006017",
+   "DOI:10.1099/ijsem.0.006017",
+   "https://iubmb.qmul.ac.uk/enzyme/EC2/3/2/2.html",
+   "DOI:10.1128/jb.168.3.1325-1331.1986",
+   "https://www.ebi.ac.uk/chebi/CHEBI:90440",
+   "https://www.ebi.ac.uk/chebi/CHEBI:90444",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/glutamyl_glutamic_acid_arylamidase_activity.html#glutamyl-glutamic-acid-arylamidase-activity-causal-graph-source-gap"
@@ -15740,7 +19067,7 @@ window.searchData = [
   "source_id": "traitmech:000170",
   "source_file": "glycine_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0004177 covers broad aminopeptidase activity at molecular-function scope, and no live GO class provides an exact residue-specific glycine arylamidase production phenotype at organism-level scope.",
+  "rationale": "GO:0016285 includes the hydrolysis of arylamides by an aminopeptidase. It describes molecular activity. An exact organism-level term for the capacity to hydrolyse glycyl arylamides remains unresolved.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15749,21 +19076,21 @@ window.searchData = [
  },
  {
   "discussion_id": "glycine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for glycyl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
+  "prompt": "Maintain a source-backed representative reporter-hydrolysis branch while separating native diagnostic phenotypes.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "glycine arylamidase activity",
   "source_id": "traitmech:000170",
   "source_file": "glycine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#glycine_arylamidase_pepn_hydrolysis"
   ],
-  "rationale": "The current record carries diagnostic enzyme-panel survey snippets without verbatim catalytic reaction or multi-step mechanism quotes.",
+  "rationale": "Primary purified E. coli PepN results now support the exact glycyl para-nitroanilide branch. Reporter identity and balanced net chemistry are explicit; diagnostic positivity alone does not identify a causal enzyme.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1099/mic.0.26518-0"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/glycine_arylamidase_activity.html#glycine-arylamidase-activity-causal-graph-source-gap"
@@ -15787,15 +19114,17 @@ window.searchData = [
  },
  {
   "discussion_id": "gravikinesis-mechanism-grounding",
-  "prompt": "Resolve exact protein and taxon anchors for a mechanistic graph.",
+  "prompt": "Which conductances couple orientation to voltage, and does LC1 affect the resulting propulsion response?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "gravikinesis",
   "source_id": "traitmech:000585",
   "source_file": "gravikinesis.yaml",
-  "attaches_to": [],
-  "rationale": "Mechanism evidence exists: Gebauer's abstract links orientation to membrane potential and propulsion, while Takeda discusses mechanosensitive conductances and ciliary control. The inspected sources do not identify a sequence-resolved gravity receptor. Takeda treats hydraulic pressure as a candidate stimulus needing amplification, not a demonstrated complete molecular pathway. A graph is deferred pending eligible taxon-paired protein examples and source-bounded causal edges. Do not substitute an unrelated channel or classify this physiological mechanism as NONMECHANISTIC to avoid the protein-coverage gate.",
+  "attaches_to": [
+   "causal_graphs#paramecium_orientation_propulsion"
+  ],
+  "rationale": "The voltage and ciliary motor studies support successive steps under different conditions. The LC1 perturbation may include related copies. The gravity comparison of wild type and mutant cells does not isolate an LC1 effect. An identified receptor or a specific requirement for LC1 would need direct evidence in a gravity response. Keep those claims open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15821,7 +19150,7 @@ window.searchData = [
  },
  {
   "discussion_id": "gravitaxis-mechanism-grounding",
-  "prompt": "Resolve exact protein anchors and a faithful physical-mechanism graph.",
+  "prompt": "Distinguish passive turning from active responses and resolve the Euglena proteins.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -15829,7 +19158,7 @@ window.searchData = [
   "source_id": "traitmech:000584",
   "source_file": "gravitaxis.yaml",
   "attaches_to": [],
-  "rationale": "The sources provide mechanism evidence, but this first record does not yet include a graph. Nasir's CaM2 accession EU935858 resolves to UniProtKB:B5THA2, an unreviewed entry without a Proteomes cross-reference in the 2026-10-04 REST response. An exact EgPCDUF4201 name query returned no hit; this does not establish sequence absence. Resolve eligible exact examples before adding the molecular branch; a DUF4201 match alone does not demonstrate gravitaxis. For the physical branch, the current MECHANISTIC coverage audit requires a protein node and example. Do not invent a receptor or misclassify physical causation as NONMECHANISTIC to satisfy that audit.",
+  "rationale": "The Chlamydomonas graph covers the contribution of the swimming stroke. Seek matched measurements of flagellar geometry, viscous torque and gravity-relative turning in the same genetic backgrounds. The gtx mutants described in DOI:10.1093/pcp/pcg134 retain motility despite directional defects. A role for physiological signaling remains open. The Euglena CaM2 entry B5THA2 remains unreviewed without a Proteomes or PDB link in the current check. An exact EgPCDUF4201 protein match and a causal connection to the motor remain unresolved. Keep the Paramecium body-shape model separate.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15855,7 +19184,7 @@ window.searchData = [
  },
  {
   "discussion_id": "gravitropism-native-mechanism-grounding",
-  "prompt": "Discriminate gravity signaling from touch and coincident development.",
+  "prompt": "How does crystal displacement influence growth on opposite sides of the sporangiophore?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -15863,7 +19192,7 @@ window.searchData = [
   "source_id": "traitmech:000599",
   "source_file": "gravitropism.yaml",
   "attaches_to": [],
-  "rationale": "Bending observations do not resolve a complete molecular mechanism. Vacuolization can coincide with development; touch-induced ion fluxes do not establish gravity-triggered channel activity. The 2004 abstract compares strains with and without crystals but does not identify a universal sole gravity sensor. Inspect its full text and resolve eligible taxon-paired protein accessions before adding a mechanistic graph. Do not use NONMECHANISTIC to bypass grounding requirements or transfer Chara signaling to fungi.",
+  "rationale": "The sequence match and peptide evidence identify the crystal matrix. The stage 4 mutant phenotype supports its contribution to bending. The signal connecting crystal movement to asymmetric growth remains unresolved. The threshold comparison in DOI:10.1078/0176-1617-01082 was checked at abstract level. Check the strain backgrounds and full angle curves before assigning a threshold to a particular allele. Keep touch responses, stage 1 lipid globules and coincident vacuolization distinct from the crystal evidence.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15872,15 +19201,17 @@ window.searchData = [
  },
  {
   "discussion_id": "gyrotaxis-physical-mechanism-representation",
-  "prompt": "Represent physical torque-mediated orientation without inventing a protein sensor.",
+  "prompt": "How does flagellar geometry affect the turning of a motile cell in measured shear?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "gyrotaxis",
   "source_id": "traitmech:000583",
   "source_file": "gyrotaxis.yaml",
-  "attaches_to": [],
-  "rationale": "The primary papers describe a physical mechanism, so the absence of a protein accession is not absence of mechanistic evidence. This identity/evidence pass omits a graph: the current MECHANISTIC coverage audit requires a protein node and protein example, whereas NONMECHANISTIC is reserved for measurement or classification contexts. Resolve a faithful representation separately instead of relabeling the physical mechanism or inventing a sensor. Keep gravity-viscous orientation distinct from wall-contact responses and high-shear trapping. Gyrotaxis is not an exact synonym of gravitaxis, rheotaxis, bioconvection or thin-layer formation. QuickGO returned no gyrotaxis term on 2026-10-04; no exact external xref is asserted.",
+  "attaches_to": [
+   "causal_graphs#gyrotactic_bias_in_downflow"
+  ],
+  "rationale": "Loss of swimming removes the opportunity for directional swimming. This comparison cannot distinguish a steering defect from loss of propulsion. Direct angular trajectories, flow fields and matched swimming speeds would help resolve the contribution of the stroke to torque. Neither RSP3 nor inner arm dynein is established as a sensor. Keep wall interactions and high-shear trapping separate from the orientation bias.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15906,7 +19237,7 @@ window.searchData = [
  },
  {
   "discussion_id": "haptocyst-discharge-provenance-and-mechanism",
-  "prompt": "Verify natural exemplars and separate release from attachment and ingestion.",
+  "prompt": "What causes haptocyst contents to leave the tentacle in Ephelota gemmipara?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -15914,10 +19245,14 @@ window.searchData = [
   "source_id": "traitmech:000686",
   "source_file": "haptocyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "Experimental culture provenance and current strain-level taxonomy remain unchecked; no canonical examples are assigned. The two citations support different claims and are not replicate discharge assays. Tentacular ultrastructure does not establish a conserved protein mechanism, toxin composition or signaling pathway. A future graph needs direct perturbation evidence and taxon-paired accessions, separating assembly, triggering, extrusion, attachment and ingestion. Mechanism is deferred, not claimed absent. Sequence features alone would not establish any of these causal transitions.",
+  "rationale": "Benwitz reports that the haptocyst membrane becomes continuous with the membrane of the Ephelota tentacle. The evidence for outward movement comes from a separate observation. Structures from inside the organelle attach to the prey surface. The two cells retain separate plasma membranes.\n\nWhy distinguish an opening from release? In Paramecium caudatum, an external marker reached trichocyst material that stayed inside the cell. This comparison shows why membrane continuity alone cannot tell us what moved the haptocyst contents. Whether those contents change shape during release in Ephelota remains open.\n\nBardele and Grell describe first contact in Acineta tuberosa (NCBITaxon:692520). Their proposed inner tube concerns the subsequent movement of prey material into the tentacle. Joining the two papers into one sequence would mix species and directions of movement.\n\nBoth sources identify species. Neither summary establishes the origin of the stock. A causal graph still needs evidence linking a physical change or an identified protein to release in the same organism.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1515/znc-1984-7-821",
+   "DOI:10.1007/BF00331480",
+   "PMID:9681197"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/haptocyst_discharge.html#haptocyst-discharge-provenance-and-mechanism"
  },
@@ -15957,15 +19292,17 @@ window.searchData = [
  },
  {
   "discussion_id": "heterokaryon-incompatibility-mechanism-provenance",
-  "prompt": "Read experimental details and resolve strain and protein anchors before enrichment.",
+  "prompt": "Resolve additional incompatibility systems and the native membrane-to-death bridge.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "heterokaryon incompatibility",
   "source_id": "traitmech:000606",
   "source_file": "heterokaryon_incompatibility.yaml",
-  "attaches_to": [],
-  "rationale": "Three primary abstracts support the phenotype and its boundary; full texts, figures and supplements remain unread. Separate natural pairing observations from transformants, forced heterokaryons and partial-diploid models when assessing canonical examples. Verify original strain provenance and current NCBI identities before adding taxon rows. Protein accessions, taxon pairing and native perturbation/rescue details must be checked before a causal graph is added. Transcript changes and TUNEL-positive nuclei are readouts, not proof of ROS necessity or canonical apoptosis. Do not use NONMECHANISTIC to hide unresolved protein mechanisms.",
+  "attaches_to": [
+   "causal_graphs#heterokaryon_incompatibility_het_s_membrane"
+  ],
+  "rationale": "A bounded Podospora HET-s/HET-S graph now combines original reconstituted-membrane and structural experiments, selected native fungal images, engineered-yeast comparisons, current sequence references and qualified natural-isolate provenance. The membrane-to-death edge is an explicit mechanistic inference; native pore structure, selective membrane rescue, oligomer stoichiometry and all other fungal incompatibility systems remain unresolved. Greenwald2010 supplemental mutant tables were inaccessible. The three earlier root citations remain abstract-only historical evidence and were not freshly reassessed. Preserve the distinction between barrage, postfusion restriction, sexual spore killing and nonspecific death; no universal ROS or canonical-apoptosis dependency is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15991,7 +19328,7 @@ window.searchData = [
  },
  {
   "discussion_id": "heterothallism-examples-and-mechanism",
-  "prompt": "Verify natural isolates and complete-cycle evidence before expanding the record.",
+  "prompt": "Verify natural strain provenance and the later stages of the sexual cycle.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -15999,7 +19336,7 @@ window.searchData = [
   "source_id": "traitmech:000610",
   "source_file": "heterothallism.yaml",
   "attaches_to": [],
-  "rationale": "Read the uninspected methods, figures and supplements and resolve natural strain provenance and active taxonomy before adding canonical examples. Separate completed meiosis and sexual progeny from attraction, hyphal fusion, fruiting-body initiation and MAT sequence content. Resolve native protein accessions and experimental dependencies before adding mechanistic edges; do not use a NONMECHANISTIC graph to bypass unresolved grounding. Preserve actual abstract-resolver verdicts separately from manual source-section checks.",
+  "rationale": "The N. crassa graph links reciprocal receptor phenotypes to nuclear delivery and the genetic requirement for sexual progeny. Reconcile the two OR74A reference proteins with the precise experimental backgrounds before making allele-specific claims. Check the full genetic studies and strain histories before extending this species example to individual isolates. Test any proposed block to additional nuclear entry separately from the requirement for complementary mating types. Retain the distinction between reproductive dependence of an individual and nuclear recognition inside a self-fertile organism.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -16025,21 +19362,21 @@ window.searchData = [
  },
  {
   "discussion_id": "histidine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for histidyl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
+  "prompt": "Maintain the source-backed representative reporter-hydrolysis branch and its experimental limits.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "histidine arylamidase activity",
   "source_id": "traitmech:000171",
   "source_file": "histidine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#histidine_arylamidase_anapa_hydrolysis"
   ],
-  "rationale": "The current record carries diagnostic enzyme-panel survey snippets without verbatim catalytic reaction or multi-step mechanism quotes.",
+  "rationale": "Primary purified microbial aminopeptidase assays now support the reported His-pNA branch. Current protein identity, measured reporter release and inferred net coproducts remain distinct from diagnostic positivity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1007/s10068-020-00813-8"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/histidine_arylamidase_activity.html#histidine-arylamidase-activity-causal-graph-source-gap"
@@ -16080,7 +19417,7 @@ window.searchData = [
  },
  {
   "discussion_id": "homothallism-mechanism-and-readouts",
-  "prompt": "Resolve native proteins and sexual-cycle readouts before adding causal edges.",
+  "prompt": "Resolve the mating-locus repeat discrepancy and test the proposed roles of unlike nuclei.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -16088,7 +19425,7 @@ window.searchData = [
   "source_id": "traitmech:000609",
   "source_file": "homothallism.yaml",
   "attaches_to": [],
-  "rationale": "Complete unread experiments and supplements before expanding mechanistic claims. Separate wild-type sporulation, deletion phenotypes, marker segregation and inter-marker recombination. MAT homology or expression alone cannot establish a sexual cycle, and neither independent chromosome assortment nor drug resistance alone excludes parasexual processes. Resolve native protein accessions, experimental dependencies and taxonomic provenance before adding a mechanistic graph; do not use NONMECHANISTIC to bypass unresolved grounding. Retain the actual abstract-verifier outcome when an API returns an editorial digest, and identify manual full-text checks separately.",
+  "rationale": "The Results and Figure 3 in Yun et al. name DR2. Sections sec013, sec014 and sec021 name DR1. Retain the repeat-region interpretation until the authors or independent evidence resolve this discrepancy. DNA abundance and fertility comparisons support a model but do not trace a nucleus through recognition and fusion. In Aspergillus, separate effects on fruiting and spore formation and account for the position of the restoring copy. For the separate CBS 7841 example, distinguish wild-type sporulation from recombination in derivatives. Marker phenotypes alone cannot establish meiotic recombination.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -16114,15 +19451,17 @@ window.searchData = [
  },
  {
   "discussion_id": "hyphal-anastomosis-strains-and-mechanism",
-  "prompt": "Resolve modern strain identities and native protein anchors before enrichment.",
+  "prompt": "Extend the supported HAM-5 scaffold contribution and resolve the remaining strain and fusion mechanisms.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "hyphal anastomosis",
   "source_id": "traitmech:000605",
   "source_file": "hyphal_anastomosis.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples await modern NCBI identity and original strain-provenance checks, especially for historical Glomus names and E2368. Transformed carrot roots in the 2009 culture method do not establish engineering of the fungi. The 2012 soft perturbation/rescue supports a native candidate mechanism but is not a universal dependency. Read its supplements and resolve taxon-paired protein accessions before adding causal nodes. Do not infer a ligand/receptor chain from approach or use NONMECHANISTIC to bypass missing protein grounding.",
+  "attaches_to": [
+   "causal_graphs#hyphal_anastomosis_ham5"
+  ],
+  "rationale": "A representative Neurospora HAM-5 mechanism now has primary genetic, biochemical and imaging support with a taxon-paired reference protein. Other fungal routes, extracellular signals, membrane docking and terminal membrane-merger machinery remain open. The modern OR74A/FGSC2489 reference bridge does not resolve historical Glomus strains, E2368 proteins or every engineered assay construct. The earlier soft perturbation is retained with failed-rescue and partial-inspection limits. Do not universalize the scaffold requirement, infer mating or recombination from vegetative fusion, or silently resolve conflicting promoter labels. Earlier definition and boundary-source inspections remain historical unless explicitly rechecked in this pass.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -16148,15 +19487,17 @@ window.searchData = [
  },
  {
   "discussion_id": "isogamy-examples-and-mechanism",
-  "prompt": "Resolve natural strain provenance and mechanisms before extension.",
+  "prompt": "How closely do the sizes of the two gametes correspond in individual wild-type matings?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "isogamy",
   "source_id": "traitmech:000619",
   "source_file": "isogamy.yaml",
-  "attaches_to": [],
-  "rationale": "The cited microalgal studies justify the trait, but collection provenance and unperturbed gamete measurements should be checked before adding a natural canonical example. A wild-type label alone does not establish that a reference strain lacks mutations. Do not turn MID-dependent mating-structure positioning into a demonstrated cause of gamete-size similarity. Resolve native protein accessions and experimentally tested size-control dependencies before a causal graph; no NONMECHANISTIC graph bypasses grounding. Read the remaining source material before quantitative or evolutionary extensions. Keep full-text quote checks distinct from abstract-resolver verdicts.",
+  "attaches_to": [
+   "causal_graphs#chlamydomonas_gamete_size_and_fusion"
+  ],
+  "rationale": "The mat3 comparison shows how one partner class can become exceptionally small. The rescue study measures gametes of a single mating type. Neither result establishes how the two size distributions correspond in unperturbed populations or in individual fusing pairs. Check strain provenance and compare both mating types directly. Preserve the discrepancy in the CC-620 and CC-621 labels. MAT3 translation AAK68064.1 agrees with Q94FG7, but that unreviewed record lacks a linked proteome or experimental structure. The reviewed HAP2 example supports fusion. The MID study concerns the position of the mating apparatus.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -16175,8 +19516,10 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "This physiological trait is not a literal nucleus, nucleomorph or sequence feature. Whole living prey/endosymbionts, DNA detection and horizontal transfer alone are insufficient. Kleptoplasty traitmech:000629 concerns plastids; phagocytosis traitmech:000627 concerns uptake; phagotrophy traitmech:000628 concerns nutrient assimilation. Endosymbiosis traitmech:000045 describes a microorganism living inside its host, not selective nuclear retention. These overlapping concepts are not exact equivalents or established universal parents. Retain phenotype METPO:1000059 pending a closer acquisition hierarchy. No fixed retention time, nuclear division, fusion, host-genome integration or universal photosynthetic role is required. No unverified synonym or ontology xref is asserted.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2220100120"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/karyoklepty.html#karyoklepty-organismal-scope-and-parent"
  },
@@ -16190,10 +19533,49 @@ window.searchData = [
   "source_id": "traitmech:000630",
   "source_file": "karyoklepty.yaml",
   "attaches_to": [],
-  "rationale": "The 2017 study discusses strain-dependent alternatives to nuclear division and fusion. Its snapshots do not establish a universal inheritance mechanism. The 2007 abstract supports transcriptional function, but source-specific retention intervals and plastid dependencies are not class restrictions. Protein identities and host-control machinery remain unresolved here; no causal graph is asserted from transcript abundance, inferred targeting or nuclear enlargement alone.",
+  "rationale": "How does Mesodinium keep a prey nucleus and use its products? In M. rubrum, stored peripheral nuclei could replace a central nucleus after host division. The central nucleus could also divide. The 2017 study used fixed cells, so it could not track a nucleus into either daughter. A nucleus classified as newly centered had an estimated volume about twice that of a peripheral nucleus, assuming similar shapes. Fusion and growth could each explain that difference. In the Danish isolate, the authors favor movement and enlargement of one nucleus. Their Figure 9 starts with three prey nuclei. After three rounds of division, three of eight descendants have a central nucleus in the model. The photographs show different days and do not follow those eight descendants.\n\nKim et al. (2017) found no visible division among 723 central prey nuclei and no visible fusion involving the 2,140 peripheral nuclei they examined. These were snapshots. A short event could fall between observations. The authors did not follow 723 host divisions or record which daughter received each nucleus. The counts leave open whether one daughter inherited a central nucleus while the other moved a peripheral nucleus to the center.\n\nIn the group with the most prey, more than 80% of cells had a central prey nucleus through five reported divisions. Prey remained available during that interval. From day 10 to day 16 the total number of retained nuclei per milliliter stayed roughly steady while the peripheral share fell from about half to undetectable. Fusion alone would lower the total. These counts allow the number of central nuclei per milliliter to rise even as the fraction of hosts carrying one falls, if host numbers rise faster. They cannot identify the fate of an individual nucleus.\n\nHow can most cells lose the prey nucleus while nearly all prey genes remain detectable? Altenburger et al. counted cells by microscopy and looked for genes in DNA from whole cultures. A few cells retaining nuclei could supply many different genes to a pooled sample. The two measurements cannot tell us whether any one nucleus held the entire set. The study also distinguishes the prey nucleus from the nucleomorph, a remnant nucleus within the plastid complex.\n\nPrey RNA supports nuclear activity in the population. Neither the number of expressed genes nor their share of total RNA measures how many cells retained a nucleus. Two M. rubrum studies report different patterns of prey RNA for protein processing. Their RNA measurements leave open which cell supplies the proteins and how they reach their destinations.\n\nIn M. rubrum, the fraction of cells with a central prey nucleus fell before mean carbon uptake declined. In M. chamaeleon, microscopy and RNA measurements came from separate experiments. The share of prey RNA assigned to lipid metabolism rose with estimated electron transport per cell. That estimate depends on how much chlorophyll a cell contains. A cell with more pigment can have a higher rate even if the rate per unit of chlorophyll stays the same. Neither study isolates the contribution of a retained nucleus to photosynthesis in the same cell or explains how the ciliate spares nuclei during digestion.\n\nDoes a falling count per host imply digestion? In Mesodinium chamaeleon the mean fell from about 3.25 prey nuclei per host on day 4 to 2.20 on day 7. If the hosts simply divided and shared a fixed pool of nuclei, host numbers would have to rise by about 48% to explain that decline. In the separate population experiment, host density rose by about 35% over those days. The plotted bars span this difference, but their statistical meaning needs checking. The counts cannot tell us whether nuclei disappeared from the population or passed to both daughters.\n\nDoes each retained nucleus stay with one plastid? Jacobs and colleagues saw the two close together in M. chamaeleon. They suggest that the pair stays intact. In Figure S1B the counts generally rise together. One point on day 2 lies near seven distinguishable plastids and eight prey nuclei. If panels A and C show the same four ciliates, their plotted values suggest 19 nuclei and 18 plastids in total.\n\nAn image can show a nucleus next to a plastid without resolving every plastid in the cell. Points can also overlap in the plot. These data leave open whether each pair stays together through digestion or division. Even equal counts would not show what protects a nucleus or how the host uses its products.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 38,
+  "evidence_refs": [
+   "DOI:10.1186/s12864-015-2052-9",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1016/j.hal.2015.12.004",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.1016/j.hal.2016.09.002",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.1186/s12864-015-2052-9",
+   "DOI:10.1186/s12864-015-2052-9",
+   "DOI:10.1038/s41396-020-00830-9",
+   "DOI:10.1038/s41396-020-00830-9",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1038/s41396-020-00830-9",
+   "DOI:10.1038/s41396-020-00830-9",
+   "DOI:10.1038/s41396-020-00830-9",
+   "DOI:10.1038/nature05496",
+   "DOI:10.1186/s12864-015-2052-9",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1093/ismejo/wrag204"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/karyoklepty.html#karyoklepty-control-and-inheritance-mechanism"
  },
@@ -16216,7 +19598,7 @@ window.searchData = [
  },
  {
   "discussion_id": "kinetocyst-discharge-exemplars-and-mechanism",
-  "prompt": "Resolve assay-strain provenance and release-specific molecular evidence.",
+  "prompt": "What starts kinetocyst discharge in Raphidocystis contractilis, and what role does the ring play?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16224,10 +19606,18 @@ window.searchData = [
   "source_id": "traitmech:000687",
   "source_file": "kinetocyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "No canonical examples are assigned: full primary assay Methods and their relation to the deposited natural culture need joint verification. The evidence items have different scopes, not three equivalent discharge replications. Organelle ultrastructure and protein localization alone do not establish a causal release pathway. Separate assembly, movement, triggering, extrusion, attachment and ingestion before adding graph edges. A protein mechanism needs direct functional evidence and taxon-paired accessions; sequence features alone cannot provide that support. Mechanism is deferred, not claimed absent.",
+  "rationale": "The ring expands as the contents spread. The abstract leaves open which change begins first and whether the ring supplies force. The authors propose that a \u03b2-1,3-glucan binding protein on the filaments helps recognize prey. Its position alone cannot establish a role in ejection.\n\nWan and Suzaki describe a ring with 96 repeating units in isolated kinetocysts. The number describes the structure of a ring. The observation of expansion comes from feeding cells.\n\nAn organelle can move along an axopodium without releasing its contents. In Ikeda et al., the arrowheads mark kinetocysts in Figure 1A but areas of weak tubulin staining in Figure 6. The authors report that the two sets of sites do not coincide. The 161 optical sections in Figure 6 show an extended projection at different depths. They cannot establish when a kinetocyst empties. Khan et al. report fewer kinetocysts and slower movement as the axopodia shorten. They did not track the fate of individual organelles.\n\nBardele proposed that the membrane domain at the attachment site might prevent premature fusion. The observations establish attachment. They leave open what allows release to begin.\n\nThe unreviewed UniProtKB entry A0A3G9DX28 lists RAC-MVP1 from strain RAC1. Its sequence citation concerns glucan binding and food capture. Wan and Suzaki give neither an accession for the protein they labelled nor a strain for the cells they observed. The link to this sequence remains open.\n\nNCBI Taxonomy and UniProt Taxonomy place the name Raphidiophrys contractilis under Raphidocystis contractilis (NCBITaxon:2792838). The 1995 description (DOI:10.1111/j.1550-7408.1995.tb01581.x) traces a culture to a Hiroshima pond. Neither that account of axopodial contraction nor the study of organelle transport identifies the stock in the discharge study. A causal graph needs evidence that a physical change or a specific protein drives release in this organism.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 7,
+  "evidence_refs": [
+   "https://protistology.jp/journal/congress_ab/53th_kobe/Abstract%20Book%20Kobe2020.pdf",
+   "https://protistology.jp/journal/congress_ab/53th_kobe/Abstract%20Book%20Kobe2020.pdf",
+   "https://protistology.jp/journal/congress_ab/53th_kobe/Abstract%20Book%20Kobe2020.pdf",
+   "DOI:10.4467/16890027ap.20.001.12157",
+   "DOI:10.4467/16890027ap.20.001.12157",
+   "https://protistology.jp/journal/jjp38/007-108.pdf",
+   "DOI:10.1515/znc-1976-3-418"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/kinetocyst_discharge.html#kinetocyst-discharge-exemplars-and-mechanism"
  },
@@ -16241,10 +19631,14 @@ window.searchData = [
   "source_id": "traitmech:000629",
   "source_file": "kleptoplasty.yaml",
   "attaches_to": [],
-  "rationale": "This is an organism-level physiological trait, not an organelle or sequence feature. Whole living algal endosymbionts are not equivalent to extracted plastids. Phagocytosis traitmech:000627 describes uptake; phagotrophy traitmech:000628 requires nutrient assimilation. Neither is exact. Phototrophic METPO:1000660 and mixotrophic METPO:1000652 prescribe energy/carbon use that the generic retention definition does not require. The trophic_type Falcon report attributes an acquired-photosynthesis framing to Schenone 2024; that narrower usage is preserved as research provenance, not generalized to all kleptoplasty. Retain phenotype METPO:1000059 pending a closer organelle-acquisition hierarchy. No fixed retention duration, plastid replication, complete nutritional dependence or loss of every other prey organelle is asserted. No unverified synonym or ontology xref is added.",
+  "rationale": "This is an organism-level physiological trait, not an organelle or sequence feature. Whole living algal endosymbionts are not equivalent to extracted plastids. Phagocytosis traitmech:000627 describes uptake; phagotrophy traitmech:000628 requires nutrient assimilation. Neither is exact. Phototrophic METPO:1000660 and mixotrophic METPO:1000652 prescribe energy/carbon use that the generic retention definition does not require. The trophic_type Falcon report attributes an acquired-photosynthesis framing to Schenone 2024; that narrower usage is preserved as research provenance, not generalized to all kleptoplasty. Retain phenotype METPO:1000059 pending a closer organelle-acquisition hierarchy. No fixed retention duration, plastid replication, complete nutritional dependence or loss of every other prey organelle is asserted. No unverified synonym or ontology xref is added. The two hosts illustrate why the fate of the prey nucleus needs its own assessment. Rapaza loses the algal nucleus during sorting. Mesodinium chamaeleon retains nuclear material alongside plastids. See karyoklepty (traitmech:000630) for the separate question of nuclear retention and use.\n\nIn Rapaza, a higher count of plastid pieces after uptake can coexist with a lower count per cell after the host divides. Fission creates more pieces from one captured plastid. Host division distributes those pieces among more cells. The researchers observed no increase in chlorophyll per unit of culture. That measurement leaves the share received by each daughter open. The observations in Mesodinium do not establish this route in that ciliate.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2220100120",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1073/pnas.2220100120"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/kleptoplasty.html#kleptoplasty-retention-and-hierarchy-scope"
  },
@@ -16303,19 +19697,19 @@ window.searchData = [
   "discussion_id": "lecithinase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for phospholipase C (Plc, EC 3.1.4.3) phosphatidylcholine cleavage to 1,2-diacylglycerol and phosphocholine before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "lecithinase activity",
   "source_id": "traitmech:000140",
   "source_file": "lecithinase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#lecithinase_pc_plc_hydrolysis"
   ],
-  "rationale": "The current record carries two egg-yolk/lecithinase diagnostic assay snippets (DOI:10.2147/IDR.S365254, DOI:10.1128/jb.81.6.939-945.1961) without distinct phospholipid cleavage product quotes.",
+  "rationale": "Selected original microbial biochemical evidence and primary structural, kinetic and sequence abstracts support a representative PC-PLC mechanism with a separately versioned current protein example. Original scans clarify the assay boundary; the exact organism-level ontology equivalence remains open.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.2147/IDR.S365254"
+   "DOI:10.1021/bi9821216"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/lecithinase_activity.html#lecithinase-activity-causal-graph-source-gap"
@@ -16409,28 +19803,28 @@ window.searchData = [
  },
  {
   "discussion_id": "leucine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for leucyl aminopeptidase (PepA/Lap, EC 3.4.11.1) catalysis and peptide turnover in the exemplar taxon before constructing causal_graphs.",
+  "prompt": "Establish a source-backed microbial leucine-arylamide hydrolysis mechanism with a matched protein example.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "leucine arylamidase activity",
   "source_id": "traitmech:000143",
   "source_file": "leucine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#leucine_arylamidase_pepn_hydrolysis"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.4.11.1 reaction snippet with a diagnostic API ZYM panel snippet, leaving only one catalytic reaction quote.",
+  "rationale": "Primary Wg2 enzyme activity and sequence linkage now support a representative PepN/Lap route, EC 3.4.11.2. The earlier gap named PepA/EC 3.4.11.1 and described an IUBMB snippet absent from the inspected original record; neither establishes the mechanism of this assay phenotype. A causal protein example need not be the same taxon as the diagnostic canonical example.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.002327"
+   "DOI:10.1128/aem.56.2.526-532.1990"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/leucine_arylamidase_activity.html#leucine-arylamidase-activity-causal-graph-source-gap"
  },
  {
   "discussion_id": "leucyl-glycine-arylamidase-activity-xref-gap",
-  "prompt": "Resolve an exact external ontology class for leucyl glycine arylamidase activity before adding a TraitRecord xref.",
+  "prompt": "Which term describes the cellular phenotype, and which terms describe only the test or a possible enzyme activity?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -16438,16 +19832,20 @@ window.searchData = [
   "source_id": "traitmech:000178",
   "source_file": "leucyl_glycine_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0016805 covers broad dipeptidase activity at molecular-function scope, and no live GO class provides an exact leucyl-glycine-specific arylamidase production phenotype at organism-level scope.",
+  "rationale": "MicrO defines the assay (MICRO:0000808) and its molecular function (MICRO:0000330) for a particular naphthylamide. The phenotype concerns cells that produce enzymes active on leucyl-glycine arylamides. Neither MicrO term is equivalent to that phenotype.\n\nMicrO places the function under aminopeptidase activity (GO:0004177). GO distinguishes removal of one N-terminal residue from release of an N-terminal dipeptide (GO:0008239). Both definitions concern polypeptides. Hydrolysis of a free dipeptide (GO:0016805) is a third activity. The name of the assay cannot tell us which bonds the yeast preparation cleaved.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "https://www.ebi.ac.uk/chebi/CHEBI:90741",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/leucyl_glycine_arylamidase_activity.html#leucyl-glycine-arylamidase-activity-xref-gap"
  },
  {
   "discussion_id": "leucyl-glycine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for aminopeptidase cleavage of leucyl-glycine arylamide substrates and enzyme identity before constructing causal_graphs.",
+  "prompt": "What evidence distinguishes release of intact Leu-Gly from removal of leucine first, and which protein acts on this reporter?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16457,11 +19855,25 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The current record carries two diagnostic API rapid ID32A / species-description snippets (DOI:10.1099/ijsem.0.006017, DOI:10.1128/JCM.40.9.3427-3431.2002) without verbatim catalytic reaction quotes.",
+  "rationale": "For L-leucylglycine 2-naphthylamide (CHEBI:90741), cleavage next to the dye precursor would release Leu-Gly (CHEBI:74534) and 2-naphthylamine (CHEBI:27878). Cleavage between the amino acids would instead leave glycine 2-naphthylamide (CHEBI:90347). A second cut could then release the same amine. If free Leu-Gly also undergoes hydrolysis, both routes can end with the same three products. The identity of the first products matters.\n\nWatanabe and colleagues distinguished two routes for the Arg-Arg reporter in a yeast extract. For Leu-Gly they give a relative activity in a partially purified preparation from Saccharomyces cerevisiae IFO 1466. They did not identify its first products. Suido and colleagues measured the reporter in whole cells. The precise kit reagents and the proteins responsible in the diagnostic isolates remain open.\n\nThe direct assay annotation for the S288c protein Q08225 concerns dipeptidyl-peptidase activity (GO:0008239). It cites the same paper as four BRENDA reaction rows. Those rows cover Ala-Ala, Ala-Phe, Arg-Arg and His-Ser. The Leu-Gly row cites the IFO 1466 study and leaves the protein unspecified. A measurement of Leu-Gly turnover by an identified protein would test the assignment. An omitted database row cannot establish that the protein lacks this activity.\n\nThe two yeast studies use IAA for different compounds. Watanabe et al. tested iodoacetic acid on the native preparation. Jaj\u010danin Jozi\u0107 tested iodoacetamide on tagged DPP III. The difference in response to IAA therefore cannot distinguish the proteins. Both studies also tested DTNB, but under different conditions. Neither comparison identifies the enzyme responsible for Leu-Gly turnover.\n\nThe two single-residue tests cannot predict the Leu-Gly result. In Table 1 of Na et al., all five strains tested negative with both single residues, yet three gave a positive Leu-Gly result and two gave a negative result. A positive reading in either single-residue test is therefore unnecessary for a positive Leu-Gly reading on this panel. The separate tests do not measure intermediates in the Leu-Gly reaction. A negative reading may also reflect the sensitivity of the assay. The results leave both intact dipeptide release and sequential cleavage open.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 15,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1248/cpb.38.246",
+   "DOI:10.1177/00220345860650111101",
+   "https://www.brenda-enzymes.org/enzyme.php?OrganismID=984&UniProtAcc=Q08225&ecno=3.4.14.4",
+   "DOI:10.5562/cca2107",
+   "DOI:10.1371/journal.pone.0251791",
+   "DOI:10.1371/journal.pone.0251791",
+   "DOI:10.1099/ijsem.0.006017",
+   "DOI:10.1248/cpb.38.246",
+   "DOI:10.1248/cpb.38.246",
+   "https://rest.uniprot.org/uniprotkb/Q08225.json",
+   "DOI:10.1248/cpb.38.246",
+   "https://fulir.irb.hr/2157/1/Nina_Jajcanin_Jozic-2011-disertacija.pdf",
+   "DOI:10.1248/cpb.38.246",
+   "https://fulir.irb.hr/2157/1/Nina_Jajcanin_Jozic-2011-disertacija.pdf",
+   "https://fulir.irb.hr/2157/1/Nina_Jajcanin_Jozic-2011-disertacija.pdf"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/leucyl_glycine_arylamidase_activity.html#leucyl-glycine-arylamidase-activity-causal-graph-source-gap"
@@ -16487,19 +19899,19 @@ window.searchData = [
   "discussion_id": "lipase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for extracellular triacylglycerol lipase (EC 3.1.1.3) ester hydrolysis to diacylglycerol/fatty acids and enzyme identity before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "lipase activity",
   "source_id": "traitmech:000139",
   "source_file": "lipase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#lipase_lipa_triacylglycerol_hydrolysis"
   ],
-  "rationale": "The current record carries two tributyrin/screening assay snippets (DOI:10.22207/JPAM.16.4.27, DOI:10.1016/j.mex.2018.01.004) without verbatim catalytic reaction or enzyme-mechanism quotes.",
+  "rationale": "Original microbial biochemical, secretion and structural papers now support a representative extracellular LipA reaction with a separately versioned protein example. The record distinguishes short-chain screening from identified triglyceride hydrolysis and retains historical construct limits.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.22207/JPAM.16.4.27"
+   "DOI:10.1111/j.1432-1033.1993.tb18127.x"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/lipase_activity.html#lipase-activity-causal-graph-source-gap"
@@ -16530,13 +19942,38 @@ window.searchData = [
   "source_name": "lipophagy",
   "source_id": "traitmech:000644",
   "source_file": "lipophagy.yaml",
-  "attaches_to": [],
-  "rationale": "The phenotype belongs to the microbial cell performing autophagic degradation. Droplet docking, uptake, abundance changes and surface-protein processing are distinct readouts; none alone establishes completed lipid breakdown. Cytosolic lipases can also consume stored lipids. The condition-specific ATG dependence in these studies is not a universal sequence signature. Canonical examples remain unset pending independent natural-strain provenance; do not infer natural or engineered origin merely from a mutant label. Native taxon-paired protein accessions and direct functional support are needed before a causal graph is added. Shared contact machinery with nucleophagy traitmech:000643 does not make their cargo phenotypes equivalent. The third quote is directly source-matched despite the abstract API's abbreviation-only field; retain the resolver's actual inconclusive verdict rather than calling it VERIFIED.",
+  "attaches_to": [
+   "causal_graphs#lipophagy_ldo_vac8_contact"
+  ],
+  "rationale": "A representative LDO\u2013Vac8 contact branch now has primary-text, native family identity and taxon-paired protein support. Contact, uptake, surface-protein processing and completed lipid degradation remain distinct; contact alone fails to restore uptake. Cytosolic Tgl3/Tgl4 compensation can alter whole-cell droplet abundance after atg15 loss. The downstream intravacuolar neutral-lipid catalyst, alternative routes, condition-dependent ATG requirements and natural prevalence remain unresolved. A qualified BY4742-derived Faa4-GFP laboratory example is supported by the original 2014 Methods and Figures 1/3. The uninspected 2024 strain table does not authenticate that later stock or equate it with the 2014 reporter. S288c reference proteins are distinct from tagged BY4741/BY4742 assays. The legacy Kang quote retains its original front-matter XML inspection and inconclusive resolver status; new full-text retrieval attempts failed and do not authenticate additional claims.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/lipophagy.html#lipophagy-flux-exemplars-and-mechanism"
+ },
+ {
+  "discussion_id": "lipophagy-contact-to-degradation-limits",
+  "prompt": "Resolve uptake machinery, neutral-lipid mobilization and exact assay stocks.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "lipophagy",
+  "source_id": "traitmech:000644",
+  "source_file": "lipophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#lipophagy_ldo_vac8_contact",
+   "causal_graphs#lipophagy_vacuolar_turnover"
+  ],
+  "rationale": "The LDO\u2013Vac8 contact function contributes within a representative microlipophagy route, without sufficiency for engulfment or degradation. Residual uptake in LDO mutants, Vac8 pleiotropy, tag perturbations and condition-specific dependencies limit universal claims. GST pull-down uses co-expressed proteins in bacterial lysate, not separately purified components. Predicted binding geometry and competition with NVJ partners remain models. The extracted DeltaC98 versus DeltaC94 and 57 cells versus 57 sections wording remain unresolved representation discrepancies. Original 2024 figure pixels, supplementary strain/statistics tables, native stock sequences and independent scientific sign-off remain open. Atg15 membrane disruption, vacuolar fraction neutral-lipid activity and cytosolic compensation must remain distinct. The vacuolar comparison separates Atg1-dependent delivery from an Atg15 contribution to turnover. The identity of the enzyme that hydrolyzes the neutral lipid core remains open.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1083/jcb.202306120",
+   "DOI:10.1080/15548627.2015.1056969"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/lipophagy.html#lipophagy-contact-to-degradation-limits"
  },
  {
   "discussion_id": "lon-housekeeping-vs-defense-scope",
@@ -16619,13 +20056,75 @@ window.searchData = [
   "source_name": "macropinocytosis",
   "source_id": "traitmech:000634",
   "source_file": "macropinocytosis.yaml",
-  "attaches_to": [],
-  "rationale": "The papers share a research group and organism; they are not independent taxon replication. NF1 loss enhances uptake but is not required for the phenotype. Do not equate a drug response, localization or sequence similarity with a universal causal dependency. Protein accessions, native functional scope and remaining figures require review before adding protein examples or a causal graph.",
+  "attaches_to": [
+   "causal_graphs#macropinocytosis_forg_contribution"
+  ],
+  "rationale": "The representative ForG branch adds source-qualified biochemical and fluid-uptake contributions in an axenic laboratory background. The retained DdB evidence still establishes uptake without requiring NF1 loss, ForG dependence or axenic growth. Purified-fragment activity, reporter localization, drug effects, growth rescue and uptake remain separate endpoints. Exclusive actin-elongation mediation, other native machinery and natural prevalence remain unresolved.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/macropinocytosis.html#macropinocytosis-native-mechanism"
+ },
+ {
+  "discussion_id": "macropinocytosis-forg-mediation",
+  "prompt": "Resolve how ForG assembly activity contributes to fluid uptake.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "macropinocytosis",
+  "source_id": "traitmech:000634",
+  "source_file": "macropinocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#macropinocytosis_forg_contribution"
+  ],
+  "rationale": "The graph separates purified-fragment actin assembly from the cellular contribution to uptake. Detailed cup-actin quantification concerns yeast-particle phagocytosis, and RasB loss has little fluid-uptake effect. Neither purified ForG\u2013Ras binding nor direct release of full-length autoinhibition was measured. Arp2/3 cooperation and lipid targeting remain qualified models. Registry annotations are not independent replication; exact comparison to deposited cDNA LN901451 is unresolved after a native request timed out.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/macropinocytosis.html#macropinocytosis-forg-mediation"
+ },
+ {
+  "discussion_id": "macropinocytosis-iqgc-recruitment-and-size",
+  "prompt": "Does IqgC limit vesicle size by accelerating GTP hydrolysis at the cup?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "macropinocytosis",
+  "source_id": "traitmech:000634",
+  "source_file": "macropinocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#macropinocytosis_iqgc_rasg"
+  ],
+  "rationale": "IqgC stimulates the GTPase activity of RasG in vitro. At the cup, RasG helps recruit IqgC. A change in binding can therefore change how much IqgC reaches the cup. The cellular comparisons do not isolate catalysis from recruitment. In AX2, vesicle size differed and the frequency comparison was inconclusive. In DdB, the rescue line formed smaller vesicles than the parent. Neither study measured fluid volume from all three dimensions of individual vesicles.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.1810268116",
+   "DOI:10.1098/rsob.230372"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/macropinocytosis.html#macropinocytosis-iqgc-recruitment-and-size"
+ },
+ {
+  "discussion_id": "magnetotaxis-native-tethers-and-sensory-coupling",
+  "prompt": "Resolve native molecular tethering and sensory coupling beyond the structural alignment branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "magnetotaxis",
+  "source_id": "traitmech:000176",
+  "source_file": "magnetotaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#magnetotaxis_magnetoskeleton_field_alignment"
+  ],
+  "rationale": "The primary-evidence graph links MamK/MamJ-associated chain configuration and MamY-associated positioning to controlled-field swimming in MSR-1. Native MamY-to-chain binding chemistry, potential active magnetosensory signaling and oxygen-gradient integration are not established by these experiments. Engineered nanobody tethering demonstrates mechanical capacity without proving native binding. Reduced MamJ-mutant speed may include additional genetic or physiological effects. Other taxa, paralogs and chain geometries require separate evidence; the inspected studies do not establish universal protein requirements. Detailed newer mechanisms remain outside this graph, not declared absent from the literature.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/magnetotaxis.html#magnetotaxis-native-tethers-and-sensory-coupling"
  },
  {
   "discussion_id": "mating-type-switching-scope",
@@ -16646,15 +20145,17 @@ window.searchData = [
  },
  {
   "discussion_id": "mating-type-switching-examples-and-mechanism",
-  "prompt": "Ground native switching mechanisms and natural strain examples before expanding the record.",
+  "prompt": "Resolve active HO identity, precise Rad52 action and additional native switching routes.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "mating-type switching",
   "source_id": "traitmech:000611",
   "source_file": "mating_type_switching.yaml",
-  "attaches_to": [],
-  "rationale": "Complete uninspected primary experiments and supplements, verify natural strain provenance and resolve active taxonomy before adding canonical examples. Distinguish sequence rearrangement, expressed mating identity, compatibility and completed sexual reproduction; no one readout establishes all the others. An engineered perturbation supports its specific experimental dependency, not a universal native mechanism. Resolve native protein accessions and source-bounded causal claims before adding a graph; do not use NONMECHANISTIC to bypass unresolved grounding. Keep actual abstract-verifier outcomes distinct from manual full-text checks. Source figure/Results evidence takes precedence over the conflicting repeat label noted in the evidence.",
+  "attaches_to": [
+   "causal_graphs#matswitch_ho_rad52_donor_repair"
+  ],
+  "rationale": "The new graph represents a qualified yeast MAT-repair mechanism with a natural-lineage ANE example. The source experiments have distinct strains and readouts: physical DNA intermediates, gene disruption, spore-clone viability, colony MAT PCR and sporulation. Current Rad52 is a strain-lineage reference; historical sequences and expressed isoforms remain unauthenticated. Inactive S288c P09932 is excluded as functional HO. The 1990 experiment cannot distinguish Rad52-mediated strand invasion from initiation of synthesis, and final repair resolution remains incompletely observed. ANE phenotype does not establish its exact active HO allele. Preserve the filamentous-fungal repeat-label conflict and incomplete S. pombe full-text access. Additional protein-specific and native-lineage work can refine this graph and add genuinely distinct fungal routes.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -16687,13 +20188,53 @@ window.searchData = [
   "source_name": "mitophagy",
   "source_id": "traitmech:000639",
   "source_file": "mitophagy.yaml",
-  "attaches_to": [],
-  "rationale": "The evidence uses reporter and perturbation strains; natural strain provenance is not independently established. Keep canonical examples unset rather than presenting deficient mutants as positive exemplars. Atg43 in fission yeast and Atg32 in budding yeast do not define a universal receptor inventory. Atg43 also has mitophagy-independent functions, so growth effects alone do not measure mitophagy. Require native taxon-paired protein accession checks and direct functional evidence before a causal graph. Do not encode mitochondrial genes or a detector profile as the phenotype, or require every degraded mitochondrion to be damaged.",
+  "attaches_to": [
+   "causal_graphs#mitophagy_atg43_adaptor"
+  ],
+  "rationale": "A representative Atg43 branch and qualified TFSP407 laboratory reporter example now have fresh primary whole-text, main-figure, supplemental control-figure, resource-table and native reference inspection. Natural prevalence and exact historical stock sequences remain unresolved. The O13709 strain 972 reference is not asserted identical to engineered TFSP stocks. Atg43-dependent growth, mitochondrial localization, adaptor activity, reporter degradation and long-term regrowth remain distinct. Atg32 and the older microautophagy sources retain historical abstract-only scope; no universal receptor inventory or damaged-only selection is imposed.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/mitophagy.html#mitophagy-exemplars-and-native-mechanisms"
+ },
+ {
+  "discussion_id": "mitophagy-atg43-regulation-and-assay-limits",
+  "prompt": "Resolve native adaptor regulation and route-specific degradation limits.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "mitophagy",
+  "source_id": "traitmech:000639",
+  "source_file": "mitophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#mitophagy_atg43_adaptor"
+  ],
+  "rationale": "The 2026 follow-up supports regulation but does not identify the upstream kinase, directly measure phosphoregulation of Atg8 binding or reconstitute purified Ppa2 catalysis. GFP tags alter Atg43 growth or phosphorylation kinetics; phosphomimetics are not phosphoserines. Tom70 retains mitochondrial Atg43 and residual reporter processing, leaving alternative mechanisms. Preserve the original Atg40/Atg43 caption, Yta4 transmembrane-end, supplemental-figure and lysate/band-shift wording discrepancies. Other supplemental pixels, 2026 strain/plasmid tables, raw blots, exact stock sequences and complete mass balance remain outside this inspection. No independent scientific sign-off or exhaustive literature/notice clearance is claimed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/mitophagy.html#mitophagy-atg43-regulation-and-assay-limits"
+ },
+ {
+  "discussion_id": "mitophagy-atg32-reporter-selectivity",
+  "prompt": "How much of the late mitochondrial signal reflects selective turnover?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "mitophagy",
+  "source_id": "traitmech:000639",
+  "source_file": "mitophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#mitophagy_atg32_atg11"
+  ],
+  "rationale": "The earlier abstract-based assessment covers the 2009 discovery papers and the 2007 route comparison. Later experiments distinguish binding, initiation and degradation. In S1 Data, mean mitochondrial Pho8 activity without Atg11 rose from 74.76% of vegetative control at baseline to 191.02% at 24 hours. A separate comparison implicates nonselective turnover. These observations leave the origin of the residual signal unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/mitophagy.html#mitophagy-atg32-reporter-selectivity"
  },
  {
   "discussion_id": "mucocyst-discharge-scope-and-homology",
@@ -16714,15 +20255,17 @@ window.searchData = [
  },
  {
   "discussion_id": "mucocyst-discharge-provenance-and-mechanism",
-  "prompt": "Resolve natural culture provenance and taxon-specific release mechanisms.",
+  "prompt": "Resolve strain provenance, docking versus fusion activity, and independent maturation routes.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "mucocyst discharge",
   "source_id": "traitmech:000684",
   "source_file": "mucocyst_discharge.yaml",
-  "attaches_to": [],
-  "rationale": "These experiments support a secretion phenotype in source-named Tetrahymena systems, not every protist bearing an extrusome. Natural culture provenance and strain-level taxonomy remain unchecked, so no canonical examples are assigned. A wildtype designation alone does not establish natural provenance; a mutant designation alone does not establish engineering. The MDL1 and CTH4 experiments motivate a future protein-resolved graph, but require taxon-paired accessions and separation of maturation, docking, fusion and cargo extrusion. Mechanism is deferred, not claimed absent; sequence features alone do not establish discharge. Do not infer a universal ecological role from induced secretion.",
+  "attaches_to": [
+   "causal_graphs#mdl1_docking_and_release"
+  ],
+  "rationale": "The representative Mdl1p graph addresses one induced route. Direct fusion measurements, cargo-normalized release, genotype reconciliation for the mapped lines, and the precise contribution of the associated proteins remain open. The SB210 locus example does not authenticate experimental stocks. The wild-type release example supports the species phenotype. The specific isolate remains unresolved. The CTH4 abstract supports a distinction between maturation and extrusion. A separate protein-resolved Cth4 pathway needs full primary evidence. No ecological or lineage-wide requirement is inferred.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -16748,7 +20291,7 @@ window.searchData = [
  },
  {
   "discussion_id": "myzocytosis-native-feeding-mechanism",
-  "prompt": "Separate observed aspiration from inferred apparatus and protein functions.",
+  "prompt": "What moves prey contents through the feeding tube after contact?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16756,10 +20299,29 @@ window.searchData = [
   "source_id": "traitmech:000631",
   "source_file": "myzocytosis.yaml",
   "attaches_to": [],
-  "rationale": "Fixed-cell contact ultrastructure does not establish every step by continuous observation. The 2023 paper cites earlier cytochalasin experiments; those experiments were not independently audited here. Its CellMask staining description alone is not accepted as proof of a specific actin mechanism. The 2024 molecular data are from a different isolate than the feeding micrographs, and trichocyst-mediated capture remains uncertain. The 2012 study did not measure the proposed toxin. Obtain taxon-paired functional evidence before adding protein accessions or a causal graph. Ancestral feeding and apicomplexan invasion similarities are hypotheses, not proof of one universal apparatus or molecular mechanism.",
+  "rationale": "In Oxytoxum lohmannii, a current carries prey to the feeding site. Some prey escape after contact. In other encounters, plastids change shape as they pass through the feeding tube. The surrounding canal accommodates the tube itself. What drives the plastids through it remains open.\n\nCooney et al. describe conventional phagocytosis of Rhodomonas salina when citing Gottschling et al. The cited study describes the alga passing through the tube and reports no visible remains outside. That account leaves open whether the cell crossed intact. The nearly intact cells that Cooney et al. saw inside food vacuoles belonged to other algae. The prey name and the point of contact alone cannot settle the feeding mode.\n\nA feeding tube can be visible even when the grazer has gone without food. Cooney et al. propose that the apparatus may need activation. The delay before feeding resumes, the time over which a prey cell shrinks and the duration of an entire encounter measure different events. The authors used different isolates for imaging and molecular data. The role of trichocysts in capture remains uncertain.\n\nIn Acineta tuberosa, haptocysts attach the tentacle to prey. Bardele and Grell propose that a membrane lines the tube during inflow. They leave open whether that lining is complete before the first material enters and what moves it inward.\n\nA grazer can keep plastids after whole-cell uptake. A diatom\u2019s contents can contract inside a feeding veil. Neither observation identifies the route of entry. Microtubules also occur in both veils and tubes. A plate that shifts to admit a food vacuole could make room for it without driving it inward.\n\nThe earlier Colpodella review found that fixed sections and membrane staining could not establish a specific role for actin. It did not cover the earlier experiments cited in that paper. The Karlodinium study did not measure the proposed toxin. Similarities to other forms of feeding or invasion leave the machinery unresolved.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 18,
+  "evidence_refs": [
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1038/s41598-024-56848-y",
+   "DOI:10.1038/s41598-024-56848-y",
+   "DOI:10.1073/pnas.2220100120",
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1111/j.1529-8817.1986.tb00021.x",
+   "DOI:10.1111/j.0022-3646.1992.00069.x",
+   "DOI:10.1111/j.0022-3646.1992.00069.x",
+   "DOI:10.1007/BF00331480",
+   "DOI:10.1007/BF00331480",
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1038/s41598-024-56848-y",
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1038/s41598-024-56848-y",
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1111/jeu.13050"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/myzocytosis.html#myzocytosis-native-feeding-mechanism"
  },
@@ -16832,16 +20394,23 @@ window.searchData = [
   "source_id": "traitmech:000174",
   "source_file": "naphthol_as_bi_phosphohydrolase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0016791 covers broad phosphatase activity at molecular-function scope, and no live GO class provides an exact naphthol-AS-BI-phosphate-specific phosphohydrolase production phenotype at organism-level scope.",
+  "rationale": "MicrO groups several Naphthol AS-BI names under the phosphoamidase assay (MICRO:0000670). Its formal definition points to N-phosphocreatine and creatine. The linked activity (GO:0050187) hydrolyzes a phosphorus\u2013nitrogen bond. The Naphthol AS-BI phosphate test concerns a phosphate ester. An assay name cannot establish an exact match to this cellular phenotype or identify its enzyme.\n\nThe expected product also matters. RHEA:15017 describes hydrolysis of a phosphate monoester and assigns the organic product to the alcohol class CHEBI:30879. Cleavage of the phosphate ester in the AS-BI reporter would expose a hydroxy group directly on an aromatic ring. That group is phenolic. The generic reaction does not identify the expected reporter product.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 6,
+  "evidence_refs": [
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://release.geneontology.org/2026-08-05/ontology/go-basic.obo",
+   "https://release.geneontology.org/2026-08-05/ontology/go-basic.obo",
+   "https://www.rhea-db.org/rhea/15017",
+   "https://www.ebi.ac.uk/chebi/CHEBI:30879",
+   "https://www.ebi.ac.uk/chebi/CHEBI:33853"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/naphthol_as_bi_phosphohydrolase_activity.html#naphthol-as-bi-phosphohydrolase-activity-xref-gap"
  },
  {
   "discussion_id": "naphthol-as-bi-phosphohydrolase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for the phosphohydrolase enzyme catalyzing naphthol-AS-BI-phosphate hydrolysis and its physiological substrate before constructing causal_graphs.",
+  "prompt": "Identify a microbial protein directly responsible for authenticated Naphthol-AS-BI-phosphate hydrolysis and verify the supported reaction products before adding a causal graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16851,11 +20420,26 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The current record carries two API ZYM diagnostic substrate/panel snippets (DOI:10.14202/vetworld.2024.143-149, DOI:10.1128/JCM.43.8.3713-3717.2005) without catalytic product or enzyme-identity quotes.",
+  "rationale": "Two links are missing. The substrate in a historical panel must be identifiable, and the reaction must be attributable to a particular microbial protein.\n\nThe 2009 API ZYM instructions specify Naphthol AS-BI phosphate for test 12. The 1986 tables use different names for the substrates. The test number alone cannot resolve whether the reagents were the same. Acid phosphatase also gives an unreliable proxy for this reaction. CPCC 101082\u1d40 and H-12\u1d40 show opposite combinations of the two results.\n\nAmong strains positive for the AS-BI test, all four combinations occur for acid and alkaline phosphatase. AF73-05CM02\u1d40 was negative for both, CPCC 101082\u1d40 positive only for alkaline, DSM 2489\u1d40 positive only for acid and RCC2812\u1d40 positive for both. The 2009 reading table uses 2-naphthyl phosphate at two pH values for the first two tests. At the acidic pH the AS-BI test changes the substrate. Neither of the two simpler tests is a prerequisite for an AS-BI signal. These comparisons cannot determine how many enzymes contribute in any strain.\n\nThe bacterial panels measure activity in whole cells. In Aspergillus niger 1617, several gel bands stained with the reporter. The purification that Nagasaki cites concerns another species. In Asteromonas gracilis, the azo dye marked where the reaction product accumulated, and diffusion can affect that pattern. These observations leave the catalyst and the identities of both products unresolved. A graph of reporter hydrolysis would need direct evidence for those links. A native substrate, a cellular location and a physiological benefit each need separate evidence.\n\nWhich product would a single cut release? MicrO names a phosphate ester of an anisidide and proposes 7-bromo-2-naphthol as the product. Cleaving just the phosphate ester would leave the amide attached. The expected organic fragment would retain 18 carbons and one nitrogen. A bromonaphthol has ten carbons and no nitrogen. The color reading cannot resolve this discrepancy. The glucuronide in test 15 has a related reporter but a different bond to cleave.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 16,
   "evidence_refs": [
-   "DOI:10.14202/vetworld.2024.143-149"
+   "DOI:10.14202/vetworld.2024.143-149",
+   "DOI:10.1128/JCM.43.8.3713-3717.2005",
+   "DOI:10.2323/jgam.14.263",
+   "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu175207266101974&disposition=inline",
+   "DOI:10.3389/fmicb.2022.1034816",
+   "DOI:10.3389/fmicb.2023.1285950",
+   "DOI:10.1099/ijsem.0.002140",
+   "DOI:10.2323/jgam.14.263",
+   "DOI:10.2323/jgam.14.263",
+   "DOI:10.1007/BF00429320",
+   "DOI:10.1007/BF00429320",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://ftp.ebi.ac.uk/pub/databases/chebi/archive/rel254/ontology/chebi.obo",
+   "DOI:10.1155/2021/8888641",
+   "DOI:10.1371/journal.pone.0322500",
+   "DOI:10.1371/journal.pone.0322500"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/naphthol_as_bi_phosphohydrolase_activity.html#naphthol-as-bi-phosphohydrolase-activity-causal-graph-source-gap"
@@ -16879,15 +20463,17 @@ window.searchData = [
  },
  {
   "discussion_id": "negative-autotropism-provenance-and-mechanism",
-  "prompt": "Resolve natural strain provenance and causal signals before enrichment.",
+  "prompt": "Resolve the avoidance signal, Tmk1 identity and growth-independent regulatory order.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "negative autotropism",
   "source_id": "traitmech:000603",
   "source_file": "negative_autotropism.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples are deferred until the original strain sources and NCBI identities are verified. The 1968 full paper remains unread; the 2025 Methods refer strain culture details to earlier studies and include a ro-1 mutant whose origin has not been verified here. Mutation alone does not establish genetic engineering or natural provenance. Inspect the original imaging datasets and movies before quantitative prevalence claims. Spatial constraints, directional memory and local resource gradients remain competing contributors. Neither paper establishes a universal signal/receptor chain. Resolve direct native perturbation evidence and taxon-paired protein accessions before a causal graph; NONMECHANISTIC is not a grounding bypass.",
+  "attaches_to": [
+   "causal_graphs#negative_autotropism_ste12_tmk1_contributions"
+  ],
+  "rationale": "The graph now records separate Ste12 and Tmk1 contributions from the primary Trichoderma study, with original avoidance images and Ste12 genotype controls. The Ste12 family/current IMI 206040 reference and species lineage are checked, while the experimental P1/ATCC 74058 stock remains distinct. Tmk1 retains a reviewed protein label without an exact accession or newly inspected knockout-construction source. Shared mutant phenotypes and Figure 9 are a regulatory model, not direct phosphorylation or epistasis evidence. Altered branching, reduced fusion/network connectivity and nutrient transport remain possible mediators; Tmk1 also has broader growth defects. Preserve the source 5141-kb prose versus5141-bp genotype-label discrepancy and the differing GABA Results/Discussion statements. The InterPro family description is AI-generated and unchecked, so it does not supply mechanism evidence. Legacy ro-1 origins, original prior microfluidic datasets, current movies and the 1968 full paper remain unresolved. Neither inhibitory cues nor local oxygen depletion establishes a universal receptor mechanism.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -16906,14 +20492,16 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "This is the microorganism's attracting capability, not its own chemotaxis or a nematode's sensory trait. Passive retention, co-occurrence, trapping, paralysis, killing or consumption alone are insufficient; attraction need not imply any of those outcomes. Neither infection nor predatory intent is required. Phenotype METPO:1000059 is the conservative parent; the trap-formation, fungal-nematophagy and lethal-nematicidal records are related, not equivalents or necessary parents. Pinned/current METPO annotations and templates yielded no exact active or deprecated counterpart in the documented screen. v597 proposes the missing class. No exact synonyms, xrefs or organism-level disjointness are asserted.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-023-43235-w"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/nematode_attracting_activity.html#nematode-attraction-scope-and-hierarchy"
  },
  {
   "discussion_id": "nematode-attraction-source-and-mechanism-limits",
-  "prompt": "Resolve source discrepancies and strain provenance before adding canonical taxa or microbial mechanisms.",
+  "prompt": "What evidence links a process in the producing microbe to directed nematode movement?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16921,10 +20509,13 @@ window.searchData = [
   "source_id": "traitmech:000721",
   "source_file": "nematode_attracting_activity.yaml",
   "attaches_to": [],
-  "rationale": "Hsueh's five-compound exclusivity caption conflicts with a 2-methyl-1-butanol medium-control signal in its source workbook; no exclusive chemical signature is adopted. The published review exchange questions sex-pheromone mimicry and adaptation; host neuronal genetics do not establish fungal genes. Choi's host odr-10 allele is ky32 in Methods/captions but ky10 in Results; no correction is inferred. Its shared supplement link yields a colony-count image, not a separately verified S2 diacetyl calibration. Choi's typeset PDF and complete raw statistics were not audited. Strain provenance and authority taxonomy remain unchecked for canonical-example purposes. No shared microbial mechanism, proteins or causal graph is asserted. Source hashes, native outcomes, bounded notice checks and inspection limits are retained in the source verification sidecar.",
+  "rationale": "UniProt lists CBS 115.81 and ATCC 24927 together in proteome UP000008784. NCBI places that strain under Orbilia oligospora. The shared culture designation helps identify the producer. Studies of trap formation and feeding address different outcomes. Their protein evidence cannot explain why a nematode approaches the fungus.\n\nNCBI lists Lactobacillus paracasei as a related synonym of Lacticaseibacillus paracasei. Choi and colleagues identified YSM0385 to species and Y091 only to genus. The species examples make no claim about the provenance of individual cultures.\n\nHsueh's five-compound exclusivity caption conflicts with a 2-methyl-1-butanol medium-control signal in its source workbook; no exclusive chemical signature is adopted. The published review exchange questions sex-pheromone mimicry and adaptation; host neuronal genetics do not establish fungal genes. Choi's host odr-10 allele is ky32 in Methods/captions but ky10 in Results; no correction is inferred. Its shared supplement link yields a colony-count image, not a separately verified S2 diacetyl calibration. Choi's typeset PDF and complete raw statistics were not audited.\n\nSource hashes, native outcomes, bounded notice checks and inspection limits are retained in the source verification sidecar.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pbio.3002400",
+   "DOI:10.1038/s41598-019-40493-x"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/nematode_attracting_activity.html#nematode-attraction-source-and-mechanism-limits"
  },
@@ -17056,13 +20647,53 @@ window.searchData = [
   "source_name": "nucleophagy",
   "source_id": "traitmech:000643",
   "source_file": "nucleophagy.yaml",
-  "attaches_to": [],
-  "rationale": "The microbial cell carrying out degradation has the phenotype, not a bacterium eliciting an animal-host response. Whole-nucleus turnover in multinucleate cells need not cause cell death. Do not equate blebs, puncta, inhibited autophagic bodies, gene presence or partial rate reductions with completed flux or total absence. The 2003/2008 PMN dependence conflict needs full-text assay reconciliation before protein-resolved causal claims. Canonical examples remain unset pending independent natural-strain provenance; do not infer origin from a mutant label. Native taxon-paired protein accessions and functional evidence are required before adding a causal graph.",
+  "attaches_to": [
+   "causal_graphs#nucleophagy_atg39_adaptor"
+  ],
+  "rationale": "A representative Atg39 cargo-adaptor branch and a qualified BY4741 Tal1 reporter example now have original source, figure, strain-table and reference-protein support. Preserve distinct micro and macro routes and nuclear parts versus whole nuclei. The older 2003/2008 PMN dependence conflict still needs full-text reconciliation before its own protein-resolved graph. Natural prevalence and exact stock sequences remain open. The S288c Q06159 reference is distinct from BY4741/BJ3505 tagged constructs. Puncta, membrane targeting and terminal turnover are separate endpoints: ALPS-targeted Atg39 can fail degradation, Dnm1 affects only part of delivery, and Apq12 loss can preserve recruitment while blocking release. These studies do not establish a universal receptor or complete nuclear mass balance.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/nucleophagy.html#nucleophagy-flux-exemplars-and-mechanism"
+ },
+ {
+  "discussion_id": "nucleophagy-atg39-release-and-source-limits",
+  "prompt": "Resolve membrane-release chemistry, alternate routes and exact constructs.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "nucleophagy",
+  "source_id": "traitmech:000643",
+  "source_file": "nucleophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#nucleophagy_atg39_adaptor"
+  ],
+  "rationale": "Atg39 cargo selection, deformation and autophagy-machinery engagement contribute to a representative macro route. The exact relationships among Dnm1, Apq12/Brr6/Brl1, INM fission, Scs2-associated delivery and phagophore engagement remain unresolved. Candidate luminal collars, vesicle fusion and copy-number thresholds are not directly reconstituted reactions. Source discrepancies include the 2022 Figure 3A CUP1 versus HRR25 label, S1A tag wording and distinct Heh1 truncations; the 2025 manuscript section-thickness, plasmid-name and caption inconsistencies; and UniProt motif/mutagenesis text. Preserve these without authenticating a reconstructed stock. Other fungal receptors, whole-nucleus turnover, natural prevalence and independent scientific review remain open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/nucleophagy.html#nucleophagy-atg39-release-and-source-limits"
+ },
+ {
+  "discussion_id": "nucleophagy-fission-yeast-cargo",
+  "prompt": "Which nuclear cargoes use other receptors or routes in fission yeast?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "nucleophagy",
+  "source_id": "traitmech:000643",
+  "source_file": "nucleophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#nucleophagy_epr1_npr1_adaptors"
+  ],
+  "rationale": "Epr1 or Npr1 restored processing of Pus1 and Bqt4 in the tested cells. The nucleoporin Nup82 retained substantial processing without either receptor. The mechanism for that residual turnover is open. The lower Ker1 mean in cells lacking Epr1 alone also cautions against assuming that the receptors have equivalent roles for every reporter. Other conditions, whole nuclei, exact reporter stock sequences and natural prevalence need separate evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/nucleophagy.html#nucleophagy-fission-yeast-cargo"
  },
  {
   "discussion_id": "o-antigen-barrier-vs-receptor-duality",
@@ -17100,7 +20731,7 @@ window.searchData = [
  },
  {
   "discussion_id": "oogamy-mechanism-and-provenance",
-  "prompt": "Resolve protein groundings and strain metadata before mechanism expansion.",
+  "prompt": "Reconcile the VSR1 sequence models and distinguish gamete differentiation from gamete size control.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -17108,7 +20739,7 @@ window.searchData = [
   "source_id": "traitmech:000621",
   "source_file": "oogamy.yaml",
   "attaches_to": [],
-  "rationale": "Oogamy is a gamete phenotype, not a MID/MAT sequence feature. The 2014 MID perturbations support sex-development causality in particular engineered backgrounds; they do not by themselves supply a universal mechanism for size asymmetry and female immotility. Resolve accessions and remaining source material before graph construction; no NONMECHANISTIC graph bypasses this gap. Do not turn 2018 PCR absence into demonstrated deletion or transfer the separate strain's failed crosses to all reference crosses. Preserve the collection-date discrepancy and later axenic status explicitly. Retain actual abstract-resolver verdicts separately from manual full-text source checks.",
+  "rationale": "The male differentiation experiments support a route to a fertile cross. They leave the basis of egg immotility, the quantitative size difference and the stage of the female defect unresolved. Compare the full VcRWP2 translation with the Eve reference and verify the MID allele of the experimental background before assigning an exact experimental sequence. Keep the Taiwanese collection dates unresolved. Failure of a PCR assay in another isolate cannot establish deletion. Preserve the distinction between abstract searches and full-text verification.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17209,8 +20840,61 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/osmotaxis.html#osmotaxis-mechanism-and-canonical-strains"
  },
  {
+  "discussion_id": "osmotaxis-primary-assay-and-sensor-boundaries",
+  "prompt": "Resolve osmosensing chemistry and cross-assay mediation beyond the representative bacterial branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "osmotaxis",
+  "source_id": "traitmech:000592",
+  "source_file": "osmotaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#osmotaxis_ecoli_mild_upshift_pathway"
+  ],
+  "rationale": "The added K-12 branch addresses receptor contributions and motor response under the mild-shock conditions, with spatial coupling explicitly inferred across primary assays. Large-shock pseudotumbling, possible channel or membrane mechanisms, receptor-level chemistry and long-term speed effects require distinct evidence. A retrieved LmAQP1 study measures glucose-capillary accumulation in L. donovani expressing an L. major protein; chemical specificity and osmotic mediation are not isolated by that assay alone. The Leslie and Barros record citations remain abstract-level context, and no Leishmania mechanism is added from them. Exact experimental receptor alleles remain unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/osmotaxis.html#osmotaxis-primary-assay-and-sensor-boundaries"
+ },
+ {
+  "discussion_id": "yeast-peroxide-response-readouts",
+  "prompt": "What accounts for the difference in catalase T activity between the two media?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "oxidative stress response",
+  "source_id": "traitmech:000079",
+  "source_file": "oxidative_stress_response.yaml",
+  "attaches_to": [],
+  "rationale": "Martins and English report similar peroxide sensitivity for all three strains in buffer. In nutrient-rich medium the cells lacking catalase T were more sensitive than the parent and the cells lacking catalase A. The comparison does not resolve how much of the activity difference reflects enzyme abundance, maturation or changes in catalytic activity per molecule. The protein abundance estimate in the opening sentence describes earlier work under different conditions. It cannot supply that comparison.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/oxidative_stress_response.html#yeast-peroxide-response-readouts"
+ },
+ {
+  "discussion_id": "catalase-t-gene-name-and-strain",
+  "prompt": "Which gene and strain does the yeast protein example identify?",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "oxidative stress response",
+  "source_id": "traitmech:000079",
+  "source_file": "oxidative_stress_response.yaml",
+  "attaches_to": [],
+  "rationale": "The opening comparison in the 2014 abstract spells the gene CCT1. The later comparisons use ctt1 for cells lacking catalase T. Hartig and Ruis identify the structural gene as CTT1. UniProtKB P06115 gives CTT1 and YGR088W for the S288c reference. The graph follows the sequence evidence for the name. The experimental strain and the spelling in the original full text still need checking.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/oxidative_stress_response.html#catalase-t-gene-name-and-strain"
+ },
+ {
   "discussion_id": "paedogamy-scope-and-hierarchy",
-  "prompt": "Separate gamete-cell fusion from autogamy and broader selfing.",
+  "prompt": "Which cells fuse when a study reports pedogamy?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -17218,7 +20902,7 @@ window.searchData = [
   "source_id": "traitmech:000624",
   "source_file": "paedogamy.yaml",
   "attaches_to": [],
-  "rationale": "Use the single-gametangium gamete-fusion sense established in the cited diatom literature. Autogamy traitmech:000622 denotes gametic-nuclear fusion in an unpaired undivided cell, without fusion of separate gametes; cytogamy traitmech:000623 concerns paired cells without nuclear exchange. Automixis is broader in Kaczmarska et al. section 5.2 and is not an exact synonym. Bagmet et al. calls automixis homothallic, whereas our existing homothallism traitmech:000609 is fungal-scoped; this usage does not make that record a parent. The parent gap is resolved by automixis traitmech:000625, whose single-meiotic-cell nuclear origin includes this operational scope. The broader terminology and mapping questions keep this discussion OPEN. Do not infer species-level disjointness or universal homozygosity, recombination rate, seasonal trigger or inability to outcross. Broader non-diatom usage and external equivalences need primary source review before expanding this operational scope.",
+  "rationale": "In the cited diatom literature, two gametes form by division within one gametangium and then fuse. Retain pedogamy as a spelling variant in this sense. In the yeast Phaffia rhodozyma, Bellora et al. (DOI:10.1186/s12864-016-3244-7, Background) and David-Palma et al. (DOI:10.1371/journal.pgen.1006110, Introduction) use the same word for conjugation between a mother cell and its bud. The latter paper also describes basidia arising from unconjugated cells. Neither the shared term nor the presence of a basidium establishes that two gametes developed inside one gametangium. Autogamy traitmech:000622 denotes gametic-nuclear fusion in an unpaired undivided cell, without fusion of separate gametes; cytogamy traitmech:000623 concerns paired cells without nuclear exchange. Automixis is broader in Kaczmarska et al. section 5.2 and is not an exact synonym. Bagmet et al. calls automixis homothallic, whereas our existing homothallism traitmech:000609 is fungal-scoped; this usage does not make that record a parent. The parent gap is resolved by automixis traitmech:000625, whose single-meiotic-cell nuclear origin includes this operational scope. The broader terminology and mapping questions keep this discussion OPEN. Do not infer species-level disjointness or universal homozygosity, recombination rate, seasonal trigger or inability to outcross. Broader non-diatom usage and external equivalences need primary source review before expanding this operational scope.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17227,7 +20911,7 @@ window.searchData = [
  },
  {
   "discussion_id": "paedogamy-mechanism-and-coverage",
-  "prompt": "Resolve nuclear cytology and molecular mechanisms beyond morphology.",
+  "prompt": "What brings the two gametes together, and when do their nuclei fuse?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -17235,10 +20919,18 @@ window.searchData = [
   "source_id": "traitmech:000624",
   "source_file": "paedogamy.yaml",
   "attaches_to": [],
-  "rationale": "This is a reproductive phenotype, not a literal locus or a plastid-marker sequence feature. The directly inspected microscopy supports a gamete-fusion interpretation but does not identify a protein-resolved causal pathway. No causal graph or accession-level protein claim is inferred from chloroplast shape, sequence similarity or terminology. Full Neidium methods and provenance, and stronger nuclear observations in the Nitzschia system, remain coverage gaps. Retain actual snippet-resolver outcomes separately from direct PDF, XML and abstract checks.",
+  "rationale": "Bagmet and colleagues describe two gametes fusing in Nitzschia acidoclinata. The timing of nuclear fusion remains open in that species. In Neidium cf. ampliatum, the nuclei fused after the auxospore began to expand. The species identification remains tentative pending the full account of the material.\n\nAn auxospore in a culture of one clone leaves the number of parent cells open. In Plagiogramma tsawwassen, even the mixed cultures resist a simple interpretation. Van4:1, Van4:7 and Van5:1 each failed to produce auxospores alone, yet every pair produced them. If each clone had one of two fixed mating roles, at least two of the three would share a role. The results alone cannot tell us which cells contributed to each auxospore.\n\nThe two views in Figure 3G and H show partners at different stages of development. The authors describe one nucleus in the male partner and two in the female. Under their definition, only the female cell had reached the gamete stage. The two cells came from separate gametangia.\n\nTo explain paedogamy, a study must connect the two gametes to a single gametangium and show what brings about their fusion. The proposed role of WDR55 in other diatoms rests on expression during several stages. The study leaves open which stage, if any, the protein affects. Chloroplast shape, photosynthetic and respiratory protein annotations, and observations of different partners in yeast cannot supply the missing link.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 7,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pone.0181413",
+   "DOI:10.1371/journal.pone.0181413",
+   "https://hal.science/hal-04526238",
+   "https://hal.science/hal-04526238",
+   "DOI:10.1371/journal.pone.0181413",
+   "DOI:10.1371/journal.pone.0181413",
+   "DOI:10.1371/journal.pone.0181413"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/paedogamy.html#paedogamy-mechanism-and-coverage"
  },
@@ -17261,7 +20953,7 @@ window.searchData = [
  },
  {
   "discussion_id": "pallium-feeding-native-mechanism",
-  "prompt": "Resolve membrane dynamics and native protein functions.",
+  "prompt": "How does the pallium change during digestion, and which proteins move nutrients into the cell?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -17269,7 +20961,7 @@ window.searchData = [
   "source_id": "traitmech:000632",
   "source_file": "pallium_feeding.yaml",
   "attaches_to": [],
-  "rationale": "The 1992 Discussion proposes digestive-granule functions, membrane storage and transport routes from ultrastructure. It explicitly leaves fixation artifacts versus biological inner-membrane reorganization unresolved and requests time-course evidence. Apparatus similarity to peduncles does not prove identical feeding mechanics or protein function. Obtain taxon-paired functional and accession evidence before adding protein examples or a causal graph. No actin, centrin or enzyme accession is inferred from micrographs, and no gene or profile is treated as proof of this feeding phenotype.",
+  "rationale": "The spreading pallium explains how Oblea rotunda surrounds food outside the cell body. How the membrane changes during digestion remains open. In sections of Protoperidinium spinulosum, the inner membrane may have reorganized in life or disappeared during fixation. The 1992 authors propose functions for granules and routes for transport. Neither these proposals nor structural similarities to peduncles identify a motor, digestive enzyme or transporter. A molecular graph needs functional evidence and verified protein accessions from the same feeder. Sequence similarity alone cannot establish this phenotype.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17311,6 +21003,28 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/parasexuality.html#parasexuality-mechanism-and-strain-provenance"
  },
  {
+  "discussion_id": "parasexuality-mode-of-ploidy-reduction",
+  "prompt": "What distinguishes chromosome loss from meiosis when progeny inherit markers from both parents?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "parasexuality",
+  "source_id": "traitmech:000607",
+  "source_file": "parasexuality.yaml",
+  "attaches_to": [],
+  "rationale": "Reassortment shows that progeny inherited a new combination of markers. Both cycles can produce that outcome. To support parasexuality, the evidence must connect nuclear fusion to a reduction in ploidy through chromosome loss in the same lineage. Markers on separate chromosomes can reveal assortment. Two markers on one chromosome can reveal exchange within it. Neither observation identifies how the cell reduced its chromosome complement. A change in spore viability also leaves that question open.",
+  "num_experiments": 0,
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.5598/imafungus.2015.06.01.13",
+   "DOI:10.7554/eLife.79114",
+   "DOI:10.7554/eLife.79114",
+   "DOI:10.1371/journal.pgen.1006110"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/parasexuality.html#parasexuality-mode-of-ploidy-reduction"
+ },
+ {
   "discussion_id": "pexophagy-selectivity-and-route-scope",
   "prompt": "Review route-inclusive phenotype against narrower GO terminology.",
   "kind": "CURATION_TODO",
@@ -17336,13 +21050,38 @@ window.searchData = [
   "source_name": "pexophagy",
   "source_id": "traitmech:000640",
   "source_file": "pexophagy.yaml",
-  "attaches_to": [],
-  "rationale": "The evidence uses reporter and perturbation strains; natural strain provenance is not independently established. Keep canonical examples unset rather than presenting deficient mutants as positive exemplars. Historical Pichia names also need strain-specific taxonomic review. Atg36 in budding yeast and PpAtg30 do not define a universal receptor inventory; putative BLAST orthologues are not functional protein examples. Require native taxon-paired protein accession checks and direct functional evidence before a causal graph. Neither an ATG locus nor a detector profile is the phenotype, and neither starvation nor damaged cargo is universally required.",
+  "attaches_to": [
+   "causal_graphs#pexophagy_atg36_adaptor"
+  ],
+  "rationale": "A representative Atg36 branch and qualified VDY5859 laboratory reporter example now have fresh primary-text, main-figure, selected supplemental, strain-table and native reference inspection. Natural prevalence and exact physical stock sequences remain unresolved. The reviewed S288c P46983 reference is distinct from engineered BY4741/BY4742/W303 stocks. Historical Pichia routes retain abstract-only source scope and require taxon-specific review. Atg36 and Atg30 do not define a universal receptor inventory. The fetched P46983 response lacks InterPro/Pfam cross-references; this bounded finding does not prove no exact family term exists anywhere. Registry mitophagy annotation is not treated as a newly verified mechanism. Neither ATG presence, puncta nor reporter abundance alone is the phenotype.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/pexophagy.html#pexophagy-exemplars-and-native-mechanisms"
+ },
+ {
+  "discussion_id": "pexophagy-atg36-regulation-and-assay-limits",
+  "prompt": "How does ATP hydrolysis by Pex1/6 limit Atg36 phosphorylation at the peroxisome?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "pexophagy",
+  "source_id": "traitmech:000640",
+  "source_file": "pexophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#pexophagy_atg36_adaptor",
+   "causal_graphs#pexophagy_atg36_regulation"
+  ],
+  "rationale": "Atg36 AIM perturbations delay rather than universally abolish processing; Atg11/Atg8 nuclear competition does not establish physiological binding chronology. Pex1/6 directly inhibits Hrr25 phosphorylation in a soluble assay, but its molecular processing mechanism and physiological damage-sensing role remain unresolved. Pex3 association is not a demonstrated purified Pex3-exportomer interface. Protein-complex, phosphorylation and degradation assays have distinct strain backgrounds. Preserve original construct/caption, detergent, residue-number and timing discrepancies. Reporter processing is not complete peroxisomal mass balance or a universal membrane route; other original supplemental data and independent scientific sign-off remain outside this review. The regulatory graph distinguishes inhibition in a soluble reaction from the contribution of Atg11 to turnover in cells. The results leave open whether Pex1/6 limits kinase access, changes receptor conformation or alters receptor residence at the membrane. Cytosolic phosphorylation alone cannot establish cargo degradation.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.7554/eLife.74531",
+   "DOI:10.7554/eLife.74531"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/pexophagy.html#pexophagy-atg36-regulation-and-assay-limits"
  },
  {
   "discussion_id": "ph-taxis-scope-and-mapping-boundaries",
@@ -17379,6 +21118,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/ph_taxis.html#ph-taxis-mechanism-and-canonical-strains"
  },
  {
+  "discussion_id": "ph-taxis-primary-receptor-scope",
+  "prompt": "Extend the representative mechanism while resolving strain and sensing chemistry limits.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "pH taxis",
+  "source_id": "traitmech:000591",
+  "source_file": "ph_taxis.yaml",
+  "attaches_to": [
+   "causal_graphs#ph_taxis_bacillus_receptor_contributions"
+  ],
+  "rationale": "The 2026-12-10 primary assessment addresses the Bacillus portion of the earlier mechanism request. Whole-cell phenotype is anchored at species level to OI1085 experiments; native strain 168 references are separately qualified. Direct protonation, hydrogen bonds, receptor phosphorylation and complete motor coupling were not measured by the selected experiments. The Helicobacter citation remains abstract-level context and requires a separate primary mechanism review. Residual taxis, additional adaptation systems, expression-dependent TlpA behavior and other microbial lineages remain extension targets. A shared domain or historical gene alias is not an exact receptor identity.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/ph_taxis.html#ph-taxis-primary-receptor-scope"
+ },
+ {
   "discussion_id": "ph-tropism-growth-direction-and-assay-boundaries",
   "prompt": "Keep pH-directed growth distinct from taxis, tolerance and growth rate.",
   "kind": "CURATION_TODO",
@@ -17397,15 +21155,17 @@ window.searchData = [
  },
  {
   "discussion_id": "ph-tropism-strain-provenance-and-spatial-mechanism",
-  "prompt": "Resolve strain identity and the spatial-sensing mechanism before enrichment.",
+  "prompt": "Resolve local pH sensing, Mpk1 isoform identity and growth-independent PmaA effects.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "pH tropism",
   "source_id": "traitmech:000602",
   "source_file": "ph_tropism.yaml",
-  "attaches_to": [],
-  "rationale": "Fernandes Methods identify Fol4287 (FGSC 9935), whereas Table S1 labels its wild type FGSC 4287. Reconcile the collection label and verify natural provenance and NCBI identity before canonical examples. Yamamoto Table S1 lists engineered backgrounds including TH122. Keep spatial-gradient orientation separate from uniform pH shifts, cytosolic-pH regulation and invasion assays. Kinase perturbations support context-specific contributions, not a universal receptor or a complete spatial-sensing chain. Resolve native, taxon-paired protein accessions and direct causal links before adding a mechanism graph; NONMECHANISTIC is not a grounding bypass.",
+  "attaches_to": [
+   "causal_graphs#ph_tropism_fungal_genetic_contributions"
+  ],
+  "rationale": "The graph now records Mpk1 deletion/complementation and a qualified PmaA repression/derepression contribution in separate fungal branches. The current PmaA reference is supported by reciprocal native gene/product links, complete reference-sequence equality, family identity and taxon metadata; exact SNT128/RH6 construct sequences are not assigned. The native X0BN28 candidate belongs to a different Fusarium strain/form despite an identical 418-residue Fol4287 RefSeq translation, and the locus also has a 312-residue product. No assayed Mpk1 isoform or cross-strain phenotype transfer is inferred. The original Fernandes collection-label discrepancy and Yamamoto summary-abstract conflict remain unresolved. Spatial pH sensing and the local signaling order need direct tests. Uniform-shift MAPK/pHc/lipid results do not establish the spatial mechanism; Fusarium Ypk1 functionality was not successfully tested by the engineered alleles. PmaA growth and acid-intolerance effects require separation from orientation. Microtubule and growth-machinery correlations do not establish the proposed transporter-to-tip causal chain.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17438,13 +21198,34 @@ window.searchData = [
   "source_name": "phagocytosis",
   "source_id": "traitmech:000627",
   "source_file": "phagocytosis.yaml",
-  "attaches_to": [],
-  "rationale": "The observed cellular uptake phenotypes do not identify a universal microbial protein mechanism. Collar-link composition in S. rosetta remains unresolved. The coccolithophore study's KEGG and Swiss-Prot sequence annotations concern RCC1455 transcripts and G. huxleyi gene models, not direct validation of the RCC1456 uptake mechanism. Keep strain provenance, homology, localization, experimental dependence and nutrient assimilation as separate evidence requirements. Inspect supplements and obtain taxon-paired native protein evidence before adding a causal graph or protein accessions.",
+  "attaches_to": [
+   "causal_graphs#phagocytosis_forg_contribution"
+  ],
+  "rationale": "The representative Dictyostelium ForG branch adds native cellular and purified-fragment evidence without assigning that mechanism to other microbial phagocytes. Collar-link composition in S. rosetta remains unresolved. The coccolithophore pathway candidates derive from RCC1455 transcripts and G. huxleyi models rather than protein perturbations in assayed RCC1456. Exact assay-stock sequence matching, wider native mechanisms and nutritional assimilation remain separate evidence requirements.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/phagocytosis.html#phagocytosis-native-mechanism-evidence"
+ },
+ {
+  "discussion_id": "phagocytosis-forg-mediation",
+  "prompt": "Resolve the causal coupling of ForG assembly activity and particle engulfment.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phagocytosis",
+  "source_id": "traitmech:000627",
+  "source_file": "phagocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#phagocytosis_forg_contribution"
+  ],
+  "rationale": "In the 2016 study the authors measured growth after restoring ForG. They measured particle uptake separately. Their 25 cup contours per line sample individual cups. In 2023 K\u00f6rber et al. measured yeast particle uptake directly after restoring ForB to cells lacking both proteins (Figure S4D). Figure S7C shows actin profiles of the particular cups in S7B. These observations support a contribution from ForB when ForG is absent. They leave open how much of the uptake effect follows from actin assembly at the base. Movement of a closed phagosome occurs after internalization. Ras interaction assays leave purified binding and relief of full-length autoinhibition open. The exact match of Q1ZXK2 to LN901451 and of Q54SP2 to the assayed protein remains unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/phagocytosis.html#phagocytosis-forg-mediation"
  },
  {
   "discussion_id": "phagotrophy-nutrition-and-hierarchy-scope",
@@ -17472,13 +21253,34 @@ window.searchData = [
   "source_name": "phagotrophy",
   "source_id": "traitmech:000628",
   "source_file": "phagotrophy.yaml",
-  "attaches_to": [],
-  "rationale": "Growth and isotope incorporation establish nutritional use without identifying a universal phagosomal digestion or assimilation mechanism. Distinguish prey origin, release of dissolved metabolites, direct organic assimilation and respiration followed by carbon refixation. Isotope mass balance does not by itself separate all these routes. Sequence annotation or differential expression alone would not establish native protein function. Obtain taxon-paired functional evidence and inspect relevant supplements before adding protein accessions or a causal graph.",
+  "attaches_to": [
+   "causal_graphs#phagotrophy_wash_contribution"
+  ],
+  "rationale": "The representative amoebal WASH branch now supplies native functional evidence for phagosomal proteolysis and prey-qualified growth. It does not transfer a protein mechanism to BG-1, identify a universal phagotrophic pathway or separate every direct organic-assimilation and respiration/refixation route. Growth and isotope incorporation remain complementary endpoints from different organisms. Relevant main assays were inspected; supplementary uptake controls, cited constructs, exact stock sequences and a selective mediation experiment remain unverified.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/phagotrophy.html#phagotrophy-assimilation-mechanism-evidence"
+ },
+ {
+  "discussion_id": "phagotrophy-wash-nutritional-mediation",
+  "prompt": "Resolve how WASH-dependent trafficking contributes to prey-specific nutritional growth.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phagotrophy",
+  "source_id": "traitmech:000628",
+  "source_file": "phagotrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#phagotrophy_wash_contribution"
+  ],
+  "rationale": "The knockout changes phagosomal degradation, hydrolase distribution and prey-dependent growth, without selectively isolating the degradation step as the cause of growth impairment. Whole-cell enzyme activity is not phagosomal activity, and fixed localization is not recycling flux. Figure 8 is a model. Native reference Q54CK9 does not authenticate experimental Ax2/Ax3 sequences. The prey-qualified plaque-growth process remains reviewed label-only; generic growth GO:0040007 describes size or mass increase and is not accepted as exact identity for this composite endpoint.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/phagotrophy.html#phagotrophy-wash-nutritional-mediation"
  },
  {
   "discussion_id": "phenylalanine-arylamidase-activity-xref-gap",
@@ -17499,24 +21301,63 @@ window.searchData = [
  },
  {
   "discussion_id": "phenylalanine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for phenylalanyl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
+  "prompt": "Maintain the source-backed representative reporter-hydrolysis branch and its experimental limits.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "phenylalanine arylamidase activity",
   "source_id": "traitmech:000168",
   "source_file": "phenylalanine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#phenylalanine_arylamidase_pepn_hydrolysis"
   ],
-  "rationale": "The current record carries two diagnostic enzyme-panel survey snippets (DOI:10.1099/ijsem.0.006017, DOI:10.1128/JCM.40.9.3427-3431.2002) without verbatim catalytic reaction quotes.",
+  "rationale": "Primary purified microbial aminopeptidase assays now support the reported Phe-AMC branch. Current protein identity, measured reporter release and inferred net coproducts remain distinct from diagnostic positivity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1128/JB.00108-12"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/phenylalanine_arylamidase_activity.html#phenylalanine-arylamidase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "photoautotrophic-compartment-and-energy-limits",
+  "prompt": "Resolve organism-matched energy/carbon flux and native carboxysome regulation while preserving alternative photoautotrophic realizations.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photoautotrophic",
+  "source_id": "METPO:1000656",
+  "source_file": "photoautotrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#photoautotrophic_cyanobacterial_carbon_fixation"
+  ],
+  "rationale": "The selected studies concern distinct organisms and assays. Reverse NDH-1 flux in engineered PSI-less cells remains proposed; CsoSCA allostery was measured in a truncated recombinant protein, not native growth; the PCC7942 CA experiment is available as an inspected primary abstract with original full-paper access failures retained. B5ILN4 demerged to deleted A0ACD6B9N8, so no active UniProt CsoSCA example is claimed. The previous quantified oxygenase-suppression claim, combined ATP/NADPH chemical, whole-cycle Rubisco catalysis and direct cycle-to-biomass output are replaced. Incident-light emission grounding and overbroad IPR033966 enzyme identity are removed locally. The previous Chlorobaculum example is outside the currently inspected physiological evidence, not asserted incapable of photoautotrophy. Anoxygenic alternatives and matched in-vivo transport/CA/carboxylation budgets remain outside this representative graph.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photoautotrophic.html#photoautotrophic-compartment-and-energy-limits"
+ },
+ {
+  "discussion_id": "photoheterotrophic-matched-native-energy-carbon-flux",
+  "prompt": "Resolve native energy-to-carbon coupling without merging reaction-center and retinal-pump systems.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photoheterotrophic",
+  "source_id": "METPO:1000657",
+  "source_file": "photoheterotrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#photoheterotrophic_reaction_center_energy_and_carbon",
+   "causal_graphs#photoheterotrophic_retinal_energy_and_growth"
+  ],
+  "rationale": "Representative mechanisms cover distinct organisms and preparations. OCh114 ATP/proton measurements, NAP1 carbon yield, recombinant PR energy assays and MED134 growth/isotope/transcript results do not constitute a matched cellular energy/carbon budget. MED134 enzyme fluxes and signaling links, native ATP synthase identities, substrate-dependent light effects and the breadth of other reaction-center realizations need organism-matched primary evidence. The full MED1342014 main text, Table1 and figure captions were inspected; figure pixels, supplements and raw data were not. The2011 retinal-inhibition source was inspected only as a complete primary abstract. The former whole-cell NAD(P)H impossibility edge is removed because pump chemistry does not determine every coupled cellular redox route. Legacy encyclopedia citations and taxon examples are replaced by the selected directly assessed sources; identity, hierarchy and REVIEWED mapping status remain unchanged.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photoheterotrophic.html#photoheterotrophic-matched-native-energy-carbon-flux"
  },
  {
   "discussion_id": "photokinesis-speed-and-direction-boundaries",
@@ -17545,12 +21386,90 @@ window.searchData = [
   "source_id": "traitmech:000587",
   "source_file": "photokinesis.yaml",
   "attaches_to": [],
-  "rationale": "Qualified experimental observations are retained without canonical taxa pending independent CE2205 lineage verification or a fully inspected algal strain source. Collection provenance alone does not establish unperturbed natural ancestry. Mechanism discussion in the sources does not establish one universal receptor, and the algal abstract only suggests rhodopsin participation. A mechanistic graph is deferred pending source-backed causal edges and eligible taxon-paired protein examples. Do not borrow the generic motile graph or use NONMECHANISTIC to bypass this gap.",
+  "rationale": "A conditional recombinant proteorhodopsin mechanism and a distinct native AJ10 light-speed exemplar are now represented. The reviewed EBAC31A08 reference supports pump function, not donor-organism locomotion or exact identity to the Walter construct. CE2205 natural-isolation history and algal strain details remain unresolved. AJ10 CyaA lacks an authenticated exact protein reference in the inspected sources; the empty AJ10 UniProt query is a query-specific gap, not global absence. No generic motile graph or nonmechanistic bypass is used.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/photokinesis.html#photokinesis-strain-and-mechanism-grounding"
+ },
+ {
+  "discussion_id": "photokinesis-alternative-mechanisms-and-assay-limits",
+  "prompt": "Resolve native protein identities and alternative energy/signaling routes without mixing experimental systems.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photokinesis",
+  "source_id": "traitmech:000587",
+  "source_file": "photokinesis.yaml",
+  "attaches_to": [
+   "causal_graphs#photokinesis_proteorhodopsin_motor_support"
+  ],
+  "rationale": "AJ10 genetics and cAMP complementation support a signaling route, but the exact CyaA sequence, SI procedures, flavin identity and downstream antiporter remain unresolved here. A recovery half-time differs between the Xu prose and Figure 4 caption, so no value is selected. The algal abstract only suggests rhodopsin participation. The Streif archaeal abstract supports ATP dependence while leaving direct ATP drive versus an ATP-generated nonproton gradient open; the earlier Staudinger dissertation is not the completed experiment. The Walter supplement/raw trajectories are uninspected, and the single illustrated swimming track is not population replication.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photokinesis.html#photokinesis-alternative-mechanisms-and-assay-limits"
+ },
+ {
+  "discussion_id": "photolithoautotrophic-donor-carbon-and-regulation-limits",
+  "prompt": "Resolve native donor-to-carbon flux and endogenous carbon-status regulation across photolithoautotrophic implementations.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photolithoautotrophic",
+  "source_id": "METPO:1000665",
+  "source_file": "photolithoautotrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#photolithoautotrophic_water_donor_carbon_fixation"
+  ],
+  "rationale": "The representative oxygenic graph separates energy supply, Rubisco chemistry and the complete cycle. PCC7942 sucrose perturbations measure prepared-extract capacity and abundance without identifying the endogenous sensor, intrinsic turnover change or matched native flux. Reporter foci do not prove carboxysome size. The current Q31NB3 proteome differs from the historical study database, and experimental stocks were not sequence-authenticated. Native source-file failures and the provider extraction limits are retained. Alpha-CA allostery and a generic transporter family are not imported into this beta-carboxysomal context. Anoxygenic routes, other fixation cycles and complete matched carbon/ATP budgets remain outside the representative graph. Removal of the prior Chlorobaculum canonical example does not establish incapability.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photolithoautotrophic.html#photolithoautotrophic-donor-carbon-and-regulation-limits"
+ },
+ {
+  "discussion_id": "photolithotrophic-donor-and-energy-limits",
+  "prompt": "Resolve native sulfur-electron routing and organism-matched donor, light-energy and carbon-assimilation budgets.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photolithotrophic",
+  "source_id": "METPO:1000658",
+  "source_file": "photolithotrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#photolithotrophic_inorganic_electron_donors",
+   "causal_graphs#photolithotrophic_iron_donor"
+  ],
+  "rationale": "The sulfur study lacks complementation and native quinone-specific assays. Residual low-sulfide growth, precise SQR membrane orientation and sulfide toxicity remain unresolved. Type I activity is measured through heterologous spinach FNR, not native NADPH or carbon-fixation flux. The iron branch preserves the unmeasured PioA-to-PioC handoff and context-dependent PioB results. The old direct photosynthesis-to-biomass and universal sulfide-to-elemental-sulfur shortcuts are removed. Broad definition/hierarchy and historical definition citation remain; that review is not newly authenticated. Canonical examples are narrowed to currently assessed donor physiology; omission of the prior cyanobacterial example does not imply incapability. Oxygenic and other inorganic-donor realizations remain outside these representative graphs.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photolithotrophic.html#photolithotrophic-donor-and-energy-limits"
+ },
+ {
+  "discussion_id": "photoorganoheterotrophic-context-specific-redox-and-diel-mechanisms",
+  "prompt": "Resolve organism-matched energy/redox budgets and diel signaling without generalizing the representative systems.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photoorganoheterotrophic",
+  "source_id": "METPO:1000659",
+  "source_file": "photoorganoheterotrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#photoorganoheterotrophic_light_energy_and_physiology",
+   "causal_graphs#photoorganoheterotrophic_organic_carbon_redox"
+  ],
+  "rationale": "OCh114 proton/ATP assays, NAP1 yield, ULC335 pigment-mutant physiology and CGA009 isotope/genetic experiments are different biological contexts. ULC335 sensor-to-transcription causation, repair versus repopulation, carbon recycling and native ATP/PMF flux remain unresolved; insertion pleiotropy and uninspected supplements limit specificity. CGA009 cofactor assignments and biomass composition are model assumptions; alternate-electron-sink kinetics and individual Rubisco-form contributions remain unresolved. Native Methods/caption and H2-unit discrepancies are retained as limitations. The former broad TypeI/Fe-S branch and universal photosynthesis-operon annotation are removed because the selected evidence does not establish those implementations; this does not exclude other supported lineages. The definition explicitly adds organic electron donors to the local METPO wording, with the upstream omission preserved in the research provenance. Previously cited encyclopedia chapters and unassessed canonical examples are replaced by directly assessed sources.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photoorganoheterotrophic.html#photoorganoheterotrophic-context-specific-redox-and-diel-mechanisms"
  },
  {
   "discussion_id": "phototaxis-direction-and-mapping-boundaries",
@@ -17587,6 +21506,44 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/phototaxis.html#phototaxis-mechanism-and-optical-provenance"
  },
  {
+  "discussion_id": "phototaxis-tax1-native-coupling-and-motor-handoff",
+  "prompt": "Resolve native Tax1 phosphotransfer and the causal handoff to pilus activity.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phototaxis",
+  "source_id": "traitmech:000588",
+  "source_file": "phototaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#phototaxis_tax1_phosphotransfer_orientation"
+  ],
+  "rationale": "The representative graph uses Han et al. 2024 kinase-region biochemistry and PCC-M genetic/dosage effects while preserving their assay boundaries. Full-length purified PixL was inactive under the tested conditions despite a full-length requirement in cells. Native phosphorylation occupancy, PixJ activation of PixL and the precise PixH turnover route need direct evidence. Han et al. 2022/2024 yeast two-hybrid interactions and tagged PixG localization do not directly compare purified phosphorylated/unphosphorylated binding or establish PilB1 ATPase activation/recruitment. D326A can alter basal conformation, and both tagged PixG variants remain positively phototactic in wild-type backgrounds. Native-locus PixH loss and PixH excess have different causal contexts. Kazusa reference homologs are not verified exact PCC-M alleles; no Kazusa phenotype exemplar is added. Existing optical-parameter discrepancies and algal branch gaps remain unchanged.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/phototaxis.html#phototaxis-tax1-native-coupling-and-motor-handoff"
+ },
+ {
+  "discussion_id": "phototrophic-primary-energy-context",
+  "prompt": "Extend matched native mechanisms while preserving the primary-light-energy trophic criterion.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phototrophic",
+  "source_id": "METPO:1000660",
+  "source_file": "phototrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#phototrophic_light_energy_capture"
+  ],
+  "rationale": "The graph represents purple-bacterial mechanisms and native growth controls. Oxygenic and retinal-based cases require separately matched physiology; a recombinant ATP increase or pigment alone does not establish primary energy use. Detailed carotenoid transfer, carbon/redox budgets, condition-dependent energy fractions and assembly order remain separate evidence requirements.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/phototrophic.html#phototrophic-primary-energy-context"
+ },
+ {
   "discussion_id": "phototropism-growth-and-direction-boundaries",
   "prompt": "Preserve growth, locomotion and response-direction distinctions.",
   "kind": "CURATION_TODO",
@@ -17613,12 +21570,31 @@ window.searchData = [
   "source_id": "traitmech:000598",
   "source_file": "phototropism.yaml",
   "attaches_to": [],
-  "rationale": "Retain genetic and heterologous evidence at its measured scope. Neither a yeast interaction assay nor copurification in E. coli proves the native light-dependent interaction or the full route from photoreception to asymmetric growth. Inspect the unavailable Sanz supplement and newer primary work, and resolve eligible taxon-paired protein accessions before adding a mechanistic graph. Do not transfer plant phototropin signaling to fungi or use NONMECHANISTIC to bypass protein-grounding requirements.",
+  "rationale": "Native MadA/MadB/MadC genetic contributions and separately scoped heterologous interactions are now represented with five eligible NRRL1555 references. Original main PDFs, the MadC supplement and primary sequence depositions were inspected. Sanz 2009 supplementary content remains inaccessible. Native light-dependent assembly, direct promoter occupancy, Ras activity and the route to asymmetric growth remain unresolved; yeast association, complementation and mycelial transcription do not prove that route.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/phototropism.html#phototropism-native-mechanism-grounding"
+ },
+ {
+  "discussion_id": "phototropism-reference-mapping-and-assay-limits",
+  "prompt": "Resolve native growth-control intermediates and retain accession and assay boundaries.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phototropism",
+  "source_id": "traitmech:000598",
+  "source_file": "phototropism.yaml",
+  "attaches_to": [
+   "causal_graphs#phototropism_fungal_mad_proteins"
+  ],
+  "rationale": "The 2006 footnote reverses DQ229145/wcoA and DQ229146/madA relative to native deposited CDS features. Complete deposited MadA, MadB and MadC translations match the selected NRRL1555 references; current L51 entries and historical constructs remain distinct. MadC/Ras associations and yeast complementation do not establish native GTP hydrolysis or growth polarity. The 2017 downregulated-gene count differs between prose and Figure 4. Sanz SI, raw RNA-seq and three supplementary spreadsheets remain uninspected. Retain these gaps without importing plant or other-fungus pathways.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/phototropism.html#phototropism-reference-mapping-and-assay-limits"
  },
  {
   "discussion_id": "pinocytosis-scope-and-hierarchy",
@@ -17665,13 +21641,34 @@ window.searchData = [
   "source_name": "pinocytosis",
   "source_id": "traitmech:000635",
   "source_file": "pinocytosis.yaml",
-  "attaches_to": [],
-  "rationale": "The two experimental papers concern Acanthamoeba and do not establish independent taxon replication. The 1972 nonconcentrative uptake interpretation is study-specific. Tracer loss, metabolism and static membrane profiles limit rate and route inference; the actual figures remain unaudited. Respiratory-inhibitor sensitivity does not identify a particular uptake protein. HRP is an external tracer, not a native microbial protein exemplar. No protein accessions or causal graph are inferred.",
+  "attaches_to": [
+   "causal_graphs#pinocytosis_iqgc_fluid_uptake"
+  ],
+  "rationale": "The retained Acanthamoeba experiments do not identify a native uptake protein or independently establish their detailed route. A new, separately scoped Dictyostelium IqgC branch supplies a representative fluid-uptake mechanism; it does not transfer the protein dependency to Neff or resolve the old tracer and figure-access limitations. Respiratory-inhibitor sensitivity still does not identify a particular protein, and external HRP remains a tracer. Other microbial pinocytic routes and native Acanthamoeba molecular dependencies remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/pinocytosis.html#pinocytosis-native-mechanism"
+ },
+ {
+  "discussion_id": "pinocytosis-iqgc-catalysis-and-uptake",
+  "prompt": "Separate IqgC GAP activity from its cellular suppression of fluid uptake.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "pinocytosis",
+  "source_id": "traitmech:000635",
+  "source_file": "pinocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#pinocytosis_iqgc_fluid_uptake"
+  ],
+  "rationale": "Purified-protein assays support RasG GTPase stimulation, while genetic perturbation supports a negative contribution of IqgC to macropinocytosis. The graph deliberately records these as separate outgoing edges from IqgC. No activity-to-uptake edge asserts that catalysis alone mediates the phenotype: the R205A mutant also loses RasG binding and cup recruitment, while partner/scaffolding roles remain possible. AX2 and DdB have different NF1 backgrounds; rescue dosage differs from endogenous expression. Nonzero residual uptake, unchanged 2019 cup frequency, nonsignificant WT-versus-overexpression cup size and independent 2024 residence-time comparisons constrain overgeneralization. Rab5A overexpression/knockout asymmetry and biochemical assay interference leave physiological competition and maturation unresolved. Q54I64 is an unreviewed AX4 genome reference with native proteome membership and a preliminary-sequence caution, not an authenticated assay stock. Separate supplements, raw measurements and stock sequences remain unavailable or uninspected.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/pinocytosis.html#pinocytosis-iqgc-catalysis-and-uptake"
  },
  {
   "discussion_id": "positive-autotropism-direction-and-fusion-scope",
@@ -17692,15 +21689,17 @@ window.searchData = [
  },
  {
   "discussion_id": "positive-autotropism-provenance-and-mechanism",
-  "prompt": "Verify strain origins, supplements and native signaling mechanisms.",
+  "prompt": "Resolve the signals, downstream ordering and exact stock identities underlying positive autotropism.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "positive autotropism",
   "source_id": "traitmech:000604",
   "source_file": "positive_autotropism.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples await original strain-provenance and NCBI identity checks. The 2024 culture method uses transformed chicory roots; this does not establish engineering of the fungi. Inspect the original supplements and the 1968 full paper before quantitative or strain-level enrichment. No universal ligand/receptor chain is established by these observations. A causal graph requires directly supported native perturbations and taxon-paired protein accessions; NONMECHANISTIC is not a grounding bypass.",
+  "attaches_to": [
+   "causal_graphs#positive_autotropism_eop1_contribution"
+  ],
+  "rationale": "The graph now records a qualified EOP-1 deletion/complementation contribution in Neurospora crassa, with a checked AIM24 family identity, native Q1K6G9 reference and taxonomy bridge. Broader growth defects preclude a selective sensing claim. C-terminal GFP variants retain partial interaction without detectable tip recruitment, so visible oscillation is not established as essential. SO association and phospho-MAK-1 changes do not establish direct biochemical activation, secretion pulses, a ligand/receptor chain or precontact ordering. Preserve the Figure1 SIP-1 caption discrepancy, article-S3/native-S6 table labels, differing growth-assay replication descriptions and imaging-incubation descriptions. The canonical example stays at species level because the wild-type panels do not all resolve to one stock; exact tagged-stock sequences remain unverified. The 1968 full paper and 2024 supplements/movies remain unresolved, and transformed chicory roots do not imply engineered fungi. A 2009 MAK-2 lead remains unselected after failed native retrieval and a PMC access-check response; web discovery is not a new native Methods/figure inspection.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17726,18 +21725,22 @@ window.searchData = [
  },
  {
   "discussion_id": "primary-homothallism-mechanism-and-readouts",
-  "prompt": "Resolve taxon-specific interactions and native proteins before graphing.",
+  "prompt": "Which molecular interactions connect resident mating determinants to fertile development in each lineage?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "primary homothallism",
   "source_id": "traitmech:000614",
   "source_file": "primary_homothallism.yaml",
-  "attaches_to": [],
-  "rationale": "Complete unread experiments and supplements before extending mechanistic claims. Phaffia receptor compatibility follows deletion/complementation, not direct ligand-binding assays; HD heterodimerization remains tentative. Different draft scaffolds do not prove genetic unlinkage. Sordaria mutant noncomplementation does not distinguish failed fusion from a same-nucleus requirement. Separate MAT expression, sexual structures, viable spores and meiotic evidence. Preserve source strain/domain/panel discrepancies instead of silently harmonizing them. Resolve native protein accessions and dependencies before causal edges; do not use NONMECHANISTIC to bypass grounding. Manual full-text matches are not abstract-resolver VERIFIED verdicts.",
+  "attaches_to": [
+   "causal_graphs#primary_homothallism_resident_determinants"
+  ],
+  "rationale": "In Phaffia, the crosses and restorations support compatible signaling but leave direct ligand binding, native HD1\u2013HD2 association and the ordering of these events open. Table S3 combines three plates in each of three assays. Its plotted references differ from the article labels, and one displayed average of 30.7 corresponds to plate counts averaging 31.0. Table S2 reports a separate set of crosses. In Aspergillus, the location of the restoring copy changes the degree of recovery. The A4 sequence cannot authenticate all constructs or stocks. In Sordaria, failed complementation could reflect impaired fusion or a requirement for factors in the same nucleus. Distinguish formation of sexual structures, production of spores, germination and evidence of meiosis when extending the graph.\n\nIn Sordaria, does the amount of pheromone precursor RNA explain the arrest? The fertile strain lacking SmtA-1 had about one sixteenth as much ppg2 RNA as the wild type. The sterile strain lacking SmtA-2 had about 20 times as much. More ppg2 RNA alone therefore cannot explain progression to fertile fruiting bodies. The paper proposes that SMTA-2 releases a block after nuclei pair. The developmental images leave the identity and timing of that block open.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1128/EC.00019-10"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/primary_homothallism.html#primary-homothallism-mechanism-and-readouts"
  },
@@ -17819,18 +21822,24 @@ window.searchData = [
  },
  {
   "discussion_id": "proteaphagy-context-exemplars-and-mechanisms",
-  "prompt": "Resolve route-specific mechanisms, figures and natural exemplars.",
+  "prompt": "How does Atg11 contribute to proteasome turnover when Atg17 is absent?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "proteaphagy",
   "source_id": "traitmech:000645",
   "source_file": "proteaphagy.yaml",
-  "attaches_to": [],
-  "rationale": "Keep starvation and inactive-particle quality-control routes distinct. The later ATG11 result concerns residual turnover in an ATG17 deletion background; neither an abstract's general wording nor a single deletion establishes universal necessity. Do not turn reduced efficiency, a detection limit or partial turnover into complete absence. Resolve the 2016 Figure 6D Rpn10 caption/body discrepancy and inspect the corrected Figure S3 associated with DOI:10.1016/j.celrep.2022.110552 before relying on those panels. Canonical examples remain unset pending independent natural-strain provenance. The microbial cell performing degradation carries the phenotype, not a bacterium eliciting an animal host response. Native taxon-paired protein accessions and functional evidence are required before a causal graph is added; ATG presence, puncta or loss of total proteasome abundance alone is not proof of autophagic flux.",
+  "attaches_to": [
+   "causal_graphs#atg7_regulatory_particle_turnover",
+   "causal_graphs#proteaphagy_atg11_context"
+  ],
+  "rationale": "The Atg7 graph addresses one nitrogen-starvation route using a regulatory-particle reporter. The exact status of untagged complexes during transit and their recognition mechanism remain unresolved. The 2020 follow-up documents beta5-tag effects. Figure 1c lane labels and legend disagree about time. The 2016 Rpn10 caption and the corrected Figure S3 from the separate inactive-particle study remain outside the supported pathway. Further evidence is needed for quality-control turnover, additional lineages and natural exemplars. The S288c protein examples do not identify the assayed stock. The second graph describes the residual signal. The genetic comparison cannot distinguish a role in cargo selection from another function of the scaffold.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1016/j.jbc.2021.101494",
+   "DOI:10.1016/j.jbc.2021.101494"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/proteaphagy.html#proteaphagy-context-exemplars-and-mechanisms"
  },
@@ -17853,15 +21862,17 @@ window.searchData = [
  },
  {
   "discussion_id": "pseudobipolar-mating-evidence-and-mechanism",
-  "prompt": "Resolve strain provenance and native dependencies before adding examples or graphs.",
+  "prompt": "Resolve HD-protein experiments, short receptor models and remaining mating-system limits.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "pseudobipolar mating system",
   "source_id": "traitmech:000617",
   "source_file": "pseudobipolar_mating_system.yaml",
-  "attaches_to": [],
-  "rationale": "Resolve the CBS 6832 allele-designation discrepancy and ML 2241's original isolation context before canonical examples, and verify current taxon authority. Laboratory recombinant T7.1 is not an independently sampled natural isolate. Distinguish crossovers from gene conversion and retain the eight-teliospore sampling limitation. Finish unread source sections, actual figures and supplements before more detailed claims. Never transfer the confirmed sexual cycle of one species to another species with a predicted MAT configuration. Resolve native protein accessions and experimentally tested dependencies before causal edges; no NONMECHANISTIC graph bypasses grounding. Manual source checks remain distinct from actual resolver verdicts.",
+  "attaches_to": [
+   "causal_graphs#pseudobipolar_mating_recombination_compatibility"
+  ],
+  "rationale": "The graph captures the experimentally scored regional compatibility and meiotic reassortment mechanism, with HD products represented jointly. Current JCM1841 HD references exactly match the published CBS490 N-terminal fragments and have a qualifying native proteome, but unsequenced historical portions and every stock remain unauthenticated. No individual HD knockout, native dimer binding, DNA occupancy or receptor-ligand assay is claimed. The current175-residue receptor prediction matches only the beginning of the published359-residue receptor and is excluded as a complete protein example. The CBS6832 proteome metadata and empty FASTA response are inconsistent; neither proves gene absence. Preserve A2-15/A2-6 labels, incomplete ML2241 isolation metadata, clonal/asynchronous progeny sampling and partial synteny assumptions. K. europaea remains genomic inference without observed sex. More native protein-level and chromosome-resolved evidence would refine the mechanism; no NONMECHANISTIC scope or proxy ortholog bypasses the checks.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17887,7 +21898,7 @@ window.searchData = [
  },
  {
   "discussion_id": "pseudohomothallism-mechanism-and-readouts",
-  "prompt": "Resolve taxon-specific nuclear packaging before adding protein-level causal edges.",
+  "prompt": "How often do altered spindle arrangements change mating-type packaging and the fertility of a single-spore culture?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -17895,7 +21906,7 @@ window.searchData = [
   "source_id": "traitmech:000612",
   "source_file": "pseudohomothallism.yaml",
   "attaches_to": [],
-  "rationale": "Complete unread primary experiments, figures and supplements before expanding mechanistic claims. Spindle arrangement, mating-type segregation and nuclear elimination vary across genera and developmental stages; no one meiotic program is universal. Separate observed cytology from inferred crossover events, and sequence divergence from a direct reproductive readout. Keep natural P581 separate from its homokaryotic components and interspecific introgression derivatives. Resolve native protein accessions and source-bounded dependencies before adding a graph; do not use NONMECHANISTIC to bypass missing grounding. Manual full-text matching is not an abstract-resolver VERIFIED verdict.",
+  "rationale": "The RTN1 study describes uneven nuclear distributions and abnormal spindle arrangements. It does not identify the mating type of every nucleus or follow the same spore through reproduction. The selfing assays in the Wageningen isolates address fertility separately. The frequencies of second-division segregation and of asci with exceptional packaging in Figure S1B cannot be converted into proportions of fertile and sterile spores. Keep single-spore selfing distinct from crosses between monokaryons of one strain and from the persistence of two nuclear genotypes during growth. The timing of segregation and the number of functional nuclei vary by genus and developmental stage.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17980,7 +21991,7 @@ window.searchData = [
  },
  {
   "discussion_id": "pyrrolidonyl-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for pyroglutamyl-peptidase I (PyrA, EC 3.4.19.3) catalysis and physiological peptide turnover in the exemplar taxon before constructing causal_graphs.",
+  "prompt": "Resolve the representative Pcp arylamide reaction while keeping diagnostic phenotype and natural peptide physiology separate.",
   "kind": "KNOWLEDGE_GAP",
   "status": "RESOLVED",
   "is_gap": "Knowledge gap",
@@ -17990,18 +22001,18 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#pyrrolidonyl_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.4.19.3 reaction snippet with a diagnostic strain-phenotyping list (DOI:10.1128/JCM.37.11.3443-3447.1999), leaving only one mechanistic quote.",
+  "rationale": "The initial graph used peptide-release nomenclature and diagnostic positivity without an explicit reporter input or complete net products. The primary purification abstract and native protein/chemical records now support a bounded representative arylamide branch; natural physiology and the diagnostic isolates\u2019 causal genes remain outside this graph.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/4/19/3.html"
+   "DOI:10.1016/0378-4347(92)80014-h"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/pyrrolidonyl_arylamidase_activity.html#pyrrolidonyl-arylamidase-activity-causal-graph-source-gap"
  },
  {
   "discussion_id": "pyrrolidonyl-arylamidase-activity-protein-example-gap",
-  "prompt": "Add strain-matched UniProtKB protein_examples for Bacillus subtilis 168 pyroglutamyl-peptidase I Pcp (UniProtKB:P46920) so pyrrolidonyl_arylamidase_hydrolysis_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
+  "prompt": "Maintain the exact B. subtilis Pcp reference and distinguish it from diagnostic-isolate gene attribution.",
   "kind": "CURATION_TODO",
   "status": "RESOLVED",
   "is_gap": "Other discussion",
@@ -18011,11 +22022,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#pyrrolidonyl_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.4.19.3, DOI:10.1128/JCM.37.11.3443-3447.1999) establishes pyroglutamyl-peptidase I hydrolytic release of an N-terminal pyroglutamyl group from a polypeptide and positive pyrrolidonyl arylamidase activity in Corynebacterium auriscanis (NCBITaxon:99807), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "P28618 is the reviewed Pcp reference linked to the B. subtilis 168 cloning study and biochemical purification paper. The historic P46920/OpuAA mis-citation was corrected previously; the diagnostic C. auriscanis paper does not assign Pcp to its isolates.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/JCM.37.11.3443-3447.1999"
+   "DOI:10.1016/0014-5793(92)80656-2"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/pyrrolidonyl_arylamidase_activity.html#pyrrolidonyl-arylamidase-activity-protein-example-gap"
@@ -18039,15 +22050,17 @@ window.searchData = [
  },
  {
   "discussion_id": "quorum-quenching-exemplars-and-mechanisms",
-  "prompt": "Resolve natural study strains and source-specific causal mechanisms.",
+  "prompt": "Extend separate signal-interference routes while preserving the bounded AiiA graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "quorum quenching",
   "source_id": "traitmech:000694",
   "source_file": "quorum_quenching.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical examples are assigned until taxonomic authorities and exact strain provenance are reconciled, including laboratory derivatives and the unread 2019 strain supplement. Preserve native coculture and supernatant evidence apart from isolated enzymes, recombinant hosts and synthetic peptides. AHL hydrolysis and agr interference need separate, source-bounded graphs; reporter inhibition alone does not establish receptor binding. Protein edges require functional evidence and taxon-paired accessions, not sequence homology alone. Mechanism is deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#quorum_quenching_aiia_lactone_ring_hydrolysis"
+  ],
+  "rationale": "The representative AiiA route and B2 example are now resolved. Native protein references, purified chemistry, whole-cell inactivation and plant assays remain separate evidence contexts. B1 is not kurstaki; B23 is plasmidless. Peptide agr antagonism needs its own protein/peptide-resolved graph and strain-supplement review. No receptor-binding edge follows from reporter inhibition alone. Atomic catalysis, cellular transport/localization, irreversible removal and ecological fitness require further evidence.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18073,7 +22086,7 @@ window.searchData = [
  },
  {
   "discussion_id": "axopodial-contraction-provenance-and-mechanism",
-  "prompt": "Resolve culture provenance and taxon-specific contraction mechanisms.",
+  "prompt": "What supplies the force that shortens an axopodium in Raphidocystis contractilis?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -18081,16 +22094,18 @@ window.searchData = [
   "source_id": "traitmech:000682",
   "source_file": "rapid_axopodial_contraction.yaml",
   "attaches_to": [],
-  "rationale": "The directly read abstracts do not establish natural strain provenance or accession-level identities for canonical examples. Retain the source-named organisms as qualified evidence, not universal taxon assertions; resolve their current taxonomy and original culture descriptions before adding exemplars. Calcium dependence, microtubule disassembly and contractile-tubule observations must not be combined into one universal heliozoan mechanism. A protein-resolved graph requires direct perturbation evidence and taxon-paired accessions. Mechanism is deferred, not claimed absent; tubulin sequence features alone do not establish this response.",
+  "rationale": "Fluid motion can trigger the withdrawal of all the axopodia in Raphidocystis contractilis. The authors attribute the stimulus to shear. They varied the flow into a chamber and observed the response to a drop of medium in a separate comparison. Neither observation measures the inward force.\n\nKhan and colleagues found that the response to stimulation required extracellular calcium. The calcium requirement leaves open how the cell detects the disturbance and what pulls the projections in. Images taken before and after contraction show a change in tubulin distribution. The proposed sequence of breaks remains a model. The reports do not identify a common stock.\n\nThe distinction between a trigger and a source of force also matters when comparing species. The tubules in Actinophrys and the force measurements in Echinosphaerium concern other organisms.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.2108/zsj.20.1367"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/rapid_axopodial_contraction.html#axopodial-contraction-provenance-and-mechanism"
  },
  {
   "discussion_id": "axopodial-contraction-assay-comparability",
-  "prompt": "Establish comparable time-resolved assays for rapid axopodial contraction.",
+  "prompt": "Which measurements track the length of a single axopodium throughout rapid contraction?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -18098,12 +22113,33 @@ window.searchData = [
   "source_id": "traitmech:000682",
   "source_file": "rapid_axopodial_contraction.yaml",
   "attaches_to": [],
-  "rationale": "Carried forward from axopodial-contraction-scope-and-parent when only its hierarchy gap was resolved. Preserve stimulus, cell state, projection identity, length readout and temporal resolution when comparing assays. The published speed is not a universal cutoff; re-elongation, slow structural loss and drug-induced microtubule disassembly alone do not establish the rapid physiological response. No new comparative assay or biological experiment was performed by this hierarchy repair.",
+  "rationale": "In Actinocoryne contractilis the film shows when shrinkage becomes visible, while the curves track the stalk. In Echinosphaerium needle deflection measures force during a contact response. The reports of feeding and stimulated contraction in Raphidocystis contractilis give speeds under different conditions. Comparing rates requires the same projection landmarks, a time scale and a clear account of the stimulus and cell state. Keep slow retraction and subsequent regrowth separate from the rapid response. The evidence does not establish a common speed threshold.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/rapid_axopodial_contraction.html#axopodial-contraction-assay-comparability"
+ },
+ {
+  "discussion_id": "axopodial-contraction-actinophrys-force",
+  "prompt": "Do the tubules in Actinophrys sol supply the force that shortens the whole axopodium?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "rapid axopodial contraction",
+  "source_id": "traitmech:000682",
+  "source_file": "rapid_axopodial_contraction.yaml",
+  "attaches_to": [],
+  "rationale": "Kinoshita et al. observed changes in the tubules during feeding. The return of their elongated shape after cold exposure shows that the change in appearance can reverse. The two observations concern different responses.\n\nArikawa et al. saw repeated contraction and relaxation in material isolated from Actinophrys sol. The preparation contained many proteins. Even an unrelated protein added to the extract came down with the precipitate. Its composition alone cannot identify a force generator.\n\nThe force estimates from needle bending concern Echinosphaerium. The abstract gives only the genus. Those measurements cannot tell us how much force the tubules exert in a feeding Actinophrys cell or whether they drive the shortening of its axopodium.",
+  "num_experiments": 0,
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1111/j.1550-7408.2001.tb00187.x",
+   "DOI:10.1002/cm.20106",
+   "DOI:10.1002/cm.20106"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/rapid_axopodial_contraction.html#axopodial-contraction-actinophrys-force"
  },
  {
   "discussion_id": "recbcd-repair-vs-immunity-scope",
@@ -18157,6 +22193,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/replicative_aging.html#replicative-aging-mechanism-and-example-limits"
  },
  {
+  "discussion_id": "whi5-timing-and-lifespan",
+  "prompt": "Separate the effect of Whi5 on the G1 interval from its effect on replicative lifespan.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "replicative aging with functional decline",
+  "source_id": "traitmech:000709",
+  "source_file": "replicative_aging.yaml",
+  "attaches_to": [],
+  "rationale": "Whi5 localization marks G1 in the imaging study. The depletion experiment changes that marker as well as the regulator. A comparison with an independent phase marker would help establish how much of the reported change reflects faster progression. The separate BY deletion study addresses lifespan. The W303 and BY studies differ in background, intervention and endpoint. Neither justifies treating all finite lifespans as functional decline.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1016/j.tma.2019.10.002"
+  ],
+  "posed_by": "",
+  "page_url": "../../pages/traits/physiology/replicative_aging.html#whi5-timing-and-lifespan"
+ },
+ {
   "discussion_id": "reversible-nematode-paralysis-scope-and-hierarchy",
   "prompt": "Refine the hierarchy without losing the microbial actor and recovery requirement.",
   "kind": "CURATION_TODO",
@@ -18192,15 +22247,17 @@ window.searchData = [
  },
  {
   "discussion_id": "rheotaxis-context-specific-mechanism-grounding",
-  "prompt": "Ground separate surface and bulk-flow mechanisms without inventing a shear-sensing protein.",
+  "prompt": "Extend separately grounded bulk and near-surface swimming mechanisms while preserving the representative PA14 surface-pilus graph.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "rheotaxis",
   "source_id": "traitmech:000582",
   "source_file": "rheotaxis.yaml",
-  "attaches_to": [],
-  "rationale": "The cited studies support hydrodynamic reorientation coupled to powered swimming, but surface-associated upstream motion and bulk transverse motion must not be collapsed into one universal mechanism. A protein-resolved causal graph is deferred pending a verified link between a primary mechanistic experiment, its precise strain and an accession-level protein example. OI4139 must not be silently identified as strain 168. No graph or protein accession is asserted in this first-pass identity record. QuickGO search for rheotaxis returned no term on 2026-10-04; no exact external xref is asserted.",
+  "attaches_to": [
+   "causal_graphs#rheotaxis_pa14_polar_pilus_retraction"
+  ],
+  "rationale": "The new PA14 graph resolves a representative protein-linked surface mechanism. Bulk transverse rheotaxis in OI4139 and near-wall swimming in K12 remain distinct; their primary studies do not identify the precise protein sequence for a new example. OI4139 must not be equated with strain 168 or unspecified K12 with a finer substrain. Individual PilT/PilU force contributions and motor dependence remain unresolved by the 2012 rheotaxis experiment; current family annotation cautions against universal independent PilU action. No shear-sensing receptor or exact external rheotaxis ontology class is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18226,7 +22283,7 @@ window.searchData = [
  },
  {
   "discussion_id": "rheotropism-native-mechanism-and-exemplars",
-  "prompt": "Resolve strain provenance and discriminate mechanical from chemical cues.",
+  "prompt": "How does airflow change growth on the two sides of a bending sporangiophore?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -18234,10 +22291,13 @@ window.searchData = [
   "source_id": "traitmech:000600",
   "source_file": "rheotropism.yaml",
   "attaches_to": [],
-  "rationale": "Flow can redistribute chemical signals as well as impose mechanical forces. Do not require a direct mechanoreceptor or transfer a mechanism across species, growth stages or fluid media. Inspect the remaining full texts and establish natural strain provenance and NCBI identity before adding canonical examples. Resolve native causal evidence and taxon-paired protein accessions before a mechanistic graph; do not use NONMECHANISTIC to bypass grounding requirements.",
+  "rationale": "Reversing the direction of surface travel reverses the wind along the barrier. The initial paths in the two groups also differ in direction. This explains the source of the directional cue. The measurements leave open how the growing zone detects the cue and which side of the wall extends faster.\n\nThe 1982 study reports the extension of a whole stalk under load. The humidified wind study also measures wall extensibility. Neither locates a difference between opposite sides during a turn. In a separate experiment the equilibrium angle under wind and gravity increased with humidity, contrary to one prediction of the proposed gas transfer model. The equilibrium angle and the initial paths answer different questions.\n\nThe experiments leave the identity of any chemical signal and the role of a receptor unresolved. The NRRL 1555(-) identification applies to the 1982 study.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1104/pp.76.1.275",
+   "DOI:10.1085/jgp.84.5.727"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/rheotropism.html#rheotropism-native-mechanism-and-exemplars"
  },
@@ -18267,13 +22327,38 @@ window.searchData = [
   "source_name": "ribophagy",
   "source_id": "traitmech:000641",
   "source_file": "ribophagy.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples remain unset: the experiments use laboratory reporter and perturbation strains, and natural strain provenance has not been independently verified. The microbial cell doing the degradation carries the phenotype, not bacteria expressing purified yeast proteins or organisms eliciting an animal host response. Require native taxon-paired protein accessions and functional evidence before a causal graph; do not impose the 60S Ubp3/Bre5 mechanism on 40S turnover or all microbial taxa. Preserve the difference between normal rates, residual activity and complete absence of degradation. A predicted binding motif is not a separate trait or a proven causal contact.",
+  "attaches_to": [
+   "causal_graphs#ribophagy_rpl12_adaptor",
+   "causal_graphs#ribophagy_large_subunit_ubiquitin"
+  ],
+  "rationale": "A representative Rpl12 cargo-adaptor branch and a qualified YT25 laboratory reporter example now have source-backed experimental, strain-table and native reference inspection. Natural prevalence and exact physical stock sequences remain unresolved. The reviewed S288c P0CX53 reference differs from BY4741 reporter and AID/rescue constructs. IPR000911 describes a broad ribosomal family, not a function-specific ribophagy receptor identity. Preserve residual activity and separate 60S Ubp3/Ltn1 regulation, Rsa1-associated turnover, bulk RNA catabolism and the Rpl12 branch; their epistasis and condition dependence are not established here. Bacteria used for recombinant protein expression are not the phenotype-bearing organisms. The large-subunit graph now captures conditional effects of Ubp3 and Ltn1. The partial rescue leaves room for additional substrates. Direct cleavage of ubiquitin from native Rpl25 by Ubp3 and the role of Bre5 in substrate recognition remain open.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1083/jcb.201308139",
+   "DOI:10.1016/j.jmb.2026.170136"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/ribophagy.html#ribophagy-exemplars-and-native-mechanisms"
+ },
+ {
+  "discussion_id": "ribophagy-rpl12-context-and-source-discrepancies",
+  "prompt": "Resolve receptor relationships, phosphorylation and exact assay stocks.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ribophagy",
+  "source_id": "traitmech:000641",
+  "source_file": "ribophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#ribophagy_rpl12_adaptor"
+  ],
+  "rationale": "Rpl12-Rsa1-Ubp3 pathway relationships and the dominant native turnover route remain unresolved. P3N/E21L and 2A mutants retain signal; fluorescence uses atg15 deletion and APEX uses pep4 deletion, unlike normal reporter processing. Source discrepancies include S79/S174 versus S79/S101, E21 amino-acid naming, reversed mutant names, kinase-antibody catalog numbers, Figure 1e atg8 versus Table 5 BY4741, and YT147-150 phosphomimetic construct labels. Do not silently repair these as experimentally verified genotypes. Recombinant Atg11 CC4 retains 2A binding; 2D enhancement under starvation does not establish starvation-independent sufficiency. The public PDF production stage, uninspected raw data, natural prevalence and independent scientific sign-off remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
-  "page_url": "../../pages/traits/physiology/ribophagy.html#ribophagy-exemplars-and-native-mechanisms"
+  "page_url": "../../pages/traits/physiology/ribophagy.html#ribophagy-rpl12-context-and-source-discrepancies"
  },
  {
   "discussion_id": "serine-arylamidase-activity-xref-gap",
@@ -18294,24 +22379,43 @@ window.searchData = [
  },
  {
   "discussion_id": "serine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for seryl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
+  "prompt": "Maintain the source-backed representative reporter-hydrolysis branch and its experimental limits.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "serine arylamidase activity",
   "source_id": "traitmech:000172",
   "source_file": "serine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#serine_arylamidase_anapa_hydrolysis"
   ],
-  "rationale": "The current record carries two diagnostic enzyme-panel survey snippets (DOI:10.1099/ijsem.0.006017, DOI:10.1128/JCM.40.9.3427-3431.2002) without verbatim catalytic reaction quotes.",
+  "rationale": "Primary purified microbial aminopeptidase assays now support the reported Ser-pNA branch. Current protein identity, measured reporter release and inferred net coproducts remain distinct from diagnostic positivity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1007/s10068-020-00813-8"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/serine_arylamidase_activity.html#serine-arylamidase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "serine-arylamidase-reporter-grounding-gap",
+  "prompt": "Resolve an exact identifier for the reported seryl p-nitroanilide scope without inferring assay stereochemistry.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "serine arylamidase activity",
+  "source_id": "traitmech:000172",
+  "source_file": "serine_arylamidase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#serine_arylamidase_anapa_hydrolysis"
+  ],
+  "rationale": "Song2020 reports Ser-pNA turnover but supplies no exact stereochemical or reagent catalog identifier. Native PubChem53371953 is the L-specific form; its structure supports connectivity context but not an exact grounding for the unspecified assay node. The inspected name and same-connectivity searches are bounded, not an exhaustive absence claim. Preserve the assayed mechanism while leaving this identifier unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/serine_arylamidase_activity.html#serine-arylamidase-reporter-grounding-gap"
  },
  {
   "discussion_id": "siderophore-production-xref-gap",
@@ -18370,7 +22474,7 @@ window.searchData = [
  },
  {
   "discussion_id": "siliceous-scale-production-exemplars-and-mechanism",
-  "prompt": "Verify assay-strain identity and production-specific molecular evidence.",
+  "prompt": "Which molecular components control mineral deposition inside a developing scale?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -18378,7 +22482,7 @@ window.searchData = [
   "source_id": "traitmech:000688",
   "source_file": "siliceous_scale_production.yaml",
   "attaches_to": [],
-  "rationale": "No canonical examples are assigned until primary assay Methods, strain provenance and current taxonomy are jointly reconciled. NIES-4060 is currently catalogued as Paulinella micropora (MYN1) at https://mcc.next.nbrp.jp/strainList.do?strainNumber=NIES-4060; its reference list links the 2016 historical chromatophora paper, but this collection association is not an independent production experiment or authority to rename every historical observation. The two primary abstracts support a reusable phenotype through different methods, not one conserved molecular pathway. Ultrastructure and cytoskeletal association alone cannot establish causal protein requirements. Separate deposition, vesicle transport, extrusion and assembly before adding causal edges. A protein mechanism needs functional evidence and taxon-paired accessions; sequence features alone cannot supply that support. Mechanism is deferred, not claimed absent.",
+  "rationale": "Prymnesium neolepis TMR5 forms scales inside the cell before secretion. The SIT1 and LPCL1 sequence records come from PZ241. An assigned sequence or a protein recovered from mature scales does not establish a requirement for scale formation. The effects of cytoskeletal disruption on cell division, deposition and release need separate interpretation. The NIES collection and a later study link MYN1 to Paulinella micropora NIES-4060. The 2016 article uses the historical name P. chromatophora. Its full Methods and figures remain unchecked. Keep the other isolates and their mechanisms separate.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18440,7 +22544,7 @@ window.searchData = [
  },
  {
   "discussion_id": "stalk-contraction-provenance-and-mechanism",
-  "prompt": "Resolve source isolates and endpoint-specific mechanisms before adding taxa or proteins.",
+  "prompt": "Which isolates were studied, and which molecular components produce force in their stalks?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -18448,12 +22552,46 @@ window.searchData = [
   "source_id": "traitmech:000730",
   "source_file": "stalk_contraction.yaml",
   "attaches_to": [],
-  "rationale": "Keep study organism names as qualified observations until culture provenance and current taxonomic identities are independently verified. Two distinct experimental papers support the endpoint; Part II of the Kamiguri study is not counted as independent replication. Preserve stimulus, load, viscosity, cell state, geometry, sampling and temporal resolution when comparing assays. Do not generalize calcium-wave models, spasmoneme chemistry, force estimates or energy claims to all microbial stalks. Protein sequence features alone cannot establish this phenotype. A protein-resolved causal graph needs authority-checked taxon-paired accessions and edge-specific experimental support. Mechanism is deferred, not asserted absent. MED/Crossref notice-field and limited publisher checks are not comprehensive correction/retraction clearance; failed retrievals and uninspected supplements remain explicit source-access limits.",
+  "rationale": "Ryu et al. identify their laboratory culture as Vorticella convallaria. Its name matches taxon 60850, but its isolate identity remains open. Kamiguri et al. report Vorticella sp. only. The observed coiling explains the change in extension. The molecular origin of the force remains open. Two distinct experimental papers support the endpoint; Part II of the Kamiguri study is not counted as independent replication. Preserve stimulus, load, viscosity, cell state, geometry, sampling and temporal resolution when comparing assays. Do not generalize calcium-wave models, spasmoneme chemistry, force estimates or energy claims to all microbial stalks. Protein sequence features alone cannot establish this phenotype. A protein-resolved causal graph needs authority-checked taxon-paired accessions and edge-specific experimental support. The protein mechanism remains unresolved. MED/Crossref notice-field and limited publisher checks are not comprehensive correction/retraction clearance; failed retrievals and uninspected supplements remain explicit source-access limits.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/stalk_contraction.html#stalk-contraction-provenance-and-mechanism"
+ },
+ {
+  "discussion_id": "yeast-stress-response-readouts",
+  "prompt": "Does the same response explain colony formation in salt and survival after a short exposure?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "stress response",
+  "source_id": "traitmech:000078",
+  "source_file": "stress_response.yaml",
+  "attaches_to": [],
+  "rationale": "Figure 6B of Stratford et al. compares colony formation in salt. Prior exposure shifted the curve for the parent. The authors report that this benefit required Gpd1. Figure 7C concerns viability after a short exposure. The authors report that prior exposure still helped cells lacking Gpd1. In panel C the key assigns open symbols to cells with prior exposure, while the caption assigns those symbols to cells without it. The plotted values cannot be assigned confidently to treatments. The two experiments also differ in the exposure medium. The available evidence does not isolate duration as the cause of the difference.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/stress_response.html#yeast-stress-response-readouts"
+ },
+ {
+  "discussion_id": "stress-response-bacterial-sources",
+  "prompt": "Which primary experiments support the individual steps of the bacterial stress response?",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "stress response",
+  "source_id": "traitmech:000078",
+  "source_file": "stress_response.yaml",
+  "attaches_to": [],
+  "rationale": "The earlier bacterial graph retains ten edges with reference notes. Their supporting passages still need verification. In particular, distinguish effects on RpoS production from the effects of RpoS on transcription. The yeast evidence concerns a separate mechanism and cannot supply these missing passages.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/stress_response.html#stress-response-bacterial-sources"
  },
  {
   "discussion_id": "tetrapolar-mating-scope-and-hierarchy",
@@ -18474,15 +22612,17 @@ window.searchData = [
  },
  {
   "discussion_id": "tetrapolar-mating-mechanism-and-readouts",
-  "prompt": "Resolve native mechanisms and unread experiments before extending the graph.",
+  "prompt": "Resolve Sxi1 sequence models, fertility modifiers and remaining source gaps.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "tetrapolar mating system",
   "source_id": "traitmech:000615",
   "source_file": "tetrapolar_mating_system.yaml",
-  "attaches_to": [],
-  "rationale": "Complete the unread Maia full text and Findley tables and supplements before finer mechanistic or strain claims. Distinguish MAT-locus separation, genetic segregation, compatibility, filamentation and fertile sexual progeny. An unsuccessful cross alone does not establish trait absence; source-specific sterility can be relative to particular partners. Resolve native protein accessions and experimentally tested dependencies before causal edges. No NONMECHANISTIC graph is used to bypass protein grounding. Manual full-text matches do not replace the abstract resolver's actual verdict.",
+  "attaches_to": [
+   "causal_graphs#tetrapolar_mating_unlinked_mat_hd_development"
+  ],
+  "rationale": "The new graph connects independently segregating MAT factors to HD-dependent post-fusion development using bounded2012 and2026 primary experiments. Original Findley Figures2/8/9, Tables1-2 and complete TextS1 were checked; the published Xiong main and supplemental figures and strain rows are reused with exact-object verification. Preserve parent-versus-sibling fertility distinctions and the inconsistent F1S2#16 sterile wording; proposed gene conversion, aneuploidy and silencing are not demonstrated causes. The101-residue Sxi1-associated UniProt/RefSeq predictions do not reconcile with the study model labeled residues1-270 and are excluded as functional examples. The660-residue Sxi2 entry is a qualified CBS6039 reference, not an exact sequence for all mutants or descendants. Direct native binding, DNA occupancy and a complete downstream mechanism remain untested here. Maia remains abstract-only; other Findley figures/supplementary tables and raw genotype/FACS/omics analyses remain outside this inspection. No NONMECHANISTIC scope is used to bypass protein grounding.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18507,6 +22647,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/thermotaxis.html#thermotaxis-context-and-mapping-boundaries"
  },
  {
+  "discussion_id": "thermotaxis-primary-assay-and-model-boundaries",
+  "prompt": "Resolve molecular adaptation kinetics and causal mediation across thermal-response assays.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "thermotaxis",
+  "source_id": "traitmech:000580",
+  "source_file": "thermotaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#thermotaxis_receptor_pathway_motor_response"
+  ],
+  "rationale": "The expanded primary-supported branch includes both Tar and Tsr, chemical adaptation, pathway output, motor control and migration, with separate assay scopes. Measured methylation shifts support context but do not by themselves prove the modeled saturation-based crossover mechanism. Earlier abstract-led deamidation/site-modification edges are outside this reassessment, not declared false; they require original-study inspection before a detailed molecular extension. The motor-to-migration connection is an explicit mechanism inference across studies. Source formula/caption inconsistencies, repeated-cycle sampling and engineered strains prevent copying universal quantitative thresholds. Growth optimization and residual chemical explanations remain interpretations.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/thermotaxis.html#thermotaxis-primary-assay-and-model-boundaries"
+ },
+ {
   "discussion_id": "thigmotropism-growth-and-contact-boundaries",
   "prompt": "Keep contact-directed growth distinct from locomotion and passive bending.",
   "kind": "CURATION_TODO",
@@ -18525,15 +22684,17 @@ window.searchData = [
  },
  {
   "discussion_id": "thigmotropism-strain-and-mechanism-grounding",
-  "prompt": "Resolve natural strain provenance and protein-level mechanism evidence.",
+  "prompt": "Resolve local contact signaling and additional polarity mechanisms.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "thigmotropism",
   "source_id": "traitmech:000594",
   "source_file": "thigmotropism.yaml",
-  "attaches_to": [],
-  "rationale": "Retain the reported Candida albicans observations as qualified evidence. The inspected strain table includes engineered backgrounds and fluorescent reporters; verify direct measurements in naturally occurring strains and NCBI identities before adding canonical examples. Resolve taxon-paired protein accessions and distinguish channel deletion evidence from inhibitor specificity and proposed localized calcium signals before adding a causal graph. Keep calcineurin's galvanotropic role separate from the reported thigmotropic response. Rsr1-dependent polarity positioning does not make Spitzenkorper position an absolute predictor of growth direction. Inspect remaining full texts and supplements before strengthening these claims; no NONMECHANISTIC graph should bypass missing protein or taxon grounding.",
+  "attaches_to": [
+   "causal_graphs#thigmotropism_channel_regulator_contributions"
+  ],
+  "rationale": "The bounded graph now represents four source-backed genetic contributions, separate Cch1/Mid1 uptake evidence and an explicitly inferred transport-to-turning connection. Current taxon-paired references and a qualified species-level laboratory control example are recorded without inventing natural-isolate status or exact historical alleles. Local mechanical gating, calcium microdomains, Crz1 targets and their order relative to influx remain unresolved. Fig1 uptake is not required by the low-calcium experiment, and calcineurin dependence is not transferred from electrical emergence. Rsr1-associated polarity behavior is source-backed qualitative context, but no ordered channel-to-Rsr1 pathway or absolute Spitzenkorper direction rule is established. Fresh Thomson original figures/supplemental tables and the older papers' full methods remain follow-up; preserve force-unit and sample-count discrepancies.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18542,7 +22703,7 @@ window.searchData = [
  },
  {
   "discussion_id": "toxicyst-discharge-scope-and-parent",
-  "prompt": "Resolve the exocytosis hierarchy without equating all extrusome types.",
+  "prompt": "Does toxicyst discharge always involve a fusion pore?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -18550,16 +22711,18 @@ window.searchData = [
   "source_id": "traitmech:000685",
   "source_file": "toxicyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "Parent phenotype METPO:1000059 is conservative. The 2024 Background describes telescopic discharge and/or membrane fusion; its Discussion reports fusion observations. These statements do not establish that every toxicyst-discharge phenotype satisfies the fusion-pore definition of exocytosis traitmech:000637. That placement remains unresolved, not excluded. Mere toxicyst possession, docking, predation, prey injury or cell lysis does not alone establish this trait. Preserve the organelle-specific scope rather than equating mucocyst discharge traitmech:000684, trichocyst discharge traitmech:000683, pexicysts or haptocysts. Historical type-I/II terminology needs reconciliation before synonym or hierarchy expansion. No exact synonyms, xrefs or organism-level disjointness are asserted. Prey killing and complete emptying are not universal defining requirements.",
+  "rationale": "Exocytosis (traitmech:000637) requires a fusion pore. The 2024 account mentions both telescopic discharge and membrane fusion. It leaves open whether every toxicyst releases its contents through such a pore. Retain the broader parent phenotype (METPO:1000059).\n\nThe National Institute for Environmental Studies account of Lacrymaria olor separates two events. It reports toxicyst discharge at the apical dome before the cell mouth opens. The cell mouth admits food. Its opening gives no evidence that the toxicyst membrane fused with the cell surface.\n\nAn organelle at the cell surface, prey injury or cell lysis alone cannot establish discharge. The definition requires neither complete emptying nor prey death. Historical type I and type II labels still need comparison with the structures described in each source. Keep toxicysts distinct from mucocysts (traitmech:000684), trichocysts (traitmech:000683), pexicysts and haptocysts. The classification leaves open which types can occur together in one organism.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "https://www.nies.go.jp/chiiki1/protoz/morpho/ciliopho/lacrymar.htm"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/toxicyst_discharge.html#toxicyst-discharge-scope-and-parent"
  },
  {
   "discussion_id": "toxicyst-discharge-provenance-and-mechanism",
-  "prompt": "Resolve experimental culture provenance and protein-level mechanisms.",
+  "prompt": "What evidence links a physical change or a protein to the release of toxicyst contents?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -18567,10 +22730,12 @@ window.searchData = [
   "source_id": "traitmech:000685",
   "source_file": "toxicyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "Natural provenance and strain-level taxonomy of the positive experimental cultures remain unchecked; no canonical examples are assigned. Wild-collected genomic material is not by itself a positive discharge assay for that isolate. Gene-family expansion, expression and predicted toxin annotations alone do not establish toxicyst discharge or a causal protein. A future graph needs source-specific perturbations and taxon-paired accessions, distinguishing assembly, triggering, extrusion and toxin action. Mechanism is deferred, not claimed absent. Do not transfer a calcium threshold, cargo chemistry or ecological function between species without evidence.",
+  "rationale": "The origin and strain identities of the experimental cultures remain uncertain. The wild specimens used for genomic analysis cannot serve as examples of discharge on that basis alone. No canonical example is assigned.\n\nAn image of a membrane opening cannot by itself show that the contents left the organelle. In Paramecium trichocysts, Klauke et al. observed continuity between membranes while the matrix remained compact. This comparison explains why the distinction matters. It leaves the behavior of toxicysts open.\n\nA physical explanation needs direct evidence that a particular change drives release in a documented example. A molecular explanation needs evidence for a causal role of an identified protein in the same organism. Gene family size, expression and predicted cargo functions alone cannot establish that role. Evidence for assembly or the effects of released material cannot establish how release occurs. The reported calcium response, cargo composition and ecological role may differ among species.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1016/s0143-4160(98)90030-6"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/toxicyst_discharge.html#toxicyst-discharge-provenance-and-mechanism"
  },
@@ -18593,15 +22758,17 @@ window.searchData = [
  },
  {
   "discussion_id": "trichocyst-discharge-provenance-and-mechanism",
-  "prompt": "Resolve natural culture provenance and taxon-specific release mechanisms.",
+  "prompt": "Extend protein-resolved release routes and resolve remaining assembly, cargo and strain questions.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "trichocyst discharge",
   "source_id": "traitmech:000683",
   "source_file": "trichocyst_discharge.yaml",
-  "attaches_to": [],
-  "rationale": "These experiments support a secretion phenotype in source-named Paramecium systems, not every protist bearing an extrusome. Natural culture provenance and strain-level taxonomy remain unchecked, so no canonical examples are assigned. A wildtype designation alone does not establish natural provenance; a mutant designation alone does not establish engineering. Keep assay-specific calcium observations separate and obtain direct functional evidence with taxon-paired accessions before adding a protein-resolved graph. Mechanism is deferred, not claimed absent; sequence features alone do not establish discharge.",
+  "attaches_to": [
+   "causal_graphs#tricho_calmodulin_site_and_release"
+  ],
+  "rationale": "The calmodulin branch now has an original-paper assessment, a current reviewed reference and a qualified laboratory discharge example. Its assembly-to-release interpretation is explicit and does not prove sole mediation, direct tether chemistry, an identified fusion calcium sensor or isolated-protein sufficiency. Historical wildtype rosette controls, site-versus-cell sampling, allele specificity and assay differences remain qualified. Natural culture provenance and exact sequences of every experimental clone remain unverified. The separately assessed Nd6 accession Q7Z102 is inactive; its exact UniParc record has no active UniProt cross-reference. Active Nd7 P90641 is unreviewed and lacks an accepted proteome or experimental-structure route in the inspected native record. These bounded reference failures do not mean the proteins or mechanisms are absent. No exact substitute is inferred from paralogs or generic domains. The Aquilini supplement supplies historical identity leads, not a new Paramecium rescue experiment or demonstrated GEF/clamping chemistry.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18627,7 +22794,7 @@ window.searchData = [
  },
  {
   "discussion_id": "tripolar-mating-evidence-and-mechanism",
-  "prompt": "Resolve natural examples and source-bounded mechanisms before extension.",
+  "prompt": "Resolve an archetypal example for a cross-level phenotype before graph acceptance.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -18635,7 +22802,7 @@ window.searchData = [
   "source_id": "traitmech:000618",
   "source_file": "tripolar_mating_system.yaml",
   "attaches_to": [],
-  "rationale": "Both primary studies use engineered partners, so no natural canonical taxon is inferred. Keep genotype, filamentation, spore germination, meiotic segregation and subsequent mating ability separate. The two studies report different self-fertility outcomes for progeny carrying compatible homeodomain determinants; retain strain background and copy-number context rather than generalize sterility. Inspect unread figures, supplements and source sections before more detailed claims or quantitative rates. Resolve native protein accessions and experimentally tested dependencies before causal edges; no NONMECHANISTIC graph bypasses grounding. Manual full-text snippet matches remain distinct from the abstract resolver's actual verdicts.",
+  "rationale": "The inspected studies support engineered tripolar crosses and a bounded MAT-organization/HD-development mechanism. Their natural parental organisms do not archetypally exhibit the tripolar state. No natural archetypal example has been established by the bounded searches; this does not prove absence in nature. The current CanonicalExample schema describes an archetypal organism, and mechanistic graph coverage requires a cited canonical taxon. Adding a parental species merely as a background taxon would conceal this cross-level distinction. Resolve eligible exemplar evidence or an explicit maintained model for engineered cross examples before accepting the graph; do not weaken coverage checks or use NONMECHANISTIC to bypass them. This is an unresolved exemplar/modeling requirement, not a claim that the experimentally supported mechanism is unknown. Native2026 genotype controls, strains and figures have now been inspected;2008 current access remains derived partial text, with earlier image checks explicitly historical. Preserve strain/copy-number context, different progeny self-fertility outcomes, selected basidium sampling and distinct fusion, filamentation, spore germination and meiotic readouts. Physical HD binding and chromatin explanations are not established by prediction or expression changes.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18669,10 +22836,16 @@ window.searchData = [
   "source_id": "traitmech:000633",
   "source_file": "trogocytosis.yaml",
   "attaches_to": [],
-  "rationale": "The two papers are distinct experiments from an overlapping research group, not independent taxon replication. Perturbation, localization and sequence similarity are different evidence types. Neither a conceptual model nor a homologous sequence establishes a universal pathway. Inspect the remaining figures and obtain taxon-paired functional and accession evidence before adding protein examples or a causal graph.",
+  "rationale": "The two papers are distinct experiments from an overlapping research group, not independent taxon replication. Perturbation, localization and sequence similarity are different evidence types. Neither a conceptual model nor a homologous sequence establishes a universal pathway. Inspect the remaining figures and obtain taxon-paired functional and accession evidence before adding protein examples or a causal graph.\n\nWhich amoeba takes the bite? In the account of feeding by Dictyostelium caveatum, D. discoideum is the prey. In the study of actin in feeding cups, D. discoideum is the feeding cell. A cup can surround part of a yeast particle on the way to swallowing it whole. To explain trogocytosis in a free-living amoeba, the observations must connect separation of a piece and its uptake to the same encounter with a living cell. The force moving a particle after the cup closes cannot explain an earlier separation.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 5,
+  "evidence_refs": [
+   "DOI:10.3390/cells10112975",
+   "DOI:10.1016/s0014-4827(85)80006-9",
+   "DOI:10.1111/j.1550-7408.1983.tb01416.x",
+   "DOI:10.1073/pnas.2220825120",
+   "DOI:10.1073/pnas.2220825120"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/trogocytosis.html#trogocytosis-native-mechanism"
  },
@@ -18754,21 +22927,21 @@ window.searchData = [
  },
  {
   "discussion_id": "tyrosine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for tyrosyl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
+  "prompt": "Maintain the source-backed representative reporter-hydrolysis branch and its experimental limits.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "tyrosine arylamidase activity",
   "source_id": "traitmech:000169",
   "source_file": "tyrosine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#tyrosine_arylamidase_anapa_hydrolysis"
   ],
-  "rationale": "The current record carries two diagnostic enzyme-panel survey snippets (DOI:10.1099/ijsem.0.006017, DOI:10.1128/JCM.40.9.3427-3431.2002) without verbatim catalytic reaction quotes.",
+  "rationale": "Primary purified microbial aminopeptidase assays now support the reported Tyr-pNA branch. Current protein identity, measured reporter release and inferred net coproducts remain distinct from diagnostic positivity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1007/s10068-020-00813-8"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/tyrosine_arylamidase_activity.html#tyrosine-arylamidase-activity-causal-graph-source-gap"
@@ -18792,15 +22965,17 @@ window.searchData = [
  },
  {
   "discussion_id": "unconventional-secretion-exemplars-and-mechanisms",
-  "prompt": "Resolve natural exemplars and mechanisms separately for each route.",
+  "prompt": "Resolve the missing causal links and route-specific export machinery.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "unconventional protein secretion",
   "source_id": "traitmech:000648",
   "source_file": "unconventional_protein_secretion.yaml",
-  "attaches_to": [],
-  "rationale": "Retain qualified laboratory observations without labeling engineered fluorescent cargo or conditional trafficking mutants as natural canonical exemplars. Natural strain provenance, source figures and accession-level functional evidence need further review before adding examples or a protein-resolved graph. The three CUPS papers share investigators and are not independent-laboratory replications; the Aspergillus study supports a different route, not replication of CUPS. No universal starvation trigger, signal-peptide absence, COPII independence, autophagosome or conserved export apparatus is asserted. ATG-dependent export remains a possible narrower research target, not an allocated additional trait.",
+  "attaches_to": [
+   "causal_graphs#cups_rcy1_snf7_yeast"
+  ],
+  "rationale": "The graph now records supported Snf7 assembly chemistry and separate Snf7/Rcy1 effects on CUPS morphology and Acb1 export. A direct demonstration that polymerization drives CUPS maintenance or that altered CUPS morphology mediates reduced secretion is still missing from the inspected experiments. Figure 6 L121D rescue does not measure morphology or equal mutant abundance/folding; the cited 2009 polymerization study remains unacquired. Final cargo collection, membrane crossing and delivery require further tests. Native figure-label discrepancies are preserved in evidence notes. Exact narrower protein-family grounding and natural strain exemplars remain open. The CUPS papers share investigators; the Aspergillus study supports a different route, not independent replication of CUPS. No universal apparatus or trigger is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18826,15 +23001,17 @@ window.searchData = [
  },
  {
   "discussion_id": "unequal-aggregate-inheritance-mechanism-and-source-limits",
-  "prompt": "Resolve assay discrepancies, strain provenance and mechanisms before extending this first-pass record.",
+  "prompt": "Which mechanisms account for unequal inheritance at matched aggregate load and across other systems?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "unequal protein aggregate inheritance at cell division",
   "source_id": "traitmech:000711",
   "source_file": "unequal_protein_aggregate_inheritance.yaml",
-  "attaches_to": [],
-  "rationale": "This phenotype does not imply active transport, toxic damage, functional decline or rejuvenation. An aggregate-free descendant alone establishes none of those mechanisms or outcomes. The engineered reporter and deletion contexts remain qualified evidence, not natural canonical examples. No shared protein mechanism, graph or external equivalence is asserted. Coelho Figure 4 panel-label and Figure 3C versus Methods temperature discrepancies remain open; actual plotted endpoints are distinguished from text pointers. Primary source/metadata notice checks on 2026-10-12 were bounded by access; they do not prove exhaustive notice absence. Reporter-focus inheritance must be separated from endogenous aggregation: the later Govers study identifies IbpA-YFP label-induced clustering, while its separate post-heat-shock IbpA-msfGFP lineages support inheritance. Monomeric labels also require validation of expression level and assay conditions; no reporter is declared universally artifact-free.",
+  "attaches_to": [
+   "causal_graphs#hsp16_aggregate_fusion_and_inheritance"
+  ],
+  "rationale": "The fission yeast experiments support an Hsp16 contribution. The post-heat comparison varies in both total amount and absolute sister difference. The Figure 4B\u2013C caption reverses the axis labels, and a Results pointer to 4C differs from the plotted endpoint. Figure 3C and Methods give different continuous-heat histories. The original Text S1 table lists hsp16 disruption and tagged Hsp104 for MC135, yet the comment repeats the opposite assignment from MC267. Keep the stock assignment open. A separate E. coli comparison shows IbpA-YFP clustering induced by the label. Post-stress IbpA-msfGFP inheritance needs its own controls. Reporter behavior, cell type and timing limit transfer between systems. The earlier source-notice searches were bounded.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18868,10 +23045,12 @@ window.searchData = [
   "source_id": "traitmech:000613",
   "source_file": "unisexual_reproduction.yaml",
   "attaches_to": [],
-  "rationale": "One mating type does not mean one strain: non-isogenic same-type partners can exchange genetic material. Solo selfing overlaps homothallism (traitmech:000609), but the whole class is not restricted to single-isolate self-fertility. It is not a subclass of parasexuality (traitmech:000607), because meiotic cycles are also included. Pheromone-producing opposite-type helper cells are not necessarily genetic contributors, so do not require their physical absence. Use released phenotype METPO:1000059 in both record and proposal; PHYSIOLOGY is only a filesystem category. MAT sequence content, population mating-type bias or hyphae alone do not establish reproductive completion. Do not require universal meiosis, spores, cell fusion, clonality or absence of outcrossing. Resolve context-dependent same-sex mating terminology and external phenotype/process mappings before adding synonyms or xrefs. The existing homothallism evidence note, citing DOI:10.5598/imafungus.2015.06.01.13, groups unisexual reproduction within a homothallism umbrella. That wording conflicts with interpreting the current single-isolate self-fertility definition as a universal superclass here. Our scope decision interprets the umbrella as including unisexual selfing, not as evidence that every same-type outcrossing partner is independently self-fertile. Preserve the older source attribution and retain phenotype while the operational and umbrella scopes await curator reconciliation; issue #1703 records this explicit distinction.",
+  "rationale": "One mating type does not mean one strain: non-isogenic same-type partners can exchange genetic material. Solo selfing overlaps homothallism (traitmech:000609), but the whole class is not restricted to single-isolate self-fertility. It is not a subclass of parasexuality (traitmech:000607), because meiotic cycles are also included. Pheromone-producing opposite-type helper cells are not necessarily genetic contributors, so do not require their physical absence. Use released phenotype METPO:1000059 in both record and proposal; PHYSIOLOGY is only a filesystem category. MAT sequence content, population mating-type bias or hyphae alone do not establish reproductive completion. Do not require universal meiosis, spores, cell fusion, clonality or absence of outcrossing. Resolve context-dependent same-sex mating terminology and external phenotype/process mappings before adding synonyms or xrefs. The existing homothallism evidence note, citing DOI:10.5598/imafungus.2015.06.01.13, groups unisexual reproduction within a homothallism umbrella. That wording conflicts with interpreting the current single-isolate self-fertility definition as a universal superclass here. Our scope decision interprets the umbrella as including unisexual selfing, not as evidence that every same-type outcrossing partner is independently self-fertile. Preserve the older source attribution and retain phenotype while the operational and umbrella scopes await curator reconciliation; issue #1703 records this explicit distinction. A single fruiting structure can also have several origins. In Phaffia rhodozyma, the shape of a basidium alone cannot tell us which cells contributed to its formation.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pgen.1006110"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/unisexual_reproduction.html#unisexual-reproduction-scope-and-hierarchy"
  },
@@ -18885,10 +23064,16 @@ window.searchData = [
   "source_id": "traitmech:000613",
   "source_file": "unisexual_reproduction.yaml",
   "attaches_to": [],
-  "rationale": "Complete unread primary experiments and supplements before expanding mechanistic claims. Keep solo meiosis, non-isogenic same-type fusion and parasexual chromosome loss separate. Hyphal growth, cell fusion, ploidy change and viable progeny are different readouts, not interchangeable proof of a completed cycle. XL280 is a laboratory-cross derivative; Candida deletion and marked strains also do not establish natural canonical provenance. Verify natural strains and current taxonomic authority before adding examples, and native protein accessions before causal edges. No graph or unverified taxon/protein CURIE is asserted. Manual full-text matching is not an abstract-resolver VERIFIED verdict.",
+  "rationale": "Complete unread primary experiments and supplements before expanding mechanistic claims. Keep solo meiosis, non-isogenic same-type fusion and parasexual chromosome loss separate. Hyphal growth, cell fusion, ploidy change and viable progeny are different readouts, not interchangeable proof of a completed cycle. XL280 is a laboratory-cross derivative; Candida deletion and marked strains also do not establish natural canonical provenance. Verify natural strains and current taxonomic authority before adding examples, and native protein accessions before causal edges. No graph or unverified taxon/protein CURIE is asserted. Manual full-text matching is not an abstract-resolver VERIFIED verdict. In Huntiella moniliformis, the authors favor sexual reproduction. They also consider haploid fruiting as an explanation for spores in a culture of one mating type. The two interpretations differ in whether the spores arose through a sexual cycle.\n\nDoes mating type protein A-1 explain self-fertility in Neurospora africana? The Swiss-Prot releases 2026_03 and 2026_04 list the same entry for this species (Q02292, gene MTA-1). The entry names a candidate. A review reports that the mat A region from N. africana did not confer self-fertility on a related fungus. That comparison leaves open whether N. africana needs A-1 for reproduction and which mating type contributed to its offspring.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 5,
+  "evidence_refs": [
+   "DOI:10.1016/j.fgb.2015.04.008",
+   "DOI:10.1371/journal.pone.0192517",
+   "DOI:10.1128/EC.00019-10",
+   "DOI:10.1534/genetics.111.131458",
+   "DOI:10.5598/imafungus.2015.06.01.13"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/unisexual_reproduction.html#unisexual-reproduction-mechanism-and-examples"
  },
@@ -18913,19 +23098,19 @@ window.searchData = [
   "discussion_id": "valine-arylamidase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for valyl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "valine arylamidase activity",
   "source_id": "traitmech:000144",
   "source_file": "valine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#valine_arylamidase_m42_hydrolysis"
   ],
-  "rationale": "The current record carries two API ZYM diagnostic survey snippets (DOI:10.3389/fmicb.2022.1034816, DOI:10.1099/ijsem.0.002327) without verbatim catalytic reaction quotes.",
+  "rationale": "A directly characterized bacterial M42 enzyme supports a representative valyl-arylamide reaction, with an exact native substrate model and a versioned protein/proteome reference. This resolves the representative-mechanism gap without identifying the enzyme responsible for diagnostic positivity in G. harenae or WiKim39.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.3389/fmicb.2022.1034816"
+   "DOI:10.1371/journal.pone.0050639"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/valine_arylamidase_activity.html#valine-arylamidase-activity-causal-graph-source-gap"
@@ -18949,7 +23134,7 @@ window.searchData = [
  },
  {
   "discussion_id": "viscotaxis-canonical-provenance-and-mechanisms",
-  "prompt": "Resolve natural strain identities and distinguish models from mechanisms.",
+  "prompt": "Identify the experimental strains and test how stroke changes affect turning and migration.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -18957,7 +23142,7 @@ window.searchData = [
   "source_id": "traitmech:000593",
   "source_file": "viscotaxis.yaml",
   "attaches_to": [],
-  "rationale": "Reconcile the historical Leptospira B16 designation with current taxonomy before adding a canonical example; do not infer modern L. interrogans membership from the article title. The algae study distinguishes wild-type and short-flagella cells, but strain accessions and natural provenance have not been established in this curation. Keep their observations separate and resolve NCBI identity before adding examples. Inspect remaining full texts and separate proposed shape-dependent hydrodynamics from measured reorientation or redistribution. No universal receptor or protein-resolved causal pathway follows from these sources; taxon-paired accessions and direct evidence are needed before adding molecular edges. A NONMECHANISTIC graph must not bypass those requirements.",
+  "rationale": "Reconcile the historical Leptospira B16 designation before making a modern taxon assignment. For Chlamydomonas, the species is resolved but the exact wild-type and short-flagella cultures remain open. Seek matched measurements of waveform, incidence, turning, diffusion and net flux in genetically defined cells. The current studies establish a contribution of the flagellar apparatus to propulsion and suggest that scattering contributes to redistribution. They leave the effect of a specific dynein perturbation on viscotaxis untested.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18966,12 +23151,13 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 957,
- "total_knowledge_gaps": 608,
- "total_source_entries": 672,
+ "total_discussions": 1143,
+ "total_knowledge_gaps": 785,
+ "total_source_entries": 758,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
+  "INTERPRETATION",
   "KNOWLEDGE_GAP"
  ]
 };

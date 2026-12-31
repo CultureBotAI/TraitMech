@@ -17,19 +17,31 @@ synonyms:
   source: DOI:10.1128/IAI.73.3.1606-1612.2005
 evidence:
 - reference: DOI:10.1128/JB.01311-07
-  snippet: One of the well-studied virulence factors of Enterococcus faecalis is a
-    secreted bacterial protease, termed gelatinase
-  notes: Del Papa et al. identify Enterococcus faecalis gelatinase as a secreted bacterial
-    protease and experimentally test maturation steps needed for full protease activity.
+  snippet: secreted bacterial protease, termed gelatinase
+  notes: The native primary abstract and full paper support secreted GelE and proteolytic
+    maturation. Full activity is distinguished from residual activity of the Q306P
+    variant; the quantitative assay uses azocoll, not direct gelatin product identification.
 - reference: DOI:10.1128/IAI.73.3.1606-1612.2005
   snippet: all gelatinase-positive isolates but little to no translocation for gelatinase
     nonproducers
-  notes: Zeng, Teng and Murray score Enterococcus faecalis isolates by gelatinase
-    production and distinguish gelatinase-positive from gelatinase-negative phenotypes.
+  notes: The native abstract distinguishes gelE deletion, polar disruption and complementation
+    in an in-vitro T84 monolayer model. A published correction (DOI:10.1128/IAI.73.10.7074.2005)
+    changes TX5440 and TX5442 to GelE-negative in Table 1. No clinical invasion, prevalence
+    or universal expression is inferred from these selected isolates.
+- reference: DOI:10.1016/S0021-9258(18)94069-X
+  snippet: The enzyme was especially active on Azocoll and gelatin
+  notes: Purified extracellular enzyme from historical Streptococcus faecalis OG1-10
+    cleaves gelatin. The native abstract is distinct from the selected full-paper
+    text extraction used to assess broad product classes; the original PDF and figure
+    pixels were not acquired.
 canonical_examples:
 - taxon_id: NCBITaxon:1351
   taxon_label: Enterococcus faecalis
-  note: Model gelatinase-producing bacterium used in gelE and fsr studies.
+  note: Representative species with strain- and condition-dependent GelE production.
+    The 2007 study used V583 as a source and an fsrC-defective FA2-2 expression host
+    with an Fsr-independent promoter. The current V583 UniProt reference below does
+    not authenticate all historical stocks, constructs, OG1-10 substrate preparations
+    or OG1S-P pheromone preparations.
   reference: DOI:10.1128/JB.01311-07
 discussions:
 - discussion_id: gelatinase-activity-xref-gap
@@ -47,22 +59,28 @@ discussions:
     gelatin cleavage, peptide products, and quorum-sensing regulation before constructing
     causal_graphs.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries two diagnostic gelatin-liquefaction assay
-    snippets without specific protease identity or multi-step catalytic quotes.
+  - causal_graphs#gelatinase_gele_hydrolysis_regulation
+  rationale: Primary biochemical and regulatory evidence now supports a representative
+    GelE route with explicit substrate, product-class, maturation and quorum-regulation
+    boundaries. The graph does not claim an exact protein allele for every historical
+    experiment or complete microscopic catalytic chemistry.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.1128/JB.01311-07
-    supports: PARTIAL
-    snippet: One of the well-studied virulence factors of Enterococcus faecalis is
-      a secreted bacterial protease, termed gelatinase
-    explanation: Existing record-level evidence supports the trait definition and
-      diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
-      quotes and strain-matched UniProtKB protein accessions needed for a connected
-      causal graph.
+  - reference: DOI:10.1016/S0021-9258(18)94069-X
+    supports: SUPPORT
+    snippet: The enzyme was especially active on Azocoll and gelatin
+    explanation: Purified microbial enzyme directly acts on gelatin. Separate assessed
+      sources support maturation, regulation and a current versioned protein reference,
+      with historical and extraction limitations retained.
+  resolved_date: '2026-12-13'
+  resolution_note: Added a scoped graph with grounded M4 family, molecular function,
+    substrates, broad product class and regulatory processes. Q833V7 is an example
+    rather than the generic node identity. Preserved the strain-label correction,
+    FsrD model revision, residual mutant activity and uncertain original product distributions.
+    The organism-level external-xref gap and PROPOSED disposition remain unchanged.
 curation_history:
 - timestamp: '2026-09-11T00:00:00Z'
   curator: codex
@@ -77,3 +95,227 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (gelatinase-activity-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-13T06:51:35Z'
+  curator: codex
+  action: CURATE_GELATINASE_HYDROLYSIS_MATURATION_REGULATION
+  changes: Add a representative GelE graph with 8 nodes and 7 evidence-backed relationships
+    covering gelatin and inferred water inputs, polypeptide fragment output, proteolytic
+    maturation and Fsr-dependent production. Separate the broad M4 family, molecular
+    function and cellular phenotype. Distinguish large historical fragments from complete
+    amino-acid liberation; original substrate-paper PDF and figure pixels remain unacquired.
+    The 2007 and 2011 full papers support maturation, phosphotransfer and promoter
+    binding, while the abstract-level quorum and phenotype evidence retains its limits.
+    Q306P retains substantial activity; no exclusive intramolecular processing or
+    exact cleavage-site certainty is asserted. Retain the FsrD precursor-model revision
+    and published TX5440/TX5442 GelE-negative correction. Add current reviewed Q833V7
+    entry 110/sequence 1, 510 residues, V583 taxon 226185, proteome UP000001415 with
+    historical precursor and mature-numbering differences explicit. Unchecked InterPro
+    generated prose is not evidence. Eighteen source objects comprise sixteen native
+    originals and two derived extractions; thirteen exact evidence occurrences verify
+    locally, with library publication pending. Preserve definition, identifier, synonyms,
+    parent, PROPOSED disposition and organism-level external-xref gap. No clinical
+    invasion, universal virulence, paid research or independent sign-off.
+  llm_assisted: true
+causal_graphs:
+- graph_id: gelatinase_gele_hydrolysis_regulation
+  title: GelE hydrolysis, maturation and quorum regulation
+  description: A representative microbial GelE route connects gelatin and water inputs
+    to polypeptide fragments, with proteolytic maturation and Fsr-dependent regulation
+    of the cellular production phenotype.
+  scope_status: MECHANISTIC
+  scope_notes: Representative E. faecalis GelE route, not every gelatinase family
+    or every gelE-positive isolate. Native primary abstracts, complete 2007 and 2011
+    papers, and selected historical product text were assessed at distinct evidence
+    levels. The 1989 original PDF and figure pixels were not acquired; the derived
+    extraction has OCR and column-order limits. The 2005 main paper was assessed through
+    its native abstract plus the separate published strain-label correction, not complete
+    Methods or figures. Gelatin products are heterogeneous and only a broad polypeptide
+    class is represented. Water is a chemical interpretation. Maturation improves
+    activity without making Q306P inactive. Quorum sensing regulates production, not
+    purified-enzyme allostery. FsrD supplies the GBAP precursor in the revised model.
+    Current Q833V7 entry 110/sequence 1 is a V583 reference, not proof of identical
+    historical constructs. No native growth on gelatin, host invasion, universal virulence,
+    biofilm response or detailed metal geometry is asserted.
+  nodes:
+  - node_id: gelatinase_m4_family
+    label: Extracellular zinc metalloprotease M4 family
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR050728
+    gene_symbols:
+    - gelE
+    protein_examples:
+    - uniprot_id: UniProtKB:Q833V7
+      protein_label: Gelatinase
+      gene_symbol: gelE
+      taxon_id: NCBITaxon:226185
+      taxon_label: Enterococcus faecalis (strain ATCC 700802 / V583)
+      proteome_id: UP000001415
+      entry_status: REVIEWED
+      entry_version: 110
+      sequence_version: 1
+      retrieved_on: '2026-12-13'
+      role: Current reviewed 510-residue V583 precursor reference, protein evidence
+        level 1. Native annotations give signal 1–30, propeptide 31–192 and chain
+        193–510. The 2007 paper uses a 509-residue precursor and mature-residue numbering;
+        current E329 corresponds to mature E137 and D496/I497/Q498 to D304/I305/Q306.
+        The current chain endpoint does not encode the reported C-terminal trimming.
+        V583 supplied the gene, but this entry does not authenticate every experimental
+        construct or older OG1-10, ATCC 23655, GM or H81 sequence. Several metal/catalytic
+        annotations are by similarity or PROSITE, not direct atomic measurements.
+      evidence:
+      - reference: DOI:10.1128/JB.01311-07
+        snippet: secreted bacterial protease, termed gelatinase
+        notes: The primary study identifies the secreted GelE protein and V583 source
+          context. Accession, versions, strain, proteome and current sequence are
+          verified from native UniProt; the historical precursor length and cleavage
+          numbering are retained separately.
+    description: Broad M4 family with a separately versioned bacterial GelE example.
+      Family membership does not establish gelatin specificity or expression in every
+      organism. Native InterPro family identity is used; its unchecked LLM-generated
+      descriptive paragraph is not scientific evidence.
+  - node_id: gelatinase_metalloendopeptidase_function
+    label: metalloendopeptidase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0004222
+    description: Internal peptide-bond hydrolysis represented here by secreted GelE
+      acting on gelatin. The function class is broader than gelatin specificity and
+      is not an equivalent cellular phenotype. Zinc dependence is supported at enzyme-class
+      level; exact metal stoichiometry, coordination geometry and microscopic proton
+      transfer are not asserted.
+  - node_id: gelatinase_gelatin
+    label: gelatin
+    node_type: CHEMICAL
+    grounding: CHEBI:5291
+    description: Mixture of collagen-derived peptides and proteins. The node does
+      not fix animal source, supplier lot, exact sequences or whole-mixture stoichiometry.
+  - node_id: gelatinase_water
+    label: water
+    node_type: CHEMICAL
+    grounding: CHEBI:15377
+    description: Net hydrolytic input inferred from peptide-bond cleavage; water consumption
+      and isotope incorporation were not measured in the selected experiments.
+  - node_id: gelatinase_polypeptide_fragments
+    label: polypeptide fragments
+    node_type: CHEMICAL
+    grounding: CHEBI:15841
+    description: Broad product class representing the large gelatin-derived fragments
+      described in the historical text. This does not restrict every product to ten
+      or more residues, imply a fixed molecular-weight distribution or claim complete
+      amino-acid liberation. Exact cleavage sequences and termini were not determined
+      for gelatin here.
+  - node_id: gelatinase_protein_processing
+    label: protein processing
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0016485
+    description: Proteolytic maturation of the representative GelE precursor, including
+      C-terminal processing associated with full azocoll activity. Q306P retains substantial
+      activity. No exclusive intramolecular cleavage mechanism is asserted, and the
+      exact D304/I305 bond is a proposed site.
+  - node_id: gelatinase_quorum_sensing
+    label: quorum sensing
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0009372
+    description: Representative GBAP/Fsr-dependent regulation of gelatinase production.
+      FsrC-to-FsrA phosphotransfer and FsrA promoter binding support the route; the
+      purified truncated FsrC experiment does not establish pheromone independence
+      of the native sensor. The 2006 FsrD propeptide/FsrB-prime processing model supersedes
+      the earlier FsrB-precursor assignment.
+  - node_id: gelatinase_activity_trait
+    label: gelatinase activity
+    node_type: TRAIT
+    grounding: traitmech:000136
+    description: A physiological enzyme-activity phenotype in which a cell produces
+      active gelatinase protease.
+  edges:
+  - subject: gelatinase_m4_family
+    predicate: has function
+    predicate_id: RO:0000085
+    object: gelatinase_metalloendopeptidase_function
+    description: The representative GelE enzyme belongs to a metalloprotease family
+      and carries endopeptidase activity.
+    evidence:
+    - reference: DOI:10.1128/JB.01311-07
+      snippet: M4 family of bacterial zinc metalloendopeptidases
+      notes: The primary paper classifies GelE in M4. The family grounding is broader
+        than this characterized enzyme and does not make all M4 members gelatinase-positive.
+  - subject: gelatinase_metalloendopeptidase_function
+    predicate: has input
+    predicate_id: RO:0002233
+    object: gelatinase_gelatin
+    description: Gelatin supplies peptide-bond substrates.
+    evidence:
+    - reference: DOI:10.1016/S0021-9258(18)94069-X
+      snippet: The enzyme was especially active on Azocoll and gelatin
+      notes: The native abstract directly reports gelatin degradation by purified
+        OG1-10 enzyme. Insulin-chain cleavage sites and other peptide substrates are
+        separate experiments.
+  - subject: gelatinase_metalloendopeptidase_function
+    predicate: has input
+    predicate_id: RO:0002233
+    object: gelatinase_water
+    description: Net peptide-bond hydrolysis consumes water.
+    evidence:
+    - reference: DOI:10.1016/S0021-9258(18)94069-X
+      snippet: The enzyme was especially active on Azocoll and gelatin
+      notes: Water is the chemical interpretation of the hydrolytic endopeptidase
+        reaction, not a measured consumption rate or isotope-tracing result. No fixed
+        coefficient is assigned for the heterogeneous gelatin mixture.
+  - subject: gelatinase_metalloendopeptidase_function
+    predicate: has output
+    predicate_id: RO:0002234
+    object: gelatinase_polypeptide_fragments
+    description: Gelatin hydrolysis yields a mixture including polypeptide fragments.
+    evidence:
+    - reference: DOI:10.1016/S0021-9258(18)94069-X
+      snippet: hydrolysis products of gelatin
+      notes: The selected primary-paper text describes Figure 4C gel-permeation analysis
+        and a product-size pattern similar to Azocoll, including large fragments.
+        OCR columns are interleaved; original chromatogram pixels and exact distributions
+        were not inspected. Short peptides are not excluded, and combined aminopeptidase
+        treatments do not establish GelE-alone product termini.
+  - subject: gelatinase_protein_processing
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: gelatinase_metalloendopeptidase_function
+    description: Proteolytic maturation supports full activity of the representative
+      enzyme.
+    evidence:
+    - reference: DOI:10.1128/JB.01311-07
+      snippet: requires C-terminal processing for full activation of protease activity
+      notes: The full primary paper reports approximately 25–30% lower azocoll activity
+        for Q306P rather than complete loss. E137Q and tagged truncations are distinct
+        constructs. Trans-processing and other protease contributions are not excluded;
+        the unacquired supplementary panels are not independently assessed.
+  - subject: gelatinase_quorum_sensing
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: gelatinase_activity_trait
+    description: Fsr signalling promotes gelatinase production under the tested cellular
+      conditions.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2001.02486.x
+      snippet: GBAP slowly induces the transcription of two operons
+      notes: The native primary abstract reports GBAP-dependent gelE-sprE transcription
+        and failure of fsrA/fsrC insertion mutants to respond. This regulates production,
+        not direct activation of purified enzyme; insertion polar effects and complete
+        complementation controls are not established by this abstract.
+    - reference: DOI:10.1128/JB.01522-10
+      snippet: FsrA also binds to two imperfect direct repeats separated by 13 bp
+      notes: The full primary paper directly demonstrates phosphotransfer, promoter
+        binding and footprinting. Phosphorylation enhances binding, while some unphosphorylated
+        binding remains. Cellular transcriptional necessity partly relies on cited
+        earlier work; exact native ligand binding and every export step are not resolved.
+  - subject: gelatinase_metalloendopeptidase_function
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: gelatinase_activity_trait
+    description: Production of active extracellular enzyme underlies the gelatinase
+      phenotype.
+    evidence:
+    - reference: DOI:10.1128/IAI.73.3.1606-1612.2005
+      snippet: all gelatinase-positive isolates but little to no translocation for
+        gelatinase nonproducers
+      notes: The native abstract distinguishes enzyme-producing and nonproducing isolates,
+        with gelE deletion/complementation evidence assessed in context. The table
+        correction labels TX5440 and TX5442 GelE-negative. The T84 translocation endpoint
+        is not added as a causal claim or used to infer clinical invasion.

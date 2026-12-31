@@ -25,37 +25,226 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (voges-proskauer-test-negative-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T17:59:27Z'
+  curator: codex
+  action: ADD_TRANSCRIPTIONAL_ROUTE_TO_NEGATIVE_VP
+  changes: Separate regulator function, enzyme expression and detectable acetoin in
+    a Bacillus subtilis comparison. Preserve alternative explanations and keep the
+    mechanism of the E. coli control open.
+  llm_assisted: true
 definition_source: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
 evidence:
 - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
-  snippet: VP-positive E. areogenes (A) shows red coloration on top of the culture,
-    whereas VP-negative E. coli (B) has a yellowish color.
-  notes: The ASM protocol figure caption identifies the yellow E. coli reaction after
-    adding Barritt's reagents as the VP-negative comparison.
+  snippet: VP-negative E. coli (B) has a yellowish color
+  notes: McDevitt, Figure 2B. The example illustrates a negative reaction. It gives
+    no information about gene content.
+- reference: DOI:10.1128/AEM.00374-11
+  snippet: WN700, WN716, and WN718 did not produce acetoin by the VP test
+  notes: Maughan and Nicholson, Results and Table 5. This describes the absence of
+    a positive test response. The authors also measured acetoin independently in WN716.
+- reference: DOI:10.1128/AEM.07742-11
+  snippet: but not acetoin (Voges-Proskauer [V-P] negative)
+  notes: Results for Figure 1. In the comparison with WN716, the B. subtilis strain
+    lacking functional AlsR also gave a negative acetoin test.
 canonical_examples:
 - taxon_id: NCBITaxon:562
   taxon_label: Escherichia coli
   note: ASM Figure 2 presents E. coli grown in MR-VP broth for 48 hours as the VP-negative
     control culture that remains yellowish after Barritt's reagents are added.
   reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
+- taxon_id: NCBITaxon:1423
+  taxon_label: Bacillus subtilis
+  reference: DOI:10.1128/AEM.07742-11
+  note: The authors reported a negative reaction in the B. subtilis alsR mutant WN1241
+    and in WN716 in Figure 1. These are strain observations. The WN716 comparison
+    also involved other changes.
 discussions:
 - discussion_id: voges-proskauer-test-negative-causal-graph-source-gap
-  prompt: Add primary literature evidence for the absence of the alpha-acetolactate-to-acetoin
-    pathway in Voges-Proskauer-negative Escherichia coli before considering a mechanism
-    representation.
+  prompt: What accounts for the negative reaction in the E. coli control shown in
+    Figure 2B?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: This record represents a negative diagnostic test-outcome phenotype supported
-    by a single ASM protocol color-comparison snippet without enzymatic pathway quotes.
+  - causal_graphs#vp_negative_limited_acetoin
+  rationale: A yellow sample does not establish that a pathway is missing. The existing
+    control lacks strain-specific evidence on acetoin synthesis, turnover and assay
+    sensitivity. The mechanism in B. subtilis cannot establish the cause in E. coli.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
   - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
     supports: PARTIAL
-    snippet: VP-positive E. areogenes (A) shows red coloration on top of the culture,
-      whereas VP-negative E. coli (B) has a yellowish color.
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: acetoin will be further reduced to 2,3-butanediol
+    explanation: McDevitt, page 6. A low concentration at sampling can account for
+      a negative reaction. Further metabolism can also reduce the amount available
+      to the test.
+causal_graphs:
+- graph_id: vp_negative_limited_acetoin
+  title: Loss of transcriptional activation can leave too little acetoin for detection
+  description: One route to a negative test in Bacillus subtilis starts with loss
+    of AlsR function. The acetoin operon loses activation and insufficient acetoin
+    may accumulate for detection.
+  scope_status: MECHANISTIC
+  scope_notes: The regulator and endpoint were tested in perturbation studies. The
+    intervening steps also draw on transcript and metabolite comparisons between other
+    isolates. The WN716 comparison does not establish a sole cause. A negative test
+    cannot distinguish limited production, consumption and a sample below the detection
+    threshold. No pathway loss is assigned to the E. coli example.
+  nodes:
+  - node_id: vpneg_regulator
+    label: AlsR transcriptional activator
+    node_type: GENE_OR_PROTEIN
+    description: Functional AlsR activates the shared promoter of the acetoin synthesis
+      genes.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q04778
+      protein_label: HTH-type transcriptional regulator AlsR
+      gene_symbol: alsR
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 150
+      sequence_version: 1
+      role: The reviewed strain 168 protein represents functional AlsR. It supplies
+        a reference for the normal regulatory role. This accession does not identify
+        the product of a mutant allele.
+      evidence:
+      - reference: DOI:10.1128/JB.06425-11
+        snippet: the LysR-type transcriptional regulator AlsR
+        notes: Frädrich et al., abstract. The study tested promoter binding and activation
+          separately. The reviewed entry identifies the B. subtilis reference protein.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The LysR family includes regulators with other targets. The reviewed
+      strain accession illustrates the specific protein without defining the general
+      node.
+  - node_id: vpneg_activation
+    label: AlsR-dependent activation of alsSD transcription
+    node_type: BIOLOGICAL_PROCESS
+    description: Productive transcriptional activation at the promoter for the acetoin
+      biosynthetic enzymes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: General positive regulation of bacterial transcription would
+      omit this promoter and the requirement for AlsR.
+  - node_id: vpneg_loss
+    label: loss of AlsR function
+    node_type: EXPERIMENTAL_FACTOR
+    description: The perturbation studied in the B. subtilis comparison. The functional
+      protein example is the reference for the lost activity.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The loss concerns one regulator in a defined strain comparison.
+      It is distinct from a generic loss of gene function.
+  - node_id: vpneg_low_expression
+    label: reduced expression of the acetoin operon
+    node_type: STATE
+    description: The transcripts for the two acetoin enzymes are depleted or undetectable
+      in the comparisons described here.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node represents reduced transcript levels for specific genes
+      relative to a reference. It does not denote the transcription process.
+  - node_id: vpneg_limited
+    label: limited acetoin synthesis from pyruvate
+    node_type: STATE
+    description: A proposed reduction in acetoin production through the acetolactate
+      branch after both enzyme transcripts decline.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is a relative limitation on a particular pathway. The studies
+      did not measure an absolute intracellular flux.
+  - node_id: vpneg_analyte
+    label: insufficient acetoin at sampling
+    node_type: EXPERIMENTAL_FACTOR
+    description: The assay receives too little acetoin to elicit a visible positive
+      reaction under the conditions used.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node describes an amount below a method-dependent threshold.
+      CHEBI:15688 identifies the compound alone.
+  - node_id: vpneg_negative
+    label: Voges-Proskauer test negative
+    node_type: TRAIT
+    description: The sample gives no positive Voges-Proskauer reaction.
+    grounding: METPO:1005018
+  edges:
+  - subject: vpneg_regulator
+    predicate: enables
+    object: vpneg_activation
+    description: The intact protein is required for transcription at the alsSD promoter.
+    evidence:
+    - reference: DOI:10.1128/JB.06425-11
+      snippet: purified B. subtilis RNA polymerase required AlsR
+      notes: Frädrich et al., abstract. Transcription in vitro required AlsR. Promoter
+        binding by itself did not ensure activation.
+    predicate_id: RO:0002327
+  - subject: vpneg_loss
+    predicate: inhibits
+    object: vpneg_activation
+    description: Loss of the regulator prevents activation in the tested background.
+    evidence:
+    - reference: DOI:10.1128/jb.175.12.3863-3875.1993
+      snippet: when alsR is disrupted the alsSD operon is not expressed
+      notes: Renna et al., abstract. Genetic disruption and transcriptional fusions
+        establish dependence on the regulator.
+    predicate_id: RO:0002212
+  - subject: vpneg_loss
+    predicate: causes
+    object: vpneg_low_expression
+    description: Loss of activator function reduces expression of the two enzyme genes.
+    evidence:
+    - reference: DOI:10.1128/jb.175.12.3863-3875.1993
+      snippet: AlsR is required for the transcription of the alsSD operon
+      notes: Renna et al., abstract. The two enzyme genes share the regulated operon.
+    predicate_id: biolink:causes
+  - subject: vpneg_low_expression
+    predicate: contributes to
+    object: vpneg_limited
+    description: Less expression is expected to limit both reactions. The strain comparison
+      links transcript differences to the metabolic outcome.
+    evidence:
+    - reference: DOI:10.1128/JB.06425-11
+      snippet: Acetoin formation from pyruvate requires α-acetolactate synthase and
+        acetolactate decarboxylase
+      notes: Frädrich et al., abstract. The two enzymes are encoded by alsSD.
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: lowest transcript levels in strain WN716 compared to strain WN715
+      notes: Maughan and Nicholson, Table 4 and Results. The authors reported 122-fold
+        lower alsS and 87-fold lower alsD transcript levels. They did not measure
+        both enzyme activities in WN716.
+    predicate_id: RO:0002326
+  - subject: vpneg_limited
+    predicate: contributes to
+    object: vpneg_analyte
+    description: Limited synthesis can leave little acetoin in the supernatant.
+    evidence:
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: Acetoin was not detected (n.d.) for strain WN716 by HPLC
+      notes: Maughan and Nicholson, Figure 6. The chromatographic result at 48 hours
+        supports the interpretation of the separate overnight test. It cannot establish
+        zero production or the exact concentration at the earlier time.
+    predicate_id: RO:0002326
+  - subject: vpneg_analyte
+    predicate: contributes to
+    object: vpneg_negative
+    description: When too little analyte is present, the color reaction can fall below
+      detection.
+    evidence:
+    - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
+      snippet: the amount of acetoin accumulated is too low to be detected
+      notes: McDevitt, page 6. A sample can contain insufficient analyte even if the
+        organism can form acetoin. The interpretation depends on sampling time.
+    - reference: DOI:10.1128/AEM.00881-08
+      snippet: declined again to low levels by 96 h
+      notes: Nicholson, Results for Figure 4B. The measured concentration rose and
+        fell. The study does not report that this decline caused the negative WN716
+        result.
+    predicate_id: RO:0002326
+  - subject: vpneg_loss
+    predicate: contributes to
+    object: vpneg_negative
+    description: The comparison directly links loss of AlsR function to a negative
+      test in the experimental background.
+    evidence:
+    - reference: DOI:10.1128/AEM.07742-11
+      snippet: resemble the alsR::spc knockout strain in its production of acid
+      notes: Results and Figure 1. The comparison places the negative reaction in
+        both WN1241 and WN716. The perturbed strain supports this route. The comparison
+        does not isolate all causes in WN716.
+    predicate_id: RO:0002326

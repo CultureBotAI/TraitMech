@@ -1,8 +1,8 @@
 identifier: METPO:1000477
 label: pH delta mid3
-definition: A pH delta phenotype with a growth-supporting pH breadth of approximately
-  4–5 pH units, characteristic of organisms with wide pH-tolerance breadth.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH delta phenotype in which the highest and lowest external pH values
+  that support growth differ by approximately 4 to 5 pH units.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,210 +13,90 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: pH homeostasis
-  notes: pH-homeostasis review supports wide pH-homeostasis flexibility as the basis
-    of euryphilic pH-tolerance.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 6 categories (<1, ≥1-2, ≥2-3, ≥3-4, ≥4-5, ≥5-9)
+  notes: Table 1 lists six classes for the difference between growth limits. This
+    record uses the boundary conventions of the pinned METPO release.
+- reference: DOI:10.1099/ijs.0.028936-0
+  snippet: designated strain CCBAU 05776(T)
+  notes: The original description names the isolate Bacillus endoradicis. NCBI Taxonomy
+    lists that name under Peribacillus endoradicis.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of the pH range in which a strain can grow
+  notes: The later release uses different class limits. Both releases calculate the
+    width from the growth interval.
 canonical_examples:
-- taxon_id: NCBITaxon:2306023
-  taxon_label: Gemmobacter lutimaris
-  reference: DOI:10.1099/ijsem.0.003375
-  note: Gemmobacter lutimaris YJ-T1-11T grew from pH 5.0 to 9.0; the directly reported
-    four-unit breadth lies in the approximately 4-5 bin.
+- taxon_id: NCBITaxon:718002
+  taxon_label: Peribacillus endoradicis
+  reference: DOI:10.1099/ijs.0.028936-0
+  note: Peribacillus endoradicis CCBAU 05776, described as Bacillus endoradicis, grew
+    at pH 5.5 to 10. The interval is 4.5 pH units wide.
 causal_graphs:
-- graph_id: ph_delta_mid3_wide_breadth
-  title: pH-delta-mid3 wide pH-homeostasis context
+- graph_id: ph_breadth_in_peribacillus_endoradicis_ccbau05776
+  title: Growth across 4.5 pH units in Peribacillus endoradicis
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed nonmechanistic graph annotating wide pH-homeostasis flexibility,
-    PMF regulation and generation, alkaline Na+/H+ antiport, ATPase support, phosphate
-    buffering, amino-acid decarboxylation, and membrane proton-permeability branches
-    to the 4-5 pH-unit breadth bin.
+  scope_notes: This value concerns the pH of the medium. It does not establish a cytosolic
+    pH interval or the relative contributions of buffering and active transport.
+  description: CCBAU 05776 grew from pH 5.5 to pH 10. Its growth interval spans 4.5
+    pH units, and the authors report best growth from pH 7 to pH 8.
   nodes:
-  - node_id: ph_delta_mid3_trait
+  - node_id: ph_delta_mid3
     label: pH delta mid3
     node_type: TRAIT
+    description: A pH delta phenotype in which the highest and lowest external pH
+      values that support growth differ by approximately 4 to 5 pH units.
     grounding: METPO:1000477
-    description: pH growth-supporting breadth approximately 4–5 pH units.
   - node_id: ph_delta
     label: pH delta
     node_type: TRAIT
+    description: The highest external pH supporting growth minus the lowest, in pH
+      units.
     grounding: METPO:1000232
-    description: Breadth of the growth-supporting external pH range.
-  - node_id: wide_ph_homeostasis
-    label: wide pH-homeostasis flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Strong cross-axis pH-homeostasis capacity allowing growth across
-      a wide range of external pH.
-  - node_id: external_alkaline_ph
-    label: external alkaline pH
+  - node_id: ph_range
+    label: pH range
+    node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
+    grounding: METPO:1000332
+  - node_id: external_ph
+    label: external pH
     node_type: ENVIRONMENTAL_FACTOR
-    description: High external pH challenging cytoplasmic pH homeostasis.
-  - node_id: na_h_antiport
-    label: electrogenic Na+/H+ antiport
-    node_type: BIOLOGICAL_PROCESS
-    description: Sodium:proton antiport supporting cytoplasmic pH homeostasis at alkaline
-      pH.
-  - node_id: pmf_regulation
-    label: regulation of membrane potential and pH gradient
-    node_type: BIOLOGICAL_PROCESS
-    description: Regulation of the proton motive force components Delta-psi and Delta-pH.
-  - node_id: cytoplasmic_ph_maintenance
-    label: cytoplasmic pH maintenance
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of cytoplasmic pH within a viable range across external
-      pH changes.
-  - node_id: proton_pumping_respiratory_complexes
-    label: proton-pumping respiratory complexes
-    node_type: GENE_OR_PROTEIN
+    description: The pH of the medium in the reported growth study.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Respiratory-chain primary proton pumps that build the proton motive
-      force.
-  - node_id: proton_motive_force
-    label: proton motive force
-    node_type: STATE
-    description: Electrochemical proton gradient (PMF) used for transport and pH regulation.
-    grounding: METPO:1007500
-  - node_id: f0f1_atpase
-    label: F0F1-ATPase
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Proton-translocating ATP synthase/ATPase that can extrude protons
-      under acid stress.
-  - node_id: phosphate_buffering
-    label: cytoplasmic phosphate buffering
-    node_type: BIOLOGICAL_PROCESS
-    description: Physicochemical buffering of intracellular pH by cytoplasmic phosphate.
-  - node_id: intracellular_ph_stability
-    label: intracellular pH stability
-    node_type: STATE
-    description: Stabilized intracellular pH within a narrow viable range.
-  - node_id: aa_decarboxylation
-    label: amino-acid decarboxylation pathways
-    node_type: BIOLOGICAL_PROCESS
-    description: Decarboxylation pathways that consume protons and store energy as
-      PMF.
-  - node_id: membrane_lipid_remodeling
-    label: membrane lipid composition shifts
-    node_type: BIOLOGICAL_PROCESS
-    description: Adjustments of membrane lipid composition altering envelope properties.
-  - node_id: proton_permeability
-    label: membrane proton permeability
-    node_type: QUALITY
-    description: Permeability of the cell membrane to protons.
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: wide_ph_homeostasis
-    predicate: confers
-    object: ph_delta_mid3_trait
-    description: Wide pH-homeostasis flexibility yields a 4–5 pH-unit pH-delta breadth.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: The authors report growth of CCBAU 05776 at external pH values from
+      5.5 to 10.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH homeostasis
-      notes: Supports wide pH-homeostasis flexibility as the basis of a wide breadth.
-    predicate_id: METPO:2007700
-  - subject: ph_delta_mid3_trait
+    - reference: DOI:10.1099/ijs.0.028936-0
+      snippet: grew in media with pH 5.5 to 10
+      notes: Both limits refer to the pH of the medium.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: The difference between pH 10 and pH 5.5 is 4.5 pH units. The optimum
+      lies inside that interval.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.028936-0
+      snippet: pH 5.5 to 10 (optimal growth at pH 7.0-8.0)
+      notes: The calculation uses both limits for growth. The interval of optimal
+        growth spans one unit.
+    predicate_id: METPO:2007500
+  - subject: ph_delta_mid3
     predicate: is a
     object: ph_delta
-    description: pH delta mid3 is a quantitative bin of the pH-delta phenotype.
+    description: A difference of 4.5 pH units lies between four and five.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: tolerate or grow at external pH values that are outside the cytoplasmic
-        pH range
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        pH breadth is represented as a quantitative external-growth-pH bin under the
-        pH-delta phenotype.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: 'calculated from pH_Range trait: max–min value'
+      notes: The pH delta row of Table 1 defines the calculation. The optimum and
+        growth interval have separate rows.
     predicate_id: rdfs:subClassOf
-  - subject: external_alkaline_ph
-    predicate: regulates
-    object: na_h_antiport
-    description: High external pH modulates the contribution of electrogenic Na+/H+
-      antiport to cytoplasmic pH homeostasis.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: For pH homeostasis under alkaline conditions, active transport of protons
-        inward is a crucial adaptation, which usually involves activation and transcriptional
-        up-regulation of key cation/proton antiporters
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        cation/proton antiporters use PMF from respiration or ATPases to drive proton
-        uptake under alkaline stress.
-    predicate_id: RO:0002211
-  - subject: pmf_regulation
-    predicate: contributes to
-    object: cytoplasmic_ph_maintenance
-    description: Regulation of Delta-psi and Delta-pH contributes to maintenance of
-      cytoplasmic pH across external pH changes.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: the demands of pH homeostasis for particular bacteria determine the
-        relative magnitudes of the two PMF components
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        bacterial pH-homeostasis demands determine how delta-psi and delta-pH contribute
-        to the PMF.
-    predicate_id: RO:0002326
-  - subject: proton_pumping_respiratory_complexes
-    predicate: generates
-    object: proton_motive_force
-    description: Proton-pumping respiratory complexes generate proton motive force.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: Primary proton pumps generate the PMF
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        respiratory-chain complexes are listed among the proton pumps that establish
-        bacterial PMF.
-    predicate_id: biolink:produces
-  - subject: f0f1_atpase
-    predicate: contributes to
-    object: cytoplasmic_ph_maintenance
-    description: F0F1-ATPase proton pumping contributes to bacterial pH homeostasis.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      snippet: the F0F1-ATPase (fermentative bacteria), or decarboxylation pathways
-        (next paragraph) prevent the internal pH from becoming too low
-      notes: Verified against the open Poolman review; proton-pumping enzymes, including
-        F0F1-ATPase in lactic acid bacteria, are listed as bacterial pH-homeostasis
-        regulators.
-    predicate_id: RO:0002326
-  - subject: phosphate_buffering
-    predicate: contributes to
-    object: intracellular_ph_stability
-    description: Cytoplasmic phosphate buffering contributes to intracellular pH stability.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      snippet: sufficient buffering capacity (e.g. inorganic and organic phosphates)
-      notes: Verified against the open Poolman review; cytoplasmic phosphate pools
-        are named as sufficient buffering capacity needed for internal-pH stability.
-    predicate_id: RO:0002326
-  - subject: aa_decarboxylation
-    predicate: contributes to
-    object: proton_motive_force
-    description: Amino-acid decarboxylation pathways consume protons and contribute
-      to PMF and intracellular pH control.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      snippet: free energy change from decarboxylation reactions can be stored in
-        the form of a proton motive force
-      notes: Verified against the open Poolman review; substrate decarboxylation is
-        linked to bacterial PMF generation in pH homeostasis.
-    predicate_id: RO:0002326
-  - subject: membrane_lipid_remodeling
-    predicate: decreases
-    object: proton_permeability
-    description: Membrane lipid composition shifts reduce proton permeability.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2022.1034164
-      snippet: required a saturated membrane to minimize proton permeability in an
-        extremely acidic environment
-      notes: Verified against the open Frontiers methanotroph review; saturated bacterial
-        membranes are described as lowering proton permeability under acid stress.
-    predicate_id: RO:0002212
 curation_history:
 - timestamp: '2026-05-05T01:35:46.839862+00:00'
   curator: seed_from_metpo
@@ -409,4 +289,11 @@ curation_history:
     provenance after evidence-weak connectors were pruned; this NONMECHANISTIC graph
     intentionally ships with 6 disconnected components until independent trait-specific
     connectors are curated.'
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:24Z'
+  curator: codex
+  action: VERIFY_A_FOUR_AND_A_HALF_UNIT_PH_INTERVAL
+  changes: Replace the earlier example at a shared boundary with the measured limits
+    for CCBAU 05776. Verify its original name and record why the Gemmobacter abstract
+    cannot establish the earlier width.
   llm_assisted: true

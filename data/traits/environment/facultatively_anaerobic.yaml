@@ -2,7 +2,7 @@ identifier: METPO:1000605
 label: facultatively anaerobic
 definition: An oxygen preference in which growth can occur with or without molecular
   oxygen (O₂).
-definition_source: https://www.ncbi.nlm.nih.gov/books/NBK482349/
+definition_source: DOI:10.12688/f1000research.2-184.v1
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -16,152 +16,313 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: https://www.ncbi.nlm.nih.gov/books/NBK482349/
-  snippet: can grow in the presence or absence of oxygen
-  notes: Supports facultative anaerobiosis as growth under oxic or anoxic conditions.
-- reference: DOI:10.1093/femsre/fuac008
-  snippet: Escherichia coli is a facultative anaerobe
-  notes: 'Organism example: Escherichia coli is described as facultatively anaerobic.'
+- reference: DOI:10.12688/f1000research.2-184.v1
+  snippet: can use oxygen for respiration, but will also grow in the absence of oxygen
+  notes: The authors distinguish facultative anaerobes from aerotolerant anaerobes
+    by the capacity for oxygen respiration. The local definition describes the growth
+    pattern. Growth in air alone cannot demonstrate use of oxygen in respiration.
+- reference: DOI:10.1007/BF00871629
+  snippet: grow aerobically by respiration
+  notes: Escherichia coli can respire oxygen. Without oxygen it can ferment or respire
+    other acceptors. This review also describes FNR and ArcB–ArcA regulation in E.
+    coli. The regulators need not be shared across organisms.
+- reference: DOI:10.3389/fmicb.2020.00233
+  snippet: derived from MG1655
+  notes: Tables 1 to 3 identify the same parent and three derivatives in both comparisons.
+    The parent grew at 0.75 per hour with oxygen and 0.43 per hour without it.
+- reference: DOI:10.1007/s00792-005-0479-7
+  snippet: 34 min (aerobically) and 40 min (anaerobically)
+  notes: The same isolate, JW/VK-KG4, grew in both settings. The authors report fermentation
+    of glucose in the absence of oxygen.
+- reference: DOI:10.1007/s00203-022-03201-4
+  snippet: A. kamchatkensis DSM 14988T is a later heterotypic synonym of A. ayderensis
+  notes: The original description identifies JW/VK-KG4 as DSM 14988. The current species
+    name follows this revision. AB04 is a separate strain.
 canonical_examples:
-- taxon_id: NCBITaxon:562
-  taxon_label: Escherichia coli
-  note: grows aerobically or by fermentation/anaerobic respiration
-  reference: PMID:7747938
-- taxon_id: NCBITaxon:1280
-  taxon_label: Staphylococcus aureus
-  note: facultative anaerobe
-  reference: PMID:24628867
+- taxon_id: NCBITaxon:511145
+  taxon_label: Escherichia coli str. K-12 substr. MG1655
+  reference: DOI:10.3389/fmicb.2020.00233
+  note: The authors report positive growth rates for MG1655 with and without oxygen
+    in Tables 2 and 3. The reviewed enzyme entries describe its K-12 parent taxon.
+- taxon_id: NCBITaxon:265546
+  taxon_label: Anoxybacillus ayderensis
+  reference: DOI:10.1007/s00792-005-0479-7
+  note: Strain JW/VK-KG4 (DSM 14988) grew with and without oxygen. The original authors
+    called it Anoxybacillus kamchatkensis. A later species comparison places that
+    name under Anoxybacillus ayderensis.
 causal_graphs:
 - graph_id: facultative_anaerobe_oxygen_switch
-  title: Facultative anaerobe oxygen-responsive metabolism
-  description: Evidence-backed causal sketch linking facultative anaerobiosis to oxygen-responsive
-    switching between aerobic and anaerobic metabolism.
+  title: Growth with and without oxygen in the same organism
+  description: Escherichia coli can respire oxygen when it is available. Without oxygen,
+    the bacterium can ferment or use another electron acceptor for respiration. Either
+    route can support the oxygen-free part of the growth comparison.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: The defining observation combines growth in both settings for one organism.
+    Individual strains may have different respiratory options. Tolerance of oxygen
+    alone says little about its use as an electron acceptor.
   nodes:
   - node_id: facultative_anaerobic_trait
     label: facultatively anaerobic
     node_type: TRAIT
+    description: An oxygen preference in which growth can occur with or without molecular
+      oxygen (O₂).
     grounding: METPO:1000605
-    description: Growth can occur with or without molecular oxygen.
-  - node_id: molecular_oxygen
-    label: molecular oxygen
-    node_type: CHEMICAL
-    grounding: CHEBI:15379
-    description: Dioxygen acts as a respiratory substrate and regulatory signal.
   - node_id: aerobic_respiration
     label: aerobic respiration
     node_type: BIOLOGICAL_PROCESS
+    description: Respiration using molecular oxygen as the terminal electron acceptor.
     grounding: GO:0009060
-    description: Oxygen-dependent respiratory energy metabolism.
   - node_id: anaerobic_respiration
     label: anaerobic respiration
     node_type: BIOLOGICAL_PROCESS
+    description: Respiration using a terminal electron acceptor other than oxygen.
     grounding: GO:0009061
-    description: Respiratory energy metabolism using non-oxygen electron acceptors.
-  - node_id: fnr_regulator
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FNR oxygen-responsive regulator
-    node_type: GENE_OR_PROTEIN
-    description: Oxygen-dependent transcriptional regulator of anaerobic respiration
-      genes in E. coli.
-  - node_id: arca_regulator
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: ArcA/ArcAB two-component regulator
-    node_type: GENE_OR_PROTEIN
-    description: Two-component regulatory system that represses the aerobic respiration
-      program during the aerobic-to-anaerobic transition.
-  - node_id: alternative_electron_acceptors
-    label: alternative terminal electron acceptors
-    node_type: CHEMICAL
-    description: Non-oxygen terminal electron acceptors (e.g. nitrate, fumarate, DMSO,
-      TMAO) used for anaerobic electron transport.
-  - node_id: anaerobic_etc
-    label: anaerobic electron transport chain operation
+  - node_id: fermentation
+    label: fermentation
     node_type: BIOLOGICAL_PROCESS
-    description: Operation of the electron transport chain using non-oxygen terminal
-      electron acceptors when O2 is absent.
+    description: An alternative to respiration that can supply energy in the absence
+      of oxygen.
+    grounding: GO:0006113
+  - node_id: facultative_population_growth
+    label: cell population proliferation
+    node_type: BIOLOGICAL_PROCESS
+    description: Population growth in two observations of the same organism, one with
+      oxygen and one without it.
+    grounding: GO:0008283
   edges:
-  - subject: molecular_oxygen
+  - subject: aerobic_respiration
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: facultative_population_growth
+    description: Aerobic respiration can sustain growth in the presence of oxygen.
+    evidence:
+    - reference: DOI:10.1007/BF00871629
+      snippet: grow aerobically by respiration
+      notes: The statement concerns E. coli. Growth in air alone does not identify
+        the respiratory pathway.
+  - subject: anaerobic_respiration
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: facultative_population_growth
+    description: Some organisms can respire an alternative electron acceptor when
+      oxygen is absent.
+    evidence:
+    - reference: DOI:10.1007/BF00871629
+      snippet: anaerobic respiration with nitrate, nitrite, fumarate
+      notes: These are examples of acceptors for E. coli. Different organisms can
+        use different sets of acceptors.
+  - subject: fermentation
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: facultative_population_growth
+    description: Fermentation can support the oxygen-free part of the comparison.
+    evidence:
+    - reference: DOI:10.1007/BF00871629
+      snippet: or by fermentation
+      notes: The review presents fermentation as an alternative to anaerobic respiration
+        in E. coli.
+    - reference: DOI:10.1007/s00792-005-0479-7
+      snippet: Anaerobically, glucose was fermented to lactate
+      notes: JW/VK-KG4 also grew aerobically on glucose. The authors found lactate
+        under both conditions. Lactate alone cannot establish the oxygen regime.
+  - subject: facultative_population_growth
+    predicate: defines
+    predicate_id: METPO:2007500
+    object: facultative_anaerobic_trait
+    description: The same organism can grow both in the presence of oxygen and in
+      its absence.
+    evidence:
+    - reference: DOI:10.12688/f1000research.2-184.v1
+      snippet: will also grow in the absence of oxygen
+      notes: The authors also specify capacity for aerobic respiration.
+    - reference: DOI:10.1007/s00792-005-0479-7
+      snippet: 34 min (aerobically) and 40 min (anaerobically)
+      notes: The two reported doubling times demonstrate growth in both settings for
+        JW/VK-KG4.
+- graph_id: facultative_mg1655_acetate
+  title: How acetate metabolism supports growth in Escherichia coli MG1655
+  description: Phosphate acetyltransferase (Pta) supplies acetyl phosphate to acetate
+    kinase (AckA). AckA transfers phosphate to ADP, forming ATP. Loss of either enzyme
+    reduced the growth rate more without oxygen than with it. All four strains grew
+    in both conditions.
+  scope_status: MECHANISTIC
+  scope_notes: The comparison concerns growth on glucose in one K-12 background. The
+    pathway contributes to the rate of growth. Other routes sustain growth in its
+    absence. The ATP measurements give cellular concentrations and leave the rate
+    of ATP production unresolved.
+  nodes:
+  - node_id: facultative_pta
+    label: bacterial phosphate acetyltransferase family
+    node_type: GENE_OR_PROTEIN
+    description: The bacterial family includes the K-12 protein encoded by pta.
+    grounding: InterPro:IPR016475
+    gene_symbols:
+    - pta
+    protein_examples:
+    - uniprot_id: UniProtKB:P0A9M8
+      protein_label: Phosphate acetyltransferase
+      gene_symbol: pta
+      taxon_id: NCBITaxon:83333
+      taxon_label: Escherichia coli (strain K12)
+      entry_status: REVIEWED
+      proteome_id: UP000000625
+      retrieved_on: '2026-12-13'
+      entry_version: 151
+      sequence_version: 2
+      role: K-12 reference for the enzyme that forms acetyl phosphate in the acetate
+        pathway.
+      evidence:
+      - reference: DOI:10.3389/fmicb.2020.00233
+        snippet: phosphate acetyltransferase (Pta)
+        notes: The study identifies the enzyme. The reviewed K-12 entry lists b2297
+          and JW2294. MG1655 is a substrain of this K-12 taxon. The study does not
+          establish the sequence of each experimental isolate.
+  - node_id: facultative_pta_activity
+    label: phosphate acetyltransferase activity
+    node_type: MOLECULAR_FUNCTION
+    description: In the acetate-forming direction, Pta transfers the acetyl group
+      of acetyl-CoA to phosphate.
+    grounding: GO:0008959
+  - node_id: facultative_acka
+    label: acetate kinase AckA
+    node_type: GENE_OR_PROTEIN
+    description: The K-12 protein encoded by ackA catalyzes the second step of the
+      pathway.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR004372 includes acetate and propionate kinases. The
+      narrower AckA label links a reviewed reference protein to its specific molecular
+      function.
+    gene_symbols:
+    - ackA
+    protein_examples:
+    - uniprot_id: UniProtKB:P0A6A3
+      protein_label: Acetate kinase
+      gene_symbol: ackA
+      taxon_id: NCBITaxon:83333
+      taxon_label: Escherichia coli (strain K12)
+      entry_status: REVIEWED
+      proteome_id: UP000000625
+      retrieved_on: '2026-12-12'
+      entry_version: 145
+      sequence_version: 1
+      role: K-12 reference for the enzyme that couples acetate formation to ATP production.
+      evidence:
+      - reference: DOI:10.3389/fmicb.2020.00233
+        snippet: acetate kinase (AckA)
+        notes: The study identifies the enzyme. The reviewed K-12 entry lists b2296
+          and JW2293. MG1655 is a substrain of this K-12 taxon. The study does not
+          establish the sequence of each experimental isolate.
+  - node_id: facultative_acka_activity
+    label: acetate kinase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The reversible reaction runs toward acetate and ATP in the pathway
+      shown here.
+    grounding: GO:0008776
+  - node_id: facultative_acetyl_phosphate
+    label: acetyl phosphate(2-)
+    node_type: CHEMICAL
+    description: Pta forms this intermediate and AckA consumes it. Its concentration
+      in the compared strains remains uncertain.
+    grounding: CHEBI:22191
+  - node_id: facultative_atp
+    label: ATP(4-)
+    node_type: CHEMICAL
+    description: ATP is one product of the acetate kinase reaction. The chemical identifier
+      specifies a reference ionic form.
+    grounding: CHEBI:30616
+  - node_id: facultative_population_growth
+    label: cell population proliferation
+    node_type: BIOLOGICAL_PROCESS
+    description: Growth of MG1655 with oxygen and without oxygen. The comparison measures
+      how much each growth rate changes when the acetate pathway is impaired.
+    grounding: GO:0008283
+  - node_id: facultative_anaerobic_trait
+    label: facultatively anaerobic
+    node_type: TRAIT
+    description: An oxygen preference in which growth can occur with or without molecular
+      oxygen (O₂).
+    grounding: METPO:1000605
+  edges:
+  - subject: facultative_pta
     predicate: enables
-    object: aerobic_respiration
-    description: In facultative anaerobes, oxygen availability permits aerobic respiration.
-    evidence:
-    - reference: DOI:10.1111/cmi.13338
-      snippet: cope with changing oxygen levels
-      notes: Review frames facultative anaerobe fitness around changing oxygen availability;
-        exact pathways vary by organism.
     predicate_id: RO:0002327
-  - subject: molecular_oxygen
-    predicate: regulates
-    object: fnr_regulator
-    description: FNR senses oxygen status and changes respiratory gene expression.
+    object: facultative_pta_activity
+    description: Pta catalyzes the formation of acetyl phosphate from acetyl-CoA.
     evidence:
-    - reference: DOI:10.1007/BF00445650
-      snippet: molecular oxygen is an important regulatory signal
-      notes: Review describes oxygen-dependent regulation by FNR.
-    predicate_id: RO:0002211
-  - subject: fnr_regulator
-    predicate: activates in absence of oxygen
-    object: anaerobic_respiration
-    description: FNR activates anaerobic respiratory gene expression under anoxic
-      conditions.
+    - reference: DOI:10.3389/fmicb.2020.00233
+      snippet: phosphate acetyltransferase (Pta) producing acetyl-phosphate
+      notes: The UniProt reaction and GO activity support the direction used for acetate
+        production.
+  - subject: facultative_pta_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: facultative_acetyl_phosphate
+    description: Phosphate acetyltransferase releases acetyl phosphate in this direction.
     evidence:
-    - reference: DOI:10.1007/BF00445650
-      snippet: activates transcription in the absence of O2
-      notes: Supports FNR activation of anaerobic respiration genes without oxygen.
-  - subject: facultative_anaerobic_trait
-    predicate: has alternative process
-    object: anaerobic_respiration
-    description: Facultative anaerobiosis includes the capacity to grow using anaerobic
-      respiration when oxygen is absent.
+    - reference: DOI:10.3389/fmicb.2020.00233
+      snippet: producing acetyl-phosphate from acetyl-coenzyme A
+      notes: The product connects the two reversible reactions. The study does not
+        quantify its pool here.
+  - subject: facultative_acetyl_phosphate
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: facultative_acka_activity
+    description: Acetyl phosphate serves as the phosphate donor for acetate kinase.
     evidence:
-    - reference: DOI:10.1007/BF00445650
-      snippet: expression of anaerobic respiration
-      notes: E. coli-focused evidence for anaerobic respiratory programs in a facultative
-        anaerobe.
-  - subject: molecular_oxygen
-    predicate: oxidizes/inactivates
-    object: fnr_regulator
-    description: Oxygen oxidizes the FNR [4Fe-4S] cluster, inactivating FNR and preventing
-      transcription of anaerobic respiration genes.
+    - reference: DOI:10.3389/fmicb.2020.00233
+      snippet: producing acetate from acetyl-phosphate
+      notes: The enzyme entry describes the reversible reaction in the opposite direction.
+  - subject: facultative_acka
+    predicate: enables
+    predicate_id: RO:0002327
+    object: facultative_acka_activity
+    description: AckA catalyzes conversion of acetyl phosphate and ADP to acetate
+      and ATP.
     evidence:
-    - reference: DOI:10.1101/2025.01.08.631794
-      notes: In the presence of oxygen, FNR is inactivated through oxidation of its
-        FeS cluster, preventing transcription of anaerobic respiration genes.
-  - subject: arca_regulator
-    predicate: represses
-    object: aerobic_respiration
-    description: ArcAB represses the aerobic respiration program, mediating metabolic
-      adaptation to lower oxygen.
+    - reference: DOI:10.3389/fmicb.2020.00233
+      snippet: acetate kinase (AckA) producing acetate
+      notes: The K-12 protein and its GO activity identify the catalyst and reaction.
+  - subject: facultative_acka_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: facultative_atp
+    description: Acetate kinase produces ATP by substrate-level phosphorylation in
+      this direction.
     evidence:
-    - reference: DOI:10.1128/mbio.01448-23
-      notes: ArcAB, a two-component regulatory system that represses aerobic respiration,
-        is a key mediator of metabolic adaptation.
-  - subject: alternative_electron_acceptors
-    predicate: enable
-    object: anaerobic_etc
-    description: Alternative terminal electron acceptors enable anaerobic electron
-      transport chain operation when oxygen is absent.
+    - reference: DOI:10.3389/fmicb.2020.00233
+      snippet: a reaction that is coupled to the production of ATP
+      notes: The product follows from the reaction. Cellular ATP content reflects
+        all sources and sinks.
+  - subject: facultative_acka_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: facultative_population_growth
+    description: The acetate pathway supports the growth rate of MG1655, especially
+      without oxygen.
     evidence:
-    - reference: DOI:10.1038/s41467-024-51029-x
-      notes: Alternative terminal electron acceptors (nitrate, fumarate, DMSO, TMAO)
-        allow anaerobic ETC operation when O2 is absent.
-  - subject: anaerobic_etc
-    predicate: is part of
-    object: anaerobic_respiration
-    description: Anaerobic ETC operation constitutes the respiratory energy metabolism
-      used in the absence of oxygen.
+    - reference: DOI:10.3389/fmicb.2020.00233
+      snippet: All three mutants showed significantly reduced growth rates
+      notes: Without oxygen, the growth rates per hour were 0.43 for the parent, 0.17
+        for the strain lacking AckA, 0.27 for the strain lacking Pta and 0.28 for
+        the strain lacking both.
+    - reference: DOI:10.3389/fmicb.2020.00233
+      snippet: grew slightly slower on glucose than MG1655
+      notes: With oxygen, the same strains grew at 0.75, 0.63, 0.68 and 0.68 per hour,
+        respectively. The relative differences are descriptive.
+    - reference: DOI:10.3389/fmicb.2020.00233
+      snippet: restored growth and acetate production in all mutants
+      notes: The authors report recovery of the phenotypes. This review relies on
+        their Results text for that comparison.
+  - subject: facultative_population_growth
+    predicate: defines
+    predicate_id: METPO:2007500
+    object: facultative_anaerobic_trait
+    description: MG1655 and each derivative retained growth in both oxygen conditions.
     evidence:
-    - reference: DOI:10.1038/s41467-024-51029-x
-      notes: Anaerobic ETC operation with alternative terminal electron acceptors
-        underlies anaerobic respiration in facultative anaerobes.
+    - reference: DOI:10.3389/fmicb.2020.00233
+      snippet: under anaerobic as well as aerobic batch growth
+      notes: Tables 2 and 3 report positive growth rates for each of the four strains.
+        A reduced rate does not imply loss of the phenotype.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.851077+00:00'
   curator: seed_from_metpo
@@ -205,3 +366,39 @@ curation_history:
     with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (fnr_regulator, arca_regulator).'
   llm_assisted: true
+- timestamp: '2026-12-28T00:23:11Z'
+  curator: codex
+  action: CONNECT_ACETATE_METABOLISM_TO_FACULTATIVE_GROWTH
+  changes: Compare growth in the same strains across oxygen conditions. Distinguish
+    respiratory and fermentative alternatives. Connect Pta and AckA to ATP production
+    and growth rate while preserving the observed ability of each strain to grow in
+    both conditions. Record the limits of the regulatory and ATP evidence.
+  llm_assisted: true
+discussions:
+- discussion_id: facultative-respiration-and-growth
+  prompt: When does growth in air establish the use of oxygen for respiration?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The growth criterion overlaps with facultatively aerobic and facultative
+    oxygen preference. Some classifications require respiratory use of oxygen to distinguish
+    this group from aerotolerant organisms. The two growth measurements alone leave
+    that distinction open. FNR and ArcB–ArcA regulation in E. coli could explain specific
+    transitions, but the evidence here does not isolate each regulatory step.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#facultative_anaerobe_oxygen_switch
+- discussion_id: facultative-acetate-growth-rate
+  prompt: Why did the strain lacking AckA grow most slowly without oxygen despite
+    its residual acetate production?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The strain lacking AckA produced more acetate than either strain lacking
+    Pta. The authors report lower cellular ATP in the strain lacking AckA than in
+    the parent or the double mutant. ATP concentration alone cannot resolve how energy
+    production, acetyl phosphate accumulation and other changes in metabolism each
+    affected growth.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#facultative_mg1655_acetate

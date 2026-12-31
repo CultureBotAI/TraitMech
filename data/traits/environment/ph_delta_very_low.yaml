@@ -1,8 +1,8 @@
 identifier: METPO:1000473
 label: pH delta very low
-definition: A pH delta phenotype with a very narrow growth-supporting pH breadth of
-  at most approximately 1 pH unit, characteristic of stenotopic pH-sensitive physiology.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH delta phenotype in which the highest and lowest external pH values
+  that support growth differ by at most approximately 1 pH unit.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,171 +13,93 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: pH homeostasis
-  notes: pH-homeostasis review supports very narrow pH-tolerance breadths as the stenotopic
-    / pH-sensitive phenotype.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 6 categories (<1, ≥1-2, ≥2-3, ≥3-4, ≥4-5, ≥5-9)
+  notes: Table 1 lists six classes for the difference between growth limits. This
+    record uses the boundary conventions of the pinned METPO release.
+- reference: DOI:10.1099/ijs.0.000213
+  snippet: the type strain is LL-002T
+  notes: Tsubouchi and colleagues identify the sediment isolate as the type strain
+    of this species.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of the pH range in which a strain can grow
+  notes: The later release uses different class limits. Both releases calculate the
+    width from the growth interval.
+- reference: DOI:10.1099/ijs.0.052894-0
+  snippet: Strain SY-6T grew at pH 6.0-7.0
+  notes: The previously listed isolate spans one pH unit, a value shared by adjacent
+    METPO restrictions. Table 1 of the 2021 study uses a strict upper bound for the
+    lowest class.
 canonical_examples:
-- taxon_id: NCBITaxon:575322
-  taxon_label: Sphingomonas oligoaromativorans
-  reference: DOI:10.1099/ijs.0.052894-0
-  note: Sphingomonas oligoaromativorans SY-6T grew from pH 6.0 to 7.0, a directly
-    reported breadth of one pH unit inside the at-most-1 bin.
+- taxon_id: NCBITaxon:1443435
+  taxon_label: Aneurinibacillus tyrosinisolvens
+  reference: DOI:10.1099/ijs.0.000213
+  note: Aneurinibacillus tyrosinisolvens LL-002 grew from pH 6.0 to 6.5, a width of
+    0.5 pH units.
 causal_graphs:
-- graph_id: ph_delta_very_low_stenotopic
-  title: pH-delta-very-low stenotopic pH-homeostasis context
+- graph_id: half_a_ph_unit_in_aneurinibacillus_tyrosinisolvens_ll002
+  title: A pH growth interval half a unit wide in Aneurinibacillus tyrosinisolvens
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed nonmechanistic graph annotating very limited pH-homeostasis
-    flexibility, PMF partitioning, constitutive pH-homeostatic expression cost, alkaline
-    antiport, F1Fo acid-side pumping, and Gad proton-consumption branches to the at-most-1
-    pH-unit breadth bin.
+  scope_notes: These growth limits describe one sediment isolate. They provide no
+    direct evidence for how the cells respond to changes in external pH.
+  description: Strain LL-002 grew from pH 6.0 to 6.5. The difference is half a pH
+    unit.
   nodes:
-  - node_id: ph_delta_very_low_trait
+  - node_id: ph_delta_very_low
     label: pH delta very low
     node_type: TRAIT
+    description: A pH delta phenotype in which the highest and lowest external pH
+      values that support growth differ by at most approximately 1 pH unit.
     grounding: METPO:1000473
-    description: pH growth-supporting breadth ≤ ~1 pH unit.
   - node_id: ph_delta
     label: pH delta
     node_type: TRAIT
+    description: The highest external pH supporting growth minus the lowest, in pH
+      units.
     grounding: METPO:1000232
-    description: Breadth of the growth-supporting external pH range.
-  - node_id: very_limited_ph_homeostasis
-    label: very limited pH-homeostasis flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Narrow capacity to remodel proton extrusion and envelope buffering
-      across changes in external pH.
-  - node_id: external_ph_stress
-    label: external pH stress
+  - node_id: ph_range
+    label: pH range
+    node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
+    grounding: METPO:1000332
+  - node_id: external_ph
+    label: external pH
     node_type: ENVIRONMENTAL_FACTOR
-    description: Deviation of external pH from the cytoplasmic optimum imposing stress
-      on the cell.
-  - node_id: pmf_partitioning
-    label: PMF partitioning (delta-pH / delta-psi)
-    node_type: BIOLOGICAL_PROCESS
-    description: Adjustable partitioning of the proton motive force between the transmembrane
-      pH gradient and membrane potential.
-  - node_id: constitutive_ph_homeostasis_expression
-    label: constitutive pH-homeostasis machinery expression
-    node_type: BIOLOGICAL_PROCESS
-    description: Constitutive expression of pH-homeostatic machinery typical of pH
-      extremophiles.
-  - node_id: energetic_cost
-    label: energetic cost on growth near neutral pH
-    node_type: STATE
-    description: Energetic/proteomic cost that impairs growth at near-neutral pH.
-  - node_id: na_h_antiporter_activity
-    label: Na+/H+ antiporter activity
-    node_type: MOLECULAR_FUNCTION
-    description: Sodium:proton antiporter activity contributing to pH homeostasis.
-  - node_id: alkaline_ph_homeostasis
-    label: alkaline pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of cytoplasmic pH under alkaline external conditions.
-  - node_id: f1fo_atpase_proton_pumping
-    label: F1Fo-ATPase hydrolytic proton pumping
-    node_type: MOLECULAR_FUNCTION
-    description: ATP-dependent hydrolytic proton extrusion by the F1Fo-ATPase under
-      acid stress.
-  - node_id: acid_stress_survival
-    label: acid stress survival
-    node_type: BIOLOGICAL_PROCESS
-    description: Survival of the cell under low external pH (acid) stress.
-  - node_id: glutamate_decarboxylase_system
-    label: glutamate decarboxylase GadB + GABA/glutamate antiporter
-    node_type: PATHWAY
-    description: Decarboxylase/antiporter acid-resistance module that consumes cytoplasmic
-      protons.
-  - node_id: cytoplasmic_proton_consumption
-    label: cytoplasmic proton consumption
-    node_type: BIOLOGICAL_PROCESS
-    description: Consumption of cytoplasmic protons buffering internal acidification.
+    description: The pH of the medium in the reported growth study.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: very_limited_ph_homeostasis
-    predicate: confers
-    object: ph_delta_very_low_trait
-    description: Very limited pH-homeostasis flexibility yields a narrow pH-delta
-      breadth.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: The study gives pH 6.0 and 6.5 as the growth limits for LL-002.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH homeostasis
-      notes: Supports very limited pH-homeostasis flexibility as the basis of stenotopic
-        breadth.
-    predicate_id: METPO:2007700
-  - subject: ph_delta_very_low_trait
+    - reference: DOI:10.1099/ijs.0.000213
+      snippet: 10-30 °C, pH 6.0-6.5 and 0-1 %
+      notes: The middle pair of values refers to external pH.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: Subtracting 6.0 from 6.5 gives a width of 0.5 pH units.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.000213
+      snippet: ranges for growth were 10-30 °C, pH 6.0-6.5
+      notes: The authors give a range for growth. The width follows from the two pH
+        values.
+    predicate_id: METPO:2007500
+  - subject: ph_delta_very_low
     predicate: is a
     object: ph_delta
-    description: pH delta very low is a quantitative bin of the pH-delta phenotype.
+    description: The width of half a pH unit falls below one.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: proton motive force
-      notes: Supports a very narrow breadth as a value within the pH-delta distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: 'calculated from pH_Range trait: max–min value'
+      notes: The pH delta row of Table 1 defines the calculation. The optimum and
+        growth interval have separate rows.
     predicate_id: rdfs:subClassOf
-  - subject: external_ph_stress
-    predicate: regulates
-    object: pmf_partitioning
-    description: External pH stress modulates partitioning of the proton motive force
-      between Delta-pH and Delta-psi.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: Under significant pH stress conditions, both neutralophiles and extremophiles
-        exhibit reversal of the orientation of a PMF component
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        bacterial pH-homeostasis demands determine how delta-psi and delta-pH contribute
-        to the PMF.
-    predicate_id: RO:0002211
-  - subject: constitutive_ph_homeostasis_expression
-    predicate: causes
-    object: energetic_cost
-    description: Constitutive expression of pH-homeostatic machinery can impose a
-      growth cost near neutral pH.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: energetic cost of expressing proteins
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        constitutive pH-homeostatic preparedness in extremophiles can negatively affect
-        growth near neutral pH.
-    predicate_id: biolink:causes
-  - subject: na_h_antiporter_activity
-    predicate: contributes to
-    object: alkaline_ph_homeostasis
-    description: Na+/H+ antiporter activity contributes to alkaline pH homeostasis.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: active transport of protons inward is a crucial adaptation, which usually
-        involves activation and transcriptional up-regulation of key cation/proton
-        antiporters
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        electrogenic cation/proton antiport supports proton entry during alkaline
-        stress.
-    predicate_id: RO:0002326
-  - subject: f1fo_atpase_proton_pumping
-    predicate: contributes to
-    object: acid_stress_survival
-    description: Hydrolytic F1Fo-ATPase proton pumping contributes to acid-stress
-      survival.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: up-regulation of the hydrolytic activity of F1Fo-ATPase promotes ATP-dependent
-        H+ extrusion under acidic conditions
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        F1Fo-ATPase can drive proton efflux in acid-stressed non-respiratory neutralophiles.
-    predicate_id: RO:0002326
-  - subject: glutamate_decarboxylase_system
-    predicate: contributes to
-    object: cytoplasmic_proton_consumption
-    description: Glutamate decarboxylase GadB coupled with a GABA/glutamate antiporter
-      contributes to cytoplasmic proton consumption.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: consumes a proton during decarboxylation
-      notes: Verified against the open PMC manuscript of the Krulwich et al. review;
-        GadB consumes a cytoplasmic proton when it decarboxylates glutamate in the
-        E. coli acid-resistance cycle.
-    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.838042+00:00'
   curator: seed_from_metpo
@@ -281,4 +203,11 @@ curation_history:
     provenance after evidence-weak connectors were pruned; this NONMECHANISTIC graph
     intentionally ships with 6 disconnected components until independent trait-specific
     connectors are curated.'
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:21Z'
+  curator: codex
+  action: USE_A_HALF_UNIT_PH_INTERVAL_FOR_THE_NARROWEST_CLASS
+  changes: Calculate the width from the two pH limits of LL-002. Retain the one-unit
+    observation for SY-6 as a boundary comparison and distinguish the METPO cutoff
+    from the strict inequality in Table 1.
   llm_assisted: true

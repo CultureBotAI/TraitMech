@@ -1,8 +1,8 @@
 identifier: METPO:1000443
 label: temperature optimum mid1
-definition: A temperature optimum phenotype with the best-growth ambient temperature
-  between approximately 22 and 27 °C, characteristic of mesophilic physiology.
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature optimum phenotype in which the reported temperature of best
+  growth falls between approximately 22 and 27 °C.
+definition_source: DOI:10.1099/ijsem.0.006325
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -19,158 +19,70 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: https://w3id.org/metpo/releases/2026-06-12/metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports moderate-temperature optima matched by
-    homoviscous lipid composition as the mesophile setpoint.
+- reference: DOI:10.1099/ijsem.0.006325
+  snippet: 20-30 °C (optimum, 25 °C)
+  notes: The growth limits and the optimum in the temperature comparison refer to
+    CR14.
+- reference: DOI:10.1111/gcb.13641
+  snippet: a species' optimum temperature for growth
+  notes: The authors distinguish the temperature associated with fastest growth from
+    growth rate itself. They tested the effect of nutrient supply on the optimum in
+    a diatom.
 canonical_examples:
 - taxon_id: NCBITaxon:3080537
   taxon_label: Rubellicoccus peritrichatus
   reference: DOI:10.1099/ijsem.0.006325
-  note: Rubellicoccus peritrichatus CR14T had a measured optimum of 25 degrees C,
-    wholly within the approximately 22-27-degree bin; growth occurred at 20-30 degrees
-    C.
+  note: Rubellicoccus peritrichatus CR14 grew best at 25 °C. The species description
+    gives a growth interval of 20–30 °C.
 causal_graphs:
-- graph_id: temperature_optimum_mid1_lower_mesophile
-  title: Temperature-optimum-mid1 lower-mesophile setpoint
+- graph_id: temperature_optimum_of_rubellicoccus_peritrichatus
+  title: Best growth of Rubellicoccus peritrichatus CR14 at 25 °C
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking modest membrane and enzyme adaptation at moderate
-    ambient temperature to a temperature optimum between 22 and 27 °C.
+  scope_notes: A midpoint calculated from two growth limits cannot establish an optimum.
+    This assignment uses the value reported for CR14. The effect of nutrient supply
+    in another organism need not apply to this bacterium.
+  description: CR14 grew from 20 to 30 °C. The species description reports the optimum
+    directly at 25 °C. For this isolate the optimum happens to be midway between the
+    endpoints.
   nodes:
-  - node_id: temperature_optimum_mid1_trait
+  - node_id: temperature_optimum_mid1
     label: temperature optimum mid1
     node_type: TRAIT
+    description: A temperature optimum phenotype in which the reported temperature
+      of best growth falls between approximately 22 and 27 °C.
     grounding: METPO:1000443
-    description: Temperature optimum approximately 22–27 °C.
   - node_id: temperature_optimum
     label: temperature optimum
     node_type: TRAIT
+    description: The temperature at which growth is best in a comparison.
     grounding: METPO:1000304
-    description: Ambient temperature supporting maximal growth.
-  - node_id: lower_mesophilic_environment
-    label: lower-mesophilic environment
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Habitat ambient temperature in the 22–27 °C range.
-  - node_id: mesophile_adaptation
-    label: mesophile membrane and enzyme adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Membrane lipid composition and enzyme repertoire tuned for moderate
-      ambient temperatures.
-  - node_id: unsaturated_fatty_acids
-    label: unsaturated fatty acids
-    node_type: CHEMICAL
-    description: Membrane fatty acids containing one or more double bonds.
-    grounding: CHEBI:27208
-  - node_id: membrane_fluidity
-    label: membrane fluidity
-    node_type: QUALITY
-    description: Physical fluid state of the cell membrane lipid bilayer.
-    grounding: METPO:1007505
-  - node_id: homeoviscous_adaptation
-    label: homeoviscous adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Membrane lipid remodeling that maintains constant fluidity across
-      temperatures.
-    grounding: METPO:1016200
-  - node_id: low_melting_lipids
-    label: low-melting membrane lipids
-    node_type: CHEMICAL
-    description: MUFAs, PUFAs, branched and short-chain fatty acids with low melting
-      temperatures.
-  - node_id: branched_chain_amino_acids
-    label: branched-chain amino acids
-    node_type: CHEMICAL
-    description: Valine, leucine and isoleucine.
-  - node_id: branched_chain_fatty_acids
-    label: branched-chain fatty acids
-    node_type: CHEMICAL
-    description: Iso/anteiso branched membrane fatty acids derived from BCAA precursors.
-    grounding: CHEBI:35819
+  - node_id: growth_temperature_interval
+    label: temperature range
+    node_type: TRAIT
+    description: The interval of temperatures reported to support growth of this isolate.
+    grounding: METPO:1000306
   edges:
-  - subject: lower_mesophilic_environment
-    predicate: engages
-    object: mesophile_adaptation
-    description: Lower-mesophilic environments engage moderate adaptation programs.
+  - subject: growth_temperature_interval
+    predicate: associated with
+    object: temperature_optimum_mid1
+    description: The species description gives the best temperature of 25 °C within
+      the measured interval for CR14.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports moderate-temperature membrane homeoviscous adaptation.
-  - subject: mesophile_adaptation
-    predicate: confers
-    object: temperature_optimum_mid1_trait
-    description: Mesophile adaptation yields a 22–27 °C optimum.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports the 22–27 °C optimum as the lower-mesophile outcome.
-    predicate_id: METPO:2007700
-  - subject: temperature_optimum_mid1_trait
+    - reference: DOI:10.1099/ijsem.0.006325
+      snippet: Cells grew at 20-30 °C
+      notes: The measurements concern cells of the isolate from crustose coralline
+        algae.
+    predicate_id: biolink:associated_with
+  - subject: temperature_optimum_mid1
     predicate: is a
     object: temperature_optimum
-    description: Temperature optimum mid1 is a quantitative bin of the temperature-optimum
-      phenotype.
+    description: A growth optimum of 25 °C belongs to the 22–27 °C class.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 22–27 °C optimum as a value within the temperature-optimum
-        distribution.
+    - reference: DOI:10.1099/ijsem.0.006325
+      snippet: optimum, 25 °C
+      notes: The growth interval extends beyond both limits of the optimum class.
+        Only the temperature of best growth determines its placement.
     predicate_id: rdfs:subClassOf
-  - subject: mesophile_adaptation
-    predicate: increases abundance of
-    object: unsaturated_fatty_acids
-    description: Mesophile membrane adaptation increases unsaturated fatty acid content.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: The Des desaturase inserts double bonds in membrane fatty acids, fluidizing
-        the membrane.
-  - subject: unsaturated_fatty_acids
-    predicate: increases
-    object: membrane_fluidity
-    description: Unsaturated fatty acids fluidize the membrane.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Inserting double bonds into membrane fatty acids fluidizes the membrane
-        and reverses the cold signal.
-    predicate_id: RO:0002213
-  - subject: membrane_fluidity
-    predicate: is sensed as input to
-    object: homeoviscous_adaptation
-    description: Membrane physical state/fluidity is the sensed input driving homeoviscous
-      adaptation.
-    evidence:
-    - reference: DOI:10.1039/d4cc03114h
-      notes: HVA, a universal paradigm; initial step involves membrane stress sensing
-        with membrane fluidity as a proposed sensed parameter.
-  - subject: homeoviscous_adaptation
-    predicate: remodels toward increased
-    object: low_melting_lipids
-    description: Homeoviscous adaptation increases low-melting membrane lipids.
-    evidence:
-    - reference: DOI:10.1039/d4cc03114h
-      notes: 'Adaptive changes include increasing low-melting lipids: MUFAs, PUFAs,
-        branched and short-chain fatty acids.'
-  - subject: branched_chain_amino_acids
-    predicate: serve as precursors for
-    object: branched_chain_fatty_acids
-    description: BCAAs are biosynthetic precursors of iso/anteiso branched membrane
-      fatty acids.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Branched (iso/anteiso) FAs derive from branched-chain amino acid precursors
-        (valine, leucine, isoleucine).
-  - subject: branched_chain_fatty_acids
-    predicate: increases
-    object: membrane_fluidity
-    description: Branched-chain (anteiso) fatty acids fluidize the membrane during
-      cold adaptation.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Membrane fluidization via chain branching is a predominant longer-term
-        cold adaptation mechanism.
-    predicate_id: RO:0002213
 curation_history:
 - timestamp: '2026-05-05T01:35:46.819857+00:00'
   curator: seed_from_metpo
@@ -254,4 +166,11 @@ curation_history:
   action: GROUND_CAUSAL_NODES
   changes: Grounded 1 causal-node grounding field(s) via mappings/node_grounding.tsv
     (METPO:1016200×1).
+  llm_assisted: true
+- timestamp: '2026-12-19T05:23:08Z'
+  curator: codex
+  action: CHECK_THE_REPORTED_TEMPERATURE_OPTIMUM_OF_RUBELLICOCCUS_PERITRICHATUS
+  changes: Retain CR14 as the example for the 22–27 °C class. Link the assignment
+    to the optimum reported by the authors and distinguish it from a calculation based
+    on the endpoints.
   llm_assisted: true

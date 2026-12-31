@@ -53,24 +53,26 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-12'
 - discussion_id: anticipation-evidence-and-mechanism-limits
-  prompt: Resolve assay-specific mechanisms, natural strain provenance and broader
-    terminology before extending the record.
+  prompt: Which changes at the GAL3 locus alter preparation in natural environments?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: 'No canonical_examples, causal_graphs, exact synonyms or xrefs are asserted.
-    The studies do not establish a uniform species-wide phenotype or a common protein
-    mechanism; strain provenance and authority-resolved taxa require further review.
-    Source-qualified MED, Crossref and visible publisher notice links were checked
-    on 2026-10-12; their commentary/review links are not corrections or independent
-    experiments. No correction or retraction was exposed for the two retained papers
-    in these bounded checks. The separate Tagkopoulos 2008 lead (DOI:10.1126/science.1154456)
-    is not counted evidence: its main PMC text was readable, but the indexed 9 June
-    2008 supplement correction could not be directly inspected. Broad environmental
-    anticipation and adaptive prediction are not assumed exactly equivalent to this
-    qualified class. No exact candidate was found in the pinned/current METPO RDF
-    and ignored/hidden novelty searches; the pinned ontology remains unchanged.'
+  rationale: Whole-locus replacements include flanking sequences. Separate the effects
+    of sensor abundance and protein sequence before attributing the onset of induction
+    to an amino acid change. The Wang timing comparison, the Venturelli population
+    measurements and the S288C induction experiment address different questions. Preserve
+    that distinction when comparing predictive responses with metabolic memory or
+    stochastic diversification. The other examples in the record do not establish
+    a shared molecular pathway.
   posed_by: codex
   posed_date: '2026-10-12'
+  attaches_to:
+  - causal_graphs#yeast_preparation_for_glucose_exhaustion
+  evidence:
+  - reference: DOI:10.1371/journal.pgen.1006766
+    snippet: modulate the diauxic lag
+    notes: Abstract and Figure 5. The axis labels and Results identify panel A as
+      the correlation and B as the growth curves. The caption reverses those descriptions.
+      The comparison with maltose limits generalization.
 curation_history:
 - timestamp: '2026-10-12T05:07:15Z'
   curator: codex
@@ -81,3 +83,210 @@ curation_history:
     mechanism, provenance and source-access limits are explicit. Existing traits unchanged;
     timestamp is the observed UTC curation decision.
   llm_assisted: true
+- timestamp: '2026-12-16T23:56:02Z'
+  curator: codex
+  action: TRACE_YEAST_PREPARATION_FOR_GLUCOSE_EXHAUSTION
+  changes: Distinguish a changing sugar mixture from glucose exhaustion. Connect sensing
+    and induction to preparation, a possible growth cost and a later benefit. Separate
+    the S288c reference from the natural time courses.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1371/journal.pbio.1002041
+  note: BC187 began inducing the GAL reporter while glucose was still available in
+    a mixture with galactose. YJM978 responded later. The timing in BC187 is the example
+    here. Separate comparisons in S288C tested the effect of prior expression on growth.
+causal_graphs:
+- graph_id: yeast_preparation_for_glucose_exhaustion
+  title: Yeast preparation for glucose exhaustion
+  description: As glucose declines in a mixture with galactose, some yeast cells activate
+    the GAL program before glucose runs out. Gal3 helps set the response threshold.
+    Early expression can cost growth while glucose remains and improve growth during
+    the transition to galactose.
+  scope_status: MECHANISTIC
+  scope_notes: The cue is the changing sugar mixture. The later condition is glucose
+    exhaustion with galactose available. The model combines natural time courses,
+    comparisons of GAL3 alleles, controlled glucose decline and independent induction
+    of the pathway. They test different links. A benefit at the transition supports
+    the interpretation of preparation but is not required in every environment. The
+    evidence does not establish that this response evolved for prediction or that
+    all strains induce early.
+  nodes:
+  - node_id: anticip_mixture
+    label: declining glucose in the presence of galactose
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Glucose is still available when responsive cells begin to prepare
+      for its exhaustion.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The cue combines two substrates with a direction of change. Identifiers
+      for either substrate alone lose that information.
+  - node_id: anticip_sensor
+    label: galactokinase family protein
+    node_type: GENE_OR_PROTEIN
+    description: Gal3 senses galactose in this family. Only the regulatory role of
+      the yeast example is used here. Family membership alone does not establish a
+      sensor function.
+    protein_examples:
+    - uniprot_id: UniProtKB:P13045
+      protein_label: Protein GAL3
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 202
+      sequence_version: 2
+      role: Gal3 is a galactose sensor. This reference represents the S288c background
+        used in the threshold comparison. It does not represent the donor alleles,
+        the paralog Gal1 or the engineered activator used in the separate fitness
+        experiment.
+      evidence:
+      - reference: DOI:10.1371/journal.pgen.1006766
+        snippet: the galactose sensor GAL3
+        notes: Abstract. The reviewed Gal3 reference and NP_010292.1 agree across
+          520 residues and share the YDR009W locus.
+      - reference: DOI:10.1128/MCB.19.11.7828
+        snippet: Gal3p binds to Gal80p
+        notes: Abstract. The molecular comparison concerns Gal3 regulation. It does
+          not establish the sequence of the Gal3 protein in every isolate.
+      - reference: DOI:10.1371/journal.pgen.1006766
+        snippet: S288C background
+        notes: Results and Figure 3B. The wild-type point is distinct from the donor
+          replacements. The comparison varied an entire locus including flanking sequences.
+    grounding: InterPro:IPR000705
+  - node_id: anticip_induce
+    label: positive regulation of transcription from RNA polymerase II promoter by
+      galactose
+    node_type: BIOLOGICAL_PROCESS
+    description: The yeast GAL program responds to galactose as glucose repression
+      eases. The response threshold varies among strains.
+    grounding: GO:0000435
+  - node_id: anticip_early
+    label: GAL expression before glucose exhaustion
+    node_type: STATE
+    description: A responsive cell has already induced the program for using the other
+      sugar by the time glucose runs out.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The timing relative to measured glucose exhaustion is essential.
+      Expression or galactose metabolism alone could occur after the shift.
+  - node_id: anticip_cost
+    label: growth cost while glucose remains
+    node_type: STATE
+    description: Cells expressing the program early can grow more slowly during this
+      interval.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is a relative fitness cost measured in competition over
+      a defined phase. It does not imply arrest.
+  - node_id: anticip_gain
+    label: growth advantage during transition to galactose
+    node_type: STATE
+    description: Cells with prior expression can gain ground on cells that induce
+      later as the preferred substrate runs out.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This comparison is restricted to the transition and does not
+      imply a higher steady-state growth rate in galactose.
+  - node_id: anticip_trait
+    label: cue-triggered environmental anticipation
+    node_type: TRAIT
+    description: Response to the current mixture prepares cells for the later loss
+      of glucose.
+    grounding: traitmech:000707
+  edges:
+  - subject: anticip_mixture
+    predicate: contributes to
+    object: anticip_induce
+    description: The composition and time course of the sugar mixture influence when
+      cells start expressing GAL genes.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1004399
+      snippet: the rate at which glucose levels are depleted
+      notes: Abstract and Results, Figures 1–3. The study varied the rate of glucose
+        decline with galactose held constant and tracked initiation of the Gal1 fluorescence
+        signal in individual cells.
+    - reference: DOI:10.1371/journal.pbio.1002042
+      snippet: tuned by the dual-sugar mixture
+      notes: Discussion and Results, Figures 1 and 3. In the strain studied, the fraction
+        of early responders varied with the input. Bimodality is not required in every
+        strain.
+    predicate_id: RO:0002326
+  - subject: anticip_sensor
+    predicate: contributes to
+    object: anticip_induce
+    description: Gal3 helps relieve transcriptional inhibition in response to galactose.
+      Variation at the sensor locus shifts the induction threshold in sugar mixtures.
+    evidence:
+    - reference: DOI:10.1128/MCB.19.11.7828
+      snippet: coprecipitates less Gal80p
+      notes: Abstract. Gal3p, galactose and ATP reduced the association of the repressor
+        with full-length Gal4p. The stronger effect with a fragment does not establish
+        complete dissociation in vivo.
+    - reference: DOI:10.1371/journal.pgen.1006766
+      snippet: major driver of GAL induction variation
+      notes: Abstract and Figure 3. Changing the GAL3 locus shifted the induction
+        threshold within each genetic background. Additional variation came from the
+        background.
+    - reference: DOI:10.1371/journal.pgen.1006766
+      snippet: 50% of cells
+      notes: Results and Figure 1. The threshold denotes a fraction of responding
+        cells at a given glucose concentration. It does not specify when each cell
+        responded.
+    predicate_id: RO:0002326
+  - subject: anticip_induce
+    predicate: contributes to
+    object: anticip_early
+    description: With a sufficiently early response, cells express GAL genes before
+      glucose is gone. Reporter induction can precede substantial consumption of galactose.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1002041
+      snippet: inducing GAL genes before glucose exhaustion
+      notes: Results and Figure 2C–E. The BC187 curve rises before measured exhaustion.
+        The YJM978 curve rises later.
+    - reference: DOI:10.1371/journal.pbio.1002042
+      snippet: galactose was not significantly consumed for hours
+      notes: Results and Figure 2. Measurements of sugar use in the culture distinguish
+        pathway expression in a subset of cells from bulk galactose consumption.
+    predicate_id: RO:0002326
+  - subject: anticip_early
+    predicate: contributes to
+    object: anticip_cost
+    description: Early expression can impose a temporary cost while glucose still
+      supports growth.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1002041
+      snippet: a fitness cost
+      notes: Results and Figures 5 and 6C. The relative abundance of BC187 fell before
+        exhaustion. Independent activation of the GAL program in the S288C background
+        also carried a cost in glucose.
+    predicate_id: RO:0002326
+  - subject: anticip_early
+    predicate: contributes to
+    object: anticip_gain
+    description: Prior induction can improve growth as the culture changes carbon
+      source.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1002041
+      snippet: an advantage over uninduced S288C
+      notes: Results and Figure 6D–E. Inducing the pathway in advance gave a subsequent
+        advantage on transfer to galactose. This test isolates the effect of the program
+        from the genetic differences between natural isolates.
+    - reference: DOI:10.1371/journal.pbio.1002042
+      snippet: a transient fitness advantage
+      notes: Results and Figure 4. Delaying galactose availability lengthened the
+        growth interruption. The benefit appeared at glucose depletion.
+    predicate_id: RO:0002326
+  - subject: anticip_early
+    predicate: contributes to
+    object: anticip_trait
+    description: The response anticipates loss of the preferred substrate. Galactose
+      itself is already present.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1002041
+      snippet: anticipate the depletion of a preferred nutrient
+      notes: Article summary and Figures 2 and 6. Timing in the mixed environment
+        and the benefit of prior expression jointly support preparation for a distinct
+        later condition.
+    - reference: DOI:10.1371/journal.pbio.1002042
+      snippet: a future shift in carbon metabolism
+      notes: Discussion. Only part of the measured population prepared early under
+        some mixtures.
+    predicate_id: RO:0002326

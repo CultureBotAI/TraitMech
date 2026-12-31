@@ -2,7 +2,7 @@ identifier: METPO:1000335
 label: NaCl delta
 definition: A salinity phenotype with numerical limits expressing the breadth (maximum
   minus minimum) of NaCl concentrations supporting growth of an organism.
-definition_source: DOI:10.1093/femsre/fuy009
+definition_source: DOI:10.1111/j.1574-6968.2007.00851.x
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -10,198 +10,129 @@ parent_traits:
 - METPO:1000532
 - METPO:1000534
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: salinity range
-  notes: Osmoadaptation review supports the span of NaCl-tolerance as a halophily
-    descriptor; its breadth (delta) reflects euryhaline versus stenohaline physiology.
-- reference: DOI:10.1186/1746-1448-4-2
-  snippet: cope with the high salt concentrations
-  notes: Saline-Systems review supports broad osmoadaptive capacity as the basis of
-    a wide NaCl-delta phenotype.
+- reference: DOI:10.1099/ijs.0.023820-0
+  snippet: 0-8 % (w/v) NaCl
+  notes: The observed limits for YC6957 differ by eight percentage points.
+- reference: DOI:10.1111/j.1574-6968.2007.00851.x
+  snippet: from 0 to 260 g L(-1) NaCl
+  notes: The Halomonas study gives its interval on a mass per litre scale.
 canonical_examples:
 - taxon_id: NCBITaxon:735518
   taxon_label: Lederbergia graminis
   reference: DOI:10.1099/ijs.0.023820-0
-  note: 'The type strain, published as Bacillus graminis YC6957T, grew at 0-8% (w/v)
-    NaCl. Its 8-point breadth meets a bin boundary, so #591 keeps this claim on the
-    delta parent.'
+  note: YC6957, described as Bacillus graminis, grew at 0–8% (w/v) NaCl. Its breadth
+    is eight percentage points, exactly at the upper edge of the approximate 3–8 class.
+    The example remains on the parent.
 causal_graphs:
-- graph_id: nacl_delta_euryhaline_breadth
-  title: NaCl-delta euryhaline tolerance breadth
+- graph_id: nacl_breadth_from_paired_growth_limits
+  title: Measuring the breadth of growth across NaCl concentrations
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking osmoadaptive flexibility to the breadth of
-    the NaCl growth range (delta = max − min).
+  scope_notes: Subtraction defines the breadth. The solute response was measured in
+    Halomonas. It does not explain the endpoints in YC6957 or establish how much any
+    single solute contributes to the span.
+  description: Lederbergia graminis YC6957 grew at 0–8% (w/v) NaCl. The breadth is
+    eight percentage points. In a separate study of Halomonas campisalis, compatible
+    solutes including ectoine varied with salinity and growth conditions.
   nodes:
-  - node_id: nacl_delta_trait
+  - node_id: nacl_delta
     label: NaCl delta
     node_type: TRAIT
+    description: A salinity phenotype with numerical limits expressing the breadth
+      (maximum minus minimum) of NaCl concentrations supporting growth of an organism.
     grounding: METPO:1000335
-    description: Breadth of the growth-supporting NaCl range.
-  - node_id: osmoadaptive_flexibility
-    label: osmoadaptive flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Capacity to remodel osmolyte pools and ion transport across a wide
-      span of ambient salinities.
-  - node_id: euryhaline_physiology
-    label: euryhaline physiology
-    node_type: BIOLOGICAL_PROCESS
-    description: Physiology supporting growth over a broad salinity range.
-  - node_id: tolerance_breadth
-    label: tolerance breadth
-    node_type: BIOLOGICAL_PROCESS
-    description: Span between the minimum and maximum growth-supporting NaCl.
-  - node_id: hyperosmotic_upshift
-    label: hyperosmotic upshift
+  - node_id: numeric_salinity_parent
+    label: salinity phenotype with numerical limits
+    node_type: TRAIT
+    description: A numerical growth phenotype in which the environmental variable
+      is salinity.
+    grounding: METPO:1000532
+  - node_id: difference_of_growth_limits
+    label: delta phenotype with numerical limits
+    node_type: TRAIT
+    description: The difference between the upper and lower limits on a common scale.
+    grounding: METPO:1000534
+  - node_id: nacl_range
+    label: NaCl range
+    node_type: TRAIT
+    description: The pair of reported concentrations that delimit growth in a single
+      comparison.
+    grounding: METPO:1000334
+  - node_id: nacl_concentration
+    label: NaCl concentration
     node_type: ENVIRONMENTAL_FACTOR
-    description: A rise in ambient NaCl/osmolarity imposing osmotic stress.
-  - node_id: potassium_uptake
-    label: potassium ion uptake
-    node_type: BIOLOGICAL_PROCESS
-    description: Rapid import of K+ as the principal cytoplasmic cation during osmotic
-      upshift.
-    grounding: GO:1990573
-  - node_id: osmoadaptation
-    label: response to osmotic stress
-    node_type: BIOLOGICAL_PROCESS
-    description: Cellular adjustment of osmolyte and ion pools in response to osmotic
-      stress.
-    grounding: GO:0006970
-  - node_id: compatible_solute_accumulation
-    label: compatible solute accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Accumulation or synthesis of neutral compatible solutes (glycine
-      betaine, trehalose, ectoine, proline).
-  - node_id: salt_out_strategy
-    label: salt-out strategy
-    node_type: BIOLOGICAL_PROCESS
-    description: Osmoadaptation by excluding Na+ while accumulating organic compatible
-      solutes.
-  - node_id: salt_in_strategy
-    label: salt-in strategy
-    node_type: BIOLOGICAL_PROCESS
-    description: Osmoadaptation by accumulating intracellular KCl matching environmental
-      salinity, favored at very high salt.
-    grounding: METPO:1007720
-  - node_id: high_maximal_nacl_tolerance
-    label: high maximal NaCl tolerance
-    node_type: QUALITY
-    description: Capacity to grow at very high, near-saturating NaCl concentrations.
-  - node_id: mechanosensitive_channels
-    label: mechanosensitive channels (MscL/MscS)
-    node_type: GENE_OR_PROTEIN
+    description: Mass of sodium chloride per volume of medium in the growth comparison.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Membrane safety-valve channels releasing solutes during sudden hypoosmotic
-      shocks.
-  - node_id: hypoosmotic_shock
-    label: hypoosmotic shock
-    node_type: ENVIRONMENTAL_FACTOR
-    description: A sudden drop in ambient salinity causing turgor stress.
+    grounding_notes: CHEBI:26710 identifies the compound. PATO:0085001 covers the
+      combined contribution of all salts. This variable is the concentration of one
+      salt.
+  - node_id: cellular_response_to_salt
+    label: cellular response to salt stress
+    node_type: BIOLOGICAL_PROCESS
+    description: Changes in cellular solutes in response to salinity in Halomonas
+      campisalis.
+    grounding: GO:0071472
+  - node_id: ectoine
+    label: ectoine
+    node_type: CHEMICAL
+    description: A compatible solute measured in the cytoplasm of Halomonas campisalis.
+    grounding: CHEBI:27592
   edges:
-  - subject: osmoadaptive_flexibility
-    predicate: enables
-    object: euryhaline_physiology
-    description: Osmoadaptive flexibility enables euryhaline growth.
+  - subject: nacl_concentration
+    predicate: regulates
+    object: cellular_response_to_salt
+    description: In Halomonas campisalis the amounts and kinds of compatible solutes
+      varied with salinity and growth rate.
     evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: cope with the high salt concentrations
-      notes: Supports osmoadaptive flexibility as the basis of broad-salinity growth.
-    predicate_id: RO:0002327
-  - subject: euryhaline_physiology
-    predicate: has output
-    object: tolerance_breadth
-    description: Euryhaline physiology produces a wide growth-supporting NaCl range.
+    - reference: DOI:10.1111/j.1574-6968.2007.00851.x
+      snippet: depended on salinity and specific growth rate
+      notes: The authors also report effects of the terminal electron acceptor.
+    predicate_id: RO:0002211
+  - subject: cellular_response_to_salt
+    predicate: associated with
+    object: ectoine
+    description: Ectoine was prominent among the solutes in this response.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports the link between osmoadaptive physiology and tolerance breadth.
-    predicate_id: RO:0002234
-  - subject: tolerance_breadth
-    predicate: manifests as
-    object: nacl_delta_trait
-    description: The breadth between minimum and maximum growth-supporting NaCl manifests
-      the NaCl-delta phenotype.
+    - reference: DOI:10.1111/j.1574-6968.2007.00851.x
+      snippet: most notably ectoine
+      notes: The response included other solutes as well.
+    predicate_id: biolink:associated_with
+  - subject: nacl_concentration
+    predicate: associated with
+    object: nacl_range
+    description: A pair of NaCl concentrations bounds the reported interval for YC6957.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: compatible_solute_accumulation
-    predicate: enables
-    object: osmoadaptation
-    description: Compatible-solute uptake or synthesis enables osmoadaptation after
-      an osmotic upshift.
+    - reference: DOI:10.1099/ijs.0.023820-0
+      snippet: presence of 0-8 % (w/v) NaCl
+      notes: Both endpoints are on the same mass per volume scale.
+    predicate_id: biolink:associated_with
+  - subject: nacl_range
+    predicate: defines
+    object: nacl_delta
+    description: For YC6957 the upper value minus the lower value gives 8 − 0 = 8
+      percentage points.
     evidence:
-    - reference: DOI:10.1371/journal.pgen.1007574
-      snippet: secondary response involving uptake or synthesis of compatible solutes
-      notes: Verified against the open Pham et al. introduction; compatible-solute
-        uptake and synthesis are retained as a broad bacterial osmotic-upshift response.
-    predicate_id: RO:0002327
-  - subject: hyperosmotic_upshift
-    predicate: causes
-    object: potassium_uptake
-    description: Hyperosmotic upshift triggers rapid K+ import as an early osmoadaptive
-      response.
+    - reference: DOI:10.1099/ijs.0.023820-0
+      snippet: grow in the presence of 0-8 % (w/v) NaCl
+      notes: The authors give the limits. The breadth is calculated here.
+    predicate_id: METPO:2007500
+  - subject: nacl_delta
+    predicate: is a
+    object: numeric_salinity_parent
+    description: The width describes growth over a numerical span of salinity.
     evidence:
-    - reference: DOI:10.1371/journal.pgen.1007574
-      snippet: In response to an osmotic upshift (hyperosmotic stress), bacteria import
-        potassium ions
-      notes: Verified against the open Pham et al. introduction; K+ uptake is retained
-        as the immediate bacterial response to hyperosmotic stress.
-    predicate_id: biolink:causes
-  - subject: potassium_uptake
-    predicate: contributes to
-    object: osmoadaptation
-    description: K+ accumulation is a core early osmoadaptive response to increased
-      NaCl.
+    - reference: DOI:10.1111/j.1574-6968.2007.00851.x
+      snippet: 260 g L(-1) NaCl
+      notes: The upper observation is a salt concentration.
+    predicate_id: rdfs:subClassOf
+  - subject: nacl_delta
+    predicate: is a
+    object: difference_of_growth_limits
+    description: Subtract the limits of growth. The optimum does not enter the calculation.
     evidence:
-    - reference: DOI:10.1371/journal.pgen.1007574
-      snippet: This allows the cell to limit the loss of water and maintain turgor
-      notes: Verified against the open Pham et al. introduction; the early K+ import
-        and later compatible-solute response are framed as limiting water loss and
-        maintaining turgor.
-    predicate_id: RO:0002326
-  - subject: compatible_solute_accumulation
-    predicate: part of
-    object: salt_out_strategy
-    description: Compatible-solute import or synthesis is part of the salt-out osmoadaptation
-      strategy.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      snippet: The second phase starts with the import or de novo synthesis of the
-        compatible solute
-      notes: Verified against public Bonnaud et al. text; the edge is reversed to
-        ground the component-process relation.
-    predicate_id: biolink:part_of
-  - subject: salt_in_strategy
-    predicate: contributes to
-    object: high_maximal_nacl_tolerance
-    description: The salt-in strategy contributes to growth under very high ambient
-      NaCl in haloarchaeal lineages.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      snippet: haloarchaea favors the salt-in strategy at high salt concentrations
-        in the medium
-      notes: Verified against public Bonnaud et al. text; salt-in is retained as a
-        high-salt osmoadaptation strategy, not as a direct determinant of an exact
-        NaCl-delta interval.
-    predicate_id: RO:0002326
-  - subject: mechanosensitive_channels
-    predicate: mitigates
-    object: hypoosmotic_shock
-    description: Mechanosensitive channels mitigate turgor stress during sudden hypoosmotic
-      shocks at the low-salinity end of the range.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      snippet: mechanosensitive channels, which serve as safety valves
-      notes: Verified against public Bonnaud et al. text; the broad MscL/MscS label
-        is kept reviewed-label-only in this nonmechanistic quantitative graph.
-    predicate_id: METPO:2007407
+    - reference: DOI:10.1099/ijs.0.023820-0
+      snippet: optimum growth at 4-5 % (w/v)
+      notes: The optimum is an interval within the two limits.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.816534+00:00'
   curator: seed_from_metpo
@@ -300,4 +231,11 @@ curation_history:
     exact snippets to 6 causal-edge evidence items, grounded 3 residual predicates,
     and preserved the graph as a nonmechanistic quantitative NaCl-range-breadth classification.
     No paid research service was called.'
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:42Z'
+  curator: codex
+  action: CHECK_NACL_BREADTH_FROM_MATCHED_LIMITS
+  changes: Check the strain synonym and the units of the observed interval. Calculate
+    the width in percentage points and distinguish that result from changes in compatible
+    solutes in another species.
   llm_assisted: true

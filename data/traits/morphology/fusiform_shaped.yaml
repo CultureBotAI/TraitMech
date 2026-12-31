@@ -1,7 +1,7 @@
 identifier: METPO:1000690
 label: fusiform shaped
 definition: A cell shape that is wide in the middle and tapers at both ends.
-definition_source: DOI:10.1146/annurev-cellbio-101011-155745
+definition_source: DOI:10.1017/s002531540001211x
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -12,183 +12,216 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: cell shape is genetically determined
-  notes: Cell-shape review supports tapered cell ends as a genetically determined
-    geometry maintained by graded wall synthesis.
-- reference: DOI:10.1111/1462-2920.13731
-  snippet: Fusobacterium nucleatum
-  notes: Fusobacterium-genome review supports fusiform morphology in the Fusobacterium
-    genus.
+- reference: DOI:10.1017/s002531540001211x
+  snippet: the middle third of the spindle is swollen
+  notes: Wilson describes a broader middle between narrow extensions. The historical
+    account of the Plymouth material identifies the diatom under its current name.
+- reference: DOI:10.1371/journal.pone.0196744
+  snippet: three distinct shapes
+  notes: The same diatom can have a fusiform, triradiate or oval outline. The term
+    describes one cell form.
 canonical_examples:
-- taxon_id: NCBITaxon:851
-  taxon_label: Fusobacterium nucleatum
-  note: Spindle/fusiform (tapered-end) rod; model oral anaerobe.
-  reference: https://www.ncbi.nlm.nih.gov/books/NBK8438/
+- taxon_id: NCBITaxon:556484
+  taxon_label: Phaeodactylum tricornutum (strain CCAP 1055/1)
+  reference: DOI:10.1016/j.isci.2020.101424
+  note: The Pt1 wild type includes elongated cells with two tapered arms. Figure 3
+    shows whole cells and oval profiles from the same strain.
 causal_graphs:
-- graph_id: fusiform_shaped_tapered_polar_growth
-  title: Fusiform-shape tapered polar growth
-  description: DOI-backed graph linking graded polar peptidoglycan growth and reduced
-    end-cap radius to fusiform tapered morphology.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: fusiform_diatom_outline_and_morphotype_frequency
+  title: Fusiform cells and the shift to oval cells in a marine diatom
+  description: A fusiform Phaeodactylum tricornutum cell narrows into two arms. In
+    strain Pt1, GPCR4 favors a shift from mostly fusiform cells to mostly oval cells.
+    Separate images of strain Pt3 show where the vacuoles lie in the arms.
+  scope_status: MECHANISTIC
+  scope_notes: The receptor comparison explains a change in the frequency of fusiform
+    cells. The evidence for the taper comes from descriptions and microscopy. It does
+    not show that GPCR4 or the vacuoles create the taper. The response varies among
+    strains, and no bacterial wall mechanism is inferred.
   nodes:
   - node_id: fusiform_shaped_trait
     label: fusiform shaped
     node_type: TRAIT
+    description: A cell shape that is wide in the middle and tapers at both ends.
     grounding: METPO:1000690
-    description: Cell wider at middle and tapering at both poles.
-  - node_id: graded_polar_pg
-    label: graded polar peptidoglycan growth
-    node_type: BIOLOGICAL_PROCESS
-    description: Polar PG growth with reduced incorporation toward the cell tips.
-  - node_id: end_cap_taper
-    label: end-cap taper
-    node_type: BIOLOGICAL_PROCESS
-    description: Reduction in radius near the cell poles producing pointed ends.
-  - node_id: tapered_geometry
-    label: tapered geometry
-    node_type: BIOLOGICAL_PROCESS
-    description: Cell-body geometry that narrows toward both poles.
-  - node_id: mreb
+  - node_id: diatom_gpcr4
+    label: diatom receptor GPCR4
+    node_type: GENE_OR_PROTEIN
+    description: A receptor implicated in a change in the predominant shape of diatom
+      cells.
+    gene_symbols:
+    - GPCR4
+    protein_examples:
+    - uniprot_id: UniProtKB:B5Y5G1
+      protein_label: G-protein coupled receptors family 3 profile domain-containing
+        protein
+      taxon_id: NCBITaxon:556484
+      taxon_label: Phaeodactylum tricornutum (strain CCAP 1055/1)
+      entry_status: UNREVIEWED
+      proteome_id: UP000000759
+      retrieved_on: '2026-12-17'
+      entry_version: 64
+      sequence_version: 1
+      role: The study calls the product of locus 44133 GPCR4. In this diatom it favors
+        a population dominated by oval cells.
+      evidence:
+      - reference: DOI:10.1016/j.isci.2020.101424
+        snippet: GPCR4 (Phatr3_J44133)
+        notes: The paper identifies GPCR4 by locus. Its supplement identifies the
+          strain as CCAP 1055/1. NCBI Gene 7203886 links PHATR_44133 to B5Y5G1 in
+          this same strain.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: MreB
-    node_type: GENE_OR_PROTEIN
-    description: Bacterial actin homolog that orients peptidoglycan synthesis to maintain
-      cell shape.
-  - node_id: lateral_pg_synthesis
-    label: lateral peptidoglycan synthesis
+    grounding_notes: IPR017978 describes a domain shared by several family 3 receptors.
+      It does not uniquely identify GPCR4. The strain and locus resolve the example.
+  - node_id: regulation_of_cell_shape
+    label: regulation of cell shape
     node_type: BIOLOGICAL_PROCESS
-    description: Sidewall PG incorporation that sustains elongated cell geometry.
-  - node_id: rodz
-    label: RodZ
-    node_type: GENE_OR_PROTEIN
-    description: MreB-associated shape protein modulating MreB localization and elongasome
-      assembly.
-    grounding: InterPro:IPR023690
-  - node_id: mreb_localization
-    label: MreB polymer localization/assembly
+    description: Processes that change the surface shape of cells.
+    grounding: GO:0008360
+  - node_id: shift_from_fusiform_to_oval
+    label: shift from fusiform to oval predominance
     node_type: BIOLOGICAL_PROCESS
-    description: Geometric localization and assembly of the MreB actin cytoskeleton.
-  - node_id: elongasome
-    label: elongasome complex
+    description: Oval cells replace fusiform cells as the most frequent form in a
+      population.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0008360 covers cell shape regulation in general. Here the
+      comparison specifies both the initial and final predominant forms.
+  - node_id: fusiform_cell_fraction
+    label: fraction of fusiform cells
+    node_type: QUALITY
+    description: The proportion of cells in a sample classified as fusiform.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0002400 applies to an individual outline. A fraction describes
+      a population of cells.
+  - node_id: response_to_stress
+    label: response to stress
+    node_type: BIOLOGICAL_PROCESS
+    description: The response of a diatom population to environmental stress.
+    grounding: GO:0006950
+  - node_id: tapered
+    label: tapered
+    node_type: QUALITY
+    description: Each extension becomes narrower toward its tip.
+    grounding: PATO:0001500
+  - node_id: fusiform
+    label: fusiform
+    node_type: QUALITY
+    description: The cell has a wider center and narrows toward both ends.
+    grounding: PATO:0002400
+  - node_id: distal_regions_of_diatom_arms
+    label: distal regions of diatom arms
     node_type: CELLULAR_LOCALIZATION
-    description: Lateral wall-growth machinery containing MreB, RodA, PBP2, RodZ,
-      MreC, MreD.
-  - node_id: mrec
+    description: The outer portions of the long extensions in a fusiform or triradiate
+      diatom.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: MreC
-    node_type: GENE_OR_PROTEIN
-    description: Elongasome component that activates PBP2 and RodA synthesis functions.
-  - node_id: pbp2
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: PBP2
-    node_type: GENE_OR_PROTEIN
-    description: Class B PBP in the elongasome coupled to RodA for rod-like wall growth.
-  - node_id: roda
-    label: RodA
-    node_type: GENE_OR_PROTEIN
-    description: SEDS glycosyltransferase mediating lateral PG incorporation with
-      PBP2.
-    grounding: InterPro:IPR001182
-  - node_id: ftsw
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FtsW
-    node_type: GENE_OR_PROTEIN
-    description: SEDS divisome polymerase for septal PG incorporation.
-  - node_id: septal_pg_incorporation
-    label: septal peptidoglycan incorporation
-    node_type: BIOLOGICAL_PROCESS
-    description: Division-site PG synthesis relevant to end-shaping and growth partitioning.
+    grounding_notes: These are parts of the cell body. A projecting organelle or a
+      separate appendage would imply a different structure.
+  - node_id: vacuole
+    label: vacuole
+    node_type: CELLULAR_LOCALIZATION
+    description: An internal membrane compartment that extends into the arms in these
+      diatom cells.
+    grounding: GO:0005773
   edges:
-  - subject: graded_polar_pg
-    predicate: has output
-    object: end_cap_taper
-    description: Graded PG growth produces reduced end-cap radius.
+  - subject: diatom_gpcr4
+    predicate: contributes to
+    object: shift_from_fusiform_to_oval
+    description: GPCR4 favors a shift toward predominantly oval cells in Pt1.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: polar growth
-      notes: Supports polar PG growth as the mechanism producing tapered ends.
-    predicate_id: RO:0002234
-  - subject: end_cap_taper
-    predicate: causes
-    object: tapered_geometry
-    description: End-cap taper at both poles yields the fusiform body geometry.
+    - reference: DOI:10.1016/j.isci.2020.101424
+      snippet: either a GPCR1A or a GPCR4 construct
+      notes: The authors report the two receptors separately. Figure S6A confirms
+        the predominance of ovals in the GPCR4 comparison. Panel B counts attached
+        cells.
+    predicate_id: RO:0002326
+  - subject: diatom_gpcr4
+    predicate: participates in
+    object: regulation_of_cell_shape
+    description: GPCR4 contributes to regulation of cell form in this diatom.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: cell shape is genetically determined
-      notes: Supports tapered geometry as a genetically determined shape outcome.
-    predicate_id: biolink:causes
-  - subject: tapered_geometry
-    predicate: manifests as
+    - reference: DOI:10.1016/j.isci.2020.101424
+      snippet: shift the cell morphology
+      notes: The receptor comparison establishes an effect on the distribution of
+        forms. It does not identify a ligand or a direct effect on the cell tips.
+    predicate_id: biolink:participates_in
+  - subject: response_to_stress
+    predicate: associated with
+    object: shift_from_fusiform_to_oval
+    description: Several strains showed an increase in oval cells in response to stress.
+    evidence:
+    - reference: DOI:10.1016/j.protis.2011.02.002
+      snippet: increased oval cell abundance as a response to stress
+      notes: The extent of the response varied by strain. This association does not
+        assign every environmental response to GPCR4.
+    predicate_id: biolink:associated_with
+  - subject: shift_from_fusiform_to_oval
+    predicate: negatively regulates
+    object: fusiform_cell_fraction
+    description: As oval cells become predominant, fusiform cells make up a smaller
+      share of the Pt1 population.
+    evidence:
+    - reference: DOI:10.1016/j.isci.2020.101424
+      snippet: dominated by the oval cells
+      notes: The comparison starts with a population dominated by fusiform cells.
+        It does not trace the fate of every cell.
+    predicate_id: RO:0002212
+  - subject: fusiform_cell_fraction
+    predicate: associated with
+    object: fusiform
+    description: The fraction counts individual cells with the fusiform outline.
+    evidence:
+    - reference: DOI:10.1016/j.protis.2011.02.002
+      snippet: quantitative microscopy
+      notes: The studies classify individual cell forms before comparing their proportions.
+    - reference: DOI:10.1371/journal.pone.0196744
+      snippet: fusiform or spindle-shaped cells
+      notes: This shape class is distinct from oval cells and from the three-armed
+        form.
+    predicate_id: biolink:associated_with
+  - subject: vacuole
+    predicate: located in
+    object: distal_regions_of_diatom_arms
+    description: In Pt3, vacuoles occupy the outer parts of the arms.
+    evidence:
+    - reference: DOI:10.3389/fpls.2021.638181
+      snippet: They occupy the distal arms of the cells
+      notes: The preceding sentence identifies the vacuoles. The observation applies
+        to fusiform and triradiate cells.
+    predicate_id: biolink:located_in
+  - subject: distal_regions_of_diatom_arms
+    predicate: associated with
+    object: tapered
+    description: In the fusiform cell, the central body narrows into two arms.
+    evidence:
+    - reference: DOI:10.3389/fpls.2021.638181
+      snippet: fusiform and triradiate cells
+      notes: Figure 1A shows narrowing in the section but cuts off the tips. Figure
+        3B of the Pt1 study independently shows the whole elongated outline.
+    - reference: DOI:10.1017/s002531540001211x
+      snippet: each end tapering off to a rounded point
+      notes: Wilson describes rounded tips. The arm geometry is an observation, and
+        no causal role is assigned to the vacuoles.
+    predicate_id: biolink:associated_with
+  - subject: tapered
+    predicate: contributes to
+    object: fusiform
+    description: Narrowing on both sides of a wider center gives the cell its fusiform
+      profile.
+    evidence:
+    - reference: DOI:10.1017/s002531540001211x
+      snippet: spindle-shaped almost fusiform cell
+      notes: The description covers a single elongated cell. A bend in the long axis
+        is compatible with this profile.
+    predicate_id: RO:0002326
+  - subject: fusiform
+    predicate: confers
     object: fusiform_shaped_trait
-    description: Tapered geometry at both poles manifests the fusiform-shaped trait.
+    description: This contour identifies the fusiform morphotype.
     evidence:
-    - reference: DOI:10.1111/1462-2920.13731
-      snippet: Fusobacterium nucleatum
-      notes: Supports fusiform morphology as the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: mreb
-    predicate: guides
-    object: lateral_pg_synthesis
-    description: MreB filaments orient lateral PG synthesis to maintain rod-like cell
-      shape.
-    evidence:
-    - reference: DOI:10.1038/s41579-020-0366-3
-      notes: MreB orients peptidoglycan synthesis to generate or maintain a smooth
-        cylindrical rod shape.
-  - subject: rodz
-    predicate: regulates
-    object: mreb_localization
-    description: RodZ modulates geometric localization and assembly of MreB.
-    evidence:
-    - reference: DOI:10.1186/s12964-025-02373-y
-      notes: RodZ modulates geometric localization of MreB and is required for proper
-        MreB cytoskeleton assembly.
-    predicate_id: RO:0002211
-  - subject: rodz
-    predicate: scaffolds
-    object: elongasome
-    description: RodZ provides a scaffold for the elongasome via MreB, RodA, PBP2,
-      PBP1A/1B.
-    evidence:
-    - reference: DOI:10.1038/s41579-020-0366-3
-      notes: RodZ interacts with MreB, RodA, PBP2 and PBP1A/1B, providing a scaffold
-        for the elongasome.
-  - subject: mrec
-    predicate: activates
-    object: pbp2
-    description: MreC induces a structural change in PBP2 promoting its TPase activity.
-    evidence:
-    - reference: DOI:10.1038/s41579-020-0366-3
-      notes: MreC induces a structural change in PBP2, promoting PBP2 TPase and RodA
-        GTase activity.
-    predicate_id: RO:0002213
-  - subject: roda
-    predicate: required for
-    object: lateral_pg_synthesis
-    description: SEDS protein RodA with cognate bPBP mediates lateral PG incorporation.
-    evidence:
-    - reference: DOI:10.1016/j.mib.2021.01.011
-      notes: SEDS proteins RodA/FtsW with cognate bPBPs mediate lateral versus septal
-        PG incorporation.
-  - subject: ftsw
-    predicate: required for
-    object: septal_pg_incorporation
-    description: FtsW with cognate bPBP mediates septal PG incorporation.
-    evidence:
-    - reference: DOI:10.1016/j.mib.2021.01.011
-      notes: FtsW with cognate bPBP mediates septal PG incorporation.
+    - reference: DOI:10.3389/fpls.2021.638181
+      snippet: oval, fusiform, and triradiate
+      notes: The study distinguishes the fusiform form from the oval and three-armed
+        forms within one strain.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.898157+00:00'
   curator: seed_from_metpo
@@ -284,4 +317,12 @@ curation_history:
     the tranche: set graph scope fusiform_shaped_tapered_polar_growth=NONMECHANISTIC
     with scope_notes; marked 4 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (mreb, mrec, pbp2, ftsw).'
+  llm_assisted: true
+- timestamp: '2026-12-18T21:54:45Z'
+  curator: codex
+  action: DISTINGUISH_FUSIFORM_CONTOUR_FROM_MORPHOTYPE_FREQUENCY
+  changes: Keep the METPO definition and replace the incorrect citation and unsupported
+    polar wall model. Use whole-cell microscopy for the shape, the Pt3 sections for
+    the vacuoles and the matched Pt1 comparison for the role of GPCR4 in a shift toward
+    oval cells.
   llm_assisted: true

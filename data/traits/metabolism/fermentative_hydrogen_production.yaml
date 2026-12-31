@@ -22,142 +22,351 @@ evidence:
 - reference: DOI:10.1016/S0360-3199(02)00131-3
   notes: Hallenbeck & Benemann review biological hydrogen production, including dark
     fermentative H2 generation.
+- reference: DOI:10.1128/JB.01582-08
+  snippet: electron carriers
+  notes: Purified T. maritima hydrogenase supports coupled NADH/ferredoxin-dependent
+    hydrogen formation. Internal electron routing and organism-wide energy coupling
+    remain proposed; this is not a new four-H2-per-glucose culture-yield experiment.
+- reference: DOI:10.1073/pnas.1407927111
+  snippet: formate-dependent
+  notes: Purified E. coli FHL preparations generate hydrogen from formate, with variable
+    component retention and no demonstrated proton pumping.
+- reference: DOI:10.1099/mic.0.001167
+  snippet: exogenous formate
+  notes: Separate isotope and fdhF-deletion culture experiments link supplied formate
+    to carbon dioxide and hydrogen. Headspace oxygen is not intracellular oxygen.
+- reference: DOI:10.1128/aem.00634-23
+  snippet: end product ratios
+  notes: NK3A20 culture products depend on sugar and added-H2 atmosphere. Coculture
+    electron transfer is inferred from methane and combines hydrogen and formate equivalents.
 canonical_examples:
 - taxon_id: NCBITaxon:2336
   taxon_label: Thermotoga maritima
-  note: Model dark-fermentative hydrogen producer (near-theoretical 4 H2 per glucose);
-    hyperthermophilic anaerobe.
+  note: Hyperthermophilic fermenter used for purified hydrogenase experiments. The
+    cited study tests coupled NADH/ferredoxin-dependent H2 formation; its four-H2-per-glucose
+    pathway statement is cited background, not a new measured whole-culture yield.
   reference: DOI:10.1128/JB.01582-08
 - taxon_id: NCBITaxon:243274
   taxon_label: Thermotoga maritima MSB8
-  note: Strain-level source of the characterized bifurcating HydABC hydrogenase and
-    its reviewed HydA protein example.
+  note: The paper uses DSM 3109, which the current reviewed HydA reference lists among
+    its MSB8 strain aliases. This supports the strain-level component example without
+    establishing exact sequence equality to the historical preparation.
   reference: DOI:10.1128/JB.01582-08
 causal_graphs:
 - graph_id: fermentative_h2_production
-  title: Fermentative H2 production disposes of excess reducing equivalents
-  description: Evidence-backed causal sketch linking hydrogenase activity on reduced
-    ferredoxin or formate to molecular hydrogen production as a redox-balancing fermentation
-    output.
+  title: Distinct fermentative hydrogen routes with carrier and culture boundaries
+  description: Coupled HydABC carrier oxidation and formate hydrogenlyase reactions
+    connect separate enzymes, activities, substrates and products. A distinct NK3A20
+    culture branch bounds the tested added-H2 response.
   scope_status: MECHANISTIC
-  scope_notes: The protein example and protein-to-H2 edge are restricted to the bifurcating
-    HydABC branch characterized in T. maritima, which requires both NADH and reduced
-    ferredoxin. Other fermenters can use distinct hydrogenase or formate-hydrogenlyase
-    routes.
+  scope_notes: Composite of T. maritima purified-enzyme evidence, E. coli FHL biochemical
+    and culture evidence, and NK3A20 physiology. These are distinct experimental systems.
+    HydABC internal electron routing, exact ferredoxin sequence/cluster type, membrane
+    energy coupling and universal pH or pressure rules are not established. The GO
+    activity names the reversible reaction; edges show its hydrogen-producing direction.
+    The species example no longer claims a newly measured four-H2-per-glucose yield.
+    Definition, hierarchy, graph ID, REVIEWED status and prior history remain unchanged.
   nodes:
   - node_id: fermentative_h2_trait
     label: fermentative hydrogen production
     node_type: TRAIT
+    description: A fermentation in which an organism disposes of excess reducing equivalents
+      by producing molecular hydrogen (H2), typically via hydrogenases acting on reduced
+      ferredoxin or formate.
     grounding: traitmech:000109
-    description: Fermentation that yields H2 to dispose of excess electrons.
-  - node_id: fermentation_process
-    label: fermentation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0006113
-    description: ATP-yielding catabolism with organic terminal acceptors.
-  - node_id: molecular_hydrogen
-    label: molecular hydrogen
+  - node_id: nadh
+    label: NADH(2-)
     node_type: CHEMICAL
+    description: Native reference chemical form for the assigned reaction. Exact assay
+      speciation and intracellular pool size are not inferred.
+    grounding: CHEBI:57945
+  - node_id: nad
+    label: NAD(1-)
+    node_type: CHEMICAL
+    description: Native reference chemical form for the assigned reaction. Exact assay
+      speciation and intracellular pool size are not inferred.
+    grounding: CHEBI:57540
+  - node_id: molecular_hydrogen
+    label: dihydrogen
+    node_type: CHEMICAL
+    description: Native reference chemical form for the assigned reaction. Exact assay
+      speciation and intracellular pool size are not inferred.
     grounding: CHEBI:18276
-    description: H2 produced by hydrogenases.
+  - node_id: formate
+    label: formate
+    node_type: CHEMICAL
+    description: Native reference chemical form for the assigned reaction. Exact assay
+      speciation and intracellular pool size are not inferred.
+    grounding: CHEBI:15740
+  - node_id: carbon_dioxide
+    label: carbon dioxide
+    node_type: CHEMICAL
+    description: Native reference chemical form for the assigned reaction. Exact assay
+      speciation and intracellular pool size are not inferred.
+    grounding: CHEBI:16526
+  - node_id: proton
+    label: hydron
+    node_type: CHEMICAL
+    description: Native reference chemical form for the assigned reaction. Exact assay
+      speciation and intracellular pool size are not inferred.
+    grounding: CHEBI:15378
+  - node_id: ferredoxin_reduced
+    label: reduced ferredoxin
+    node_type: CHEMICAL
+    description: Redox form of the ferredoxin carrier protein. Exact assay sequence,
+      cluster class and intracellular pool size are not assigned.
+    grounding: CHEBI:17513
+  - node_id: ferredoxin_oxidized
+    label: oxidized ferredoxin
+    node_type: CHEMICAL
+    description: Redox form of the ferredoxin carrier protein. Exact assay sequence,
+      cluster class and intracellular pool size are not assigned.
+    grounding: CHEBI:17908
   - node_id: fefe_hydrogenase
     label: bifurcating [FeFe] hydrogenase HydABC
     node_type: GENE_OR_PROTEIN
-    description: Trimeric electron-bifurcating hydrogenase that couples oxidation
-      of NADH and reduced ferredoxin to H2 production.
+    description: T. maritima heterotrimeric enzyme assayed with NADH, POR-reduced
+      ferredoxin and added flavin. The represented forward direction combines electron
+      donation; exact internal bifurcation machinery remains unassigned.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: HydABC is a multisubunit electron-bifurcating complex; the verified
-      HydA family terms describe one component rather than the complete complex represented
-      by this node.
+    grounding_notes: Current HydA family and accession annotations describe a component.
+      No exact whole-complex ontology identity has been independently established.
     protein_examples:
     - uniprot_id: UniProtKB:O52683
       protein_label: Bifurcating [FeFe] hydrogenase alpha subunit
       gene_symbol: hydA
       taxon_id: NCBITaxon:243274
-      taxon_label: Thermotoga maritima MSB8
+      taxon_label: Thermotoga maritima (strain ATCC 43589 / DSM 3109 / JCM 10099 /
+        NBRC 100826 / MSB8)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 158
+      retrieved_on: '2026-12-11'
+      entry_version: 159
       sequence_version: 1
-      role: HydA alpha component of the trimeric bifurcating hydrogenase; this accession
-        is not presented as the complete HydABC complex.
+      role: HydA alpha component reference. Native strain aliases include DSM 3109/MSB8
+        and the entry links the primary assay paper. It is not the whole HydABC complex
+        or proof of exact historical-stock sequence equality.
       evidence:
       - reference: DOI:10.1128/JB.01582-08
-        snippet: The enzyme oxidizes NADH and ferredoxin simultaneously in an approximately
-          1:1 ratio and in a synergistic fashion to produce H2.
-        notes: The primary biochemical study characterizes the trimeric T. maritima
-          hydrogenase; UniProtKB O52683 verifies its reviewed HydA alpha component
-          and strain taxon.
-  - node_id: low_h2_partial_pressure
-    label: low H2 partial pressure
+        snippet: heterotrimeric hydrogenase
+        notes: The primary study characterizes the multisubunit enzyme; the native
+          UniProt entry establishes this reviewed alpha-component reference and its
+          strain aliases.
+  - node_id: coupled_hydrogenase_activity
+    label: hydrogenase activity (NAD+, ferredoxin)
+    node_type: MOLECULAR_FUNCTION
+    description: The hydrogen-producing direction of the reversible activity. The
+      assigned net reaction consumes NADH, reduced ferredoxin and protons and yields
+      hydrogen with oxidized carriers; electron-equivalent balance is not a 1:1 NADH:ferredoxin
+      molecular ratio.
+    grounding: GO:0102220
+  - node_id: fhl_complex
+    label: formate hydrogenlyase 1 complex
+    node_type: GENE_OR_PROTEIN
+    description: E. coli FHL-1 from MG1655-associated preparations; component retention
+      varies during purification.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Source-defined complex retained without imposing an unverified
+      exact complex ontology term or fixed intact subunit stoichiometry.
+    gene_symbols:
+    - fdhF
+    - hycB
+    - hycE
+    - hycF
+    - hycG
+  - node_id: formate_hydrogenlyase_activity
+    label: formate-dependent hydrogen and carbon dioxide formation
+    node_type: MOLECULAR_FUNCTION
+    description: Forward FHL reaction supported by purified-complex hydrogen assays
+      and complementary isotope/deletion culture experiments. Ion pumping and ATP
+      synthesis are not inferred.
+  - node_id: nk3a20_hydrogen_formation
+    label: NK3A20 fermentative hydrogen formation
+    node_type: PATHWAY
+    description: Culture-level hydrogen-producing sugar fermentation by the studied
+      rumen isolate at 39 C. Exact hydrogenase identity and predicted Ech/Rnf energy
+      coupling remain unresolved.
+  - node_id: hydrogen_enriched_atmosphere
+    label: hydrogen-enriched pressurized culture atmosphere
     node_type: ENVIRONMENTAL_FACTOR
-    description: Low ambient hydrogen partial pressure in the environment.
-  - node_id: high_h2_partial_pressure
-    label: high H2 partial pressure
-    node_type: ENVIRONMENTAL_FACTOR
-    description: High ambient hydrogen partial pressure in the environment.
-  - node_id: environmental_ph
-    label: pH
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Environmental pH affecting hydrogenase activity and fermentative
-      H2 yield.
-    grounding: PATO:0001842
+    description: Added 80:20 H2:CO2 above the initial CO2 headspace in the NK3A20
+      experiments. Hydrogen abundance, total pressure and gas composition change together;
+      this is not an isolated pressure-matched hydrogen treatment.
   edges:
-  - subject: fermentative_h2_trait
-    predicate: participates in
-    object: fermentation_process
-    description: Fermentative H2 production is a class of fermentation metabolism.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2021.703525
-      notes: Energy-conservation review supports H2 production as a redox-balancing
-        fermentation output via hydrogenases.
-    predicate_id: biolink:participates_in
-  - subject: fermentative_h2_trait
-    predicate: produces
-    object: molecular_hydrogen
-    description: Hydrogenases produce H2 to regenerate oxidized cofactors.
-    evidence:
-    - reference: DOI:10.1016/S0360-3199(02)00131-3
-      notes: Hallenbeck & Benemann review biological hydrogen production, including
-        dark fermentative H2 generation.
-    predicate_id: METPO:2007800
   - subject: fefe_hydrogenase
-    predicate: produces
-    object: molecular_hydrogen
-    description: The T. maritima bifurcating HydABC hydrogenase oxidizes NADH and
-      ferredoxin synergistically to produce H2.
+    predicate: enables
+    predicate_id: RO:0002327
+    object: coupled_hydrogenase_activity
+    description: The purified multisubunit enzyme supports coupled carrier-dependent
+      hydrogen formation.
     evidence:
     - reference: DOI:10.1128/JB.01582-08
-      snippet: The enzyme oxidizes NADH and ferredoxin simultaneously in an approximately
-        1:1 ratio and in a synergistic fashion to produce H2.
-      notes: Direct biochemical evidence for H2 production by the bifurcating hydrogenase
-        purified from T. maritima; the edge is not generalized to all [FeFe] hydrogenases.
-    predicate_id: METPO:2007800
-  - subject: low_h2_partial_pressure
-    predicate: stimulates
+      snippet: hydrogenase displayed
+      notes: Activity compares carrier combinations in extracts and purified preparations.
+        Added FMN is required in the reported purified preparation; this is not a
+        universal nutrient requirement.
+  - subject: coupled_hydrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nadh
+    description: NADH supplies reducing equivalents in the represented hydrogen-producing
+      direction.
+    evidence:
+    - reference: DOI:10.1128/JB.01582-08
+      snippet: amounts of NADH
+      notes: Limiting added NADH and measured endpoint hydrogen support coupled reductant
+        use. The inferred approximately equal electron contributions do not mean equal
+        numbers of NADH and ferredoxin molecules.
+  - subject: coupled_hydrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: ferredoxin_reduced
+    description: Reduced ferredoxin supplies the second represented electron input.
+    evidence:
+    - reference: DOI:10.1128/JB.01582-08
+      snippet: reduced ferredoxin
+      notes: Native T. maritima POR reduces native ferredoxin in the assay. POR can
+        also donate electrons directly; this does not establish absolute ferredoxin
+        necessity in every assay setup.
+  - subject: coupled_hydrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: proton
+    description: Protons are consumed in the assigned net hydrogen-forming reaction.
+    evidence:
+    - reference: DOI:10.1128/JB.01582-08
+      snippet: hydrogenase reaction
+      notes: The source gives a net reaction with three protons per NADH and two one-electron
+        ferredoxin equivalents. This is a reaction assignment, not independent proton-pool
+        or membrane-transport measurement.
+  - subject: coupled_hydrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: molecular_hydrogen
+    description: The forward assay produces molecular hydrogen.
+    evidence:
+    - reference: DOI:10.1128/JB.01582-08
+      snippet: gas chromatograph
+      notes: Headspace gas analysis measures hydrogen at 80 C. Endpoint amounts are
+        corrected for the no-added-NADH background; no whole-culture glucose yield
+        is inferred.
+  - subject: coupled_hydrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: nad
+    description: Oxidation of NADH regenerates the oxidized nicotinamide carrier.
+    evidence:
+    - reference: DOI:10.1128/JB.01582-08
+      snippet: regenerate NAD
+      notes: The net reaction and donor-dependent hydrogen formation support carrier
+        oxidation. Complete simultaneous intracellular NAD/NADH balance is not measured.
+  - subject: coupled_hydrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: ferredoxin_oxidized
+    description: The represented donor reaction oxidizes ferredoxin.
+    evidence:
+    - reference: DOI:10.1128/JB.01582-08
+      snippet: indicates oxidized Fd
+      notes: This is the carrier product in the assigned net reaction. The assay regenerates
+        reduced ferredoxin through POR and does not independently quantify a full
+        cellular ferredoxin balance.
+  - subject: coupled_hydrogenase_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
     object: fermentative_h2_trait
-    description: Low ambient H2 partial pressure stimulates H2 formation.
+    description: The coupled activity provides a route for fermentative hydrogen formation.
+    evidence:
+    - reference: DOI:10.1128/JB.01582-08
+      snippet: carbohydrate fermentation
+      notes: Physiological placement combines native cytoplasmic enzyme assays and
+        the stated fermentation context. No single gene, homolog survey or fixed hydrogen
+        yield is sufficient to establish the phenotype.
+  - subject: fhl_complex
+    predicate: enables
+    predicate_id: RO:0002327
+    object: formate_hydrogenlyase_activity
+    description: FHL-1 supports formate-dependent gas formation.
+    evidence:
+    - reference: DOI:10.1073/pnas.1407927111
+      snippet: formate-dependent
+      notes: Native-locus affinity-tagged MG1655-derived preparations retain activity
+        with variable component retention; fixed seven-subunit stoichiometry is not
+        assumed.
+  - subject: formate_hydrogenlyase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: formate
+    description: The FHL reaction receives formate.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001167
+      snippet: exogenous formate
+      notes: Supplied isotope-labelled formate and fdhF-deletion comparisons provide
+        whole-culture evidence separate from the purified complex.
+  - subject: formate_hydrogenlyase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: molecular_hydrogen
+    description: The FHL reaction generates hydrogen.
+    evidence:
+    - reference: DOI:10.1073/pnas.1407927111
+      snippet: gas chromatography
+      notes: Headspace hydrogen is measured after formate addition to purified-complex
+        preparations; the assay does not demonstrate ion pumping.
+  - subject: formate_hydrogenlyase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: carbon_dioxide
+    description: Formate carbon enters carbon dioxide.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001167
+      snippet: isotopic labelling experiments
+      notes: Culture isotope tracing supports carbon dioxide formation. The McDowall
+        purified-complex hydrogen assay does not independently close a CO2 mass balance.
+  - subject: formate_hydrogenlyase_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: fermentative_h2_trait
+    description: FHL supplies a distinct formate-dependent route to the trait.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001167
+      snippet: FHL-1-dependent
+      notes: Parental and fdhF-deletion cultures show condition-dependent hydrogen
+        formation. Measurable headspace oxygen does not define intracellular oxygen
+        or prove purified FHL is oxygen-insensitive.
+  - subject: nk3a20_hydrogen_formation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: molecular_hydrogen
+    description: The studied NK3A20 cultures accumulate hydrogen during sugar fermentation.
     evidence:
     - reference: DOI:10.1128/aem.00634-23
-      notes: Low ambient H2 stimulated hydrogen (H2) formation; likely broadly relevant
-        across fermenters.
-  - subject: high_h2_partial_pressure
+      snippet: culture headspace
+      notes: Pure-culture gas chromatography supports hydrogen formation. Dissolved-gas
+        contributions are calculated from solubility and assumed equilibration.
+  - subject: nk3a20_hydrogen_formation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: fermentative_h2_trait
+    description: The measured culture output supports the hydrogen-producing phenotype.
+    evidence:
+    - reference: DOI:10.1128/aem.00634-23
+      snippet: end-product formation
+      notes: The conclusion is restricted to the tested isolate, sugars and culture
+        conditions; genome-predicted hydrogenases are not assigned specific reaction
+        roles.
+  - subject: hydrogen_enriched_atmosphere
     predicate: inhibits
-    object: fermentative_h2_trait
-    description: High ambient H2 partial pressure inhibits H2 formation (product feedback).
+    predicate_id: RO:0002212
+    object: nk3a20_hydrogen_formation
+    description: The added-H2 atmosphere decreases net hydrogen formation under the
+      tested conditions.
     evidence:
     - reference: DOI:10.1128/aem.00634-23
-      notes: High H2 inhibited H2 formation.
-    predicate_id: RO:0002212
-  - subject: environmental_ph
-    predicate: affects
-    object: fermentative_h2_trait
-    description: pH affects the activity of hydrogenase enzymes and thus dark fermentative
-      H2 yield.
-    evidence:
-    - reference: DOI:10.3390/en16083321
-      notes: pH affects the activity of hydrogenase enzymes and dark fermentative
-        H2 yield.
+      snippet: compared to pure culture controls
+      notes: Table 3 separates net production from the total final gas including the
+        initial addition. The response is partial and substrate-dependent. Coculture
+        methane combines hydrogen and formate equivalents and is not used as an isolated
+        low-H2 stimulation experiment.
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -235,3 +444,41 @@ curation_history:
     (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-010 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS,
     issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-11T22:05:26Z'
+  curator: codex
+  action: CURATE_FH2_REACTION_BOUNDARIES
+  changes: Rebuilt the hydrogen-production graph as 15 nodes and 16 edges separating
+    HydABC coupled carrier oxidation, FHL formate conversion and NK3A20 culture evidence.
+    Grounded the separate reversible activity to GO:0102220 and generic ferredoxin
+    redox forms to CHEBI:17513/CHEBI:17908; rejected isolated iron-sulfur cluster
+    identifiers as whole carriers. Refreshed reviewed HydA O52683 to entry 159/sequence
+    1 with explicit DSM 3109/MSB8 alias and component scope. Qualified both canonical-example
+    notes, removing the unsupported interpretation of a newly measured four-H2-per-glucose
+    culture yield. Added four primary record-evidence entries and one OPEN discussion.
+    Replaced universal pressure effects with a bounded added-H2 atmosphere response
+    and removed generic pH and low-H2 stimulation claims. Distinguished assigned stoichiometry,
+    measured headspace gas, combined methane-derived hydrogen/formate equivalents,
+    and predicted energy coupling. Preserved definition, hierarchy, canonical taxon
+    identifiers/references, graph ID, REVIEWED status and prior history. No paid research
+    or independent scientific sign-off is claimed.
+  llm_assisted: true
+discussions:
+- discussion_id: fh2-carrier-and-physiological-boundaries
+  status: OPEN
+  kind: KNOWLEDGE_GAP
+  posed_by: codex
+  posed_date: '2026-12-11'
+  prompt: Resolve internal HydABC electron transfer, exact experimental ferredoxin
+    identity, distinct coculture hydrogen versus formate flux, and pressure/pH effects
+    across additional fermenters.
+  rationale: The HydABC assay includes POR, added flavin and native ferredoxin; direct
+    POR donation and residual dithionite complicate absolute carrier necessity. The
+    assigned reaction is distinct from complete simultaneous carrier-pool measurements.
+    The FHL studies use different preparations and do not prove ion pumping or ATP
+    coupling. NK3A20 added-H2 treatment also changes total pressure and gas composition;
+    coculture methane reports combined hydrogen/formate equivalents. Predicted Ech/Rnf
+    activities and ATP yields are not direct measurements. Figure pixels, supplements
+    and raw data remain outside the stated source assessments. No universal pH optimum,
+    hydrogen threshold, protein-marker sufficiency or four-H2 culture yield is asserted.
+  attaches_to:
+  - causal_graphs#fermentative_h2_production

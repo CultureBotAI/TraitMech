@@ -2,7 +2,7 @@ identifier: METPO:1000679
 label: pleomorphic shaped
 definition: A cell shape characterized by variable and irregular morphology, where
   individual cells within a population exhibit multiple distinct shapes.
-definition_source: DOI:10.1146/annurev-cellbio-101011-155745
+definition_source: DOI:10.1099/mic.0.001012
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -20,159 +20,256 @@ synonyms:
   source: metpo.owl
 created_by: Jed Dongjin Kim-Ozaeta
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: cell shape is genetically determined
-  notes: Cell-shape review establishes pleomorphism as a phenotype of relaxed or absent
-    cytoskeletal/wall shape control.
-- reference: DOI:10.1126/science.1170701
-  snippet: cell-wall-deficient L-forms
-  notes: L-form review supports pleomorphism in wall-deficient or wall-less cells.
+- reference: DOI:10.1099/mic.0.001012
+  snippet: variable cell shapes in a single culture
+  notes: The authors distinguish variation within a culture from a change in morphology
+    following a shift in conditions.
+- reference: DOI:10.3389/fmicb.2023.1270665
+  snippet: DS2 was pleomorphic
+  notes: Figure 1 reports several shape classes in the same samples, even though one
+    class predominated.
 canonical_examples:
-- taxon_id: NCBITaxon:2093
-  taxon_label: Mycoplasma
-  note: Cell-wall-less, pleomorphic bacteria; the textbook genus for variable cell
-    shape.
-  reference: PMID:9841667
+- taxon_id: NCBITaxon:309800
+  taxon_label: Haloferax volcanii (strain DS2)
+  reference: DOI:10.3389/fmicb.2023.1270665
+  note: Individual samples from this strain contained rods, plates and cells of intermediate
+    shape. The proportions differed between stages of growth.
 causal_graphs:
-- graph_id: pleomorphic_shaped_relaxed_shape_control
-  title: Pleomorphic-shape relaxed shape control
-  description: DOI-backed graph linking loss or weakening of cytoskeletal and cell-wall
-    shape control to multi-morphology populations.
-  scope_status: NONMECHANISTIC
-  scope_notes: Pleomorphism groups multiple unrelated causes and cell states; the
-    contextual cytoskeleton label is not one inherited protein mechanism and receives
-    no token accession.
+- graph_id: pleomorphism_rod_development_and_plate_persistence
+  title: How rods and plates coexist in Haloferax volcanii
+  description: CetZ1 promotes the development of rods. Cells can return to a plate
+    form, and CetZ2 helps them retain that form later in growth. Microscopy of DS2
+    documents several shapes in the same sample even as their frequencies change.
+  scope_status: MECHANISTIC
+  scope_notes: The coexistence of forms establishes pleomorphism. The studies of shape
+    transitions and maintenance explain how particular forms arise or persist. They
+    do not show that either protein alone determines the observed proportions. H26
+    derives from DS2, and the two strains can differ in shape distribution. The graph
+    leaves other causes of pleomorphism open.
   nodes:
   - node_id: pleomorphic_shaped_trait
     label: pleomorphic shaped
     node_type: TRAIT
+    description: A cell shape characterized by variable and irregular morphology,
+      where individual cells within a population exhibit multiple distinct shapes.
     grounding: METPO:1000679
-    description: Population exhibiting multiple cell shapes.
-  - node_id: weak_cytoskeleton
-    label: weak/absent shape-determining cytoskeleton
+  - node_id: tubulin_like_cetz1
+    label: tubulin-like protein CetZ1
     node_type: GENE_OR_PROTEIN
-    description: Reduced MreB or analogous shape-determining cytoskeletal activity.
+    description: A cytoskeletal protein that promotes rod development in a haloarchaeon.
+    gene_symbols:
+    - cetZ1
+    protein_examples:
+    - uniprot_id: UniProtKB:D4GVD7
+      protein_label: Tubulin-like protein CetZ1
+      gene_symbol: cetZ1
+      taxon_id: NCBITaxon:309800
+      taxon_label: Haloferax volcanii (strain DS2)
+      entry_status: REVIEWED
+      proteome_id: UP000008243
+      retrieved_on: '2026-12-17'
+      entry_version: 77
+      sequence_version: 1
+      role: The DS2 sequence identifies the tubulin relative implicated in the development
+        of rods and polar extensions in Haloferax volcanii.
+      evidence:
+      - reference: DOI:10.1038/nature13983
+        snippet: CetZ1 formed dynamic cytoskeletal structures
+        notes: The study links the protein to cell shape in this species. The reviewed
+          DS2 entry identifies the corresponding gene and distinguishes it from cetZ2.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This node explicitly combines MreB with analogous but unrelated
-      shape systems and therefore has no exact single family grounding.
-  - node_id: weak_cell_wall
-    label: weak or absent peptidoglycan wall
-    node_type: CELLULAR_LOCALIZATION
-    description: Cell wall reduced (L-form/Mycoplasma) or compromised.
-    grounding: GO:0009274
-  - node_id: variable_geometry
-    label: variable cell geometry
+    grounding_notes: IPR032907 includes CetZ1 and CetZ2. These paralogues have different
+      effects on cell shape, so the family alone would be ambiguous.
+  - node_id: tubulin_like_cetz2
+    label: tubulin-like protein CetZ2
+    node_type: GENE_OR_PROTEIN
+    description: An archaeal tubulin relative that helps cells retain broad plate
+      shapes late in growth.
+    gene_symbols:
+    - cetZ2
+    protein_examples:
+    - uniprot_id: UniProtKB:D4GTC1
+      protein_label: Tubulin-like protein CetZ2
+      gene_symbol: cetZ2
+      taxon_id: NCBITaxon:309800
+      taxon_label: Haloferax volcanii (strain DS2)
+      entry_status: REVIEWED
+      proteome_id: UP000008243
+      retrieved_on: '2026-12-17'
+      entry_version: 77
+      sequence_version: 1
+      role: The DS2 sequence identifies the paralogue that helps cells maintain a
+        plate shape late in growth.
+      evidence:
+      - reference: DOI:10.1128/mbio.00854-26
+        snippet: tubulin-like protein CetZ2
+        notes: The regulatory study used an H26 background. The reviewed protein comes
+          from the DS2 parent strain.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR032907 also covers the rod-promoting paralogue CetZ1. Their
+      functions and timing differ.
+  - node_id: regulation_of_cell_shape
+    label: regulation of cell shape
     node_type: BIOLOGICAL_PROCESS
-    description: Population-level variability in cell shape.
-  - node_id: pg_synthesis_inhibition
-    label: inhibition of peptidoglycan precursor synthesis
+    description: Cellular processes influence the shape of the cell surface.
+    grounding: GO:0008360
+  - node_id: plate_to_rod_development
+    label: development of rods from plates
     node_type: BIOLOGICAL_PROCESS
-    description: Repression or inhibition of cell-wall precursor synthesis.
-  - node_id: lform_wall_deficient_state
-    label: L-form / wall-deficient state
-    node_type: STATE
-    description: Wall-deficient cellular state with pleomorphic morphology.
-  - node_id: excess_membrane_synthesis
-    label: excess membrane synthesis
+    description: Broad cells become elongated during an early phase of growth.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The direction of change between two specific forms distinguishes
+      this event from general cell morphogenesis.
+  - node_id: elongated
+    label: elongated
+    node_type: QUALITY
+    description: A rod has a long axis appreciably greater than its width.
+    grounding: PATO:0001154
+  - node_id: return_to_plates
+    label: return of rod cells to plates
     node_type: BIOLOGICAL_PROCESS
-    description: Increased membrane synthesis raising surface area-to-volume ratio.
-  - node_id: blebbing_scission_proliferation
-    label: blebbing-tubulation-scission proliferation
+    description: A shift back toward plate cells can follow the appearance of early
+      rods.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Reversion specifies the starting and ending forms. A general
+      shape regulation term also covers the reverse direction.
+  - node_id: stationary_plate_maintenance
+    label: retention of the plate form in stationary phase
     node_type: BIOLOGICAL_PROCESS
-    description: FtsZ-independent proliferation of wall-deficient cells via membrane
-      blebbing and scission.
-  - node_id: oxidative_stress_ros
-    label: oxidative stress / ROS from respiratory chain
-    node_type: BIOLOGICAL_PROCESS
-    description: Reactive oxygen species generated by respiratory chain causing oxidative
-      stress.
-  - node_id: loss_of_cell_wall
-    label: loss of cell wall
-    node_type: BIOLOGICAL_PROCESS
-    description: Loss of the peptidoglycan cell wall in walled bacteria.
+    description: A broad shape can persist after cells have completed the change from
+      rods.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This process maintains the plate form after its appearance. The
+      evidence distinguishes it from initial plate formation.
+  - node_id: relative_frequency_of_plate_cells
+    label: fraction of cells classified as plates
+    node_type: QUALITY
+    description: The proportion of cells whose outlines fall in the study’s plate
+      class.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A frequency among cells counted in an image differs from a shape
+      quality of an individual cell.
+  - node_id: coexisting_rod_intermediate_and_plate_cells
+    label: coexistence of rods, intermediates and plates
+    node_type: QUALITY
+    description: Cells in one population occupy distinct shape classes in the same
+      sample.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This distribution across cells differs from the ability of an
+      individual cell to change shape over its lifetime in PATO:0001356.
   edges:
-  - subject: weak_cytoskeleton
-    predicate: relaxes
-    object: variable_geometry
-    description: Weak shape-determining cytoskeleton permits multiple geometries.
+  - subject: tubulin_like_cetz1
+    predicate: contributes to
+    object: plate_to_rod_development
+    description: CetZ1 helps a plate cell acquire a rod shape.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: cell shape is genetically determined
-      notes: Supports cytoskeletal loss as a driver of multi-shape populations.
-  - subject: weak_cell_wall
-    predicate: enables
-    object: variable_geometry
-    description: Reduced or absent cell wall enables membrane-driven shape variability.
+    - reference: DOI:10.1038/nature13983
+      snippet: CetZ1 was required for differentiation
+      notes: The requirement concerns production of rods from irregular plates. The
+        authors separately assessed cell division.
+    predicate_id: RO:0002326
+  - subject: tubulin_like_cetz1
+    predicate: participates in
+    object: regulation_of_cell_shape
+    description: The cytoskeletal protein contributes to control of cell shape.
     evidence:
-    - reference: DOI:10.1126/science.1170701
-      snippet: cell-wall-deficient L-forms
-      notes: Supports wall deficiency as a basis for L-form pleomorphism.
-    predicate_id: RO:0002327
-  - subject: variable_geometry
-    predicate: manifests as
+    - reference: DOI:10.1038/nature13983
+      snippet: direct rod formation
+      notes: The authors connect the dynamics of CetZ1 to changes in the cell envelope.
+        They leave the detailed molecular coupling open.
+    predicate_id: biolink:participates_in
+  - subject: plate_to_rod_development
+    predicate: contributes to
+    object: elongated
+    description: The rod form has a longer axis than the plate form relative to its
+      width.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1270665
+      snippet: mean of the aspect ratio
+      notes: As plates became more frequent, the mean aspect ratio fell. Shape classes
+        were assigned from circularity.
+    predicate_id: RO:0002326
+  - subject: plate_to_rod_development
+    predicate: associated with
+    object: return_to_plates
+    description: The same growth series showed an early appearance of rods followed
+      by a return to plates.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001012
+      snippet: cells then reverted to plates
+      notes: The order concerns the observed developmental sequence. The experiments
+        do not establish that each cell passed through the rod state.
+    predicate_id: biolink:associated_with
+  - subject: tubulin_like_cetz2
+    predicate: contributes to
+    object: stationary_plate_maintenance
+    description: CetZ2 helps cells retain the plate shape in stationary phase.
+    evidence:
+    - reference: DOI:10.1128/mbio.00854-26
+      snippet: maintenance of plate cell shape
+      notes: Loss of CetZ2 increased elongation late in growth. The reporter rose
+        after the return to plates in Figure 2D.
+    predicate_id: RO:0002326
+  - subject: stationary_plate_maintenance
+    predicate: part of
+    object: regulation_of_cell_shape
+    description: Maintenance contributes to shape control at a later stage.
+    evidence:
+    - reference: DOI:10.1128/mbio.00854-26
+      snippet: reversion to plates
+      notes: The authors found distinct requirements for initial conversion and later
+        persistence.
+    predicate_id: biolink:part_of
+  - subject: return_to_plates
+    predicate: contributes to
+    object: relative_frequency_of_plate_cells
+    description: As cells return to the plate form, the fraction of plates increases.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001012
+      snippet: late log and stationary phases
+      notes: The temporal series places the return to plates in later growth.
+    predicate_id: RO:0002326
+  - subject: stationary_plate_maintenance
+    predicate: contributes to
+    object: relative_frequency_of_plate_cells
+    description: Retention favors a population with many plate cells late in growth.
+    evidence:
+    - reference: DOI:10.1128/mbio.00854-26
+      snippet: more cell elongation
+      notes: The late comparison measured circularity in H26 derivatives. It does
+        not specify a universal plate fraction.
+    predicate_id: RO:0002326
+  - subject: relative_frequency_of_plate_cells
+    predicate: associated with
+    object: coexisting_rod_intermediate_and_plate_cells
+    description: The frequency of plates can change while other classes remain present.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1270665
+      snippet: proportion of plate cells increased
+      notes: In Figure 1, DS2 cells occupied three classes during the series. A change
+        in the major class alone would be insufficient evidence of coexistence.
+    predicate_id: biolink:associated_with
+  - subject: elongated
+    predicate: associated with
+    object: coexisting_rod_intermediate_and_plate_cells
+    description: The samples included elongated cells alongside plate cells.
+    evidence:
+    - reference: DOI:10.1128/mbio.00854-26
+      snippet: some short rod shapes
+      notes: The parent population in the late comparison retained a minority of short
+        rods.
+    predicate_id: biolink:associated_with
+  - subject: coexisting_rod_intermediate_and_plate_cells
+    predicate: confers
     object: pleomorphic_shaped_trait
-    description: Variable geometry across cells manifests pleomorphism.
+    description: Different forms present together in DS2 meet the population criterion
+      for pleomorphism.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: cell shape is genetically determined
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: pg_synthesis_inhibition
-    predicate: causes transition to
-    object: lform_wall_deficient_state
-    description: Inhibition of cell-wall precursor synthesis stimulates the L-form
-      transition.
-    evidence:
-    - reference: DOI:10.1098/rstb.2015.0494
-      notes: Repression or inhibition of cell wall precursor synthesis can stimulate
-        the L-form transition in a wide range of bacteria.
-  - subject: lform_wall_deficient_state
-    predicate: manifests as
-    object: pleomorphic_shaped_trait
-    description: The wall-deficient L-form state presents as pleomorphic morphology.
-    evidence:
-    - reference: DOI:10.1098/rstb.2015.0494
-      notes: Wall-deficient L-form state is characterized by pleomorphic morphology
-        across diverse bacteria.
-    predicate_id: METPO:2007400
-  - subject: excess_membrane_synthesis
-    predicate: drives proliferation of
-    object: lform_wall_deficient_state
-    description: Increased membrane synthesis drives proliferation of wall-free pleomorphic
-      L-forms.
-    evidence:
-    - reference: DOI:10.1098/rstb.2015.0494
-      notes: Increasing membrane synthesis promotes the unusual form of proliferation
-        used by L-forms, involving disorganized membrane blebbing/vesiculation.
-  - subject: excess_membrane_synthesis
-    predicate: enables
-    object: blebbing_scission_proliferation
-    description: Increased membrane synthesis / elevated surface area-to-volume ratio
-      enables blebbing-scission proliferation.
-    evidence:
-    - reference: DOI:10.1042/bst20160435
-      notes: Proliferation appears to require only an increased rate of membrane synthesis,
-        producing an increased surface area-to-volume ratio.
-    predicate_id: RO:0002327
-  - subject: oxidative_stress_ros
-    predicate: limits or kills
-    object: lform_wall_deficient_state
-    description: ROS-driven oxidative stress constrains survival of wall-deficient
-      cells.
-    evidence:
-    - reference: DOI:10.1016/j.tim.2019.07.008
-      notes: Reactive oxygen species are formed, causing oxidative stress and ultimately
-        killing the wall-deficient cells.
-  - subject: loss_of_cell_wall
-    predicate: causes
-    object: pleomorphic_shaped_trait
-    description: Loss of the cell wall causes spherical or pleomorphic morphology
-      in rod-shaped bacteria.
-    evidence:
-    - reference: DOI:10.3390/bioengineering11010081
-      notes: Rod-shaped bacteria (e.g., E. coli, B. subtilis) exhibit spherical or
-        pleomorphic shapes due to the lack of cell walls.
-    predicate_id: biolink:causes
+    - reference: DOI:10.3389/fmicb.2023.1270665
+      snippet: mixture of rods, intermediate and plate cells
+      notes: The result comes from distributions of individual outlines in one strain.
+        It does not rely on pooling strains or growth stages.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.892214+00:00'
   curator: seed_from_metpo
@@ -217,4 +314,12 @@ curation_history:
     the tranche: set graph scope pleomorphic_shaped_relaxed_shape_control=NONMECHANISTIC
     with scope_notes; marked 1 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (weak_cytoskeleton).'
+  llm_assisted: true
+- timestamp: '2026-12-18T21:54:42Z'
+  curator: codex
+  action: DISTINGUISH_SHAPE_COEXISTENCE_FROM_DEVELOPMENTAL_TRANSITIONS
+  changes: Retain the METPO definition and replace the unrelated definition citation.
+    Use the DS2 shape distributions to establish coexistence. Separate CetZ1 involvement
+    in rod formation from the later contribution of CetZ2 to plate persistence. Replace
+    the generic loss of shape control explanation with the two measured contributions.
   llm_assisted: true

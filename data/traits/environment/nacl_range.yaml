@@ -2,7 +2,7 @@ identifier: METPO:1000334
 label: NaCl range
 definition: A salinity phenotype with numerical limits that bounds the minimum and
   maximum NaCl concentrations supporting growth of an organism.
-definition_source: DOI:10.1093/femsre/fuy009
+definition_source: DOI:10.1128/aem.64.10.3813-3817.1998
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -11,177 +11,133 @@ parent_traits:
 - METPO:1000535
 created_by: Anthea Guo
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: salinity range
-  notes: Osmoadaptation review supports the span of NaCl concentrations supporting
-    growth as a standard halophily descriptor.
-- reference: DOI:10.1186/1746-1448-4-2
-  snippet: ways they cope with the high salt concentrations
-  notes: Saline-Systems review supports osmotic-tolerance breadth as the basis of
-    the NaCl-range phenotype.
+- reference: DOI:10.1099/ijs.0.001461-0
+  snippet: range 5-17.5 % (w/v)
+  notes: The species description gives the entire growth interval for A10.
+- reference: DOI:10.1128/aem.64.10.3813-3817.1998
+  snippet: Cl- dependence of growth
+  notes: The authors report the concentration of one ion in a separate growth study.
 canonical_examples:
 - taxon_id: NCBITaxon:504092
   taxon_label: Kushneria aurantia
   reference: DOI:10.1099/ijs.0.001461-0
-  note: 'Kushneria aurantia A10T grew from 5 to 17.5% (w/v) NaCl. The complete interval
-    crosses the mid2/high boundary, so #591 places this distinct claim on the range
-    parent only.'
+  note: Kushneria aurantia A10 grew at 5–17.5% (w/v) NaCl. This interval crosses the
+    boundary at 8%, so it remains on the range parent.
 causal_graphs:
-- graph_id: nacl_range_tolerance_breadth
-  title: NaCl-range osmotic-tolerance breadth
+- graph_id: growth_interval_in_sodium_chloride_and_ion_specific_responses
+  title: Growth limits in NaCl and the separate role of chloride
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking ambient NaCl, osmoadaptive tolerance to low
-    and high salt, and the bounded span of growth-supporting NaCl concentrations.
+  scope_notes: A range describes the two reported concentrations supporting growth.
+    The Halobacillus observations concern chloride. They cannot supply NaCl endpoints
+    for A10. Neither a specific transporter nor a universal cause of either growth
+    limit follows from these comparisons.
+  description: Kushneria aurantia A10 grew at 5–17.5% (w/v) NaCl, with best growth
+    at 10%. The NaCl response of Halomonas campisalis varied with respiratory conditions.
+    In Halobacillus halophilus the authors related growth and ion uptake to external
+    chloride.
   nodes:
-  - node_id: nacl_range_trait
+  - node_id: nacl_range
     label: NaCl range
     node_type: TRAIT
+    description: A salinity phenotype with numerical limits that bounds the minimum
+      and maximum NaCl concentrations supporting growth of an organism.
     grounding: METPO:1000334
-    description: Span of NaCl concentrations supporting growth.
-  - node_id: ambient_nacl
-    label: ambient NaCl concentration
+  - node_id: nacl_concentration
+    label: NaCl concentration
     node_type: ENVIRONMENTAL_FACTOR
-    description: Ambient NaCl level imposed on the cell.
-  - node_id: low_salt_tolerance
-    label: low-salt tolerance
-    node_type: BIOLOGICAL_PROCESS
-    description: Capacity to maintain turgor and ion homeostasis at low ambient NaCl.
-  - node_id: high_salt_tolerance
-    label: high-salt tolerance
-    node_type: BIOLOGICAL_PROCESS
-    description: Capacity to maintain osmotic balance under elevated NaCl.
-  - node_id: bounded_growth_window
-    label: bounded growth window
-    node_type: BIOLOGICAL_PROCESS
-    description: Span of NaCl concentrations between the minimum and maximum that
-      support growth.
-  - node_id: c_di_amp
-    label: cyclic di-AMP
+    description: Mass of sodium chloride per volume of medium in the growth comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: CHEBI:26710 identifies the compound. PATO:0085001 covers the
+      combined contribution of all salts. This variable is the concentration of one
+      salt.
+  - node_id: numeric_salinity_parent
+    label: salinity phenotype with numerical limits
+    node_type: TRAIT
+    description: A numerical growth phenotype in which the environmental variable
+      is salinity.
+    grounding: METPO:1000532
+  - node_id: growth_interval_parent
+    label: growth range phenotype with numerical limits
+    node_type: TRAIT
+    description: The lower and upper values of an environmental variable over which
+      the organism grows.
+    grounding: METPO:1000535
+  - node_id: chloride_ion
+    label: chloride
     node_type: CHEMICAL
-    description: Second messenger nucleotide that regulates K+ uptake and osmolyte
-      transport.
-    grounding: CHEBI:71578
-  - node_id: trk_ktr_k_influx
-    label: Trk/Ktr potassium influx systems
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Low-affinity potassium import systems (TrkAH, KtrAB, KtrCD) with
-      c-di-AMP-binding gating subunits.
-  - node_id: kima_kup_k_uptake
-    label: KimA/Kup high-affinity K+ uptake transporters
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: High-affinity potassium uptake transporters (KimA, KupA/KupB) directly
-      inhibited by c-di-AMP.
-  - node_id: kdp_expression
-    label: Kdp system / KdpFABC expression
+    description: The anion whose external concentration was varied in the Halobacillus
+      halophilus comparison.
+    grounding: CHEBI:17996
+  - node_id: chloride_transport
+    label: chloride transport
     node_type: BIOLOGICAL_PROCESS
-    description: Transcription of the kdpFABC high-affinity K+ uptake operon, regulated
-      via KdpD.
-  - node_id: opua_solute_importers
-    label: OpuA-like compatible-solute importers
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: ABC-type compatible-solute importers (OpuA family) bound and regulated
-      by c-di-AMP.
+    description: Energy-dependent movement of chloride into cells of Halobacillus
+      halophilus.
+    grounding: GO:0006821
+  - node_id: measured_growth_rate
+    label: growth rate
+    node_type: QUALITY
+    description: The growth rate measured under a particular set of conditions.
+    grounding: PATO:0001492
   edges:
-  - subject: ambient_nacl
-    predicate: defines
-    object: bounded_growth_window
-    description: Ambient NaCl defines the axis over which the growth window is bounded.
+  - subject: nacl_concentration
+    predicate: associated with
+    object: nacl_range
+    description: The reported growth limits for strain A10 are concentrations of NaCl.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports NaCl as the axis bounding the growth window.
-    predicate_id: METPO:2007500
-  - subject: low_salt_tolerance
-    predicate: defines
-    object: bounded_growth_window
-    description: Tolerance to low salt sets the lower bound of the growth window.
+    - reference: DOI:10.1099/ijs.0.001461-0
+      snippet: NaCl concentrations in the range 5-17.5
+      notes: The interval concerns sodium chloride in the growth medium.
+    predicate_id: biolink:associated_with
+  - subject: nacl_concentration
+    predicate: associated with
+    object: measured_growth_rate
+    description: In Halomonas campisalis the NaCl concentration for best growth differed
+      between respiratory conditions.
     evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: cope with the high salt concentrations
-      notes: Saline-Systems review frames halophily around salt-tolerance mechanisms
-        that span both the lower and upper limits of growth-supporting salinity.
-    predicate_id: METPO:2007500
-  - subject: high_salt_tolerance
-    predicate: defines
-    object: bounded_growth_window
-    description: Tolerance to high salt sets the upper bound of the growth window.
+    - reference: DOI:10.1111/j.1574-6968.2007.00851.x
+      snippet: optimal growth occurring at 20 and 30 g L(-1) NaCl
+      notes: The authors report the two optima in the same order as the two conditions.
+    predicate_id: biolink:associated_with
+  - subject: chloride_ion
+    predicate: positively regulates
+    object: measured_growth_rate
+    description: In Halobacillus halophilus the growth rate increased as external
+      chloride rose from low concentrations.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: high salt concentrations
-      notes: Supports tolerance to high salt as the upper-bound mechanism.
-    predicate_id: METPO:2007500
-  - subject: bounded_growth_window
-    predicate: manifests as
-    object: nacl_range_trait
-    description: The bounded growth window manifests the NaCl-range phenotype.
+    - reference: DOI:10.1128/aem.64.10.3813-3817.1998
+      snippet: an increase in the growth rate
+      notes: The direction applies to the rising portion of the response.
+    predicate_id: RO:0002213
+  - subject: chloride_ion
+    predicate: associated with
+    object: chloride_transport
+    description: The rise in external chloride was accompanied by energy-dependent
+      uptake of the ion.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: c_di_amp
-    predicate: inhibits
-    object: trk_ktr_k_influx
-    description: c-di-AMP binds gating subunits of Trk/Ktr systems, inhibiting potassium
-      influx.
+    - reference: DOI:10.1128/aem.64.10.3813-3817.1998
+      snippet: energy-dependent uptake of Cl-
+      notes: The authors measured chloride uptake. They only proposed candidate proteins.
+    predicate_id: biolink:associated_with
+  - subject: nacl_range
+    predicate: is a
+    object: numeric_salinity_parent
+    description: The lower and upper concentrations describe a salinity phenotype.
     evidence:
-    - reference: DOI:10.1128/MMBR.00181-23
-      notes: TrkAH, KtrAB and KtrCD gating subunits bind c-di-AMP, inhibiting potassium
-        influx (Foster et al. 2024, review across multiple bacteria).
-    predicate_id: RO:0002212
-  - subject: c_di_amp
-    predicate: inhibits
-    object: kima_kup_k_uptake
-    description: c-di-AMP directly inhibits high-affinity K+ uptake transporters KimA
-      and Kup.
+    - reference: DOI:10.1099/ijs.0.001461-0
+      snippet: 5-17.5 % (w/v)
+      notes: Both limits are expressed on a mass per volume scale.
+    predicate_id: rdfs:subClassOf
+  - subject: nacl_range
+    predicate: is a
+    object: growth_interval_parent
+    description: The range includes both limits. The best concentration can lie inside
+      it.
     evidence:
-    - reference: DOI:10.1128/MMBR.00181-23
-      notes: High-affinity transporters (KimA, KupA/KupB) are inhibited directly by
-        cyclic di-AMP, affecting K+ homeostasis underlying NaCl limits.
-    predicate_id: RO:0002212
-  - subject: c_di_amp
-    predicate: inhibits
-    object: kdp_expression
-    description: c-di-AMP binding to KdpD inhibits kdpFABC transcription.
-    evidence:
-    - reference: DOI:10.1128/MMBR.00181-23
-      notes: KdpD binding of cyclic di-AMP inhibits kdpFABC transcription (Foster
-        et al. 2024 review).
-    predicate_id: RO:0002212
-  - subject: c_di_amp
-    predicate: regulates
-    object: opua_solute_importers
-    description: c-di-AMP binds and regulates OpuA-like compatible-solute importers.
-    evidence:
-    - reference: DOI:10.1128/MMBR.00181-23
-      notes: c-di-AMP binds OpuA-like ABC compatible-solute importers, linking the
-        regulatory module to osmolyte accumulation.
-    predicate_id: RO:0002211
-  - subject: c_di_amp
-    predicate: decreases
-    object: high_salt_tolerance
-    description: Elevated c-di-AMP correlates with salt sensitivity and narrower NaCl
-      tolerance.
-    evidence:
-    - reference: DOI:10.1128/MMBR.00181-23
-      notes: High cyclic di-AMP levels correlate with salt sensitivity, narrowing
-        salt tolerance via suppressed K+ uptake (Foster et al. 2024 review).
-    predicate_id: RO:0002212
+    - reference: DOI:10.1099/ijs.0.001461-0
+      snippet: optimum growth at 10 %
+      notes: For strain A10 the best value falls between the endpoints.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.816101+00:00'
   curator: seed_from_metpo
@@ -278,4 +234,11 @@ curation_history:
     canonical example(s): Kushneria aurantia (NCBITaxon:504092; DOI:10.1099/ijs.0.001461-0).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:43Z'
+  curator: codex
+  action: VERIFY_NACL_GROWTH_RANGE_AND_ION_SPECIFICITY
+  changes: Verify the NaCl concentration interval reported for strain A10. Compare
+    the effects of respiratory conditions in Halomonas with the chloride measurements
+    in Halobacillus.
   llm_assisted: true

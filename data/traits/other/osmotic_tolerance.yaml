@@ -30,22 +30,32 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (osmotic-tolerance-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T16:23:18Z'
+  curator: codex
+  action: ADD_YEAST_OSMOTIC_TOLERANCE_MECHANISM
+  changes: Separate sustained growth from acute recovery in yeast. Document the NCYC
+    87 inhibitory endpoint and identify 110spc4 as the bacterial comparator in the
+    independent sorbitol experiment. Verify twelve excerpt occurrences.
+  llm_assisted: true
 definition_source: DOI:10.1128/mBio.00390-21
 evidence:
 - reference: DOI:10.1128/mBio.00390-21
   snippet: tolerance against hyperosmotic conditions (400 mM sorbitol)
-  notes: Ledermann et al. assayed Bradyrhizobium diazoefficiens USDA 110 against 400
-    mM sorbitol as the hyperosmotic nonionic condition and contrasted it with NaCl,
-    MgCl2, and MgSO4 ionic stresses.
+  notes: Ledermann et al. (2021), Results and Figure 2. The wild-type comparator in
+    this spot assay was Bradyrhizobium diazoefficiens 110spc4. The authors compared
+    growth under sorbitol stress with growth under ionic stress. On sorbitol, the
+    strain with a combined deletion of otsC, otsB and otsA showed less growth than
+    the wild type. This assay does not identify the effect of any one of those genes
+    in isolation.
 discussions:
 - discussion_id: osmotic-tolerance-causal-graph-source-gap
   prompt: Add a second independent primary literature snippet covering compatible-solute
     uptake/synthesis (e.g. glycine betaine, trehalose, proline) and osmosensory regulation
     plus a canonical example before constructing causal_graphs.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
+  - causal_graphs#yeast_glycerol_and_glucose_stress
   rationale: The current record carries a single 49-character snippet ('tolerance
     against hyperosmotic conditions (400 mM sorbitol)' in DOI:10.1128/mBio.00390-21)
     without a second mechanistic quote or canonical example.
@@ -58,3 +68,177 @@ discussions:
     explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
       colony-shape, or ecological-scope definition, but does not provide multi-step
       molecular mechanism quotes for a connected causal graph.
+  resolved_date: '2026-12-16'
+  resolution_note: The yeast studies now connect osmotic regulation and glycerol synthesis
+    to growth under nonionic stress. The individual glucose result for NCYC 87 provides
+    a separate example. The bacterial assays remain evidence for the trait, with the
+    comparator corrected to 110spc4.
+canonical_examples:
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.3389/fmicb.2018.03238
+  note: Stratford et al. (2019), supplementary Table S1, pages 1 and 9. The NCYC 87
+    distillery strain was tested in YEPD at pH 4 and 25 °C. Glucose prevented detectable
+    growth at 3.2 M, where water activity was 0.897. This was the lowest inhibitory
+    concentration tested. Table S1 gives two weeks and the main MIC Methods give 28
+    days. The NCYC catalogue identifies the strain at https://www.ncyc.co.uk/catalogue/saccharomyces-cerevisiae-87.
+    Figure 6 tests GPD1 in a separate laboratory background.
+causal_graphs:
+- graph_id: yeast_glycerol_and_glucose_stress
+  title: Glycerol synthesis and growth under sustained glucose stress
+  description: In Saccharomyces cerevisiae, osmotic stress increases Gpd1 activity.
+    The enzyme contributes to glycerol synthesis and helps cells form colonies under
+    high glucose.
+  scope_status: MECHANISTIC
+  scope_notes: The graph links enzyme and regulatory experiments to a separate growth
+    comparison in BY4741. Intracellular glycerol was not measured in the high-glucose
+    plates. Acute viability, ionic toxicity and other targets of osmotic signaling
+    can differ. The bacterial sorbitol assay supplies independent evidence for the
+    trait and does not test this yeast pathway.
+  nodes:
+  - node_id: high_external_glucose
+    label: high extracellular glucose concentration
+    node_type: ENVIRONMENTAL_FACTOR
+    description: In yeast medium, concentrated glucose lowers water activity while
+      also supplying a metabolizable carbon source.
+  - node_id: osmotic_response
+    label: hyperosmotic response
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0006972
+    description: Yeast adjusts enzyme expression and activity when external solute
+      concentration rises.
+  - node_id: gpd1_enzyme
+    label: cytosolic NAD-dependent glycerol-3-phosphate dehydrogenase 1
+    node_type: GENE_OR_PROTEIN
+    description: The stress-responsive isoenzyme contributes to the supply of glycerol
+      3-phosphate.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A shared dehydrogenase domain would not distinguish the osmotic
+      role of Gpd1 from the distinct regulation of Gpd2. The molecular activity and
+      taxon-specific sequence are represented separately.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q00055
+      protein_label: Glycerol-3-phosphate dehydrogenase [NAD(+)] 1
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 229
+      sequence_version: 4
+      proteome_id: UP000002311
+      role: S288c reference for the GPD1 product. The same locus identifier, YDL022W,
+        appears in the BY4741 deletion study. The accession identifies the enzyme
+        and does not establish the exact sequence in BY4741 or NCYC 87.
+      evidence:
+      - reference: DOI:10.1128/mcb.14.6.4135-4144.1994
+        snippet: the NADH-dependent cytosolic glycerol-3-phosphate dehydrogenase
+        notes: Albertyn et al. (1994), abstract. The authors identify the cloned gene
+          as GPD1. UniProt cites this paper for the reaction and induction.
+  - node_id: gpd_activity
+    label: glycerol-3-phosphate dehydrogenase (NAD+) activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0141152
+    description: In the biosynthetic direction the enzyme uses NADH to reduce dihydroxyacetone
+      phosphate to glycerol 3-phosphate.
+  - node_id: glycerol_synthesis
+    label: glycerol biosynthetic process
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0006114
+    description: Further processing of glycerol 3-phosphate yields glycerol, which
+      can accumulate inside yeast cells as a compatible solute.
+  - node_id: growth_high_glucose
+    label: colony growth under sustained glucose stress
+    node_type: BIOLOGICAL_PROCESS
+    description: Individual yeast cells give rise to visible colonies during prolonged
+      exposure to high glucose on agar. The fraction doing so varies with concentration.
+  - node_id: osmotic_tolerance_trait
+    label: osmotic tolerance
+    node_type: TRAIT
+    grounding: METPO:1007073
+    description: The ability to grow under elevated osmotic pressure from a solute
+      other than NaCl.
+  edges:
+  - subject: high_external_glucose
+    predicate: causes
+    predicate_id: biolink:causes
+    object: osmotic_response
+    description: Increasing glucose lowers water availability and challenges the osmotic
+      balance of yeast cells.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2018.03238
+      snippet: 3 M glucose gave Aw 0.906
+      notes: Stratford et al. (2019), salt and sugar comparison. This water activity
+        measurement describes the medium. The investigators also observed cross-protection
+        after prior exposure.
+    - reference: DOI:10.1128/mcb.14.6.4135-4144.1994
+      snippet: an increase in osmolarity of the growth medium
+      notes: Albertyn et al. (1994), abstract. The stress response includes increased
+        production and intracellular retention of glycerol.
+  - subject: osmotic_response
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: gpd_activity
+    description: Osmotic stress increases dehydrogenase activity through rapid activation
+      of Gpd1 and increased expression.
+    evidence:
+    - reference: DOI:10.1128/MCB.00897-12
+      snippet: dephosphorylation and activation of Gpd1
+      notes: Lee et al. (2012), abstract. Dephosphorylation works together with transcriptional
+        induction. The authors link the combined effects to sustained growth.
+    - reference: DOI:10.1128/mcb.14.6.4135-4144.1994
+      snippet: regulated through the HOG pathway
+      notes: Albertyn et al. (1994), abstract. Loss of Hog1 impaired the increase
+        in activity and transcript abundance. The mutant retained some capacity to
+        raise glycerol levels.
+  - subject: gpd1_enzyme
+    predicate: enables
+    predicate_id: RO:0002327
+    object: gpd_activity
+    description: Gpd1 supplies this dehydrogenase activity during osmotic stress.
+    evidence:
+    - reference: DOI:10.1128/MCB.00897-12
+      snippet: two homologous glycerol-3-phosphate dehydrogenases, Gpd1 and Gpd2
+      notes: Lee et al. (2012), abstract. The authors distinguish the activation of
+        Gpd1 during osmotic shock from regulation of Gpd2 under nutrient limitation.
+  - subject: gpd_activity
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: glycerol_synthesis
+    description: The dehydrogenase reaction supplies a phosphorylated intermediate
+      in glycerol synthesis.
+    evidence:
+    - reference: DOI:10.1128/mcb.14.6.4135-4144.1994
+      snippet: gpd1 delta mutants produced very little glycerol
+      notes: Albertyn et al. (1994), abstract. The mutants were osmosensitive. A subsequent
+        phosphatase step releases free glycerol.
+  - subject: glycerol_synthesis
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: growth_high_glucose
+    description: Gpd1-dependent glycerol production helps a fraction of yeast cells
+      continue growing under sustained glucose stress.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2018.03238
+      snippet: heteroresistance to salt or glucose was largely eliminated by deletion
+        of GPD1
+      notes: Stratford et al. (2019), Figure 6A, right. At high glucose the fraction
+        forming colonies over 28 days fell sharply in the deletion strain. Figure
+        7B measures recovery after three hours in broth. Table S2 measured glycerol
+        in a salt series, leaving the concentration inside glucose-exposed cells unresolved.
+    - reference: DOI:10.1128/MCB.00897-12
+      snippet: enabling long-term growth at high osmolarity
+      notes: Lee et al. (2012), abstract. This is supporting evidence for osmotic
+        adaptation. The glucose-specific comparison comes from Figure 6A of Stratford
+        et al.
+  - subject: growth_high_glucose
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: osmotic_tolerance_trait
+    description: Forming colonies while water availability remains low demonstrates
+      nonionic osmotic tolerance in the growing subpopulation.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2018.03238
+      snippet: growth of rare yeast subpopulations
+      notes: Stratford et al. (2019), abstract and Figure 6A. The upper glucose range
+        reveals growth by a minority of cells. The assay distinguishes growth on the
+        stress medium from viability after transfer.

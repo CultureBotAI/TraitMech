@@ -16,317 +16,403 @@ synonyms:
 created_by: Jed Dongjin Kim-Ozaeta
 evidence:
 - reference: DOI:10.1038/s41598-021-81412-3
-  snippet: engineered lithoheterotrophic strain
-  notes: Experimental study supports Fe(II)-dependent lithoheterotrophic growth with
-    glucose as carbon source.
-- reference: DOI:10.1016/B978-0-12-378630-2.00219-X
-  snippet: oxidize inorganic atoms or molecules
-  notes: Review supports inorganic compound oxidation as lithotrophic energy metabolism.
+  snippet: chemolithoheterotrophy
+  notes: The discussion distinguishes the roles of iron and organic carbon. The iron-dependent
+    example concerns a modified strain, so it does not establish the trait in the
+    wild isolate.
+- reference: DOI:10.1038/s41564-023-01322-0
+  snippet: aerobic growth on organic carbon sources
+  notes: Sphingopyxis alaskensis used hydrogen during growth on organic carbon. Figure
+    5 compares gas consumption and hucL expression between growth phases.
+- reference: DOI:10.1038/s41467-025-56588-1
+  snippet: incorporation of 13Co to support growth
+  notes: Enrichment in heavy DNA supported use of labeled organic carbon by several
+    populations. The authors also discuss incomplete recovery of genomes and possible
+    use of carbon dioxide.
 canonical_examples:
 - taxon_id: NCBITaxon:317655
   taxon_label: Sphingopyxis alaskensis RB2256
-  note: Strain-level facultative lithoheterotrophic example that oxidizes H2 during
-    aerobic growth on organic carbon, paired to its group 2a hydrogenase large subunit.
+  note: The isolate consumed hydrogen during aerobic growth on organic carbon. Its
+    hydrogenase transcript was more abundant during growth than in stationary phase.
+    The energy contribution is inferred from gas uptake and the growth comparison.
   reference: DOI:10.1038/s41564-023-01322-0
 causal_graphs:
 - graph_id: lithoheterotrophic_inorganic_energy_organic_carbon
-  title: Lithoheterotrophic inorganic energy and organic carbon use
-  description: DOI-backed graph linking inorganic electron donors, Fe(II) oxidation,
-    respiratory energy conservation, organic carbon uptake, precursor metabolites,
-    and biomass.
+  title: How inorganic donors support growth on organic carbon
+  description: A marine bacterium oxidizes hydrogen as it grows on organic carbon.
+    In another isolate, sulfide supports nitrate respiration while acetate supplies
+    carbon to biomass. An iron-dependent comparison separates the use of glucose for
+    carbon from the need for an inorganic donor.
   scope_status: MECHANISTIC
-  scope_notes: This modular graph covers Fe(II), reduced-sulfur, H2, and an exploratory
-    direct-electron-transfer branch. The S. alaskensis example anchors only aerobic
-    H2-supported growth on organic carbon; Q1J422 is one hydrogenase large subunit,
-    not the complete complex or evidence for every donor branch.
+  scope_notes: Each branch represents a different biological comparison. The quinone
+    reaction was characterized in Mycobacterium smegmatis. It illustrates electron
+    transfer without assigning that acceptor to the marine hydrogen oxidizer. One
+    molecule of hydrogen reduces one quinone to the corresponding quinol. The iron
+    comparison involves a modified strain. The isotope and sulfur results distinguish
+    measurements on the PSE-93 isolate from community observations. Neither obligatory
+    use of an inorganic donor nor a complete energy balance is inferred.
   nodes:
   - node_id: lithoheterotrophic_trait
     label: lithoheterotrophic
     node_type: TRAIT
+    description: The organism uses energy from inorganic oxidation and obtains the
+      main supply of carbon for biosynthesis from organic substrates.
     grounding: METPO:1000648
-    description: Trophic type using inorganic donors for energy and organic compounds
-      for carbon.
-  - node_id: inorganic_electron_donor
-    label: inorganic electron donor
-    node_type: CHEMICAL
-    description: Reduced inorganic substrate oxidized for energy.
-    grounding: METPO:1007502
-  - node_id: ferrous_iron
-    label: ferrous iron
-    node_type: CHEMICAL
-    description: Fe(II), an inorganic electron donor in lithoheterotrophic iron oxidation.
-    grounding: CHEBI:29033
-  - node_id: organic_carbon
-    label: organic carbon
-    node_type: CHEMICAL
-    description: Organic compound used as the cellular carbon source.
-    grounding: CHEBI:50860
-  - node_id: glucose
-    label: glucose
-    node_type: CHEMICAL
-    grounding: CHEBI:17234
-    description: Experimental organic carbon source in engineered lithoheterotrophy.
-  - node_id: respiratory_chain
-    label: respiratory chain
-    node_type: PATHWAY
-    description: Electron-transport route conserving energy from inorganic donor oxidation.
-    grounding: GO:0022904
-  - node_id: molecular_oxygen
-    label: molecular oxygen
-    node_type: CHEMICAL
-    grounding: CHEBI:15379
-    description: Electron acceptor for aerobic Fe(II)-oxidizing growth.
-  - node_id: atp
-    label: ATP
-    node_type: CHEMICAL
-    grounding: CHEBI:30616
-    description: Energy carrier generated by respiratory energy conservation.
-  - node_id: precursor_metabolites
-    label: precursor metabolites
-    node_type: CHEMICAL
-    description: Organic-carbon intermediates used for biosynthesis.
-  - node_id: biomass
-    label: biomass
-    node_type: CHEMICAL
-    description: Cell material formed from organic carbon.
-    grounding: METPO:1007501
-  - node_id: microaerobic_conditions
-    label: microaerobic conditions
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Low-oxygen conditions that permit biological Fe(II) oxidation by
-      limiting abiotic Fe(II) oxidation.
-  - node_id: ferrous_iron_oxidation
-    label: Fe(II) oxidation
+  - node_id: inorganic_energy_conservation
+    label: energy derivation by oxidation of reduced inorganic compounds
     node_type: BIOLOGICAL_PROCESS
-    description: Oxidation of ferrous iron serving as the energy-yielding lithotrophic
-      process.
-  - node_id: sulfide
-    label: sulfide
-    node_type: CHEMICAL
-    description: Reduced inorganic sulfur electron donor oxidized for lithotrophic
-      energy.
-    grounding: CHEBI:15138
-  - node_id: molecular_hydrogen
-    label: molecular hydrogen
-    node_type: CHEMICAL
-    grounding: CHEBI:18276
-    description: Reduced inorganic gas oxidized as a supplementary energy source during
-      lithoheterotrophic growth.
-  - node_id: sqr
-    label: sulfide:quinone oxidoreductase (SQR)
-    node_type: GENE_OR_PROTEIN
-    description: Key enzyme catalyzing oxidation/detoxification of sulfide in lithotrophic
-      sulfur oxidizers.
-    grounding: GO:0070224
-  - node_id: thiosulfate
-    label: thiosulfate
-    node_type: CHEMICAL
-    description: Inorganic sulfur electron donor oxidized via the Sox system.
-    grounding: CHEBI:16094
-  - node_id: sox_system
-    label: periplasmic Sox system
-    node_type: GENE_OR_PROTEIN
-    description: Periplasmic sox gene cluster encoding thiosulfate oxidation.
+    description: Oxidation of an inorganic donor supplies energy for cell metabolism.
+      Organic substrates can contribute energy as well.
+    grounding: GO:0015975
+  - node_id: assimilating_organic_carbon
+    label: incorporation of organic carbon into cell material
+    node_type: BIOLOGICAL_PROCESS
+    description: Carbon in organic molecules enters cell constituents.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This node denotes a variable multisubunit Sox pathway whose component
-      composition differs among taxa; no checked whole-system term exactly represents
-      the label.
+    grounding_notes: This process specifies both the origin and the fate of carbon.
+      A term for catabolism alone would not establish incorporation.
+  - node_id: lithoheterotrophic_growth
+    label: growth using inorganic donors and organic carbon
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell draws on both processes during growth. Neither process by
+      itself establishes this combination.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node describes growth under a combination of donor and carbon
+      conditions. The METPO class represents the capacity of the organism.
+  - node_id: biomass
+    label: microbial biomass
+    node_type: CHEMICAL
+    description: Cell material in which carbon incorporation can be measured.
+    grounding: METPO:1007501
+  - node_id: molecular_hydrogen
+    label: dihydrogen
+    node_type: CHEMICAL
+    description: The gas consumed by an aerobic marine heterotroph during growth.
+    grounding: CHEBI:18276
   - node_id: group_2a_nife_hydrogenase
     label: group 2a [NiFe]-hydrogenase
     node_type: GENE_OR_PROTEIN
-    description: Plasmid-borne multisubunit uptake hydrogenase used for aerobic H2
-      oxidation by S. alaskensis RB2256.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Available InterPro terms cover broad NiFe hydrogenase large-subunit
-      families rather than this complete group 2a multisubunit enzyme; the exact catalytic
-      component is retained as the taxon-paired protein example.
+    description: A bacterial hydrogen uptake complex. The example identifies one large
+      subunit in Sphingopyxis alaskensis.
     protein_examples:
     - uniprot_id: UniProtKB:Q1J422
-      protein_label: Group 2a [NiFe]-hydrogenase large subunit HucL
+      protein_label: Nickel-dependent hydrogenase, large subunit
       gene_symbol: Sala_3198
       taxon_id: NCBITaxon:317655
-      taxon_label: Sphingopyxis alaskensis RB2256
+      taxon_label: Sphingopyxis alaskensis (strain DSM 13593 / LMG 18877 / RB2256)
       entry_status: UNREVIEWED
       proteome_id: UP000006578
-      retrieved_on: '2026-08-24'
-      entry_version: 98
+      retrieved_on: '2026-12-17'
+      entry_version: 99
       sequence_version: 1
-      role: Catalytic large-subunit component of the plasmid-borne group 2a [NiFe]-hydrogenase;
-        this accession is not presented as the complete hydrogenase complex.
+      role: The plasmid locus encodes the large subunit of a group 2a uptake hydrogenase.
+        The unreviewed sequence identifies this component. The physiological measurements
+        concern whole cells.
       evidence:
       - reference: DOI:10.1038/s41564-023-01322-0
-        snippet: group 2a [NiFe]-hydrogenase large subunit gene (hucL; locus Sala_3198)
-        notes: The primary study measured Sala_3198 expression during aerobic growth
-          and H2 oxidation. UniProtKB Q1J422 maps that exact locus to the S. alaskensis
-          RB2256 reference proteome.
+        snippet: locus Sala_3198
+        notes: Figure 5 identifies the locus as hucL. Transcript abundance and gas
+          consumption both differed between growth phases. These observations do not
+          establish the activity of the isolated subunit.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0044569 covers nickel-iron hydrogenases in several groups.
+      The group 2a assignment comes from the physiological study and its identification
+      of hucL.
+  - node_id: hydrogen_donor_activity
+    label: oxidoreductase activity, acting on hydrogen as donor
+    node_type: MOLECULAR_FUNCTION
+    description: Hydrogen supplies electrons. The immediate acceptor can differ between
+      respiratory systems.
+    grounding: GO:0016695
+  - node_id: acetate
+    label: acetate
+    node_type: CHEMICAL
+    description: The organic substrate traced into biomass of the marine isolate PSE-93.
+    grounding: CHEBI:30089
+  - node_id: acetate_assimilation
+    label: assimilation of acetate carbon
+    node_type: BIOLOGICAL_PROCESS
+    description: Incorporation of carbon from acetate into cellular constituents.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0006083 includes oxidation as well as assimilation. Here the
+      measured fate is incorporation.
+  - node_id: dissolved_sulfide
+    label: hydrosulfide
+    node_type: CHEMICAL
+    description: The HS− ion shown in Figure 4 of the PSE-93 study represents a dissolved
+      sulfide donor. The measured pool can include other protonation states.
+    grounding: CHEBI:29919
+  - node_id: sulfide_oxidation
+    label: sulfide oxidation
+    node_type: BIOLOGICAL_PROCESS
+    description: Oxidation of a reduced sulfur donor can supply electrons for respiration.
+    grounding: GO:0019418
+  - node_id: nitrate
+    label: nitrate
+    node_type: CHEMICAL
+    description: The respiratory electron acceptor in the marine comparisons.
+    grounding: CHEBI:17632
+  - node_id: denitrification
+    label: denitrification pathway
+    node_type: PATHWAY
+    description: Respiratory reduction of nitrate through nitrogen oxides to dinitrogen.
+    grounding: GO:0019333
+  - node_id: dinitrogen
+    label: dinitrogen
+    node_type: CHEMICAL
+    description: The reported end product of complete denitrification in PSE-93.
+    grounding: CHEBI:17997
+  - node_id: ferrous_iron
+    label: iron(2+)
+    node_type: CHEMICAL
+    description: Ferrous iron is the inorganic donor in the iron-dependent growth
+      comparison.
+    grounding: CHEBI:29033
+  - node_id: ferrous_iron_oxidation
+    label: oxidation of ferrous iron
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell obtains electrons by oxidizing ferrous iron.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation concerns net oxidation by cells. Terms for ion
+      transport, binding or an individual ferroxidase do not describe the measured
+      process.
+  - node_id: glucose
+    label: glucose
+    node_type: CHEMICAL
+    description: Organic carbon available to the modified iron oxidizer.
+    grounding: CHEBI:17234
+  - node_id: quinone_linked_hydrogen_oxidation
+    label: oxidoreductase activity, acting on hydrogen as donor, with a quinone or
+      similar compound as acceptor
+    node_type: MOLECULAR_FUNCTION
+    description: One specific hydrogen oxidation reaction, characterized in Mycobacterium
+      smegmatis.
+    grounding: GO:0046994
+  - node_id: menaquinone
+    label: menaquinone
+    node_type: CHEMICAL
+    description: The oxidized respiratory carrier in the Huc study.
+    grounding: CHEBI:16374
+  - node_id: menaquinol
+    label: menaquinol
+    node_type: CHEMICAL
+    description: The reduced product of adding two hydrogen equivalents to the carrier.
+    grounding: CHEBI:18151
   edges:
-  - subject: lithoheterotrophic_trait
-    predicate: has electron donor
-    object: inorganic_electron_donor
-    description: Inorganic compounds serve as the energy-generating electron donors
-      for lithoheterotrophy.
+  - subject: group_2a_nife_hydrogenase
+    predicate: enables
+    object: hydrogen_donor_activity
+    description: The group 2a system is implicated in oxidation of molecular hydrogen
+      by the marine isolate.
     evidence:
-    - reference: DOI:10.1016/B978-0-12-378630-2.00219-X
-      snippet: oxidize inorganic atoms or molecules
-      notes: Supports inorganic chemical oxidation as lithotrophic energy metabolism.
-    predicate_id: METPO:2007701
-  - subject: ferrous_iron
-    predicate: example of
-    object: inorganic_electron_donor
-    description: Fe(II) is an example inorganic electron donor for lithotrophic growth.
+    - reference: DOI:10.1038/s41564-023-01322-0
+      snippet: plasmid-borne group 2a [NiFe]-hydrogenase
+      notes: The authors identified this system in RB2256. They measured its large
+        subunit transcript alongside hydrogen uptake. Other isolates with different
+        hydrogenases consumed little hydrogen.
+    predicate_id: RO:0002327
+  - subject: hydrogen_donor_activity
+    predicate: has input
+    object: molecular_hydrogen
+    description: Growing RB2256 cells consume dihydrogen in air.
     evidence:
-    - reference: DOI:10.1038/s41598-021-81412-3
-      snippet: Fe(II) as the energy source
-      notes: Supports Fe(II) oxidation as the energy source in engineered lithoheterotrophy.
-    predicate_id: rdfs:subClassOf
-  - subject: inorganic_electron_donor
-    predicate: feeds electrons into
-    object: respiratory_chain
-    description: Oxidation of inorganic donors feeds respiratory electron transport.
+    - reference: DOI:10.1038/s41564-023-01322-0
+      snippet: aerobically consumed H2
+      notes: The gas fell below its atmospheric mixing ratio. Medium controls and
+        stationary cultures lacked the rapid depletion seen during growth.
+    predicate_id: RO:0002233
+  - subject: hydrogen_donor_activity
+    predicate: contributes to
+    object: inorganic_energy_conservation
+    description: Hydrogen oxidation can provide additional energy during aerobic growth.
     evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: membrane-bound electron transport chain
-      notes: Supports respiratory chains as energy-conserving redox systems.
-    predicate_id: METPO:2007402
-  - subject: respiratory_chain
-    predicate: transfers electrons to
-    object: molecular_oxygen
-    description: Aerobic Fe(II)-oxidizing lithotrophy can reduce oxygen.
+    - reference: DOI:10.1038/s41564-023-01322-0
+      snippet: H2 probably supports growth
+      notes: The authors interpret the relationship between expression and consumption
+        as a contribution to growth. The study did not measure ATP production in RB2256.
+    predicate_id: RO:0002326
+  - subject: acetate_assimilation
+    predicate: has input
+    object: acetate
+    description: PSE-93 incorporated label from acetate.
     evidence:
-    - reference: DOI:10.1038/s41598-021-81412-3
-      snippet: oxidation of Fe(II) coupled to the reduction of oxygen
-      notes: Supports oxygen reduction coupled to Fe(II) oxidation.
-    predicate_id: METPO:2007403
-  - subject: respiratory_chain
-    predicate: has output
-    object: atp
-    description: Respiratory electron transport supports ATP synthesis.
+    - reference: DOI:10.1128/AEM.01344-19
+      snippet: 13C-labeled acetate incorporation
+      notes: The isolate experiment distinguished carbon incorporation from disappearance
+        of sulfide or nitrate.
+    predicate_id: RO:0002233
+  - subject: acetate_assimilation
+    predicate: part of
+    object: assimilating_organic_carbon
+    description: Assimilation of acetate supplies organic carbon for biosynthesis.
     evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: drives ATP synthesis
-      notes: Supports ATP synthesis from respiratory energy conservation.
-    predicate_id: RO:0002234
-  - subject: lithoheterotrophic_trait
-    predicate: has carbon source
-    object: organic_carbon
-    description: Lithoheterotrophy uses organic compounds as carbon sources.
-    evidence:
-    - reference: DOI:10.1038/s41598-021-81412-3
-      snippet: glucose as the sole carbon source
-      notes: Supports organic carbon use under Fe(II)-oxidizing lithoheterotrophic
-        conditions.
-    predicate_id: METPO:2007806
-  - subject: glucose
-    predicate: example of
-    object: organic_carbon
-    description: Glucose is an experimentally supported organic carbon source.
-    evidence:
-    - reference: DOI:10.1038/s41598-021-81412-3
-      snippet: glucose as the sole carbon source
-      notes: Supports glucose as the organic carbon source in the engineered strain.
-    predicate_id: rdfs:subClassOf
-  - subject: organic_carbon
-    predicate: converted to
-    object: precursor_metabolites
-    description: Organic carbon supplies biosynthetic precursors.
-    evidence:
-    - reference: DOI:10.1038/s41598-021-81412-3
-      snippet: biomass precursors provided by glucose
-      notes: Supports glucose-derived carbon as a source of biomass precursors.
-  - subject: precursor_metabolites
-    predicate: incorporated into
-    object: biomass
-    description: Organic-carbon precursors are incorporated into cellular material.
-    evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: incorporation of a compound into biomass
-      notes: Supports assimilation of compounds into biomass.
+    - reference: DOI:10.1128/AEM.01344-19
+      snippet: acetate was assimilated
+      notes: The authors measured the isotope in cells. The measurements of inorganic
+        carbon uptake in a natural population are a separate comparison.
     predicate_id: biolink:part_of
-  - subject: microaerobic_conditions
-    predicate: supports
-    object: ferrous_iron_oxidation
-    description: Microaerobic conditions support Fe(II)-oxidizing growth by limiting
-      abiotic Fe(II) oxidation.
+  - subject: assimilating_organic_carbon
+    predicate: contributes to
+    object: biomass
+    description: Organic carbon enters biomass.
+    evidence:
+    - reference: DOI:10.1128/AEM.01344-19
+      snippet: into PSE-93 biomass
+      notes: The measured carbon came from labeled acetate. The isolate could also
+        assimilate some acetate without sulfide.
+    predicate_id: RO:0002326
+  - subject: sulfide_oxidation
+    predicate: has input
+    object: dissolved_sulfide
+    description: Dissolved sulfide serves as an electron donor.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-56588-1
+      snippet: sulfide oxidation and nitrate reduction
+      notes: The authors describe this combination in heterotrophic denitrifiers.
+        The measurements in the enrichment represent the combined activity of the
+        community.
+    predicate_id: RO:0002233
+  - subject: sulfide_oxidation
+    predicate: contributes to
+    object: denitrification
+    description: Sulfide oxidation can supply electrons for denitrification.
+    evidence:
+    - reference: DOI:10.1128/AEM.01344-19
+      snippet: couple sulfide oxidation to complete denitrification
+      notes: Nitrate reduction also occurred without sulfide. Acetate can donate electrons
+        as well as supply cell carbon.
+    predicate_id: RO:0002326
+  - subject: denitrification
+    predicate: has input
+    object: nitrate
+    description: Nitrate is reduced during respiration.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-56588-1
+      snippet: removal of nitrate
+      notes: In the enrichment, organic matter supported nitrate turnover. Sulfide
+        provided an additional donor during part of the experiment.
+    predicate_id: RO:0002233
+  - subject: denitrification
+    predicate: has output
+    object: dinitrogen
+    description: PSE-93 completed nitrate reduction to dinitrogen.
+    evidence:
+    - reference: DOI:10.1128/AEM.01344-19
+      snippet: to dinitrogen
+      notes: Nitrite was transient in this isolate. Other organisms can stop at different
+        products.
+    predicate_id: RO:0002234
+  - subject: sulfide_oxidation
+    predicate: contributes to
+    object: inorganic_energy_conservation
+    description: Oxidation of sulfide can supplement energy from organic substrates.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-56588-1
+      snippet: couple heterotrophic respiration to sulfide oxidation
+      notes: The authors infer a respiratory role from sulfur and nitrogen turnover.
+        This evidence cannot quantify the fraction of cellular energy from sulfide.
+    predicate_id: RO:0002326
+  - subject: inorganic_energy_conservation
+    predicate: contributes to
+    object: lithoheterotrophic_growth
+    description: Inorganic oxidation can supply energy for growth on organic carbon.
     evidence:
     - reference: DOI:10.1038/s41598-021-81412-3
-      notes: requiring microaerobic conditions because atmospheric O2 abiotically
-        oxidizes Fe(II)
-  - subject: ferrous_iron
-    predicate: oxidized in
-    object: ferrous_iron_oxidation
-    description: Ferrous iron is the substrate oxidized in the energy-yielding Fe(II)
-      oxidation process.
+      snippet: Fe(II) oxidation provides energy
+      notes: The authors describe the energetic role of ferrous iron. Different organisms
+        can use other reduced donors.
+    predicate_id: RO:0002326
+  - subject: assimilating_organic_carbon
+    predicate: contributes to
+    object: lithoheterotrophic_growth
+    description: The carbon used for growth comes mainly from organic compounds.
     evidence:
     - reference: DOI:10.1038/s41598-021-81412-3
-      notes: the oxidation of Fe(II) coupled to the reduction of oxygen
+      snippet: primarily as a carbon source
+      notes: The definition distinguishes carbon for biosynthesis from the source
+        of energy. It does not exclude a contribution of organic substrates to respiration.
+    predicate_id: RO:0002326
+  - subject: lithoheterotrophic_growth
+    predicate: confers
+    object: lithoheterotrophic_trait
+    description: The combination of inorganic energy and organic carbon establishes
+      the trait.
+    evidence:
+    - reference: DOI:10.1128/AEM.01344-19
+      snippet: obligate heterotroph capable of chemolithoheterotrophic
+      notes: The authors also observed growth on organic substrates without sulfide.
+        The capacity for lithoheterotrophy need not be obligatory.
+    predicate_id: METPO:2007700
   - subject: ferrous_iron_oxidation
-    predicate: feeds electrons into
-    object: respiratory_chain
-    description: Fe(II) oxidation provides electrons for respiratory energy conservation.
+    predicate: has input
+    object: ferrous_iron
+    description: The iron oxidizer consumed ferrous iron even when glucose was available.
     evidence:
     - reference: DOI:10.1038/s41598-021-81412-3
-      notes: Fe(II) oxidation provides energy while organic carbon serves primarily
-        as the carbon source
-    predicate_id: METPO:2007402
-  - subject: sulfide
+      snippet: less total Fe(II)
+      notes: The glucose comparison showed less iron consumption for a similar final
+        cell density.
+    predicate_id: RO:0002233
+  - subject: ferrous_iron_oxidation
+    predicate: contributes to
+    object: inorganic_energy_conservation
+    description: Ferrous iron remained an energy source in the glucose comparison.
+    evidence:
+    - reference: DOI:10.1038/s41598-021-81412-3
+      snippet: obligate requirement of Fe(II)
+      notes: The authors found that glucose did not replace the need for iron in the
+        modified strain.
+    predicate_id: RO:0002326
+  - subject: assimilating_organic_carbon
+    predicate: has input
+    object: glucose
+    description: The modified strain used glucose as its carbon supply.
+    evidence:
+    - reference: DOI:10.1038/s41598-021-81412-3
+      snippet: glucose as the sole carbon source
+      notes: Figure 3 compares glucose and carbon dioxide as alternative carbon sources.
+        The control strain did not grow on glucose alone as its source of carbon.
+    predicate_id: RO:0002233
+  - subject: quinone_linked_hydrogen_oxidation
     predicate: example of
-    object: inorganic_electron_donor
-    description: Sulfide is an inorganic electron donor for lithotrophic sulfur oxidation.
+    object: hydrogen_donor_activity
+    description: A quinone-linked reaction is one way of oxidizing hydrogen.
     evidence:
-    - reference: DOI:10.1038/s41467-025-56588-1
-      notes: sulfide oxidation as lithotrophic energy metabolism in nitrate-reducing
-        chemolithotrophs/heterotrophs
+    - reference: DOI:10.1038/s41586-023-05781-7
+      snippet: hydrogenase Huc
+      notes: The biochemical example concerns Mycobacterium smegmatis. The authors
+        resolved the respiratory complex and studied its chemistry.
     predicate_id: rdfs:subClassOf
-  - subject: molecular_hydrogen
-    predicate: example of
-    object: inorganic_electron_donor
-    description: H2 is a reduced inorganic donor that can supplement energy during
-      organic-carbon-supported growth.
+  - subject: quinone_linked_hydrogen_oxidation
+    predicate: has input
+    object: molecular_hydrogen
+    description: Hydrogen is oxidized by the purified Huc complex.
     evidence:
-    - reference: DOI:10.1038/s41564-023-01322-0
-      snippet: uses an abundant reduced gas as an energy source
-      notes: The culture study shows that S. alaskensis consumes H2 while growing
-        on organic carbon, supporting H2 as the inorganic energy donor in this branch.
-    predicate_id: rdfs:subClassOf
-  - subject: molecular_hydrogen
-    predicate: oxidized by
-    object: group_2a_nife_hydrogenase
-    description: The group 2a uptake hydrogenase mediates aerobic H2 oxidation in
-      S. alaskensis.
+    - reference: DOI:10.1038/s41586-023-05781-7
+      snippet: oxidation of atmospheric H2
+      notes: The biochemical work establishes hydrogen as donor. Oxidation by a different
+        organism does not identify its electron acceptor.
+    predicate_id: RO:0002233
+  - subject: quinone_linked_hydrogen_oxidation
+    predicate: has input
+    object: menaquinone
+    description: Menaquinone accepts the reducing equivalents.
     evidence:
-    - reference: DOI:10.1038/s41564-023-01322-0
-      snippet: encodes a plasmid-borne group 2a [NiFe]-hydrogenase, aerobically consumed
-        H2
-      notes: The primary growth, gas-consumption, and hucL-expression experiments
-        pair the enzyme class with H2 oxidation in strain RB2256; Q1J422 is only its
-        large-subunit component.
-  - subject: sqr
-    predicate: oxidizes
-    object: sulfide
-    description: SQR catalyzes oxidation/detoxification of sulfide as a sulfide-oxidation
-      module.
+    - reference: DOI:10.1038/s41586-023-05781-7
+      snippet: respiratory electron carrier menaquinone
+      notes: The quinone assignment comes from the Huc study. It is not assigned to
+        RB2256.
+    predicate_id: RO:0002233
+  - subject: quinone_linked_hydrogen_oxidation
+    predicate: has output
+    object: menaquinol
+    description: Hydrogenation yields the reduced carrier, menaquinol.
     evidence:
-    - reference: DOI:10.1038/s41467-025-56588-1
-      notes: a key enzyme that can catalyze sulfide detoxification in nitrate-reducing
-        chemolithoautotrophs
-    predicate_id: METPO:2007803
-  - subject: thiosulfate
-    predicate: example of
-    object: inorganic_electron_donor
-    description: Thiosulfate is an inorganic sulfur electron donor for lithotrophic
-      oxidation.
-    evidence:
-    - reference: DOI:10.1038/s41467-025-56588-1
-      notes: periplasmic sox gene clusters encoding for thiosulfate oxidation
-    predicate_id: rdfs:subClassOf
-  - subject: sox_system
-    predicate: oxidizes
-    object: thiosulfate
-    description: The periplasmic Sox system encodes oxidation of thiosulfate.
-    evidence:
-    - reference: DOI:10.1038/s41467-025-56588-1
-      notes: periplasmic sox gene clusters encoding for thiosulfate oxidation
-    predicate_id: METPO:2007803
+    - reference: DOI:10.1038/s41586-023-05781-7
+      snippet: hydrogenation of the respiratory electron carrier
+      notes: The product name follows the chemistry of reduction. For a fixed side
+        chain the two ChEBI formulae differ by two hydrogen atoms.
+    predicate_id: RO:0002234
 curation_history:
 - timestamp: '2026-05-05T01:35:46.875356+00:00'
   curator: seed_from_metpo
@@ -478,4 +564,12 @@ curation_history:
   action: CONNECT_CAUSAL_GRAPH_COMPONENTS
   changes: 'Resolved issue #183 graph fragmentation (2 components to 1): removed the
     disconnected, out-of-scope DIET island. No paid research service was called.'
+  llm_assisted: true
+- timestamp: '2026-12-18T01:43:23Z'
+  curator: codex
+  action: TRACE_INORGANIC_ENERGY_AND_ORGANIC_CARBON_IN_MICROBIAL_GROWTH
+  changes: Retain the mapped definition. Compare hydrogen uptake during aerobic growth
+    with an independent quinone reduction study. Use uptake of labeled acetate to
+    identify biomass carbon. Restrict the iron comparison to the modified strain.
+    Update the unreviewed RB2256 large subunit to entry version 99.
   llm_assisted: true

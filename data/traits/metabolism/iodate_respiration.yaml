@@ -35,15 +35,24 @@ evidence:
   snippet: IdrA and IdrB were homologues of catalytic and electron transfer subunits
     of respiratory arsenite oxidase (Aio); however, IdrA defined a novel clade within
     the dimethylsulfoxide (DMSO) reductase family.
-  notes: Yamazaki et al. identify and characterize the periplasmic respiratory iodate
-    reductase catalytic subunit IdrA (encoded within the idrABP1P2 operon; UniProtKB:A0A391NTR7)
-    required for anaerobic iodate respiration in Pseudomonas sp. strain SCT.
+  notes: Yamazaki et al. identify Idr proteins in an iodate-active gel preparation
+    and report expression under iodate-respiring conditions in SCT. This study does
+    not establish SCT idrA necessity by deletion/complementation or an isolated-subunit
+    reaction. The independent IR-12 genetic experiment supports the causal edge below.
 canonical_examples:
 - taxon_id: NCBITaxon:412955
   taxon_label: Pseudomonas sp. SCT
   note: Amachi et al. isolated Pseudomonas sp. strain SCT from marine sediment slurry
     and showed anaerobic growth with iodate as the sole electron acceptor.
   reference: DOI:10.1128/AEM.00241-07
+- taxon_id: NCBITaxon:2795389
+  taxon_label: Denitromonas iodatirespirans
+  note: The cited study assayed Denitromonas sp. IR-12. Current native UniProt and
+    the directly study-linked JAEKFT genome use this species name/taxon. The reference
+    proteome identifies IR12 and BioSample SAMN17036199; the individual contig has
+    no strain qualifier. Acetate/iodate consumption, iodide formation and growth support
+    the respiratory phenotype.
+  reference: DOI:10.1038/s41396-021-01034-5
 discussions:
 - discussion_id: iodate-respiration-xref-gap
   prompt: Resolve an exact external ontology class for organism-level iodate respiration
@@ -78,9 +87,15 @@ discussions:
       quotes and strain-matched UniProtKB protein accessions needed for a connected
       causal graph.
   resolved_date: '2026-11-04'
-  resolution_note: Added connected NONMECHANISTIC causal_graphs entry (iodate_respiration_reduction_sketch)
+  resolution_note: 'Added connected NONMECHANISTIC causal_graphs entry (iodate_respiration_reduction_sketch)
     anchored on existing verbatim record evidence snippets, and tracked the remaining
     strain-matched UniProtKB protein-example requirement in iodate-respiration-protein-example-gap.
+    Follow-up on 2026-12-11: the graph now distinguishes whole-cell input/output from
+    isolated-enzyme chemistry and uses the IR-12 deletion/complementation result for
+    IdrA causality. SCT protein association and expression remain a different evidence
+    tier. Native sequence/proteome links were checked; broad AioA/IdrA family membership
+    is not an exact IdrA grounding. Complete electron delivery and intermediate chemistry
+    remain unresolved.'
 - discussion_id: iodate-respiration-protein-example-gap
   prompt: Add strain-matched UniProtKB protein_examples for periplasmic iodate reductase
     (IdrABP1P2) in Pseudomonas sp. SCT or Denitromonas sp. IR-12 so iodate_respiration_reduction_sketch
@@ -106,10 +121,31 @@ discussions:
       pathway/function graph but does not provide strain-matched UniProtKB protein
       accessions for protein_examples.
   resolved_date: '2026-11-04'
-  resolution_note: Promoted iodate_respiration_reduction_sketch to MECHANISTIC by
+  resolution_note: 'Promoted iodate_respiration_reduction_sketch to MECHANISTIC by
     adding InterPro:IPR014066-grounded GENE_OR_PROTEIN node iodate_reductase_idra
     (operon idrABP1P2) with reviewed Pseudomonas sp. (strain SCT) (NCBITaxon:412955)
     protein_examples UniProtKB:A0A391NTR7 (IdrA) backed by DOI:10.1111/1462-2920.14988.
+    Follow-up on 2026-12-11: the graph now distinguishes whole-cell input/output from
+    isolated-enzyme chemistry and uses the IR-12 deletion/complementation result for
+    IdrA causality. SCT protein association and expression remain a different evidence
+    tier. Native sequence/proteome links were checked; broad AioA/IdrA family membership
+    is not an exact IdrA grounding. Complete electron delivery and intermediate chemistry
+    remain unresolved.'
+- discussion_id: iodate-native-electron-chain-and-intermediate-gap
+  prompt: Resolve native electron delivery, purified-enzyme products and the individual
+    roles of IdrB, IdrP1 and IdrP2.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-11'
+  attaches_to:
+  - causal_graphs#iodate_respiration_reduction_sketch
+  rationale: IR-12 idrA deletion and complementation support its contribution to respiratory
+    growth; SCT gel activity and protein detection do not establish every component
+    as necessary or a purified stoichiometric complex. Hypoiodous acid, peroxide-handling
+    assignments, Cld-like oxygen production, the upstream cytochrome route, cotransport
+    and direct ATP/proton stoichiometry remain proposed or unresolved. Chemical iodate
+    reduction or gene presence alone does not establish respiration in other taxa.
 curation_history:
 - timestamp: '2026-09-15T03:53:45Z'
   curator: codex
@@ -140,46 +176,89 @@ curation_history:
     SCT) (NCBITaxon:412955) protein_examples UniProtKB:A0A391NTR7 (IdrA) backed by
     DOI:10.1111/1462-2920.14988; resolved iodate-respiration-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-11T14:58:16Z'
+  curator: codex
+  action: CURATE_PRIMARY_IODATE_MECHANISM
+  changes: Expanded the four-node/three-edge iodate sketch to six nodes/seven edges,
+    separating measured acetate/iodate consumption, overall iodide formation and respiratory
+    growth from proposed isolated-enzyme chemistry. The IdrA causal edge now uses
+    the native IR-12 in-frame deletion/complementation experiment; corrected the inherited
+    SCT necessity overclaim to activity-band association and expression. Added exact
+    active iodate/iodide chemical identities, retained the general anaerobic-respiration
+    and acetate identities with explicit context, and retracted broad AioA/IdrA IPR014066
+    as an exact protein grounding. Refreshed SCT IdrA and added the complete-CDS-linked
+    IR-12 reference P0DV66 and verified reference proteome UP000694660. Added the
+    IR-12 canonical example, qualified absent contig strain metadata and incomplete
+    construct verification, and retained supplementary-access limits. Appended historical
+    clarification and an OPEN gap for native electron delivery, individual component
+    functions, intermediate chemistry and direct energetic stoichiometry. Preserved
+    definition, hierarchy, other inherited occurrence evidence and PROPOSED status.
+  llm_assisted: true
 causal_graphs:
 - graph_id: iodate_respiration_reduction_sketch
-  title: Anaerobic respiratory reduction of iodate coupled to electron donor oxidation
-  description: Evidence-backed metabolic mechanism sketch linking acetate-coupled
-    anaerobic respiration with iodate as sole terminal electron acceptor to the iodate
-    respiration phenotype.
+  title: 'IdrA-dependent respiratory iodate reduction: genetic role and whole-cell
+    chemistry'
+  description: Native IR-12 genetics and chemical measurements connect a required
+    catalytic component to respiratory growth, with exact donor, acceptor and overall
+    product identities.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by DOI:10.1128/AEM.00241-07, DOI:10.3389/fmicb.2021.804181,
-    and DOI:10.1111/1462-2920.14988; exemplified on iodate_reductase_idra with Pseudomonas
-    sp. (strain SCT) (NCBITaxon:412955) respiratory iodate reductase catalytic subunit
-    IdrA (UniProtKB:A0A391NTR7).
+  scope_notes: The causal genetic edge is supported in IR-12; SCT evidence concerns
+    respiratory growth, activity-band protein association and expression. The graph
+    does not combine these into an experimentally complete electron-transfer chain.
+    Molybdate dependence is established physiologically, while cotransport, upstream
+    donors, individual IdrB/P1/P2 roles, hypoiodous-acid chemistry, Cld-mediated oxygen
+    release and direct energetic stoichiometry remain unresolved or modeled. Current
+    strain-linked reference sequences are distinct from full experimental stock/construct
+    identity. The native Supplementary Methods and Tables S1/S2 were unavailable through
+    the attempted routes; construction details and primers were not independently
+    checked.
   nodes:
   - node_id: iodate_respiration_trait
     label: iodate respiration
     node_type: TRAIT
     grounding: traitmech:000203
-    description: Anaerobic respiration phenotype in which an organism uses iodate
-      as the terminal electron acceptor for energy conservation.
+    description: Organismal anaerobic respiration using iodate, with the represented
+      branch exemplified by IR-12 and supported by SCT physiological context.
   - node_id: iodate_respiration_anaerobic_respiration
     label: anaerobic respiration
     node_type: BIOLOGICAL_PROCESS
     grounding: GO:0009061
-    description: Anaerobic respiratory electron transport coupling electron donor
-      oxidation to dissimilatory iodate reduction.
+    description: The anaerobic respiratory process in the iodate/acetate assay context.
+      The GO identity is general; it does not identify a dedicated iodate-specific
+      reaction or certify every electron-transfer step.
   - node_id: iodate_respiration_acetate
     label: acetate
     node_type: CHEMICAL
     grounding: CHEBI:30089
-    description: Acetate electron donor oxidized in coupling to respiratory iodate
-      reduction.
+    description: Measured organic electron donor and carbon source in the IR-12 culture
+      experiment. This node does not identify the first protein electron donor to
+      IdrA.
+  - node_id: iodate_respiration_iodate
+    label: iodate
+    node_type: CHEMICAL
+    grounding: CHEBI:29226
+    description: Iodate anion supplied as the terminal electron acceptor in the represented
+      whole-cell respiratory assay.
+  - node_id: iodate_respiration_iodide
+    label: iodide
+    node_type: CHEMICAL
+    grounding: CHEBI:16382
+    description: Iodide measured as the overall whole-cell reduction product. It is
+      not asserted to be the immediate product of isolated IdrA.
   - node_id: iodate_reductase_idra
     label: iodate reductase catalytic subunit IdrA
     node_type: GENE_OR_PROTEIN
-    grounding: InterPro:IPR014066
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Native IPR014066 includes both arsenite-oxidase AioA and iodate-reductase
+      IdrA. That family is broader than this specifically named iodate protein; individual
+      UniProt accessions remain examples, not taxon-agnostic grounding.
     gene_symbols:
     - idrA
     operon: idrABP1P2
-    description: Molybdopterin-containing catalytic subunit IdrA of periplasmic respiratory
-      iodate reductase (IdrABP1P2; DMSO reductase family; InterPro:IPR014066) that
-      catalyzes dissimilatory reduction of iodate during anaerobic iodate respiration.
+    description: Molybdopterin-enzyme catalytic component whose gene is required for
+      iodate-supported growth in the IR-12 experiment. SCT activity-band association
+      supports its biochemical context. A component is distinct from a fully purified
+      enzyme complex or demonstrated elementary reaction.
     protein_examples:
     - uniprot_id: UniProtKB:A0A391NTR7
       protein_label: Iodate reductase subunit IdrA
@@ -187,54 +266,123 @@ causal_graphs:
       taxon_id: NCBITaxon:412955
       taxon_label: Pseudomonas sp. (strain SCT)
       entry_status: REVIEWED
-      retrieved_on: '2026-11-04'
+      retrieved_on: '2026-12-11'
       entry_version: 30
       sequence_version: 1
-      role: Catalytic molybdopterin subunit IdrA of the periplasmic respiratory iodate
-        reductase complex (IdrABP1P2) induced under iodate-respiring conditions in
-        Pseudomonas sp. strain SCT.
+      role: 892-residue SCT IdrA reference matching the complete BDJA01000015.1/PSCT_04485/GCA58265.1
+        CDS. The native genome calls this locus aioA; iodate-specific interpretation
+        comes from the primary study. LC-MS/MS association and induction do not demonstrate
+        SCT deletion necessity.
       evidence:
       - reference: DOI:10.1111/1462-2920.14988
-        snippet: IdrA and IdrB were homologues of catalytic and electron transfer
-          subunits of respiratory arsenite oxidase (Aio); however, IdrA defined a
-          novel clade within the dimethylsulfoxide (DMSO) reductase family.
-        notes: Yamazaki et al. characterized Pseudomonas sp. strain SCT iodate reductase
-          subunit IdrA (UniProtKB:A0A391NTR7).
+        snippet: involved in Idr
+        notes: The native active-band study identifies this published locus; complete
+          genome/UniProt sequence and MD5 identity were checked. The printed Figure
+          3 sequence and all experimentally observed peptides were not exhaustively
+          compared.
+    - uniprot_id: UniProtKB:P0DV66
+      protein_label: Iodate reductase subunit IdrA
+      gene_symbol: idrA
+      taxon_id: NCBITaxon:2795389
+      taxon_label: Denitromonas iodatirespirans
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 17
+      sequence_version: 1
+      role: 900-residue IdrA reference matching the complete JAEKFT010000003.1/I8J34_03775/MBT0960284.1
+        CDS. The deposit directly cites the IR-12 paper and its BioProject; UP000694660
+        independently identifies IR12. This links the reference sequence to the study,
+        without certifying the entire engineered stock or construct.
+      evidence:
+      - reference: DOI:10.1038/s41396-021-01034-5
+        snippet: in-frame deletion
+        notes: The primary IR-12 deletion/complementation experiment supports the
+          causal role. Current reviewed native entry and complete CDS sequence match
+          were verified; the contig lacks a strain qualifier.
+      proteome_id: UP000694660
   edges:
   - subject: iodate_respiration_anaerobic_respiration
     predicate: has input
     predicate_id: RO:0002233
     object: iodate_respiration_acetate
-    description: Dissimilatory iodate-reducing bacteria couple acetate oxidation to
-      iodate reduction during anaerobic growth.
+    description: Acetate consumption accompanies iodate reduction and growth in the
+      IR-12 culture.
     evidence:
-    - reference: DOI:10.3389/fmicb.2021.804181
-      snippet: A. toluclasticum sp. TC-10 couples acetate oxidation to iodate reduction
-        with a concomitant increase in the OD600.
-      notes: Reyes-Umana et al. show that Aromatoleum toluclasticum sp. TC-10 couples
-        acetate oxidation to respiratory iodate reduction during anaerobic growth.
+    - reference: DOI:10.1038/s41396-021-01034-5
+      snippet: acetate oxidation and growth
+      notes: Figure 1C/D and ion chromatography support coupled whole-cell consumption.
+        The acetate-free control retains micromolar reduction attributed to inoculum
+        carryover. The corrected carbon balance uses assumed optical-density/dry-weight
+        and biomass-carbon factors.
   - subject: iodate_respiration_anaerobic_respiration
     predicate: confers
     predicate_id: METPO:2007700
     object: iodate_respiration_trait
-    description: Anaerobic respiratory growth with iodate as the sole terminal electron
-      acceptor confers the iodate respiration phenotype.
+    description: Iodate-dependent anaerobic growth establishes the respiratory phenotype
+      in the assayed strain.
     evidence:
-    - reference: DOI:10.1128/AEM.00241-07
-      snippet: SCT was capable of anaerobic growth with 3 mM iodate as the sole electron
-        acceptor
-      notes: Amachi et al. demonstrate that Pseudomonas sp. strain SCT performs anaerobic
-        respiratory growth using 3 mM iodate as the sole terminal electron acceptor.
+    - reference: DOI:10.1038/s41396-021-01034-5
+      snippet: cell density increase
+      notes: The wild-type growth and chemical measurements support the organismal
+        phenotype; they do not directly measure ATP yield or proton-translocation
+        stoichiometry.
   - subject: iodate_reductase_idra
     predicate: is causal agent in
     predicate_id: RO:0002608
     object: iodate_respiration_anaerobic_respiration
-    description: Periplasmic respiratory iodate reductase catalytic subunit IdrA is
-      a causal agent in anaerobic iodate respiration by Pseudomonas sp. strain SCT.
+    description: IdrA contributes causally to iodate-supported anaerobic growth in
+      IR-12.
     evidence:
-    - reference: DOI:10.1111/1462-2920.14988
-      snippet: IdrA and IdrB were homologues of catalytic and electron transfer subunits
-        of respiratory arsenite oxidase (Aio); however, IdrA defined a novel clade
-        within the dimethylsulfoxide (DMSO) reductase family.
-      notes: Yamazaki et al. show that IdrA is the catalytic subunit of the periplasmic
-        respiratory iodate reductase in Pseudomonas sp. strain SCT.
+    - reference: DOI:10.1038/s41396-021-01034-5
+      snippet: in-frame deletion
+      notes: 'Figure 2B: deletion abolishes iodate-supported growth and pVR065 complementation
+        restores growth; the empty-vector control remains negative. The complemented
+        curve stays below wild type. The caption reports n = 8 and SD bars. This is
+        conditional native genetic necessity, not proof of isolated-subunit sufficiency
+        or universal necessity in all iodate reducers.'
+  - subject: iodate_respiration_trait
+    predicate: has electron acceptor
+    predicate_id: METPO:2007702
+    object: iodate_respiration_iodate
+    description: Iodate supplies the terminal electron-acceptor role in the represented
+      respiratory phenotype.
+    evidence:
+    - reference: DOI:10.1038/s41396-021-01034-5
+      snippet: acceptor, respectively
+      notes: The basal acetate/iodate culture and absence-of-iodate control support
+        this role. Acceptor identity is separate from the generic electron-acceptor
+        role class.
+  - subject: iodate_respiration_trait
+    predicate: has electron donor
+    predicate_id: METPO:2007701
+    object: iodate_respiration_acetate
+    description: Acetate supplies the electron-donor role in the represented culture.
+    evidence:
+    - reference: DOI:10.1038/s41396-021-01034-5
+      snippet: with acetate
+      notes: Acetate is consumed during iodate-dependent growth; it also supplies
+        biomass carbon. The graph does not infer a direct acetate-to-IdrA protein
+        contact.
+  - subject: iodate_respiration_anaerobic_respiration
+    predicate: has input
+    predicate_id: RO:0002233
+    object: iodate_respiration_iodate
+    description: Iodate is consumed by the whole-cell respiratory process.
+    evidence:
+    - reference: DOI:10.1038/s41396-021-01034-5
+      snippet: IO3− was quantitatively reduced
+      notes: Ion-chromatographic substrate and product measurements accompany growth.
+        Molybdate depletion abolishes activity and growth, with rescue after sodium
+        molybdate addition; this dependency does not identify a transport or cofactor-assembly
+        mechanism.
+  - subject: iodate_respiration_anaerobic_respiration
+    predicate: has output
+    predicate_id: RO:0002234
+    object: iodate_respiration_iodide
+    description: Iodide is the measured overall product of the whole-cell iodate reduction.
+    evidence:
+    - reference: DOI:10.1038/s41396-021-01034-5
+      snippet: reduced to I−
+      notes: The overall culture product is distinguished from the proposed hypoiodous-acid
+        intermediate, abiotic disproportionation, peroxide generation and Cld-like
+        oxygen-production models. No purified IdrA product assay is represented.

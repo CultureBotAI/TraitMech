@@ -59,6 +59,17 @@ canonical_examples:
     1959 isolate from timber in a cave at Han-sur-Lesse, Belgium. This is primary
     isolate provenance, not an inferred wild-type or GMO status. The observation does
     not imply production at every life stage or condition.
+- taxon_id: NCBITaxon:227321
+  taxon_label: Aspergillus nidulans strain FGSC A4
+  reference: DOI:10.1128/mcb.7.9.3113-3118.1987
+  note: Boylan et al. (1987) Methods identify FGSC 4 as the Glasgow wild type obtained
+    from the Fungal Genetics Stock Center. Figure 1 shows conidiophore stages and
+    conidia in FGSC 4 colonies; Figure 3A follows induced wild-type cultures to immature
+    and mature conidia. Current native protein metadata use FGSC A4 and list ATCC
+    38163/CBS 112.46/NRRL 194/M139 for this genome-reference taxon. This stock provenance
+    is distinguished from the paper's developmental mutants and from the PW1-derived
+    inducible constructs in Adams et al. (1990). No independent resequencing of the
+    historic experimental stock or field-isolation history is asserted.
 discussions:
 - discussion_id: fungal-conidiation-scope-and-hierarchy
   prompt: Review a reproductive phenotype parent and qualified mappings.
@@ -77,21 +88,35 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-07'
 - discussion_id: fungal-conidiation-development-and-mechanism
-  prompt: Separate developmental routes and organism-specific mechanisms.
+  prompt: Resolve other conidiation routes and the molecular basis of genetic regulation.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The class covers outgrowth and conversion of existing hyphal cells, rather
-    than only one Aspergillus-like conidiophore architecture. Do not require an aerial
-    stalk, a synnema, one cell or nucleus per conidium, a particular pigment, immediate
-    detachment, dormancy or a universal nutritional trigger. Early proconidial chains
-    alone need not establish committed development. Distinguish production from conidial
-    germination, sexual spore formation and spores formed by cleavage within a sporangium.
-    Do not infer the trait from a gene inventory or ordinary yeast budding without
-    source identification of conidial production. A causal graph is deferred pending
-    direct perturbation details, natural-strain provenance and taxon-paired protein
-    accessions; no universal BrlA, WetA or autophagy dependence is asserted.
+  rationale: The added representative A. nidulans graph separates development, transcript-dependence
+    evidence and late conidial maturation. Direct promoter occupancy, protein-abundance
+    changes and precise zinc-binding chemistry were not established by the selected
+    genetic experiments. Current P10069 is a 432-residue regulator; Q12474 is a 41-residue
+    upstream ORF and is excluded. The 1990 paper names a second mutated cysteine at
+    353, whereas the current native annotation maps that experiment to 357 and residue
+    353 is tryptophan; specific mutant-sequence encoding requires adjudication. the
+    2018 UrdA study shows that brlA overexpression does not restore normal conidiation
+    in a delta-urdA veA+ background, limiting claims of universal sufficiency. Other
+    fungi can produce conidia through different outgrowth or hyphal-conversion routes.
+    An aerial stalk, synnema, one nucleus, pigmentation, detachment, dormancy, a nutritional
+    trigger and universal BrlA/WetA dependence are not required by the trait. Germination,
+    sexual spores, sporangial cleavage and ordinary yeast budding remain distinct.
+    The original hierarchy and prior Cephalotrichum example are preserved.
   posed_by: codex
   posed_date: '2026-10-07'
+  attaches_to:
+  - causal_graphs#fungal_conidiation_central_regulators
+  evidence:
+  - reference: DOI:10.3390/genes9120570
+    supports: PARTIAL
+    snippet: did not rescue wild-type conidiation
+    explanation: Section 3.3 and Figure 4 compare brlA-overexpression constructs with
+      and without urdA. The authors report only sparse conidia in the deletion background,
+      rather than restored wild-type conidiation. This limits a universal sufficiency
+      inference and is not encoded as a new UrdA molecular edge.
 curation_history:
 - timestamp: '2026-10-07T03:28:58Z'
   curator: codex
@@ -101,3 +126,275 @@ curation_history:
     boundaries. Ignored-and-hidden searches and structured METPO review found no exact
     live record. Reserved METPO:1061000 in v533; existing records unchanged.
   llm_assisted: true
+- timestamp: '2026-12-10T20:37:48Z'
+  curator: codex
+  action: ADD_FUNGAL_CONIDIATION_DEVELOPMENTAL_MECHANISM
+  changes: Added a representative six-node/seven-edge A. nidulans graph separating
+    BrlA/AbaA developmental contributions, transcript-dependence regulation and WetA-associated
+    late conidial maturation. Inspected nine original scanned primary-paper pages
+    and a newer UrdA counterexample; did not encode direct DNA binding, zinc chemistry,
+    universal BrlA sufficiency or residue-specific mutant sequences. Verified three
+    native reference proteins and the WetA-related family; retained two label-only
+    whole-protein identities. Added the source-backed FGSC4 wild-type canonical stock
+    and updated the mechanism discussion. Preserved the original definition, hierarchy,
+    record evidence, Cephalotrichum example, first discussion and PROPOSED status
+  llm_assisted: true
+causal_graphs:
+- graph_id: fungal_conidiation_central_regulators
+  title: Genetic control of representative conidiophore development and conidial maturation
+  description: A representative A. nidulans mechanism separates BrlA/AbaA developmental
+    contributions, genetically supported expression dependencies and WetA-dependent
+    late maturation.
+  scope_status: MECHANISTIC
+  scope_notes: Six nodes and seven edges. All three regulator examples are current
+    FGSC A4 genome references; primary experiments include wild-type FGSC 4 and distinct
+    mutant/complementation backgrounds. RNA dependencies support qualified entity-level
+    regulation, without direct promoter binding or protein abundance claims. The late
+    WetA branch is distinguished from initial conidium production. The graph is not
+    a universal fungal pathway and does not encode hypothesized zinc coordination,
+    universal BrlA sufficiency, a specific environmental trigger, germination or secondary-metabolite
+    production.
+  nodes:
+  - node_id: brla_protein
+    label: BrlA developmental regulator
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - brlA
+    description: Developmental regulator whose perturbation changes conidiophore differentiation
+      and downstream transcript accumulation. The represented genetic assays do not
+      directly measure DNA binding or zinc coordination.
+    protein_examples:
+    - uniprot_id: UniProtKB:P10069
+      protein_label: BrlA developmental regulator (AN0973)
+      gene_symbol: brlA
+      taxon_id: NCBITaxon:227321
+      taxon_label: Aspergillus nidulans strain FGSC A4
+      entry_status: REVIEWED
+      proteome_id: UP000000560
+      retrieved_on: '2026-12-10'
+      entry_version: 146
+      sequence_version: 1
+      role: The full 432-residue reference regulator, linked to M20631/AAA33300.1
+        and the primary brlA literature. Q12474 is a 41-residue upstream ORF and is
+        not this protein. The 1990 experiments use inducible constructs in PW1-derived
+        strains, not a resequenced FGSC A4 stock. The paper names one mutation Cys353,
+        while the current reference has Trp353 and annotates the corresponding second-site
+        experiment at Cys357; no residue-specific mutant mapping is encoded.
+      evidence:
+      - reference: DOI:10.1128/mcb.7.9.3113-3118.1987
+        snippet: brlA gene
+        notes: Boylan et al. (1987) identifies the brlA locus through the reported
+          mutant, complementing DNA and genetic evidence; Figures 1–5 and all six
+          original pages were inspected. Native UniProt metadata provide the accession,
+          locus, reference strain, sequence length and versions. This is a gene-to-reference-protein
+          mapping, not direct sequencing of the experimental mutant or measurement
+          of protein concentration.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Native InterPro C2H2 domain/superfamily matches IPR013087/IPR036236
+      identify a shared domain, not an exact whole-protein BrlA identity. The whole-protein
+      identity remains label-only with a source-backed organism instance; no exhaustive
+      ontology-absence claim is made.
+  - node_id: abaa_protein
+    label: AbaA developmental regulator
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - abaA
+    description: Developmental regulator supporting the switch from proliferating
+      conidiophore cells to conidial budding in the represented lineage. Transcript
+      dependencies do not by themselves establish direct promoter binding.
+    protein_examples:
+    - uniprot_id: UniProtKB:P20945
+      protein_label: AbaA developmental regulator (AN0422)
+      gene_symbol: abaA
+      taxon_id: NCBITaxon:227321
+      taxon_label: Aspergillus nidulans strain FGSC A4
+      entry_status: REVIEWED
+      proteome_id: UP000000560
+      retrieved_on: '2026-12-10'
+      entry_version: 147
+      sequence_version: 3
+      role: The FGSC A4 genome reference, linked to EAA66521.1/CBF89518.1 and XP_658026.1.
+        The original sequence submission is associated with FGSC 26; the modern reference
+        and the 1987 mutant/complementation stocks are distinguished. Primary gene
+        complementation, targeted disruption and allelism support the developmental
+        role; the exact experimental protein sequence was not re-established.
+      evidence:
+      - reference: DOI:10.1128/mcb.7.9.3113-3118.1987
+        snippet: abaA gene
+        notes: Boylan et al. (1987) identifies the abaA locus through the reported
+          mutant, complementing DNA and genetic evidence; Figures 1–5 and all six
+          original pages were inspected. Native UniProt metadata provide the accession,
+          locus, reference strain, sequence length and versions. This is a gene-to-reference-protein
+          mapping, not direct sequencing of the experimental mutant or measurement
+          of protein concentration.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Native IPR000818/IPR038096 identify the shared TEA/ATTS domain
+      and superfamily, not an exact whole-protein AbaA identity. The TEC1 family annotation
+      does not make the named AbaA node equivalent to every family member. The whole-protein
+      identity remains label-only with a source-backed organism instance; no exhaustive
+      ontology-absence claim is made.
+  - node_id: weta_protein
+    label: WetA-related protein family
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - wetA
+    description: WetA and related whole proteins. The developmental contribution in
+      this graph concerns the experimentally studied WetA example; family membership
+      alone is not evidence of conidiation.
+    protein_examples:
+    - uniprot_id: UniProtKB:P22022
+      protein_label: WetA conidial maturation regulator (AN1937)
+      gene_symbol: wetA
+      taxon_id: NCBITaxon:227321
+      taxon_label: Aspergillus nidulans strain FGSC A4
+      entry_status: REVIEWED
+      proteome_id: UP000000560
+      retrieved_on: '2026-12-10'
+      entry_version: 113
+      sequence_version: 2
+      role: The FGSC A4 genome reference, linked to EAA65102.1/CBF85858.1 and XP_659541.1.
+        The wetA6 and targeted-disruption experiments concern late conidial differentiation
+        and autolysis, rather than an absolute inability to initiate conidium formation.
+        The reference is not the temperature-sensitive mutant sequence.
+      evidence:
+      - reference: DOI:10.1128/mcb.7.9.3113-3118.1987
+        snippet: wetA gene
+        notes: Boylan et al. (1987) identifies the wetA locus through the reported
+          mutant, complementing DNA and genetic evidence; Figures 1–5 and all six
+          original pages were inspected. Native UniProt metadata provide the accession,
+          locus, reference strain, sequence length and versions. This is a gene-to-reference-protein
+          mapping, not direct sequencing of the experimental mutant or measurement
+          of protein concentration.
+    grounding: InterPro:IPR040112
+  - node_id: conidiophore_development
+    label: conidiophore development and conidial production
+    node_type: BIOLOGICAL_PROCESS
+    description: The represented A. nidulans developmental program, including differentiation
+      of conidiophore cells, budding of conidia and later conidial differentiation.
+      The generic fungal trait also covers other developmental routes.
+  - node_id: conidial_maturation
+    label: late conidial differentiation and maturation
+    node_type: BIOLOGICAL_PROCESS
+    description: Late differentiation of already initiated conidia. In the represented
+      wetA perturbations, conidia form but fail to complete normal maturation and
+      undergo autolysis; this branch is not a claim that WetA is universally required
+      to produce an initial conidium.
+  - node_id: fungal_conidiation_trait
+    label: fungal conidiation
+    node_type: TRAIT
+    grounding: traitmech:000657
+    description: The organismal phenotype of producing fungal conidia; a representative
+      Aspergillus mechanism does not define every conidiating fungus.
+  edges:
+  - subject: brla_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: conidiophore_development
+    description: BrlA contributes to progression of the represented conidiophore developmental
+      program.
+    evidence:
+    - reference: DOI:10.1128/mcb.7.9.3113-3118.1987
+      snippet: brlA1 mutation
+      notes: 'Pages 3113–3117 and Figures 1–3 distinguish early stalk initiation from
+        later development: the brlA1 mutant continues stalk growth instead of normal
+        vesicle, metula, phialide and conidium differentiation. Complementing DNA
+        and comparison with an independently isolated temperature-sensitive allele
+        support locus identity. This is a genetic contribution, not a direct biochemical
+        reaction or universal sufficiency.'
+    - reference: DOI:10.1128/mcb.10.4.1815-1817.1990
+      snippet: produced viable conidia
+      notes: Page 1816 and Figure 2 compare inducible wild-type brlA with control
+        and mutant constructs after 12 h glucose growth and transfer to threonine
+        medium at 37 C. The induced wild-type construct yields reduced conidiophores
+        and reported viable conidia; mutants do not. This engineered induction in
+        a PW1-derived veA1 background is not a natural nutritional requirement or
+        sufficiency in all genetic backgrounds. The 2018 UrdA study provides a counterexample
+        to generalizing restoration by brlA overexpression.
+  - subject: abaa_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: conidiophore_development
+    description: AbaA contributes to the transition from conidiophore cells to conidial
+      budding.
+    evidence:
+    - reference: DOI:10.1128/mcb.7.9.3113-3118.1987
+      snippet: abacus phenotype
+      notes: The abaA1 mutant retains early conidiophore development but produces
+        proliferating abnormal phialides instead of the normal switch to conidial
+        budding. Page 3116 describes complementation, insertional disruption and diploid
+        allelism against temperature-sensitive abaA14. Figure 2 shows the morphological
+        comparison. Gene disruption and complementation do not establish a particular
+        promoter-binding reaction.
+  - subject: weta_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: conidial_maturation
+    description: WetA contributes to late conidial differentiation in the represented
+      lineage.
+    evidence:
+    - reference: DOI:10.1128/mcb.7.9.3113-3118.1987
+      snippet: wet-white phenotype
+      notes: Pages 3113 and 3116–3118 describe late differentiation/autolysis in wetA6,
+        complementing DNA, targeted disruption and diploid allelism. Early conidiophore
+        formation is largely retained; the spores are formed before the reported autolysis.
+        This supports a maturation contribution and does not make WetA universally
+        necessary for the initial production of conidia.
+  - subject: brla_protein
+    predicate: regulates
+    predicate_id: biolink:regulates
+    object: abaa_protein
+    description: BrlA genetically regulates the AbaA branch of the developmental program.
+    evidence:
+    - reference: DOI:10.1128/mcb.10.4.1815-1817.1990
+      snippet: abaA and CAN41
+      notes: Figure 3 measures RNA, not AbaA protein or direct DNA binding. Wild-type
+        inducible brlA in TTA292 supports abaA transcript accumulation and reduced
+        conidiophore formation, whereas the zinc-finger-region mutant constructs do
+        not; brlA transcript remains detectable. The control lacks the inducible fusion.
+        Single-copy integration was checked, but protein stability, abundance and
+        DNA-binding activity were not measured. Entity-level regulation denotes the
+        genetic expression dependence, with transcript accumulation as its readout.
+        The paper/native second-site coordinate discrepancy is retained in the protein
+        example and no specific mutant sequence is asserted.
+  - subject: abaa_protein
+    predicate: regulates
+    predicate_id: biolink:regulates
+    object: weta_protein
+    description: AbaA genetically regulates the WetA branch of the developmental program.
+    evidence:
+    - reference: DOI:10.1128/mcb.7.9.3113-3118.1987
+      snippet: blocked accumulation
+      notes: Figure 5C and pages3117–3118 show that abaA1 prevents the measured wetA
+        RNA accumulation at 25 h after induction. This is expression dependence in
+        a developmentally perturbed culture; protein abundance, direct promoter occupancy
+        and a physical AbaA–WetA interaction were not measured. Developmental arrest
+        can mediate part of the effect. Reciprocal transcript changes are not simplified
+        into an exclusively feed-forward or complete regulatory network.
+  - subject: conidial_maturation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: conidiophore_development
+    description: Late conidial maturation is a stage of the represented developmental
+      program.
+    evidence:
+    - reference: DOI:10.1128/mcb.7.9.3113-3118.1987
+      snippet: final stages
+      notes: Page 3113 describes autolysis during final differentiation, and Figure
+        3A places immature conidia before mature dark-green conidia in the sampled
+        culture. This is a temporal/partonomic interpretation of the observed program,
+        not proof that every fungal conidium must be pigmented, detached, dormant
+        or morphologically identical.
+  - subject: conidiophore_development
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: fungal_conidiation_trait
+    description: The observed production of conidia realizes the fungal conidiation
+      phenotype.
+    evidence:
+    - reference: DOI:10.1128/mcb.7.9.3113-3118.1987
+      snippet: mature conidiophore
+      notes: Figure 1 documents stages in FGSC 4 colonies and Figure 3A follows induced
+        cultures through conidial production. This is an explicit process-to-phenotype
+        interpretation. The six-node graph concerns an Aspergillus example and does
+        not impose this architecture, these regulators or one environmental trigger
+        on all conidiating fungi.

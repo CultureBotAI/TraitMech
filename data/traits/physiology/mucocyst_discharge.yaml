@@ -10,17 +10,20 @@ parent_traits:
 - traitmech:000637
 evidence:
 - reference: DOI:10.1371/journal.pgen.1010194
-  snippet: lysosome-related organelles called mucocysts accumulate at the cell periphery
-    where they secrete their contents in response to extracellular events
-  notes: PMID:35587496, PMC9159632. Scientific Abstract, relevant Results/Methods
-    and Discussion read directly in Europe PMC fullTextXML and publisher HTML. Figure
-    1 and its caption were visually inspected; Figure 4 caption, not image, was read.
-    The snippet is from the scientific Abstract, not the Author summary. Dibucaine
-    stimulates release in Tetrahymena thermophila. Sedimented flocculent volume is
-    a secretion proxy, not a count of discharged organelles; cells can be trapped
-    in that layer. The MN175 missense and MDL1 deletion phenotypes differ. S1 Table
-    DOCX text was inspected, not rendered; laboratory strain names and genotypes do
-    not establish natural provenance.
+  snippet: secrete their contents in response to extracellular events
+  notes: Kuppannan et al. (2022), PMID 35587496, PMC9159632. Scientific abstract and
+    selected body sections checked against original JATS. Figures 1–5 visually inspected
+    in the publisher PDF. The stimulated flocculent layer is a bulk proxy. MN175 retains
+    measurable release despite the negative categorical designation in S1 Table. The
+    UC300 table entry also conflicts with the main-text description of its phenotype.
+    S1 Table and S1 Dataset were inspected as native document and spreadsheet XML.
+    The Figure 4D cargo-marker overlap means were 0.6821 for 11 wild-type observations
+    and 0.7286 for 12 deletion observations. The same 11 control values recur in Figure
+    5D and are counted once. In Figure 3G the caption counts 32 speckles from six
+    cells. The first sheet of S1 Dataset contains 51 measured offsets. Grouping those
+    values into bins reproduces the histogram. The sheet gives no cell identifiers.
+    The images and offsets support tip localization but leave the number of independent
+    observations unresolved.
 - reference: DOI:10.1016/0309-1651(77)90012-1
   snippet: Synchronous secretion of all available mature mucocysts was induced
   notes: PMID:610868. Scientific Abstract directly retrieved with EXT_ID:610868 AND
@@ -30,7 +33,8 @@ evidence:
     thermophilia (B III). Synchrony and complete release concern late-log cultures
     treated with dibucaine, not universal requirements for this trait. Fusion-rosette
     reappearance and new mucocyst precursors are temporally associated, not proof
-    of a universal protein mechanism.
+    of a universal protein mechanism. The existing excerpt and identifiers were rechecked
+    in the native PubMed abstract.
 - reference: DOI:10.1128/ec.00058-15
   snippet: those cores do not undergo normal directional expansion during exocytosis,
     and they thus fail to efficiently extrude from the cells.
@@ -40,7 +44,8 @@ evidence:
     thermophila: crystalline cores assemble but extrusion is inefficient. It is boundary
     evidence distinguishing assembly from successful release, not a positive mutant
     exemplar or proof that no cargo is released. CTH4 dependence is not imposed on
-    all mucocysts.'
+    all mucocysts. The excerpt was rechecked in the native PubMed abstract. The PMC
+    retrieval supplied no verified body for this review.'
 discussions:
 - discussion_id: mucocyst-discharge-scope-and-homology
   prompt: Keep cargo release distinct from organelle presence and homologous types.
@@ -59,20 +64,22 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-08'
 - discussion_id: mucocyst-discharge-provenance-and-mechanism
-  prompt: Resolve natural culture provenance and taxon-specific release mechanisms.
+  prompt: Resolve strain provenance, docking versus fusion activity, and independent
+    maturation routes.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: These experiments support a secretion phenotype in source-named Tetrahymena
-    systems, not every protist bearing an extrusome. Natural culture provenance and
-    strain-level taxonomy remain unchecked, so no canonical examples are assigned.
-    A wildtype designation alone does not establish natural provenance; a mutant designation
-    alone does not establish engineering. The MDL1 and CTH4 experiments motivate a
-    future protein-resolved graph, but require taxon-paired accessions and separation
-    of maturation, docking, fusion and cargo extrusion. Mechanism is deferred, not
-    claimed absent; sequence features alone do not establish discharge. Do not infer
-    a universal ecological role from induced secretion.
+  rationale: The representative Mdl1p graph addresses one induced route. Direct fusion
+    measurements, cargo-normalized release, genotype reconciliation for the mapped
+    lines, and the precise contribution of the associated proteins remain open. The
+    SB210 locus example does not authenticate experimental stocks. The wild-type release
+    example supports the species phenotype. The specific isolate remains unresolved.
+    The CTH4 abstract supports a distinction between maturation and extrusion. A separate
+    protein-resolved Cth4 pathway needs full primary evidence. No ecological or lineage-wide
+    requirement is inferred.
   posed_by: codex
   posed_date: '2026-10-08'
+  attaches_to:
+  - causal_graphs#mdl1_docking_and_release
 curation_history:
 - timestamp: '2026-10-08T17:15:26Z'
   curator: codex
@@ -84,3 +91,324 @@ curation_history:
     mutant evidence and provenance; deferred protein mechanism. Existing records unchanged.
     Timestamp is observed UTC.
   llm_assisted: true
+- timestamp: '2026-12-16T07:57:39Z'
+  curator: codex
+  action: ADD_MDL1_MUCOCYST_DISCHARGE_MECHANISM
+  changes: Record the two phenotypes of MDL1 disruption and mark the order of docking
+    and release as inferred. Distinguish cargo abundance, crystalline cores, marker
+    overlap, peripheral location and bulk secretion. Preserve the alternative genetic
+    explanation in MN175. Keep the SB210 sequence separate from the assay backgrounds
+    and verify eight excerpts in three publications.
+  llm_assisted: true
+- timestamp: '2026-12-27T05:11:50Z'
+  curator: codex
+  action: DISTINGUISH_MUCOCYST_CORE_EXPANSION_FROM_ASSEMBLY
+  changes: Add a physical mechanism and a study-specific example for efficient extrusion
+    from mucocysts with expanding cores. Clarify what the docking images establish.
+    Record the discrepancy between Figure 3G and the accompanying workbook and preserve
+    the open questions about fusion and cargo processing.
+  llm_assisted: true
+- timestamp: '2026-12-28T12:08:19Z'
+  curator: codex
+  action: DISTINGUISH_MUCOCYST_DOCKING_AND_MEMBRANE_FUSION
+  changes: Add the mucocyst and membrane fusion to the Mdl1p graph. Distinguish the
+    localization images from Figure S3B, where the strain label differs between the
+    caption and the workbook. Keep the direct role of Mdl1p in fusion open and preserve
+    the separate core expansion graph.
+  llm_assisted: true
+causal_graphs:
+- graph_id: mdl1_docking_and_release
+  title: Mdl1p participates in mucocyst docking and stimulated discharge
+  description: Mdl1p concentrates at one tip of the mucocyst. The organelle docks
+    at the cell surface. During discharge its membrane fuses with the plasma membrane
+    and the cell releases stored material.
+  scope_status: MECHANISTIC
+  scope_notes: 'In Tetrahymena thermophila, genetic evidence links Mdl1p to docking
+    and to efficient secretion. These effects could share a cause. The ordering of
+    docking and release is inferred. The images show where the protein accumulates.
+    They leave open whether it directly joins the membranes. A separate study in cells
+    described as Tetrahymena pyriformis provides structural evidence for fusion during
+    release. The graph assigns no Mdl1p function to those cells.
+
+
+    The volume of the secreted layer reflects bulk release and can include trapped
+    cells. Loss of MDL1 also reduces the pool of mature cargo. Peripheral signal in
+    Figure 1 estimates docking. Marker overlap in Figure 4D concerns cargo organization.
+    Neither measures membrane fusion. The Cth4p comparison in the second graph concerns
+    core expansion and extrusion.'
+  nodes:
+  - node_id: mdl1_protein
+    label: Mdl1 mucocyst protein
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - MDL1
+    description: Mucocyst-tip protein implicated genetically in docking and efficient
+      stimulated secretion. Its association with other proteins does not identify
+      it as a fusogen.
+    protein_examples:
+    - uniprot_id: UniProtKB:I7MM25
+      protein_label: Mdl1p (TTHERM_00658810)
+      gene_symbol: MDL1
+      taxon_id: NCBITaxon:312017
+      taxon_label: Tetrahymena thermophila (strain SB210)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 30
+      sequence_version: 2
+      proteome_id: UP000009168
+      role: SB210 reference (assembly GCA_000189635.1) for the 346-residue product
+        of TTHERM_00658810. The article designates the product Mdl1p. This predicted
+        sequence represents the locus and does not identify the exact protein sequence
+        in the CU428-derived disruption background, MN175, or a tagged construct.
+      evidence:
+      - reference: DOI:10.1371/journal.pgen.1010194
+        snippet: TTHERM_00658810 encodes
+        notes: Kuppannan et al., Results and Figure 2, identify the locus and product
+          length. Native I7MM25 links the ORF to SB210, GeneID 7833737 and RefSeq
+          XP_001024082.2. Its submitted lectin/glucanase family name does not establish
+          enzymatic activity. The genetic and imaging evidence supplies the secretion
+          role.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR058332 represents the DUF8019 domain (PF26058). A
+      domain, predicted LamG feature or associated complex would misidentify the whole
+      protein. The SB210 accession is a taxon-specific example.
+  - node_id: mucocyst_docking
+    label: docking of mucocysts at the cell cortex
+    node_type: BIOLOGICAL_PROCESS
+    description: Stable positioning of mature mucocysts at cortical secretion sites
+      before stimulation. Peripheral marker patterns provide a proxy for this step.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0006904 is obsolete. Its suggested replacements denote molecular
+      activities. GO:0036000 identifies the organelle. The node represents the cellular
+      step involving this specific organelle.
+  - node_id: regulated_exocytosis
+    label: regulated exocytosis
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0045055
+    description: Regulated exocytosis in the studied ciliate, with previously stored
+      mucocyst contents released to the exterior after stimulation. The bulk assay
+      integrates several steps.
+  - node_id: mucocyst_discharge_trait
+    label: mucocyst discharge
+    node_type: TRAIT
+    grounding: traitmech:000684
+    description: Release of mucocyst cargo outside the cell by exocytosis. The example
+      covers one induced route.
+  - node_id: mdl1_mucocyst
+    label: mucocyst
+    node_type: ORGANELLE
+    grounding: GO:0036000
+    description: A secretory organelle in Tetrahymena. A membrane surrounds its crystalline
+      cargo. One tip faces the plasma membrane when the organelle docks.
+  - node_id: mucocyst_membrane_fusion
+    label: membrane fusion
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0061025
+    description: The mucocyst membrane joins the plasma membrane at the docking site.
+      This opens a path for cargo to leave the cell. How much cargo passes through
+      depends in part on expansion of the core.
+  edges:
+  - subject: mdl1_protein
+    predicate: involved in
+    predicate_id: RO:0002331
+    object: mucocyst_docking
+    description: Mdl1p participates in efficient cortical docking in the tested Tetrahymena
+      background.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: largely prevents mucocyst docking
+      notes: Scientific abstract and original Figure 4A–F. Disruption of expressed
+        MDL1 copies in a CU428 derivative eliminated detectable transcript. Most organelles
+        were cytoplasmic despite polarized markers and crystalline cores. Figure 3D
+        shows tagged Mdl1p near the ends of mucocysts. In Figure 3H the authors selected
+        favorable views of undocked mucocysts in MN173 and observed the same polarity
+        using a different marker. These fixed images show that localization can occur
+        without docking. They cannot time the arrival of the protein or establish
+        its role in fusion.
+  - subject: mdl1_protein
+    predicate: involved in
+    predicate_id: RO:0002331
+    object: regulated_exocytosis
+    description: The MDL1 genetic comparisons implicate Mdl1p in efficient secretion
+      after stimulation. The evidence allows more than one affected step.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: failed to release any detectible mucocyst contents
+      notes: Results and Figures 1, 2 and 4. The disruption had no detectable stimulated
+        bulk release. Mature Grl1p abundance was also lower by about 50% in growing
+        cells and 85% in starved cells. MN175 retained some release despite a reduction
+        of at least twofold in flocculent volume and greater cargo abundance. Two
+        mapped coding candidates remained. The predicted S147F substitution and mapping
+        do not isolate a fusion-specific activity.
+  - subject: mucocyst_docking
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: regulated_exocytosis
+    description: Docking positions mucocysts for stimulated exocytosis. This ordering
+      is a mechanistic interpretation of the two genetic phenotypes. Docking alone
+      is insufficient for normal release.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: docking and then fusion
+      notes: The authors suggest two possible steps. Figure 1 reports mean peripheral
+        marker fractions of 23% in the two groups, with 15 cells each. The nonsignificant
+        difference cannot establish equivalent docking. Reduced secretion in MN175
+        despite peripheral organelles and the disruption phenotype in Figure 4 support
+        the order. An isolated docking intervention and direct fusion measurement
+        are lacking in these comparisons.
+  - subject: regulated_exocytosis
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: mucocyst_discharge_trait
+    description: A completed episode of regulated exocytosis releasing mucocyst contents
+      realizes the discharge phenotype in this system.
+    evidence:
+    - reference: DOI:10.1016/0309-1651(77)90012-1
+      snippet: secretion of all available mature mucocysts was induced
+      notes: The historical B III abstract reports dibucaine-evoked discharge in late-log
+        cultures. This supports the release endpoint independently of the MDL1 study.
+        It does not map the historical stock to a modern genotype. The 2022 wild-type
+        comparison supplies the same endpoint in the genetic study.
+  - subject: mdl1_protein
+    predicate: located in
+    predicate_id: biolink:located_in
+    object: mdl1_mucocyst
+    description: Mdl1p concentrates at the tip of a mucocyst. A mucocyst can have
+      this polarity before it docks.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: we detected GFP-Mdl1p localized to their tips
+      notes: Kuppannan et al., Figure 3D and H. The authors saw the tagged protein
+        at one end of undocked mucocysts in MN173. They selected favorable orientations.
+        Figure 3B shows that the tagged cells still secrete cargo. The images establish
+        position without identifying the activity of the protein at that site.
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: a tip domain that contacts the plasma membrane when the mucocyst is
+        docked
+      notes: The abstract identifies the end that faces the cell surface. The quantitative
+        comparison in Figure S3B has a strain conflict. The caption names MN173, but
+        the second block on sheet S3 of S1 Dataset says MN175. The seven rows reproduce
+        the plotted means. They cannot establish which strain supplied those values.
+        The localization claim rests on Figure 3 and the accompanying text.
+  - subject: mdl1_mucocyst
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: mucocyst_docking
+    description: A mature mucocyst docks at the plasma membrane with one end facing
+      the surface.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: The large majority of mucocysts (marked with *) are docked at the plasma
+        membrane
+      notes: Figure 1A shows wild-type cells in thin section. Figure 1B illustrates
+        the arrangement of the sites. In Figure 4E most organelles in cells lacking
+        Mdl1p remain away from the membrane even though crystals are visible inside.
+  - subject: mdl1_mucocyst
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: mucocyst_membrane_fusion
+    description: The membrane of a docked mucocyst fuses with the plasma membrane
+      during secretion.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: virtually all mucocysts undergo exocytic fusion and release their luminal
+        contents
+      notes: The authors describe the wild-type response in Tetrahymena thermophila.
+        Figure 1D measures the layer of released material. Its volume cannot count
+        fusion events or resolve a fusion defect in a mutant.
+    - reference: DOI:10.1083/jcb.56.1.153
+      snippet: indicating completed fusion of the A fracture faces of mucocyst and
+        plasma membranes
+      notes: Satir et al. reconstructed the membrane changes in Tetrahymena pyriformis
+        from fracture faces. Fixation triggered some events. This independent structural
+        observation cannot identify the protein responsible in Tetrahymena thermophila.
+        Only the abstract was available here.
+  - subject: mucocyst_membrane_fusion
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: regulated_exocytosis
+    description: Fusion opens a passage to the exterior during regulated exocytosis.
+      Cargo must still exit through that passage.
+    evidence:
+    - reference: DOI:10.1083/jcb.56.1.153
+      snippet: the unit membrane runs uninterruptedly around the lip and into the
+        pocket
+      notes: The abstract describes membrane continuity at the opening as mucocyst
+        contents leave the cell. The stages were inferred from different fracture
+        faces. This observation leaves the timing and extent of emptying open.
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: secrete their contents in response to extracellular events, a phenomenon
+        called regulated exocytosis
+      notes: Kuppannan et al. describe the regulated response of Tetrahymena thermophila.
+        Their account of wild-type secretion in the Results places fusion within that
+        response. The bulk assay does not resolve the moment of membrane merger.
+- graph_id: mucocyst_core_expansion
+  title: How a mucocyst expels its contents
+  description: In Tetrahymena thermophila, the crystalline core expands in a preferred
+    direction during secretion. The expansion helps expel the stored material.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: Kumar et al. distinguish the assembly of a crystal from its expansion
+    during release. They observed crystalline cores in cells with impaired expansion
+    and inefficient extrusion. They interpret the loss of normal expansion as a cause
+    of poor release. This graph covers that physical contribution to efficient extrusion.
+    The available abstract leaves the force, the timing of membrane fusion and the
+    amount of residual release unresolved. The docking study measures the position
+    of the organelle and bulk secretion in separate comparisons. It cannot identify
+    what drives expansion.
+  physical_driver: directional_mucocyst_core_expansion
+  nodes:
+  - node_id: directional_mucocyst_core_expansion
+    label: Directional expansion of the mucocyst core
+    node_type: BIOLOGICAL_PROCESS
+    description: The packed crystal inside a mucocyst expands preferentially along
+      one direction as the cell secretes its contents.
+  - node_id: mucocyst_core_release_trait
+    label: mucocyst discharge
+    node_type: TRAIT
+    grounding: traitmech:000684
+    description: The cell releases material stored in a mucocyst to the exterior by
+      exocytosis. The amount released can vary.
+  edges:
+  - subject: directional_mucocyst_core_expansion
+    predicate: causes
+    predicate_id: biolink:causes
+    object: mucocyst_core_release_trait
+    description: As the crystalline core expands in the direction of release, it pushes
+      stored material out of the mucocyst. This movement contributes to efficient
+      extrusion from the cell.
+    evidence:
+    - reference: DOI:10.1128/ec.00058-15
+      snippet: crystalline cores that expand rapidly during exocytosis
+      notes: Kumar et al. describe the rapid change in shape during normal secretion
+        in Tetrahymena thermophila. This sentence in the abstract identifies the physical
+        event. The comparison below links it to release.
+    - reference: DOI:10.1128/ec.00058-15
+      snippet: Δcth4 cells succeed in assembling crystalline mucocyst cores.
+      notes: The authors report that the mutant cells still assembled crystalline
+        cores. Crystal formation alone therefore cannot explain the difference in
+        release. The abstract also reports changes in cargo processing.
+    - reference: DOI:10.1128/ec.00058-15
+      snippet: those cores do not undergo normal directional expansion during exocytosis,
+        and they thus fail to efficiently extrude from the cells.
+      notes: The authors attribute inefficient extrusion to abnormal directional expansion.
+        They also report a similar defect after changes to catalytic residues. These
+        perturbations affect maturation. They leave open how much material can escape
+        by other means and whether other steps also change.
+canonical_examples:
+- taxon_id: NCBITaxon:5911
+  taxon_label: Tetrahymena thermophila
+  reference: DOI:10.1371/journal.pgen.1010194
+  note: Laboratory phenotype at species level. Kuppannan et al., Figure 1D, show extracellular
+    flocculent material after stimulation of the wild-type comparator with dibucaine.
+    The layer also traps cells, so its volume is a bulk release readout. The strain
+    table lists CU428 as secretion positive, but the figure labels the comparator
+    by phenotype. No particular genotype, natural isolate or identity with the SB210
+    reference is inferred.
+- taxon_id: NCBITaxon:5911
+  taxon_label: Tetrahymena thermophila
+  reference: DOI:10.1128/ec.00058-15
+  note: Kumar et al. describe rapid expansion of crystalline cores during secretion
+    in Tetrahymena thermophila. This species example covers the normal response described
+    in the abstract. Cells with impaired expansion provide the comparison. The abstract
+    gives no stock identifier. Kuppannan et al. examined docking in a separate study
+    of the same species.

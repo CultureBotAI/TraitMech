@@ -2,7 +2,7 @@ identifier: METPO:1000696
 label: triangular shaped
 definition: A cell shape in which an organism forms flat, triangular or wedge-shaped
   cells.
-definition_source: DOI:10.1146/annurev-cellbio-101011-155745
+definition_source: DOI:10.1007/s007920050012
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,128 +13,164 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: cell shape is genetically determined
-  notes: Cell-shape review supports anisotropic envelope architecture as the basis
-    for non-round cell geometries such as triangles.
-- reference: DOI:10.1146/annurev-micro-090816-093703
-  snippet: archaeal cell shape
-  notes: Archaeal cell-shape review supports unusual flat polygonal cells in halophilic
-    archaea.
+- reference: DOI:10.1007/s007920050012
+  snippet: triangular disk-shaped halophilic archaeon
+  notes: The molecular study describes a flat triangular form and identifies the organism
+    as Haloarcula japonica TR-1. The study supplies an example of the triangular form.
+    It does not address every wedge-shaped cell.
+- reference: DOI:10.1271/bbb.56.996
+  snippet: predominantly triangular shape
+  notes: The text accompanying Figure 3 describes the usual outline of TR-1. The qualifier
+    allows other shapes in the same population.
 canonical_examples:
 - taxon_id: NCBITaxon:29282
   taxon_label: Haloarcula japonica
-  note: Flat triangular/disc-shaped halophilic archaeon; textbook example of non-rod/coccus
-    cell geometry.
-  reference: DOI:10.1016/S0723-2020(11)80165-7
+  note: The paper identifies a triangular disc in strain TR-1 of this species. Its
+    description applies to the observed form.
+  reference: DOI:10.1007/s007920050012
+- taxon_id: NCBITaxon:1227453
+  taxon_label: Haloarcula japonica (strain TR-1)
+  reference: DOI:10.1271/bbb.56.996
+  note: The text accompanying Figure 3 compares the initial triangular outline with
+    rounded cells. This is the strain behind the species example.
 causal_graphs:
 - graph_id: triangular_shaped_planar_polygonal_growth
-  title: Triangular-shape planar polygonal envelope growth
-  description: DOI-backed graph linking planar anisotropic envelope growth and S-layer-constrained
-    polygonal geometry to flat triangular cells.
-  scope_status: NONMECHANISTIC
-  scope_notes: This is a polygonal morphology classification without a taxon-matched
-    protein determinant in the cited evidence; no token protein is added.
+  title: Maintenance of a triangular outline in Haloarcula japonica
+  description: Cells of strain TR-1 rounded as material attributed to the surface
+    glycoprotein was released. The comparison supports a possible role for the surface
+    layer in retaining an existing outline.
+  scope_status: MECHANISTIC
+  scope_notes: The change in magnesium availability had two observed consequences.
+    The link between surface retention and shape maintenance is an inference. No selective
+    loss of Csg was tested in this comparison. The data do not establish why three
+    corners form, or why other cells with related proteins have different outlines.
   nodes:
   - node_id: triangular_shaped_trait
     label: triangular shaped
     node_type: TRAIT
+    description: A cell shape in which an organism forms flat, triangular or wedge-shaped
+      cells.
     grounding: METPO:1000696
-    description: Flat triangular or wedge-shaped cell geometry.
-  - node_id: planar_envelope_growth
-    label: planar envelope growth
+  - node_id: halobacterial_surface_glycoprotein
+    label: halobacterial cell surface glycoprotein
+    node_type: GENE_OR_PROTEIN
+    description: A component of the protein layer on the outside of a haloarchaeal
+      cell.
+    gene_symbols:
+    - csg
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9C4B4
+      protein_label: Cell surface glycoprotein
+      gene_symbol: csg
+      taxon_id: NCBITaxon:1227453
+      taxon_label: Haloarcula japonica (strain TR-1)
+      entry_status: REVIEWED
+      proteome_id: UP000011524
+      retrieved_on: '2026-12-17'
+      entry_version: 65
+      sequence_version: 2
+      role: The record identifies Csg in TR-1. The earlier shape study tentatively
+        attributed a released protein band to this glycoprotein.
+      evidence:
+      - reference: DOI:10.1007/s007920050012
+        snippet: cell surface glycoprotein (CSG)
+        notes: The molecular study identifies Csg from TR-1. UniProt connects the
+          same strain and publication to the reviewed entry.
+    grounding: InterPro:IPR026458
+  - node_id: surface_retention_of_csg
+    label: association of Csg with the cell surface
+    node_type: STATE
+    description: The glycoprotein remains associated with the outside of the cell.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The relevant comparison distinguishes cell-associated from released
+      protein. A name for a compartment alone would omit this distinction.
+  - node_id: magnesium_loss_from_medium
+    label: decrease in available extracellular magnesium
+    node_type: ENVIRONMENTAL_FACTOR
+    description: A change in the availability of magnesium ions outside the cell.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The factor is a change in ion availability. A term for the ion
+      alone cannot express a decrease.
+  - node_id: retention_of_angular_cell_shape
+    label: maintenance of an angular outline
     node_type: BIOLOGICAL_PROCESS
-    description: Cell-envelope expansion in a 2D plane.
-  - node_id: slayer_constraints
-    label: S-layer constraints
-    node_type: ORGANELLE
-    description: Paracrystalline S-layer imposing geometric constraints on shape.
-    grounding: GO:0030115
-  - node_id: polygonal_geometry
-    label: polygonal geometry
-    node_type: BIOLOGICAL_PROCESS
-    description: Flat, angular cell geometry with defined edges.
-  - node_id: rigid_slayer_sheets
-    label: rigid S-layer sheets
-    node_type: ORGANELLE
-    description: Overlapping paracrystalline S-layer sheets cross-linked by a dense
-      net of protein bridges, producing high mechanical rigidity.
-  - node_id: outer_membrane
-    label: outer membrane
-    node_type: CELLULAR_LOCALIZATION
-    description: Cell outer membrane that conforms to the angular polygonal envelope
-      geometry.
-    grounding: GO:0019867
-  - node_id: peptidoglycan_layer
-    label: peptidoglycan layer
-    node_type: CELLULAR_LOCALIZATION
-    description: Peptidoglycan-based cell wall layer that does not adopt the polygonal
-      cell shape.
+    description: A cell retains an angular profile instead of rounding.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This comparison concerns persistence of an existing shape. It
+      does not identify how a cell initially forms its corners.
+  - node_id: flat_three_sided_profile
+    label: flat cell with a three-sided outline
+    node_type: QUALITY
+    description: A flattened cell presents an approximately triangular profile.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is the appearance of the studied form. The trait also covers
+      wedge-shaped outlines.
   edges:
-  - subject: planar_envelope_growth
-    predicate: enables
-    object: polygonal_geometry
-    description: Planar envelope growth allows flat polygonal cell forms.
+  - subject: halobacterial_surface_glycoprotein
+    predicate: participates in
+    object: surface_retention_of_csg
+    description: The protein occurs on the outside of the cell.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-090816-093703
-      snippet: archaeal cell shape
-      notes: Supports planar growth as the basis for flat archaeal cells.
-    predicate_id: RO:0002327
-  - subject: slayer_constraints
-    predicate: causes
-    object: polygonal_geometry
-    description: S-layer geometry constrains the cell into angular polygonal forms.
+    - reference: DOI:10.1007/s007920050012
+      snippet: glycoprotein on its cell surface
+      notes: The description places Csg on the surface of the same TR-1 strain examined
+        in the shape study.
+    predicate_id: biolink:participates_in
+  - subject: magnesium_loss_from_medium
+    predicate: inhibits
+    object: surface_retention_of_csg
+    description: A change in ion availability was accompanied by release of material
+      attributed to Csg.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: cell shape is genetically determined
-      notes: Supports envelope-architecture constraints (e.g., S-layer) as shape determinants.
-    predicate_id: biolink:causes
-  - subject: polygonal_geometry
-    predicate: manifests as
+    - reference: DOI:10.1271/bbb.56.996
+      snippet: the release of CSG and the morphological change
+      notes: The text accompanying Figure 2D describes a putative glycoprotein band.
+        The authors flag possible contributions from lysis to other bands. The comparison
+        cannot isolate a direct effect of the ion on Csg.
+    predicate_id: RO:0002212
+  - subject: surface_retention_of_csg
+    predicate: contributes to
+    object: retention_of_angular_cell_shape
+    description: Association of Csg with the surface may help the cell retain its
+      angular outline.
+    evidence:
+    - reference: DOI:10.1271/bbb.56.996
+      snippet: maintenance of the characteristic shape
+      notes: This is the interpretation proposed by the authors. Release and rounding
+        occurred together. Other effects of the change in ion availability could contribute.
+    predicate_id: RO:0002326
+  - subject: magnesium_loss_from_medium
+    predicate: inhibits
+    object: retention_of_angular_cell_shape
+    description: The cells lost their triangular outline as available magnesium decreased.
+    evidence:
+    - reference: DOI:10.1271/bbb.56.996
+      snippet: converted the cells to spheroplasts
+      notes: Figure 3 and its accompanying text compare the starting cells with the
+        rounded form. The observation does not distinguish a general envelope defect
+        from loss of a feature specific to a triangle.
+    predicate_id: RO:0002212
+  - subject: retention_of_angular_cell_shape
+    predicate: has output
+    object: flat_three_sided_profile
+    description: The profile retained by the cells in this example has three sides.
+    evidence:
+    - reference: DOI:10.1007/s007920050012
+      snippet: triangular disk-shaped halophilic archaeon Haloarcula japonica strain
+        TR-1
+      notes: The strain description identifies the starting geometry and the surface
+        protein in the same organism.
+    predicate_id: RO:0002234
+  - subject: flat_three_sided_profile
+    predicate: confers
     object: triangular_shaped_trait
-    description: Angular polygonal geometry manifests the triangular-shaped trait.
+    description: The flat, three-sided profile meets the triangular part of the definition.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-090816-093703
-      snippet: archaeal cell shape
-      notes: Supports the trait endpoint in triangular halophilic archaea.
-    predicate_id: METPO:2007400
-  - subject: slayer_constraints
-    predicate: determines
-    object: polygonal_geometry
-    description: The S-layer is the determining factor for the polygonal (angular)
-      cell shape.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2021.766527
-      notes: Cryo-ET shows "the S-layer is the determining factor for their polygonal
-        cell shape"; generic S-layer-driven polygonal envelope mechanism.
-  - subject: rigid_slayer_sheets
-    predicate: confers rigidity to
-    object: polygonal_geometry
-    description: Very rigid, protein-bridge-cross-linked S-layer sheets confer mechanical
-      rigidity that stabilizes the angular polygonal morphology.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2021.766527
-      notes: '"these S-layer sheets are very rigid" and a "dense net of protein bridges...
-        establishes the observed rigidity"; structural stabilization of angular morphology.'
-  - subject: polygonal_geometry
-    predicate: shapes
-    object: outer_membrane
-    description: The outer membrane conforms to (follows) the polygonal cell shape
-      imposed by the envelope.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2021.766527
-      notes: '"the outer membrane followed the polygonal cell shape"; outer membrane
-        is a participant conforming to polygonal geometry.'
-  - subject: polygonal_geometry
-    predicate: does not shape
-    object: peptidoglycan_layer
-    description: The peptidoglycan layer does not adopt the polygonal cell shape,
-      bounding the mechanism to S-layer and outer membrane.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2021.766527
-      notes: '"the S-layer and outer membrane, but not the peptidoglycan layer and
-        the cytoplasmic membrane, exhibited the polygonal shape"; negative boundary
-        edge.'
+    - reference: DOI:10.1007/s007920050012
+      snippet: triangular disk-shaped
+      notes: The paper identifies this shape in TR-1. The assignment does not extend
+        to every species that has a homologous surface protein.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.901416+00:00'
   curator: seed_from_metpo
@@ -190,4 +226,11 @@ curation_history:
     tranche of 2026-08-24/25, which shipped without a per-record event. In this record
     the tranche: set graph scope triangular_shaped_planar_polygonal_growth=NONMECHANISTIC
     with scope_notes.'
+  llm_assisted: true
+- timestamp: '2026-12-17T11:10:31Z'
+  curator: codex
+  action: TRACE_SURFACE_PROTEIN_RETENTION_AND_TRIANGULAR_SHAPE
+  changes: Replace an unrelated citation and a speculative path through planar growth
+    with strain-specific evidence for cell rounding and release of surface material.
+    Identify Csg and mark the inferred step in the explanation.
   llm_assisted: true

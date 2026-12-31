@@ -31,32 +31,186 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (fried-egg-shaped-colony-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-17T14:11:08Z'
+  curator: codex
+  action: DISTINGUISH_COLONY_CONTRAST_FROM_CENTRAL_ELEVATION
+  changes: Trace the two optical qualities to MicrO and the height criterion to METPO.
+    Relate the projected spot and halo to the section in a microscopy report. Restrict
+    the comparison with Haloplasma to appearance and keep the cause of the profile
+    open.
+  llm_assisted: true
 definition_source: http://purl.obolibrary.org/obo/MICRO_0000349
 evidence:
-- reference: DOI:10.1371/journal.pone.0068373
-  snippet: TR colonies showed the typical “fried egg” appearance, with a small opaque
-    center surrounded by a large translucent peripheral area.
-  notes: Bertin et al. describe the opaque-center, translucent-periphery colony appearance
-    that underlies the MICRO-derived fried-egg colony definition.
+- reference: https://w3id.org/metpo/1007069
+  snippet: a raised opaque centre and a translucent peripheral zone
+  notes: METPO specifies elevation as well as optical contrast. A top view that shows
+    a dark center alone cannot confirm elevation.
+- reference: http://purl.obolibrary.org/obo/MICRO_0000349
+  snippet: a thicker center than edge
+  notes: MicrO describes a difference in thickness. The center can extend below the
+    surrounding surface. Its thickness alone does not show which surface projects
+    farther.
 discussions:
 - discussion_id: fried-egg-shaped-colony-causal-graph-source-gap
-  prompt: Add primary literature evidence for central agar penetration versus peripheral
-    surface growth determinants of fried-egg colony morphology before constructing
-    causal_graphs.
+  prompt: When colonies show a central spot and halo from above, which have a raised
+    upper surface before specimen preparation?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries a single morphological description snippet
-    (DOI:10.1371/journal.pone.0068373) describing the opaque center and translucent
-    peripheral zone without molecular or cellular mechanism quotes.
+  - causal_graphs#eggprofile_contrast_and_section
+  rationale: A section can show greater central thickness extending into the substrate.
+    In a microscopy report on A PG 8 the authors attributed some apparent elevations
+    to shrinkage during specimen preparation. The report leaves open when and how
+    the two regions form.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.1371/journal.pone.0068373
-    supports: PARTIAL
-    snippet: TR colonies showed the typical “fried egg” appearance, with a small opaque
-      center surrounded by a large translucent peripheral area.
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+  - reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC2590563/
+    snippet: was decided to be an artifact
+    notes: Konishi and colleagues interpreted the central rise in some scanning electron
+      micrographs as a preparation effect. They proposed unequal shrinkage of the
+      cap and column on pages 907 and 908.
+causal_graphs:
+- graph_id: eggprofile_contrast_and_section
+  title: Colony contrast in projection and in section
+  description: An opaque center and a translucent rim can be compared in a top view.
+    A section of Acholeplasma shows how a central column beneath the surface can contribute
+    to this appearance.
+  scope_status: NONMECHANISTIC
+  scope_notes: METPO includes central elevation. MicrO describes greater thickness
+    at the center. The two properties need separate observations. The section comes
+    from one meeting report on A PG 8. The comparison with Haloplasma concerns the
+    name of the appearance alone. The reports do not establish a shared developmental
+    mechanism.
+  nodes:
+  - node_id: eggprofile_form
+    label: fried-egg-shaped colony
+    node_type: TRAIT
+    description: A colony shape that has a raised opaque centre and a translucent
+      peripheral zone, resembling a fried egg.
+    grounding: METPO:1007069
+  - node_id: outline_form
+    label: colony shape
+    node_type: TRAIT
+    description: A colony morphology characterized by the overall macroscopic colony
+      outline as observed on solid medium.
+    grounding: METPO:1007063
+  - node_id: eggprofile_opaque
+    label: opaque
+    node_type: QUALITY
+    description: The optical quality of the center in the definition of the colony
+      form.
+    grounding: PATO:0000963
+  - node_id: eggprofile_translucent
+    label: translucent
+    node_type: QUALITY
+    description: The optical quality of the surrounding region in the definition of
+      the colony form.
+    grounding: PATO:0001354
+  - node_id: eggprofile_top
+    label: central spot and halo in Acholeplasma
+    node_type: QUALITY
+    description: The appearance of the colony in projection under a light microscope.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The projection describes the contrast seen from above in this
+      example. The full METPO class also requires a raised center.
+  - node_id: eggprofile_stipe
+    label: central column beneath the colony surface
+    node_type: QUALITY
+    description: A column of the colony extending down into the substrate in a section
+      of Acholeplasma laidlawii A PG 8.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is the reported geometry of a region of one colony, distinct
+      from a stalk on an individual cell.
+  - node_id: eggprofile_cap
+    label: broad surface cap over the central column
+    node_type: QUALITY
+    description: The part of the section extending out over the surface beyond the
+      central column.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This describes the shape of a colony in section, including its
+      position relative to the column beneath it.
+  - node_id: eggprofile_haloform
+    label: colony resemblance in Haloplasma
+    node_type: QUALITY
+    description: The resemblance reported for colonies of Haloplasma contractile SSD-17B.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This particular observation carries no measurement of central
+      elevation. Assigning the full phenotype here would imply more than the description
+      establishes.
+  edges:
+  - subject: eggprofile_form
+    predicate: is a
+    object: outline_form
+    description: METPO places this profile under colony shape.
+    evidence:
+    - reference: https://w3id.org/metpo/1007069
+      snippet: fried-egg-shaped colony
+      notes: The class has a direct subclass assertion to METPO:1007063. The MicrO
+        hierarchy uses a different grouping.
+    predicate_id: rdfs:subClassOf
+  - subject: eggprofile_form
+    predicate: associated with
+    object: eggprofile_opaque
+    description: The central part is opaque.
+    evidence:
+    - reference: http://purl.obolibrary.org/obo/MICRO_0000349
+      snippet: center part of the colony is opaque
+      notes: The MicrO restriction assigns opacity to the central region. It does
+        not assign that quality to the whole colony.
+    predicate_id: biolink:associated_with
+  - subject: eggprofile_form
+    predicate: associated with
+    object: eggprofile_translucent
+    description: The peripheral zone is translucent.
+    evidence:
+    - reference: https://w3id.org/metpo/1007069
+      snippet: translucent peripheral zone
+      notes: MicrO also assigns PATO:0001354 to the distal region. This concerns light
+        transmission.
+    predicate_id: biolink:associated_with
+  - subject: eggprofile_top
+    predicate: associated with
+    object: eggprofile_form
+    description: The authors used the shape name for colonies of A. laidlawii labelled
+      PG8 and for an oral isolate.
+    evidence:
+    - reference: DOI:10.1099/00221287-116-2-435
+      snippet: PG8 and oral strains, developed typical 'fried-egg' colonies
+      notes: The abstract reports variation in size. It describes the colonies labelled
+        NCTC 10116 separately and does not establish the vertical profile of the other
+        colonies.
+    predicate_id: biolink:associated_with
+  - subject: eggprofile_stipe
+    predicate: associated with
+    object: eggprofile_top
+    description: Konishi and colleagues related the central spot in the top view to
+      a column extending down into the agar.
+    evidence:
+    - reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC2590563/
+      snippet: settling into the agar layer
+      notes: The account on page 907 identifies this column in vertical sections of
+        A PG 8 and relates it to the center in projection.
+    predicate_id: biolink:associated_with
+  - subject: eggprofile_cap
+    predicate: associated with
+    object: eggprofile_top
+    description: The authors attributed the surrounding halo to the broad cap at the
+      surface.
+    evidence:
+    - reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC2590563/
+      snippet: a halo (pileus)
+      notes: The report compares whole colonies and sections. The cap extends laterally
+        beyond the column.
+    predicate_id: biolink:associated_with
+  - subject: eggprofile_haloform
+    predicate: associated with
+    object: eggprofile_form
+    description: A separate description reports a similar appearance in a halophilic
+      bacterium.
+    evidence:
+    - reference: DOI:10.1128/JB.01860-07
+      snippet: The organism forms "fried-egg"-like colonies
+      notes: The description concerns strain SSD-17B. The abstract does not establish
+        the height of the center or the architecture seen in sections of Acholeplasma.
+    predicate_id: biolink:associated_with

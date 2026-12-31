@@ -34,140 +34,190 @@ canonical_examples:
   note: Model stalked (prosthecate) bacterium and asymmetric-division paradigm; classic
     strain CB15, long called Caulobacter crescentus.
   reference: PMID:16980487
+- taxon_id: NCBITaxon:565050
+  taxon_label: Caulobacter vibrioides NA1000 / CB15N
+  note: Synchronizable wild-type background in Billini2019 TableS5, with stalk-bearing
+    morphology in the main figures. Native protein taxonomy confirms the NA1000/CB15N
+    alias. This derivative is distinguished from the original species-level CB15 exemplar
+    and from experimental depletion or fusion strains.
+  reference: DOI:10.1371/journal.pgen.1007897
 causal_graphs:
-- graph_id: prosthecate_stalk_nutrient_uptake
-  title: Prostheca / stalk extends nutrient-uptake surface
-  description: Evidence-backed causal sketch linking developmental stalk extension
-    to increased uptake surface area and substrate attachment.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: prosthecate_polar_cell_wall_growth
+  title: MreB and RodZ contributions to polar stalk growth
+  description: A representative Caulobacter mechanism connects cytoskeletal contributions
+    and the tested phosphate-starvation regimen to polar cell-wall growth, the physical
+    stalk and the morphology trait.
+  scope_status: MECHANISTIC
+  scope_notes: The graph is grounded in Billini2019 perturbations, HADA labeling and
+    stalk morphology in the NA1000/CB15N lineage. It separates proteins, environmental
+    regimen, growth process, physical structure and trait. It does not identify the
+    upstream polar-recruitment cue, reconstruct every enzyme or assume that different
+    prosthecate lineages use identical machinery. The broader functional definition
+    and original species exemplar are preserved; nutrient uptake and crossband compartmentalization
+    are not established by this formation graph.
   nodes:
+  - node_id: mreb
+    label: MreB cytoskeletal protein
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR004753
+    gene_symbols:
+    - mreB
+    description: Taxon-agnostic mreB protein family, represented here by the NA1000/CB15N
+      experimental system.
+    grounding_notes: Native UniProt matches the specific MreB family and its InterPro
+      family metadata; broader MreB/MamK-like or nucleotide-binding annotations are
+      not substituted for this identity.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0H3C7V4
+      protein_label: Cell shape-determining protein MreB
+      gene_symbol: mreB
+      taxon_id: NCBITaxon:565050
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+      entry_status: REVIEWED
+      proteome_id: UP000001364
+      retrieved_on: '2026-12-10'
+      entry_version: 44
+      sequence_version: 1
+      role: Native wild-type NA1000/CB15N reference for the named experimental gene.
+        This is not a fluorescent fusion, depletion construct or independently sequenced
+        experimental stock.
+      evidence:
+      - reference: DOI:10.1371/journal.pgen.1007897
+        snippet: mreB
+        notes: Main text and TableS5 identify the gene and CB15N experimental background.
+          Native UniProt links mreB to A0A0H3C7V4, CCNA_01612, taxon565050 and proteomeUP000001364.
+          The genome-source reference supports sequence identity; stalk causality
+          comes from the primary perturbation and imaging experiments.
+  - node_id: rodz
+    label: RodZ morphogenesis protein
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR050400
+    gene_symbols:
+    - rodZ
+    description: Taxon-agnostic rodZ protein family, represented here by the NA1000/CB15N
+      experimental system.
+    grounding_notes: Native UniProt family match and InterPro family identity were
+      inspected. The accession below is an example. InterPro RodZ descriptive prose
+      is flagged as unreviewed LLM-generated and is not used as mechanistic evidence.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0H3C4V7
+      protein_label: Helix-turn-helix DNA-binding protein RodZ
+      gene_symbol: rodZ
+      taxon_id: NCBITaxon:565050
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001364
+      retrieved_on: '2026-12-10'
+      entry_version: 34
+      sequence_version: 1
+      role: Native wild-type NA1000/CB15N reference for the named experimental gene.
+        This is not a fluorescent fusion, depletion construct or independently sequenced
+        experimental stock.
+      evidence:
+      - reference: DOI:10.1371/journal.pgen.1007897
+        snippet: rodZ
+        notes: Main text and TableS5 identify the gene and CB15N experimental background.
+          Native UniProt links rodZ to A0A0H3C4V7, CCNA_00893, taxon565050 and proteomeUP000001364.
+          The genome-source reference supports sequence identity; stalk causality
+          comes from the primary perturbation and imaging experiments. The RodZ submitted
+          DNA-binding label does not establish transcriptional regulation.
+  - node_id: polar_stalk_growth
+    label: polar peptidoglycan growth during stalk elongation
+    node_type: BIOLOGICAL_PROCESS
+    description: Localized peptidoglycan insertion and remodeling at the stalk-proximal
+      cell pole during elongation of the envelope extension. The represented experiments
+      do not resolve every enzyme reaction or physical contact in the biosynthetic
+      machinery.
+  - node_id: phosphate_starvation_regimen
+    label: phosphate-starvation culture regimen
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Transfer of the represented NA1000/CB15N cultures into phosphate-free
+      M2G medium at 28 degrees C, followed over the reported time intervals. This
+      promotes extensive stalk elongation; phosphate deprivation is not required for
+      all normal cell-cycle stalk formation.
+  - node_id: stalk_structure
+    label: cell-envelope stalk
+    node_type: CELLULAR_LOCALIZATION
+    description: The tubular physical cell-envelope extension observed in the represented
+      cultures, distinct from the growth process, holdfast adhesin and prosthecate
+      morphology trait.
   - node_id: prosthecate_trait
     label: prosthecate
     node_type: TRAIT
     grounding: traitmech:000065
-    description: Possession of one or more cell-envelope-extension stalks (prosthecae).
-  - node_id: stalk_extension
-    label: stalk extension
-    node_type: BIOLOGICAL_PROCESS
-    description: Polar extension of cell envelope producing the prostheca.
-  - node_id: uptake_surface_area
-    label: nutrient-uptake surface area
-    node_type: QUALITY
-    description: Effective transport surface available for nutrient uptake.
-  - node_id: mreb
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: MreB
-    node_type: GENE_OR_PROTEIN
-    description: Bacterial actin homolog cytoskeletal protein.
-  - node_id: roda
-    label: RodA
-    node_type: GENE_OR_PROTEIN
-    description: SEDS family cell-wall synthesis protein.
-    grounding: InterPro:IPR001182
-  - node_id: bactofilins
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: bactofilins
-    node_type: GENE_OR_PROTEIN
-    description: Cytoskeletal proteins that localize to zones of active cell wall
-      growth.
-  - node_id: cell_wall_growth_zone
-    label: zone of active cell wall growth
-    node_type: CELLULAR_LOCALIZATION
-    description: Subcellular site of active peptidoglycan synthesis.
-  - node_id: stalk_crossbands
-    label: stalk crossbands
-    node_type: CELLULAR_LOCALIZATION
-    description: Periodic protein bands traversing the stalk lumen.
-  - node_id: stpabcd_complex
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: StpABCD complex
-    node_type: GENE_OR_PROTEIN
-    description: Four-protein complex (StpA, StpB, StpC, StpD) forming stalk crossbands.
-  - node_id: stalk_diffusion
-    label: diffusion along stalk
-    node_type: BIOLOGICAL_PROCESS
-    description: Molecular diffusion along the length of the stalk lumen.
+    description: Possession of cell-envelope extensions, represented here by the polar
+      stalk morphology of Caulobacter NA1000/CB15N.
   edges:
-  - subject: stalk_extension
-    predicate: confers
-    object: prosthecate_trait
-    description: Regulated stalk-extension elongation realizes the prosthecate phenotype.
-    evidence:
-    - reference: DOI:10.1128/MMBR.00040-09
-      notes: Curtis & Brun review the Caulobacter stalk as a regulated developmental
-        appendage.
-    predicate_id: METPO:2007700
-  - subject: prosthecate_trait
-    predicate: contributes to
-    object: uptake_surface_area
-    description: Stalks expand nutrient-uptake surface area, aiding oligotrophic growth.
-    evidence:
-    - reference: DOI:10.1111/j.1365-2958.2007.05633.x
-      notes: Wagner & Brun describe the Caulobacter stalk as a cell-envelope extension
-        increasing nutrient-uptake surface area.
-    predicate_id: RO:0002326
   - subject: mreb
-    predicate: is required for
-    object: stalk_extension
-    description: MreB is necessary for stalk formation; depletion causes a stalk elongation
-      defect.
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: polar_stalk_growth
+    description: MreB contributes to the polar growth process that elongates the stalk.
     evidence:
-    - reference: DOI:10.1128/jb.00384-22
-      notes: 'Barrows & Goley: MreB and RodA are necessary for stalk formation, as
-        depletion of either protein results in a stalk elongation defect.'
-  - subject: roda
-    predicate: is required for
-    object: stalk_extension
-    description: RodA is necessary for stalk formation; depletion causes a stalk elongation
-      defect.
+    - reference: DOI:10.1371/journal.pgen.1007897
+      snippet: polar PG biosynthetic zone
+      notes: Figures9/11 show reduced stalk length and polar HADA labeling after MreB
+        depletion, with additional cell-body effects. Figure12 shows delocalization
+        of selected fusion proteins after A22 treatment. Figure13 identifies the MAB238
+        mCherry sandwich allele, inserted at the D226/G227 loop, which lacks stalks
+        in both tested media while retaining growth with mild general morphology defects.
+        These are genetic and localization data, not proof of direct contact with
+        every enzyme or an exclusively stalk-specific MreB function.
+  - subject: rodz
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: polar_stalk_growth
+    description: RodZ contributes to normal polar cell-wall growth during stalk elongation.
     evidence:
-    - reference: DOI:10.1128/jb.00384-22
-      notes: 'Barrows & Goley: depletion of either protein (MreB or RodA) results
-        in a stalk elongation defect.'
-  - subject: bactofilins
-    predicate: localizes to
-    object: cell_wall_growth_zone
-    description: Many bactofilins localize to zones of active cell wall growth, supporting
-      stalk biogenesis.
+    - reference: DOI:10.1371/journal.pgen.1007897
+      snippet: polar PG biosynthetic zone
+      notes: Figures9/11 compare the conditional CJW2747 rodZ mutant with the induced
+        condition and wild type. Depletion reduces stalk length and polar HADA labeling;
+        the cell-body length distribution remains similar to wild type under phosphate
+        starvation. TableS5 gives the CB15N background and inducible construction.
+        This supports the represented contribution without asserting that RodZ has
+        no other cellular functions or that the substrate-binding and physical interaction
+        steps were directly measured.
+  - subject: phosphate_starvation_regimen
+    predicate: causes
+    predicate_id: biolink:causes
+    object: polar_stalk_growth
+    description: The reported phosphate-starvation regimen promotes prolonged polar
+      growth and stalk elongation.
     evidence:
-    - reference: DOI:10.1371/journal.pgen.1010788
-      notes: 'Richter et al.: many bactofilins localize to zones of active cell wall
-        growth.'
-    predicate_id: biolink:located_in
-  - subject: stpabcd_complex
-    predicate: composes
-    object: stalk_crossbands
-    description: The four-protein StpABCD complex composes the stalk crossbands.
+    - reference: DOI:10.1371/journal.pgen.1007897
+      snippet: phosphate starvation
+      notes: Figure2 and the Methods follow cultures after transfer into phosphate-free
+        M2G medium. Short HADA pulses become concentrated at the stalked pole while
+        stalk length increases over the starvation time course. The condition represents
+        the tested culture regimen, not identification of the upstream phosphate sensor,
+        sufficiency in every lineage, or necessity for ordinary cell-cycle stalk formation.
+  - subject: polar_stalk_growth
+    predicate: has output
+    predicate_id: RO:0002234
+    object: stalk_structure
+    description: Polar cell-wall growth yields the elongated envelope stalk.
     evidence:
-    - reference: DOI:10.1128/jb.00384-22
-      notes: 'Barrows & Goley: crossbands are composed of a complex of four proteins,
-        StpABCD.'
-  - subject: stalk_crossbands
-    predicate: limits
-    object: stalk_diffusion
-    description: Crossbands limit diffusion along the length of the stalk, compartmentalizing
-      it.
+    - reference: DOI:10.1371/journal.pgen.1007897
+      snippet: stalk structure
+      notes: Figure2 combines short-pulse HADA labeling and morphology over time;
+        Figures9/11/13 connect disrupted polar growth with reduced or absent stalk
+        extension. HADA incorporation reports PG remodeling activity, not a direct
+        assay of every polymerization reaction. Long-pulse labeling and chase also
+        detect activity in pre-existing stalk material; fluorescent labeling is not
+        interpreted as growth exclusively at every labeled site.
+  - subject: polar_stalk_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: prosthecate_trait
+    description: The observed envelope-extension growth realizes the prosthecate morphology.
     evidence:
-    - reference: DOI:10.1128/jb.00384-22
-      notes: 'Barrows & Goley: crossbands that limit diffusion along the length of
-        the stalk.'
-    predicate_id: RO:0002212
-  - subject: prosthecate_trait
-    predicate: facilitates
-    object: uptake_surface_area
-    description: Prosthecae/stalks facilitate nutrient uptake.
-    evidence:
-    - reference: DOI:10.1371/journal.pgen.1010788
-      notes: 'Richter et al.: prosthecae/stalks facilitate nutrient uptake.'
+    - reference: DOI:10.1371/journal.pgen.1007897
+      snippet: generate stalks of proper size
+      notes: The process-to-trait relation interprets the stalk-bearing morphology
+        documented for wild-type NA1000/CB15N and its perturbations. It does not assert
+        that a holdfast, nutrient-uptake advantage, crossband barrier or one conserved
+        regulator is required for every prosthecate organism.
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -244,3 +294,44 @@ curation_history:
     evidence[0] to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-010
     in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-10T20:01:58Z'
+  curator: codex
+  action: REPLACE_PROSTHECATE_FORMATION_GRAPH
+  changes: Replaced the disconnected review-derived sketch with a representative six-node/five-edge
+    NA1000/CB15N graph of MreB and RodZ contributions to polar peptidoglycan growth,
+    phosphate-starvation induction, physical stalk output and prosthecate morphology.
+    Inspected Billini2019 main text, selected figures and strain/locus tables; verified
+    exact native protein examples and family identities. Added the precise lineage
+    exemplar and an open mechanism-scope discussion informed by the published Jacq2025
+    counterexample to absolute BacA polymerization necessity. Retained general morphology
+    confounds, unresolved upstream recruitment and unassessed functional branches.
+    Preserved original definition, hierarchy, species exemplar, record evidence and
+    REVIEWED status.
+  llm_assisted: true
+discussions:
+- discussion_id: prosthecate-mechanism-scope
+  prompt: Resolve the polar recruitment cue, lineage-specific accessory mechanisms
+    and functional consequences of stalks.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#prosthecate_polar_cell_wall_growth
+  rationale: 'The primary-backed formation graph replaces the disconnected review-derived
+    sketch. The upstream cue that recruits the machinery, accessory enzyme chemistry,
+    crossband barriers and nutrient-acquisition benefits require distinct causal assessments.
+    Jacq2025 is the published successor to the older Asticcacaulis preprint and distinguishes
+    BacA-dependent elongation from absolute polymerization-dependent initiation: F134R
+    cells can still make short stalks. Its main text and captions were read, but panels,
+    strain table and native experimental-stock linkage were not reviewed for an additional
+    graph. Caulobacter BacA and Asticcacaulis BacA are not assumed to have identical
+    roles. The broader definition, original evidence and REVIEWED mapping status are
+    preserved.'
+  posed_by: codex
+  posed_date: '2026-12-10'
+  evidence:
+  - reference: DOI:10.1371/journal.pgen.1011542
+    supports: PARTIAL
+    snippet: stalk synthesis does not strictly require BacA polymerization
+    explanation: Discussion interprets the F134R mutant retaining short stalks despite
+      lacking longer filaments in vitro. This limits a universal necessity claim;
+      it does not itself verify a complete Asticcacaulis causal pathway.

@@ -2,165 +2,179 @@ identifier: METPO:1000882
 label: cell width
 definition: A phenotype that inheres in a cell by virtue of its shorter dimension
   when viewed on a plane.
-definition_source: DOI:10.1146/annurev-cellbio-101011-155745
+definition_source: https://w3id.org/metpo/1000882
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000059
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: MreB-directed peptidoglycan synthesis
-  notes: Bacterial rod-shape review identifies MreB-directed lateral wall synthesis
-    as the control point governing cell width.
-- reference: DOI:10.1038/nrmicro3088
-  snippet: rod-shape is maintained
-  notes: Cell-wall biosynthesis review supports lateral peptidoglycan assembly as
-    the cellular machinery setting rod width.
+- reference: https://w3id.org/metpo/1000882
+  snippet: its shorter dimension
+  notes: METPO defines the dimension in a planar view. In an elongated bacterium a
+    local width can be measured across the long axis.
+- reference: DOI:10.1007/s10482-024-01948-y
+  snippet: 0.5-0.6 µm in width
+  notes: The report distinguishes width from length in NTOU-MSR1. A width of exactly
+    0.5 µm meets both neighboring inclusive restrictions.
+- reference: DOI:10.1007/s10482-026-02275-0
+  snippet: 0.55 ± 0.17 µm wide
+  notes: The paragraph describing the cells of TSM-5 supplies the dispersion missing
+    from the abbreviated species description. The reported spread is not a minimum
+    and maximum.
 causal_graphs:
 - graph_id: cell_width_mreb_lateral_wall
-  scope_status: NONMECHANISTIC
-  scope_notes: Cell width is a quantitative measurement descriptor rather than one
-    conserved protein-mediated mechanism. The graph is retained only as contextual
-    background on rod-width control.
-  title: Cell-width control by MreB-directed lateral cell-wall assembly
-  description: DOI-backed graph linking MreB cytoskeletal organization, Rod-complex
-    peptidoglycan synthesis, and turgor-balanced wall mechanics to the observed cell-width
-    phenotype.
+  scope_status: MECHANISTIC
+  scope_notes: These experiments address different aspects of width in two bacterial
+    models. Local uniformity can persist at different absolute widths. The strain
+    comparisons explain changes in particular rods. They do not establish a universal
+    mechanism or assign a molecular cause to a numerical category.
+  title: Uniform elongation and the control of rod width
+  description: In Caulobacter, MreB helps the growing cell maintain a similar width
+    along its length. In Bacillus subtilis, the relative contributions of two cell
+    wall synthesis systems influence the diameter of the rod.
   nodes:
   - node_id: cell_width_trait
     label: cell width
     node_type: TRAIT
+    description: A phenotype that inheres in a cell by virtue of its shorter dimension
+      when viewed on a plane.
     grounding: METPO:1000882
-    description: Shorter dimension of the cell body, perpendicular to the long axis.
-  - node_id: mreb_cytoskeleton
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This contextual node denotes an assembled cytoskeletal structure,
-      not one exact MreB protein-family entity.
-    label: MreB cytoskeleton
+  - node_id: mreb
+    label: MreB cytoskeletal protein
     node_type: GENE_OR_PROTEIN
-    description: Actin-like MreB filaments that pattern lateral cell-wall synthesis.
-  - node_id: rod_complex_pg
-    label: Rod-complex peptidoglycan synthesis
+    description: MreB contributes to the uniformity of cell width during elongation.
+    gene_symbols:
+    - mreB
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0H3C7V4
+      protein_label: Cell shape-determining protein MreB
+      gene_symbol: mreB
+      taxon_id: NCBITaxon:565050
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+      entry_status: REVIEWED
+      proteome_id: UP000001364
+      retrieved_on: '2026-12-10'
+      entry_version: 44
+      sequence_version: 1
+      role: Reference protein in the CB15N background used to compare the distribution
+        of widths along growing cells.
+      evidence:
+      - reference: DOI:10.1111/mmi.12811
+        snippet: wild-type C. crescentus (CB15N)
+        notes: The time series in Figure 1 identifies the parent. The sequence represents
+          the native protein. The localization measurements in Figures 2 and 3 used
+          tagged proteins.
+    grounding: InterPro:IPR004753
+  - node_id: width_uniform_elongation
+    label: uniform elongation of the rod
     node_type: BIOLOGICAL_PROCESS
-    description: MreB-organized peptidoglycan synthesis along the cylindrical wall.
-  - node_id: peptidoglycan_cell_wall
-    label: peptidoglycan cell wall
-    node_type: CELLULAR_LOCALIZATION
-    description: Load-bearing peptidoglycan sacculus that constrains cell shape.
-    grounding: GO:0009274
-  - node_id: turgor_pressure
-    label: turgor pressure
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Internal hydrostatic pressure pushing against the cell wall.
-  - node_id: apbp_system
-    label: class A PBP (aPBP) cell-wall synthesis system
-    node_type: BIOLOGICAL_PROCESS
-    description: Class A penicillin-binding-protein peptidoglycan synthesis system
-      that acts oppositely to the Rod complex to set cell diameter.
-  - node_id: roda_pbp2_synthase
+    description: The cylindrical portion lengthens while retaining a similar width
+      along its axis.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: RodA and PBP2 are distinct proteins grouped as a synthase module;
-      one family identifier cannot represent both components.
-    label: RodA-PBP2 core synthase
-    node_type: GENE_OR_PROTEIN
-    description: Essential Rod-complex peptidoglycan synthase (RodA glycosyltransferase
-      with PBP2 transpeptidase) driving lateral elongation.
-  - node_id: mre_accessory_proteins
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This umbrella combines multiple accessory protein families and
-      therefore has no single exact semantic grounding.
-    label: Rod-complex accessory proteins MreC/MreD/RodZ
-    node_type: GENE_OR_PROTEIN
-    description: Accessory components of the Rod complex that regulate RodA-PBP2 enzymatic
-      activity.
-  - node_id: envelope_bending_rigidity
-    label: cell envelope bending rigidity
+    grounding_notes: Cell growth includes increases in several dimensions. This comparison
+      specifically concerns elongation at uniform width.
+  - node_id: width_axial_profile
+    label: local width along the cell axis
     node_type: QUALITY
-    description: Mechanical bending rigidity of the cell envelope that constrains
-      width and its homeostasis.
+    description: Widths across short segments of a cell outline can differ at the
+      poles, along the body and at a division site.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This profile is a sequence of local values at different positions.
+      One cell diameter would lose the spatial information.
+  - node_id: width_rod_synthesis
+    label: wall synthesis by the Rod complex
+    node_type: BIOLOGICAL_PROCESS
+    description: The Rod complex inserts wall material as it moves around the cell
+      circumference.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison distinguishes one mode of peptidoglycan synthesis
+      from the class A penicillin-binding protein system. A general biosynthesis term
+      covers both.
+  - node_id: width_apbp_synthesis
+    label: wall synthesis by class A penicillin-binding proteins
+    node_type: BIOLOGICAL_PROCESS
+    description: The second mode of wall synthesis uses class A penicillin-binding
+      proteins. The study varied the abundance of PBP1.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The distinction between this system and directional Rod complex
+      activity is essential to the diameter comparison.
+  - node_id: width_balanced_synthesis
+    label: balance of the two modes of wall synthesis
+    node_type: STATE
+    description: Relative contributions of the two systems can be similar even when
+      both change in abundance.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A balance between two contributions to cell wall expansion differs
+      from a concentration of either enzyme.
   edges:
-  - subject: mreb_cytoskeleton
-    predicate: enables
-    object: rod_complex_pg
-    description: MreB filaments organize Rod-complex peptidoglycan synthesis along
-      the cylinder.
+  - subject: mreb
+    predicate: contributes to
+    object: width_uniform_elongation
+    description: MreB helps the growing cell maintain a uniform width.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: MreB-directed peptidoglycan synthesis
-      notes: Supports MreB as the organizer of lateral PG synthesis.
-    predicate_id: RO:0002327
-  - subject: rod_complex_pg
-    predicate: builds
-    object: peptidoglycan_cell_wall
-    description: Rod-complex peptidoglycan synthesis builds the lateral cylindrical
-      wall.
+    - reference: DOI:10.1111/mmi.12811
+      snippet: promotes rod-like growth at a uniform width
+      notes: The comparison strain developed both wide and thin regions within individual
+        cells. The authors distinguish uniform elongation from control of the absolute
+        diameter.
+    predicate_id: RO:0002326
+  - subject: width_uniform_elongation
+    predicate: associated with
+    object: width_axial_profile
+    description: In the wild type the body retained a similar width as the cell elongated.
     evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      snippet: rod-shape is maintained
-      notes: Supports lateral PG assembly as the wall-building activity.
-    predicate_id: biolink:produces
-  - subject: peptidoglycan_cell_wall
+    - reference: DOI:10.1111/mmi.12811
+      snippet: constant width of about 0.7 μm
+      notes: Figure 1 tracks individual cells. Figure 3 compares distributions of
+        short segments from tagged strains. Multiple measurements along one cell are
+        correlated.
+    predicate_id: biolink:associated_with
+  - subject: width_axial_profile
+    predicate: confers
+    object: cell_width_trait
+    description: Each value in the profile estimates the shorter dimension at one
+      position.
+    evidence:
+    - reference: DOI:10.1111/mmi.12811
+      snippet: area of that segment by its thickness
+      notes: The methods describe division of projected segment area by segment thickness.
+        This is a local length estimate.
+    predicate_id: METPO:2007700
+  - subject: width_rod_synthesis
     predicate: regulates
     object: cell_width_trait
-    description: The peptidoglycan sacculus constrains cell width against turgor.
+    description: A greater contribution of the Rod system favored narrower Bacillus
+      subtilis cells.
     evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      snippet: rod-shape is maintained
-      notes: Supports the cell wall as the structural constraint on width.
+    - reference: DOI:10.1038/s41564-019-0439-0
+      snippet: The Rod complex reduces diameter
+      notes: Figure 1c shows thinning over the tested range of mreBCD expression.
+        This comparison concerns the system as a whole.
     predicate_id: RO:0002211
-  - subject: turgor_pressure
-    predicate: balances
-    object: peptidoglycan_cell_wall
-    description: Turgor pressure is mechanically balanced by the peptidoglycan wall,
-      determining the steady-state radius.
-    evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: MreB-directed peptidoglycan synthesis
-      notes: Supports wall mechanics as the determinant of steady-state cell width.
-  - subject: apbp_system
+  - subject: width_apbp_synthesis
     predicate: regulates
     object: cell_width_trait
-    description: Rod and aPBP systems act oppositely to set cell diameter; MreB-directed
-      lateral PG synthesis is the control point governing width.
+    description: An increase in the contribution of the class A system favored wider
+      cells.
     evidence:
-    - reference: DOI:10.3390/biom13050720
-      notes: Review states Rod and aPBP systems "act oppositely to set B. subtilis
-        cell diameter"; MreB-directed PG synthesis identified as the control point
-        governing cell width.
+    - reference: DOI:10.1038/s41564-019-0439-0
+      snippet: while aPBPs increase it
+      notes: The antecedent is diameter. The comparison in Figure 1d follows changes
+        in PBP1 expression in Bacillus subtilis.
     predicate_id: RO:0002211
-  - subject: roda_pbp2_synthase
-    predicate: enables
-    object: rod_complex_pg
-    description: Activation/open state of the RodA-PBP2 core synthase couples PG polymerization
-      and crosslinking required for elongation-based lateral wall synthesis.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-39037-9
-      notes: RodA-PBP2 undergoes dynamic exchange between closed and open states;
-        structural opening couples activation of polymerization and crosslinking and
-        is essential in vivo.
-    predicate_id: RO:0002327
-  - subject: mre_accessory_proteins
-    predicate: regulates
-    object: roda_pbp2_synthase
-    description: Rod-complex accessory components MreC/MreD/RodZ regulate RodA-PBP2
-      activity and thereby lateral wall synthesis affecting width.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-39037-9
-      notes: Rod complex has accessory components MreCD and RodZ; genetic studies
-        implicated MreC as a potential regulator of enzymatic activity.
-    predicate_id: RO:0002211
-  - subject: envelope_bending_rigidity
-    predicate: regulates
+  - subject: width_balanced_synthesis
+    predicate: associated with
     object: cell_width_trait
-    description: Cell envelope bending rigidity constrains cell width homeostasis;
-      width increases and saturates primarily under the control of envelope bending
-      rigidity.
+    description: Comparable relative contributions allowed cells to retain a diameter
+      close to the reference over a range of expression levels.
     evidence:
-    - reference: DOI:10.1101/2024.11.22.624946
-      notes: Width increases and saturates primarily under the control of envelope
-        bending rigidity, which constrains width homeostasis.
-    predicate_id: RO:0002211
+    - reference: DOI:10.1038/s41564-019-0439-0
+      snippet: Balanced expression of both PG synthetic systems yields normal width
+      notes: Figure 1e compares joint changes in abundance. Supplementary Table 6a
+        gives a separate reference mean of 754.70 nm for strain PY79 in Figure 1b,
+        with a standard deviation of 81.19 nm across 466 measurements.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-05T01:35:46.918950+00:00'
   curator: seed_from_metpo
@@ -220,19 +234,29 @@ curation_history:
     scope_notes; marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (mreb_cytoskeleton, roda_pbp2_synthase, mre_accessory_proteins).'
   llm_assisted: true
+- timestamp: '2026-12-17T12:48:35Z'
+  curator: codex
+  action: DISTINGUISH_LOCAL_WIDTH_FROM_ROD_DIAMETER_CONTROL
+  changes: Cite the METPO definition. Use the CB15N series to show how MreB contributes
+    to uniform elongation. Distinguish that effect from the opposing contributions
+    of two wall synthesis systems in Bacillus subtilis. Retain examples with local
+    variation or ambiguous category boundaries.
+  llm_assisted: true
 canonical_examples:
-- taxon_id: NCBITaxon:274
-  taxon_label: Thermus thermophilus
-  reference: DOI:10.1038/s41467-023-39037-9
-  note: Model organism for the RodA/MreB width-determining machinery described in
-    this record.
-- taxon_id: NCBITaxon:155892
-  taxon_label: Caulobacter vibrioides
-  reference: DOI:10.1101/197475
-  note: Model organism for MreB-dependent width control; the artifact cites it under
-    the earlier name Caulobacter crescentus, and the reference is a preprint.
-- taxon_id: NCBITaxon:562
-  taxon_label: Escherichia coli
-  reference: DOI:10.1002/mbo3.1385
-  note: Model rod whose peptidoglycan-synthesis complex sets cell width in the mechanism
-    this record carries.
+- taxon_id: NCBITaxon:565050
+  taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+  reference: DOI:10.1111/mmi.12811
+  note: Figure 1 follows local width along the major axis of wild-type CB15N, published
+    as Caulobacter crescentus. The elongating body stayed near 0.7 µm. The profile
+    also includes narrower ends and a changing constriction at division.
+- taxon_id: NCBITaxon:3028314
+  taxon_label: Oceanimonas pelagia
+  reference: DOI:10.1007/s10482-024-01948-y
+  note: Type strain NTOU-MSR1 measured approximately 0.5–0.6 µm across. The lower
+    limit coincides with the boundary shared by the very small and small categories.
+- taxon_id: NCBITaxon:3393396
+  taxon_label: Allocellulophaga tsushimaensis
+  reference: DOI:10.1007/s10482-026-02275-0
+  note: The description of strain TSM-5 reports 0.55 ± 0.17 µm for width. This variation
+    extends across the boundaries at 0.5 and 0.65 µm. The abbreviated species description
+    omits that variation.

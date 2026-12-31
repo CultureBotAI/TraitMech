@@ -27,207 +27,305 @@ evidence:
   notes: Review of DNRA vs denitrification supports DNRA's competitive advantage and
     nitrogen-retaining role under nitrate-limited conditions.
 canonical_examples:
-- taxon_id: NCBITaxon:844
-  taxon_label: Wolinella succinogenes
-  note: Model organism for respiratory dissimilatory nitrate/nitrite reduction to
-    ammonium (DNRA).
-  reference: DOI:10.1073/pnas.1932838100
 - taxon_id: NCBITaxon:273121
-  taxon_label: Wolinella succinogenes ATCC 29543
-  note: Strain-level source of the structurally characterized NrfA cytochrome c nitrite
-    reductase and the matching reviewed UniProt example.
-  reference: DOI:10.1074/jbc.M006188200
+  taxon_label: Wolinella succinogenes (strain ATCC 29543 / DSM 1740 / CCUG 13145 /
+    JCM 31913 / LMG 7466 / NCTC 11488 / FDC 602W)
+  reference: DOI:10.1046/j.1365-2958.2003.03544.x
+  note: The original study explicitly identifies Wolinella succinogenes Frankfurt
+    wild type DSM1740. napA::kan lacks nitrate-respiratory growth while ΔnrfHA retains
+    nitrate respiration but loses the downstream nitrite-ammonifying step. Table3
+    material was grown with 100 mM formate, 90 mM fumarate and 20 mM nitrate; the
+    general medium also contains ammonium sulfate and brain-heart infusion. Those
+    mixed-medium activity measurements are not a sole-nitrogen-source growth test.
+    No cognate napA complementation, mutant whole-genome sequence or quantitative
+    ammonium mass balance is claimed.
 causal_graphs:
-- graph_id: dnra_nitrate_to_ammonium
-  title: DNRA reduces nitrate to ammonium, conserving fixed nitrogen
-  description: Evidence-backed causal sketch linking nitrate respiration ending in
-    ammonium to nitrogen retention under high donor-to-acceptor ratios.
+- graph_id: dnra_napa_nrfah_ammonification
+  title: Sequential NapA/NrfAH respiratory nitrate ammonification
+  description: A representative Wolinella route connects nitrate and nitrite reductase
+    activities through a shared nitrite intermediate, with protein-family carriers
+    and conditional organismal contributions.
   scope_status: MECHANISTIC
-  scope_notes: Represents the canonical Nar/Nrf DNRA route and illustrates its nitrite-to-ammonium
-    step with W. succinogenes NrfA. Regulatory details are broader bacterial modules
-    and are not asserted to be identical in every DNRA organism.
+  scope_notes: Bounded Wolinella Nap/Nrf branch, supported by the original 2000, 2001
+    and 2003 biochemical and genotype-qualified physiological studies. The 2003 paper
+    explicitly identifies DSM1740; the earlier main papers do not independently identify
+    the deposited WT stock. Current NrfA has a residue45 difference from the original
+    deposition. The 2003 proposed NapFGHL chain is not represented as experimentally
+    resolved, and NrfH is not made obligatory for Nap electron delivery. No direct
+    NrfH/Nap proton pumping, ATP yield, quantitative ammonium mass balance, regulator
+    universality or environmental competitive advantage is asserted. These remain
+    separate follow-up scope.
   nodes:
-  - node_id: dnra_trait
-    label: dissimilatory nitrate reduction to ammonium
-    node_type: TRAIT
-    grounding: traitmech:000030
-    description: Anaerobic respiratory reduction of nitrate to ammonium.
-  - node_id: nitrate
-    label: nitrate
-    node_type: CHEMICAL
-    grounding: CHEBI:17632
-    description: Terminal electron acceptor reduced in DNRA.
-  - node_id: ammonium
-    label: ammonium
-    node_type: CHEMICAL
-    grounding: CHEBI:28938
-    description: Final reduction product retained in the ecosystem.
-  - node_id: donor_acceptor_ratio
-    label: high donor-to-acceptor ratio
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Nitrate-limited, high-electron-donor environment selecting for DNRA
-      over denitrification.
-  - node_id: nitrite
-    label: nitrite
-    node_type: CHEMICAL
-    grounding: CHEBI:16301
-    description: Intermediate reduced from nitrate and then to ammonium in DNRA.
-  - node_id: narghi
-    label: NarGHI nitrate reductase
-    node_type: GENE_OR_PROTEIN
-    description: Membrane-bound nitrate reductase catalyzing the first DNRA step (nitrate
-      to nitrite).
-    grounding: GO:0009325
-  - node_id: nrfa
+  - node_id: nrfA
     label: NrfA cytochrome c nitrite reductase
     node_type: GENE_OR_PROTEIN
-    description: Cytochrome c nitrite reductase catalyzing the canonical second DNRA
-      step (nitrite to ammonium).
-    grounding: GO:0042279
+    grounding: InterPro:IPR017570
+    gene_symbols:
+    - nrfA
+    description: Taxon-agnostic subunit family, represented by a checked Wolinella
+      reference. NrfA supplies catalytic nitrite-reducing activity; physiological
+      electron donation additionally requires partner machinery.
     protein_examples:
     - uniprot_id: UniProtKB:Q9S1E5
       protein_label: Cytochrome c-552
       gene_symbol: nrfA
       taxon_id: NCBITaxon:273121
-      taxon_label: Wolinella succinogenes ATCC 29543
+      taxon_label: Wolinella succinogenes (strain ATCC 29543 / DSM 1740 / CCUG 13145
+        / JCM 31913 / LMG 7466 / NCTC 11488 / FDC 602W)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 164
+      retrieved_on: '2026-12-11'
+      entry_version: 165
       sequence_version: 2
-      role: Ammonia-forming cytochrome c nitrite reductase catalyzing the six-electron
-        nitrite reduction step in W. succinogenes.
+      role: Current Wolinella reference for the nrfA subunit, linked natively to the
+        inspected Simon2000 paper and AJ245540. The original AJ245540/CAB53160.1 translation
+        has Lys45 whereas this current reference has Glu45; it is not an exact sequence
+        copy of that experimental deposition. The paper/deposit species identity and
+        the database strain assignment remain distinct.
       evidence:
-      - reference: DOI:10.1074/jbc.M006188200
-        snippet: Cytochrome c nitrite reductase catalyzes the 6-electron reduction
-          of nitrite to ammonia.
-        notes: The primary structural and mechanistic study is from W. succinogenes;
-          UniProtKB Q9S1E5 verifies the reviewed NrfA protein and strain taxon.
-  - node_id: narx_narl
-    label: NarX-NarL two-component system
+      - reference: DOI:10.1046/j.1365-2958.2000.01742.x
+        snippet: NrfA
+        notes: The original study identifies the subunit in purified material through
+          sequence and biochemical analysis. Native UniProt/ENA cross-references verify
+          the reference mapping; no protein accession denotes the complete complex
+          or an engineered mutant.
+  - node_id: nrfH
+    label: NrfH cytochrome c electron-transfer subunit
     node_type: GENE_OR_PROTEIN
-    description: Nitrate/nitrite-sensing two-component regulatory system activating
-      DNRA operon transcription.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This node combines the NarX sensor kinase and NarL response regulator;
-      an exact semantic grounding requires splitting the two components.
-  - node_id: fnr
-    label: FNR regulator
+    grounding: InterPro:IPR017571
+    gene_symbols:
+    - nrfH
+    description: Taxon-agnostic subunit family, represented by a checked Wolinella
+      reference. NrfH supplies electron delivery and membrane association in the represented
+      Wolinella system; it is not a demonstrated proton pump.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9S1E6
+      protein_label: Cytochrome c-type protein NrfH
+      gene_symbol: nrfH
+      taxon_id: NCBITaxon:273121
+      taxon_label: Wolinella succinogenes (strain ATCC 29543 / DSM 1740 / CCUG 13145
+        / JCM 31913 / LMG 7466 / NCTC 11488 / FDC 602W)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 128
+      sequence_version: 1
+      role: Current Wolinella reference for the nrfH subunit, linked natively to the
+        inspected Simon2000 paper and AJ245540. The AJ245540/CAB53159.1 translation
+        equals this reference sequence; that comparison does not certify later engineered
+        stocks. The paper/deposit species identity and the database strain assignment
+        remain distinct.
+      evidence:
+      - reference: DOI:10.1046/j.1365-2958.2000.01742.x
+        snippet: NrfH
+        notes: The original study identifies the subunit in purified material through
+          sequence and biochemical analysis. Native UniProt/ENA cross-references verify
+          the reference mapping; no protein accession denotes the complete complex
+          or an engineered mutant.
+  - node_id: nitrite_reductase_activity
+    label: nitrite reductase (cytochrome, ammonia-forming) activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0042279
+    description: Catalytic nitrite-to-ammonium reduction represented separately from
+      its protein carrier. Native GO uses the reverse reaction convention; the primary
+      studies establish the direction represented here.
+  - node_id: nitrite
+    label: nitrite
+    node_type: CHEMICAL
+    grounding: CHEBI:16301
+    description: Nitrite is the intermediate produced by the nitrate-reductase step
+      and consumed by the ammonifying nitrite-reductase step.
+  - node_id: ammonium
+    label: ammonium
+    node_type: CHEMICAL
+    grounding: CHEBI:28938
+    description: Ammonium is the represented reduced nitrogen product identity; ammonia/ammonium
+      speciation depends on assay pH. The cited donor-oxidation assays do not independently
+      quantify product stoichiometry or every protonation state.
+  - node_id: dnra_trait
+    label: dissimilatory nitrate reduction to ammonium
+    node_type: TRAIT
+    grounding: traitmech:000030
+    description: Respiratory nitrate ammonification, represented by the sequential
+      Nap/Nrf route in Wolinella.
+  - node_id: napA
+    label: NapA periplasmic nitrate reductase catalytic subunit
     node_type: GENE_OR_PROTEIN
-    description: O2/NO-sensing global regulator activating nitrate respiration operons
-      under anaerobic conditions.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: FNR-family regulators vary in sensor chemistry and target scope;
-      the cited evidence does not establish an exact family term for this generic
-      node.
-  - node_id: nrf_operon
-    label: nrf operon transcription
-    node_type: BIOLOGICAL_PROCESS
-    description: Transcription of the operon encoding NrfA and accessory DNRA proteins.
-  - node_id: anaerobic_conditions
-    label: anaerobic conditions
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Oxygen-depleted environment permissive for DNRA respiration.
+    grounding: InterPro:IPR010051
+    gene_symbols:
+    - napA
+    description: Taxon-agnostic NapA catalytic-subunit family; neither a generic Nar
+      complex nor the unrelated neutrophil-activating NapA protein.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q7M962
+      protein_label: Periplasmic nitrate reductase
+      gene_symbol: napA
+      taxon_id: NCBITaxon:273121
+      taxon_label: Wolinella succinogenes (strain ATCC 29543 / DSM 1740 / CCUG 13145
+        / JCM 31913 / LMG 7466 / NCTC 11488 / FDC 602W)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 120
+      sequence_version: 2
+      role: Current DSM1740 NapA reference linked to the original Simon2003 study
+        and AJ512686/CAD55547.1. The 928-residue deposited and current reference sequences
+        match exactly; this is not a sequence certificate for napA::kan or every later
+        experimental stock.
+      evidence:
+      - reference: DOI:10.1046/j.1365-2958.2003.03544.x
+        snippet: NapA
+        notes: The study sequences the nap locus, interrupts napA and detects a corresponding
+          antigen with anti-NapA serum. Native ENA/UniProt cross-links and exact translation
+          comparison establish the accession mapping. The unrelated gene-name search
+          hit Q7M8K8 is excluded.
+  - node_id: nitrate_reductase_activity
+    label: nitrate reductase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0008940
+    description: Nitrate-to-nitrite catalytic activity, distinct from the NapA protein
+      and from whole-cell nitrate-respiratory growth. Direction is established by
+      the primary experiment, not the ontology equation convention.
+  - node_id: nitrate
+    label: nitrate
+    node_type: CHEMICAL
+    grounding: CHEBI:17632
+    description: Nitrate anion is the starting acceptor of this two-step ammonification
+      route.
   edges:
-  - subject: nitrate
-    predicate: oxidized to
-    object: ammonium
-    description: Nitrate is reduced via nitrite to ammonium, retaining N in the cell/system.
+  - subject: nrfH
+    predicate: transfers electrons to
+    predicate_id: METPO:2007403
+    object: nrfA
+    description: NrfH supplies physiological electron delivery to NrfA in the represented
+      membrane complex.
     evidence:
-    - reference: DOI:10.1126/science.1254070
-      notes: Kraft et al. show DNRA produces ammonium from nitrate under nitrate-limited
-        conditions.
-    predicate_id: METPO:2007405
-  - subject: donor_acceptor_ratio
-    predicate: selects for
-    object: dnra_trait
-    description: High donor-to-acceptor ratio favors DNRA over denitrification.
+    - reference: DOI:10.1046/j.1365-2958.2000.01742.x
+      snippet: quinol to the catalytic subunit
+      notes: Purified NrfAH, unlike NrfA-only material, reacts with the soluble menaquinol
+        analogue DMNH2. Native-quinone reconstitution with formate dehydrogenase supports
+        the complete chain. The stopH study independently separates retained artificial-donor
+        NrfA activity from lost physiological electron transport. This is a functional
+        delivery link, not an experimentally resolved sequence of transfers among
+        individual hemes.
+  - subject: nrfA
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nitrite_reductase_activity
+    description: NrfA supplies the catalytic nitrite-reducing activity.
     evidence:
-    - reference: DOI:10.1007/s11157-025-09719-5
-      notes: DNRA review supports its competitive advantage and N-retaining role under
-        nitrate-limited conditions.
-    predicate_id: METPO:2007401
-  - subject: nitrate
-    predicate: reduced to
+    - reference: DOI:10.1046/j.1365-2958.2000.01742.x
+      snippet: benzyl viologen
+      notes: NrfA-only and NrfAH preparations support artificial viologen-dependent
+        nitrite reduction, whereas quinol-analogue turnover requires the complex.
+        Donor oxidation is the biochemical readout; no sufficiency of NrfA alone for
+        cellular respiration is implied.
+  - subject: nitrite_reductase_activity
+    predicate: has input
+    predicate_id: RO:0002233
     object: nitrite
-    description: NarGHI nitrate reductase catalyzes the canonical first DNRA step,
-      reducing nitrate to nitrite.
+    description: The represented catalytic reduction consumes nitrite.
     evidence:
-    - reference: DOI:10.1128/msystems.00967-23
-      notes: Nitrate is reduced via nitrite; known nitrate reductases include cytoplasmic
-        NarGHI (egas2024).
-  - subject: narghi
-    predicate: catalyzes
+    - reference: DOI:10.1046/j.0014-2956.2001.02520.x
+      snippet: potassium nitrite
+      notes: The whole-cell assay supplies 5 mM nitrite and 50 mM formate at 37 C
+        in pH8.5 Bicine and measures nitrite consumption over time. Table2 contrasts
+        WT/N2 with ΔnrfH and stopH. Units expressed as formate equivalents do not
+        mean that formate was directly measured.
+  - subject: nitrite_reductase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: ammonium
+    description: The represented ammonifying reduction yields ammonium.
+    evidence:
+    - reference: DOI:10.1046/j.0014-2956.2001.02520.x
+      snippet: nitrite reduction to ammonia
+      notes: The original paper identifies the Nrf reaction as ammonia-forming, drawing
+        on prior purified-enzyme and reconstitution evidence. Its own physiological
+        activity assay measures nitrite depletion and its artificial-donor assay measures
+        donor oxidation; it does not independently provide an ammonium mass balance.
+        The graph records product identity without asserting a newly measured yield
+        or full intermediate sequence.
+  - subject: nitrite_reductase_activity
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: dnra_trait
+    description: The Nrf branch completes ammonification after the upstream nitrate-reduction
+      step, conditional on the remaining respiratory machinery.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2003.03544.x
+      snippet: nitrite to ammonia
+      notes: The ΔnrfHA strain retains nitrate respiration and Nap-associated activity
+        but loses nitrite-to-ammonia reduction. This separates initial nitrate respiration
+        from completion of nitrate ammonification. Combined with the independently
+        inspected NrfAH biochemistry and stopH controls, it supports this conditional
+        terminal contribution; Nrf activity alone is not sufficient for the whole
+        DNRA pathway.
+  - subject: dnra_trait
+    predicate: has electron acceptor
+    predicate_id: METPO:2007702
+    object: nitrate
+    description: Nitrate is the initial electron acceptor for the represented respiratory
+      ammonification route.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2003.03544.x
+      snippet: respiratory nitrate ammonification
+      notes: The study identifies formate-dependent nitrate ammonification in the
+        wild type and separates loss of nitrate respiration in napA::kan from loss
+        of the subsequent ammonifying step in ΔnrfHA. This edge does not assert direct
+        nitrate reduction by NrfA.
+  - subject: napA
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nitrate_reductase_activity
+    description: NapA carries the catalytic nitrate-reducing function in the represented
+      periplasmic branch.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2003.03544.x
+      snippet: nitrate reductase activity
+      notes: The napA interruption, loss of its approximately 100-kDa antigen, Table3
+        activity changes and medium nitrate-conversion phenotype converge on NapA.
+        The viologen assay measures dye oxidation with nitrate supplied. Residual
+        membrane nitrate-reducing activity in the mutant does not sustain its nitrate-respiratory
+        phenotype; no isolated-protein sufficiency, complementation or downstream-polarity
+        control is claimed.
+  - subject: nitrate_reductase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nitrate
+    description: The upstream catalytic step consumes nitrate.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2003.03544.x
+      snippet: nitrate reduction
+      notes: The activity assay supplies nitrate with reduced benzyl or methyl viologen
+        at 37 C and pH7.0. Medium nitrate-to-nitrite conversion and mutant controls
+        support the physiological direction; the artificial-donor assay alone is not
+        a complete nitrogen mass balance.
+  - subject: nitrate_reductase_activity
+    predicate: has output
+    predicate_id: RO:0002234
     object: nitrite
-    description: NarGHI nitrate reductase catalyzes production of nitrite from nitrate.
+    description: The upstream step produces the nitrite intermediate used by the Nrf
+      branch.
     evidence:
-    - reference: DOI:10.1128/msystems.00967-23
-      notes: Known nitrate reductases include periplasmic NapAB and cytoplasmic NarGHI
-        catalyzing the first step.
-    predicate_id: biolink:catalyzes
-  - subject: nitrite
-    predicate: reduced to
-    object: ammonium
-    description: NrfA cytochrome c nitrite reductase catalyzes the canonical second
-      DNRA step, reducing nitrite to ammonium.
-    evidence:
-    - reference: DOI:10.1128/aem.00292-25
-      notes: 'Second step performed by cytochrome c nitrite reductase (NrfA): reduction
-        of nitrite to ammonium (hird2025).'
-  - subject: nrfa
-    predicate: catalyzes
-    object: ammonium
-    description: NrfA reduces nitrite to ammonium, the final DNRA product.
-    evidence:
-    - reference: DOI:10.1128/aem.00292-25
-      notes: Cytochrome c nitrite reductase (NrfA) performs the canonical reduction
-        of nitrite to ammonium.
-    predicate_id: biolink:catalyzes
-  - subject: narx_narl
-    predicate: activates expression of
-    object: nrf_operon
-    description: NarX-NarL nitrate/nitrite sensing activates transcription of the
-      nrf operon.
-    evidence:
-    - reference: DOI:10.1128/aem.00292-25
-      notes: Expression of nap and nrf operons is tightly regulated by NarX-NarL and
-        NarQ-NarP, activating transcription under appropriate conditions (hird2025).
-  - subject: fnr
-    predicate: activates expression of
-    object: nrf_operon
-    description: FNR activates nrf operon transcription under anaerobic conditions.
-    evidence:
-    - reference: DOI:10.1128/aem.00292-25
-      notes: FNR (O2/NO sensing) activates transcription under anaerobic and nitrate/nitrite-rich
-        conditions (hird2025).
-  - subject: anaerobic_conditions
-    predicate: permits
+    - reference: DOI:10.1046/j.1365-2958.2003.03544.x
+      snippet: convert nitrate
+      notes: Wild type converts medium nitrate to nitrite whereas napA::kan fails
+        to do so. The ΔnrfHA control retains nitrate-reductase activity while lacking
+        the downstream ammonifying reaction. These observations separate the two steps;
+        they do not provide an independently inspected product-yield time series.
+  - subject: nitrate_reductase_activity
+    predicate: confers
+    predicate_id: METPO:2007700
     object: dnra_trait
-    description: Anaerobic conditions, sensed via FNR, permit DNRA respiration.
+    description: The Nap-associated upstream reaction contributes to nitrate ammonification
+      when the downstream Nrf branch and donor machinery are present.
     evidence:
-    - reference: DOI:10.1128/aem.00292-25
-      notes: nap/nrf operon expression activated under anaerobic conditions; DNRA
-        proceeds under oxygen-depleted conditions (hird2025).
-  - subject: nrfa
-    predicate: contributes to
-    object: dnra_trait
-    description: NrfA executes the canonical nitrite-to-ammonium step of DNRA.
-    evidence:
-    - reference: DOI:10.1128/aem.00292-25
-      snippet: The second step of the pathway is performed by cytochrome c nitrite
-        reductase (NrfA)
-      notes: Verified against the free public article text.
-    predicate_id: RO:0002326
-  - subject: nrf_operon
-    predicate: contributes to
-    object: dnra_trait
-    description: Regulated expression of the nrf operon supplies the Nrf machinery
-      for DNRA.
-    evidence:
-    - reference: DOI:10.1128/aem.00292-25
-      snippet: The regulation of nrf operons is a complex and finely tuned process
-        involving multiple layers of control
-      notes: Verified against the free public article text.
-    predicate_id: RO:0002326
+    - reference: DOI:10.1046/j.1365-2958.2003.03544.x
+      snippet: nitrate respiration
+      notes: The napA::kan mutant loses nitrate-respiratory growth while retaining
+        fumarate growth and nitrite reduction. The latter retention and the ΔnrfHA
+        phenotype localize distinct pathway functions. No cognate napA rescue or downstream
+        transcription control is reported, so the edge does not claim a universally
+        indispensable gene, isolated-subunit sufficiency or that nitrate respiration
+        alone establishes complete DNRA.
 curation_history:
 - timestamp: '2026-05-30T00:00:00Z'
   curator: claude
@@ -286,3 +384,34 @@ curation_history:
     evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-013
     in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-11T03:29:57Z'
+  curator: codex
+  action: CURATE_NRF_NAP_CAUSAL_GRAPH
+  changes: Replaced the mixed generic Nar/Nrf/regulator scaffold with a bounded sequential
+    Wolinella Nap/Nrf mechanism; removed the incorrect nitrate-to-ammonium oxidation
+    assertion and separated protein-family identities from GO activities. Replaced
+    legacy canonical examples with directly inspected DSM1740 evidence. Inspected
+    original Simon2000/2001/2003 papers, all main figures/tables and native identity
+    records; retained construct-polarity, artificial-donor, no-cognate-rescue and
+    stock-identity limits, including the NrfA residue45 reference conflict. No isolated-protein
+    sufficiency, resolved Nap donor chain, direct proton pumping or ATP yield is claimed.
+    Updated OPEN follow-up scope and preserved definition, synonyms, hierarchy and
+    mapping status.
+  llm_assisted: true
+discussions:
+- discussion_id: dnra-alternative-routes-regulation-energy-source-gap
+  kind: KNOWLEDGE_GAP
+  posed_by: codex
+  posed_date: '2026-12-11'
+  status: OPEN
+  prompt: Source-check alternative Nar/NirBD routes, lineage-specific regulators,
+    environmental competition and complete native electron/energy coupling before
+    extending the bounded Wolinella Nap/Nrf graph.
+  rationale: The legacy graph mixed a generic Nar/FNR/NarXL narrative with Wolinella
+    Nrf evidence and incorrectly labelled nitrate-to-ammonium conversion as oxidation.
+    Its replacement separates families, catalytic activities and substrates/products,
+    preserving unsupported generalizations as follow-up scope. Source-check the existing
+    definition and donor-to-acceptor selection claims separately; this mechanism curation
+    does not certify every pre-existing record-level claim.
+  attaches_to:
+  - causal_graphs#dnra_napa_nrfah_ammonification

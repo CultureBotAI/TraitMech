@@ -54,27 +54,28 @@ canonical_examples:
     defense assays used engineered E. coli BL21-AI.
 discussions:
 - discussion_id: hachiman-type-ii-component-and-mechanism-scope
-  prompt: Resolve HamC function and type-II mechanisms beyond heterologous defense
-    assays.
+  prompt: Which findings apply specifically to Hachiman type II?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Type II denotes the HamABC locus architecture, not a HamC hit alone,
-    a source database row or a fixed phage-protection phenotype. Type-I DNA-damage
-    sensing and DNA-cleavage mechanisms are not generalized to this class; HamC's
-    biochemical role and necessity remain unresolved by these sources. No causal mechanism
-    graph or unverified protein accession is asserted. Native-host assays and accession-resolved
-    functional evidence remain desirable. DefenseFinder and PADLOC have different
-    component-count rules; inspect complete locus context before converting calls
-    into trait assertions. Component absence cannot be inferred from a failed hit
-    or incomplete assembly. Type I remains a separate discovery lead, and coexisting
-    loci would not make organism-level type-I and type-II possession traits disjoint.
-    The type-I lead is now represented by traitmech:000575 Hachiman type I system
-    for the literature-defined HamC-lacking HamAB architecture. This does not imply
-    organism-level disjointness, turn missing detector hits into absence evidence,
-    or transfer type-I chemistry to type II. HamC function and type-II mechanisms
-    remain unresolved.
+  rationale: 'Type I already has its own record, traitmech:000575. Payne and colleagues
+    named the two types together. Cui and colleagues use the same classification.
+    Their account of the names does not add a second experiment on type II.
+
+
+    The type II definition concerns a complete locus. An isolated match cannot establish
+    the class. Differences between database rules, an incomplete assembly or a missing
+    match can leave the assignment uncertain. A genome could contain separate loci
+    of both types.
+
+
+    The source organism in the example and the host used in the reported assay are
+    different. The assay leaves activity in the source organism unresolved. The type
+    I studies cited on the family record cannot establish the mechanism of type II.
+    The role of HamC and whether it is necessary remain open.'
   posed_by: codex
   posed_date: '2026-10-03'
+  attaches_to:
+  - causal_graphs#hachiman_ii
 curation_history:
 - timestamp: '2026-10-03T18:08:00Z'
   curator: codex
@@ -94,3 +95,87 @@ curation_history:
     hierarchy, examples, evidence and graphs unchanged; mechanism questions remain
     open. No absence assertion is inferred from detector output.
   llm_assisted: true
+- timestamp: '2026-12-26T17:36:21Z'
+  curator: codex
+  action: DOCUMENT_HACHIMAN_TYPE_II_CLASSIFICATION
+  changes: Replace the obsolete discovery lead with the accepted type I reference.
+    Trace both names to the original classification and distinguish later terminology
+    from independent experiments. Keep the type II mechanism open. Preserve the example,
+    definition and hierarchy.
+  llm_assisted: true
+causal_graphs:
+- graph_id: hachiman_type_ii_classification
+  title: How does Hachiman type II relate to type I?
+  description: The two names refer to parallel classes within Hachiman. Both lead
+    to the broader phage defense system class through the same parent.
+  scope_status: NONMECHANISTIC
+  scope_notes: The graph classifies possession of a locus. Each link follows a recorded
+    parent assignment. A type describes an individual locus, so the two possession
+    traits can coexist in one organism. The links make no claim about activity or
+    a shared mechanism.
+  nodes:
+  - node_id: hachiman_ii
+    label: Hachiman type II system
+    node_type: TRAIT
+    grounding: traitmech:000574
+    description: Payne and colleagues gave the name type II to the newly described
+      group.
+  - node_id: hachiman_family
+    label: Hachiman system
+    node_type: TRAIT
+    grounding: traitmech:000219
+    description: The family includes both named types. The family name alone leaves
+      the type unspecified.
+  - node_id: hachiman_i
+    label: Hachiman type I system
+    node_type: TRAIT
+    grounding: traitmech:000575
+    description: Type I is the name the authors gave to the original group when they
+      distinguished type II.
+  - node_id: defense_system
+    label: phage defense system
+    node_type: TRAIT
+    grounding: traitmech:000209
+    description: This broader class includes Hachiman and other families.
+  edges:
+  - subject: hachiman_ii
+    predicate: is a
+    object: hachiman_family
+    description: Type II is a class within Hachiman.
+    evidence:
+    - reference: DOI:10.1093/nar/gkab883
+      snippet: We refer to the new Hachiman systems as type II, and the original Hachiman
+        systems as type I.
+      notes: Payne and colleagues introduce the two names in one sentence. The words
+        new and original describe the order of discovery. They do not establish an
+        evolutionary sequence.
+    - reference: DOI:10.1038/s41467-025-57851-1
+      snippet: Hachiman systems that include HamA, HamB, and HamC (DUF3223) were referred
+        to as type II
+      notes: Cui and colleagues restate the type II definition in their introduction
+        and attribute the classification to Payne and colleagues. This passage supports
+        the meaning of the term.
+    predicate_id: rdfs:subClassOf
+  - subject: hachiman_i
+    predicate: is a
+    object: hachiman_family
+    description: Type I has the same direct parent as type II.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-57851-1
+      snippet: Payne et al. classified the Hachiman systems that contain only HamA
+        and HamB as type I
+      notes: Cui and colleagues explicitly attribute this name to the earlier classification.
+        The two definitions distinguish loci. They do not separate organisms into
+        mutually exclusive groups.
+    predicate_id: rdfs:subClassOf
+  - subject: hachiman_family
+    predicate: is a
+    object: defense_system
+    description: The Hachiman family belongs to the broader phage defense system class.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-57851-1
+      snippet: The Hachiman system is a novel prokaryotic antiphage defense system
+      notes: This passage names the family and its broader category. The same link
+        appears on the family record. Its scope does not extend the functional observations
+        on particular type I systems to type II.
+    predicate_id: rdfs:subClassOf

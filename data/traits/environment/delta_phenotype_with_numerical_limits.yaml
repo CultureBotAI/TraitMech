@@ -2,180 +2,177 @@ identifier: METPO:1000534
 label: delta phenotype with numerical limits
 definition: A phenotype characterized by the difference between maximum and minimum
   values of a growth parameter.
-definition_source: DOI:10.1093/femsre/fuy009
+definition_source: DOI:10.1128/jb.01377-08
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000059
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: salinity range
-  notes: Osmoadaptation review supports the breadth of a growth-supporting environmental
-    range as a derived quantitative descriptor of microbial physiology.
-- reference: DOI:10.1016/s0300-9629(97)00003-0
-  snippet: adapted to environments of high temperature
-  notes: Thermophile-adaptation review supports thermal-tolerance breadth as a comparable
-    derived quantitative descriptor.
+- reference: DOI:10.1128/jb.01377-08
+  snippet: temperature range of −10°C to 28°C
+  notes: The interval cited for strain 273-4 spans 38 °C. The authors used a narrower
+    comparison in this study.
+- reference: DOI:10.1007/s10482-024-01948-y
+  snippet: pH range for growth was 7.0-10.0
+  notes: Subtracting the reported lower value from the upper value gives three pH
+    units.
 canonical_examples:
 - taxon_id: NCBITaxon:334543
   taxon_label: Psychrobacter arcticus
-  reference: DOI:10.1128/JB.01377-08
-  note: Psychrobacter arcticus 273-4 grew from -10 to 28 degrees C in the reported
-    experiments (38 degrees C nominal breadth); the example demonstrates an endpoint-derived
-    delta while retaining the source's endpoint caveat.
+  reference: DOI:10.1128/jb.01377-08
+  note: For Psychrobacter arcticus 273-4 the authors cite growth from −10 to 28 °C,
+    a calculated breadth of 38 °C. The temperatures in their comparison span 28 °C,
+    from −6 to 22 °C. These differences describe separate intervals.
 causal_graphs:
-- graph_id: delta_phenotype_breadth_descriptor
-  title: Delta phenotype breadth descriptor across environmental axes
+- graph_id: difference_between_paired_growth_limits
+  title: Calculating the breadth of a growth interval
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph framing the delta phenotype as a generic derived breadth
-    descriptor over any numerical environmental axis, with `is a` edges to the axis-specific
-    delta phenotypes for NaCl, pH, and temperature.
+  scope_notes: The cited studies supply the limits. TraitMech calculates their differences.
+    The comparison must refer to the same organism, variable and units. When a source
+    gives only one bound, the width remains unknown.
+  description: Subtract the lower growth limit from the upper limit on the same measurement
+    scale. An interval from −10 to 28 °C has a breadth of 38 °C. The narrower interval
+    from −6 to 22 °C in the same paper spans 28 °C. Each result depends on the observations
+    selected.
   nodes:
-  - node_id: delta_phenotype_trait
+  - node_id: growth_interval_breadth
     label: delta phenotype with numerical limits
     node_type: TRAIT
+    description: A phenotype characterized by the difference between maximum and minimum
+      values of a growth parameter.
     grounding: METPO:1000534
-    description: Phenotype defined by the max − min span of a growth-supporting environmental
-      variable.
-  - node_id: numerical_environmental_axis
-    label: numerical environmental axis
+  - node_id: growth_interval_source
+    label: growth range phenotype with numerical limits
+    node_type: TRAIT
+    description: The paired lower and upper limits for growth in one comparison.
+    grounding: METPO:1000535
+  - node_id: variable_with_paired_growth_limits
+    label: environmental variable with two growth limits
     node_type: ENVIRONMENTAL_FACTOR
-    description: Any continuous environmental variable (NaCl, pH, temperature, etc.)
-      on which microbial growth can be measured quantitatively.
-  - node_id: nacl_delta
-    label: NaCl delta
-    node_type: TRAIT
-    grounding: METPO:1000335
-    description: Breadth of the growth-supporting NaCl range.
-  - node_id: ph_delta
-    label: pH delta
-    node_type: TRAIT
-    grounding: METPO:1000232
-    description: Breadth of the growth-supporting external pH range.
+    description: Temperature, pH or sodium chloride concentration reported on a single
+      scale for a strain.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0000146, PATO:0001842 and PATO:0085001 describe different
+      physical variables. This node represents their shared role in measuring an interval.
+  - node_id: observations_used_for_the_limits
+    label: organisms represented by a growth interval
+    node_type: EXPERIMENTAL_FACTOR
+    description: The strain or group whose growth the source describes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: An individual species identifier would not distinguish a statement
+      about a group of isolates from one about a particular strain.
+  - node_id: difference_between_matched_limits
+    label: upper limit minus lower limit
+    node_type: QUALITY
+    description: The distance between the reported limits on one measurement scale.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A physical variable such as PATO:0000146 does not describe this
+      operation on two observed values.
   - node_id: temperature_delta
     label: temperature delta
     node_type: TRAIT
+    description: A difference between growth temperatures, expressed here in degrees
+      Celsius.
     grounding: METPO:1000303
-    description: Breadth of the growth-supporting ambient-temperature range.
-  - node_id: membrane_fluidity
-    label: membrane fluidity/stability
+  - node_id: ph_delta
+    label: pH delta
+    node_type: TRAIT
+    description: The difference between two pH values on the same scale.
+    grounding: METPO:1000232
+  - node_id: nacl_delta
+    label: NaCl delta
+    node_type: TRAIT
+    description: The difference between two sodium chloride concentrations recorded
+      on the same basis.
+    grounding: METPO:1000335
+  - node_id: single_upper_tolerance
+    label: upper salt tolerance reported alone
     node_type: QUALITY
-    description: Physical state of the lipid bilayer (fluidity, packing, integrity)
-      that must be maintained for growth.
-  - node_id: homeoviscous_adaptation
-    label: homeoviscous adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Regulation of membrane lipid composition to keep fluidity within
-      a functional window under stress.
-    grounding: METPO:1016200
-  - node_id: compatible_solutes
-    label: compatible solutes / osmolytes
-    node_type: CHEMICAL
-    description: Small organic molecules that stabilize proteins and membranes and
-      restore osmotic balance.
-  - node_id: fatty_acid_ratio
-    label: saturated:unsaturated fatty-acid ratio
-    node_type: QUALITY
-    description: Relative abundance of saturated versus unsaturated fatty acids that
-      tunes membrane stability across temperatures.
-  - node_id: core_metabolism
-    label: core central metabolism
-    node_type: BIOLOGICAL_PROCESS
-    description: Central metabolic network whose key metabolite levels are buffered
-      across a wide temperature range.
+    description: One end of an interval, with the other end unspecified.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0085001 gives salinity. It does not say whether a lower
+      bound was reported.
   edges:
-  - subject: numerical_environmental_axis
+  - subject: observations_used_for_the_limits
+    predicate: associated with
+    object: growth_interval_source
+    description: A range given for several isolates cannot establish the limits of
+      one strain without a separate attribution.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.64043-0
+      snippet: within the three isolates
+      notes: The species description discusses three isolates in two relatedness groups.
+    predicate_id: biolink:associated_with
+  - subject: growth_interval_source
+    predicate: associated with
+    object: difference_between_matched_limits
+    description: Use endpoints from the same comparison. For the temperatures in the
+      273-4 study, 22 minus negative 6 gives 28 °C.
+    evidence:
+    - reference: DOI:10.1128/jb.01377-08
+      snippet: growth range of P. arcticus from −6°C to 22°C
+      notes: These are the values in the study comparison.
+    predicate_id: biolink:associated_with
+  - subject: variable_with_paired_growth_limits
     predicate: defines
-    object: delta_phenotype_trait
-    description: A numerical environmental axis defines the values whose max and min
-      are subtracted to yield the delta phenotype.
+    object: growth_interval_breadth
+    description: The measured variable determines the scale on which breadth is expressed.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports a numerical environmental axis as the axis on which a growth-supporting
-        range (and hence its breadth) is measured.
+    - reference: DOI:10.1099/ijsem.0.000883
+      snippet: at pH 6.0-8.0
+      notes: The pH interval requires subtraction on the pH scale.
     predicate_id: METPO:2007500
-  - subject: nacl_delta
-    predicate: is a
-    object: delta_phenotype_trait
-    description: NaCl delta is an axis-specific delta phenotype.
+  - subject: difference_between_matched_limits
+    predicate: part of
+    object: growth_interval_breadth
+    description: The breadth is the size of the interval. Its location and optimum
+      are separate information.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports NaCl delta as a delta phenotype defined over the salinity axis.
+    - reference: DOI:10.1099/ijsem.0.000883
+      snippet: G18T grew at 4-40 °C
+      notes: The reported endpoints permit subtraction without knowing where growth
+        was best.
+    predicate_id: biolink:part_of
+  - subject: temperature_delta
+    predicate: is a
+    object: growth_interval_breadth
+    description: For NTOU-MSR1 the calculation gives 45 minus 10, or 35 °C.
+    evidence:
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: ranging from 10 to 45 °C
+      notes: The study supplies the endpoints. The difference is calculated here.
     predicate_id: rdfs:subClassOf
   - subject: ph_delta
     predicate: is a
-    object: delta_phenotype_trait
-    description: pH delta is an axis-specific delta phenotype.
+    object: growth_interval_breadth
+    description: The pH interval for NTOU-MSR1 has width 3.0 on the pH scale.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH homeostasis
-      notes: Supports pH delta as a delta phenotype defined over the external-pH axis.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: growth was 7.0-10.0
+      notes: This subtraction describes a pH difference. It is not a concentration
+        difference.
     predicate_id: rdfs:subClassOf
-  - subject: temperature_delta
+  - subject: nacl_delta
     predicate: is a
-    object: delta_phenotype_trait
-    description: Temperature delta is an axis-specific delta phenotype.
+    object: growth_interval_breadth
+    description: The sodium chloride interval for G18 spans 12 percentage points on
+      a mass per volume scale.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports temperature delta as a delta phenotype defined over the ambient-temperature
-        axis.
+    - reference: DOI:10.1099/ijsem.0.000883
+      snippet: with 0-12 % (w/v) NaCl
+      notes: Both limits are available for the calculation.
     predicate_id: rdfs:subClassOf
-  - subject: homeoviscous_adaptation
-    predicate: maintains
-    object: membrane_fluidity
-    description: Homeoviscous adaptation regulates lipid composition to maintain membrane
-      fluidity/structure under temperature, salinity, and pH stress.
+  - subject: single_upper_tolerance
+    predicate: associated with
+    object: nacl_delta
+    description: An upper tolerance alone leaves the NaCl breadth undetermined.
     evidence:
-    - reference: DOI:10.1039/d4cc03114h
-      notes: Key strategies include homeoviscous adaptation (HVA), involving the regulation
-        of lipid composition; linked to tolerance of temperature, salinity, and pH
-        extremes.
-  - subject: membrane_fluidity
-    predicate: confers
-    object: delta_phenotype_trait
-    description: Maintaining membrane fluidity/integrity across conditions widens
-      the growth-supporting range whose span defines the delta phenotype.
-    evidence:
-    - reference: DOI:10.1039/d4cc03114h
-      notes: HVA framed as a universal paradigm of membrane adaptation spanning diverse
-        extremophiles and stressors, supporting breadth of growth-supporting conditions.
-    predicate_id: METPO:2007700
-  - subject: compatible_solutes
-    predicate: stabilizes
-    object: membrane_fluidity
-    description: Compatible solutes stabilize proteins and membranes and restore osmotic
-      balance, broadening tolerance across temperature and osmotic conditions.
-    evidence:
-    - reference: DOI:10.37256/amtt.5220244537
-      notes: Compatible solutes depress the freezing point, stabilize proteins and
-        membranes, restore osmotic balance; broad cold + osmotic support, not species-specific.
-  - subject: fatty_acid_ratio
-    predicate: modulates
-    object: membrane_fluidity
-    description: Alteration of the saturated:unsaturated fatty-acid ratio modulates
-      membrane stability across temperatures.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: Membrane stability is modulated by alteration of the ratio of saturated
-        and unsaturated fatty acids; maintenance across temperature shifts.
-    predicate_id: RO:0002211
-  - subject: core_metabolism
-    predicate: maintained across
-    object: temperature_delta
-    description: Regulatory-metabolic cross talk buffers core central metabolism across
-      a wide temperature range, supporting a broad temperature delta.
-    evidence:
-    - reference: DOI:10.1128/msystems.01124-22
-      notes: Different growth temperatures induce broad transcriptional changes, yet
-        most key central metabolites show overlapping trends via intense regulatory-metabolic
-        cross talk; maintenance across 0 and 15C.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: NaCl concentrations up to 12%
+      notes: The abstract gives one limit for NTOU-MSR1. A value of zero for the other
+        limit would be an assumption.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-05T01:35:46.847283+00:00'
   curator: seed_from_metpo
@@ -242,4 +239,11 @@ curation_history:
   action: GROUND_CAUSAL_NODES
   changes: Grounded 1 causal-node grounding field(s) via mappings/node_grounding.tsv
     (METPO:1016200×1).
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:40Z'
+  curator: codex
+  action: REVIEW_BREADTH_FROM_PAIRED_ENDPOINTS
+  changes: Retain the METPO definition. Give separate calculations for the cited thermal
+    range of strain 273-4 and the narrower comparison in the same article. Check what
+    can be calculated from pH and sodium chloride records.
   llm_assisted: true

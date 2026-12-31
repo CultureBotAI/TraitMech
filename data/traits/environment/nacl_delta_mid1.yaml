@@ -1,8 +1,9 @@
 identifier: METPO:1000480
 label: NaCl delta mid1
-definition: A NaCl delta phenotype with a growth-supporting NaCl breadth of approximately
-  1–3% (w/v), characteristic of organisms with modest salinity tolerance breadth.
-definition_source: DOI:10.1093/femsre/fuy009
+definition: A NaCl delta phenotype in which the difference between the highest and
+  lowest NaCl concentrations that support growth is approximately 1 to 3 percentage
+  points on a percent mass per volume scale.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,171 +14,96 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: salinity range
-  notes: Osmoadaptation review supports intermediate breadths as common among osmoadaptive
-    bacteria.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 4 categories (<1, ≥1-3, ≥3-8, ≥8)
+  notes: Table 1 uses these thresholds for NaCl delta. The row distinguishes the width
+    from the individual concentrations that permit growth.
+- reference: DOI:10.1099/ijs.0.043257-0
+  snippet: narrower for strain VI.14
+  notes: The authors assign the narrower growth interval to strain VI.14. The type
+    strain is VIII.04.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of salinity percentage in which a strain can grow
+  notes: The later BactoTraits release also uses the two limits to describe the span.
+    It uses different thresholds. The class here follows the release of METPO used
+    by TraitMech.
 canonical_examples:
 - taxon_id: NCBITaxon:1182451
   taxon_label: Aureivirga marina
   reference: DOI:10.1099/ijs.0.043257-0
-  note: Aureivirga marina strain VI.14 grew from 3 to 5% (w/v) NaCl, a 2-point breadth
-    wholly inside the approximately 1-3% delta bin.
+  note: Aureivirga marina VI.14 grew at 30 to 50 g of NaCl per litre. This is 3 to
+    5% (w/v), a difference of 2 percentage points. The authors report total sea salts
+    separately.
 causal_graphs:
-- graph_id: nacl_delta_mid1_modest_breadth
-  title: NaCl-delta-mid1 modest-breadth osmoadaptation
+- graph_id: two_percentage_points_of_nacl_growth_in_aureivirga_marina_vi14
+  title: The NaCl growth interval of Aureivirga marina VI.14
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking modest osmoadaptive flexibility to a 1–3%
-    (w/v) NaCl growth breadth.
+  scope_notes: VI.14 and the type strain VIII.04 have different lower limits for NaCl.
+    The authors also tested total sea salts. Combining measurements from the two strains
+    or substituting total sea salts would give a different width.
+  description: VI.14 grew between 30 and 50 grams of NaCl per litre. The difference
+    is 20 grams per litre, equivalent to 2 percentage points on the mass per volume
+    scale.
   nodes:
-  - node_id: nacl_delta_mid1_trait
+  - node_id: nacl_delta_mid1
     label: NaCl delta mid1
     node_type: TRAIT
+    description: A NaCl delta phenotype in which the difference between the highest
+      and lowest NaCl concentrations that support growth is approximately 1 to 3 percentage
+      points on a percent mass per volume scale.
     grounding: METPO:1000480
-    description: NaCl growth-supporting breadth approximately 1–3% w/v.
   - node_id: nacl_delta
     label: NaCl delta
     node_type: TRAIT
+    description: The difference in percentage points between two NaCl concentrations
+      at the limits of observed growth.
     grounding: METPO:1000335
-    description: Breadth of the growth-supporting NaCl range.
-  - node_id: modest_osmoadaptive_flexibility
-    label: modest osmoadaptive flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Moderate capacity to remodel osmolytes across ambient salinity shifts.
-  - node_id: osmotic_upshift
-    label: osmotic upshift
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Sudden increase in external osmolarity (e.g. NaCl) imposing hyperosmotic
-      stress.
-  - node_id: k_import
-    label: potassium import
-    node_type: BIOLOGICAL_PROCESS
-    description: Rapid cytoplasmic accumulation of K+ as a first-line osmoadaptive
-      response.
-    grounding: GO:1990573
-  - node_id: compatible_solute_accumulation
-    label: compatible solute accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Accumulation/synthesis of neutral organic osmolytes (glycine betaine,
-      proline, trehalose, ectoine, carnitine).
-  - node_id: osmoadaptation_under_nacl
-    label: osmoadaptation / growth under NaCl stress
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of turgor, protein and membrane stability, and growth
-      across NaCl stress.
-  - node_id: ectoine_biosynthesis
-    label: ectoine biosynthesis (EctB/EctA/EctC)
-    node_type: PATHWAY
-    description: Three-enzyme biosynthetic pathway producing the compatible solute
-      ectoine.
-  - node_id: ectoine
-    label: ectoine
+  - node_id: nacl_range
+    label: NaCl range
+    node_type: TRAIT
+    description: The lowest and highest NaCl concentrations with reported growth for
+      the same isolate.
+    grounding: METPO:1000334
+  - node_id: sodium_chloride
+    label: sodium chloride
     node_type: CHEMICAL
-    description: Compatible solute (CHEBI:22586) contributing to salt tolerance.
-    grounding: CHEBI:27592
-  - node_id: c_di_amp
-    label: cyclic di-AMP
-    node_type: CHEMICAL
-    description: Second messenger (CHEBI:167606) central to osmoregulation of K+ and
-      osmolyte economy.
-    grounding: CHEBI:71578
-  - node_id: organic_osmolyte_influx_biosynthesis
-    label: compatible organic osmolyte influx and biosynthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Influx and biosynthesis of physiologically compatible organic osmolytes.
+    description: Sodium chloride is the salt whose concentration the authors report.
+    grounding: CHEBI:26710
   edges:
-  - subject: modest_osmoadaptive_flexibility
-    predicate: confers
-    object: nacl_delta_mid1_trait
-    description: Modest osmoadaptive flexibility yields a 1–3% NaCl-delta breadth.
+  - subject: sodium_chloride
+    predicate: associated with
+    object: nacl_range
+    description: The NaCl concentrations for growth of VI.14 were 30 to 50 grams per
+      litre.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports modest osmoadaptive flexibility as the basis of an intermediate
-        breadth.
-    predicate_id: METPO:2007700
-  - subject: nacl_delta_mid1_trait
+    - reference: DOI:10.1099/ijs.0.043257-0
+      snippet: 30-50 g NaCl l(-1) and 30-70 g sea salts
+      notes: The authors report NaCl separately from the mixture of sea salts. Only
+        the first interval measures the concentration of sodium chloride.
+    predicate_id: biolink:associated_with
+  - subject: nacl_range
+    predicate: defines
+    object: nacl_delta
+    description: A litre contains ten portions of 100 millilitres. The endpoints are
+      therefore 3 and 5 grams per 100 millilitres, giving a width of 2 percentage
+      points.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.043257-0
+      snippet: in the presence of 30-50 g NaCl l(-1)
+      notes: Both endpoints come from VI.14. The conversion and difference are calculated
+        here.
+    predicate_id: METPO:2007500
+  - subject: nacl_delta_mid1
     predicate: is a
     object: nacl_delta
-    description: NaCl delta mid1 is a quantitative bin of the NaCl-delta phenotype.
+    description: A two-point difference in NaCl concentration falls between one and
+      three percentage points.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports the 1–3% breadth as a value within the NaCl-delta distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: calculated from NaCl_Range trait
+      notes: Table 1 assigns one class to the width of each strain’s NaCl interval.
+        The limits and the optimum have their own entries.
     predicate_id: rdfs:subClassOf
-  - subject: osmotic_upshift
-    predicate: induces
-    object: k_import
-    description: Hyperosmotic upshift triggers rapid K+ import to raise cytoplasmic
-      osmolarity/turgor.
-    evidence:
-    - reference: DOI:10.1128/MMBR.00181-23
-      notes: Bacterial cells commonly import a lot of potassium during an osmotic
-        upshift (broad bacterial relevance).
-  - subject: k_import
-    predicate: precedes/replaced by
-    object: compatible_solute_accumulation
-    description: Initial K+ accumulation is subsequently replaced by neutral compatible
-      solutes to reduce ionic stress.
-    evidence:
-    - reference: DOI:10.1128/MMBR.00181-23
-      notes: Cells begin accumulating/synthesizing neutral compatible solutes such
-        as glycine betaine, trehalose, and other osmolytes to replace K+ ions.
-  - subject: osmotic_upshift
-    predicate: induces
-    object: compatible_solute_accumulation
-    description: Osmoadaptation transitions from inorganic K+ accumulation to organic
-      osmoprotectants.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2019.02811
-      notes: Cells initially accumulate potassium as an emergency stress reaction
-        and subsequently replace most of this ion with compatible solutes.
-  - subject: compatible_solute_accumulation
-    predicate: supports
-    object: osmoadaptation_under_nacl
-    description: Organic osmolytes stabilize proteins/membranes and raise intracellular
-      osmotic strength without salt-in toxicity.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuaf020
-      notes: Bacteria commonly use compatible solutes - notably glycine betaine, proline,
-        trehalose, ectoine and carnitine - to support osmoadaptation.
-  - subject: ectoine_biosynthesis
-    predicate: has output
-    object: ectoine
-    description: The EctB/EctA/EctC pathway synthesizes the compatible solute ectoine.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2019.02811
-      notes: Ectoine biosynthesis is mediated by three enzymes (EctB, EctA, EctC).
-    predicate_id: RO:0002234
-  - subject: ectoine
-    predicate: contributes to
-    object: compatible_solute_accumulation
-    description: Ectoine is one of the compatible solutes accumulated during osmoadaptation.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuaf020
-      notes: Ectoine is among the compatible solutes bacteria commonly use for osmoprotection.
-    predicate_id: RO:0002326
-  - subject: c_di_amp
-    predicate: decreases
-    object: k_import
-    description: Elevated c-di-AMP downregulates osmoregulatory K+ import.
-    evidence:
-    - reference: DOI:10.1128/MMBR.00181-23
-      notes: High cyclic di-AMP reduces K+ import (review-level regulatory edge).
-    predicate_id: RO:0002212
-  - subject: c_di_amp
-    predicate: controls
-    object: organic_osmolyte_influx_biosynthesis
-    description: c-di-AMP regulates both the influx of compatible organic osmolytes
-      and their biosynthesis.
-    evidence:
-    - reference: DOI:10.1128/JB.00190-24
-      notes: c-di-AMP plays a key role by controlling (i) the influx of physiologically
-        compatible organic osmolytes and (ii) the biosynthesis of such osmolytes.
-    predicate_id: RO:0002211
 curation_history:
 - timestamp: '2026-05-05T01:35:46.841250+00:00'
   curator: seed_from_metpo
@@ -255,4 +181,11 @@ curation_history:
     canonical example(s): Aureivirga marina (NCBITaxon:1182451; DOI:10.1099/ijs.0.043257-0).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T06:54:29Z'
+  curator: codex
+  action: VERIFY_NACL_WIDTH_IN_AUREIVIRGA_MARINA_VI14
+  changes: Convert both endpoints of the NaCl interval for VI.14 from grams per litre
+    to percent mass per volume. Keep the comparison with the type strain and the separate
+    sea salt measurements outside the calculation.
   llm_assisted: true

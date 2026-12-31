@@ -1,8 +1,8 @@
 identifier: traitmech:000117
 label: streptococcus arrangement
-definition: A cell arrangement in which dividing cocci remain attached in chains because
-  successive division planes are parallel and daughter cells do not fully separate.
-definition_source: DOI:10.1128/MMBR.00001-06
+definition: An arrangement in which successive divisions leave cocci attached in a
+  chain.
+definition_source: DOI:10.1371/journal.pone.0198014
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -11,165 +11,218 @@ parent_traits:
 synonyms:
 - synonym_text: chain-forming cocci
   synonym_type: RELATED_SYNONYM
-  source: DOI:10.1128/MMBR.00001-06
+  source: DOI:10.1371/journal.pone.0198014
 evidence:
-- reference: DOI:10.1128/MMBR.00001-06
-  notes: Young's review of the selective value of bacterial shape treats cell arrangement
-    (including chains) as a heritable, division-determined morphology.
-- reference: DOI:10.1038/ncomms4842
-  notes: Daughter-cell separation during division determines whether cocci stay attached
-    in chains versus separating.
+- reference: DOI:10.1371/journal.pone.0198014
+  snippet: cell chains of various lengths
+  notes: The introduction distinguishes pairs from longer chains in ovococci. The
+    related synonym refers to the arrangement of the cells.
+- reference: DOI:10.1128/AEM.00103-08
+  snippet: 3 to 5 cells per chain
+  notes: The authors observed short chains in the parent strains. The difference between
+    carbon sources was transient.
 canonical_examples:
-- taxon_id: NCBITaxon:1314
-  taxon_label: Streptococcus pyogenes
-  note: Chains of cocci (streptococcal arrangement) from division in a single plane.
-  reference: https://www.ncbi.nlm.nih.gov/books/NBK7611/
+- taxon_id: NCBITaxon:416870
+  taxon_label: Lactococcus lactis subsp. cremoris (strain MG1363)
+  reference: DOI:10.1128/AEM.00103-08
+  note: The parent strain formed short chains under the conditions of the microscopy
+    study. A derivative lacking AcmA formed much longer chains.
 causal_graphs:
-- graph_id: streptococcus_parallel_division_chain
-  title: Streptococcus arrangement via parallel division and incomplete separation
-  description: Evidence-backed causal sketch linking parallel division planes and
-    incomplete daughter-cell separation to coccal chains.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: lactococcal_chain_length_and_daughter_separation
+  title: How daughter cells remain joined in a lactococcal chain
+  description: Successive divisions in parallel planes align the daughters. When neighbors
+    stay attached across further divisions, the chain lengthens. AcmA helps shorten
+    chains by separating cells.
+  scope_status: MECHANISTIC
+  scope_notes: The arrangement can occur in more than one genus. Lactococcus lactis
+    MG1363 illustrates the separation step. Direct product analysis identifies the
+    enzyme activity on isolated wall material. Cleavage of the connections between
+    live daughters is a proposed explanation. AcmA does not need to be absent for
+    a short chain to form.
   nodes:
   - node_id: streptococcus_trait
     label: streptococcus arrangement
     node_type: TRAIT
+    description: An arrangement in which successive divisions leave cocci attached
+      in a chain.
     grounding: traitmech:000117
-    description: Dividing cocci remain attached in chains.
-  - node_id: cell_division
-    label: cell division
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0051301
-    description: Bacterial binary fission.
-  - node_id: parallel_division_planes
-    label: parallel division planes
-    node_type: QUALITY
-    description: Successive division planes oriented in parallel.
-  - node_id: daughter_cell_separation
-    label: daughter-cell separation
-    node_type: BIOLOGICAL_PROCESS
-    description: Splitting of the septum so that daughter cells fully separate after
-      division.
-  - node_id: pg_remodeling
-    label: peptidoglycan remodeling
-    node_type: BIOLOGICAL_PROCESS
-    description: Remodeling and cleavage of septal/peripheral peptidoglycan during
-      elongation and division.
-  - node_id: pg_hydrolases
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: peptidoglycan hydrolases
+  - node_id: cell_shape_trait
+    label: cell shape
+    node_type: TRAIT
+    description: A phenotype that describes the characteristic three-dimensional morphological
+      form of a microbial cell, determined by cell wall structure, cytoskeletal elements,
+      and environmental factors.
+    grounding: METPO:1000666
+  - node_id: acma_hydrolase
+    label: AcmA cell wall hydrolase
     node_type: GENE_OR_PROTEIN
-    description: Septal and peripheral PG hydrolases (e.g. FtsEX-PcsB, CbpD) that
-      cleave muropeptides enabling splitting.
-  - node_id: pcsb_autolysin
+    description: The lactococcal autolysin belongs to glycosyl hydrolase family 73.
+      Other family members have different functions.
+    gene_symbols:
+    - acmA
+    protein_examples:
+    - uniprot_id: UniProtKB:A2RHZ5
+      protein_label: Probable N-acetylmuramidase
+      gene_symbol: acmA
+      taxon_id: NCBITaxon:416870
+      taxon_label: Lactococcus lactis subsp. cremoris (strain MG1363)
+      entry_status: REVIEWED
+      proteome_id: UP000000364
+      entry_version: 101
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: AcmA helps separate daughter cells by hydrolyzing peptidoglycan. The UniProt
+        name preserves an earlier prediction. Product analysis supports glucosaminidase
+        activity.
+      evidence:
+      - reference: DOI:10.1128/JB.177.6.1554-1563.1995
+        snippet: cremoris MG1363 encoding a peptidoglycan hydrolase
+        notes: The paper identifies acmA in the same strain as the reviewed protein
+          at llmg_0280.
+    grounding: InterPro:IPR051056
+  - node_id: acma_glucosaminidase_activity
+    label: N-acetylglucosaminidase activity on peptidoglycan
+    node_type: MOLECULAR_FUNCTION
+    description: Hydrolysis of glycan bonds in peptidoglycan by a glucosaminidase.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: PcsB autolysin
-    node_type: GENE_OR_PROTEIN
-    description: Essential PG autolysin coordinating PG remodeling with cell division.
-  - node_id: ftsex_complex
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FtsEX complex
-    node_type: GENE_OR_PROTEIN
-    description: Membrane complex required for PcsB autolysin function.
-  - node_id: lipoteichoic_acid
-    label: lipoteichoic acid
+    grounding_notes: GO:0016231 specifies hydrolysis of terminal residues. Product
+      analysis establishes glucosaminidase activity on peptidoglycan without establishing
+      a requirement for terminal residues.
+  - node_id: peptidoglycan
+    label: peptidoglycan
     node_type: CHEMICAL
-    description: Cell-wall anionic polymer involved in proper cell shape and division.
-    grounding: CHEBI:28640
+    description: The polymer that connects sugar chains through peptide crosslinks
+      in the bacterial wall.
+    grounding: CHEBI:8005
+  - node_id: peptidoglycan_breakdown
+    label: peptidoglycan catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Enzymes cleave the wall polymer into smaller fragments.
+    grounding: GO:0009253
+  - node_id: release_of_lactococcal_daughters
+    label: separation of daughter cells after division
+    node_type: BIOLOGICAL_PROCESS
+    description: Adjacent cells detach when the wall material joining them gives way.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observable outcome is detachment of lactococci. GO:0000920
+      would specify enzymatic digestion of septal material, which the microscopy study
+      infers from the loss of connections.
+  - node_id: parallel_septal_orientation
+    label: parallel planes of successive divisions
+    node_type: QUALITY
+    description: Successive divisions partition the cells across their long axis.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The orientation relates two or more successive divisions. A division
+      site term on its own does not describe this angle.
+  - node_id: persistent_daughter_junctions
+    label: continued attachment across successive divisions
+    node_type: STATE
+    description: Earlier daughters remain joined as further divisions add cells to
+      the group.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This state requires a connection that persists beyond one division.
+      It distinguishes a chain of relatives from a pair or an aggregate of unrelated
+      cells.
   edges:
-  - subject: parallel_division_planes
-    predicate: causes
-    object: streptococcus_trait
-    description: Parallel successive division planes with incomplete daughter separation
-      produce coccal chains.
+  - subject: streptococcus_trait
+    predicate: is a
+    object: cell_shape_trait
+    description: TraitMech places this arrangement under cell shape.
     evidence:
-    - reference: DOI:10.1038/ncomms4842
-      notes: Daughter-cell separation during division determines whether cocci stay
-        attached in chains.
-    predicate_id: biolink:causes
-  - subject: cell_division
+    - reference: https://w3id.org/metpo/1000666
+      snippet: three-dimensional morphological form of a microbial cell
+      notes: The release defines cell shape. TraitMech supplies the placement of this
+        local term for an arrangement of cells.
+    predicate_id: rdfs:subClassOf
+  - subject: acma_hydrolase
+    predicate: enables
+    object: acma_glucosaminidase_activity
+    description: Chromatography of the digestion products identified the activity
+      of AcmA.
+    evidence:
+    - reference: DOI:10.1111/j.1742-4658.2005.04706.x
+      snippet: AcmA is an N-acetylglucosaminidase
+      notes: The reaction products provide stronger evidence for specificity than
+        sequence similarity to a muramidase.
+    predicate_id: RO:0002327
+  - subject: acma_glucosaminidase_activity
+    predicate: has input
+    object: peptidoglycan
+    description: AcmA cleaves peptidoglycan. The biochemical assay used wall material
+      from another species.
+    evidence:
+    - reference: DOI:10.1111/j.1742-4658.2005.04706.x
+      snippet: Bacillus subtilis peptidoglycan
+      notes: The assay identifies the substrate. It does not localize the reaction
+        in lactococci.
+    predicate_id: RO:0002233
+  - subject: acma_glucosaminidase_activity
+    predicate: part of
+    object: peptidoglycan_breakdown
+    description: Hydrolysis releases fragments of the wall polymer.
+    evidence:
+    - reference: DOI:10.1111/j.1742-4658.2005.04706.x
+      snippet: muropeptides released
+      notes: The investigators analyzed the fragments by liquid chromatography.
+    predicate_id: biolink:part_of
+  - subject: peptidoglycan_breakdown
+    predicate: contributes to
+    object: release_of_lactococcal_daughters
+    description: Cleavage of wall material can free neighboring cells. The authors
+      propose that AcmA cuts the bridges between them.
+    evidence:
+    - reference: DOI:10.1128/AEM.00103-08
+      snippet: connected via PG bridges
+      notes: The authors report these connections in the MG1363 derivative but mark
+        the microscopy data as not shown. Direct cleavage at the junction remains
+        an inference.
+    predicate_id: RO:0002326
+  - subject: acma_hydrolase
+    predicate: participates in
+    object: release_of_lactococcal_daughters
+    description: Lactococci lacking AcmA separate less readily.
+    evidence:
+    - reference: DOI:10.1128/JB.177.6.1554-1563.1995
+      snippet: AcmA is required for cell separation
+      notes: The authors infer this role from chain length in the MG1363 derivative.
+    - reference: DOI:10.1111/j.1742-4658.2005.04706.x
+      snippet: separation of the producer cells
+      notes: The binding study distinguishes cell separation from activity against
+        isolated wall material.
+    predicate_id: biolink:participates_in
+  - subject: release_of_lactococcal_daughters
+    predicate: inhibits
+    object: persistent_daughter_junctions
+    description: Detachment breaks an existing chain into smaller groups or individual
+      cells.
+    evidence:
+    - reference: DOI:10.1128/AEM.00103-08
+      snippet: shortened up to the level of single cells
+      notes: Figure 4 concerns AcmA-containing supernatant. Other components could
+        contribute.
+    predicate_id: RO:0002212
+  - subject: parallel_septal_orientation
+    predicate: contributes to
+    object: streptococcus_trait
+    description: Parallel divisions place successive daughters along the same axis.
+      The cells can still separate into pairs.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0198014
+      snippet: divide in parallel planes
+      notes: The paper describes this geometry for ovococci in general. The separation
+        studies do not measure the angles in each chain.
+    predicate_id: RO:0002326
+  - subject: persistent_daughter_junctions
     predicate: confers
     object: streptococcus_trait
-    description: Bacterial cell division underlies coccal chain formation.
+    description: When cells divide across the same axis and older junctions persist,
+      successive daughters form a chain.
     evidence:
-    - reference: DOI:10.1128/MMBR.00001-06
-      notes: Young treats chain arrangement as a heritable, division-determined morphology.
+    - reference: DOI:10.1128/JB.177.6.1554-1563.1995
+      snippet: grew as long chains
+      notes: The increase in chain length supports a contribution from incomplete
+        separation. It does not show that all short chains lack AcmA.
     predicate_id: METPO:2007700
-  - subject: parallel_division_planes
-    predicate: enables
-    object: cell_division
-    description: Ovococci divide in successive parallel planes perpendicular to the
-      long axis.
-    evidence:
-    - reference: DOI:10.1128/mSphere.00119-21
-      notes: Ovococci are elongated ellipsoids divided in successive parallel planes
-        perpendicular to their long axis.
-    predicate_id: RO:0002327
-  - subject: pg_hydrolases
-    predicate: enables
-    object: pg_remodeling
-    description: PG hydrolases release nascent glycan strands and cleave muropeptides,
-      enabling PG remodeling and eventual splitting.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2021.737396
-      notes: PG hydrolases are required to release nascent glycan strands and cleave
-        muropeptides, enabling integration of new material and eventual splitting.
-    predicate_id: RO:0002327
-  - subject: pcsb_autolysin
-    predicate: promotes
-    object: pg_remodeling
-    description: PcsB PG remodeling activity is coordinated with cell division.
-    evidence:
-    - reference: DOI:10.1128/mSphere.00119-21
-      notes: The PG remodeling activity by PcsB is coordinated with cell division
-        through its interaction with the FtsEX complex.
-    predicate_id: RO:0002213
-  - subject: ftsex_complex
-    predicate: required for
-    object: pcsb_autolysin
-    description: The FtsEX complex is required for PcsB autolysin function.
-    evidence:
-    - reference: DOI:10.1128/mSphere.00119-21
-      notes: PcsB is the only essential PG autolysin, and the FtsEX complex is required
-        for the PcsB function.
-  - subject: pg_remodeling
-    predicate: promotes
-    object: daughter_cell_separation
-    description: Septal PG remodeling/splitting enables daughter cells to separate;
-      failure maintains chains.
-    evidence:
-    - reference: DOI:10.1128/mSphere.00119-21
-      notes: Part of the residual structure of PG did not fully disintegrate, resulting
-        in incomplete cell separation (chain phenotype).
-    predicate_id: RO:0002213
-  - subject: daughter_cell_separation
-    predicate: prevents
-    object: streptococcus_trait
-    description: Complete daughter-cell separation prevents chain formation; its failure
-      produces chains.
-    evidence:
-    - reference: DOI:10.1038/ncomms4842
-      notes: Daughter-cell separation during division determines whether cocci stay
-        attached in chains versus separating.
-    predicate_id: RO:0002212
-  - subject: lipoteichoic_acid
-    predicate: promotes
-    object: cell_division
-    description: Lipoteichoic acid supports proper cell shape and bacterial division.
-    evidence:
-    - reference: DOI:10.1186/s13567-024-01287-w
-      notes: LTA is involved in maintaining proper cell shape and influences cell
-        shape and bacterial division.
-    predicate_id: RO:0002213
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -218,4 +271,12 @@ curation_history:
     the tranche: set graph scope streptococcus_parallel_division_chain=NONMECHANISTIC
     with scope_notes; marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (pg_hydrolases, pcsb_autolysin, ftsex_complex).'
+  llm_assisted: true
+- timestamp: '2026-12-18T16:02:21Z'
+  curator: codex
+  action: DISTINGUISH_PARALLEL_DIVISIONS_FROM_SEPARATION_IN_LACTOCOCCAL_CHAINS
+  changes: Use the observed changes in chain length in Lactococcus lactis to distinguish
+    separation from division geometry. Resolve the conflict between the predicted
+    muramidase name and measured glucosaminidase activity. Limit bridge cleavage to
+    the authors’ interpretation and update the definition, synonym and example sources.
   llm_assisted: true

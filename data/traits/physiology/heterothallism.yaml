@@ -22,31 +22,22 @@ evidence:
     The historical teleomorph name in this abstract is not used as a current taxonomy
     mapping.
 - reference: DOI:10.1534/genetics.111.136358
-  snippet: Coexpression of pre-2 and ccg-4 in the mat A background leads to self-attraction
-    and development of barren perithecia without ascospores.
-  notes: Kim et al. (2012), PMID:22298702. Exact scientific-abstract sentence directly
-    retrieved from Europe PMC core metadata. Neurospora crassa experiments distinguish
-    receptor/pheromone identity from completion of sexual reproduction. The quoted
-    engineered coexpression phenotype is not self-fertility; attraction and fruiting-body
-    initiation alone are insufficient readouts. Forced heterokaryon experiments require
-    mating-type genes in different nuclei for meiosis and sexual sporulation in this
-    study, not a universal fungal architecture. Full text, figures, strain provenance
-    and supplements remain uninspected after PMC access challenges and a full-text
-    API error. This citation supports readout limits, not an independent natural canonical
-    example or a protein-resolved causal graph.
+  snippet: self-attraction and development of barren perithecia without ascospores.
+  notes: Kim et al. (2012), PMID:22298702, abstract. Coexpression of pre-2 and ccg-4
+    in a mat A strain induced this response. The forced heterokaryon experiments separate
+    receptor and pheromone compatibility from the later requirement for different
+    nuclear mating types. Only the indexed abstract was available for this assessment.
+    The exact experimental alleles and strain histories remain unresolved.
 - reference: DOI:10.1371/journal.pgen.1006981
   snippet: Heterothallic progeny can mate only with homothallic strains, and progeny
     also segregate 50% homothallic, 50% heterothallic.
-  notes: 'Yun et al. (2017), PMID:28892488. Exact sentence of scientific abstract
-    abstract1 in PMC5608430 full-text XML, distinct from the author summary. Chromocrea
-    spinulosa includes self-fertile and partner-dependent strains: self-sterile here
-    does not mean unable to reproduce sexually with a compatible partner. The stated
-    compatibility and segregation are source-specific, not requirements for all heterothallic
-    fungi. Strain/culture Methods and Conclusions were also read. Cs23 and Cs27 natural
-    provenance, most experiments, actual figures and supplements remain unverified.
-    Nuclear-level heterothallic recognition within a self-fertile organism is not
-    organism-level partner dependence. No canonical example is inferred from unstable
-    Cs27-derived MAT transformants or from reference-strain labels.'
+  notes: Yun et al. (2017), PMID:28892488, scientific abstract in PMC5608430. This
+    compatibility pattern concerns the progeny described there. Figures 4 and 6 also
+    document progeny from a cross between self-sterile Cs27 and the engineered T10
+    strain. That comparison illustrates the distinction between inability to self
+    and infertility. It does not establish the same compatibility rule for the transformants
+    or resolve the inconsistent repeat names in the paper. Natural provenance and
+    long-term stability require separate checks.
 discussions:
 - discussion_id: heterothallism-trait-scope
   prompt: Keep partner dependence distinct from sterility and nuclear recognition.
@@ -64,17 +55,17 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-04'
 - discussion_id: heterothallism-examples-and-mechanism
-  prompt: Verify natural isolates and complete-cycle evidence before expanding the
-    record.
+  prompt: Verify natural strain provenance and the later stages of the sexual cycle.
   kind: CURATION_TODO
   status: OPEN
-  rationale: Read the uninspected methods, figures and supplements and resolve natural
-    strain provenance and active taxonomy before adding canonical examples. Separate
-    completed meiosis and sexual progeny from attraction, hyphal fusion, fruiting-body
-    initiation and MAT sequence content. Resolve native protein accessions and experimental
-    dependencies before adding mechanistic edges; do not use a NONMECHANISTIC graph
-    to bypass unresolved grounding. Preserve actual abstract-resolver verdicts separately
-    from manual source-section checks.
+  rationale: The N. crassa graph links reciprocal receptor phenotypes to nuclear delivery
+    and the genetic requirement for sexual progeny. Reconcile the two OR74A reference
+    proteins with the precise experimental backgrounds before making allele-specific
+    claims. Check the full genetic studies and strain histories before extending this
+    species example to individual isolates. Test any proposed block to additional
+    nuclear entry separately from the requirement for complementary mating types.
+    Retain the distinction between reproductive dependence of an individual and nuclear
+    recognition inside a self-fertile organism.
   posed_by: codex
   posed_date: '2026-10-04'
 curation_history:
@@ -88,3 +79,227 @@ curation_history:
     phenotype. Deferred natural canonical examples, lexical mappings and protein-resolved
     graphs.
   llm_assisted: true
+- timestamp: '2026-12-16T14:54:14Z'
+  curator: codex
+  action: ADD_NEUROSPORA_PARTNER_RECOGNITION_MECHANISM
+  changes: Distinguish the two pheromone receptors in Neurospora crassa. Connect directional
+    growth, fusion and nuclear migration to compatible mating and document where the
+    reproductive evidence comes from separate crosses. Verify sixteen excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: neurospora_partner_recognition_and_nuclear_delivery
+  title: Mate recognition and delivery of a complementary nucleus in Neurospora crassa
+  description: Depending on which partner forms the receptive hypha, PRE-1 or PRE-2
+    guides its growth toward the other mating type. After cell fusion a donor nucleus
+    can reach the developing fruiting body, where both mating types are needed for
+    sexual development.
+  scope_status: MECHANISTIC
+  scope_notes: This route concerns crosses between self-sterile Neurospora crassa
+    strains. The two receptor edges describe reciprocal crosses. They do not imply
+    a requirement for both receptors in one cell. Either mating type can supply the
+    receptive hypha. Attraction, nuclear entry and initiation of a fruiting body are
+    each insufficient evidence of completed sexual reproduction. The mating-type requirement
+    in separate nuclei comes from genetic experiments. It need not imply separate
+    individuals in other fungi.
+  nodes:
+  - node_id: heterothallism_pre1
+    label: PRE-1 mating pheromone receptor
+    node_type: GENE_OR_PROTEIN
+    description: A receptor used by the female structure in one direction of an opposite
+      mating-type cross.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR001499 describes the wider STE3 family. Membership alone does
+      not identify the PRE-1 receptor or establish its role in the mat A partner.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q7RWV5
+      protein_label: Pheromone receptor PRE-1
+      gene_symbol: pre-1
+      taxon_id: NCBITaxon:367110
+      taxon_label: Neurospora crassa OR74A
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 85
+      sequence_version: 2
+      proteome_id: UP000001805
+      role: PRE-1 mediates the response of mat A female structures to a mat a partner.
+        In the OR74A reference, Gene 3872329 links pre-1 to NCU00138 on chromosome
+        III. UniProt infers the 724-residue protein by homology. The reference sequence
+        does not establish the exact allele in the experimental strains.
+      evidence:
+      - reference: DOI:10.1111/j.1365-2958.2004.04096.x
+        snippet: PRE-1 is a pheromone receptor
+        notes: Kim and Borkovich (2004), abstract. The authors propose this role from
+          sequence and female fertility phenotypes. Coupling to a particular G protein
+          remains an interpretation.
+  - node_id: heterothallism_pre2
+    label: PRE-2 mating pheromone receptor
+    node_type: GENE_OR_PROTEIN
+    description: A receptor used by the female structure in the reciprocal cross.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR000366 covers the STE2 family. It cannot specify the PRE-2
+      receptor or establish the mating-type dependence of its function.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q1K6I3
+      protein_label: Pheromone receptor PRE-2
+      gene_symbol: pre-2
+      taxon_id: NCBITaxon:367110
+      taxon_label: Neurospora crassa OR74A
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 55
+      sequence_version: 1
+      proteome_id: UP000001805
+      role: PRE-2 mediates the response of mat a female structures to a mat A partner.
+        In the OR74A reference, Gene 3875871 links pre-2 to NCU05758 on chromosome
+        VII. UniProt infers the 566-residue protein by homology. The reference sequence
+        does not establish the exact allele in the experimental strains.
+      evidence:
+      - reference: DOI:10.1534/genetics.111.136358
+        snippet: PRE-2 pheromone receptor
+        notes: Kim et al. (2012), abstract. The authors report expression in reproductive
+          structures and a mating-type-specific defect in female function.
+  - node_id: heterothallism_attraction
+    label: chemotropism
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0043577
+    description: The trichogyne, a receptive hypha, grows toward a conidium that supplies
+      a compatible pheromone signal.
+  - node_id: heterothallism_fusion
+    label: cell-cell fusion
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0140253
+    description: The trichogyne and conidium connect their cytoplasms. The parental
+      nuclei remain separate during entry.
+  - node_id: heterothallism_migration
+    label: nuclear migration
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0007097
+    description: A donor nucleus travels inside the trichogyne to the developing fruiting
+      body, the protoperithecium.
+  - node_id: heterothallism_completion
+    label: completion of sexual reproduction with complementary mating types in separate
+      nuclei
+    node_type: BIOLOGICAL_PROCESS
+    description: The partners supply distinct nuclei carrying mat A and mat a. Their
+      presence in the developing sexual tissue permits progression to meiosis and
+      ascospore formation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0019953 covers sexual reproduction generally. The requirement
+      for distinct nuclei carrying complementary mating types is central to this step
+      and is absent from the broader process.
+  - node_id: heterothallism_trait
+    label: heterothallism
+    node_type: TRAIT
+    grounding: traitmech:000610
+    description: A self-sterile individual can complete its sexual cycle with a compatible
+      partner.
+  edges:
+  - subject: heterothallism_pre1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: heterothallism_attraction
+    description: In a mat A female, PRE-1 promotes directed trichogyne growth toward
+      mat a cells.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2004.04096.x
+      snippet: Protoperithecia from Deltapre-1 mat A mutants do not undergo fertilization
+      notes: Kim and Borkovich (2004), abstract. The authors trace most of the defect
+        to failed recognition and fusion and describe defects in growth toward males.
+        Male fertility, vegetative growth and heterokaryon formation were largely
+        preserved.
+    - reference: DOI:10.1128/EC.5.3.544-554.2006
+      snippet: unable to attract mat a and mat A trichogynes
+      notes: Kim and Borkovich (2006), abstract. The second comparison concerns mat
+        a males lacking mfa-1 and mat A female structures. The reciprocal combination
+        with the same deletion retained attraction and fertility. Direct ligand binding
+        was not measured here.
+  - subject: heterothallism_pre2
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: heterothallism_attraction
+    description: In a mat a female, PRE-2 promotes directed trichogyne growth toward
+      mat A cells.
+    evidence:
+    - reference: DOI:10.1534/genetics.111.136358
+      snippet: Δpre-2 mat a females do not respond chemotropically
+      notes: Kim et al. (2012), abstract. The deletion disrupted attraction to mat
+        A males and prevented mature fruiting bodies and ascospores in this comparison.
+    - reference: DOI:10.1128/EC.5.3.544-554.2006
+      snippet: enabled mat a males to attract mat a trichogynes
+      notes: Kim and Borkovich (2006), abstract. Changing the male pheromone changed
+        which partner it attracted. Further perithecial differentiation failed in
+        this same-type pairing.
+  - subject: heterothallism_attraction
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: heterothallism_fusion
+    description: Directed growth brings the receptive hypha into contact with a compatible
+      conidium for fusion. Attraction alone cannot ensure successful fusion.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2004.04096.x
+      snippet: recognize and fuse with mat a cells
+      notes: Kim and Borkovich (2004), abstract. The pre-1 mutant lost these linked
+        abilities. The experiment does not isolate a separate role in membrane merger.
+    - reference: DOI:10.1128/Spectrum.00335-21
+      snippet: fuse with conidia
+      notes: Brun et al. (2021), Results and Figures 1 and 2. The images follow growth
+        toward a conidium, coiling and subsequent nuclear entry. The authors could
+        not time membrane merger directly.
+  - subject: heterothallism_fusion
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: heterothallism_migration
+    description: Cytoplasmic continuity lets donor nuclei enter the receptive hypha
+      and move along it.
+    evidence:
+    - reference: DOI:10.1128/Spectrum.00335-21
+      snippet: Entry of male nuclei into trichogynes
+      notes: Brun et al. (2021), Results and Figure 2A. Two red donor nuclei passed
+        into a filament containing green resident nuclei. The labels remained distinct
+        during migration.
+  - subject: heterothallism_migration
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: heterothallism_completion
+    description: In a cross between separate individuals, migration delivers a nucleus
+      of the complementary mating type to the developing sexual tissue.
+    evidence:
+    - reference: DOI:10.1128/Spectrum.00335-21
+      snippet: the conidial nuclei travel to the protoperithecium
+      notes: Brun et al. (2021), Results and Figure 6. Of six tracked donor nuclei,
+        the authors followed number 4 from conidium B into the protoperithecium. Only
+        two recordings followed multiple nuclei through entry. A block to further
+        entry remains hypothetical.
+    - reference: DOI:10.1534/genetics.111.136358
+      snippet: in two different nuclei
+      notes: Kim et al. (2012), abstract. The authors distinguish the nuclear requirement
+        for meiosis and sexual sporulation from the pheromone signal. Forced heterokaryons
+        bypass the normal encounter and help separate the two requirements.
+  - subject: heterothallism_completion
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: heterothallism_trait
+    description: A self-sterile strain needs the other partner to supply the complementary
+      nuclear mating type for sexual reproduction.
+    evidence:
+    - reference: DOI:10.1128/Spectrum.00335-21
+      snippet: only occurs with opposite mating-type partners
+      notes: Brun et al. (2021), Introduction. The authors state the organism-level
+        requirement in N. crassa. The imaging experiments resolve delivery of the
+        donor nucleus.
+    - reference: DOI:10.1128/EC.5.3.544-554.2006
+      snippet: self-sterile filamentous fungus
+      notes: Kim and Borkovich (2006), abstract. The study connects mating-type-specific
+        defects in attraction to the loss of sexual progeny. An engineered signal
+        that stimulated the same strain produced barren fruiting bodies.
+canonical_examples:
+- taxon_id: NCBITaxon:5141
+  taxon_label: Neurospora crassa
+  reference: DOI:10.1128/Spectrum.00335-21
+  note: Species-level example. Brun et al. describe the opposite mating-type requirement
+    and show wild-type 74a and 74A partners in Figure 1C. The micrograph shows contact
+    and coiling. The labeled nuclear trajectories come from separate crosses. Kim
+    and Borkovich (2006) report self-sterility and mating-type-dependent fertility,
+    and Kim et al. (2012) test sexual sporulation. The NCBI lineage of OR74A confirms
+    the species identity. These sources do not establish a complete cycle for each
+    named wild stock or its provenance in nature.

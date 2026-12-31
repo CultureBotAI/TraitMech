@@ -35,185 +35,417 @@ canonical_examples:
     that also reduced swimming and swarming, so pleiotropy is possible. Exemplifies
     non-flagellar surface motility, a mechanism independent of the flagellar motor.'
   reference: DOI:10.1038/s41467-024-52732-5
+- taxon_id: NCBITaxon:3055
+  taxon_label: Chlamydomonas reinhardtii
+  reference: DOI:10.1038/s41598-020-79887-7
+  note: Coppola and Kantsler measured the swimming speed of wild-type cells after
+    the pump stopped. The tracks in Figure 3 show individual cells moving through
+    the liquid. This example concerns swimming itself, independent of any preference
+    for a particular viscosity.
 causal_graphs:
 - graph_id: motility_locomotion_machinery
   scope_status: NONMECHANISTIC
-  scope_notes: Motility is an upper phenotype class spanning flagellar, gliding, twitching,
-    and archaellar mechanisms. The graph catalogs alternatives rather than asserting
-    one mechanism shared by every motile organism.
-  title: Bacterial motility machinery
-  description: Evidence-backed causal sketch linking motility to flagella, type IV
-    pili, gliding systems, chemotaxis, and energy transduction.
+  scope_notes: Motility describes the capacity for independent movement. Each branch
+    illustrates a different way to move or a control specific to one mode of movement.
+    The examples come from different organisms.
+  title: How bacteria and archaea move
+  description: Rotating filaments propel swimming cells. Bacteria can also move on
+    surfaces by pulling on attached pili or by gliding as surface adhesins move. The
+    examples of motor control here concern bacterial flagella.
   nodes:
   - node_id: motility_trait
     label: motility
     node_type: TRAIT
     grounding: METPO:1000701
     description: Independent movement through the environment.
+  - node_id: proton_motive_force
+    label: proton motive force
+    node_type: STATE
+    description: Electrochemical gradient of protons across the inner membrane of
+      Escherichia coli.
+    grounding: METPO:1007500
   - node_id: flagellar_motor
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The flagellar motor is a lineage-variable multisubunit assembly;
-      no single verified complex term covers this broad contextual node.
-    label: flagellar motor
+    label: bacterial-type flagellum motor
     node_type: GENE_OR_PROTEIN
-    description: Rotary motor that powers flagellar swimming or swarming.
+    description: Rotary complex that turns a bacterial flagellar filament.
+    grounding: GO:0120100
+  - node_id: flagellar_swimming
+    label: bacterial-type flagellum-dependent swimming motility
+    node_type: BIOLOGICAL_PROCESS
+    description: Movement through liquid driven by rotation of bacterial flagella.
+    grounding: GO:0071977
+  - node_id: chemotaxis_signaling
+    label: regulation of bacterial-type flagellum-dependent cell motility
+    node_type: BIOLOGICAL_PROCESS
+    description: In the E. coli example, chemotactic signals alter the direction of
+      motor rotation.
+    grounding: GO:1902021
+  - node_id: c_di_gmp
+    label: c-di-GMP
+    node_type: CHEMICAL
+    description: Cyclic di-GMP, a second messenger that binds the motor regulator
+      YcgR.
+    grounding: CHEBI:49537
   - node_id: type_iv_pilus
     label: type IV pilus
     node_type: GENE_OR_PROTEIN
-    description: Dynamic pilus that powers twitching and related surface motility.
+    description: Dynamic protein filament that can attach to a surface and transmit
+      force to a cell.
     grounding: GO:0044096
-  - node_id: gliding_motility_machinery
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Gliding motility uses unrelated machineries in different lineages,
-      so no single protein-family or complex term denotes this umbrella.
-    label: gliding motility machinery
-    node_type: GENE_OR_PROTEIN
-    description: Cell-envelope motors and adhesins that move bacteria over surfaces
-      without flagella.
-  - node_id: ion_motive_force
-    label: ion motive force
-    node_type: BIOLOGICAL_PROCESS
-    description: Electrochemical ion gradient used to power motility motors.
-  - node_id: chemotaxis_signaling
-    label: chemotaxis signaling
-    node_type: BIOLOGICAL_PROCESS
-    description: Signal transduction that changes motility direction in response to
-      environmental cues.
-    grounding: GO:0006935
-  - node_id: twitching_motility
-    label: twitching motility
-    node_type: TRAIT
-    description: Form of bacterial surface translocation powered by type IV pili.
   - node_id: pilb_extension_atpase
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The contextual graph supports a PilB-like extension ATPase but
-      does not identify one exact family term across all twitching systems.
     label: PilB extension ATPase
     node_type: GENE_OR_PROTEIN
-    description: Homohexameric ATPase that drives type IV pilus extension.
+    description: Type IVa pilus assembly ATPase in the illustrated extension cycle.
+    grounding: InterPro:IPR013374
   - node_id: pilt_retraction_atpase
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The contextual graph supports a PilT-like retraction ATPase but
-      does not identify one exact family term across all twitching systems.
     label: PilT retraction ATPase
     node_type: GENE_OR_PROTEIN
-    description: Antagonistic ATPase that drives type IV pilus retraction.
+    description: ATPase that drives shortening of the pilus in the illustrated system.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The example distinguishes PilT from the related ATPase PilU.
+      A broader secretion ATPase family would conflate their roles.
+  - node_id: t4p_extension
+    label: type IV pilus extension
+    node_type: BIOLOGICAL_PROCESS
+    description: Elongation of a pilus that can then engage a surface.
   - node_id: t4p_retraction
     label: type IV pilus retraction
     node_type: BIOLOGICAL_PROCESS
-    description: Retraction of type IV pili that generates pulling forces.
-  - node_id: c_di_gmp
-    label: cyclic di-GMP
-    node_type: CHEMICAL
-    description: Second messenger that inversely regulates motility and biofilm formation.
-    grounding: CHEBI:49537
-  - node_id: archaellum
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The archaellum is a multisubunit archaeal motility assembly rather
-      than one protein-family entity.
-    label: archaellum
+    description: Shortening of a pilus that can pull the cell when the pilus is attached.
+  - node_id: twitching_motility
+    label: type IV pilus-dependent motility
+    node_type: BIOLOGICAL_PROCESS
+    description: The example here is twitching, in which successive pilus movements
+      displace cells across a surface.
+    grounding: GO:0043107
+  - node_id: gliding_motility_machinery
+    label: Gld and Spr gliding machinery
     node_type: GENE_OR_PROTEIN
-    description: Archaeal rotary propulsion filament, the analogue of the bacterial
-      flagellum.
+    description: Proteins involved in moving the surface adhesin SprB in Flavobacterium
+      johnsoniae.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The example includes a moving adhesin and several components
+      of its transport machinery. A single family term for SprB would cover only the
+      adhesin.
+  - node_id: gliding_motility
+    label: cell surface adhesin-mediated gliding motility
+    node_type: BIOLOGICAL_PROCESS
+    description: Movement over a surface as the gliding cell moves relative to an
+      attached adhesin.
+    grounding: GO:0071980
+  - node_id: archaellum
+    label: archaellum
+    node_type: ORGANELLE
+    description: Archaeal rotary appendage. The Halobacterium salinarum study uses
+      the historical term flagellum.
+    grounding: GO:0097589
+  - node_id: archaellar_swimming
+    label: archaeal-type flagellum-dependent cell motility
+    node_type: BIOLOGICAL_PROCESS
+    description: Swimming driven by a rotating bundle of archaella in H. salinarum.
+    grounding: GO:0097590
   edges:
-  - subject: flagellar_motor
-    predicate: confers
-    object: motility_trait
-    description: Rotary flagellar motors enable bacterial swimming and related motility
-      modes.
-    evidence:
-    - reference: DOI:10.1038/s41579-021-00626-4
-      snippet: allow bacteria to move around
-      notes: Review summarizes flagellar machinery as a major bacterial motility mechanism.
-    predicate_id: METPO:2007700
-  - subject: type_iv_pilus
-    predicate: confers
-    object: motility_trait
-    description: Type IV pili enable twitching motility through extension, adhesion,
-      and retraction.
-    evidence:
-    - reference: DOI:10.1038/s41579-019-0195-4
-      snippet: Cycles of pilus extension, binding and retraction
-      notes: Supports type IV pili as motility appendages.
-    predicate_id: METPO:2007700
-  - subject: gliding_motility_machinery
-    predicate: confers
-    object: motility_trait
-    description: Gliding machinery allows surface movement without external flagella.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.55.1.49
-      snippet: move actively over surfaces
-      notes: Supports gliding as an active bacterial movement mechanism.
-    predicate_id: METPO:2007700
-  - subject: ion_motive_force
+  - subject: proton_motive_force
     predicate: powers
     object: flagellar_motor
-    description: Ion motive force powers rotation of many bacterial flagellar motors.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2021.659464
-      snippet: relationship between the IMF and the functioning
-      notes: Supports ion motive force powering the bacterial flagellar motor.
     predicate_id: METPO:2007900
-  - subject: chemotaxis_signaling
-    predicate: regulates
-    object: motility_trait
-    description: Chemotaxis signaling regulates the direction and pattern of bacterial
-      movement.
+    description: The E. coli motor draws energy from the proton gradient across the
+      membrane.
     evidence:
-    - reference: DOI:10.3390/biom9070279
-      snippet: chemotactic signaling pathways regulate the direction
-      notes: Supports chemotaxis control of flagella-driven motility.
-    predicate_id: RO:0002211
-  - subject: type_iv_pilus
-    predicate: drives
-    object: twitching_motility
-    description: Type IV pili power twitching, a form of bacterial surface translocation.
+    - reference: DOI:10.1073/pnas.1533395100
+      snippet: A protonmotive force (pmf) across the cell's inner membrane powers
+        the flagellar rotary motor of Escherichia coli.
+      notes: Abstract. The authors compared two motors on the same cell and related
+        speed to proton motive force under different loads. The energy source here
+        applies to the proton-driven motor.
+  - subject: flagellar_motor
+    predicate: enables
+    object: flagellar_swimming
+    predicate_id: RO:0002327
+    description: Rotary motors turn the helical filaments that propel swimming bacteria.
     evidence:
-    - reference: DOI:10.1128/msphere.00390-24
-      notes: Twitching motility is a form of bacterial surface translocation powered
-        by the type IV pilus (T4P).
-  - subject: pilb_extension_atpase
-    predicate: drives extension of
-    object: type_iv_pilus
-    description: PilB ATPase drives extension of the type IV pilus.
-    evidence:
-    - reference: DOI:10.1128/jb.00359-24
-      notes: PilB is the homohexameric extension ATPase of the type IV pilus.
-  - subject: pilt_retraction_atpase
-    predicate: drives retraction of
-    object: type_iv_pilus
-    description: PilT ATPase drives retraction of the type IV pilus.
-    evidence:
-    - reference: DOI:10.1128/jb.00359-24
-      notes: Retraction is carried out by the antagonistic ATPase PilT.
-  - subject: t4p_retraction
-    predicate: generates
-    object: twitching_motility
-    description: Type IV pilus retraction generates the pulling forces underlying
-      twitching motility.
-    evidence:
-    - reference: DOI:10.1128/jb.00442-23
-      notes: T4P retraction generates the pulling forces underlying twitching motility.
-    predicate_id: biolink:produces
-  - subject: c_di_gmp
-    predicate: inhibits
-    object: motility_trait
-    description: Cyclic di-GMP inhibits motility; lowering c-di-GMP relieves this
-      inhibition.
-    evidence:
-    - reference: DOI:10.1038/s42003-024-07392-y
-      notes: Lower c-di-GMP relieves its inhibition on motility (generic c-di-GMP
-        -> motility edge).
-    predicate_id: RO:0002212
-  - subject: archaellum
+    - reference: DOI:10.1128/JB.01501-06
+      snippet: Bacteria swim by rotating long thin helical filaments, each driven
+        at its base by a reversible rotary motor.
+      notes: Abstract. The authors measured bundle rotation, body rotation and swimming
+        speed in E. coli.
+  - subject: flagellar_swimming
     predicate: confers
     object: motility_trait
-    description: The archaellum enables swimming motility in archaea, analogous to
-      the bacterial flagellum.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-50277-1
-      notes: The archaellum enables cell motility in archaea.
     predicate_id: METPO:2007700
+    description: A rotating bundle of flagella propels the cell through liquid.
+    evidence:
+    - reference: DOI:10.1128/JB.01501-06
+      snippet: their filaments form bundles that drive the cells forward
+      notes: Abstract. This describes a run by a cell with flagella distributed over
+        its surface.
+  - subject: chemotaxis_signaling
+    predicate: regulates
+    object: flagellar_swimming
+    predicate_id: RO:0002211
+    description: Chemotactic signals influence the direction of swimming by changing
+      how the motors switch.
+    evidence:
+    - reference: DOI:10.1073/pnas.1000935107
+      snippet: Stimulus-regulated reversals in flagellar motor rotation are the basis
+        for directed movement such as chemotaxis.
+      notes: Abstract. The switch complex controls rotation in E. coli. This link
+        describes directional control, leaving the energy source separate.
+  - subject: c_di_gmp
+    predicate: inhibits
+    object: flagellar_swimming
+    predicate_id: RO:0002212
+    description: Elevated c-di-GMP can slow swimming through YcgR in E. coli.
+    evidence:
+    - reference: DOI:10.1016/j.molcel.2010.03.001
+      snippet: elevated c-di-GMP levels and require YcgR, a c-di-GMP-binding protein,
+        for motility inhibition.
+      notes: Abstract (PMID 20346719). The comparison in E. coli and Salmonella identifies
+        a dependence on YcgR and describes effects on the flagellar switch.
+    - reference: DOI:10.1016/j.cell.2010.01.018
+      snippet: interacts with the motor protein MotA to curb flagellar motor output.
+      notes: Abstract (PMID 20303158). The E. coli study links c-di-GMP binding by
+        YcgR to reduced motor output and swimming speed. The two studies describe
+        different motor contacts.
+  - subject: type_iv_pilus
+    predicate: enables
+    object: twitching_motility
+    predicate_id: RO:0002327
+    description: Dynamic type IV pili support twitching across surfaces.
+    evidence:
+    - reference: DOI:10.1128/msphere.00390-24
+      snippet: Twitching motility is a form of bacterial surface translocation powered
+        by the type IV pilus (T4P).
+      notes: Abstract. The abstract identifies the appendage involved in twitching
+        and describes colony expansion as an assay for this movement.
+  - subject: pilb_extension_atpase
+    predicate: enables
+    object: t4p_extension
+    predicate_id: RO:0002327
+    description: PilB drives filament extension in the type IVa pilus cycle.
+    evidence:
+    - reference: DOI:10.1128/JB.01390-09
+      snippet: PilB in the regulation of pilus extension
+      notes: Abstract. The Pseudomonas aeruginosa study separates the extension and
+        retraction functions.
+    - reference: DOI:10.1128/jb.00359-24
+      snippet: T4aP filament assembly in well-studied model organisms such as Pseudomonas
+        aeruginosa and Myxococcus xanthus requires the ATPase PilB
+      notes: Introduction, paragraph on filament assembly. The review describes the
+        assembly step in these type IVa systems.
+  - subject: pilt_retraction_atpase
+    predicate: enables
+    object: t4p_retraction
+    predicate_id: RO:0002327
+    description: PilT drives filament shortening and can generate tension in an attached
+      pilus.
+    evidence:
+    - reference: DOI:10.1128/jb.00359-24
+      snippet: Extended pili are depolymerized during retraction through the action
+        of a separate antagonistic ATPase, PilT
+      notes: Introduction, paragraph on filament assembly. The review distinguishes
+        the motor that shortens the filament from the assembly ATPase.
+    - reference: DOI:10.1038/s41564-019-0378-9
+      snippet: the retraction motor PilT was sufficient to generate tension
+      notes: Abstract. The authors distinguish the contribution of PilU under higher
+        load.
+  - subject: t4p_extension
+    predicate: contributes to
+    object: twitching_motility
+    predicate_id: RO:0002326
+    description: Extension lets a pilus reach a surface where it can attach before
+      retraction.
+    evidence:
+    - reference: DOI:10.1128/JB.01390-09
+      snippet: TM is propelled by the coordinated extension, tethering, and retraction
+        of Tfp
+      notes: Introduction. The introduction describes the full twitching cycle. Extension
+        alone does not establish displacement.
+  - subject: t4p_retraction
+    predicate: contributes to
+    object: twitching_motility
+    predicate_id: RO:0002326
+    description: An attached pilus can draw the cell toward the attachment site as
+      it shortens.
+    evidence:
+    - reference: DOI:10.1038/s41564-019-0378-9
+      snippet: each retraction generates approximately a similar displacement
+      notes: Results, Figure 3e. The comparison measured cell displacement per retraction
+        on glass in free solution. Colony spread can differ even when these displacements
+        are similar.
+  - subject: twitching_motility
+    predicate: confers
+    object: motility_trait
+    predicate_id: METPO:2007700
+    description: Repeated pulls move a twitching cell along a surface.
+    evidence:
+    - reference: DOI:10.1038/s41564-019-0378-9
+      snippet: walk on surfaces using type IV pili (TFP), a motility mechanism known
+        as twitching
+      notes: Abstract. The authors visualized extension, attachment and retraction
+        in moving cells. Twitching is one form of pilus-dependent motility.
+  - subject: gliding_motility_machinery
+    predicate: enables
+    object: gliding_motility
+    predicate_id: RO:0002327
+    description: In F. johnsoniae, the gliding machinery moves SprB along the cell
+      surface.
+    evidence:
+    - reference: DOI:10.1073/pnas.1219753110
+      snippet: they rely on a novel motility apparatus composed of Gld and Spr proteins
+      notes: Abstract. The authors followed the movement of the adhesin SprB by fluorescence
+        microscopy.
+  - subject: gliding_motility
+    predicate: confers
+    object: motility_trait
+    predicate_id: METPO:2007700
+    description: When SprB appears fixed to the substrate, the cell moves past the
+      contact point.
+    evidence:
+    - reference: DOI:10.1073/pnas.1219753110
+      snippet: The cell body moved forward and rotated with respect to this point
+        of attachment.
+      notes: Abstract. This observation relates movement to an apparent SprB contact
+        in F. johnsoniae. Other bacteria can glide by different mechanisms.
+  - subject: archaellum
+    predicate: enables
+    object: archaellar_swimming
+    predicate_id: RO:0002327
+    description: A rotating bundle of archaella can push or pull an H. salinarum cell.
+    evidence:
+    - reference: DOI:10.5282/edoc.9276
+      snippet: free-swimming cells that were found to be pushed (CW) or pulled (CCW)
+        by the flagellar bundle
+      notes: Results, printed p. 96, Table 3.10 (PDF p. 110). The author counted cells
+        by swimming mode. The direction assignment can be ambiguous for cells with
+        bundles at both poles (printed p. 98).
+  - subject: archaellar_swimming
+    predicate: confers
+    object: motility_trait
+    predicate_id: METPO:2007700
+    description: Swimming carries H. salinarum cells through liquid.
+    evidence:
+    - reference: DOI:10.5282/edoc.9276
+      snippet: Dark-field microscopic snapshots of swimming H. salinarum cells
+      notes: Results, Figure 3.6A–C, printed p. 58 (PDF p. 72). The first three panels
+        show frames from videos of swimming cells. Panels D and E show detached structures
+        and are excluded.
+- graph_id: motility_algal_flagellar_propulsion
+  title: How an inner dynein arm helps a green alga swim
+  description: Chlamydomonas reinhardtii pulls itself through water with two beating
+    flagella. The alpha heavy chain helps build the I1 arm inside each flagellum.
+    Cells lacking I1 still swim, but cover less ground in the same time even when
+    their flagella beat at nearly the usual frequency.
+  scope_status: MECHANISTIC
+  scope_notes: This example concerns propulsion in a biflagellate alga. The speed
+    comparisons come from cells with outer dynein arms. A separate study of cells
+    with one flagellum links I1 to the shape of the stroke. The two studies leave
+    open how much of the speed difference that change in stroke explains. Swimming
+    alone does not establish a directional response to a stimulus.
+  nodes:
+  - node_id: motility_algal_i1_alpha
+    label: dynein I1 alpha heavy chain
+    node_type: GENE_OR_PROTEIN
+    description: The alpha heavy chain is one of two distinct heavy chains in the
+      I1 inner arm of a motile flagellum.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Dynein motor domains are shared with the beta heavy chain and
+      with other axonemal dyneins. A family identifier would lose the distinction
+      between the two I1 chains. The protein example identifies the alpha chain.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9SMH3
+      protein_label: Dynein-1-alpha heavy chain, flagellar inner arm I1 complex
+      gene_symbol: DHC1
+      taxon_id: NCBITaxon:3055
+      taxon_label: Chlamydomonas reinhardtii
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 129
+      sequence_version: 1
+      role: DHC1, also called PF9 or IDA1, encodes the alpha heavy chain of the I1
+        inner dynein arm. The accession identifies the intact protein in this species.
+        The studies used several strains, some lacking all or part of this chain.
+      evidence:
+      - reference: DOI:10.1091/mbc.8.4.607
+        snippet: the Dhc1 gene encodes the 1 alpha Dhc subunit
+        notes: Myster et al. (1997), abstract. Immunoblotting identified the subunit.
+          The reviewed UniProt entry links DHC1 to both locus names.
+  - node_id: motility_algal_i1_assembly
+    label: inner dynein arm assembly
+    node_type: BIOLOGICAL_PROCESS
+    description: Subunits of I1 assemble together at their characteristic position
+      on the microtubule scaffold inside the flagellum.
+    grounding: GO:0036159
+  - node_id: motility_algal_swimming_stroke
+    label: cilium movement involved in cell motility
+    node_type: BIOLOGICAL_PROCESS
+    description: The two flagella beat in a breaststroke pattern. The shape and timing
+      of the power and recovery strokes affect how the cell moves through the liquid.
+    grounding: GO:0060294
+  - node_id: motility_algal_trait
+    label: motility
+    node_type: TRAIT
+    description: The organism can move through its surroundings under its own power.
+      Here a single algal cell swims through liquid.
+    grounding: METPO:1000701
+  edges:
+  - subject: motility_algal_i1_alpha
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: motility_algal_i1_assembly
+    description: The alpha chain helps other I1 subunits assemble in the flagellum.
+      Part of the chain can support assembly even when its motor domain is absent.
+    evidence:
+    - reference: DOI:10.1091/mbc.8.4.607
+      snippet: the pf9-3 mutant fails to assemble the I1 inner arm complex
+      notes: Myster et al. (1997), abstract. Biochemical and structural observations
+        link loss of the DHC1 product to loss of the I1 arm.
+    - reference: DOI:10.1083/jcb.146.4.801
+      snippet: still assembled with the 1β Dhc and other I1 subunits
+      notes: Myster et al. (1999), abstract. Short alpha chains lacking the motor
+        domain supported partially functional complexes in the correct position.
+  - subject: motility_algal_i1_assembly
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: motility_algal_swimming_stroke
+    description: An intact I1 arm helps the beating flagella drive the cell forward.
+      Cells without I1 swim more slowly, and cells with a partially functional arm
+      recover much of the lost speed.
+    evidence:
+    - reference: DOI:10.1083/jcb.146.4.801
+      snippet: their swimming velocities are intermediate in speed between pf9 and
+        wild type
+      notes: Myster et al. (1999), Results and Table II, outer arms present. Wild
+        type and pf9-3 swam at 150.3 and 72.3 µm/s on average, with mean beat frequencies
+        of 61.1 and 60.8 Hz. G4+OA and E2+OA reached 136.9 and 136.7 µm/s with a truncated
+        alpha chain.
+    - reference: DOI:10.1002/cm.21252
+      snippet: the shortened recovery stroke of ida1 flagella
+      notes: Wilson et al. (2015), Discussion and Figure 12. These cells had one flagellum
+        and rotated in place. The study shows how the stroke differs in the absence
+        of I1. It did not measure forward swimming in these cells.
+  - subject: motility_algal_swimming_stroke
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: motility_algal_trait
+    description: The paired flagella pull the cell through the liquid. Individual
+      swimming tracks show displacement of the whole cell.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-79887-7
+      snippet: achieves locomotion through breaststroke-like beating
+      notes: Coppola and Kantsler, Introduction. The authors identify the two flagella
+        and describe how the alga swims.
+    - reference: DOI:10.1038/s41598-020-79887-7
+      snippet: Swimming velocity of wild-type (top) and short flagella (bottom) Chlamydomonas
+        reinhardtii algae
+      notes: Coppola and Kantsler, Figure 2a. The top panel reports wild-type swimming
+        speeds after the pump stopped. The comparison concerns flagellar length and
+        does not identify an I1 defect.
+    - reference: DOI:10.1038/s41598-020-79887-7
+      snippet: typical 3s trajectories for CR swimming in different viscosity media
+      notes: Coppola and Kantsler, Figure 3. The lower panels show paths of individual
+        cells. The scale varies across panels, so apparent path lengths alone cannot
+        establish a speed difference.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.904440+00:00'
   curator: seed_from_metpo
@@ -356,4 +588,20 @@ curation_history:
     this record is an upper class whose graph is NONMECHANISTIC and spans alternative
     mechanisms. Taxon ids and labels were verified against NCBI taxonomy and every
     DOI resolved through Crossref. No gene or operon was promoted to a primary entry.'
+  llm_assisted: true
+- timestamp: '2026-12-26T10:14:37Z'
+  curator: codex
+  action: CURATE_ALGAL_MOTILITY
+  changes: Add Chlamydomonas reinhardtii as a swimming example. Link the alpha heavy
+    chain to I1 assembly, the flagellar stroke and cell movement. Separate the speed
+    measurements in swimming cells from the stroke observations in cells with one
+    flagellum. Retain the earlier overview of microbial locomotion.
+  llm_assisted: true
+- timestamp: '2026-12-27T14:34:15Z'
+  curator: codex
+  action: REVIEW_MOTILITY_OVERVIEW
+  changes: Separate flagellar and archaellar swimming, pilus extension and retraction,
+    and adhesin-mediated gliding. Scope the YcgR effect to flagellar swimming. Resolve
+    the type of the twitching process and supply source excerpts for every overview
+    edge. Preserve the separate algal mechanism and all three examples.
   llm_assisted: true

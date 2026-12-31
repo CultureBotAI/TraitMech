@@ -19,36 +19,57 @@ evidence:
 - reference: DOI:10.3389/fmicb.2013.00149
   snippet: initial hydrolysis of the (1→4)-β-glycoside bond, as seen for chitinase-catalyzed
     chitin degradation
-  notes: Beier & Bertilsson review bacterial chitin degradation mechanisms and ecophysiological
-    strategies.
+  notes: The authors define chitinolysis by hydrolysis of glycosidic bonds and distinguish
+    it from growth on fragments released by other organisms.
 - reference: DOI:10.1080/07388550601168223
-  notes: Bhattacharya et al. review the properties and potential of bacterial chitinases.
+  notes: The review covers bacterial chitinases. The product comparisons below distinguish
+    short fragments, dimers and single sugar units.
+  snippet: Chito-oligomers produced by enzymatic hydrolysis of chitin
+- reference: DOI:10.1111/febs.12181
+  snippet: CBP21, a surface-active CBM33-type lytic polysaccharide monooxygenase
+  notes: The review names the enzyme and describes its contribution to chain cleavage.
+    The current protein entry uses the family name AA10.
 canonical_examples:
 - taxon_id: NCBITaxon:615
   taxon_label: Serratia marcescens
-  note: Textbook chitinolytic system (ChiA/ChiB/ChiC1 plus the CBP21 LPMO that founded
-    the lytic polysaccharide monooxygenase field).
-  reference: PMID:23398882
+  note: Serratia marcescens has several chitinases and a chitin-active monooxygenase.
+    The cited studies characterize their different contributions. The species designation
+    does not identify a single shared strain.
+  reference: DOI:10.1111/febs.12181
+- taxon_id: NCBITaxon:100226
+  taxon_label: Streptomyces coelicolor A3(2)
+  reference: DOI:10.1016/j.jbiotec.2015.12.038
+  note: Enzymes from A3(2) illustrate the distinction between production of chitobiose
+    by chitinase C and production of the monomer with an additional hexosaminidase.
 causal_graphs:
 - graph_id: chitinolysis_chitinase
-  title: Chitinolysis hydrolyzes chitin to N-acetylglucosamine
-  description: Evidence-backed causal sketch linking secreted chitinases to chitin
-    hydrolysis into N-acetylglucosamine oligomers and monomers.
+  title: Hydrolysis and oxidative cleavage of chitin
+  description: Chitinases release soluble chains and dimers. A terminal hydrolase
+    can release N-acetylglucosamine. Oxidative cleavage can make crystalline chitin
+    more accessible to the hydrolases.
   scope_status: MECHANISTIC
-  scope_notes: The graph represents the experimentally characterized S. marcescens
-    chitinolytic system. ChiA and CBP21 examples support complementary hydrolytic
-    and oxidative branches, respectively.
+  scope_notes: The Serratia studies distinguish the role of CBP21 from those of three
+    chitinases. The Streptomyces comparison measures the effect of adding a hexosaminidase.
+    Neither uptake by a neighboring cell nor growth on free N-acetylglucosamine establishes
+    degradation of the polymer.
   nodes:
   - node_id: chitinolysis_trait
     label: chitinolysis
     node_type: TRAIT
+    description: An organism hydrolyzes chitin with chitinases. Other activities can
+      aid access to the substrate and release single sugar units.
     grounding: traitmech:000112
-    description: Hydrolysis of chitin to assimilable sugars/oligomers.
+  - node_id: chitin
+    label: chitin
+    node_type: CHEMICAL
+    description: A polymer of N-acetylglucosamine residues joined by beta-1,4 linkages.
+      The chains can form crystalline structures.
+    grounding: CHEBI:17029
   - node_id: chitinase
-    label: chitinases
+    label: chitinase activity
     node_type: GENE_OR_PROTEIN
-    description: Secreted bacterial chitinases acting on chitin polymer.
-    grounding: GO:0004568
+    description: Chitinases hydrolyze glycosidic bonds in chitin. Some can cleave
+      the chain repeatedly during a single binding event.
     protein_examples:
     - uniprot_id: UniProtKB:P07254
       protein_label: Chitinase A
@@ -56,56 +77,59 @@ causal_graphs:
       taxon_id: NCBITaxon:615
       taxon_label: Serratia marcescens
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 159
+      retrieved_on: '2026-12-17'
+      entry_version: 160
       sequence_version: 3
-      role: Secreted GH18 ChiA component of the S. marcescens chitinolytic system.
+      role: Chitinase A is one of the secreted enzymes of Serratia marcescens. It
+        can make repeated cuts while remaining on a chain.
       evidence:
       - reference: DOI:10.1002/j.1460-2075.1986.tb04235.x
         snippet: chiA and chiB, which encode distinct secreted forms of the enzyme
           chitinase
-        notes: The primary cloning study identifies secreted S. marcescens ChiA and
-          ChiB genes. UniProtKB P07254 is the reviewed ChiA entry from that species.
-  - node_id: n_acetylglucosamine
-    label: N-acetylglucosamine
-    node_type: CHEMICAL
-    description: Monomer released from chitin hydrolysis.
-  - node_id: chitin
-    label: chitin
-    node_type: CHEMICAL
-    description: Insoluble beta-1,4-linked N-acetyl-D-glucosamine polymer; primary
-      substrate.
-    grounding: CHEBI:17029
+        notes: This paper connects chiA to production of a secreted chitinase. The
+          comparison of products comes from a separate study.
+    grounding: GO:0004568
+  - node_id: internal_chitinase_activity
+    label: endochitinase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Internal cuts release fragments of different lengths. ChiC of Serratia
+      marcescens illustrates an enzyme that dissociates between cuts.
+    grounding: GO:0008843
+  - node_id: hydrolytic_chitin_breakdown
+    label: chitin catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Hydrolysis can release short chains and dimers. The product profile
+      depends on the enzyme and when the products are sampled.
+    grounding: GO:0006032
   - node_id: chitooligosaccharides
-    label: chitooligosaccharides ((GlcNAc)n)
+    label: chitooligosaccharide
     node_type: CHEMICAL
-    description: Soluble oligomeric hydrolysis products of chitin.
+    description: A short chain of N-acetylglucosamine residues. Chitinases can act
+      again on some of these fragments.
+    grounding: CHEBI:23104
   - node_id: diacetylchitobiose
-    label: diacetylchitobiose ((GlcNAc)2)
+    label: N,N'-diacetylchitobiose
     node_type: CHEMICAL
-    description: Disaccharide released by exo-chitinases/chitobiosidases from chitin
-      chain ends.
-  - node_id: exochitinase
-    label: exochitinase / chitobiosidase
-    node_type: GENE_OR_PROTEIN
-    description: Processive chain-end hydrolase releasing mainly (GlcNAc)2.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The combined label conflates exo-action, processivity, and chitobiosidase
-      product preference; available GO terms do not encode this complete mechanistic
-      combination.
+    description: A dimer of N-acetylglucosamine. It can be a major product of chitin
+      hydrolysis.
+    grounding: CHEBI:28681
   - node_id: n_acetylglucosaminidase
-    label: beta-N-acetylglucosaminidase
-    node_type: GENE_OR_PROTEIN
-    description: Hydrolyzes chitooligosaccharides/chitobiose to GlcNAc monomers.
+    label: beta-N-acetylglucosaminidase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Removal of a terminal N-acetylglucosamine residue from a soluble
+      product of chitinase action. This step can occur in the periplasm or cytoplasm.
     grounding: GO:0016231
+  - node_id: n_acetylglucosamine
+    label: N-acetyl-D-glucosamine
+    node_type: CHEMICAL
+    description: The free monosaccharide. A small amount can also appear during digestion
+      by chitinases alone.
+    grounding: CHEBI:506227
   - node_id: lpmo
-    label: lytic polysaccharide monooxygenase (LPMO; AA10)
+    label: chitin-active AA10 lytic polysaccharide monooxygenase
     node_type: GENE_OR_PROTEIN
-    description: Oxidatively cleaves crystalline chitin, accelerating hydrolytic depolymerization.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Current InterPro matches for CBP21 describe a binding domain
-      or a broad family containing both catalytic and non-catalytic proteins, not
-      the exact AA10 chitin-active LPMO class asserted here.
+    description: A copper enzyme that can oxidatively cut chains at the surface of
+      crystalline chitin.
     protein_examples:
     - uniprot_id: UniProtKB:P9WEM3
       protein_label: AA10 family lytic polysaccharide monooxygenase CBP21
@@ -113,98 +137,165 @@ causal_graphs:
       taxon_id: NCBITaxon:615
       taxon_label: Serratia marcescens
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 9
+      retrieved_on: '2026-12-17'
+      entry_version: 10
       sequence_version: 1
-      role: Chitin-active CBP21/SmLPMO10A that oxidatively opens crystalline chitin
-        for the hydrolytic enzymes in the same S. marcescens system.
+      role: CBP21 is a copper enzyme that acts at the surface of crystalline chitin.
+        Its oxidative activity facilitates hydrolysis by chitinases.
       evidence:
-      - reference: DOI:10.1126/science.1193369
-        snippet: CBP21 catalyzes cleavage of glycosidic bonds in crystalline chitin
-        notes: The primary biochemical study established oxidative cleavage by S.
-          marcescens CBP21. UniProtKB P9WEM3 is the reviewed CBP21 entry from that
-          species.
+      - reference: PMID:23112164
+        snippet: Interactions of CBP21 with a crystalline substrate
+        notes: The reviewed protein record cites this study. The authors mapped the
+          contact surface, including the metal binding site. Separate product analysis
+          established the oxidative reaction.
+      - reference: DOI:10.1074/jbc.M407175200
+        snippet: CBP21 is a chitin-binding protein from Serratia marcescens
+        notes: The authors identify CBP21 and report its secretion. This earlier paper
+          concerns binding and structure.
+      - reference: PMID:29138240
+        snippet: chitin degradation by the bacterial LPMO chitin-binding protein CBP21
+        notes: The authors quantified release of soluble products from labeled chitin
+          with the named enzyme.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The protein entry links to a binding domain, a broad family and
+      a structural fold. None specifies this oxidative activity on chitin. A hydrolytic
+      chitinase term would change the reaction.
+  - node_id: oxidative_chitin_cleavage
+    label: oxidative cleavage of crystalline chitin
+    node_type: BIOLOGICAL_PROCESS
+    description: Chain scission produces oxidized ends in the crystalline substrate.
+      This reaction can increase subsequent hydrolysis.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The generic chitin catabolic process includes hydrolysis as well.
+      The distinction between these two reactions is central to the comparison.
   edges:
   - subject: chitinase
-    predicate: confers
+    predicate: participates in
+    object: hydrolytic_chitin_breakdown
+    description: A secreted chitinase contributes to breakdown of chitin.
+    evidence:
+    - reference: DOI:10.1002/j.1460-2075.1986.tb04235.x
+      snippet: showed reduced chitinase production
+      notes: The authors observed the reduction in a strain lacking functional chiA.
+        Other chitinases remain in the system.
+    predicate_id: biolink:participates_in
+  - subject: chitinase
+    predicate: hydrolyzes
+    object: chitin
+    description: Chitinases cleave glycosidic bonds in the polymer.
+    evidence:
+    - reference: DOI:10.1111/j.1742-4658.2005.05079.x
+      snippet: All three enzymes eventually converted chitin to N-acetylglucosamine
+        dimers
+      notes: The authors compared ChiA, ChiB and ChiC from Serratia marcescens. They
+        also observed a small proportion of monomer.
+    predicate_id: METPO:2007808
+  - subject: hydrolytic_chitin_breakdown
+    predicate: contributes to
     object: chitinolysis_trait
-    description: Secreted chitinases drive chitin depolymerization.
-    evidence:
-    - reference: DOI:10.1080/07388550601168223
-      notes: Bhattacharya et al. review the properties and applications of bacterial
-        chitinases.
-    predicate_id: METPO:2007700
-  - subject: chitinolysis_trait
-    predicate: produces
-    object: n_acetylglucosamine
-    description: Chitin hydrolysis yields N-acetylglucosamine.
+    description: Hydrolytic cleavage gives the organism access to products of chitin
+      degradation.
     evidence:
     - reference: DOI:10.3389/fmicb.2013.00149
-      notes: Beier & Bertilsson review bacterial chitin degradation strategies.
-    predicate_id: METPO:2007800
-  - subject: chitinase
-    predicate: hydrolyzes to
+      snippet: cleaving the polymer into water-soluble oligomers
+      notes: The review distinguishes cleavage outside the cell from the later uptake
+        of soluble products.
+    predicate_id: RO:0002326
+  - subject: internal_chitinase_activity
+    predicate: participates in
+    object: hydrolytic_chitin_breakdown
+    description: An endochitinase cuts within polymer chains.
+    evidence:
+    - reference: DOI:10.1111/febs.12181
+      snippet: ChiC, an endo-acting non-processive chitinase
+      notes: This role concerns ChiC in Serratia. The study distinguishes it from
+        the processive enzymes ChiA and ChiB.
+    predicate_id: biolink:participates_in
+  - subject: internal_chitinase_activity
+    predicate: has output
     object: chitooligosaccharides
-    description: Chitinases cleave beta-1,4 bonds of insoluble chitin to soluble chitooligosaccharides.
+    description: Internal cuts can release short chains longer than a dimer.
     evidence:
-    - reference: DOI:10.3389/fmicb.2013.00149
-      notes: Extracellular cleavage of insoluble chitin into soluble oligomers; broad
-        taxonomic support.
-    - reference: DOI:10.1007/s11356-024-33728-6
-      notes: Chitinases cleave the beta-1,4-glycosidic bonds of chitin to produce
-        chitooligosaccharides.
-  - subject: exochitinase
-    predicate: hydrolyzes to
-    object: diacetylchitobiose
-    description: Processive exo-chitinases/chitobiosidases release diacetylchitobiose
-      from chitin chain ends.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2013.00149
-      notes: Processive exoenzymes release disaccharides from chain ends.
-    - reference: DOI:10.3390/toxins16010026
-      notes: Chitobiosidases release di-acetylchitobiose from chain ends.
-  - subject: n_acetylglucosaminidase
-    predicate: hydrolyzes to
-    object: n_acetylglucosamine
-    description: beta-N-acetylglucosaminidases hydrolyze chitooligomers/chitobiose
-      to GlcNAc monomers.
-    evidence:
-    - reference: DOI:10.3390/toxins16010026
-      notes: beta-N-acetylglucosaminidases hydrolyze oligomers ((GlcNAc)2-(GlcNAc)4)
-        to GlcNAc monomers.
-  - subject: lpmo
-    predicate: oxidatively cleaves
-    object: chitin
-    description: LPMOs (AA10) oxidatively cleave the chitin polymer and accelerate
-      hydrolytic depolymerization.
-    evidence:
-    - reference: DOI:10.15407/microbiolj86.04.053
-      notes: Polysaccharide monooxygenases (LPMOs) oxidatively cleave the polymer
-        and accelerate hydrolysis.
+    - reference: DOI:10.1111/j.1742-4658.2005.05079.x
+      snippet: it initially produced longer oligosaccharides from chitin
+      notes: The authors observed this pattern early in digestion by ChiC. The initial
+        products differed from the eventual mixture.
+    predicate_id: RO:0002234
   - subject: chitinase
     predicate: hydrolyzes
-    object: chitin
-    description: Chitinases hydrolyze the beta-1,4 glycosidic bonds of polymeric chitin,
-      connecting the enzyme-driven trait to its substrate.
+    object: chitooligosaccharides
+    description: Some processive chitinases also cleave short, soluble chains.
     evidence:
-    - reference: DOI:10.3389/fmicb.2013.00149
-      snippet: initial hydrolysis of the (1→4)-β-glycoside bond, as seen for chitinase-catalyzed
-        chitin degradation
-      notes: The foundational bacterial chitin-degradation review defines chitinolysis
-        by chitinase-catalyzed hydrolysis of the polymer bond.
+    - reference: DOI:10.1111/j.1742-4658.2005.05079.x
+      snippet: convert GlcNAc6 directly to three dimers
+      notes: ChiA and ChiB converted the six-residue substrate directly to dimers.
+        Experiments on a partly deacetylated polymer helped establish processivity.
     predicate_id: METPO:2007808
-  - subject: exochitinase
-    predicate: hydrolyzes
-    object: chitin
-    description: Processive exochitinases hydrolyze chitin from chain ends while releasing
-      diacetylchitobiose.
+  - subject: hydrolytic_chitin_breakdown
+    predicate: has output
+    object: diacetylchitobiose
+    description: Chitinase action can release chitobiose as the main product.
     evidence:
-    - reference: DOI:10.3389/fmicb.2013.00149
-      snippet: ChiA and ChiB are processive enzymes cleaving off disaccharides while
-        sliding along the chitin polymer
-      notes: The review directly supports the substrate, processive action, and disaccharide
-        product represented by this branch.
-    predicate_id: METPO:2007808
+    - reference: DOI:10.1016/j.jbiotec.2015.12.038
+      snippet: to form chitobiose (C2) as main product
+      notes: The authors tested chitinase C from Streptomyces coelicolor. Its main
+        product does not imply a processive mode of action.
+    predicate_id: RO:0002234
+  - subject: n_acetylglucosaminidase
+    predicate: has input
+    object: diacetylchitobiose
+    description: A chitobiase acts on the dimer released during chitin hydrolysis.
+    evidence:
+    - reference: DOI:10.1111/febs.12181
+      snippet: chitobiase converts the oligomeric products
+      notes: The dimer is one of the substrates of this terminal activity. Other short
+        GlcNAc chains can be hydrolyzed as well.
+    predicate_id: RO:0002233
+  - subject: n_acetylglucosaminidase
+    predicate: has output
+    object: n_acetylglucosamine
+    description: Removing a terminal residue yields N-acetylglucosamine.
+    evidence:
+    - reference: DOI:10.1016/j.jbiotec.2015.12.038
+      snippet: GlcNAc was generated as final product
+      notes: The preparation containing both ScChiC and ScHEX gave the monomer. The
+        authors tested extracts and did not localize this step in intact cells.
+    predicate_id: RO:0002234
+  - subject: lpmo
+    predicate: participates in
+    object: oxidative_chitin_cleavage
+    description: CBP21 introduces oxidative breaks into chains at the chitin surface.
+    evidence:
+    - reference: DOI:10.1126/science.1192231
+      snippet: introduces chain breaks and generates oxidized chain ends
+      notes: The authors detected oxidized products by mass spectrometry and chromatography.
+        The review of the Serratia system identifies the enzyme.
+    predicate_id: biolink:participates_in
+  - subject: oxidative_chitin_cleavage
+    predicate: has input
+    object: chitin
+    description: The oxidative reaction acts on crystalline chitin.
+    evidence:
+    - reference: DOI:10.1126/science.1192231
+      snippet: acts on the surface of crystalline chitin
+      notes: The evidence concerns the crystalline substrate. It leaves open the size
+        of the effect on other forms of chitin.
+    predicate_id: RO:0002233
+  - subject: oxidative_chitin_cleavage
+    predicate: causally upstream of
+    object: hydrolytic_chitin_breakdown
+    description: Oxidative cleavage can facilitate subsequent attack by chitinases.
+    evidence:
+    - reference: DOI:10.1074/jbc.M504468200
+      snippet: CBP21 strongly promoted hydrolysis of crystalline beta-chitin by chitinases
+        A and C
+      notes: The earlier study measured enhancement and showed that binding alone
+        was insufficient. Its original interpretation preceded identification of the
+        oxidized products.
+    - reference: DOI:10.1126/science.1192231
+      snippet: promoting further degradation by chitinases
+      notes: This later study connects chain cleavage to improved hydrolysis.
+    predicate_id: RO:0002411
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -308,4 +399,12 @@ curation_history:
     present on causal_graphs[0].edges[6]) to record-level evidence[0] to match definition_source
     (Cycle 2 Stage 5 remediation of F-DEF-SRC-CHITINOLYSIS-015 in group G-C2S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS,
     issue #1995).'
+  llm_assisted: true
+- timestamp: '2026-12-17T20:50:10Z'
+  curator: codex
+  action: CORRECT_OXIDATIVE_CLEAVAGE_CITATION_AND_DISTINGUISH_CHITIN_PRODUCTS
+  changes: Separate oxidative chain cleavage from hydrolysis. Use the original enzyme
+    comparisons to distinguish early fragments from eventual products. Link each protein
+    to its own experimental evidence and preserve the distinction between binding
+    and catalytic activity.
   llm_assisted: true

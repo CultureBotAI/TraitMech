@@ -21,7 +21,10 @@ evidence:
     DruM/G components. This is a literature-defined system-possession class, not an
     individual profile. The study tests Zorya III, Hachiman II and Lamassu II, not
     Druantia IV. Its computational classification does not demonstrate type-IV phage
-    resistance or DruL chemistry.'
+    resistance or DruL chemistry. The earlier source review locates the comparison
+    in the Results subsection “Identification of new defence system variants” and
+    Figure 2C. The excerpt quoted here omits the numeral IV. The figure attribution
+    comes from that review.'
 - reference: https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/definitions/DefenseFinder/Druantia/Druantia_IV.xml
   snippet: <gene name="Druantia_IV__DruL" presence="mandatory"/>
   notes: 'Pinned DefenseFinder XML, retrieved 2026-10-03: three mandatory slots, both
@@ -41,10 +44,11 @@ evidence:
     mechanism evidence.'
 discussions:
 - discussion_id: druantia-type-iv-functional-and-architecture-gap
-  prompt: Resolve type-IV defense activity, DruL function and complete locus boundaries.
+  prompt: Which organism carries the complete type IV locus, and what evidence connects
+    it to defense?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The sources support a recurring organism-level DruE/F/L locus architecture
+  rationale: 'The sources support a recurring organism-level DruE/F/L locus architecture
     distinct from type-II DruM/F/G/E, not a measured resistance phenotype. A complete
     accession-resolved natural locus, independently resolved taxon and type-IV-specific
     functional assays remain to be curated before adding a canonical example or causal
@@ -54,8 +58,15 @@ discussions:
     calls require biological locus review, not automatic conversion to this absence-qualified
     class. No individual protein, HMM hit, source key, unverified xref or mutually
     disjoint organism-level possession is asserted.
+
+
+    The family example concerns type I. The comparison with type II supplies no taxon
+    for type IV, and the two catalog entries describe how the systems are classified.
+    A verified example and evidence of activity remain separate questions.'
   posed_by: codex
   posed_date: '2026-10-03'
+  attaches_to:
+  - causal_graphs#druantia_iv
 curation_history:
 - timestamp: '2026-10-03T19:44:00Z'
   curator: codex
@@ -66,3 +77,67 @@ curation_history:
     below corrected family placeholder METPO:1053100. Kept computational architecture
     and component absence distinct from detector calls and measured defense.
   llm_assisted: true
+- timestamp: '2026-12-26T18:42:11Z'
+  curator: codex
+  action: DOCUMENT_DRUANTIA_TYPE_IV_CLASSIFICATION
+  changes: Locate the comparison with type II in the Results. Distinguish the shared
+    passage from the prior figure review and the catalog name. Follow the two parent
+    links and keep the type IV example and functional evidence open.
+  llm_assisted: true
+causal_graphs:
+- graph_id: druantia_type_iv_classification
+  title: Where does Druantia type IV fit in the family?
+  description: Payne and colleagues compare a variant with type II. The earlier figure
+    review and the DefenseFinder name identify the variant as type IV.
+  scope_status: NONMECHANISTIC
+  scope_notes: The record classifies organisms by the locus they carry. The links
+    follow the two recorded parent classes. Neither the name of the variant nor its
+    placement in a defense system family establishes activity in a particular organism.
+  nodes:
+  - node_id: druantia_iv
+    label: Druantia type IV system
+    node_type: TRAIT
+    grounding: traitmech:000577
+    description: The fourth type is the variant compared with type II in the Results.
+  - node_id: druantia_family
+    label: Druantia system
+    node_type: TRAIT
+    grounding: traitmech:000234
+    description: Druantia includes type II and type IV as separate types.
+  - node_id: defense_system
+    label: phage defense system
+    node_type: TRAIT
+    grounding: traitmech:000209
+    description: The broader class groups families associated with defense against
+      phages.
+  edges:
+  - subject: druantia_iv
+    predicate: is a
+    object: druantia_family
+    description: Type IV is a member of the Druantia family. Type II is the comparison
+      group.
+    evidence:
+    - reference: DOI:10.1093/nar/gkab883
+      snippet: the Druantia-like system lacks the type II requisite DruM and DruG
+        proteins, instead encoding a hypothetical protein
+      notes: Payne and colleagues describe a Druantia variant in “Identification of
+        new defence system variants”. The type II and type IV records quote overlapping
+        portions of this one comparison. The earlier review links it to Figure 2C.
+    - reference: https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/definitions/DefenseFinder/Druantia/Druantia_IV.xml
+      snippet: <gene name="Druantia_IV__DruL" presence="mandatory"/>
+      notes: The DefenseFinder entry uses the name Druantia_IV. This confirms the
+        catalog label. It supplies no observation of the complete locus in a named
+        organism.
+    predicate_id: rdfs:subClassOf
+  - subject: druantia_family
+    predicate: is a
+    object: defense_system
+    description: Druantia is a family of phage defense systems.
+    evidence:
+    - reference: https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/List_system_article.md
+      snippet: '| Druantia | 10\.1126/science\.aar4120 | Systematic discovery of antiphage
+        defense systems in the microbial pangenome |'
+      notes: The DefenseFinder article list links the family name to the original
+        study of antiphage systems. That citation concerns the family as a whole and
+        supplies no evidence of activity specific to type IV.
+    predicate_id: rdfs:subClassOf

@@ -1,8 +1,7 @@
 identifier: METPO:1003026
 label: orange pigmented
-definition: A pigmentation phenotype in which microbial colonies or cells appear orange
-  due to production and accumulation of orange pigments such as carotenoids.
-definition_source: DOI:10.1080/1040841X.2025.2526423
+definition: A pigmentation phenotype in which microbial cells or colonies appear orange.
+definition_source: DOI:10.1371/journal.pone.0021948
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,216 +12,214 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1080/1040841X.2025.2526423
-  snippet: red, pink, orange, and yellow pigmentation in bacteria
-  notes: Supports orange microbial pigmentation as a bacterial carotenoid-associated
-    color phenotype.
+- reference: https://w3id.org/metpo/1003026
+  snippet: orange pigmented
+  notes: The METPO label and synonym identify this class. The wording of the definition
+    is a curatorial gloss. METPO supplies no textual definition for this child.
+- reference: DOI:10.1371/journal.pone.0021948
+  snippet: orange pigmentation
+  notes: The authors identify the fungus as orange and attribute the hue to more than
+    one colored product. This class does not specify which pigment produces the color.
 canonical_examples:
-- taxon_id: NCBITaxon:1299
-  taxon_label: Deinococcus radiodurans
-  note: orange carotenoid colonies
-  reference: PMID:39119139
-- taxon_id: NCBITaxon:1830
-  taxon_label: Rhodococcus ruber
-  note: orange-red carotenoid-pigmented actinobacterium
-  reference: DOI:10.1016/j.cej.2025.160950
+- taxon_id: NCBITaxon:367110
+  taxon_label: Neurospora crassa (strain ATCC 24698 / 74-OR23-1A / CBS 708.71 / DSM
+    1257 / FGSC 987)
+  reference: DOI:10.1371/journal.pone.0021948
+  note: The wild type Oak Ridge 74-OR23-1A produces neurosporaxanthin along with precursor
+    carotenoids. The study compares the appearance and carotenoid profiles of this
+    strain and nine al-2 variants.
 causal_graphs:
 - graph_id: orange_pigmented_carotenoid_accumulation
-  title: Orange pigmentation carotenoid mechanism
-  description: Evidence-backed causal sketch linking orange microbial pigmentation
-    to Crt enzymes, carotenoid biosynthesis, orange carotenoid accumulation, and visible
-    orange color.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  title: Orange pigmentation in Neurospora crassa
+  description: AL-2 contributes to two parts of pigment synthesis. A colorless precursor
+    gives rise to several colored products, including neurosporaxanthin. Their mixture
+    gives the fungus its orange hue.
+  scope_status: MECHANISTIC
+  scope_notes: The graph captures the measured activities and products. The order
+    of ring formation, cleavage and oxidation can differ between proposed routes.
+    A reaction observed with an isolated enzyme does not establish the dominant route
+    in the fungus. Other microorganisms can appear orange for different reasons.
   nodes:
   - node_id: orange_pigmented_trait
     label: orange pigmented
     node_type: TRAIT
+    description: A pigmentation phenotype in which microbial cells or colonies appear
+      orange.
     grounding: METPO:1003026
-    description: Microbial pigmentation appearing orange.
-  - node_id: crt_enzymes
+  - node_id: pigmentation_trait
+    label: pigmentation
+    node_type: TRAIT
+    description: A phenotype characterized by the color of pigments produced by a
+      microorganism.
+    grounding: METPO:1003021
+  - node_id: fungal_cyclase_synthase
+    label: bifunctional lycopene cyclase and phytoene synthase
+    node_type: GENE_OR_PROTEIN
+    description: One fungal polypeptide makes phytoene and can also introduce rings
+      into desaturated carotenoids.
+    gene_symbols:
+    - al-2
+    protein_examples:
+    - uniprot_id: UniProtKB:P37295
+      protein_label: Bifunctional lycopene cyclase/phytoene synthase
+      gene_symbol: al-2
+      taxon_id: NCBITaxon:367110
+      taxon_label: Neurospora crassa (strain ATCC 24698 / 74-OR23-1A / CBS 708.71
+        / DSM 1257 / FGSC 987)
+      entry_status: REVIEWED
+      proteome_id: UP000001805
+      retrieved_on: '2026-12-17'
+      entry_version: 138
+      sequence_version: 1
+      role: AL-2 supplies phytoene and also catalyzes ring formation in carotenoid
+        synthesis.
+      evidence:
+      - reference: DOI:10.1371/journal.pone.0021948
+        snippet: Oak Ridge 74-OR23-1A
+        notes: The article identifies this wild type in the strain section and Table
+          1. It matches the strain named in the reviewed protein entry. Different
+          alleles affect the two activities to different extents.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: Crt enzymes
-    node_type: GENE_OR_PROTEIN
-    description: Bacterial carotenoid biosynthetic enzymes.
-  - node_id: carotenoid_biosynthesis
-    label: carotenoid biosynthesis
-    node_type: PATHWAY
-    description: Enzymatic pathway producing carotenoid pigments.
-    grounding: GO:0016117
-  - node_id: orange_carotenoids
-    label: orange carotenoids
-    node_type: CHEMICAL
-    description: Carotenoid pigments with orange visible coloration.
-  - node_id: staphyloxanthin
-    label: staphyloxanthin
-    node_type: CHEMICAL
-    description: Golden-orange C30 carotenoid pigment from Staphylococcus aureus.
-    grounding: CHEBI:71690
-  - node_id: visible_orange_color
-    label: visible orange color
-    node_type: MOLECULAR_FUNCTION
-    description: Observed orange colony or cell color.
-  - node_id: crt_y_lycopene_cyclase
-    label: lycopene beta-cyclase (CrtY)
-    node_type: GENE_OR_PROTEIN
-    description: Lycopene cyclase converting lycopene toward beta-carotene in bacteria.
-    grounding: GO:0045436
-  - node_id: lycopene
-    label: lycopene
-    node_type: CHEMICAL
-    description: Red carotenoid intermediate upstream of cyclization.
-    grounding: CHEBI:15948
-  - node_id: beta_carotene
-    label: beta-carotene
-    node_type: CHEMICAL
-    description: Common orange carotenoid end product or branch intermediate in many
-      microbes.
-    grounding: CHEBI:17579
-  - node_id: crt_z_hydroxylase
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: beta-carotene hydroxylase (CrtZ)
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme converting beta-carotene to zeaxanthin.
-  - node_id: zeaxanthin
-    label: zeaxanthin
-    node_type: CHEMICAL
-    description: Oxygenated carotenoid contributing yellow-orange coloration.
-    grounding: CHEBI:27547
-  - node_id: crt_w_ketolase
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: carotenoid ketolase (CrtW)
-    node_type: GENE_OR_PROTEIN
-    description: Ketolase producing orange/red ketocarotenoids such as canthaxanthin
-      and astaxanthin.
-  - node_id: ketocarotenoid_biosynthesis
-    label: ketocarotenoid biosynthesis
+    grounding_notes: InterPro IPR017825 describes the cyclase domain and IPR002060
+      covers related synthases. Neither identifies this combination of two activities
+      in one protein.
+  - node_id: fungal_phytoene_formation
+    label: phytoene biosynthetic process
     node_type: BIOLOGICAL_PROCESS
-    description: Pathway branch producing orange-to-red ketocarotenoids.
-  - node_id: carotenoid_accumulation
-    label: carotenoid accumulation
+    description: Phytoene forms by joining two geranylgeranyl diphosphate molecules.
+    grounding: GO:1901174
+  - node_id: fungal_phytoene
+    label: phytoene
+    node_type: CHEMICAL
+    description: An early colorless carotenoid. Desaturation later extends its system
+      of conjugated double bonds.
+    grounding: CHEBI:26119
+  - node_id: fungal_orange_path
+    label: neurosporaxanthin biosynthesis
     node_type: BIOLOGICAL_PROCESS
-    description: High-level mechanistic basis for many orange microbial phenotypes
-      across bacteria, archaea, and yeasts.
-  - node_id: oxidative_stress
-    label: oxidative stress / reactive oxygen species
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Oxidative stressor (ROS) against which carotenoids confer protection.
+    description: Production of a 35-carbon pigment from a carotenoid precursor involves
+      cleavage, oxidation and ring formation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The specific product is an apocarotenoid. The general carotenoid
+      biosynthetic process does not distinguish formation of this shortened product.
+  - node_id: fungal_nx
+    label: neurosporaxanthin
+    node_type: CHEMICAL
+    description: An orange apocarotenoid with a terminal carboxyl group.
+    grounding: CHEBI:7540
+  - node_id: fungal_orange_mixture
+    label: mixture of neurosporaxanthin and carotene precursors
+    node_type: STATE
+    description: The native pigment profile includes the acidic end product and colored
+      precursors in varying proportions.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The relative quantities vary. A chemical identifier for neurosporaxanthin
+      alone would omit the other pigments.
+  - node_id: pigment_orange_hue
+    label: orange
+    node_type: QUALITY
+    description: The visible color of pigmented Neurospora cultures.
+    grounding: PATO:0000953
   edges:
-  - subject: crt_enzymes
-    predicate: catalyzes
-    object: carotenoid_biosynthesis
-    description: Crt enzymes catalyze bacterial carotenoid biosynthetic reactions.
-    evidence:
-    - reference: DOI:10.1080/1040841X.2025.2526423
-      snippet: crt genes ... reactions they catalyze
-      notes: Supports Crt enzymes as catalysts in bacterial carotenoid pathways.
-    predicate_id: biolink:catalyzes
-  - subject: carotenoid_biosynthesis
-    predicate: has output
-    object: orange_carotenoids
-    description: Carotenoid biosynthesis produces orange pigments in representative
-      bacteria.
-    evidence:
-    - reference: DOI:10.1080/1040841X.2025.2526423
-      snippet: orange ... pigmentation in bacteria
-      notes: Supports carotenoid biosynthesis as a route to orange bacterial pigmentation.
-    predicate_id: RO:0002234
-  - subject: carotenoid_biosynthesis
-    predicate: has output
-    object: staphyloxanthin
-    description: The S. aureus carotenoid pathway produces staphyloxanthin.
-    evidence:
-    - reference: DOI:10.1128/JB.147.3.900-913.1981
-      snippet: triterpenoid carotenoids possessing a C30 chain
-      notes: Supports staphyloxanthin-related C30 carotenoid pigments in S. aureus.
-    predicate_id: RO:0002234
-  - subject: orange_carotenoids
-    predicate: causes
-    object: visible_orange_color
-    description: Orange carotenoids cause visible orange pigmentation.
-    evidence:
-    - reference: DOI:10.1080/1040841X.2025.2526423
-      snippet: responsible for ... orange ... pigmentation
-      notes: Supports carotenoid pigments as determinants of orange color.
-    predicate_id: biolink:causes
-  - subject: visible_orange_color
-    predicate: manifests as
-    object: orange_pigmented_trait
-    description: Visible orange color manifests the orange-pigmented phenotype.
-    evidence:
-    - reference: DOI:10.1080/1040841X.2025.2526423
-      snippet: orange ... pigmentation in bacteria
-      notes: Supports the trait-level color assignment.
-    predicate_id: METPO:2007400
-  - subject: crt_y_lycopene_cyclase
-    predicate: converts
-    object: lycopene
-    description: CrtY lycopene beta-cyclase acts on lycopene as substrate.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11030614
-      notes: lycopene is converted to beta-carotene by ring-forming lycopene cyclases;
-        in bacteria the enzyme is crtY. Broad microbial applicability.
-  - subject: lycopene
-    predicate: is converted to
-    object: beta_carotene
-    description: Lycopene cyclization yields orange beta-carotene.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11030614
-      notes: lycopene is converted to beta-carotene by ring-forming lycopene cyclases
-        (crtY). Broad microbial applicability.
-  - subject: crt_z_hydroxylase
-    predicate: converts
-    object: beta_carotene
-    description: CrtZ beta-carotene hydroxylase acts on beta-carotene.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11030614
-      notes: conversion of beta-carotene to zeaxanthin by crtZ. Strong general edge
-        supporting orange/yellow branches.
-  - subject: beta_carotene
-    predicate: is converted to
-    object: zeaxanthin
-    description: Hydroxylation of beta-carotene yields zeaxanthin.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11030614
-      notes: crtZ encodes a beta-carotene hydroxylase converting beta-carotene to
-        zeaxanthin. Strong general edge.
-  - subject: crt_w_ketolase
-    predicate: contributes to
-    object: ketocarotenoid_biosynthesis
-    description: CrtW ketolase drives ketocarotenoid (e.g., canthaxanthin/astaxanthin)
-      formation.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11030614
-      notes: ketolation by ketolases such as crtW yields ketocarotenoids (canthaxanthin/astaxanthin).
-        Strong for the ketocarotenoid branch; orange-to-red hue.
-    predicate_id: RO:0002326
-  - subject: carotenoid_accumulation
-    predicate: protects against
-    object: oxidative_stress
-    description: Accumulated carotenoids act as antioxidants neutralizing reactive
-      oxygen species.
-    evidence:
-    - reference: DOI:10.7759/cureus.59892
-      notes: acts as an antioxidant protecting against hydrogen peroxide and hydroxyl
-        radicals. Strong, broad functional edge across taxa.
   - subject: orange_pigmented_trait
-    predicate: has material basis in
-    object: carotenoid_accumulation
-    description: The orange-pigmented phenotype is materially based on carotenoid
-      accumulation.
+    predicate: is a
+    object: pigmentation_trait
+    description: The named phenotype is a subclass of microbial pigmentation.
     evidence:
-    - reference: DOI:10.7759/cureus.59892
-      notes: orange carotenoid; golden yellow-orange pigment. High-level edge suitable
-        for TraitMech root graph across diverse taxa.
+    - reference: https://w3id.org/metpo/1003021
+      snippet: color of pigments produced by a microorganism
+      notes: METPO defines the parent through the color of microbial pigments. The
+        ontology places the named colors and carotenoid pigmentation directly under
+        this class.
+    predicate_id: rdfs:subClassOf
+  - subject: fungal_cyclase_synthase
+    predicate: enables
+    object: fungal_phytoene_formation
+    description: The synthase domain of AL-2 forms phytoene.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0021948
+      snippet: formation of phytoene
+      notes: The experiments distinguish changes in phytoene synthase function from
+        changes in cyclase activity.
+    predicate_id: RO:0002327
+  - subject: fungal_phytoene_formation
+    predicate: has output
+    object: fungal_phytoene
+    description: The product is colorless at this stage.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0021948
+      snippet: colorless precursor phytoene
+      notes: The early reactions in Figure 1 place phytoene before the changes that
+        allow absorption of visible light.
+    predicate_id: RO:0002234
+  - subject: fungal_orange_path
+    predicate: has input
+    object: fungal_phytoene
+    description: Phytoene enters the series of reactions leading to the colored products.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0021948
+      snippet: steps from phytoene
+      notes: Figure 1 shows a multistep route. The edge covers the pathway as a whole.
+    predicate_id: RO:0002233
+  - subject: fungal_cyclase_synthase
+    predicate: contributes to
+    object: fungal_orange_path
+    description: A second domain of AL-2 introduces a ring in the route to neurosporaxanthin.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0021948
+      snippet: AL-2 cyclase domain
+      notes: Figure 7 demonstrates ring formation in a separate enzyme assay. This
+        assay cannot establish which substrate predominates in the native fungus.
+    - reference: DOI:10.1016/j.fgb.2008.09.001
+      snippet: cyclase-deficient al-2 mutant
+      notes: Acyclic acid accumulated in the mutant. This supports a late cyclization
+        step and argues against assuming every molecule cyclizes before cleavage.
+    predicate_id: RO:0002326
+  - subject: fungal_orange_path
+    predicate: has output
+    object: fungal_nx
+    description: The route yields neurosporaxanthin.
+    evidence:
+    - reference: DOI:10.1016/j.fgb.2008.09.001
+      snippet: end-product of the carotenoid pathway
+      notes: The authors identify the 35-carbon acid as the end product. They report
+        acyclic intermediates that change the interpretation of the late reactions.
+    - reference: DOI:10.1111/j.1365-2958.2008.06349.x
+      snippet: produced neurosporaxanthin
+      notes: An isolated aldehyde dehydrogenase could form the acid from a cyclic
+        aldehyde. An activity demonstrated with that substrate need not establish
+        the predominant order in vivo.
+    predicate_id: RO:0002234
+  - subject: fungal_nx
+    predicate: contributes to
+    object: fungal_orange_mixture
+    description: Neurosporaxanthin occurs alongside its colored precursors.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0021948
+      snippet: neurosporaxanthin and precursor carotenoids
+      notes: The wild type product profile and the comparison of related strains distinguish
+        total pigment from the proportion contributed by the end product.
+    predicate_id: RO:0002326
+  - subject: fungal_orange_mixture
+    predicate: contributes to
+    object: pigment_orange_hue
+    description: The pigments together account for the orange appearance.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2008.06349.x
+      snippet: orange pigmentation of the Neurospora surface cultures
+      notes: The authors attribute the color to both neurosporaxanthin and its precursors.
+        A yellow background lacks the end product while retaining other carotenes.
+    predicate_id: RO:0002326
+  - subject: pigment_orange_hue
+    predicate: confers
+    object: orange_pigmented_trait
+    description: The reported culture color places this fungus in the orange class.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0021948
+      snippet: fungus Neurospora crassa
+      notes: The appearance refers to the organism as observed. Color alone does not
+        identify an enzyme or a single molecular species.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.945311+00:00'
   curator: seed_from_metpo
@@ -332,4 +329,11 @@ curation_history:
     and sibling records pink_pigmented.yaml and yellow_pigmented.yaml evidence[0]
     (Cycle 4 Stage 5 remediation of F-C4S4-DEF-SRC-006 in group G-C4S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS,
     issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-18T11:22:21Z'
+  curator: codex
+  action: TRACE_ORANGE_NEUROSPORA_TO_A_CAROTENOID_MIXTURE
+  changes: Separate the two activities of AL-2 and match the protein to the reference
+    strain. Retain evidence for both cyclic and acyclic late intermediates without
+    imposing a fixed order of reactions.
   llm_assisted: true

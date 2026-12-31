@@ -2,227 +2,383 @@ identifier: METPO:1000620
 label: halophilic
 definition: A halophily preference in which an organism requires high concentrations
   of salt for growth and survival.
-definition_source: PMID:19329623
+definition_source: DOI:10.1186/1746-1448-4-2
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000629
 evidence:
-- reference: PMID:19329623
-  snippet: Salinicoccus albus sp. nov., a halophilic bacterium from a salt mine
-  notes: 'Organism example: Salinicoccus albus is described as halophilic.'
+- reference: DOI:10.1186/1746-1448-4-2
+  snippet: require over 100-150 g/l salt for growth and structural stability
+  notes: Oren describes salt dependence in Halobacterium and many of its relatives.
+    Other halophiles differ in their requirements. A lower limit for growth does not
+    predict how rapidly cells die after dilution.
+- reference: PMID:10721487
+  snippet: H. elongata grows over a salt range of 0.05-5.2 M
+  notes: Martin et al. give 2.5–5.2 M for Halobacterium salinarum in the same comparison.
+    The shared upper bound leaves the lower bounds quite different. The description
+    of Halomonas elongata as a moderate halophile does not by itself establish a high
+    minimum.
+- reference: DOI:10.1007/s00203-021-02317-3
+  snippet: 3-25% NaCl (w/v; optimum 7%), and it did not grow without NaCl
+  notes: Qiu et al. report a negative observation without NaCl as well as a growth
+    interval and an optimum. The abstract does not resolve the threshold between zero
+    and the lowest reported positive concentration.
+- reference: DOI:10.1128/AEM.02702-13
+  snippet: grows only at salinities between 10% (wt/vol) NaCl and saturated NaCl solution
+  notes: Zajc et al. describe an obligately halophilic fungus. Growth rate and biomass
+    production at 10% were lower than at the other salinities they tested.
+- reference: DOI:10.1128/AEM.64.10.3813-3817.1998
+  snippet: the final yield was also strictly dependent on the Cl- concentration
+  notes: Roessler and Muller distinguish the final yield from the growth rate of Halobacillus
+    halophilus. Their substitution tests also address which anions support growth.
+- reference: DOI:10.1186/1746-1448-3-2
+  snippet: About 20 to 34% of the cells remained viable in 0.5% SW after 9 days incubation.
+  notes: Fukushima et al. describe survival of two isolates in dilute salt water with
+    the proportions of salts found in seawater. Viability after nine days gives no
+    growth rate in this solution.
 canonical_examples:
 - taxon_id: NCBITaxon:2242
   taxon_label: Halobacterium salinarum
-  note: extreme halophile
-  reference: PMID:31797576
-- taxon_id: NCBITaxon:2746
-  taxon_label: Halomonas elongata
-  note: moderate halophile
-  reference: PMID:20849449
+  reference: PMID:10721487
+  note: Martin et al. report multiplication at 2.5–5.2 M salt on complex media. The
+    separate optimum of 4.3 M NaCl concerns strain NRC-1. The abstract of the comparison
+    does not identify its strain as NRC-1.
+- taxon_id: NCBITaxon:245174
+  taxon_label: Wallemia ichthyophaga
+  reference: DOI:10.1128/AEM.02702-13
+  note: Wallemia ichthyophaga grew best at 15–20% NaCl by weight per volume. Growth
+    at 10% places that observation below the optimum. The authors distinguish small
+    colonies on solid media from growth in liquid culture.
+- taxon_id: NCBITaxon:2729617
+  taxon_label: Vreelandella maris
+  reference: DOI:10.1007/s00203-021-02317-3
+  note: The authors named strain QX-1 Halomonas maris. The taxonomy record lists that
+    name under Vreelandella maris. QX-1 required NaCl and grew best at 7% by weight
+    per volume.
+- taxon_id: NCBITaxon:1570
+  taxon_label: Halobacillus halophilus
+  reference: DOI:10.1128/AEM.64.10.3813-3817.1998
+  note: The growth rate of Halobacillus halophilus depended on chloride concentration.
+    Bromide could substitute in the growth assay. The comparison does not establish
+    an exclusive requirement for sodium chloride.
 causal_graphs:
 - graph_id: halophilic_osmoadaptation
-  title: Halophilic osmoadaptation mechanism
-  description: Evidence-backed causal sketch linking halophilic growth to high-salt
-    environments and osmotic adaptation strategies.
+  title: Salt requirements for growth and survival after dilution
+  description: Halobacterium salinarum and Halomonas elongata share an upper limit
+    in one comparison. Their lower limits differ. Other studies distinguish the optimum
+    for growth from survival when the salt concentration falls.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: This comparison describes a growth preference. It includes examples
+    of osmotic adjustment in different organisms. Accumulation of a solute under high
+    salinity alone cannot explain a failure to grow at low salinity.
   nodes:
   - node_id: halophilic_trait
     label: halophilic
     node_type: TRAIT
+    description: A halophily preference in which an organism requires high concentrations
+      of salt for growth and survival.
     grounding: METPO:1000620
-    description: Requires high salt concentrations for growth and survival.
-  - node_id: high_salt_environment
-    label: high-salt environment
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Hypersaline or elevated NaCl condition.
-    grounding: ENVO:01001040
-  - node_id: sodium_chloride
-    label: sodium chloride
-    node_type: CHEMICAL
-    grounding: CHEBI:26710
-    description: NaCl as the dominant salt exposure in many halophilic habitats.
-  - node_id: osmotic_stress
-    label: osmotic stress
+  - node_id: salinity_of_habitats_of_halophiles
+    label: salinity
+    node_type: QUALITY
+    description: The salt concentration associated with each reported growth or survival
+      observation.
+    grounding: PATO:0085001
+  - node_id: proliferation_of_salt_requiring_populations
+    label: cell population proliferation
     node_type: BIOLOGICAL_PROCESS
-    description: Cellular water and turgor stress caused by external salinity.
+    description: An increase in population size as cells multiply.
+    grounding: GO:0008283
+  - node_id: salt_optimum_in_halophilic_populations
+    label: NaCl optimum
+    node_type: TRAIT
+    description: Sodium chloride concentration at the observed optimum for growth.
+    grounding: METPO:1000333
+  - node_id: salt_interval_during_growth_of_halophiles
+    label: NaCl range
+    node_type: TRAIT
+    description: The interval of salt concentrations at which the authors report population
+      growth.
+    grounding: METPO:1000334
+  - node_id: viability_of_haloarchaea_after_dilution
+    label: viability
+    node_type: QUALITY
+    description: The persistence of living cells when the salinity of their surroundings
+      decreases.
+    grounding: PATO:0000169
+  - node_id: osmotic_response_of_halophiles
+    label: response to osmotic stress
+    node_type: BIOLOGICAL_PROCESS
     grounding: GO:0006970
-  - node_id: compatible_solutes
-    label: compatible solutes
-    node_type: CHEMICAL
-    description: Organic osmolytes such as ectoine and glycine betaine.
-    grounding: CHEBI:25728
+    description: Cells adjust their internal composition as external salinity changes.
   - node_id: salt_in_strategy
     label: salt-in strategy
     node_type: BIOLOGICAL_PROCESS
-    description: Intracellular inorganic ion accumulation for osmotic balance.
     grounding: METPO:1007720
-  - node_id: na_h_antiporter
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: Na+/H+ antiporter
-    node_type: GENE_OR_PROTEIN
-    description: Membrane antiporter that exports sodium from the cytoplasm in exchange
-      for protons.
-  - node_id: sodium_ion
-    label: sodium ion
+    description: Accumulation of inorganic salts in the cytoplasm to maintain osmotic
+      balance.
+  - node_id: potassium_chloride_in_halophiles
+    label: potassium chloride
     node_type: CHEMICAL
-    description: Na+ cation that must be excluded from the cytoplasm.
-    grounding: CHEBI:29101
-  - node_id: k_uniport
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: K+ uniport system
-    node_type: GENE_OR_PROTEIN
-    description: Uniport transport system that imports potassium into the cell.
-  - node_id: potassium_ion
-    label: potassium ion
-    node_type: CHEMICAL
-    description: K+ cation accumulated intracellularly during salt-in osmoadaptation.
-    grounding: CHEBI:29103
-  - node_id: acidified_proteome
-    label: acidified proteome
-    node_type: STATE
-    description: Proteome enriched in acidic residues, characteristic of salt-in adapted
-      organisms.
-  - node_id: oxidative_stress
-    label: oxidative stress
+    grounding: CHEBI:32588
+    description: Potassium chloride accumulated by some halophiles.
+  - node_id: glycerol_accumulation_in_halophiles
+    label: intracellular accumulation of glycerol
     node_type: BIOLOGICAL_PROCESS
-    description: Reactive-oxygen-mediated cellular stress induced by NaCl shock.
-  - node_id: ectABC_operon
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: EctABC ectoine-biosynthesis enzyme module
-    node_type: GENE_OR_PROTEIN
-    description: Evolutionarily conserved operon encoding the ectoine biosynthesis
-      pathway.
-    gene_symbols:
-    - ectA
-    - ectB
-    - ectC
-    operon: ectABC
+    grounding: GO:0006973
+    description: Accumulation of glycerol in the cells of the halophilic fungus Wallemia
+      ichthyophaga.
   - node_id: ectoine
     label: ectoine
     node_type: CHEMICAL
-    description: Compatible solute synthesized de novo from L-aspartic acid.
     grounding: CHEBI:27592
-  - node_id: l_aspartic_acid
-    label: L-aspartic acid
-    node_type: CHEMICAL
-    description: Precursor metabolite for de novo ectoine biosynthesis.
+    description: An organic solute that Halomonas elongata accumulates at high salinity.
   edges:
-  - subject: high_salt_environment
-    predicate: selects for
-    object: halophilic_trait
-    description: Halophilic microorganisms are adapted to growth in high-salt environments.
+  - subject: salinity_of_habitats_of_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salt_interval_during_growth_of_halophiles
+    description: The reported salt range for growth of Halobacterium salinarum starts
+      far above that of Halomonas elongata.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: Hypersaline environments ... inhabited by halophilic
-      notes: Review supports hypersaline habitats as the environmental context for
-        halophily.
-    predicate_id: METPO:2007401
-  - subject: sodium_chloride
-    predicate: causes
-    object: osmotic_stress
-    description: Elevated NaCl creates osmotic pressure that requires cellular adaptation.
+    - reference: PMID:10721487
+      snippet: H. salinarum multiplies over a salt range of 2.5-5.2 M
+      notes: The authors report salt concentrations on complex media. Both species
+        reached the same upper bound in this account.
+  - subject: salt_interval_during_growth_of_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: proliferation_of_salt_requiring_populations
+    description: QX-1 grew across a range of NaCl concentrations and failed to grow
+      without NaCl.
+    evidence:
+    - reference: DOI:10.1007/s00203-021-02317-3
+      snippet: 3-25% NaCl (w/v; optimum 7%)
+      notes: The study reports a range of positive observations. The lower value need
+        not be a sharp physiological threshold.
+  - subject: salinity_of_habitats_of_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salt_optimum_in_halophilic_populations
+    description: An optimum can lie well above a concentration that still supports
+      growth.
+    evidence:
+    - reference: DOI:10.1128/AEM.02702-13
+      snippet: between 15 and 20% (wt/vol) NaCl
+      notes: The investigators also observed growth at 10%.
+  - subject: salt_optimum_in_halophilic_populations
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: proliferation_of_salt_requiring_populations
+    description: NRC-1 grows best at a high concentration of NaCl.
+    evidence:
+    - reference: DOI:10.3390/microorganisms10122442
+      snippet: grows optimally at 4.3 M NaCl concentration
+      notes: The authors compare transcript levels at 2.6 and 4.3 M. Those two points
+        do not determine the lower growth limit.
+  - subject: proliferation_of_salt_requiring_populations
+    predicate: defines
+    predicate_id: METPO:2007500
+    object: halophilic_trait
+    description: Dependence on a high salt concentration for sustained growth distinguishes
+      this preference from tolerance alone.
     evidence:
     - reference: DOI:10.1186/1746-1448-4-2
-      snippet: ways they cope with the high salt concentrations
-      notes: Review frames halophily around coping with high environmental salt.
-    predicate_id: biolink:causes
-  - subject: compatible_solutes
-    predicate: mitigates
-    object: osmotic_stress
-    description: Compatible solutes are one major osmoadaptation mechanism in halophilic
-      microorganisms.
+      snippet: Halobacterium and most of its relatives require over 100-150 g/l salt
+      notes: The review gives a group-specific example. The concentration is not a
+        universal cutoff.
+  - subject: salinity_of_habitats_of_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: viability_of_haloarchaea_after_dilution
+    description: The fraction of cells that remained viable after dilution varied
+      among haloarchaeal isolates.
+    evidence:
+    - reference: DOI:10.1186/1746-1448-3-2
+      snippet: differed considerably depending on the strains
+      notes: The authors used salt mixtures. These percentages cannot be read as pure
+        NaCl concentrations.
+  - subject: viability_of_haloarchaea_after_dilution
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: halophilic_trait
+    description: Some haloarchaea survive dilution for a time even when they normally
+      grow in concentrated salt.
+    evidence:
+    - reference: DOI:10.1186/1746-1448-3-2
+      snippet: survived for 1-2 days in 0.5% SW solution
+      notes: Other isolates lysed immediately or retained some viability after nine
+        days. The study does not report multiplication during this exposure.
+  - subject: salinity_of_habitats_of_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: osmotic_response_of_halophiles
+    description: Microorganisms in concentrated salt solutions face low water activity.
     evidence:
     - reference: DOI:10.1093/femsre/fuy009
-      snippet: synthesize organic osmotic solutes
-      notes: Supports organic compatible-solute accumulation as an osmotic adaptation
-        mechanism.
-    predicate_id: METPO:2007407
-  - subject: salt_in_strategy
-    predicate: mitigates
-    object: osmotic_stress
-    description: Salt-in ion accumulation is an alternative osmoadaptation strategy.
+      snippet: cope with the low water activity of their environment
+      notes: The review describes alternative ways to maintain osmotic balance.
+  - subject: potassium_chloride_in_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salt_in_strategy
+    description: Halobacterium salinarum accumulates potassium chloride.
     evidence:
     - reference: DOI:10.1093/femsre/fuy009
       snippet: KCl accumulating Halobacterium salinarum
-      notes: Supports intracellular KCl accumulation as a high-salt adaptation.
-    predicate_id: METPO:2007407
-  - subject: compatible_solutes
-    predicate: contributes to
-    object: halophilic_trait
-    description: Compatible-solute accumulation supports growth under high salinity.
-    evidence:
-    - reference: DOI:10.1371/journal.pone.0168818
-      snippet: allows microorganisms to cope with high salinities
-      notes: Halomonas elongata study supports compatible solutes as a mechanism enabling
-        halophilic growth.
-    predicate_id: RO:0002326
-  - subject: na_h_antiporter
-    predicate: expels
-    object: sodium_ion
-    description: Sodium is excluded from the cytoplasm with the help of an Na+/H+
-      antiporter.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: sodium is excluded from the cytoplasm with the help of an Na+/H+ antiporter
-  - subject: k_uniport
-    predicate: imports
-    object: potassium_ion
-    description: Potassium enters the cell through a uniport system during salt-in
-      osmoadaptation.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: Potassium enters the cell through a uniport system
-    predicate_id: METPO:2007805
+      notes: The review also describes this strategy in a bacterium.
   - subject: salt_in_strategy
-    predicate: associated with
-    object: acidified_proteome
-    description: Organisms employing the salt-in strategy exhibit an acidified proteome.
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: osmotic_response_of_halophiles
+    description: In some species the cytoplasm contains enough salt to balance the
+      external medium.
     evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: microorganisms employing this strategy exhibit an acidified proteome
-    predicate_id: biolink:associated_with
-  - subject: sodium_chloride
-    predicate: induces
-    object: oxidative_stress
-    description: NaCl shock induces oxidative stress in addition to osmotic stress.
+    - reference: DOI:10.1186/1746-1448-4-2
+      snippet: accumulation of molar concentrations of KCl
+      notes: The same review describes adaptation of the intracellular enzymes to
+        high salt.
+  - subject: glycerol_accumulation_in_halophiles
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: osmotic_response_of_halophiles
+    description: Wallemia ichthyophaga accumulated more glycerol as salinity rose
+      and less after an abrupt fall in external osmolarity.
     evidence:
-    - reference: DOI:10.1186/s12934-024-02358-5
-      notes: NaCl shock induced two major stresses, namely osmotic stress and oxidative
-        stress
-  - subject: ectABC_operon
-    predicate: biosynthesizes
-    object: ectoine
-    description: The conserved ectABC operon performs de novo biosynthesis of ectoine.
-    evidence:
-    - reference: DOI:10.1128/aem.00479-23
-      notes: Biosynthesis of ectoine is de novo from L-aspartic acid, performed by
-        the conserved operon ectABC
-  - subject: l_aspartic_acid
-    predicate: is precursor of
-    object: ectoine
-    description: Ectoine is biosynthesized de novo from L-aspartic acid.
-    evidence:
-    - reference: DOI:10.1128/aem.00479-23
-      notes: Biosynthesis of ectoine is de novo from L-aspartic acid
+    - reference: DOI:10.1128/AEM.02702-13
+      snippet: its accumulation increased with salinity and was diminished by hypo-osmotic
+        shock
+      notes: The authors identify glycerol as the main regulated solute. This comparison
+        does not establish that glycerol sets the minimum salinity.
   - subject: ectoine
-    predicate: is a
-    object: compatible_solutes
-    description: Ectoine is a major organic compatible solute used in osmoadaptation.
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: osmotic_response_of_halophiles
+    description: Halomonas elongata DSM 2581 accumulates ectoine at high salinity.
     evidence:
-    - reference: DOI:10.1128/aem.00479-23
-      notes: Ectoine is a canonical compatible solute synthesized via the ectABC operon.
-    predicate_id: rdfs:subClassOf
+    - reference: DOI:10.1111/j.1462-2920.2010.02336.x
+      snippet: synthesizing and accumulating the compatible solute ectoine
+      notes: This adaptation explains growth at high salt without identifying a lower
+        limit for growth.
+  - subject: osmotic_response_of_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: proliferation_of_salt_requiring_populations
+    description: Different responses to osmotic stress accompany growth at high salinity.
+    evidence:
+    - reference: DOI:10.1186/1746-1448-4-2
+      snippet: often adapt to a surprisingly broad salt concentration range
+      notes: An organism that adjusts over a wide range need not require high salt
+        throughout that range.
+- graph_id: halobacillus_anion_dependence_and_growth
+  title: Anion substitution and chloride uptake in Halobacillus halophilus
+  description: Growth varied with external chloride. Bromide could replace chloride
+    in the growth comparison. The investigators measured chloride uptake separately
+    and proposed two candidate transport proteins.
+  scope_status: NONMECHANISTIC
+  scope_notes: The measurements distinguish anion identity, uptake and growth. The
+    study leaves the identity of the transporter open. The data do not show that bromide
+    enters by the same route or that chloride uptake alone sets the growth rate.
+  nodes:
+  - node_id: chloride_in_halobacillus_growth_comparison
+    label: chloride
+    node_type: CHEMICAL
+    grounding: CHEBI:17996
+    description: Chloride in the growth medium.
+  - node_id: bromide_in_halobacillus_growth_comparison
+    label: bromide
+    node_type: CHEMICAL
+    grounding: CHEBI:15858
+    description: The alternative anion that supported growth in the substitution comparison.
+  - node_id: chloride_uptake_in_halobacillus
+    label: chloride transmembrane transport
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:1902476
+    description: Energy-dependent entry of chloride into the cell.
+  - node_id: halobacillus_growth_rate
+    label: growth rate
+    node_type: QUALITY
+    grounding: PATO:0001492
+    description: Rate of growth at the indicated external chloride concentration.
+  - node_id: proliferation_of_salt_requiring_populations
+    label: cell population proliferation
+    node_type: BIOLOGICAL_PROCESS
+    description: An increase in population size as cells multiply.
+    grounding: GO:0008283
+  - node_id: halophilic_trait
+    label: halophilic
+    node_type: TRAIT
+    description: A halophily preference in which an organism requires high concentrations
+      of salt for growth and survival.
+    grounding: METPO:1000620
+  edges:
+  - subject: chloride_uptake_in_halobacillus
+    predicate: has input
+    predicate_id: RO:0002233
+    object: chloride_in_halobacillus_growth_comparison
+    description: Halobacillus halophilus takes up chloride in an energy-dependent
+      process.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.10.3813-3817.1998
+      snippet: an energy-dependent uptake of Cl-
+      notes: The two membrane proteins are candidates. Their masses alone cannot identify
+        a transporter.
+  - subject: chloride_in_halobacillus_growth_comparison
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: halobacillus_growth_rate
+    description: The optimal growth rates occurred over a range of chloride concentrations.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.10.3813-3817.1998
+      snippet: Optimal growth rates were obtained at Cl- concentrations of between
+        0.5 and 2.0 M
+      notes: These values concern the concentration of chloride in the medium.
+  - subject: chloride_uptake_in_halobacillus
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: halobacillus_growth_rate
+    description: Growth rate and chloride uptake both increased as the external chloride
+      concentration rose from low values.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.10.3813-3817.1998
+      snippet: an increase in the growth rate and an energy-dependent uptake of Cl-
+      notes: The ratio of external to internal chloride fell. The comparison does
+        not isolate uptake as the cause of the increase in growth rate.
+  - subject: halobacillus_growth_rate
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: proliferation_of_salt_requiring_populations
+    description: At low external chloride, the cells grew slowly.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.10.3813-3817.1998
+      snippet: the growth rate was low and Cl- was excluded from the cytoplasm
+      notes: Slow multiplication differs from complete failure to grow.
+  - subject: bromide_in_halobacillus_growth_comparison
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: proliferation_of_salt_requiring_populations
+    description: Bromide substituted for chloride in the growth assay. Iodide did
+      not.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.10.3813-3817.1998
+      snippet: Br- but not I-, SO42-, NO2-, SO2-, OCN-, SCN-, BO2-, or BrO3- could
+        substitute for Cl-.
+      notes: The excerpt preserves the indexed formulas. The authors did not establish
+        a common transport route for the two anions in this passage.
+  - subject: proliferation_of_salt_requiring_populations
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: halophilic_trait
+    description: The salt requirement in this example depends in part on which anions
+      are present.
+    evidence:
+    - reference: DOI:10.1186/1746-1448-4-4
+      snippet: The moderate halophile Halobacillus halophilus is the paradigm for
+        chloride dependent growth
+      notes: The review describes the phenotype. The earlier substitution experiment
+        qualifies the dependence on chloride.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.860938+00:00'
   curator: seed_from_metpo
@@ -352,3 +508,36 @@ curation_history:
     marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (na_h_antiporter,
     k_uniport, ectABC_operon).'
   llm_assisted: true
+- timestamp: '2026-12-28T02:37:21Z'
+  curator: codex
+  action: DISTINGUISH_SALT_DEPENDENCE_FROM_TOLERANCE_AND_SURVIVAL
+  changes: Compare growth limits and optima in bacteria, archaea and a fungus. Distinguish
+    chloride uptake from anion substitution in Halobacillus. Retain Halomonas elongata
+    as evidence of osmotic adjustment and qualify the survival endpoint.
+  llm_assisted: true
+discussions:
+- discussion_id: halophilic-salt-and-survival
+  prompt: How long must a population remain viable at low salinity to rule out a salt
+    requirement for survival?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The growth comparison reports where the organisms multiplied. The dilution
+    study follows different isolates over time. A strain may remain viable briefly
+    in a medium that cannot support sustained growth. A paired growth and survival
+    series would help interpret the definition.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#halophilic_osmoadaptation
+- discussion_id: halophilic-anion-uptake
+  prompt: Which protein carries chloride across the membrane in Halobacillus halophilus?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The authors proposed proteins with apparent masses of 31 and 16 kDa.
+    They did not assign transport to either in the abstract. The bromide substitution
+    result concerns growth. It leaves open whether the same protein transports both
+    ions.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#halobacillus_anion_dependence_and_growth

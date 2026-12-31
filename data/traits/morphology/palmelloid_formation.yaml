@@ -68,7 +68,7 @@ discussions:
 - discussion_id: palmelloid-formation-mechanism-scope
   prompt: Resolve organism-specific cell-release mechanisms before graphing.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   rationale: A causal graph is deferred pending organism-specific perturbation and
     protein accession review. The 2023 proteome associations and proposed photoprotection
     do not establish that particular proteins cause palmelloid formation or that palmelloids
@@ -81,6 +81,11 @@ discussions:
     asserted.
   posed_by: codex
   posed_date: '2026-10-07'
+  resolved_date: '2026-12-16'
+  resolution_note: The IFT88 example now connects impaired flagellar development to
+    persistent daughter retention in Chlamydomonas reinhardtii. The time course distinguishes
+    failed hatching from ordinary enclosure. The adhesive form and the provenance
+    of CC-4414 remain separate questions.
 - discussion_id: palmelloid-formation-cc4414-provenance
   prompt: Reconcile CC-4414 provenance before canonical-example promotion.
   kind: CURATION_TODO
@@ -113,3 +118,162 @@ curation_history:
     broadened the definition to include extracellular-material adhesion, and retained
     source-specific scope and mechanism distinctions. Canonical example unchanged.'
   llm_assisted: true
+- timestamp: '2026-12-16T16:23:18Z'
+  curator: codex
+  action: ADD_ALGAL_DAUGHTER_RELEASE_MECHANISM
+  changes: Connect flagellar assembly to protease delivery, mother wall breakdown
+    and daughter release in Chlamydomonas reinhardtii. Keep adhesion and high-light
+    protection separate. Verify twelve excerpt occurrences.
+  llm_assisted: true
+causal_graphs:
+- graph_id: flagellar_release_and_palmelloid_retention
+  title: How impaired daughter release produces wall-retained palmelloids
+  description: In Chlamydomonas reinhardtii, IFT88 supports flagellar assembly and
+    the release of protease-bearing vesicles. When daughters fail to digest the mother
+    wall, they can remain enclosed in a nonmotile group.
+  scope_status: MECHANISTIC
+  scope_notes: The graph follows the normal release pathway through its inhibitory
+    effect on retention. Loss of IFT88 interrupts this pathway. Separate experiments
+    tested flagellar assembly and extracellular rescue of hatching. A normal pre-release
+    sporangium is transient. This route does not explain adhesion by extracellular
+    material, require loss of flagella in all palmelloids or establish a protective
+    function under stress. The Antarctic example illustrates the morphology in another
+    species.
+  nodes:
+  - node_id: algal_ift88_subunit
+    label: intraflagellar transport subunit IFT88
+    node_type: GENE_OR_PROTEIN
+    description: IFT88 is a component of the transport particles needed to build eukaryotic
+      flagella.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The whole transport complex and its activity are different entities
+      from this individual subunit. The protein example supplies the organism-specific
+      accession. PDB 8BD7 entity 1 names the subunit and its sequence matches A8JCJ2.
+    protein_examples:
+    - uniprot_id: UniProtKB:A8JCJ2
+      protein_label: Uncharacterized protein
+      taxon_id: NCBITaxon:3055
+      taxon_label: Chlamydomonas reinhardtii
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 98
+      sequence_version: 1
+      role: IFT88 is a particle subunit needed for normal flagellar assembly. Its
+        loss leaves daughters unable to use the usual flagellar route of wall digestion.
+        The reference protein matches 781 of 782 residues in the historical sequence
+        Q9FPW0. A8JCJ2 has proline at position 325 where the clone has serine. The
+        hatching experiment concerns loss of function.
+      evidence:
+      - reference: DOI:10.1083/jcb.151.3.709
+        snippet: the IFT88 subunit of the IFT particle
+        notes: Pazour et al. (2000), abstract, cloning Results and Figure 1. The investigators
+          linked two peptides to the algal coding sequence AF298884. Both peptides
+          match only A8JCJ2 in the reference proteome. Cheng et al. (2017), DOI:10.1186/s13007-017-0183-5,
+          Table 1 identifies Cre07.g335750 as IFT88. The independent flagellar proteomics
+          assignment appears in Reck et al. (2016), DOI:10.1091/mbc.E16-03-0191, Table
+          2.
+      proteome_id: UP000006906
+  - node_id: daughter_cilium_assembly
+    label: cilium assembly
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0060271
+    description: The flagella of Chlamydomonas are cilia. Daughter cells normally
+      assemble them before escaping the mother wall.
+  - node_id: ciliary_ectosome_budding
+    label: vesicle budding from membrane
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0006900
+    description: Vesicles called ectosomes bud from the flagellar membrane into the
+      space enclosed by the mother wall. They carry a wall-digesting protease.
+  - node_id: mother_wall_disassembly
+    label: cell wall disassembly
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0044277
+    description: Breakdown of the maternal wall allows the daughter cells to emerge.
+  - node_id: persistent_daughter_enclosure
+    label: persistent retention of daughter cells within the mother wall
+    node_type: STATE
+    description: The daughter cells remain enclosed together beyond the usual time
+      of release. In the flagella-deficient mutant the group is nonmotile.
+  - node_id: palmelloid_formation_trait
+    label: palmelloid formation
+    node_type: TRAIT
+    grounding: traitmech:000654
+    description: The wall-retained form consists of a nonmotile group of daughter
+      cells.
+  edges:
+  - subject: algal_ift88_subunit
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: daughter_cilium_assembly
+    description: IFT88 supports assembly of full-length flagella in this alga.
+    evidence:
+    - reference: DOI:10.1083/jcb.151.3.709
+      snippet: the IFT88 protein is required for flagellar assembly
+      notes: Pazour et al. (2000), algal Results, Figures 2 to 5 and Discussion. In
+        V79, three independent genomic clones restored flagella and swimming. In the
+        segregants, normal assembly tracked the presence of a wild-type copy.
+    - reference: DOI:10.1083/jcb.151.3.709
+      snippet: the flagella did not extend beyond the transition zone
+      notes: Pazour et al. (2000), Results around Figure 3. Electron microscopy resolved
+        short stubs in ift88-1. The authors observed similar growth rates in mutant
+        and wild type.
+  - subject: daughter_cilium_assembly
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: ciliary_ectosome_budding
+    description: A developed flagellum provides the membrane from which the daughter
+      cell sheds protease-bearing ectosomes.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2013.04.019
+      snippet: ectosomes that bud directly from the flagellar membrane
+      notes: Wood et al. (2013), Discussion and Figures 2 and 3. The authors localized
+        vesicles and vegetative lytic enzyme in the sporangium. This step concerns
+        a specific route for releasing cargo.
+    - reference: DOI:10.1093/pcp/pcp016
+      snippet: localized to the flagella of the daughter cells
+      notes: Kubo et al. (2009), abstract. Localization of sporangin before hatching
+        supports the site of release. The localization experiment alone does not establish
+        vesicle transport.
+  - subject: ciliary_ectosome_budding
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: mother_wall_disassembly
+    description: Ectosomes deliver active protease to the mother wall, promoting its
+      breakdown.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2013.04.019
+      snippet: the ectosome-associated protease digests the mother cell wall
+      notes: Wood et al. (2013), Figure 1 caption, imaging and activity results. The
+        investigators tested intact ectosomes carrying enzyme. The experiment does
+        not distinguish the effects of all cargo components.
+  - subject: mother_wall_disassembly
+    predicate: negatively regulates
+    predicate_id: RO:0002212
+    object: persistent_daughter_enclosure
+    description: Digestion of the mother wall normally prevents persistent enclosure
+      after division.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2013.04.019
+      snippet: cells accumulated as sporangia that could not hatch
+      notes: Wood et al. (2013), experimental procedures and Figure 4D. In the flagella-deficient
+        ift88 recipient, isolated ectosomes induced hatching within about 30 minutes.
+        The matched supernatant failed to release daughters during two hours. This
+        rescue supplied extracellular material and did not repair the flagella.
+  - subject: persistent_daughter_enclosure
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: palmelloid_formation_trait
+    description: Persistent enclosure of nonmotile daughters produces the wall-retained
+      form of a palmelloid.
+    evidence:
+    - reference: DOI:10.1038/s41598-019-39558-8
+      snippet: daughter cells to escape the mother cell wall
+      notes: Herron et al. (2019), Discussion. The authors identify failure of this
+        escape as one use of the term palmelloid. This comparison supplies terminology
+        only.
+    - reference: DOI:10.3390/cells7070079
+      snippet: remain enclosed in the mother cell wall, resulting in palmelloid growth
+      notes: Wingfield and Lechtreck (2018), review of Chlamydomonas basal bodies,
+        passage on daughter release. This establishes the usage for flagellar mutants.
+        The genetic and rescue observations come from the primary papers.

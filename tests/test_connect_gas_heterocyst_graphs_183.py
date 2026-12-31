@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
+
+from tests.graph_migration_snapshot import migration_record
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -24,13 +25,12 @@ from connect_gas_heterocyst_graphs_183 import (  # noqa: E402
 )
 
 
-def _current(slug: str) -> dict:
-    path = ROOT / "data" / "traits" / f"{slug}.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+def _migration_output(slug: str) -> dict:
+    return migration_record(f"data/traits/{slug}.yaml")
 
 
 def _before(slug: str) -> dict:
-    doc = _current(slug)
+    doc = _migration_output(slug)
     graph = doc["causal_graphs"][0]
     new_keys = {_edge_key(edge) for edge in ADDITIONS[slug]}
     graph["edges"] = [edge for edge in graph["edges"] if _edge_key(edge) not in new_keys]
@@ -95,7 +95,7 @@ def test_unresolved_furc_promoter_island_is_removed_without_a_bridge():
 
 @pytest.mark.parametrize("slug", sorted(ADDITIONS))
 def test_repaired_record_is_exactly_idempotent(slug: str):
-    doc = _current(slug)
+    doc = _migration_output(slug)
     before = copy.deepcopy(doc)
 
     assert not transform(slug, doc)
@@ -104,7 +104,7 @@ def test_repaired_record_is_exactly_idempotent(slug: str):
 
 def test_refuses_connector_metadata_drift_after_migration():
     slug = "morphology/gas_vesicle"
-    doc = _current(slug)
+    doc = _migration_output(slug)
     graph = doc["causal_graphs"][0]
     key = _edge_key(ADDITIONS[slug][0])
     next(edge for edge in graph["edges"] if _edge_key(edge) == key)["description"] = "drift"

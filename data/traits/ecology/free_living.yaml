@@ -11,57 +11,139 @@ parent_traits:
 evidence:
 - reference: DOI:10.1038/nrmicro1341
   snippet: free-living microbial taxa
-  notes: Martiny et al. support biogeographic patterning of free-living microbial
-    taxa across environments.
+  notes: Martiny and colleagues review the geographic distribution of free-living
+    taxa. This is context for the term. A distribution map by itself cannot establish
+    host independence.
 - reference: DOI:10.1038/nrmicro.2017.171
-  notes: Poole et al. describe rhizobia in their free-living soil phase, contrasting
-    it with the host-associated endosymbiotic phase.
+  snippet: Rhizobia must exist in soil and compete with other members of the microbiota
+  notes: The review describes the period in soil that precedes the association with
+    a legume.
+- reference: DOI:10.1098/rsos.181124
+  snippet: fitness in the free-living stage
+  notes: The authors distinguish the free-living stage when discussing fitness in
+    natural populations. They do not require lifelong separation from a host.
+- reference: DOI:10.1073/pnas.061029298
+  snippet: This organism, which grows in a dilute aquatic environment
+  notes: The abstract describes an aquatic habitat for the organism named Caulobacter
+    crescentus in the paper. The species name in the example follows the archived
+    taxonomy entry.
+- reference: DOI:10.1038/s41396-018-0257-z
+  snippet: the environmental and ecological associations of Caulobacter
+  notes: The survey evaluates the distribution of the genus across habitats.
+- reference: DOI:10.1111/j.1462-2920.2004.00734.x
+  snippet: Pseudomonas putida is a paradigm of a ubiquitous metabolically versatile
+    soil bacterium.
+  notes: The article distinguishes life outside a host from close association with
+    plants. It uses the species name shown here.
+- reference: DOI:10.1073/pnas.2102750118
+  snippet: two recently cultivated acI isolates require exogenous heme for their growth
+  notes: The study identifies acI as a free-living freshwater lineage. The requirement
+    for external heme in two isolates rules out using synthesis of every cofactor
+    as a condition of membership.
+- reference: DOI:10.1371/journal.pone.0287947
+  snippet: the facultative free-living lifestyle and specific ecological habitats
+  notes: The authors offer an ecological interpretation of gene clusters in the Paracoccus
+    comparison. Their survey establishes genomic potential.
+- reference: DOI:10.1128/mBio.00390-21
+  snippet: a free-living state in the rhizosphere
+  notes: The article distinguishes the free-living phase from the symbiotic phase.
 canonical_examples:
 - taxon_id: NCBITaxon:155892
   taxon_label: Caulobacter vibrioides
-  note: free-living oligotroph
-  reference: PMID:11259647
+  reference: DOI:10.1073/pnas.061029298
+  note: The source uses Caulobacter crescentus for a bacterium that grows in dilute
+    water. The archived NCBI record for Caulobacter vibrioides includes the earlier
+    name. The example concerns growth in water and leaves the distribution of other
+    strains open.
 - taxon_id: NCBITaxon:303
   taxon_label: Pseudomonas putida
-  note: free-living soil bacterium
-  reference: PMID:15560824
+  reference: DOI:10.1111/j.1462-2920.2004.00734.x
+  note: The study uses the name Pseudomonas putida for the species and describes life
+    in soil and in association with plants. The example follows that species usage.
+    It makes no new assignment of strain KT2440 to a current species.
 causal_graphs:
 - graph_id: free_living_environmental_habitat
-  title: Free-living lifestyle is independent of host association
+  title: Life outside a host in soil and freshwater bacteria
   scope_status: NONMECHANISTIC
-  scope_notes: This broad ecological, host-relationship, habitat, or hazard classification
-    spans multiple taxa and mechanisms; contextual protein nodes do not receive token
-    UniProt examples.
-  description: Evidence-backed causal sketch linking environmental habitat occupancy
-    to a host-independent free-living lifestyle.
+  scope_notes: This ecological classification describes a phase in which a microbe
+    lives independently of a host. A bacterium may also have a host-associated phase
+    or require nutrients from its environment. Habitat surveys describe distributions.
+    Genome annotations suggest possible stress responses. A separate experiment tested
+    a role for trehalose in a particular strain. None of these responses defines the
+    class.
+  description: Rhizobia can live in soil between associations with plants. Freshwater
+    bacteria of the acI lineage can live outside a host even though they depend on
+    external heme. These examples distinguish the ecological setting from the nutrients
+    that bacteria must obtain.
   nodes:
   - node_id: free_living_trait
     label: free-living
     node_type: TRAIT
+    description: A habitat association in which an organism lives independently in
+      the environment, not obligately associated with a host.
     grounding: traitmech:000048
-    description: Persistent life in the environment, not obligately host-bound.
   - node_id: environmental_habitat
-    label: environmental habitat
+    label: habitat
     node_type: ENVIRONMENTAL_FACTOR
-    description: Soil, water, air, or other non-host habitat.
-  - node_id: biogeographic_structure
-    label: biogeographic community structure
+    description: Habitat that can support an environmental population of microorganisms.
+    grounding: ENVO:01000739
+  - node_id: aquatic_environment_of_free_living_bacteria
+    label: aquatic environment
+    node_type: ENVIRONMENTAL_FACTOR
+    description: An aquatic environment such as that reported for the Caulobacter
+      example.
+    grounding: ENVO:01000317
+  - node_id: soil_habitat_of_free_living_bacteria
+    label: soil
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Soil as an environment outside a plant host.
+    grounding: ENVO:00001998
+  - node_id: environmental_distribution_of_caulobacter
+    label: distribution of Caulobacter in soil and water
     node_type: QUALITY
-    description: Patterned distribution of free-living taxa across environments.
-  - node_id: complete_metabolic_capacity
-    label: complete metabolic capacity for carbon/nitrogen/sulfur/cofactors
-    node_type: CAPACITY
-    description: Self-sufficient biosynthetic pathways for core nutrients and cofactors,
-      not dependent on a host.
+    description: Occurrence of members of a genus across terrestrial and aquatic environments.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison concerns the ecological distribution of a taxonomic
+      group across multiple habitats.
+  - node_id: growth_outside_a_legume_host
+    label: free-living phase of soil rhizobia
+    node_type: QUALITY
+    description: Part of the life cycle during which rhizobia live outside a legume
+      host.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Soil identifies a habitat. The phase identifies when in the life
+      cycle the bacteria live outside a host.
+  - node_id: association_of_rhizobia_with_legumes
+    label: plant-associated environment
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Environment associated with a plant, illustrated by the legume host
+      of rhizobia.
+    grounding: ENVO:01001001
+  - node_id: nutritional_dependence_in_free_living_freshwater_bacteria
+    label: requirement for environmental heme in freshwater acI bacteria
+    node_type: QUALITY
+    description: Two free-living isolates in the published comparison required heme
+      from an external source.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation combines nutritional dependence with a particular
+      ecological setting. Its scope is narrower than a general description of nutrient
+      use.
   - node_id: osmotic_stress_tolerance
-    label: osmotic stress tolerance
+    label: response to osmotic stress
     node_type: BIOLOGICAL_PROCESS
-    description: Cellular response maintaining viability under osmotic/salinity stress
-      in fluctuating environments.
+    description: Responses to osmotic stress in organisms living outside a host.
+    grounding: GO:0006970
+  - node_id: environmental_stress_tolerance
+    label: response to stress
+    node_type: BIOLOGICAL_PROCESS
+    description: Responses to changing conditions in the environment. Their occurrence
+      depends on the population and its habitat.
+    grounding: GO:0006950
   - node_id: ectoine_biosynthesis
     label: ectoine biosynthetic pathway
     node_type: PATHWAY
-    description: Biosynthesis of the compatible solute ectoine for osmoadaptation.
+    description: Formation of ectoine. The comparative study describes the presence
+      of a gene cluster. The link to a different organism illustrates the pathway.
     related_records:
     - corpus: PathwayMech
       identifier: MetaCyc:P101-PWY
@@ -70,16 +152,21 @@ causal_graphs:
         The shared route synthesizes ectoine through EctB, EctA and EctC. No exact
         equivalence or transfer of organism scope is asserted.'
       source_version: aa305727458c44ab05614901334540e2c87a9f3a
+    grounding: GO:0019491
   - node_id: glycine_betaine_system
-    label: glycine betaine transport/biosynthesis
+    label: glycine betaine system
     node_type: PATHWAY
-    description: betA/betB/betI and Opu/ProV/ProX systems producing/importing the
-      osmoprotectant glycine betaine.
+    description: The comparative study considers both synthesis and transport of glycine
+      betaine.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO distinguishes synthesis and transport. Either term alone would
+      exclude part of the system described in the comparison.
   - node_id: trehalose_biosynthesis
     label: trehalose biosynthesis/transport
     node_type: PATHWAY
-    description: Synthesis and transport of the compatible solute trehalose for stress
-      protection.
+    description: The genome survey groups genes involved in trehalose synthesis and
+      transport. The separate process nodes distinguish their roles in the osmotic
+      response. The pathway link illustrates synthesis in a different organism.
     related_records:
     - corpus: PathwayMech
       identifier: MetaCyc:TRESYN-PWY
@@ -89,115 +176,276 @@ causal_graphs:
         cover the transport component of this node. No exact equivalence or transfer
         of organism scope is asserted.'
       source_version: aa305727458c44ab05614901334540e2c87a9f3a
-  - node_id: environmental_stress_tolerance
-    label: stress tolerance in fluctuating environments
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The group spans two processes with separate GO identifiers. Its
+      PathwayMech example covers synthesis only.
+  - node_id: biogeographic_structure
+    label: biogeographic community structure
+    node_type: QUALITY
+    description: Patterned distribution of free-living taxa across environments.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The review concerns spatial patterns across microbial communities.
+      A geographic feature or a particular ecological process would narrow the observation.
+  - node_id: trehalose_synthesis
+    label: trehalose biosynthetic process
     node_type: BIOLOGICAL_PROCESS
-    description: Cellular persistence under variable environmental stress conditions.
+    grounding: GO:0005992
+    description: Formation of trehalose within a cell. The example in Bradyrhizobium
+      diazoefficiens concerns the trehalose 6-phosphate pathway.
+  - node_id: trehalose_transport
+    label: trehalose transport
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0015771
+    description: Movement of trehalose across a membrane. The authors infer uptake
+      from the pattern of recovery in free-living cells. They did not measure transport
+      rates in this comparison.
+  - node_id: alpha_alpha_trehalose
+    label: alpha,alpha-trehalose
+    node_type: CHEMICAL
+    grounding: CHEBI:16551
+    description: A disaccharide formed from two glucose units linked through their
+      anomeric carbons. The protective effect here concerns the intracellular pool.
   edges:
-  - subject: environmental_habitat
-    predicate: confers
-    object: free_living_trait
-    description: Persistent occupancy of environmental habitats realizes the free-living
-      lifestyle.
-    evidence:
-    - reference: DOI:10.1038/nrmicro1341
-      notes: Martiny et al. document biogeographic patterning of free-living microbial
-        taxa.
-    predicate_id: METPO:2007700
-  - subject: free_living_trait
+  - subject: aquatic_environment_of_free_living_bacteria
     predicate: associated with
-    object: biogeographic_structure
-    description: Free-living taxa show environment-structured global distributions.
+    object: environmental_distribution_of_caulobacter
+    description: The genome paper describes growth in water.
+    evidence:
+    - reference: DOI:10.1073/pnas.061029298
+      snippet: grows in a dilute aquatic environment
+      notes: The observation concerns the organism named in the paper. It does not
+        place every member of the genus in water.
+    predicate_id: biolink:associated_with
+  - subject: soil_habitat_of_free_living_bacteria
+    predicate: associated with
+    object: environmental_distribution_of_caulobacter
+    description: The survey detected members of this genus in both soil and water.
+    evidence:
+    - reference: DOI:10.1038/s41396-018-0257-z
+      snippet: Ecotypic differences between soil and aquatic Caulobacter
+      notes: The authors discuss differences in environmental associations within
+        the genus.
+    predicate_id: biolink:associated_with
+  - subject: environmental_distribution_of_caulobacter
+    predicate: associated with
+    object: environmental_habitat
+    description: The most abundant species in the comparison occurred in both settings.
+    evidence:
+    - reference: DOI:10.1038/s41396-018-0257-z
+      snippet: most abundant species were common to both environments
+      notes: The survey does not imply that every species or strain has the same distribution.
+    predicate_id: biolink:associated_with
+  - subject: environmental_habitat
+    predicate: associated with
+    object: free_living_trait
+    description: The authors identify a free-living population in freshwater.
+    evidence:
+    - reference: DOI:10.1073/pnas.2102750118
+      snippet: the acI lineage, a predominant and ubiquitous free-living bacterial
+        group in freshwater habitats
+      notes: The study explicitly classifies this group as free-living. Detection
+        in a water sample alone would leave the host relationship uncertain.
+    predicate_id: biolink:associated_with
+  - subject: soil_habitat_of_free_living_bacteria
+    predicate: associated with
+    object: free_living_trait
+    description: The authors describe alternative ways of life for a soil bacterium.
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2004.00734.x
+      snippet: either free-living, or in close association with plants
+      notes: The study refers to Pseudomonas putida. The host relationship may depend
+        on the stage or environment.
+    predicate_id: biolink:associated_with
+  - subject: soil_habitat_of_free_living_bacteria
+    predicate: associated with
+    object: growth_outside_a_legume_host
+    description: Rhizobia spend part of their life cycle in soil.
     evidence:
     - reference: DOI:10.1038/nrmicro.2017.171
-      notes: Poole et al. describe the free-living soil phase of rhizobia distinct
-        from their host-associated phase.
+      snippet: Rhizobia must exist in soil and compete with other members of the microbiota
+      notes: The review describes a soil phase outside a legume host.
     predicate_id: biolink:associated_with
-  - subject: complete_metabolic_capacity
-    predicate: required for
+  - subject: growth_outside_a_legume_host
+    predicate: associated with
     object: free_living_trait
-    description: Self-sufficient metabolic pathways for carbon, nitrogen, sulfur and
-      cofactors are required for a host-independent free-living life strategy.
+    description: The soil phase illustrates the free-living classification.
     evidence:
-    - reference: DOI:10.1186/s12915-024-02013-w
-      notes: Reversion to free-living is rare because parasites often lose metabolic
-        pathways essential to a free-living life strategy.
-    - reference: DOI:10.1128/aem.01900-23
-      notes: Symbiotic Fluviibacter showed reduced metabolic capacities and host dependence
-        for carbon, organic nitrogen, sulfur, and cofactors.
+    - reference: DOI:10.1098/rsos.181124
+      snippet: fitness in the free-living stage
+      notes: The authors distinguish this period from the association with a legume.
+    predicate_id: biolink:associated_with
+  - subject: association_of_rhizobia_with_legumes
+    predicate: associated with
+    object: growth_outside_a_legume_host
+    description: A symbiotic phase can occur in the life cycle of bacteria that also
+      live in soil.
+    evidence:
+    - reference: DOI:10.1038/nrmicro.2017.171
+      snippet: form symbioses with their legume hosts
+      notes: The review addresses the two phases. It does not attribute independent
+        growth to the host.
+    predicate_id: biolink:associated_with
+  - subject: aquatic_environment_of_free_living_bacteria
+    predicate: associated with
+    object: nutritional_dependence_in_free_living_freshwater_bacteria
+    description: Two members of a freshwater lineage required external heme.
+    evidence:
+    - reference: DOI:10.1073/pnas.2102750118
+      snippet: two recently cultivated acI isolates require exogenous heme for their
+        growth
+      notes: The abstract distinguishes the direct growth result for two isolates
+        from the broader genomic comparison.
+    predicate_id: biolink:associated_with
+  - subject: nutritional_dependence_in_free_living_freshwater_bacteria
+    predicate: associated with
+    object: free_living_trait
+    description: Free-living bacteria can depend on an external source of heme.
+    evidence:
+    - reference: DOI:10.1073/pnas.2102750118
+      snippet: a predominant and ubiquitous free-living bacterial group in freshwater
+        habitats, is auxotrophic for heme
+      notes: The acI example contradicts a universal requirement for metabolic self-sufficiency.
+        The nutrient requirement does not specify a host.
+    predicate_id: biolink:associated_with
   - subject: ectoine_biosynthesis
-    predicate: enables
-    object: osmotic_stress_tolerance
-    description: Ectoine synthesis provides compatible solutes that confer osmotic
-      stress tolerance during environmental persistence.
-    evidence:
-    - reference: DOI:10.48550/arxiv.2302.00582
-      notes: Crossing salinity barriers requires osmotic-stress mechanisms; marine
-        adaptation includes components involved in ectoine synthesis.
-    - reference: DOI:10.1371/journal.pone.0287947
-      notes: Paracoccus carried the ectoine cluster in all strains.
-    predicate_id: RO:0002327
-  - subject: glycine_betaine_system
-    predicate: enables
-    object: osmotic_stress_tolerance
-    description: Glycine betaine transport/biosynthesis confers osmoprotection under
-      environmental stress.
-    evidence:
-    - reference: DOI:10.1371/journal.pone.0287947
-      notes: betA-betB, betI operon and multiple glycine-betaine transporters link
-        these systems to persistence under environmental stress.
-    predicate_id: RO:0002327
-  - subject: trehalose_biosynthesis
-    predicate: enables
+    predicate: associated with
     object: environmental_stress_tolerance
-    description: Trehalose synthesis/transport provides compatible-solute protection
-      under fluctuating environmental conditions.
+    description: The authors identify a cluster associated with a possible response
+      to environmental stress.
     evidence:
     - reference: DOI:10.1371/journal.pone.0287947
-      notes: Trehalose synthesis/transport widely encoded; compatible-solute systems
-        discussed as persistence traits, lost in some host-associated lineages.
-    predicate_id: RO:0002327
-  - subject: osmotic_stress_tolerance
-    predicate: promotes
-    object: free_living_trait
-    description: Osmoadaptation supports persistence in unstable/saline environments
-      characteristic of the free-living lifestyle.
+      snippet: The ectoine cluster, which was found in all strains
+      notes: The evidence is comparative annotation of Paracoccus genomes. The survey
+        did not measure the contribution of this pathway to life outside a host.
+    predicate_id: biolink:associated_with
+  - subject: glycine_betaine_system
+    predicate: associated with
+    object: environmental_stress_tolerance
+    description: The authors discuss betaine in their comparison of stress responses
+      predicted from genomes.
     evidence:
-    - reference: DOI:10.48550/arxiv.2302.00582
-      notes: Ectoine-related osmoadaptation is highlighted as part of adaptation to
-        unstable or saline environmental conditions in free-living lineages.
-    predicate_id: RO:0002213
+    - reference: DOI:10.1371/journal.pone.0287947
+      snippet: all strains were screened for glycine, betaine and trehalose
+      notes: This is a screen of genome content. It does not measure synthesis or
+        transport activity.
+    predicate_id: biolink:associated_with
+  - subject: environmental_stress_tolerance
+    predicate: associated with
+    object: free_living_trait
+    description: The authors relate stress-associated gene content to habitat in the
+      Paracoccus comparison.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0287947
+      snippet: the facultative free-living lifestyle and specific ecological habitats
+      notes: This is the interpretation offered for the distribution of clusters.
+        No single stress response defines host independence.
+    predicate_id: biolink:associated_with
   - subject: trehalose_biosynthesis
-    predicate: enables
+    predicate: contributes to
     object: osmotic_stress_tolerance
-    description: 'Trehalose accumulation through the OtsAB pathway is required for
-      free-living osmotic stress tolerance: losing the pathway reduces viability under
-      both nonionic and ionic hyperosmotic challenge, and supplying trehalose restores
-      it.'
+    description: Trehalose availability contributes to osmotic stress tolerance in
+      free-living B. diazoefficiens. Cells deficient in synthesis differed in their
+      ability to recover when trehalose was available outside the cell.
     evidence:
     - reference: DOI:10.1128/mBio.00390-21
       snippet: the Δ(otsCB-otsA) mutant showed reduced viability under these stress
         conditions similar to the ΔecfG mutant
-      notes: 'Free-living hyperosmotic challenge in Bradyrhizobium diazoefficiens
-        USDA 110: 400 mM sorbitol, 27 mM NaCl, 50 mM MgCl2, 75 mM MgSO4. The nonionic
-        sorbitol condition is what separates osmotic pressure from salt-specific ion
-        toxicity. Causality is pinned by two further controls: expressing a cytoplasmic
-        trehalase (strain TreF-1) phenocopies the deletion, and exogenous trehalose
-        rescues the otsA deletion but not the transporter-deficient otsCB-otsA or
-        otsCB deletions, so the phenotype tracks intracellular trehalose rather than
-        the locus.'
+      notes: Ledermann et al., Results and Figure 2. The authors report reduced viability
+        under both ionic and nonionic osmotic stress. Their comparison with alkaline
+        and oxidative stress limits the claim to the osmotic response.
     - reference: DOI:10.1128/AEM.02483-09
       snippet: the single, double, and triple mutant strains lacking the OtsAB pathway
         (the ΔotsA, ΔotsA ΔtreS or ΔotsA ΔtreY, and ΔotsA ΔtreS ΔtreY mutants) were
         inhibited for growth on 60 mM NaCl
-      notes: Independently constructed mutants in the same strain background (published
-        as B. japonicum), so the phenotype does not depend on one construct. Mutants
-        lacking both the OtsAB and TreYZ routes failed to grow on salt-containing
-        medium. The same study found the low-trehalose otsA and otsA treY mutants
-        were NOT worse than wild type under desiccation at 50% relative humidity,
-        which is why this edge is scoped to osmotic tolerance rather than to environmental
-        stress generally.
-    predicate_id: RO:0002327
+      notes: Sugawara et al. reported growth inhibition under salt stress in the organism
+        then named B. japonicum. The curation of 2026-08-31 records a primary-source
+        check of this excerpt. Ledermann et al. cite the paper as reference 48. The
+        present review confirmed its identity and retained the excerpt without independently
+        checking the original text.
+    predicate_id: RO:0002326
+  - subject: osmotic_stress_tolerance
+    predicate: associated with
+    object: environmental_stress_tolerance
+    description: The study distinguishes responses to different sources of stress.
+    evidence:
+    - reference: DOI:10.1128/mBio.00390-21
+      snippet: tolerance to hyperosmotic and hyperionic stress
+      notes: The link places the osmotic response within a broader context. Other
+        stress responses may differ.
+    predicate_id: biolink:associated_with
+  - subject: trehalose_biosynthesis
+    predicate: associated with
+    object: environmental_stress_tolerance
+    predicate_id: biolink:associated_with
+    description: The survey included trehalose among potential stress responses.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0287947
+      snippet: all strains were screened for glycine, betaine and trehalose
+      notes: Genome screening cannot establish a protective effect across all stresses.
+        The separate osmotic response retains the experimental evidence.
+  - subject: biogeographic_structure
+    predicate: associated with
+    object: environmental_habitat
+    predicate_id: biolink:associated_with
+    description: The relative abundance of Caulobacter differed between habitats in
+      the survey.
+    evidence:
+    - reference: DOI:10.1038/s41396-018-0257-z
+      snippet: Caulobacter were, on average, fourfold more relatively abundant in
+        soil than in aquatic environments
+      notes: This genus-level comparison concerns relative abundance. It cannot quantify
+        growth of individual strains or demonstrate host independence.
+  - subject: trehalose_synthesis
+    predicate: has output
+    object: alpha_alpha_trehalose
+    predicate_id: RO:0002234
+    description: The trehalose 6-phosphate pathway supplies intracellular trehalose.
+    evidence:
+    - reference: DOI:10.1128/mBio.00390-21
+      snippet: elevated cytoplasmic trehalose levels resulting from GSR-controlled
+        biosynthesis
+      notes: Abstract. The authors identify the cellular source of the sugar. The
+        stress comparison in the Results distinguishes the biosynthetic pathway from
+        other activities of the general stress response.
+    - reference: DOI:10.1128/mBio.00390-21
+      snippet: trehalose, composed of two α,α(1-1)-linked glucose residues
+      notes: Introduction. The linkage identifies the form of trehalose discussed
+        in this study.
+  - subject: alpha_alpha_trehalose
+    predicate: contributes to
+    object: osmotic_stress_tolerance
+    predicate_id: RO:0002326
+    description: Intracellular trehalose helps free-living cells tolerate osmotic
+      stress.
+    evidence:
+    - reference: DOI:10.1128/mBio.00390-21
+      snippet: stressed cells of strain TreF-1 did not accumulate trehalose
+      notes: Results, paragraph citing Figures S4 and S5A. Loss of the cellular pool
+        through breakdown accompanied a similar stress phenotype to loss of synthesis.
+        This separates the role of the sugar from the identity of any one biosynthetic
+        gene.
+    - reference: DOI:10.1128/mBio.00390-21
+      snippet: the intracellular requirement of trehalose as stress protectant
+      notes: Results, interpretation of Figure S5A. The authors link protection to
+        the intracellular pool. Free-living growth and the plant-associated measurements
+        in Figure 3 are separate outcomes.
+  - subject: trehalose_transport
+    predicate: associated with
+    object: osmotic_stress_tolerance
+    predicate_id: biolink:associated_with
+    description: The authors infer uptake from differences in recovery when trehalose
+      was present outside the cell.
+    evidence:
+    - reference: DOI:10.1128/mBio.00390-21
+      snippet: the ΔotsA mutant was rescued to almost wild-type stress tolerance
+      notes: Results, free-living comparison reported for Figure S5A. Recovery approached
+        the wild-type level in this comparison.
+    - reference: DOI:10.1128/mBio.00390-21
+      snippet: trehalose did not enhance osmotolerance of the Δ(otsCB-otsA) and ΔotsCB
+        mutants
+      notes: Results, same comparison. These cells showed no improvement. The contrast
+        supports the authors’ interpretation of uptake, without directly measuring
+        transport.
 curation_history:
 - timestamp: '2026-06-02T00:00:00Z'
   curator: claude
@@ -297,6 +545,23 @@ curation_history:
     to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-014
     in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-26T14:07:15Z'
+  curator: codex
+  action: SEPARATE_HOST_INDEPENDENCE_FROM_METABOLIC_SELF_SUFFICIENCY
+  changes: Replace the requirement for complete metabolic capacity with the observed
+    heme dependence of free-living acI bacteria. Distinguish the soil and symbiotic
+    phases of rhizobia and the distribution of Caulobacter. Limit genome comparisons
+    to associations. Preserve the resolved discussion, both pathway links and the
+    existing experimental trehalose edge.
+  llm_assisted: true
+- timestamp: '2026-12-27T14:52:07Z'
+  curator: codex
+  action: REVIEW_TREHALOSE_POOL
+  changes: Narrow the recovery claim to the comparisons reported by Ledermann et al.
+    Separate the intracellular compound from synthesis and transport. Keep the genome
+    survey and host association distinct. Retain the 2010 excerpt with its verification
+    history and clarify the earlier discussion resolution.
+  llm_assisted: true
 discussions:
 - discussion_id: kgscan-d5aefedf82bb
   prompt: Ectoine and glycine betaine both enable osmotic stress tolerance here, but
@@ -373,18 +638,23 @@ discussions:
       the osmotic route with the other two
   posed_date: '2026-08-17'
   resolved_date: '2026-08-31'
-  resolution_note: 'Refuted. The record''s own would_refute criterion was ''the trehalose
-    knockout is osmotically impaired'', and it is: in Bradyrhizobium diazoefficiens
-    USDA 110 the otsCB-otsA deletion loses viability at 400 mM sorbitol, a nonionic
-    challenge that separates osmotic pressure from ion toxicity, as well as at 27
-    mM NaCl, 50 mM MgCl2 and 75 mM MgSO4 (DOI:10.1128/mBio.00390-21). A cytoplasmic
-    trehalase phenocopies the deletion and exogenous trehalose rescues the otsA deletion
-    but not the transporter-deficient strains, so the phenotype tracks intracellular
-    trehalose. Independently constructed mutants in the same background are inhibited
-    on 60 mM NaCl (DOI:10.1128/AEM.02483-09). The split was therefore not real, and
-    trehalose_biosynthesis now enables osmotic_stress_tolerance alongside ectoine
-    and glycine betaine. Two things were deliberately NOT decided here and are tracked
-    in issue 614: the weaker pre-existing trehalose_biosynthesis to environmental_stress_tolerance
-    edge was retained rather than deleted, and the observation that the same AEM study
-    found no desiccation defect for low-trehalose otsA mutants argues trehalose''s
-    role is specifically osmotic.'
+  resolution_note: 'The 2026-08-31 review resolved the question about the osmotic
+    response. Trehalose contributes to that response in free-living Bradyrhizobium
+    diazoefficiens. Ledermann et al. (DOI:10.1128/mBio.00390-21) reported reduced
+    viability under both ionic and nonionic osmotic stress. The earlier review also
+    cited a salt comparison in Sugawara et al. (DOI:10.1128/AEM.02483-09). The 2010
+    excerpt retains its original attribution.
+
+
+    The 2026-12-27 review distinguished synthesis from uptake. The 2021 paper reports
+    that cells lacking OtsA recovered nearly wild-type tolerance with external trehalose.
+    Two other groups lacking otsCB showed no improvement. The authors infer transport
+    from that difference. Figure 2 shows the stress response. The text attributes
+    the recovery comparison in free-living cells to Figure S5A.
+
+
+    The Paracoccus survey (DOI:10.1371/journal.pone.0287947) records gene content.
+    The graph retains those broader associations with environmental stress. That survey
+    cannot establish whether ectoine, glycine betaine and trehalose substitute for
+    one another. The osmotic comparison also leaves the response to drying open. The
+    earlier record links these separate questions to issue 614.'

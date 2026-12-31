@@ -1,8 +1,7 @@
 identifier: METPO:1000670
 label: curved shaped
-definition: A cell shape in which an organism has a bent or curved cell body rather
-  than a straight rod or sphere.
-definition_source: DOI:10.1371/journal.pbio.1002565
+definition: A cell shape in which the long axis of the cell body bends along its length.
+definition_source: DOI:10.1038/emboj.2009.61
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -17,155 +16,231 @@ synonyms:
   source: metpo.owl
 created_by: Anthea Guo
 evidence:
-- reference: DOI:10.1371/journal.pbio.1002565
-  snippet: curved cells appear to be optimized for motility
-  notes: Supports curved cells as a recognized bacterial morphology with possible
-    functional associations.
+- reference: https://w3id.org/metpo/1000670
+  snippet: curved shaped
+  notes: The named child and its direct parent occur in METPO. The paper supplies
+    an example of the bend described in the curatorial definition.
+- reference: DOI:10.1038/emboj.2009.61
+  snippet: curved shape of Caulobacter crescentus
+  notes: The article uses the historical species name. The bend concerns the axis
+    of the cell body, independent of the curvature of a rounded pole.
 canonical_examples:
-- taxon_id: NCBITaxon:666
-  taxon_label: Vibrio cholerae
-  note: comma/curved rod
-  reference: DOI:10.1111/j.1574-6968.2001.tb10629.x
-- taxon_id: NCBITaxon:155892
-  taxon_label: Caulobacter vibrioides
-  note: curved (vibrioid) cell
-  reference: PMID:19383443
+- taxon_id: NCBITaxon:565050
+  taxon_label: Caulobacter vibrioides NA1000
+  reference: DOI:10.1038/emboj.2009.61
+  note: Figure 3A shows a curved CB15N parent. The paper uses the name Caulobacter
+    crescentus. UniProt links CB15N to NA1000. Figure 4 follows a derivative of this
+    parent, CJW1819, during confinement and after release.
 causal_graphs:
-- graph_id: curved_shaped_scaffolded_curvature
-  title: Curved-shape scaffolded morphogenesis mechanism
-  description: Evidence-backed causal sketch linking curved bacterial morphology to
-    scaffold-mediated inner curvature and spatially biased peptidoglycan growth.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: curved_shape_unequal_wall_growth
+  title: How unequal growth bends a cell
+  description: Crescentin lies along the concave face of a Caulobacter cell. As new
+    wall accumulates, the two sides extend by different amounts. The resulting length
+    difference accounts for a bend in the long axis.
+  scope_status: MECHANISTIC
+  scope_notes: The graph describes the CB15N lineage. The strongest evidence for unequal
+    extension comes from a comparison of unusually curved and straight walls. The
+    filament need not bend a pre-existing wall directly. Curvature alone cannot identify
+    the protein that produced it.
   nodes:
   - node_id: curved_shaped_trait
     label: curved shaped
     node_type: TRAIT
+    description: A cell shape in which the long axis of the cell body bends along
+      its length.
     grounding: METPO:1000670
-    description: Bent or curved bacterial cell-body morphology.
-  - node_id: curvature_scaffold
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: curvature scaffold
+  - node_id: cell_shape_trait
+    label: cell shape
+    node_type: TRAIT
+    description: A phenotype that describes the characteristic three-dimensional morphological
+      form of a microbial cell, determined by cell wall structure, cytoskeletal elements,
+      and environmental factors.
+    grounding: METPO:1000666
+  - node_id: crescentin
+    label: crescentin
     node_type: GENE_OR_PROTEIN
-    description: Shape-determining scaffold such as crescentin or CrvA that marks
-      the inner curve.
+    description: This intermediate filament-like protein forms an assembly along one
+      side of the cell.
+    gene_symbols:
+    - creS
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0H3CD98
+      protein_label: Crescentin
+      gene_symbol: creS
+      taxon_id: NCBITaxon:565050
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001364
+      entry_version: 37
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: The native CreS protein forms a filamentous assembly that influences where
+        the growing wall extends.
+      evidence:
+      - reference: DOI:10.1038/emboj.2009.61
+        snippet: wild-type levels of crescentin
+        notes: The caption of Figure 3A identifies the CB15N parent. UniProt links
+          creS to the NA1000 or CB15N reference genome. The accession represents the
+          parental protein.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The UniProt entry links IPR043652 to the coiled-coil region and
+      IPR057274 to the N-terminal region. Neither cross-reference denotes the whole
+      protein.
   - node_id: inner_cell_curvature
     label: inner cell curvature
     node_type: CELLULAR_LOCALIZATION
-    description: Concave region of a curved bacterial cell body.
-  - node_id: peptidoglycan_growth_pattern
-    label: peptidoglycan growth pattern
-    node_type: BIOLOGICAL_PROCESS
-    description: Spatial pattern of wall synthesis and remodeling that shapes the
-      cell body.
-  - node_id: cell_body_curvature
-    label: cell-body curvature
-    node_type: BIOLOGICAL_PROCESS
-    description: Curving of the bacterial cell body.
-  - node_id: mreb_cytoskeletal_guidance
+    description: The concave side of the bent cell, just inside the envelope.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: MreB cytoskeletal guidance
-    node_type: GENE_OR_PROTEIN
-    description: Actin-like protein MreB that localizes to curvature regions and directs
-      localized cell-wall synthesis.
-  - node_id: zonal_peptidoglycan_remodeling
-    label: spatially constrained (zonal) peptidoglycan remodeling
+    grounding_notes: The concave side is a particular location within a cell. Curvature
+      as a quality would describe the geometry of the surface.
+  - node_id: differential_pg_insertion
+    label: unequal insertion of peptidoglycan around the sidewall
     node_type: BIOLOGICAL_PROCESS
-    description: Spatially constrained ("zonal") cell-wall growth and remodeling through
-      which shape determinants act.
-  - node_id: motility_in_viscous_environments
-    label: motility in viscous environments
-    node_type: BIOLOGICAL_PROCESS
-    description: Cell motility, especially efficient swimming through viscous solutions.
-  - node_id: surface_colonization_motility_virulence
-    label: surface colonization, motility and virulence
-    node_type: BIOLOGICAL_PROCESS
-    description: Fitness-relevant processes (surface colonization, motility in viscous
-      environments, virulence) promoted by curved/helical shape.
+    description: The length of new peptidoglycan along the cell axis varies between
+      the two sides of a growing cell.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0009252 identifies peptidoglycan synthesis. The relevant observation
+      here is a difference in the pattern of insertion across one cell.
+  - node_id: crescent_cell_curvature
+    label: difference in length between the two sides of the cell wall
+    node_type: QUALITY
+    description: The outer arc is longer than the inner arc.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A length term would give a dimension along one side. The graph
+      requires a difference between two lengths in the same cell.
+  - node_id: long_axis_bend
+    label: curved
+    node_type: QUALITY
+    description: A bend in the longitudinal axis of the cell body. This quality does
+      not specify a radius.
+    grounding: PATO:0000406
   edges:
-  - subject: curvature_scaffold
+  - subject: curved_shaped_trait
+    predicate: is a
+    object: cell_shape_trait
+    description: The release places this form directly under cell shape.
+    evidence:
+    - reference: https://w3id.org/metpo/1000666
+      snippet: three-dimensional morphological form of a microbial cell
+      notes: METPO defines the parent in terms of the form of one cell. The release
+        assigns both broad and more specific geometric descriptions directly to cell
+        shape.
+    predicate_id: rdfs:subClassOf
+  - subject: crescentin
     predicate: localizes to
     object: inner_cell_curvature
-    description: Curvature scaffolds mark or constrain the inner curve of the cell.
+    description: The crescentin assembly lies on the inside of the bend.
     evidence:
-    - reference: DOI:10.1371/journal.pbio.1002565
-      snippet: scaffold-mediated delineation of an inner curvature
-      notes: Supports a common structural theme for curved and helical cells.
+    - reference: DOI:10.1016/S0092-8674(03)00935-8
+      snippet: inner cell curvatures beneath the cytoplasmic membrane
+      notes: The initial characterization observed a filament along the concave face.
     predicate_id: biolink:located_in
-  - subject: curvature_scaffold
-    predicate: guides
-    object: peptidoglycan_growth_pattern
-    description: Curvature scaffolds bias wall growth or structural constraints along
-      the inner curve.
+  - subject: crescentin
+    predicate: contributes to
+    object: differential_pg_insertion
+    description: The assembly at the envelope biases extension of the wall as the
+      cell grows.
     evidence:
-    - reference: DOI:10.1371/journal.pbio.1002565
-      snippet: guide PG synthesis
-      notes: Supports scaffold-guided peptidoglycan synthesis as a curvature mechanism
-        in representative bacteria.
-  - subject: peptidoglycan_growth_pattern
-    predicate: generates
-    object: cell_body_curvature
-    description: Spatially patterned wall growth or constraint generates cell-body
-      curvature.
+    - reference: DOI:10.1128/JB.01371-09
+      snippet: cell envelope-associated cytoskeletal structure
+      notes: A change in the envelope interfered with the association of crescentin
+        and with curvature. This result supports a role for the association.
+    - reference: DOI:10.1038/emboj.2009.61
+      snippet: differential peptidoglycan insertion rates
+      notes: The comparison in Figure 3F concerns straight and unusually curved sacculi.
+        The authors attribute the difference between the two sides to the crescentin
+        assembly.
+    predicate_id: RO:0002326
+  - subject: differential_pg_insertion
+    predicate: has output
+    object: crescent_cell_curvature
+    description: Adding more wall along the outer side increases the difference in
+      arc lengths.
     evidence:
-    - reference: DOI:10.1016/j.cell.2016.12.019
-      snippet: asymmetrically patterns peptidoglycan insertion
-      notes: Vibrio evidence supports asymmetric PG insertion as one concrete route
-        to curved rods.
-    predicate_id: biolink:produces
-  - subject: cell_body_curvature
+    - reference: DOI:10.1038/emboj.2009.61
+      snippet: longer cleared spaces at the outer curvature
+      notes: In Figure 3F the zone of new wall is wider along the outside of the strongly
+        curved sacculus. The straight comparison has nearly equal lengths.
+    predicate_id: RO:0002234
+  - subject: crescent_cell_curvature
+    predicate: contributes to
+    object: long_axis_bend
+    description: The length difference gives the growing wall a curved outline.
+    evidence:
+    - reference: DOI:10.1038/emboj.2009.61
+      snippet: longitudinal cell length differential
+      notes: Figure 3E shows the geometry. Isolated walls in Figure 3C retain the
+        differences in curvature.
+    predicate_id: RO:0002326
+  - subject: long_axis_bend
     predicate: confers
     object: curved_shaped_trait
-    description: Cell-body curvature produces the curved-shape trait.
+    description: The bend distinguishes this cell form from a straight rod.
     evidence:
-    - reference: DOI:10.1371/journal.pbio.1002565
-      snippet: vibrioid (curved) morphology
-      notes: Supports curved morphology as a recognized bacterial cell-shape class.
+    - reference: DOI:10.1016/S0092-8674(03)00935-8
+      snippet: cells adopt a straight-rod morphology
+      notes: The absence of crescentin gives a contrast to the curved parent. Other
+        species can curve through other mechanisms.
     predicate_id: METPO:2007700
-  - subject: mreb_cytoskeletal_guidance
-    predicate: directs
-    object: peptidoglycan_growth_pattern
-    description: MreB localizes to specific curvature regions and directs localized
-      cell-wall synthesis, supporting scaffold-guided PG remodeling.
+- graph_id: caulobacter_curvature_under_confinement
+  title: How a growing rod bends against a chamber wall
+  description: As a Caulobacter cell lengthens inside a circular chamber, it reaches
+    the wall and starts to bend. The cell usually follows the curve of the wall. A
+    bend remains visible just after release.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: Cabeen et al. followed CJW1819, a CB15N derivative that lacks crescentin.
+    The experiment allowed the cell to elongate without dividing. Bending began at
+    contact, and the authors attributed it to the mechanical constraint on continued
+    growth. They did not measure the contact force or compare the rates of wall insertion
+    on opposite sides of these cells. This experiment explains curvature under confinement.
+    It leaves the origin of curvature in freely growing cells to a separate graph.
+  physical_driver: growing_rod_wall_contact
+  nodes:
+  - node_id: confined_rod_elongation
+    label: unidimensional cell growth
+    node_type: BIOLOGICAL_PROCESS
+    description: The rod continues to elongate inside a circular chamber while cell
+      division is blocked.
+    grounding: GO:0009826
+  - node_id: growing_rod_wall_contact
+    label: in contact with
+    node_type: QUALITY
+    description: The elongating cell presses against the curved boundary of the chamber.
+      The wall limits further growth along a straight path.
+    grounding: PATO:0001961
+  - node_id: chamber_curved_cell
+    label: curved shaped
+    node_type: TRAIT
+    description: A cell shape in which the long axis of the cell body bends along
+      its length.
+    grounding: METPO:1000670
+  edges:
+  - subject: confined_rod_elongation
+    predicate: contributes to
+    object: growing_rod_wall_contact
+    description: Continued elongation brings the rod up against the wall of the chamber.
     evidence:
-    - reference: DOI:10.3389/fmicb.2017.01264
-      notes: the actin-like protein MreB localizes to specific curvature regions and
-        directs localized cell-wall synthesis (broad mechanistic class).
-    predicate_id: RO:0002211
-  - subject: peptidoglycan_growth_pattern
-    predicate: occurs via
-    object: zonal_peptidoglycan_remodeling
-    description: Because PG synthesis is constrained in space, all cell-wall growth
-      and remodeling is "zonal", the route through which shape determinants act.
+    - reference: DOI:10.1038/emboj.2009.61
+      snippet: cell elongation and contact with the chamber wall
+      notes: Figure 4A caption. The authors identify the cell as CJW1819 and explain
+        why they allowed elongation to continue without division.
+    predicate_id: RO:0002326
+  - subject: growing_rod_wall_contact
+    predicate: causes
+    object: chamber_curved_cell
+    description: The chamber wall deflects the growing rod into a curved path.
     evidence:
-    - reference: DOI:10.1371/journal.pbio.1002565
-      notes: Because PG synthesis is constrained in space, all cell wall growth and
-        remodeling can be described as "zonal" growth.
-  - subject: curved_shaped_trait
-    predicate: optimized for
-    object: motility_in_viscous_environments
-    description: Curved/helical morphology appears optimized for motility, especially
-      in viscous solutions (broad expert synthesis).
-    evidence:
-    - reference: DOI:10.1371/journal.pbio.1002565
-      notes: helical and curved cells appear to be optimized for motility, especially
-        in viscous solutions.
-  - subject: curved_shaped_trait
-    predicate: promotes
-    object: surface_colonization_motility_virulence
-    description: Curved and helical shapes are widespread among bacteria, promoting
-      surface colonization, motility in viscous environments and virulence.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-51790-z
-      notes: curved and helical cell shapes ... are widespread among bacteria, promoting
-        surface colonization, motility in viscous environments, and virulence.
-    predicate_id: RO:0002213
+    - reference: DOI:10.1038/emboj.2009.61
+      snippet: the cells contacted the chamber walls, at which point the cells started
+        curving
+      notes: Results accompanying Figure 4A. The authors report when bending began
+        relative to first contact. The strain lacked the filament responsible for
+        the usual bend in this lineage.
+    - reference: DOI:10.1038/emboj.2009.61
+      snippet: typically along the chamber wall
+      notes: The growing cells generally followed the boundary. This observation establishes
+        a bend in the long axis. It does not establish a closed ring.
+    predicate_id: biolink:causes
 curation_history:
 - timestamp: '2026-05-05T01:35:46.887107+00:00'
   curator: seed_from_metpo
@@ -224,3 +299,47 @@ curation_history:
     with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (curvature_scaffold, mreb_cytoskeletal_guidance).'
   llm_assisted: true
+- timestamp: '2026-12-18T12:53:39Z'
+  curator: codex
+  action: LINK_LONGITUDINAL_CURVATURE_TO_UNEQUAL_WALL_GROWTH
+  changes: Use the CB15N reference for crescentin and check the measurements in Figure
+    3 against the cells they represent. Trace the difference in arc lengths to unequal
+    insertion of peptidoglycan. Keep the effect of envelope association distinct from
+    a direct bending force.
+  llm_assisted: true
+- timestamp: '2026-12-27T11:04:10Z'
+  curator: codex
+  action: TRACE_CURVATURE_DURING_CONFINED_GROWTH
+  changes: Add the physical link between contact with the chamber wall and bending
+    of a growing rod. Keep the existing crescentin graph intact. Record the comparison
+    after release and explain why the experiment leaves the pattern of wall growth
+    unresolved. Use the NCBI Taxonomy label for the parent and identify the derivative
+    separately.
+  llm_assisted: true
+discussions:
+- discussion_id: curved-shaped-after-release
+  prompt: Why does a bend persist after a cell leaves the chamber?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#caulobacter_curvature_under_confinement
+  rationale: A rod that simply springs back would straighten as soon as the constraint
+    disappears. In Figure 4, released cells lost curvature gradually during growth
+    and retained it when growth stopped. The authors suggest that confinement changes
+    how the wall grows. Their measurements of unequal wall extension in Figure 3 concern
+    other cells. How much new wall accumulated along each side of a confined rod remains
+    unknown.
+  posed_by: codex
+  posed_date: '2026-12-27'
+  evidence:
+  - reference: DOI:10.1038/emboj.2009.61
+    snippet: curvature was lost not immediately but progressively over time
+    supports: PARTIAL
+    explanation: Figure 4B. The authors compared a released cell at the start and
+      after two and four hours of growth.
+  - reference: DOI:10.1038/emboj.2009.61
+    snippet: after release from the chambers abolished curvature loss
+    supports: PARTIAL
+    explanation: Figure 4C. The growth arrest comparison extends to 9.5 hours. The
+      paper gives observation times for the illustrated cell, without a population
+      estimate of recovery time.

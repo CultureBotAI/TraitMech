@@ -34,6 +34,12 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (epibiont-phenotype-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T23:56:02Z'
+  curator: codex
+  action: DISTINGUISH_SWIMMING_FROM_ATTACHMENT_TO_DIATOMS
+  changes: Add the documented HP15 example, separate diatom surfaces from free particles
+    and retain the open question about adhesion of Epibacterium to Ulva.
+  llm_assisted: true
 definition_source: DOI:10.1099/ijs.0.042838-0
 evidence:
 - reference: DOI:10.1099/ijs.0.042838-0
@@ -50,24 +56,137 @@ canonical_examples:
   note: Species represented by type strain U95 (= DSM 24752 = LMG 26464), which was
     isolated from the surface of the marine green alga Ulva australis.
   reference: https://bacdive.dsmz.de/strain/24523
+- taxon_id: NCBITaxon:225937
+  taxon_label: Marinobacter adhaerens (strain DSM 23420 / HP15)
+  reference: DOI:10.1128/AEM.01790-12
+  note: The genome report (DOI:10.4056/sigs.922139) identifies the type strain HP15
+    as DSM 23420, originally from the German Wadden Sea. Sonnenschein et al., Figure
+    6A, show Marinobacter adhaerens HP15 on the exterior of the diatom Thalassiosira
+    weissflogii after 24 hours together. Panel B illustrates particles separately.
+    This example concerns attachment during the observation period. It does not establish
+    a permanent association.
 discussions:
 - discussion_id: epibiont-phenotype-causal-graph-source-gap
-  prompt: Add primary literature evidence for surface attachment adhesins, biofilm
-    formation, and host-epibiont interactions in Epibacterium ulvae before constructing
-    causal_graphs.
+  prompt: What keeps Epibacterium ulvae attached to the surface of living Ulva?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries two strain-isolation habitat snippets from
-    the surface of the marine alga Ulva australis (DOI:10.1099/ijs.0.042838-0; BacDive
-    24523) without molecular colonization or attachment mechanism quotes.
+  - causal_graphs#approach_and_attachment_to_diatoms
+  rationale: Isolation from the alga locates the organism. A separate study of DSM
+    24752 (DOI:10.1186/s40793-019-0343-5) reports biofilm formation on plastic. Neither
+    result identifies an adhesin that mediates binding to living Ulva. The chemotaxis
+    evidence comes from a different bacterium and host.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
   - reference: DOI:10.1099/ijs.0.042838-0
     supports: PARTIAL
     snippet: were isolated from the marine alga Ulva australis
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    explanation: The isolation record supports the association with Ulva. It leaves
+      the molecular basis of binding unresolved.
+causal_graphs:
+- graph_id: approach_and_attachment_to_diatoms
+  title: How swimming can bring bacteria to a diatom surface
+  description: Material released by a diatom attracts motile bacteria. Directed swimming
+    can bring them close enough to attach. Cells on the outside of the diatom illustrate
+    an epibiotic association.
+  scope_status: MECHANISTIC
+  scope_notes: This route concerns Marinobacter adhaerens HP15 and Thalassiosira weissflogii.
+    The swimming and attachment experiments support different steps. They do not establish
+    a requirement for chemotaxis in every surface association. The isolate from Ulva
+    is an independent example. Its attachment mechanism remains open.
+  nodes:
+  - node_id: epibsurf_chea
+    label: chemotaxis protein CheA
+    node_type: GENE_OR_PROTEIN
+    description: A kinase in the chemotaxis signaling system that helps direct swimming.
+    protein_examples:
+    - uniprot_id: UniProtKB:E4PGF1
+      protein_label: Chemotaxis protein CheA
+      taxon_id: NCBITaxon:225937
+      taxon_label: Marinobacter adhaerens (strain DSM 23420 / HP15)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 81
+      sequence_version: 1
+      proteome_id: UP000007077
+      role: The study places cheA at locus 2298 in HP15. This entry has the corresponding
+        locus tag HP15_2298. The authors call the second CheA-like protein, at locus
+        3518, ChpA.
+      evidence:
+      - reference: DOI:10.1128/AEM.01790-12
+        snippet: CheA contained a regulatory domain
+        notes: Figure 3 labels cheA as 2298 in cluster I. The Results compare the
+          predicted domains with those of ChpA in cluster II. The diagram resolves
+          two similar protein names. The authors did not measure kinase activity directly.
+    grounding: InterPro:IPR051315
+  - node_id: epibsurf_chemotaxis
+    label: chemotaxis
+    node_type: BIOLOGICAL_PROCESS
+    description: Bacterial movement in response to a chemical gradient. In this study
+      the diatom released material that attracted the bacteria.
+    grounding: GO:0006935
+  - node_id: epibsurf_adhesion
+    label: adhesion of symbiont to host
+    node_type: BIOLOGICAL_PROCESS
+    description: Bacterial cells attach to the outside of a living diatom. This step
+      does not specify how they bind or whether either organism benefits.
+    grounding: GO:0044406
+  - node_id: epibsurf_trait
+    label: epibiont phenotype
+    node_type: TRAIT
+    description: Bacterial cells live on the external surface of another organism.
+    grounding: METPO:1007093
+  edges:
+  - subject: epibsurf_chea
+    predicate: contributes to
+    object: epibsurf_chemotaxis
+    description: The cheA comparison implicates CheA in directed swimming in a nutrient
+      gradient. It does not identify the receptor for a diatom product.
+    evidence:
+    - reference: DOI:10.1128/AEM.01790-12
+      snippet: generally nonchemotactic
+      notes: Results and Figure 4. Strains lacking cheA or cheB spread less in soft
+        agar than the wild type. Changes in chpA or chpB did not give the same swimming
+        phenotype.
+    - reference: DOI:10.1128/AEM.01790-12
+      snippet: formed proper flagella
+      notes: Results. The authors report intact flagella, which argues against absence
+        of the swimming apparatus as an explanation. They do not show those electron
+        micrographs.
+    predicate_id: RO:0002326
+  - subject: epibsurf_chemotaxis
+    predicate: contributes to
+    object: epibsurf_adhesion
+    description: Approach to the diatom can increase opportunities for contact. The
+      study supports this step indirectly. It does not show that the chemotaxis machinery
+      binds to the surface.
+    evidence:
+    - reference: DOI:10.1128/AEM.01790-12
+      snippet: migration toward and attachment
+      notes: Discussion. The authors propose a sequence of approach and attachment.
+        The attraction experiment used material from diatom cultures. Figure 6A shows
+        denser coverage in the representative wild-type fields than in the cheA comparison.
+    - reference: DOI:10.1128/AEM.01790-12
+      snippet: not statistically significant
+      notes: Results and Table 2. The absolute counts of attached colony-forming units
+        did not clearly separate the groups. Several attached cells can give a single
+        colony. The microscopy comparison is qualitative.
+    predicate_id: RO:0002326
+  - subject: epibsurf_adhesion
+    predicate: contributes to
+    object: epibsurf_trait
+    description: Attachment allows bacteria to occupy the diatom exterior. The images
+      establish the location of cells at the time of observation.
+    evidence:
+    - reference: DOI:10.4056/sigs.922139
+      snippet: specific attachment to diatom cells
+      notes: The HP15 genome report summarizes the prior observation of attachment
+        and links this strain to the deposited chromosome CP001978. It does not represent
+        a second test of CheA.
+    - reference: DOI:10.1128/AEM.01790-12
+      snippet: bacterial cells attached to diatom cells
+      notes: Figure 6A shows bacteria on diatoms after 24 hours. Figure 6B separately
+        shows bacteria on exopolymer aggregates. Association with a free particle
+        would not establish residence on the diatom.
+    predicate_id: RO:0002326

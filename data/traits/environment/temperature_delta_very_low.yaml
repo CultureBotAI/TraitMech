@@ -1,8 +1,8 @@
 identifier: METPO:1000483
 label: temperature delta very low
-definition: A temperature delta phenotype with a growth-supporting temperature breadth
-  of approximately 1–5 °C, characteristic of stenothermal physiology.
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature delta phenotype in which the highest and lowest temperatures
+  reported to support growth differ by approximately 1–5 °C.
+definition_source: DOI:10.3354/ab00256
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,227 +13,81 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports very narrow thermal-tolerance breadths
-    as the stenothermal phenotype with limited membrane-remodeling flexibility.
+- reference: DOI:10.3354/ab00256
+  snippet: 0–6, and 4–8°C, respectively
+  notes: The last interval in the abstract belongs to P. pouchetii AJ 01. Its endpoints
+    are 4 °C apart.
+- reference: DOI:10.3389/fmicb.2021.642811
+  snippet: highest tested temperature of 30°C
+  notes: In an independent study all four diatom strains grew at the warmest temperature
+    examined. An endpoint at the edge of a study can leave a limit open.
 causal_graphs:
-- graph_id: temperature_delta_very_low_stenothermal
-  title: Very-low temperature-delta contextual cold-stress branches
+- graph_id: phaeocystis_pouchetii_observed_thermal_breadth
+  title: A 4 °C growth span for Phaeocystis pouchetii AJ 01
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed contextual graph connecting cold-induced membrane rigidification,
-    unsaturated-fatty-acid membrane remodeling, CspA/CsdA RNA support, and very limited
-    thermal-adaptation flexibility to the 1–5 °C temperature-delta bin.
+  scope_notes: The interval describes one culture at the temperatures examined. Wang
+    and colleagues cite growth at 2 °C in another study. The observed breadth cannot
+    establish a lower limit for every strain or explain what restricts growth.
+  description: AJ 01 grew at 4, 6 and 8 °C. The rate was highest at 8 °C. The nearest
+    temperatures tested outside that span were 2 and 12 °C, where the authors recorded
+    no growth.
   nodes:
-  - node_id: temperature_delta_very_low_trait
+  - node_id: temperature_delta_very_low
     label: temperature delta very low
     node_type: TRAIT
+    description: A temperature delta phenotype in which the highest and lowest temperatures
+      reported to support growth differ by approximately 1–5 °C.
     grounding: METPO:1000483
-    description: Temperature growth-supporting breadth approximately 1–5 °C.
   - node_id: temperature_delta
     label: temperature delta
     node_type: TRAIT
+    description: The difference between the two reported growth temperatures at the
+      ends of an interval.
     grounding: METPO:1000303
-    description: Breadth of the growth-supporting ambient-temperature range.
-  - node_id: very_limited_thermal_adaptation
-    label: very limited thermal-adaptation flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Narrow capacity to remodel membrane lipid composition and enzyme
-      repertoire across temperature shifts.
-  - node_id: unsaturated_fatty_acid_content
-    label: unsaturated fatty acid content
+  - node_id: growth_temperature_interval
+    label: temperature range
+    node_type: TRAIT
+    description: The temperatures from 4 to 8 °C at which the study reports growth
+      of Phaeocystis pouchetii.
+    grounding: METPO:1000306
+  - node_id: maximum_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Relative proportion of unsaturated fatty acids in membrane phospholipids.
-  - node_id: membrane_fluidity
-    label: membrane fluidity
-    node_type: QUALITY
-    description: Physical fluidity of the cell membrane, central to homeoviscous adaptation.
-    grounding: METPO:1007505
-  - node_id: cold_shock
-    label: cold shock
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Abrupt decrease in ambient temperature.
-  - node_id: cspa_protein
-    label: CspA cold-shock protein
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: RNA chaperone induced upon cold shock that promotes single-stranded
-      RNA states.
-  - node_id: csda_helicase
-    label: CsdA DEAD-box RNA helicase
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: DEAD-box RNA helicase that assists ribosomes and RNA remodeling at
-      low temperature.
-  - node_id: large_ribosomal_subunit_biogenesis
-    label: 50S ribosomal subunit biogenesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Biogenesis of the bacterial large ribosomal subunit at low temperature.
-  - node_id: low_temperature_membrane_transport
-    label: membrane transport at low temperature
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of membrane permeability, diffusion, and membrane-protein
-      function under low-temperature stress.
-  - node_id: cold_rna_metabolism
-    label: RNA metabolism at low temperature
-    node_type: BIOLOGICAL_PROCESS
-    description: RNA chaperone and helicase activity that preserves translation and
-      ribosomal-subunit biogenesis during cold stress.
+    description: The maximum growth rate estimated from chlorophyll measurements at
+      each temperature in the comparison.
+    grounding: PATO:0001492
   edges:
-  - subject: very_limited_thermal_adaptation
-    predicate: confers
-    object: temperature_delta_very_low_trait
-    description: Very limited thermal-adaptation flexibility yields a 1–5 °C temperature-delta
-      breadth.
+  - subject: maximum_growth_rate
+    predicate: associated with
+    object: growth_temperature_interval
+    description: The highest measured rate for AJ 01 occurred at 8 °C. Table 1 also
+      records positive rates at 4 and 6 °C.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports very limited remodeling flexibility as the basis of stenothermal
-        breadth.
-    predicate_id: METPO:2007700
-  - subject: temperature_delta_very_low_trait
+    - reference: DOI:10.3354/ab00256
+      snippet: reached a maximum at 8°C
+      notes: The result concerns growth rate. The study reports no growth at 2 or
+        12 °C.
+    predicate_id: biolink:associated_with
+  - subject: growth_temperature_interval
+    predicate: defines
+    object: temperature_delta_very_low
+    description: Subtracting 4 °C from 8 °C gives a growth breadth of 4 °C.
+    evidence:
+    - reference: DOI:10.3354/ab00256
+      snippet: 4 to 8°C, respectively
+      notes: The last of the three intervals in the results is for P. pouchetii.
+    predicate_id: METPO:2007500
+  - subject: temperature_delta_very_low
     predicate: is a
     object: temperature_delta
-    description: Temperature delta very low is a quantitative bin of the temperature-delta
-      phenotype.
+    description: This observed breadth falls within the 1–5 °C class of temperature
+      delta.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 1–5 °C breadth as a value within the temperature-delta distribution.
+    - reference: DOI:10.3354/ab00256
+      snippet: range in our study (only 4°C)
+      notes: The authors explicitly give the difference for this culture. METPO supplies
+        the class limits.
     predicate_id: rdfs:subClassOf
-  - subject: unsaturated_fatty_acid_content
-    predicate: positively regulates
-    object: membrane_fluidity
-    description: A higher unsaturated-fatty-acid proportion fluidizes bacterial cytoplasmic
-      membranes and counteracts cold rigidification.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: incorporation of proportionally more unsaturated fatty acids
-      notes: Verified against the public Annual Review of Microbiology abstract; de
-        Mendoza reviews increased unsaturated fatty acid incorporation as part of
-        homeoviscous adaptation to decreasing growth temperature.
-    - reference: DOI:10.1111/mmi.15323
-      snippet: increases with temperature or an increase in the proportion of unsaturated
-        fatty acids and vice versa
-      notes: Verified against the open Molecular Microbiology full text; Singh and
-        Harinarayanan use E. coli unsaturated-fatty-acid perturbations as a route
-        to membrane-fluidity loss.
-    predicate_id: RO:0002213
-  - subject: cold_shock
-    predicate: positively regulates
-    object: cspa_protein
-    description: Cold shock strongly increases CspA cold-shock protein synthesis.
-    evidence:
-    - reference: DOI:10.1046/j.1365-2958.1999.01284.x
-      snippet: more than 10% of the total cellular protein synthesis
-      notes: Verified against the open Molecular Microbiology full text; CspA is the
-        major E. coli cold-shock protein and its synthesis rises sharply after temperature
-        downshift.
-    predicate_id: RO:0002213
-  - subject: csda_helicase
-    predicate: contributes to
-    object: large_ribosomal_subunit_biogenesis
-    description: CsdA DEAD-box RNA helicase contributes to 50S ribosomal-subunit biogenesis
-      at low temperature.
-    evidence:
-    - reference: DOI:10.1093/nar/gkh603
-      snippet: CsdA is involved in the biogenesis of the large rather than the small
-        ribosomal subunit
-      notes: Verified against the open Nucleic Acids Research abstract; Charollais
-        et al. place the E. coli CsdA helicase in 50S ribosomal-subunit biogenesis
-        at low temperatures.
-    predicate_id: RO:0002326
-  - subject: cold_shock
-    predicate: negatively regulates
-    object: membrane_fluidity
-    description: Cold exposure drives membrane lipids toward ordered gel states and
-      thereby decreases functional membrane fluidity.
-    evidence:
-    - reference: DOI:10.1007/s00792-017-0939-x
-      snippet: liquid crystalline phase into the rigid gel phase
-      notes: Verified against the Siliakus et al. Springer full text; the review describes
-        low-temperature shifts from liquid-crystalline to rigid gel membrane phases.
-    predicate_id: RO:0002212
-  - subject: membrane_fluidity
-    predicate: contributes to
-    object: low_temperature_membrane_transport
-    description: Liquid-crystalline membrane fluidity supports permeability, diffusion,
-      and membrane-protein function at low temperature.
-    evidence:
-    - reference: DOI:10.1007/s00792-017-0939-x
-      snippet: many membrane proteins only function in the liquid crystalline phase
-      notes: Verified against the Siliakus et al. Springer full text; the review links
-        low-temperature membrane phase to membrane-protein function.
-    predicate_id: RO:0002326
-  - subject: low_temperature_membrane_transport
-    predicate: contributes to
-    object: very_limited_thermal_adaptation
-    description: Cold preservation of membrane transport is one contextual branch
-      of the thermal-acclimation flexibility represented in this nonmechanistic temperature-breadth
-      graph.
-    evidence:
-    - reference: DOI:10.1007/s00792-017-0939-x
-      snippet: maintain the fluidity of the membrane
-      notes: Verified against the Siliakus et al. Springer full text; this supports
-        the membrane-function branch without asserting a direct universal cause of
-        the 1-5 degree C temperature-delta bin.
-    predicate_id: RO:0002326
-  - subject: cspa_protein
-    predicate: contributes to
-    object: cold_rna_metabolism
-    description: CspA RNA chaperone activity supports translation by reducing low-temperature
-      RNA secondary structure.
-    evidence:
-    - reference: DOI:10.1046/j.1365-2958.1999.01284.x
-      snippet: CspA can bind to RNA without apparent sequence specificity
-      notes: Verified against the open Molecular Microbiology full text; the source
-        assigns CspA RNA-chaperone activity a role in low-temperature translation.
-    predicate_id: RO:0002326
-  - subject: csda_helicase
-    predicate: contributes to
-    object: cold_rna_metabolism
-    description: CsdA DEAD-box helicase activity supports RNA handling and large ribosomal-subunit
-      maturation in the cold.
-    evidence:
-    - reference: DOI:10.1093/nar/gkh603
-      snippet: CsdA is involved in ribosome biogenesis
-      notes: Verified against the open Nucleic Acids Research abstract; CsdA supports
-        an RNA helicase-dependent low-temperature ribosome-biogenesis branch.
-    predicate_id: RO:0002326
-  - subject: large_ribosomal_subunit_biogenesis
-    predicate: contributes to
-    object: cold_rna_metabolism
-    description: 50S ribosomal-subunit biogenesis is part of the RNA-processing and
-      translation-support module required during cold stress.
-    evidence:
-    - reference: DOI:10.1093/nar/gkh603
-      snippet: deficit in free 50S subunits at low temperatures
-      notes: Verified against the open Nucleic Acids Research abstract; CsdA defects
-        in the cold appear as impaired 50S subunit accumulation.
-    predicate_id: RO:0002326
-  - subject: cold_rna_metabolism
-    predicate: contributes to
-    object: very_limited_thermal_adaptation
-    description: Cold-supportive RNA chaperone and ribosome-biogenesis functions are
-      a second contextual branch of the thermal-acclimation flexibility represented
-      in this nonmechanistic temperature-breadth graph.
-    evidence:
-    - reference: DOI:10.1046/j.1365-2958.1999.01541.x
-      snippet: RNA chaperone to prevent the formation of secondary structures in RNA
-        molecules
-      notes: Verified against the Europe PMC Phadtare and Inouye abstract; this supports
-        the RNA-function branch without asserting CspA as a universal determinant
-        of the 1-5 degree C temperature-delta bin.
-    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.843238+00:00'
   curator: seed_from_metpo
@@ -334,3 +188,16 @@ curation_history:
     connector with exact Phadtare and Inouye wording, and replaced generic Springer
     endpoint notes with the specific Siliakus et al. full-text endpoint.'
   llm_assisted: true
+- timestamp: '2026-12-19T03:58:54Z'
+  curator: codex
+  action: GROUND_VERY_LOW_TEMPERATURE_DELTA_IN_A_REPORTED_ALGAL_GROWTH_SERIES
+  changes: Use the growth rates of Phaeocystis pouchetii AJ 01 to establish the 4
+    °C span. Add the isolate as an example and remove the attribution of that width
+    to a general cold response.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:33659
+  taxon_label: Phaeocystis pouchetii
+  reference: DOI:10.3354/ab00256
+  note: AJ 01 from the Norwegian coast grew at 4, 6 and 8 °C. The authors report a
+    breadth of 4 °C.

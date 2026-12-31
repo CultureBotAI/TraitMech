@@ -21,7 +21,7 @@ evidence:
     no aggregate sample count is asserted. Table and method pages were visually checked.
 - reference: DOI:10.1007/s001140050634
   snippet: The resulting potential-induced modulation of the speed of propulsion is
-    called gravikinesis because it acts to neutralize, fully or in part, sedimentation.
+    called gravikinesis
   notes: Publisher abstract and Europe PMC PMID:11536922 checked. Orientation-dependent
     membrane-potential changes support a physiological component of propulsion control
     in Paramecium. The sedimentation-opposing response described here is not a universal
@@ -38,6 +38,13 @@ canonical_examples:
     Swimming was recorded before nickel immobilization, which supplied only the passive-drift
     correction. This is not a universal cell-state claim. NCBI identifier is species-level;
     no strain accession is supplied.
+- taxon_id: NCBITaxon:5888
+  taxon_label: Paramecium tetraurelia
+  reference: DOI:10.1242/jeb.203.6.1059
+  note: The reported wild type partly compensated for sedimentation through opposing
+    changes in propulsion during upward and downward swimming. The mutant retained
+    orientation sensitivity but showed only increases in propulsion. This comparison
+    does not identify a gravity receptor.
 discussions:
 - discussion_id: gravikinesis-speed-and-direction-boundaries
   prompt: Keep propulsion modulation distinct from orientation and passive drift.
@@ -53,19 +60,19 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-04'
 - discussion_id: gravikinesis-mechanism-grounding
-  prompt: Resolve exact protein and taxon anchors for a mechanistic graph.
+  prompt: Which conductances couple orientation to voltage, and does LC1 affect the
+    resulting propulsion response?
   kind: CURATION_TODO
   status: OPEN
-  rationale: 'Mechanism evidence exists: Gebauer''s abstract links orientation to
-    membrane potential and propulsion, while Takeda discusses mechanosensitive conductances
-    and ciliary control. The inspected sources do not identify a sequence-resolved
-    gravity receptor. Takeda treats hydraulic pressure as a candidate stimulus needing
-    amplification, not a demonstrated complete molecular pathway. A graph is deferred
-    pending eligible taxon-paired protein examples and source-bounded causal edges.
-    Do not substitute an unrelated channel or classify this physiological mechanism
-    as NONMECHANISTIC to avoid the protein-coverage gate.'
+  rationale: The voltage and ciliary motor studies support successive steps under
+    different conditions. The LC1 perturbation may include related copies. The gravity
+    comparison of wild type and mutant cells does not isolate an LC1 effect. An identified
+    receptor or a specific requirement for LC1 would need direct evidence in a gravity
+    response. Keep those claims open.
   posed_by: codex
   posed_date: '2026-10-04'
+  attaches_to:
+  - causal_graphs#paramecium_orientation_propulsion
 curation_history:
 - timestamp: '2026-10-04T03:19:30Z'
   curator: codex
@@ -76,3 +83,181 @@ curation_history:
     trait or METPO term. Reserved METPO:1053900 in proposal v462; kept direction,
     passive drift, source sample counts and unresolved protein-level mechanism separate.
   llm_assisted: true
+- timestamp: '2026-12-16T19:52:54Z'
+  curator: codex
+  action: ADD_PARAMECIUM_PROPULSION_MECHANISM
+  changes: Model modulation of active propulsion separately from physical drift and
+    directional preference. Add the species example of Paramecium tetraurelia and
+    the LC1 motor contribution with explicit limits on paralog specificity.
+  llm_assisted: true
+causal_graphs:
+- graph_id: paramecium_orientation_propulsion
+  title: Paramecium adjusts active propulsion with its orientation to gravity
+  description: The angle to gravity affects membrane potential. Voltage influences
+    ciliary beating, which helps set active swimming speed. Changes in buoyancy can
+    reverse the direction of the propulsive response.
+  scope_status: MECHANISTIC
+  scope_notes: This physiological model combines gravity experiments in Paramecium
+    with independent tests of voltage and ciliary motors. The light chain example
+    supports the downstream motor contribution in P. tetraurelia. The gravity studies
+    do not test its necessity. The model leaves the sensor and ion conductances unresolved
+    and allows the response to vary by swimming pattern, load and genotype.
+  nodes:
+  - node_id: gkin_orientation
+    label: cell orientation relative to gravity
+    node_type: EXPERIMENTAL_FACTOR
+    description: The long axis of a swimming cell can point upward, downward or across
+      the gravity vector.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The angle between the cell axis and gravity is a state of the
+      cell. Gravitaxis describes a directional response.
+  - node_id: gkin_potential
+    label: orientation-dependent shift in membrane potential
+    node_type: BIOLOGICAL_PROCESS
+    description: A cell changes its membrane potential as its orientation to gravity
+      changes. The shift can have either sign.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Depolarization and hyperpolarization each specify only one direction.
+      General voltage regulation omits the orientation dependence.
+  - node_id: gkin_light_chain
+    label: axonemal outer dynein arm light chain 1
+    node_type: GENE_OR_PROTEIN
+    description: An LC1 subunit of the ciliary outer dynein arm contributes to beat
+      control.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0D7D2
+      protein_label: Dynein axonemal light chain 1
+      taxon_id: NCBITaxon:5888
+      taxon_label: Paramecium tetraurelia
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 68
+      sequence_version: 1
+      proteome_id: UP000000600
+      role: Reference translation for the ODAL1 target in a ciliary motor study. UniProt
+        infers existence by homology. The perturbation may affect related copies.
+        Neither the individual protein nor the silenced cells were tested for gravity
+        sensing in this study.
+      evidence:
+      - reference: DOI:10.1128/EC.05279-11
+        snippet: outer dynein arm light chain 1
+        notes: Abstract and Results, Figure 1. Kutomi et al. specify XM_001446309.
+          Its version 2 translation XP_001446346.1 matches A0D7D2 and ParameciumDB
+          stock 51 protein PTET.51.1.P0040383 at all 201 positions. A0DJL2 differs
+          at six. The sequence comparison does not equate the stocks.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The outer dynein arm contains multiple subunits. The repeat and
+      structural families linked to the reference entry do not specify LC1.
+  - node_id: gkin_beat
+    label: regulation of cilium movement
+    node_type: BIOLOGICAL_PROCESS
+    description: Here the cell modulates the frequency of forward beating. Ciliary
+      reversal is a distinct response.
+    grounding: GO:0003352
+  - node_id: gkin_load
+    label: net buoyant force on the swimmer
+    node_type: EXPERIMENTAL_FACTOR
+    description: The effective load on a cell depends on its weight and the forces
+      opposing it.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Medium density and gravity alone each omit part of the net load.
+      The cited studies varied effective buoyancy in different ways.
+  - node_id: gkin_speed
+    label: orientation-dependent change in active propulsion
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell changes its propulsive speed according to orientation. The
+      active component excludes sedimentation and flotation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: General swimming includes motion at constant propulsive speed.
+      The present response requires a change in active propulsion linked to orientation.
+  - node_id: gkin_trait
+    label: gravikinesis
+    node_type: TRAIT
+    description: Orientation to gravity modulates active propulsive speed.
+    grounding: traitmech:000585
+  edges:
+  - subject: gkin_orientation
+    predicate: contributes to
+    object: gkin_potential
+    description: The membrane potential of Paramecium shifts with the angle of the
+      cell relative to gravity.
+    evidence:
+    - reference: DOI:10.1007/s001140050634
+      snippet: persistent shifts of the membrane potential
+      notes: Abstract. The reported voltage depends on cellular orientation with respect
+        to gravity. The paper does not identify a channel in the accessible abstract.
+    - reference: DOI:10.1016/S0273-1177(99)00164-7
+      snippet: estimated the gravity-dependent membrane potential shift
+      notes: Abstract. This separate study estimated the shift using propulsion measurements
+        and voltage calibration. Its estimate is indirect.
+    predicate_id: RO:0002326
+  - subject: gkin_potential
+    predicate: contributes to
+    object: gkin_beat
+    description: A change in voltage can alter ciliary beat frequency. This provides
+      a plausible link from the orientation response to motor output.
+    evidence:
+    - reference: DOI:10.1242/jeb.65.2.427
+      snippet: hyperpolarization-induced augmentation of ciliary frequency
+      notes: Abstract. Voltage clamp and cinematography linked hyperpolarization to
+        faster normal beating in Paramecium. The experiment varied voltage independently
+        of gravity.
+    predicate_id: RO:0002326
+  - subject: gkin_light_chain
+    predicate: contributes to
+    object: gkin_beat
+    description: Reducing LC1 expression impaired the ability of cilia to beat at
+      the control frequency.
+    evidence:
+    - reference: DOI:10.1128/EC.05279-11
+      snippet: the ciliary beat frequency was significantly lower
+      notes: Abstract and cortical sheet results. The authors discuss potential silencing
+        of two related copies alongside the target. The phenotype may reflect their
+        combined contribution.
+    predicate_id: RO:0002326
+  - subject: gkin_beat
+    predicate: contributes to
+    object: gkin_speed
+    description: Control of ciliary frequency provides a way to vary forward speed
+      in response to voltage. Its use during gravikinesis is inferred from separate
+      studies.
+    evidence:
+    - reference: DOI:10.1128/EC.05279-11
+      snippet: swimming velocity did not increase
+      notes: Figure 3A–B and Discussion. The hyperpolarizing stimulus increased forward
+        speed in controls. The silenced cells swam more slowly and lacked a significant
+        increase.
+    - reference: DOI:10.1016/S0273-1177(99)00164-7
+      snippet: measurements of gravity-induced changes in active propulsion
+      notes: Abstract. Propulsion varied with stimulation. Calibration related velocity
+        to membrane potential. The study did not perturb LC1.
+    predicate_id: RO:0002326
+  - subject: gkin_load
+    predicate: contributes to
+    object: gkin_speed
+    description: Reversing the effective load can reverse the sign of the propulsive
+      response.
+    evidence:
+    - reference: DOI:10.1073/pnas.0601839103
+      snippet: inverting the buoyant force inverts their graviresponse
+      notes: Discussion of Figures 2 and 3. Magnetic buoyancy changed the direction
+        of the response in P. caudatum. The authors leave the transduction mechanism
+        open.
+    predicate_id: RO:0002326
+  - subject: gkin_speed
+    predicate: confers
+    object: gkin_trait
+    description: The difference in active propulsion between swimming orientations
+      realizes gravikinesis.
+    evidence:
+    - reference: DOI:10.2187/bss.20.44
+      snippet: increase the propulsive thrust in upward swimming
+      notes: Printed page 46, Table 1 and discussion. The authors compare active propulsion
+        after accounting for passive drift. Curved swimmers changed the sign of their
+        response in denser medium. The difference in straight swimmers was nonsignificant.
+    - reference: DOI:10.1242/jeb.203.6.1059
+      snippet: Gravity bimodally altered propulsion rates of wild-type P. tetraurelia
+      notes: Abstract. The propulsion response differed between the wild type and
+        mutant even though orientation sensitivity persisted. Directional preference
+        was assessed separately.
+    predicate_id: METPO:2007700

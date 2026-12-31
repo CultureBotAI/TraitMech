@@ -1,7 +1,7 @@
 identifier: METPO:1000674
 label: filament shaped
-definition: A cell shape in which an organism grows as elongated filamentous cells
-  or hypha-like structures.
+definition: A cell shape in which the cell body forms a long, narrow filament, as
+  in an elongated bacterial hypha.
 definition_source: DOI:10.1016/j.mib.2010.10.002
 trait_category: MORPHOLOGY
 term_kind: CLASS
@@ -20,203 +20,221 @@ synonyms:
   source: metpo.owl
 created_by: Luke Wang
 evidence:
+- reference: https://w3id.org/metpo/1000674
+  snippet: filament shaped
+  notes: The METPO annotation identifies this class. The definition is a curatorial
+    description of the form documented in the literature.
 - reference: DOI:10.1016/j.mib.2010.10.002
-  snippet: polar growth of Streptomyces
-  notes: Supports filamentous Streptomyces morphology as a polar-growth cell-shape
-    system.
+  snippet: wall at one pole
+  notes: The review locates growth at the tip of the bacterial hypha. The record definition
+    describes the resulting filament.
+- reference: DOI:10.1371/journal.pcbi.1002423
+  snippet: growth mode occurs in filamentous bacteria
+  notes: The authors distinguish a bacterial example of growth by elongation of tips
+    from fungal examples.
 canonical_examples:
-- taxon_id: NCBITaxon:1021
-  taxon_label: Beggiatoa
-  note: Classic filamentous (multicellular trichome) sulfur bacterium; the organism
-    in which gliding filaments were first described.
-  reference: PMID:17760503
+- taxon_id: NCBITaxon:100226
+  taxon_label: Streptomyces coelicolor A3(2)
+  reference: DOI:10.1046/j.1365-2958.2003.03660.x
+  note: Streptomyces coelicolor A3(2) grows as filaments that extend at their tips.
+    The study describes the shape of the growing hyphae and the location of new wall.
 causal_graphs:
-- graph_id: filament_shaped_streptomyces_polar_growth
-  title: Filament-shape Streptomyces polar growth mechanism
-  description: Evidence-backed causal sketch linking filamentous morphology to DivIVA/Scy
-    polarisomes, apical peptidoglycan synthesis, and hyphal tip extension.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: filament_shaped_bacterial_tip_growth
+  title: Growth at a tip lengthens a bacterial filament
+  description: A polar assembly that includes Scy and DivIVA helps organize new wall
+    at a growing end of Streptomyces coelicolor. Extension there gives the hypha a
+    threadlike form.
+  scope_status: MECHANISTIC
+  scope_notes: The Scy comparison supports a role in organizing polarity. Sequestration
+    of DivIVA is one proposed explanation. The focus here is extension along an existing
+    axis. The growth of a side branch can add a second axis, and repeated branching
+    can form a network.
   nodes:
   - node_id: filament_shaped_trait
     label: filament shaped
     node_type: TRAIT
+    description: A cell shape in which the cell body forms a long, narrow filament,
+      as in an elongated bacterial hypha.
     grounding: METPO:1000674
-    description: Elongated filamentous bacterial morphology.
-  - node_id: divIVA
+  - node_id: cell_shape_trait
+    label: cell shape
+    node_type: TRAIT
+    description: A phenotype that describes the characteristic three-dimensional morphological
+      form of a microbial cell, determined by cell wall structure, cytoskeletal elements,
+      and environmental factors.
+    grounding: METPO:1000666
+  - node_id: actino_diviva
     label: DivIVA
     node_type: GENE_OR_PROTEIN
-    description: Polarity determinant for Streptomyces apical growth.
+    description: A polarity protein that helps organize growth at the tips of actinobacterial
+      filaments.
+    gene_symbols:
+    - divIVA
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9S2X4
+      protein_label: Cell wall synthesis protein Wag31
+      gene_symbol: divIVA
+      taxon_id: NCBITaxon:100226
+      taxon_label: Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001973
+      entry_version: 111
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: DivIVA helps organize local wall growth at the extending end of a filament
+        and at emerging branches.
+      evidence:
+      - reference: DOI:10.1038/s41467-025-58093-x
+        snippet: divIVA (SCO2077)
+        notes: The article names the gene at SCO2077. The unreviewed UniProt entry
+          calls the product Wag31 and gives the ordered locus without a gene symbol.
+          The accession identifies the native reference protein.
+      - reference: DOI:10.1046/j.1365-2958.2003.03660.x
+        snippet: Streptomyces coelicolor homologue
+        notes: The functional study identifies the DivIVA homologue in this organism.
+          A fluorescent reporter located the protein near sites of wall assembly.
     grounding: InterPro:IPR007793
-  - node_id: scy
+  - node_id: actino_scy
     label: Scy
     node_type: GENE_OR_PROTEIN
-    description: Streptomyces cytoskeletal element associated with the polarisome.
+    description: A coiled-coil component of an assembly that organizes polarized growth
+      in filamentous bacteria.
+    gene_symbols:
+    - scy
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9L2C3
+      protein_label: Large Ala/Glu-rich protein
+      gene_symbol: scy
+      taxon_id: NCBITaxon:100226
+      taxon_label: Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001973
+      entry_version: 98
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: Scy contributes to the organization of polarity centers in growing bacterial
+        hyphae.
+      evidence:
+      - reference: DOI:10.1038/s41467-025-58093-x
+        snippet: scy (SCO5397)
+        notes: The published gene list identifies scy at the locus in the unreviewed
+          entry. The neighboring locus SCO5396 encodes FilP.
+      - reference: DOI:10.1073/pnas.1210657110
+        snippet: Scy (Streptomyces cytoskeletal element)
+        notes: The paper identifies Scy as a component of the complex at a growing
+          tip. The accession and submitted name come from the native protein entry.
     grounding: InterPro:IPR048240
-  - node_id: apical_polarisome
-    label: apical polarisome
-    node_type: CELLULAR_LOCALIZATION
-    description: Hyphal-tip organizing center for polar growth.
-  - node_id: apical_peptidoglycan_synthesis
-    label: apical peptidoglycan synthesis
+  - node_id: actino_growth_polarity
+    label: establishment of cell polarity
     node_type: BIOLOGICAL_PROCESS
-    description: Cell-wall synthesis localized at the hyphal tip.
-  - node_id: hyphal_tip_extension
-    label: hyphal tip extension
+    description: An extending bacterial hypha organizes growth around a distinct pole.
+    grounding: GO:0030010
+  - node_id: actino_polar_wall
+    label: peptidoglycan assembly at the growing tip
     node_type: BIOLOGICAL_PROCESS
-    description: Extension of filamentous hyphae by polar growth.
-  - node_id: dna_damage_sos_response
-    label: RecA/LexA SOS response
-    node_type: BIOLOGICAL_PROCESS
-    description: DNA-damage-triggered RecA/LexA SOS regulon inducing division-inhibitor
-      expression.
-    grounding: GO:0009432
-  - node_id: sula
-    label: SulA
-    node_type: GENE_OR_PROTEIN
-    description: SOS-induced cell-division inhibitor that blocks FtsZ polymerization.
-    grounding: InterPro:IPR004596
-  - node_id: ftsz_polymerization
-    label: FtsZ polymerization
-    node_type: BIOLOGICAL_PROCESS
-    description: Assembly of the FtsZ ring required for septation and cell division.
-  - node_id: apical_growth
-    label: polar hyphal growth
-    node_type: BIOLOGICAL_PROCESS
-    description: Tip-localized polar growth of filamentous hyphae mediated by DivIVA/polarisome.
-  - node_id: hyphal_branch_emergence
-    label: hyphal branch emergence
-    node_type: BIOLOGICAL_PROCESS
-    description: Emergence of new branches via splitting of polarisomes at hyphal
-      tips.
-  - node_id: cgla
+    description: Cell wall material is assembled at the apex of a bacterial filament.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: CglA
-    node_type: GENE_OR_PROTEIN
-    description: LCP-LytR_C domain glycopolymer ligase attaching glycopolymers to
-      the cell wall.
-  - node_id: cell_wall_glycopolymer_attachment
-    label: cell-wall glycopolymer attachment
+    grounding_notes: GO:0009252 covers peptidoglycan synthesis generally. The restriction
+      to an extending apex matters here. GO:0001411 names the tip of a fungal hypha.
+  - node_id: actino_tip_growth
+    label: cell tip growth
     node_type: BIOLOGICAL_PROCESS
-    description: Ligation of glycopolymers onto peptidoglycan maintaining hyphal cell
-      shape.
+    description: The filament lengthens as the growing end advances.
+    grounding: GO:0009932
+  - node_id: actino_filament_growth
+    label: filamentous growth
+    node_type: BIOLOGICAL_PROCESS
+    description: A growing cell forms a long, threadlike body.
+    grounding: GO:0030447
   edges:
-  - subject: divIVA
-    predicate: localizes to
-    object: apical_polarisome
-    description: DivIVA localizes at hyphal tips as part of the polar growth machinery.
+  - subject: filament_shaped_trait
+    predicate: is a
+    object: cell_shape_trait
+    description: METPO places this form directly under cell shape.
+    evidence:
+    - reference: https://w3id.org/metpo/1000666
+      snippet: three-dimensional morphological form
+      notes: The June 2026 release defines the parent and gives the subclass relation.
+        The child has a label and related synonym data.
+    predicate_id: rdfs:subClassOf
+  - subject: actino_diviva
+    predicate: contributes to
+    object: actino_polar_wall
+    description: DivIVA helps organize wall assembly at the apex.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2003.03660.x
+      snippet: apical sites of peptidoglycan assembly
+      notes: DivIVA localized near new wall. Altered DivIVA abundance also affected
+        the positions of assembly sites and the form of the growing ends. The graph
+        assigns an organizational role.
+    predicate_id: RO:0002326
+  - subject: actino_polar_wall
+    predicate: contributes to
+    object: actino_tip_growth
+    description: Local wall extension advances the growing end.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2003.03660.x
+      snippet: cell wall extension at hyphal tips
+      notes: The article connects the position of new wall assembly with polar growth
+        in Streptomyces.
+    predicate_id: RO:0002326
+  - subject: actino_scy
+    predicate: contributes to
+    object: actino_growth_polarity
+    description: Scy helps organize the sites where polar growth occurs.
+    evidence:
+    - reference: DOI:10.1073/pnas.1210657110
+      snippet: multiple polarity centers
+      notes: The comparison links altered Scy abundance to multiple centers. The authors
+        propose that Scy helps organize DivIVA assemblies.
+    predicate_id: RO:0002326
+  - subject: actino_diviva
+    predicate: participates in
+    object: actino_growth_polarity
+    description: DivIVA and Scy are components of an assembly at the growing tip.
+    evidence:
+    - reference: DOI:10.1073/pnas.1210657110
+      snippet: known polarity determinant DivIVA
+      notes: The authors identify both proteins in the same tip assembly. The evidence
+        does not require every component to contact the cell wall.
+    predicate_id: biolink:participates_in
+  - subject: actino_growth_polarity
+    predicate: contributes to
+    object: actino_polar_wall
+    description: The cell concentrates wall growth at the active pole.
     evidence:
     - reference: DOI:10.1016/j.mib.2010.10.002
-      snippet: polarity determinant DivIVA
-      notes: Supports DivIVA as a polarity determinant in Streptomyces.
-    predicate_id: biolink:located_in
-  - subject: scy
-    predicate: part of
-    object: apical_polarisome
-    description: Scy is a component of the tip-organizing center controlling polar
-      growth.
+      snippet: building cell wall
+      notes: The review places wall growth at one end of the filament.
+    - reference: DOI:10.1371/journal.pcbi.1002423
+      snippet: specific localization of cell envelope assembly
+      notes: The introduction identifies spatial restriction of assembly as a basis
+        of extension.
+    predicate_id: RO:0002326
+  - subject: actino_tip_growth
+    predicate: contributes to
+    object: actino_filament_growth
+    description: Repeated extension at the tip lengthens the bacterial filament.
     evidence:
-    - reference: DOI:10.1371/journal.pgen.1002423
-      snippet: tip organizing center
-      notes: Supports Scy/DivIVA assemblies in Streptomyces polarized growth.
-    predicate_id: biolink:part_of
-  - subject: apical_polarisome
-    predicate: recruits
-    object: apical_peptidoglycan_synthesis
-    description: The apical polarisome recruits cell-wall synthesis machinery to hyphal
-      tips.
-    evidence:
-    - reference: DOI:10.1016/j.mib.2012.10.012
-      snippet: polarisome-like complex involving the essential polarity protein DivIVA
-      notes: Supports polarisome-directed apical growth and cell-wall assembly.
-  - subject: apical_peptidoglycan_synthesis
-    predicate: regulates
-    object: hyphal_tip_extension
-    description: Localized wall synthesis at the tip drives filament extension.
-    evidence:
-    - reference: DOI:10.1038/s41564-025-02080-x
-      snippet: DivIVA drives growth at the hyphal poles
-      notes: Supports DivIVA-recruited PG synthesis at hyphal poles.
-    predicate_id: RO:0002211
-  - subject: hyphal_tip_extension
-    predicate: manifests as
+    - reference: DOI:10.1073/pnas.1210657110
+      snippet: supporting polarized growth
+      notes: The authors discuss extension at existing tips separately from the establishment
+        of new centers.
+    - reference: DOI:10.1371/journal.pcbi.1002423
+      snippet: continue to extend in length
+      notes: The Figure 1 caption follows extension of both the original tip and the
+        new one.
+    predicate_id: RO:0002326
+  - subject: actino_filament_growth
+    predicate: confers
     object: filament_shaped_trait
-    description: Hyphal tip extension manifests filamentous morphology.
+    description: Lengthening at the end gives a threadlike outline.
     evidence:
-    - reference: DOI:10.1016/j.mib.2010.10.002
-      snippet: Streptomyces hyphae
-      notes: Supports filamentous hyphal morphology as the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: dna_damage_sos_response
-    predicate: induces
-    object: sula
-    description: DNA damage activates the RecA/LexA SOS response, inducing the division
-      inhibitor SulA.
-    evidence:
-    - reference: DOI:10.1002/advs.202203260
-      notes: DNA damage activates the RecA/LexA SOS response, leading to expression
-        of sulA.
-  - subject: sula
-    predicate: inhibits
-    object: ftsz_polymerization
-    description: SulA blocks FtsZ polymerization, preventing Z-ring assembly and septation.
-    evidence:
-    - reference: DOI:10.1002/advs.202203260
-      notes: A cell division inhibitor, sulA, blocks FtsZ / SulA interferes with FtsZ
-        polymerization.
-    predicate_id: RO:0002212
-  - subject: ftsz_polymerization
-    predicate: regulates
-    object: filament_shaped_trait
-    description: Inhibited FtsZ polymerization blocks septation, causing non-septate
-      filamentation.
-    evidence:
-    - reference: DOI:10.1002/advs.202203260
-      notes: FtsZ inhibition / blocked septation contributes to non-septate cellular
-        filamentation.
-    predicate_id: RO:0002211
-  - subject: apical_polarisome
-    predicate: enables
-    object: apical_growth
-    description: The DivIVA/polarisome assembly mediates polar growth at hyphal tips.
-    evidence:
-    - reference: DOI:10.1128/jb.00153-23
-      notes: Hyphal growth occurs at the tips of the filamentous cells; this polar
-        growth is mediated by DivIVA.
-    predicate_id: RO:0002327
-  - subject: apical_polarisome
-    predicate: promotes
-    object: hyphal_branch_emergence
-    description: Splitting of polarisomes at tips produces daughter polarisomes that
-      coordinate new branch emergence.
-    evidence:
-    - reference: DOI:10.1093/femsml/uqad020
-      notes: DivIVA forms discrete foci at growing tips; splitting of polarisomes
-        produces daughter polarisomes coordinating emergence of new branches.
-    predicate_id: RO:0002213
-  - subject: cgla
-    predicate: enables
-    object: cell_wall_glycopolymer_attachment
-    description: CglA is the glycopolymer ligase mediating attachment of glycopolymers
-      to the cell wall.
-    evidence:
-    - reference: DOI:10.1128/mbio.01492-24
-      notes: Identified the LCP-LytR_C domain protein CglA as a key glycopolymer ligase.
-    predicate_id: RO:0002327
-  - subject: cell_wall_glycopolymer_attachment
-    predicate: regulates
-    object: filament_shaped_trait
-    description: Reduced glycopolymer attachment results in enlarged vegetative hyphae
-      and loss of hyphal cell shape.
-    evidence:
-    - reference: DOI:10.1128/mbio.01492-24
-      notes: Reduced amount of glycopolymers in the cglA mutant results in enlarged
-        vegetative hyphae.
-    predicate_id: RO:0002211
+    - reference: DOI:10.1046/j.1365-2958.2003.03660.x
+      snippet: hyphal tip growth and morphogenesis
+      notes: The shape comparison concerns hyphae of Streptomyces coelicolor. A chain
+        of discrete cells calls for separate evidence.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.889558+00:00'
   curator: seed_from_metpo
@@ -327,4 +345,12 @@ curation_history:
   action: GROUND_CAUSAL_NODE
   changes: Grounded the RecA/LexA SOS-response biological-process node to GO:0009432
     while adding the organism-level traitmech:000207 SOS response record.
+  llm_assisted: true
+- timestamp: '2026-12-18T12:53:39Z'
+  curator: codex
+  action: CONNECT_FILAMENTOUS_SHAPE_TO_WALL_GROWTH_AT_ONE_POLE
+  changes: Correct the PLOS journal in the source trail and distinguish the time series
+    from the Scy paper. Link the polarity assembly to apical wall extension. Reconcile
+    both protein names with the genome loci and identify each unreviewed reference
+    entry.
   llm_assisted: true

@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests.graph_migration_snapshot import BEFORE_REVIEW, historical_trait, migration_record
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -28,22 +30,7 @@ def _current() -> dict:
 
 
 def _before() -> dict:
-    doc = _current()
-    graph = doc["causal_graphs"][0]
-    after_nodes_by_id = {
-        replacement["after"]["node_id"]: replacement["before"] for replacement in NODE_REPLACEMENTS
-    }
-    after_edges_by_key = {
-        _edge_key(replacement["after"]): replacement["before"] for replacement in EDGE_REPLACEMENTS
-    }
-
-    graph["nodes"] = [
-        copy.deepcopy(after_nodes_by_id.get(node["node_id"], node)) for node in graph["nodes"]
-    ]
-    graph["edges"] = [
-        copy.deepcopy(after_edges_by_key.get(_edge_key(edge), edge)) for edge in graph["edges"]
-    ]
-    return doc
+    return historical_trait(SLUG, BEFORE_REVIEW)
 
 
 def _transform_from_before() -> dict:
@@ -136,3 +123,25 @@ def test_refuses_partial_replay():
 
     with pytest.raises(ValueError, match="partial evidence replay"):
         transform(SLUG, doc)
+
+
+def test_replay_leaves_live_record_unchanged():
+    doc = _current()
+    before = copy.deepcopy(doc)
+    original = migration_record(f"data/traits/{SLUG}.yaml")
+    assert doc["causal_graphs"] != original["causal_graphs"]
+    assert any(event["action"] == ACTION for event in doc["curation_history"][:-1])
+    with pytest.raises(ValueError, match="expected exactly one graph, found 2"):
+        transform(SLUG, doc)
+    assert doc == before
+
+
+def test_context_graph_alone_still_rejects_missing_source_nodes():
+    doc = _current()
+    context, = (g for g in doc["causal_graphs"] if g["scope_status"] == "NONMECHANISTIC")
+    doc["causal_graphs"] = [context]
+    assert "ftsz_abundance" not in {n["node_id"] for n in context["nodes"]}
+    before = copy.deepcopy(doc)
+    with pytest.raises(ValueError, match="missing source node"):
+        transform(SLUG, doc)
+    assert doc == before

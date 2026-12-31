@@ -20,188 +20,241 @@ created_by: Jed Dongjin Kim-Ozaeta
 evidence:
 - reference: DOI:10.1073/pnas.0903507106
   snippet: high (copiotrophic) or low (oligotrophic) nutrient concentrations
-  notes: Comparative genomics paper defines oligotrophy by low-nutrient adaptation.
-- reference: DOI:10.1038/ismej.2014.60
-  snippet: nutrients limit growth
-  notes: Streamlining review links nutrient limitation to small-cell/genome adaptation.
-- reference: PMID:16109880
-  snippet: Pelagibacter ubique
-  notes: 'Organism example: Pelagibacter ubique HTCC1062 (SAR11 clade) is the archetypal
-    oligotrophic marine bacterium with a streamlined genome adapted to nutrient-poor
-    open-ocean conditions (Giovannoni et al. 2005, Science).'
+  notes: The study distinguishes nutritional strategies by the concentration range
+    in which growth is favored.
+- reference: DOI:10.1038/s41586-024-07924-w
+  snippet: oligotrophic adaptation
+  notes: A study of an ocean bacterium links solute binding at low concentrations
+    to its nutritional strategy.
 canonical_examples:
 - taxon_id: NCBITaxon:335992
   taxon_label: Candidatus Pelagibacter ubique HTCC1062
-  note: Cosmopolitan genome-streamlined marine heterotroph (SAR11); ~25% of ocean
-    microbial cells; textbook oligotroph.
-  reference: PMID:16109880
+  reference: DOI:10.1038/s41586-024-07924-w
+  note: This ocean bacterium expresses solute-binding proteins that bind several scarce
+    nutrients at very low concentrations. One protein binds glycine betaine and other
+    osmolytes.
+- taxon_id: NCBITaxon:317655
+  taxon_label: Sphingopyxis alaskensis RB2256
+  reference: DOI:10.1038/ismej.2009.52
+  note: This marine oligotroph grows under nutrient limitation and can also respond
+    to an increase in nutrient supply.
 causal_graphs:
-- graph_id: oligotrophic_low_nutrient_efficiency
-  title: Oligotrophic low-nutrient efficiency strategy
-  description: DOI-backed graph linking nutrient limitation, streamlined genomes,
-    efficient nutrient use, and persistence in low-resource environments.
-  scope_status: NONMECHANISTIC
-  scope_notes: This graph summarizes comparative life-history, streamlining, and trait-association
-    evidence rather than one concrete molecular mechanism. The solute-binding-protein
-    node aggregates diverse transporter families, so canonical-taxon and UniProt-example
-    requirements do not apply.
+- graph_id: oligotrophy_dilute_solute_capture_and_growth
+  title: How marine oligotrophs acquire scarce nutrients
+  description: In Pelagibacter, a solute-binding protein recognizes glycine betaine
+    at low concentrations. Independent measurements show that intact cells take up
+    this compound at similarly low concentrations. A second marine bacterium, Sphingopyxis
+    alaskensis, illustrates growth on dilute substrates.
+  scope_status: MECHANISTIC
+  scope_notes: Binding, uptake and growth are distinct observations. The protein assignment
+    rests on substrate specificity and affinity. The growth comparison comes from
+    a different organism and supplies no estimate of the effect of the binding protein
+    on growth. Oligotrophy can involve other strategies and does not require narrow
+    substrate specificity or a particular genome size.
   nodes:
   - node_id: oligotrophic_trait
     label: oligotrophic
     node_type: TRAIT
+    description: A nutrient adaptation characterized by the ability to thrive in environments
+      with very low nutrient concentrations, typically possessing efficient nutrient
+      uptake and utilization systems.
     grounding: METPO:1000654
-    description: Nutrient adaptation to low-resource environments.
-  - node_id: low_nutrient_environment
-    label: low nutrient concentration
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Resource-poor condition favoring oligotrophic growth.
-  - node_id: nutrient_limitation
-    label: nutrient limitation
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Limiting resource availability that constrains growth.
-  - node_id: streamlined_genome
-    label: streamlined genome
+  - node_id: nutrient_adaptation_trait
+    label: nutrient adaptation
+    node_type: TRAIT
+    description: Physiological adaptation to the availability of nutrients.
+    grounding: METPO:1000731
+  - node_id: growth_on_dilute_nutrients
+    label: growth on dilute substrates
     node_type: BIOLOGICAL_PROCESS
-    description: Reduced genome architecture associated with efficient resource use.
-  - node_id: small_cell_architecture
-    label: small cell architecture
-    node_type: BIOLOGICAL_PROCESS
-    description: Cellular architecture minimizing nutrient demand.
-  - node_id: efficient_nutrient_use
-    label: efficient nutrient use
-    node_type: BIOLOGICAL_PROCESS
-    description: Growth strategy minimizing resource requirements.
-  - node_id: slow_growth
-    label: slow growth
-    node_type: BIOLOGICAL_PROCESS
-    description: Low maximum growth response in chronic nutrient limitation.
-  - node_id: high_affinity_sbp
-    label: high-affinity solute-binding proteins
-    node_type: GENE_OR_PROTEIN
-    description: Solute-binding proteins with picomolar-nanomolar affinity feeding
-      ABC/TRAP/TTT transporters.
+    description: Growth sustained by low concentrations of available nutrients, as
+      observed in the marine isolate RB2256.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The label spans substrate-specific binding proteins from several
-      unrelated ABC, TRAP, and TTT transporter families; the cited comparative study
-      does not define one exact family or complex.
-  - node_id: substrate_uptake_low_conc
-    label: substrate uptake at low concentration
+    grounding_notes: Growth at low substrate concentration is the measured property.
+      The term for nutrient response also includes changes during starvation without
+      growth.
+  - node_id: uptake_of_several_osmolytes
+    label: uptake of several osmolytes by a shared system
+    node_type: CAPACITY
+    description: Whole-cell competition experiments support the uptake of more than
+      one substrate by the same system.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The important observation is that substrates share uptake capacity.
+      A term for the transport of one named compound would omit that comparison.
+  - node_id: response_to_nutrient_increase
+    label: cellular response to nutrient levels
     node_type: BIOLOGICAL_PROCESS
-    description: Uptake of dissolved substrates at picomolar-nanomolar environmental
-      concentrations.
-  - node_id: metabolic_redundancy
-    label: metabolic redundancy
+    description: A change in cellular activity in response to an increase in the supply
+      of nutrients.
+    grounding: GO:0031669
+  - node_id: osmolyte_solute_binding_protein
+    label: bacterial solute-binding protein
+    node_type: GENE_OR_PROTEIN
+    description: A member of a broad family of proteins that bind solutes before transport.
+      The example binds several osmolytes.
+    gene_symbols:
+    - potD
+    protein_examples:
+    - uniprot_id: UniProtKB:Q4FKZ8
+      protein_label: Spermidine/putrescine-binding periplasmic protein
+      gene_symbol: potD
+      taxon_id: NCBITaxon:335992
+      taxon_label: Pelagibacter ubique (strain HTCC1062)
+      entry_status: UNREVIEWED
+      proteome_id: UP000002528
+      entry_version: 85
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: The locus SAR11_1336 encodes a protein that binds glycine betaine and
+        other osmolytes. The submitted UniProt name reflects an earlier prediction
+        of polyamine binding.
+      evidence:
+      - reference: DOI:10.1038/s41586-024-07924-w
+        snippet: SAR11_1336 (encoded by potD)
+        notes: The primary study tested this locus. The unreviewed accession identifies
+          the protein in HTCC1062. Its name alone does not establish substrate specificity.
+    grounding: InterPro:IPR006059
+  - node_id: quaternary_ammonium_binding
+    label: quaternary ammonium group binding
+    node_type: MOLECULAR_FUNCTION
+    description: Reversible binding of a quaternary ammonium compound. This example
+      concerns glycine betaine.
+    grounding: GO:0050997
+  - node_id: glycine_betaine
+    label: glycine betaine
+    node_type: CHEMICAL
+    description: A dissolved osmolyte whose binding and cellular uptake were measured
+      separately.
+    grounding: CHEBI:17750
+  - node_id: glycine_betaine_transport
+    label: glycine betaine transport
     node_type: BIOLOGICAL_PROCESS
-    description: Non-essential genes and duplicated metabolic capability, which streamlining
-      removes.
-  - node_id: small_cell_volume
-    label: small cell volume
-    node_type: QUALITY
-    description: Very small cell volume (~0.1 um3) characteristic of oligotrophic
-      cells.
+    description: Movement of glycine betaine into the cell. The measured uptake reflects
+      the whole transport system.
+    grounding: GO:0031460
+  - node_id: capture_of_dilute_solutes
+    label: acquisition of solutes at low concentrations
+    node_type: CAPACITY
+    description: The cell can take up dilute substrates even when their concentration
+      outside the cell is very low.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This capacity concerns the concentration dependence of uptake.
+      A transport term by itself does not specify the concentrations at which uptake
+      occurs.
   edges:
-  - subject: low_nutrient_environment
-    predicate: selects for
-    object: oligotrophic_trait
-    description: Oligotrophs grow optimally at low nutrient concentrations.
+  - subject: osmolyte_solute_binding_protein
+    predicate: enables
+    object: quaternary_ammonium_binding
+    description: The binding protein recognizes glycine betaine as one of several
+      osmolytes.
     evidence:
-    - reference: DOI:10.1073/pnas.0903507106
-      snippet: low (oligotrophic) nutrient concentrations
-      notes: Supports low nutrient concentration as the defining environmental context.
-    predicate_id: METPO:2007401
-  - subject: nutrient_limitation
-    predicate: favors
-    object: streamlined_genome
-    description: Nutrient limitation favors streamlined genomic and cellular architecture.
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: specificity for glycine betaine
+      notes: The protein also bound other osmolytes. The binding sites were characterized
+        independently of whole-cell uptake.
+    predicate_id: RO:0002327
+  - subject: quaternary_ammonium_binding
+    predicate: has input
+    object: glycine_betaine
+    description: The protein bound glycine betaine with a dissociation constant of
+      2.0 nM.
     evidence:
-    - reference: DOI:10.1038/ismej.2014.60
-      snippet: selection for efficient use of nutrients
-      notes: Supports streamlining as an adaptation under nutrient limitation.
-  - subject: streamlined_genome
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: SAR11_1336 and glycine betaine
+      notes: The authors report a binding constant for this pair. It describes reversible
+        binding to the isolated protein.
+    predicate_id: RO:0002233
+  - subject: quaternary_ammonium_binding
     predicate: contributes to
-    object: efficient_nutrient_use
-    description: Streamlined genomes reduce resource requirements for cell replication.
+    object: glycine_betaine_transport
+    description: The measured affinity and substrate range support a role for this
+      binding step in uptake.
     evidence:
-    - reference: DOI:10.1038/ismej.2014.60
-      snippet: minimizes resources required for replication
-      notes: Supports genome streamlining as a resource-efficiency mechanism.
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: matches the transport activity
+      notes: The correspondence supports the assignment to SAR11_1336. The earlier
+        assignment to SAR11_0797 was tentative. The isolated protein does not establish
+        flux across the membrane.
     predicate_id: RO:0002326
-  - subject: small_cell_architecture
+  - subject: glycine_betaine_transport
+    predicate: has input
+    object: glycine_betaine
+    description: The intact cells took up the same solute.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.14649
+      snippet: affinity for glycine betaine
+      notes: The authors measured uptake in HTCC1062 and HTCC7211.
+    predicate_id: RO:0002233
+  - subject: glycine_betaine_transport
     predicate: contributes to
-    object: efficient_nutrient_use
-    description: Small cells reduce resource demand in oligotrophic habitats.
+    object: capture_of_dilute_solutes
+    description: Whole-cell uptake reached half its maximum at a glycine betaine concentration
+      of about 1 nM.
     evidence:
-    - reference: DOI:10.1038/ismej.2014.60
-      snippet: small cells and genomes
-      notes: Supports small-cell architecture as part of streamlining theory.
+    - reference: DOI:10.1111/1462-2920.14649
+      snippet: values around 1 nM
+      notes: This is a half-saturation concentration for uptake. It describes a different
+        measurement from the dissociation constant for protein binding.
     predicate_id: RO:0002326
-  - subject: oligotrophic_trait
+  - subject: glycine_betaine_transport
     predicate: associated with
-    object: slow_growth
-    description: Oligotrophs are often slow-growing under apparently favorable conditions.
+    object: uptake_of_several_osmolytes
+    description: Competition for uptake points to a system that can carry several
+      solutes.
     evidence:
-    - reference: DOI:10.1002/bies.1091
-      snippet: grow slowly under apparent optimal conditions
-      notes: Supports slow growth as a characteristic of oligotrophic strategy.
+    - reference: DOI:10.1111/1462-2920.14649
+      snippet: transporting multiple substrates
+      notes: The competition data support shared transport. Individual compounds need
+        not have identical rates or metabolic fates.
     predicate_id: biolink:associated_with
-  - subject: efficient_nutrient_use
+  - subject: capture_of_dilute_solutes
+    predicate: contributes to
+    object: oligotrophic_trait
+    description: High uptake affinity helps explain how an ocean bacterium acquires
+      nutrients when their supply is low.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: to low substrate concentrations
+      notes: The paper relates the distribution of binding affinities across the strain
+        to conditions in the surface ocean.
+    - reference: DOI:10.1111/1462-2920.14649
+      snippet: compete effectively for nutrients
+      notes: The authors propose a competitive advantage. They did not measure relative
+        fitness from this binding protein alone.
+    predicate_id: RO:0002326
+  - subject: growth_on_dilute_nutrients
     predicate: confers
     object: oligotrophic_trait
-    description: Efficient nutrient use enables persistence and growth in nutrient-poor
-      environments.
+    description: Growth on very dilute substrates illustrates the phenotype independently
+      of the uptake measurements.
     evidence:
     - reference: DOI:10.1073/pnas.0903507106
-      snippet: molecular mechanisms of adaptation
-      notes: Supports genomic mechanisms underlying oligotrophic adaptation.
+      snippet: on low concentrations
+      notes: The marine comparison describes growth of RB2256. That result concerns
+        a different bacterium from the binding study.
     predicate_id: METPO:2007700
-  - subject: low_nutrient_environment
-    predicate: selects for
-    object: streamlined_genome
-    description: Low nutrient availability is a strong selective force driving genome
-      streamlining and low GC content.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-36988-x
-      notes: Nutrient limitation is considered a strong selective force causing genome
-        streamlining in the warm oligotrophic epipelagic ocean (Ngugi et al. 2023).
-    predicate_id: METPO:2007401
-  - subject: low_nutrient_environment
-    predicate: favors
-    object: high_affinity_sbp
-    description: Oligotrophic conditions favor reliance on extremely high-affinity
-      solute-binding proteins.
-    evidence:
-    - reference: DOI:10.1038/s41586-024-07924-w
-      notes: Marine bacteria rely heavily on solute-binding proteins with extremely
-        high (picomolar-low nanomolar) binding affinity (Clifton et al. 2024).
-  - subject: high_affinity_sbp
-    predicate: increases
-    object: substrate_uptake_low_conc
-    description: High-affinity SBPs increase substrate uptake at picomolar-nanomolar
-      concentrations matching ambient levels.
-    evidence:
-    - reference: DOI:10.1038/s41586-024-07924-w
-      notes: SBP affinities match observed environmental substrate concentrations
-        (picomolar-low nanomolar), enabling uptake at ambient levels (Clifton et al.
-        2024).
-    predicate_id: RO:0002213
-  - subject: streamlined_genome
-    predicate: decreases
-    object: metabolic_redundancy
-    description: Genome streamlining removes non-essential genes and metabolic redundancy.
-    evidence:
-    - reference: DOI:10.1038/s41586-024-07924-w
-      notes: Oligotrophic adaptation includes extreme genome streamlining with removal
-        of non-essential genes (Clifton et al. 2024).
-    predicate_id: RO:0002212
-  - subject: oligotrophic_trait
+  - subject: growth_on_dilute_nutrients
     predicate: associated with
-    object: small_cell_volume
-    description: Oligotrophs have very small cell volumes (~0.1 um3) as a recurrent
-      hallmark.
+    object: response_to_nutrient_increase
+    description: Adaptation to low concentrations can coexist with a response to an
+      increased nutrient supply.
     evidence:
-    - reference: DOI:10.1038/s41467-024-48591-9
-      notes: Oligotrophs have very small cell volumes (~0.1 um3) (Zhu & Dai 2024).
+    - reference: DOI:10.1038/ismej.2009.52
+      snippet: exploit increases in ambient nutrient availability
+      notes: RB2256 can use an increase in nutrient supply. Oligotrophy does not require
+        growth to cease when nutrients become more abundant.
     predicate_id: biolink:associated_with
+  - subject: oligotrophic_trait
+    predicate: is a
+    object: nutrient_adaptation_trait
+    description: Oligotrophy describes the low-nutrient end of a spectrum of growth
+      strategies.
+    evidence:
+    - reference: DOI:10.1073/pnas.0903507106
+      snippet: grow optimally
+      notes: The comparison concerns growth in relation to concentration. It gives
+        no universal threshold.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-08-24T14:00:00-07:00'
   curator: codex
@@ -304,4 +357,12 @@ curation_history:
     own description and of the cited Clifton et al. 2024 evidence. Naming the unnegated
     quantity makes `streamlined_genome decreases metabolic_redundancy` read correctly.
     The node is a leaf with one in-edge, so the rename is contained.'
+  llm_assisted: true
+- timestamp: '2026-12-18T18:35:26Z'
+  curator: codex
+  action: DISTINGUISH_DILUTE_SOLUTE_BINDING_FROM_TRANSPORT_AND_GROWTH
+  changes: Connect glycine betaine binding to measured cellular uptake in Pelagibacter.
+    Distinguish a binding constant from a transport half-saturation constant. Use
+    a second strain to illustrate growth at low supply and the capacity to exploit
+    enrichment.
   llm_assisted: true

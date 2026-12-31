@@ -99,6 +99,10 @@ check:
   a 2025 policy limiting TrEMBL to reference-proteome sequences is projected
   to cut UniProtKB from ~253M to ~141M entries, executing across releases
   2025_04 → ~2026_02. Deleted TrEMBL entries usually have no forwarding.
+  This policy has an explicit exception for entries with significant functional
+  information, including experimental structures ([UniProt Consortium 2025](https://doi.org/10.1093/nar/gkae1010)).
+  An exact organism-specific example can therefore use the checked structure
+  route below; this never permits an instance accession as a generic node anchor.
   (Note: the `A0A` prefix means accession-space exhaustion, *not* unreviewed
   status — classify by the `entryType` field.)
 - GO Consortium policy explicitly hosts **species-agnostic** complexes and
@@ -187,13 +191,68 @@ release-pinned and treated as commentary, not as the anchor.
 3. **Label-only decisions are explicit.** A protein node retained without an
    exact semantic term uses `grounding_status: REVIEWED_LABEL_ONLY` plus a
    reason in `grounding_notes`.
-4. **Graph scope is explicit.** `scope_status` distinguishes mechanistic
-   graphs from reviewed nonmechanistic measurement/classification contexts.
+4. **Graph scope is explicit.** `scope_status` distinguishes biological
+   mechanisms, reviewed physical mechanisms and nonmechanistic contexts.
    The protected legacy gap keeps the schema slot optional, but the completed-
    corpus coverage recipe fails on every unprotected omission or review gap.
 5. **UniProt metadata is resolvable.** `just audit-uniprot` verifies primary
    accession, entry type, protein/taxon identity, entry version, sequence
    version, declared reference-proteome membership, and inactive/merged state.
+
+### Reviewed physical mechanisms
+
+Use `PHYSICAL_MECHANISM` only when direct physical observations explain
+the trait in the cited organism. For example, a study might track passive
+motion and measure the force responsible for it. A shared location, a
+correlation, a proposed force or a missing protein accession is insufficient.
+Use `MECHANISTIC` for molecular machinery, including mixed mechanisms that
+depend on a protein. Keep measurements and classifications in their
+reviewed `NONMECHANISTIC` scope.
+
+- In `scope_notes`, explain the physical cause, what the study observed,
+  what it inferred and where the explanation stops. Set `physical_driver`
+  to the local ID of a described `STATE`, `QUALITY` or `BIOLOGICAL_PROCESS`
+  node. Omit the field for all other scopes.
+- Show how every node leads to the record's grounded `TRAIT` node. Describe
+  physical states and interactions without introducing protein or genetic
+  machinery. Preserve the normal graph connectivity and grounding checks.
+- Cite primary literature on each edge. Each evidence item needs a DOI or
+  PMID, a verified verbatim snippet and notes connecting it to the claim.
+  Connect the driver to the trait with a path of `causes` edges grounded
+  to `biolink:causes`. An association or measurement cannot complete this
+  path. Its first edge must cite the same publication as a canonical taxon.
+  Use the same identifier form for both. The validator
+  normalizes DOI and PubMed URLs but does not infer DOI–PMID equivalence.
+- Review the originals for causal support. The writer, strict validator and
+  coverage audit check structure and citation links. They cannot establish
+  whether an excerpt demonstrates the physical effect. Count accepted
+  physical mechanisms separately from graphs with protein coverage.
+
+### Experimental structures for unreviewed examples
+
+Prefer reviewed exact examples. An unreviewed example normally requires a
+live-verifiable `proteome_id`. If the exact experimentally studied entry has
+no proteome, it may instead declare `experimental_structure: PDB:2YNK` (using
+the actual structure identifier), provided all of the following hold:
+
+- The example supplies positive entry and sequence versions and complete
+  primary DOI/PMID evidence. Its role and notes distinguish the native protein,
+  source strain, expression host, structure fragment and experimental construct.
+- The native UniProt entry reports evidence at protein level and a PDB
+  cross-reference with an experimental method: X-ray, NMR, EM or neutron.
+- That same native entry links the same PDB identifier to a citation whose DOI
+  or PMID occurs in the example's evidence. Merely finding a structure elsewhere,
+  citing an unrelated paper, or having an AlphaFold/predicted model is insufficient.
+- Primary-source scientific review establishes the represented mechanistic role;
+  a structure, family assignment or database annotation alone does not do so.
+
+`just audit-graph-protein-taxa` checks the declaration and evidence shape;
+`just audit-uniprot` checks the native links and all existing accession, taxon,
+status and version constraints. Saved audit rows include the structure and
+citation proof. Changing that declaration or its primary references invalidates
+reuse, and an old report cannot certify a new declaration. Original source and
+native metadata snapshots must retain acquisition provenance. This route does
+not assert permanent accession retention or dispense with future live checks.
 
 Versioned genome accessions on `canonical_examples` remain a separate future
 extension; they are not required for protein/taxon graph coverage.

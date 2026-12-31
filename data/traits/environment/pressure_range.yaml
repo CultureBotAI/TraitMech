@@ -1,7 +1,7 @@
 identifier: traitmech:000005
 label: pressure range
-definition: A pressure phenotype with numerical limits that bounds the minimum and
-  maximum hydrostatic pressures supporting growth of an organism.
+definition: The interval from the lowest to the highest hydrostatic pressure at which
+  growth of a strain was observed under the same conditions.
 definition_source: DOI:10.1099/ijsem.0.001671
 trait_category: ENVIRONMENT
 term_kind: CLASS
@@ -10,142 +10,158 @@ parent_traits:
 - METPO:1000059
 evidence:
 - reference: DOI:10.1099/ijsem.0.001671
-  snippet: growth range of 80-140 MPa (optimum, 120 MPa) at 6 degrees C
-  notes: Colwellia marinimaniae MTCD1 illustrates a bounded growth-supporting pressure
-    span (80-140 MPa), the quantity this phenotype records.
-- reference: DOI:10.3389/fmolb.2022.1058381
-  snippet: Microorganisms adapted to HHP are usually known as piezophiles, referring
-    to their preference for high pressure
-  notes: Pressure-adaptation review supports the bounded span of growth-permissive
-    hydrostatic pressure as a defining quantitative descriptor.
+  snippet: growth range of 80-140 MPa
+  notes: The authors give both endpoints for strain MTCD1 at 6 °C.
+- reference: DOI:10.3389/fmicb.2022.867340
+  snippet: the upper pressure limit for growth
+  notes: A comparison in a different species shows that the upper limit can depend
+    on how growth was measured.
 canonical_examples:
 - taxon_id: NCBITaxon:1513592
   taxon_label: Colwellia marinimaniae
   reference: DOI:10.1099/ijsem.0.001671
-  note: Colwellia marinimaniae MTCD1 grew from 80 to 140 MPa at 6 degrees C; the note
-    retains the strain, endpoints, units, and temperature.
+  note: For strain MTCD1 the authors report growth from 80 to 140 MPa at 6 °C. The
+    optimum was 120 MPa.
 causal_graphs:
-- graph_id: pressure_range_growth_bounded_span
-  title: 'Pressure range: bounded hydrostatic-pressure span supporting growth'
+- graph_id: pressure_interval_with_observed_microbial_growth
+  title: The pressure interval that supports growth
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: Evidence-backed sketch linking the hydrostatic-pressure axis to the
-    minimum/maximum bounds within which growth is sustained.
+  scope_notes: These are reported endpoints. The observations do not prove growth
+    at every intermediate pressure or identify the exact boundary beyond either endpoint.
+    Results for different strains, temperatures or pressure histories remain separate.
+  description: The lowest and highest pressures with observed growth delimit an interval
+    for one strain under stated conditions. The pressure of fastest growth can fall
+    well inside it. A separate comparison shows that pressure changes during observation
+    can affect the apparent upper limit.
   nodes:
   - node_id: pressure_range_trait
     label: pressure range
     node_type: TRAIT
+    description: The interval from the lowest to the highest hydrostatic pressure
+      at which growth of a strain was observed under the same conditions.
     grounding: traitmech:000005
-    description: Bounded min-to-max hydrostatic pressure supporting growth.
   - node_id: hydrostatic_pressure
-    label: hydrostatic pressure
+    label: pressure
     node_type: ENVIRONMENTAL_FACTOR
-    description: Ambient hydrostatic pressure imposed on the cell.
+    description: The hydrostatic pressure surrounding the cells, expressed in megapascals.
     grounding: PATO:0001025
-  - node_id: bounded_growth_span
-    label: growth-permissive pressure span
+  - node_id: temperature_of_growth_comparison
+    label: temperature
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The temperature at which the pressures are compared for a strain.
+    grounding: PATO:0000146
+  - node_id: pressure_optimum_trait
+    label: pressure optimum
+    node_type: TRAIT
+    description: The pressure at which growth is fastest within a comparison.
+    grounding: traitmech:000004
+  - node_id: growth_observed_at_a_given_pressure
+    label: observed growth at a given pressure
     node_type: QUALITY
-    description: Continuous interval of hydrostatic pressures supporting growth.
-  - node_id: pufa_biosynthesis
-    label: polyunsaturated fatty acid biosynthesis
-    node_type: PATHWAY
-    description: Synthesis of polyunsaturated fatty acids incorporated into membrane
-      lipids.
-    grounding: GO:0006636
-  - node_id: membrane_fluidity_hhp
-    label: membrane fluidity under high hydrostatic pressure
+    description: Evidence that the population grew during the observation at the stated
+      pressure.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0040045 denotes the rate. This observation records whether
+      growth occurred, regardless of its speed.
+  - node_id: lower_growth_pressure
+    label: lowest reported pressure supporting growth
     node_type: QUALITY
-    description: Degree of membrane lipid disorder/fluidity maintained against pressure-induced
-      ordering.
-  - node_id: unsaturated_membrane_lipids
-    label: unsaturated membrane lipids
-    node_type: CHEMICAL
-    description: Unsaturated fatty acids in membrane phospholipids that counter pressure-induced
-      ordering.
-  - node_id: tmao
-    label: trimethylamine N-oxide (TMAO)
-    node_type: CHEMICAL
-    description: Compatible solute / piezolyte excluded from the protein hydration
-      layer.
-  - node_id: protein_stabilization
-    label: protein stabilization via preferential hydration
-    node_type: BIOLOGICAL_PROCESS
-    description: Stabilization of native protein structure by preferential exclusion
-      of cosolutes.
-  - node_id: compatible_solute_accumulation
-    label: compatible solute accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Accumulation of compatible solutes (betaine, glutamate, beta-hydroxybutyrate)
-      acting as piezolytes.
+    description: The lower endpoint of a growth interval for a particular strain and
+      temperature.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001025 refers to pressure without the requirement for growth
+      at the lower endpoint.
+  - node_id: upper_growth_pressure
+    label: highest reported pressure supporting growth
+    node_type: QUALITY
+    description: The upper endpoint in the same comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001025 does not distinguish the last positive observation
+      from the maximum pressure examined.
+  - node_id: change_in_pressure_during_observation
+    label: change in pressure during observation
+    node_type: EXPERIMENTAL_FACTOR
+    description: The two sets of observations differ in whether the sample experienced
+      decompression.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0051599 describes the biological response to pressure. Here
+      pressure history describes the comparison.
   edges:
   - subject: hydrostatic_pressure
-    predicate: defines
-    object: pressure_range_trait
-    description: The hydrostatic-pressure axis defines the min/max bounds bracketed
-      by the pressure range.
-    evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: Pressure-adaptation review frames the bounded span of growth-permissive
-        pressure as a defining quantitative descriptor.
-    predicate_id: METPO:2007500
-  - subject: pressure_range_trait
     predicate: associated with
-    object: bounded_growth_span
-    description: The pressure range records the bounded interval of permissive hydrostatic
-      pressures.
+    object: growth_observed_at_a_given_pressure
+    description: Evidence of growth must be tied to a pressure observation.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2022.867340
+      snippet: Exponential growth of D. salexigens
+      notes: The results distinguish growth of the population from its persistence.
+    predicate_id: biolink:associated_with
+  - subject: temperature_of_growth_comparison
+    predicate: associated with
+    object: growth_observed_at_a_given_pressure
+    description: The growth observations refer to one temperature at a time.
+    evidence:
+    - reference: DOI:10.1038/s41396-021-00930-0
+      snippet: both HP and T influence growth rate
+      notes: The analysis shows why pressure comparisons need temperature context.
+    predicate_id: biolink:associated_with
+  - subject: growth_observed_at_a_given_pressure
+    predicate: associated with
+    object: lower_growth_pressure
+    description: For MTCD1 the reported interval starts at 80 MPa.
     evidence:
     - reference: DOI:10.1099/ijsem.0.001671
-      notes: Colwellia marinimaniae MTCD1 illustrates a bounded growth-supporting
-        pressure span (80-140 MPa).
+      snippet: growth range of 80-140 MPa
+      notes: The first number in the reported range supplies the lower endpoint.
     predicate_id: biolink:associated_with
-  - subject: pufa_biosynthesis
-    predicate: increases
-    object: membrane_fluidity_hhp
-    description: PUFA biosynthesis increases membrane fluidity to counter pressure-induced
-      membrane ordering.
+  - subject: growth_observed_at_a_given_pressure
+    predicate: associated with
+    object: upper_growth_pressure
+    description: The upper endpoint is the highest pressure at which growth was reported
+      in the same comparison.
     evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: PUFAs (C20:5, C22:6) associated with adaptation to high hydrostatic pressure;
-        broad mechanism across taxa.
-    predicate_id: RO:0002213
-  - subject: unsaturated_membrane_lipids
-    predicate: positively regulates
+    - reference: DOI:10.3389/fmicb.2022.867340
+      snippet: upper pressure limit
+      notes: In Figure 1 the endpoint differs between the two sets of observations.
+    predicate_id: biolink:associated_with
+  - subject: lower_growth_pressure
+    predicate: part of
     object: pressure_range_trait
-    description: Unsaturated membrane lipids support growth across high hydrostatic
-      pressures.
+    description: The lower bound and the upper bound describe a single reported interval.
     evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: Mutants with reduced C18:1 could not withstand high pressure; unsaturation
-        counters pressure ordering.
-    predicate_id: RO:0002213
-  - subject: membrane_fluidity_hhp
-    predicate: expands
+    - reference: DOI:10.1099/ijsem.0.001671
+      snippet: range of 80-140 MPa
+      notes: Both bounds refer to MTCD1.
+    predicate_id: biolink:part_of
+  - subject: upper_growth_pressure
+    predicate: part of
     object: pressure_range_trait
-    description: Maintaining membrane fluidity under pressure expands the growth-supporting
-      pressure range.
+    description: The upper bound for MTCD1 is 140 MPa at the stated temperature.
     evidence:
-    - reference: DOI:10.3390/microorganisms11071629
-      notes: Pressure compacts membranes; organisms restore membrane disorder/function
-        via unsaturation to sustain growth.
-  - subject: tmao
-    predicate: stabilizes
-    object: protein_stabilization
-    description: TMAO stabilizes proteins via preferential hydration (preferential
-      exclusion from hydration layer).
+    - reference: DOI:10.1099/ijsem.0.001671
+      snippet: 80-140 MPa (optimum, 120 MPa) at 6 °C
+      notes: The temperature qualifies the whole interval.
+    predicate_id: biolink:part_of
+  - subject: pressure_optimum_trait
+    predicate: associated with
+    object: pressure_range_trait
+    description: The pressure of fastest growth is one point within the interval.
     evidence:
-    - reference: DOI:10.1021/acs.chemrev.3c00432
-      notes: TMAO preferentially excluded from protein hydration layer causing preferential
-        hydration; biophysical mechanism, not microbe-specific.
-  - subject: compatible_solute_accumulation
-    predicate: stabilizes
-    object: protein_stabilization
-    description: Compatible solutes stabilize proteins via preferential hydration.
+    - reference: DOI:10.1099/ijsem.0.001671
+      snippet: optimum, 120 MPa
+      notes: The optimum for MTCD1 is below its upper endpoint.
+    predicate_id: biolink:associated_with
+  - subject: change_in_pressure_during_observation
+    predicate: associated with
+    object: upper_growth_pressure
+    description: In the separate study the upper growth limit differed with the pressure
+      history.
     evidence:
-    - reference: DOI:10.3390/microorganisms11071629
-      notes: Compatible solutes (glutamate, betaine, beta-hydroxybutyrate) act by
-        preferential hydration, displacing protein-bound water.
+    - reference: DOI:10.3389/fmicb.2022.867340
+      snippet: higher in isobaric experiments
+      notes: The measurement comparison concerns D. salexigens. It supplies no correction
+        factor for another species.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-28T00:00:00Z'
   curator: claude
@@ -215,4 +231,11 @@ curation_history:
     canonical example(s): Colwellia marinimaniae (NCBITaxon:1513592; DOI:10.1099/ijsem.0.001671).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T00:48:54Z'
+  curator: codex
+  action: REVIEW_OBSERVED_PRESSURE_RANGE
+  changes: Keep both observed bounds, the strain and the measurement temperature together.
+    Distinguish the optimum within an interval from either bound and flag the dependence
+    of an upper observation on pressure history.
   llm_assisted: true

@@ -23,224 +23,374 @@ xrefs:
 - GO:0046274
 evidence:
 - reference: DOI:10.1039/c1np00042j
-  notes: Bugg et al. review pathways for degradation of lignin in bacteria and fungi.
+  notes: The review discusses fungal peroxidases and laccases and compares bacterial
+    pathways.
+  snippet: White-rot fungi are known to break down lignin
 - reference: DOI:10.1016/j.cbpa.2015.10.018
-  notes: Cragg et al. cover lignin breakdown as part of lignocellulose degradation
-    across the tree of life.
+  notes: The review identifies two groups of oxidative enzymes. The presence of an
+    oxidase alone does not establish the phenotype.
+  snippet: Lignin depolymerisation is achieved by white-rot fungi and certain bacteria
+- reference: DOI:10.1039/d3cc05298b
+  snippet: Lignin is an aromatic heteropolymer, found in plant cell walls
+  notes: The review supplies the chemical and plant cell wall context for the definition.
 canonical_examples:
-- taxon_id: NCBITaxon:132919
-  taxon_label: Rhodococcus jostii
-  note: bacterial lignin degrader (DypB peroxidase)
-  reference: PMID:21534568
-- taxon_id: NCBITaxon:165695
-  taxon_label: Sphingobium
-  note: lignin-aromatic catabolism
-  reference: PMID:22207743
+- taxon_id: NCBITaxon:101510
+  taxon_label: Rhodococcus jostii (strain RHA1)
+  reference: DOI:10.1021/bi101892z
+  note: Loss of DypB reduced lignin degradation activity in RHA1. The authors also
+    saw activity with the isolated protein.
 - taxon_id: NCBITaxon:100226
-  taxon_label: Streptomyces coelicolor A3(2)
-  note: Strain-level laccase-loss model paired to the small laccase protein example.
+  taxon_label: Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)
   reference: DOI:10.1021/bi500285t
+  note: The laccase-deficient strain showed less lignin degradation than the A3(2)
+    parent in a comparison using Miscanthus material.
 causal_graphs:
 - graph_id: lignin_degradation_peroxidase_laccase
-  title: Lignin degradation breaks down aromatic plant biopolymers via oxidative enzymes
-  description: Evidence-backed causal sketch linking peroxidases and laccases to oxidative
-    cleavage of recalcitrant lignin aromatic heteropolymer.
+  title: Oxidative breakdown of lignin in bacteria and fungi
+  description: Peroxidases and laccases can contribute to lignin breakdown. Experiments
+    with model compounds establish which products arise from particular bonds.
   scope_status: MECHANISTIC
-  scope_notes: The graph combines fungal and bacterial oxidative-enzyme mechanisms.
-    The S. coelicolor small-laccase example supports the laccase branch only; the
-    peroxidase branches remain taxon-independent literature summaries.
+  scope_notes: Comparisons in Rhodococcus jostii RHA1 and Streptomyces coelicolor
+    A3(2) establish enzyme contributions. Product analyses concern defined models.
+    Growth of Sphingobium sp. SYK-6 on aromatic fragments leaves its ability to attack
+    the original polymer unresolved.
   nodes:
   - node_id: lignin_degradation_trait
     label: lignin degradation
     node_type: TRAIT
+    description: An organism can break down lignin by oxidative reactions.
     grounding: traitmech:000114
-    description: Oxidative breakdown of lignin in plant cell walls.
-  - node_id: oxidative_enzymes
-    label: peroxidases and laccases
-    node_type: GENE_OR_PROTEIN
-    description: Secreted oxidative enzymes acting on the lignin aromatic framework.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This umbrella node combines phylogenetically and catalytically
-      distinct laccase, DyP, manganese-peroxidase, and lignin-peroxidase families.
-  - node_id: aromatic_monomers
-    label: aromatic monomers / oligomers
+  - node_id: lignin
+    label: lignin
     node_type: CHEMICAL
-    description: Aromatic compounds released from depolymerized lignin.
+    description: An aromatic polymer in plant cell walls. Isolated lignin preparations
+      differ from lignin embedded in lignocellulose.
+    grounding: CHEBI:6457
+  - node_id: lignin_depolymerization
+    label: lignin catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Oxidative breakdown of lignin. Which bonds are cleaved depends on
+      the substrate and enzyme.
+    grounding: GO:0046274
   - node_id: laccase
-    label: laccase
+    label: hydroquinone:oxygen oxidoreductase activity
     node_type: GENE_OR_PROTEIN
-    description: Multi-copper oxidase (EC 1.10.3.2) acting on lignin and using mediators.
-    grounding: GO:0052716
+    description: A laccase is a multicopper oxidase. These enzymes act on phenolic
+      substrates and can act on other compounds through redox mediators.
     protein_examples:
     - uniprot_id: UniProtKB:Q9XAL8
-      protein_label: Copper oxidase
       taxon_id: NCBITaxon:100226
-      taxon_label: Streptomyces coelicolor A3(2)
+      taxon_label: Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)
       entry_status: UNREVIEWED
-      proteome_id: UP000001973
-      retrieved_on: '2026-10-22'
-      entry_version: 132
+      entry_version: 133
       sequence_version: 1
-      role: SCO6712 small laccase (ScLAC) tested by a laccase-loss comparison; this
-        accession denotes the laccase component, not all oxidative enzymes in the
-        graph.
+      retrieved_on: '2026-12-17'
+      proteome_id: UP000001973
+      protein_label: Copper oxidase
+      role: SCO6712 encodes the small laccase of Streptomyces coelicolor A3(2). The
+        protein entry uses the broader name Copper oxidase.
       evidence:
-      - reference: DOI:10.1021/bi500285t
-        snippet: strain SCdeltaLAC was inefficient in degrading lignin compared to
-          strain SCWT
-        notes: The primary mutant and biochemical study supports a causal role for
-          the S. coelicolor small laccase. UniProtKB Q9XAL8 is the exact unreviewed
-          SCO6712 entry in reference proteome UP000001973.
+      - reference: DOI:10.1110/ps.04759104
+        snippet: Disruption of the corresponding gene abrogates laccase activity in
+          the growth media
+        notes: The study identifies a two-domain laccase in Streptomyces coelicolor.
+          Other work in the same species measures changes in lignin breakdown.
+    grounding: GO:0052716
   - node_id: dyp_peroxidase
-    label: DyP-type peroxidase
+    label: peroxidase activity
     node_type: GENE_OR_PROTEIN
-    description: Dye-decolorizing peroxidase (EC 1.11.1.19) contributing to lignin
-      depolymerization.
-    grounding: InterPro:IPR006314
-  - node_id: manganese_peroxidase
-    label: manganese peroxidase
-    node_type: GENE_OR_PROTEIN
-    description: Manganese peroxidase (EC 1.11.1.13) oxidizing Mn2+ to Mn3+.
-    grounding: GO:0016689
-  - node_id: lignin_peroxidase
-    label: lignin peroxidase
-    node_type: GENE_OR_PROTEIN
-    description: Lignin peroxidase (EC 1.11.1.14) cleaving lignin interunit bonds.
-    grounding: GO:0016690
-  - node_id: lignin_depolymerization
-    label: lignin depolymerization
+    description: Dye-decolorizing peroxidases include bacterial enzymes that act on
+      lignin. This branch concerns the activity of DypB.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q0SE24
+      taxon_id: NCBITaxon:101510
+      taxon_label: Rhodococcus jostii (strain RHA1)
+      entry_status: UNREVIEWED
+      entry_version: 122
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      experimental_structure: PDB:3QNS
+      protein_label: Iron-dependent peroxidase
+      role: The RHA1 peroxidase DypB contributes to lignin degradation. The source
+        locus is RHA1_ro02407. The crystal study used protein produced in Escherichia
+        coli.
+      evidence:
+      - reference: DOI:10.1021/bi200427h
+        snippet: The X-ray crystal structure of DypB, determined to 1.4 Å resolution
+        notes: The PDB record for 3QNS identifies Rhodococcus jostii RHA1 as the source.
+          Chain A has an extra Gly-Ser-His sequence followed by all 350 residues of
+          Q0SE24. This is the second crystal form.
+      - reference: DOI:10.1021/bi101892z
+        snippet: Kraft lignin as a substrate
+        notes: The authors tested recombinant DypB against processed lignin. They
+          also compared RHA1 with a strain lacking DypB.
+    grounding: GO:0004601
+  - node_id: aromatic_model_oxidation
+    label: oxidation of a beta-aryl ether model by DypB
     node_type: BIOLOGICAL_PROCESS
-    description: Extracellular oxidative depolymerization of the lignin polymer.
-  - node_id: mn2_ion
-    label: Mn2+
+    description: DypB oxidizes a beta-aryl ether that represents a linkage found in
+      lignin.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The model has a specific linkage and does not represent a whole
+      lignin polymer. The general lignin catabolic process would obscure the distinction.
+  - node_id: vanillin
+    label: vanillin
     node_type: CHEMICAL
-    description: Manganous ion, substrate of manganese peroxidase.
+    description: A product detected in the model reaction with DypB.
+    grounding: CHEBI:18346
+  - node_id: mediated_laccase_oxidation
+    label: laccase oxidation of a nonphenolic model compound
+    node_type: BIOLOGICAL_PROCESS
+    description: In the assay, the laccases oxidized a nonphenolic substrate in the
+      presence of redox mediators. They also acted on a phenolic model.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The scope includes a particular class of model compound and a
+      mediator requirement. The general enzyme activity does not capture these assay
+      conditions.
+  - node_id: manganese_peroxidase_activity
+    label: manganese peroxidase activity
+    node_type: MOLECULAR_FUNCTION
+    description: An extracellular fungal peroxidase oxidizes manganese(II) to manganese(III).
+      Complexes of the product can oxidize organic substrates away from the enzyme.
+    grounding: GO:0016689
+  - node_id: mn2_ion
+    label: manganese(2+)
+    node_type: CHEMICAL
+    description: The divalent ion that donates electrons in the manganese peroxidase
+      reaction.
     grounding: CHEBI:29035
   - node_id: mn3_oxidant
-    label: Mn3+ diffusible oxidant
+    label: manganese(3+)
     node_type: CHEMICAL
-    description: Mn3+ generated by MnP that diffuses into lignin acting as oxidant/mediator.
-  - node_id: small_molecule_mediators
-    label: small-molecule mediators
-    node_type: CHEMICAL
-    description: Low-molecular-weight redox mediators extending laccase oxidative
-      reach.
-  - node_id: beta_o4_bond
-    label: beta-O-4 aryl ether bond
-    node_type: CHEMICAL
-    description: Predominant beta-O-4 aryl-ether interunit linkage of lignin.
-  - node_id: ca_cb_bond
-    label: Calpha-Cbeta bond
-    node_type: CHEMICAL
-    description: Calpha-Cbeta carbon-carbon bond in lignin beta-O-4 units.
+    description: The trivalent manganese ion. The experimental products included a
+      complex with lactate. The ion identifier specifies the oxidation state and leaves
+      the ligand open.
+    grounding: CHEBI:29041
+  - node_id: ether_cleavage_in_model_dimers
+    label: ether cleavage in lignin model dimers
+    node_type: BIOLOGICAL_PROCESS
+    description: Cleavage of a beta-O-4 bond in a phenolic or nonphenolic model of
+      a linkage found in plant lignin.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: These are defined two-unit models. The term for breakdown of
+      the intact polymer would overstate what the comparison measured.
+  - node_id: lignin_peroxidase
+    label: diarylpropane peroxidase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Lignin peroxidases of white rot fungi can oxidize aromatic structures
+      in lignin. The model substrate determines which products can be identified.
+    grounding: GO:0016690
+  - node_id: phenolic_oxidation_by_manganese
+    label: oxidation of phenolic substrates by manganese complexes
+    node_type: BIOLOGICAL_PROCESS
+    description: A complex of manganese(III) and an organic acid can oxidize a phenolic
+      substrate after leaving the enzyme.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The soluble complex serves as the oxidant. The GO term for the
+      peroxidase describes formation of manganese(III), a different step.
+  - node_id: side_chain_cleavage
+    label: side-chain cleavage in lignin model compounds
+    node_type: BIOLOGICAL_PROCESS
+    description: Cleavage of the carbon-carbon bond between the alpha and beta positions
+      in the side chain of a lignin model.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The model compounds contain several bonds. A general catabolism
+      term would lose the observed position of cleavage.
+  - node_id: bacterial_lignin_peroxidase_activity
+    label: bacterial ALiP-P3 peroxidase activity
+    node_type: MOLECULAR_FUNCTION
+    description: An extracellular peroxidase from Streptomyces viridosporus that can
+      oxidize lignin model compounds.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The primary study identifies an activity and an isoform. It does
+      not demonstrate the precise alcohol oxidation reaction represented by the fungal
+      diarylpropane peroxidase term.
   edges:
-  - subject: oxidative_enzymes
-    predicate: confers
+  - subject: lignin_depolymerization
+    predicate: contributes to
     object: lignin_degradation_trait
-    description: Peroxidases and laccases drive oxidative lignin breakdown.
+    description: Extracellular enzymes can give a fungus the capacity to degrade lignin.
     evidence:
     - reference: DOI:10.1039/c1np00042j
-      notes: Bugg et al. review pathways for degradation of lignin in bacteria and
-        fungi.
-    predicate_id: METPO:2007700
-  - subject: lignin_degradation_trait
-    predicate: produces
-    object: aromatic_monomers
-    description: Lignin oxidation releases aromatic monomers/oligomers.
+      snippet: with the aid of extracellular peroxidase and laccase enzymes
+      notes: The authors describe white rot fungi and discuss the evidence for lignin
+        breakdown in bacteria separately.
+    predicate_id: RO:0002326
+  - subject: lignin_depolymerization
+    predicate: has input
+    object: lignin
+    description: The substrate is the lignin polymer in a preparation or in plant
+      material.
     evidence:
-    - reference: DOI:10.1016/j.cbpa.2015.10.018
-      notes: Cragg et al. cover lignin breakdown as part of lignocellulose degradation.
-    predicate_id: METPO:2007800
+    - reference: DOI:10.1021/bi500285t
+      snippet: acid-precipitable polymeric lignin
+      notes: The researchers compared polymeric material associated with growth on
+        Miscanthus lignocellulose.
+    predicate_id: RO:0002233
   - subject: laccase
     predicate: participates in
     object: lignin_depolymerization
-    description: Laccase participates in extracellular lignin depolymerization.
+    description: Loss of the small laccase impaired lignin degradation in Streptomyces
+      coelicolor.
     evidence:
+    - reference: DOI:10.1021/bi500285t
+      snippet: strain SCΔLAC was inefficient in degrading lignin compared to strain
+        SCWT
+      notes: The comparison concerns A3(2) and its laccase-deficient derivative. The
+        authors also tested purified enzymes on model substrates.
     - reference: DOI:10.1186/s13068-024-02470-z
-      notes: LME including laccase (EC 1.10.3.2) participated in depolymerization
-        of large lignin polymers; broad across taxa.
+      snippet: ELAC_205 (laccase)
+      notes: The authors also report lower degradation activity after disruption of
+        the laccase gene in a different bacterium, Erwinia billingiae QL-Z3.
     predicate_id: biolink:participates_in
   - subject: dyp_peroxidase
     predicate: participates in
     object: lignin_depolymerization
-    description: DyP-type peroxidase participates in lignin depolymerization.
+    description: DypB contributes to the measured breakdown of lignin in Rhodococcus
+      jostii RHA1.
     evidence:
+    - reference: DOI:10.1021/bi101892z
+      snippet: ΔdypB mutant shows greatly reduced lignin degradation activity
+      notes: The colorimetric comparison establishes a contribution. It cannot resolve
+        the individual chemical bonds that were cleaved.
     - reference: DOI:10.1186/s13068-024-02470-z
-      notes: DyP-decolorizing peroxidase (EC 1.11.1.19) participated in depolymerization
-        of large lignin polymers.
+      snippet: EDYP_48 (Dyp-type peroxidase)
+      notes: The study reports a separate loss comparison in Erwinia billingiae. The
+        range of effects across strains is not specific to EDYP_48.
     predicate_id: biolink:participates_in
-  - subject: manganese_peroxidase
-    predicate: oxidizes
-    object: mn2_ion
-    description: Manganese peroxidase oxidizes Mn2+ to Mn3+ (canonical MnP mechanism).
+  - subject: dyp_peroxidase
+    predicate: participates in
+    object: aromatic_model_oxidation
+    description: The isolated bacterial peroxidase also acts on a smaller model compound.
     evidence:
-    - reference: DOI:10.3390/polym16172388
-      notes: Manganese peroxidase oxidizes Mn2+ to Mn3+ (Pei et al. 2024).
-    predicate_id: METPO:2007803
-  - subject: mn3_oxidant
-    predicate: acts as oxidant for
-    object: lignin_depolymerization
-    description: Mn3+ diffuses into lignin acting as a diffusible oxidant/mediator
-      driving depolymerization.
+    - reference: DOI:10.1021/bi101892z
+      snippet: β-aryl ether lignin model compound
+      notes: The authors inferred cleavage of the carbon-carbon linkage from the product.
+        The substrate contains an ether linkage as well.
+    predicate_id: biolink:participates_in
+  - subject: aromatic_model_oxidation
+    predicate: has output
+    object: vanillin
+    description: The model reaction yields vanillin.
     evidence:
-    - reference: DOI:10.1039/d3cc05298b
-      notes: Mn3+ oxidation product diffuses into lignin structure, acting as a diffusible
-        oxidant or mediator (Bugg 2024).
+    - reference: DOI:10.1021/bi101892z
+      snippet: vanillin as a product
+      notes: This product supports side-chain cleavage in the model. A yield from
+        a heterogeneous polymer cannot be inferred.
+    predicate_id: RO:0002234
   - subject: laccase
-    predicate: uses
-    object: small_molecule_mediators
-    description: Laccases can utilise small-molecule mediators to extend oxidative
-      reach.
+    predicate: participates in
+    object: mediated_laccase_oxidation
+    description: Streptomyces laccases oxidized the nonphenolic model only with redox
+      mediators.
     evidence:
-    - reference: DOI:10.1039/d3cc05298b
-      notes: Laccases or multi-copper oxidases can also utilise small molecule mediators
-        (Bugg 2024).
-  - subject: manganese_peroxidase
-    predicate: cleaves
-    object: beta_o4_bond
-    description: MnP cleaves the beta-O-4 bond in phenolic and non-phenolic lignin
-      model dimers.
+    - reference: DOI:10.1021/bi500285t
+      snippet: nonphenolic model compound only in the presence of redox mediators
+      notes: The authors compared four enzymes. All four degraded the phenolic model.
+        The mediator dependence applies to the nonphenolic substrate in this comparison.
+    predicate_id: biolink:participates_in
+  - subject: manganese_peroxidase_activity
+    predicate: has input
+    object: mn2_ion
+    description: The fungal enzyme uses divalent manganese as a substrate.
+    evidence:
+    - reference: DOI:10.1016/0003-9861(86)90378-4
+      snippet: The homogeneous enzyme rapidly oxidizes Mn(II) to Mn(III)
+      notes: The authors examined the manganese peroxidase from Phanerochaete chrysosporium.
+    predicate_id: RO:0002233
+  - subject: manganese_peroxidase_activity
+    predicate: has output
+    object: mn3_oxidant
+    description: The enzyme produces trivalent manganese, which organic acids can
+      stabilize in solution.
+    evidence:
+    - reference: DOI:10.1016/0003-9861(86)90378-4
+      snippet: characteristic spectrum of its lactate complex
+      notes: The spectrum identified the manganese product. A separate comparison
+        showed oxidation across a membrane with a polymeric dye as substrate.
+    predicate_id: RO:0002234
+  - subject: manganese_peroxidase_activity
+    predicate: participates in
+    object: ether_cleavage_in_model_dimers
+    description: Manganese peroxidases from Irpex lacteus cleaved an ether bond in
+      two model dimers.
     evidence:
     - reference: DOI:10.1186/s13068-024-02583-5
-      notes: MnPs could cleave the beta-O-4 bond in phenolic and non-phenolic lignin
-        model dimers (Zhou 2024).
-  - subject: lignin_peroxidase
-    predicate: cleaves
-    object: ca_cb_bond
-    description: Lignin peroxidase cleaves the Calpha-Cbeta bond of beta-O-4 model
-      compounds.
-    evidence:
-    - reference: DOI:10.1186/s13068-023-02447-4
-      notes: ALiP-P3 breaks the Calpha-Cbeta bond of the beta-O-4 model compound (Gu
-        2024).
-  - subject: oxidative_enzymes
+      snippet: cleave the β-O-4 bond in phenolic and non-phenolic lignin model dimers
+      notes: The authors inferred the reaction from the products described in the
+        text accompanying Figure 6. The experiment with corn stover combined several
+        treatments.
+    predicate_id: biolink:participates_in
+  - subject: manganese_peroxidase_activity
     predicate: participates in
     object: lignin_depolymerization
-    description: Oxidative lignin-modifying enzymes carry out lignin depolymerization.
+    description: Manganese peroxidases are among the enzymes that white rot fungi
+      use to break down lignin.
     evidence:
-    - reference: DOI:10.1186/s13068-024-02470-z
-      snippet: LME including laccase (EC 1.10.3.2) participated in depolymerization
-        of large lignin polymers
-      notes: Verified against the free public article text.
+    - reference: DOI:10.1186/s13068-024-02583-5
+      snippet: core ligninolytic enzyme MnP
+      notes: The corn stover study links manganese peroxidase to breakdown of plant
+        material alongside other fungal activities. The authors located the cleaved
+        bond in separate assays on model compounds.
     predicate_id: biolink:participates_in
-  - subject: manganese_peroxidase
-    predicate: example of
-    object: oxidative_enzymes
-    description: Manganese peroxidase is a lignin-modifying oxidative enzyme.
+  - subject: mn3_oxidant
+    predicate: participates in
+    object: phenolic_oxidation_by_manganese
+    description: Complexed manganese(III) oxidizes phenolic substrates.
     evidence:
-    - reference: DOI:10.3390/polym16172388
-      snippet: Manganese peroxidase oxidizes Mn2+ to Mn3+
-      notes: Verified against the free public article text.
-    predicate_id: rdfs:subClassOf
+    - reference: PMID:1429709
+      snippet: MnIII-organic acid complexes oxidize terminal phenolic substrates
+      notes: The kinetics separate complex formation from oxidation of the phenolic
+        substrate. The charge on the ion alone does not specify the active complex.
+    predicate_id: biolink:participates_in
   - subject: lignin_peroxidase
-    predicate: example of
-    object: oxidative_enzymes
-    description: Lignin peroxidase is a lignin-modifying oxidative enzyme.
+    predicate: participates in
+    object: lignin_depolymerization
+    description: A fungal lignin peroxidase cleaved aromatic rings and ether bonds
+      in a synthetic polymer.
     evidence:
+    - reference: DOI:10.1016/0014-5793(89)80494-6
+      snippet: cleavages of the aromatic ring and the beta-O-4 bond of a synthetic
+        lignin
+      notes: The authors used a synthetic polymer with defined structural features.
+        The result does not give a rate of cleavage in intact plant tissue.
+    predicate_id: biolink:participates_in
+  - subject: lignin_peroxidase
+    predicate: participates in
+    object: side_chain_cleavage
+    description: The fungal enzyme also cleaves the side chain of a model dimer.
+    evidence:
+    - reference: PMID:2989288
+      snippet: oxidative cleavage of lignin model dimers between C alpha and C beta
+      notes: The authors identified two aldehydes and used radical trapping to investigate
+        cleavage. This model differs from those in the bacterial studies.
+    predicate_id: biolink:participates_in
+  - subject: bacterial_lignin_peroxidase_activity
+    predicate: participates in
+    object: side_chain_cleavage
+    description: The bacterial peroxidase cleaved the side chain in model substrates.
+    evidence:
+    - reference: DOI:10.1128/aem.54.12.3057-3063.1988
+      snippet: catalyzed C alpha-C beta bond cleavage in the side chains
+      notes: The authors compared reactions with and without peroxide. They also measured
+        peroxide consumption with plant material. Only the model products locate the
+        cleaved bond.
     - reference: DOI:10.1186/s13068-023-02447-4
-      snippet: ALiP-P3 breaks the Calpha-Cbeta bond of the beta-O-4 model compound
-      notes: Verified against the free public article text.
-    predicate_id: rdfs:subClassOf
+      snippet: ALiP-P3, was found to break the Cα–Cβ bond
+      notes: The review discusses the model reaction. The primary article identifies
+        the substrates.
+    predicate_id: biolink:participates_in
+  - subject: aromatic_model_oxidation
+    predicate: causally upstream of
+    object: side_chain_cleavage
+    description: Oxidation by DypB can lead to cleavage of the side-chain carbon bond
+      in the model.
+    evidence:
+    - reference: DOI:10.1021/bi101892z
+      snippet: C(α)-C(β) bond cleavage
+      notes: The authors infer the position of the broken bond from vanillin formation.
+        The bacterial peroxidase comparison concerns different preparations.
+    predicate_id: RO:0002411
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -338,4 +488,13 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:Q9XAL8 (131 -> 132 on laccase).'
+  llm_assisted: true
+- timestamp: '2026-12-17T20:50:10Z'
+  curator: codex
+  action: DISTINGUISH_LIGNIN_BREAKDOWN_FROM_REACTIONS_ON_MODEL_LINKAGES
+  changes: Match the two bacterial enzymes to source sequences and crystal structures.
+    Distinguish loss of polymer degradation activity from the chemical evidence for
+    specific bonds. Trace oxidation of manganese separately from oxidation by manganese
+    complexes. Remove SYK-6 as a polymer example because the cited study concerns
+    consumption of aromatic fragments.
   llm_assisted: true

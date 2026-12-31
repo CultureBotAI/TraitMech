@@ -1,0 +1,9 @@
+# MiSSP7 contribution to Hartig-net development
+
+[Plett et al. (2014)](https://doi.org/10.1073/pnas.1322671111) connect the fungal effector MiSSP7 to host JAZ6 retention, reduced jasmonate responses and intercellular hyphal development. The five-edge graph separates the heterologous protein-stability assay, poplar transcription assays and root morphology interventions. Genetic and pharmacological bypasses support a conditional mechanism; they do not establish universal necessity or complete wild-type recovery.
+
+The 2014 official publisher main text and captions were inspected through a preserved web-tool extraction. Original figure pixels and full supplementary methods remained inaccessible after documented attempts. The graph therefore retains qualitative findings without reconstructed effect sizes, replicate counts, inhibitor specificity or cell-wall mediation.
+
+[Daguerre et al. (2020)](https://doi.org/10.1038/s41598-020-76832-6), its six main figures and original gene/primer tables identify the fungal locus as 298595. This supports a qualified B0DD66 genomic reference example. The H82 reference is distinct from the S238N phenotype culture; complete experimental-construct identity remains unverified. The host JAZ locus is identified, but no exact UniProt example is invented. Selected supplemental images qualify interaction claims: weakening a reporter interaction does not establish complete disruption, and the proposed dimerization-to-stability pathway is not a demonstrated causal chain.
+
+Five selected source objects include four native files and one derived publisher-text representation. One native registry query returned no exact entries; this is bounded search context, not evidence of protein absence. The companion manifest records source hashes, inspection limits and actual library publication states. The definition, canonical example and PROPOSED status are unchanged. This is author self-review.

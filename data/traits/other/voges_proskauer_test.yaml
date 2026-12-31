@@ -25,30 +25,37 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (voges-proskauer-test-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T17:59:26Z'
+  curator: codex
+  action: DESCRIBE_VP_DETECTION_CHEMISTRY
+  changes: Link acetoin oxidation, diacetyl and guanidino groups to the colored product.
+    Resolve the question of assay scope and separate test chemistry from the source
+    of acetoin.
+  llm_assisted: true
 definition_source: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
 evidence:
 - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
-  snippet: Bacteria fermenting sugars via the butanediol pathway produce acetoin (i.e.,
-    acetyl methyl carbinol or 3-hydroxybutanone) as an intermediate which can be further
-    reduced to 2,3-butanediol.
-  notes: The ASM protocol links acetoin production directly to sugar fermentation
-    through the butanediol pathway.
+  snippet: Bacteria fermenting sugars via the butanediol pathway produce acetoin
+  notes: McDevitt, page 3. The manual identifies the fermentation intermediate targeted
+    by the test. A color result cannot distinguish the route that supplied it.
 - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
-  snippet: In the presence of KOH the intermediate acetoin is oxidized to diacetyl,
-    a reaction which is catalyzed by a-naphthol (2). Diacetyl reacts with the guanidine
-    group associated with molecules contributed by peptone in the medium, to form
-    a pinkish-red-colored product (Fig. 2A).
-  notes: The same protocol explains that the Voges-Proskauer reaction detects acetoin
-    via Barritt chemistry that forms a pinkish-red product.
+  snippet: oxidation of acetoin to obtain a color reaction
+  notes: McDevitt, page 5. The color forms during testing. The methyl red result in
+    Figure 1 reports a different property.
+- reference: DOI:10.1128/AEM.00374-11
+  snippet: Results of the MR-VP assay and pH values for supernatants
+  notes: Maughan and Nicholson, Table 5 title and footnote. The two columns report
+    acid and acetoin separately. Figure 6 provides a chromatographic comparison of
+    three of the strains at a later time.
 discussions:
 - discussion_id: voges-proskauer-test-causal-graph-source-gap
   prompt: Keep causal mechanism curation on the metabolic pathway record (butanediol_fermentation)
     or add enzymatic evidence for alpha-acetolactate synthase (BudB) and decarboxylase
     (BudA) alongside the KOH/alpha-naphthol assay protocol.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
+  - causal_graphs#voges_proskauer_acetoin_detection
   rationale: METPO:1005016 represents the diagnostic Voges-Proskauer assay protocol
     (ASM Methyl Red and Voges-Proskauer protocol) detecting acetoin oxidation to diacetyl
     in KOH rather than a standalone organismal gene-to-trait mechanism.
@@ -57,9 +64,120 @@ discussions:
   evidence:
   - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
     supports: PARTIAL
-    snippet: Bacteria fermenting sugars via the butanediol pathway produce acetoin
-      (i.e., acetyl methyl carbinol or 3-hydroxybutanone) as an intermediate which
-      can be further reduced to 2,3-butanediol.
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: further reduced to 2,3-butanediol
+    explanation: The manual distinguishes further metabolism of the intermediate from
+      the chemical reaction used to detect it.
+  resolved_date: '2026-12-16'
+  resolution_note: This graph covers the measurement. Acetoin supply and consumption
+    belong to the microbial mechanism, as represented in the separate fermentation
+    record and the outcome records. The color chemistry does not require a particular
+    producer protein.
+causal_graphs:
+- graph_id: voges_proskauer_acetoin_detection
+  title: How the Voges-Proskauer test detects acetoin
+  description: Acetoin oxidation supplies diacetyl, which reacts with guanidino groups
+    to form colored material. The observed signal underlies the test.
+  scope_status: NONMECHANISTIC
+  scope_notes: This record represents a measurement. The edges describe the analytical
+    chemistry after sampling. A protein-mediated explanation belongs to the source
+    of the analyte or to a particular microbial phenotype. The graph distinguishes
+    qualitative color from quantitative absorbance and leaves pathway identity and
+    the direction of the test result open.
+  nodes:
+  - node_id: vpread_acetoin
+    label: acetoin
+    node_type: CHEMICAL
+    description: The intended analyte in the culture sample. The color test does not
+      distinguish acetoin stereoisomers.
+    grounding: CHEBI:15688
+  - node_id: vpread_diacetyl
+    label: butane-2,3-dione
+    node_type: CHEMICAL
+    description: Diacetyl formed from acetoin in the color reaction. Diacetyl already
+      present in a sample can also react.
+    grounding: CHEBI:16583
+  - node_id: vpread_guanidino
+    label: reactive guanidino groups in the assay
+    node_type: EXPERIMENTAL_FACTOR
+    description: Guanidino groups supplied by the test matrix participate in color
+      formation. The peptone formulation and the creatine adaptation differ.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This node represents the reactive groups in a mixture and in
+      alternative formulations. A single chemical identifier would assign a specific
+      reagent across methods.
+  - node_id: vpread_signal
+    label: colored reaction product
+    node_type: CHEMICAL
+    description: The colored material observed after the detection reaction. Its apparent
+      color also depends on other components of the mixture.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The studies do not identify a single pigment structure across
+      formulations.
+  - node_id: vpread_assay
+    label: Voges-Proskauer test
+    node_type: TRAIT
+    description: The assay uses a color response as an indicator of acetoin in a microbial
+      sample. It can yield positive or negative results.
+    grounding: METPO:1005016
+  edges:
+  - subject: vpread_acetoin
+    predicate: oxidized to
+    object: vpread_diacetyl
+    description: Oxidation of acetoin during the test yields diacetyl.
+    evidence:
+    - reference: DOI:10.1128/aem.44.1.40-43.1982
+      snippet: acetoin is oxidized to diacetyl by alpha-naphthol
+      notes: Speckman and Collins, abstract. The authors infer this step in the Westerfeld
+        adaptation from their compound comparisons. The study does not establish a
+        general oxygen requirement.
+    predicate_id: METPO:2007405
+  - subject: vpread_diacetyl
+    predicate: contributes to
+    object: vpread_signal
+    description: Diacetyl participates in formation of the colored material.
+    evidence:
+    - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
+      snippet: Diacetyl reacts with the guanidine group
+      notes: McDevitt, page 3. The manual describes the reaction in the peptone formulation.
+    predicate_id: RO:0002326
+  - subject: vpread_guanidino
+    predicate: contributes to
+    object: vpread_signal
+    description: The chemical structure of the guanidino reactant influences color
+      formation.
+    evidence:
+    - reference: DOI:10.1248/cpb.17.639
+      snippet: Only guanidino derivatives showed positive reaction among compounds
+        tested above.
+      notes: The 1969 chemical comparison found differing responses within this group.
+        Its scope is the compounds tested with diacetyl.
+    predicate_id: RO:0002326
+  - subject: vpread_signal
+    predicate: provides the signal for
+    object: vpread_assay
+    description: The test uses the appearance or intensity of color as its observable
+      endpoint.
+    evidence:
+    - reference: DOI:10.1128/AEM.00881-08
+      snippet: quantitative colorimetric assay for acetoin
+      notes: Nicholson, Methods. A modified test compared culture supernatants with
+        an acetoin standard. This calibration applies to that quantitative method.
+    - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
+      snippet: shows red coloration on top of the culture
+      notes: McDevitt, Figure 2A, page 6. The illustration concerns the qualitative
+        test. The caption has a typographical error in the organism name.
+  - subject: vpread_acetoin
+    predicate: is detected by
+    object: vpread_assay
+    description: The assay can report acetoin even though a positive color is not
+      chemically unique to it.
+    evidence:
+    - reference: DOI:10.1128/aem.44.1.40-43.1982
+      snippet: 2,3-Pentanedione and 2,3-heptanedione gave positive results
+      notes: Speckman and Collins, abstract. These compounds also gave responses in
+        the Westerfeld adaptation. Relative intensities cannot be transferred to a
+        different formulation.
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: V-P, Voges-Proskauer assay for acetoin
+      notes: Table 5 footnote identifies the endpoint for the overnight samples. The
+        separate chromatographic analysis concerns cultures sampled at 48 hours.

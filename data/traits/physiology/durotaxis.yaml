@@ -67,21 +67,21 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-04'
 - discussion_id: durotaxis-strain-and-mechanism-grounding
-  prompt: Resolve experimental strains and microbial protein evidence before graphing.
+  prompt: Does the myosin II heavy chain affect directional bias independently of
+    crawling speed?
   kind: CURATION_TODO
   status: OPEN
-  rationale: Kang's methods cite Li et al. (DOI:10.3389/fcell.2022.835185), whose
-    cell-culture methods describe Ax2-derived cells and expression constructs. That
-    citation does not uniquely identify the cells used for Kang's Figure 4 or establish
-    natural-strain provenance. Resolve that identity and inspect the Physarum full
-    methods before adding NCBI-grounded canonical examples. Dictyostelium inhibitor/activator
-    responses support a contractility-related interpretation, not a resolved protein-level
-    sensing pathway. Do not transfer mammalian NMIIA polarization or knockdown effects
-    to an unverified microbial accession, or treat the active gel model as a biological
-    perturbation. Mechanistic graphs are deferred pending taxon-paired proteins and
-    bounded causal evidence; NONMECHANISTIC is not a workaround.
+  rationale: The deletion evidence concerns confined chemotaxis in D. discoideum.
+    The stiffness study identifies its cells to genus. A culture-method citation alone
+    does not establish which strain or construct was imaged in Figure 4. The inhibitor
+    affects both speed and directional bias and has other targets. Direct genetic
+    evidence for gradient sensing in identified cells is still needed. Keep the mammalian
+    NMIIA localization data separate. For Physarum, inspect the full methods to distinguish
+    node migration from local growth before adding an example.
   posed_by: codex
   posed_date: '2026-10-04'
+  attaches_to:
+  - causal_graphs#amoeboid_migration_stiffness_bias
 curation_history:
 - timestamp: '2026-10-04T12:00:52Z'
   curator: codex
@@ -102,3 +102,184 @@ curation_history:
     in evidence notes and added Isomursu et al. only for positive/negative terminology,
     without transferring mammalian mechanisms or claiming negative microbial observations.'
   llm_assisted: true
+- timestamp: '2026-12-16T19:52:54Z'
+  curator: codex
+  action: ADD_STIFFNESS_BIASED_MIGRATION_MECHANISM
+  changes: Link contractile movement to migration under confinement. Describe the
+    positive directional response of Dictyostelium and distinguish motor activity
+    from the unresolved mechanism of stiffness sensing.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:5782
+  taxon_label: Dictyostelium
+  reference: DOI:10.7554/eLife.96821
+  note: Kang et al., Figure 4A–D and Video 17. The tracked amoebae migrated preferentially
+    toward the stiffer side under confinement. The paper identifies them to genus.
+    The example covers these cells only. Their strain, species and any construct remain
+    unresolved.
+causal_graphs:
+- graph_id: amoeboid_migration_stiffness_bias
+  title: Confined amoebae migrate toward the stiffer side of a substrate
+  description: A stiffness gradient biases the direction of crawling in Dictyostelium.
+    Myosin II supports contractile movement under confinement. Its specific role in
+    detecting a gradient remains open.
+  scope_status: MECHANISTIC
+  scope_notes: The graph distinguishes a motor contribution to locomotion from the
+    directional response to stiffness. The genetic and force studies used chemical
+    guidance. The stiffness assay tested a drug with additional effects. Its result
+    cannot establish that the heavy chain is required for the bias. Neither the mammalian
+    polarization model nor the identity of the cells used in other studies is assigned
+    to this culture.
+  nodes:
+  - node_id: duro_motor
+    label: myosin II heavy chain
+    node_type: GENE_OR_PROTEIN
+    description: The motor-bearing heavy chain of conventional myosin II in crawling
+      amoebae.
+    protein_examples:
+    - uniprot_id: UniProtKB:P08799
+      protein_label: Myosin-2 heavy chain
+      gene_symbol: mhcA
+      taxon_id: NCBITaxon:44689
+      taxon_label: Dictyostelium discoideum
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 211
+      sequence_version: 3
+      role: The heavy chain supports myosin II activity during confined migration
+        in Dictyostelium discoideum. This reference identifies the product lost in
+        the deletion study. Its contribution to directional sensing on the gradient
+        remains untested.
+      evidence:
+      - reference: DOI:10.1080/19420889.2021.1872917
+        snippet: myosin-II heavy chain knockout cells (mhcA-)
+        notes: Results, Figure 1. The coding region was deleted. The study identifies
+          the knockout stock as DBS0238693 and compares it with Ax2. The direction
+          of migration was set by a chemical gradient.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The myosin II complex includes light chains. The motor domain
+      also occurs in other classes of myosin. Neither identifies this heavy chain
+      specifically.
+  - node_id: duro_tension
+    label: axial actomyosin contraction during crawling
+    node_type: BIOLOGICAL_PROCESS
+    description: Forces along the cell axis help reshape a migrating amoeba.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This concerns axial force generation during locomotion. Contractile
+      ring constriction during cytokinesis has a different role.
+  - node_id: duro_crawl
+    label: amoeboid migration under confinement
+    node_type: BIOLOGICAL_PROCESS
+    description: An amoeba advances within a restricted space by changing its shape.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: General cell migration omits the amoeboid mode of movement and
+      its dependence on spatial confinement.
+  - node_id: duro_gradient
+    label: spatial gradient in substrate stiffness
+    node_type: EXPERIMENTAL_FACTOR
+    description: The stiffness of the surface supporting migration varies with position.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A stiffness gradient differs from a uniform elastic modulus,
+      a force applied at a single site or a chemical gradient.
+  - node_id: duro_exposure
+    label: blebbistatin exposure during confined migration
+    node_type: EXPERIMENTAL_FACTOR
+    description: Pharmacological intervention in the directional migration comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The exposure denotes an intervention in a specific motility experiment.
+      A compound identifier alone would omit the exposure.
+  - node_id: duro_direction
+    label: preferential migration toward stiffer substrate
+    node_type: BIOLOGICAL_PROCESS
+    description: During active migration the displacement tends toward the stiffer
+      side of the substrate.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: General directional migration omits the mechanical cue and the
+      sign of the bias.
+  - node_id: duro_trait
+    label: durotaxis
+    node_type: TRAIT
+    description: A spatial change in substrate stiffness biases the direction of active
+      migration.
+    grounding: traitmech:000596
+  edges:
+  - subject: duro_motor
+    predicate: contributes to
+    object: duro_tension
+    description: Myosin II contributes to the contractile forces of a crawling amoeba.
+    evidence:
+    - reference: DOI:10.1080/19420889.2021.1872917
+      snippet: display deficient contraction
+      notes: Results on the heavy-chain knockout, referring to earlier characterization.
+        The authors also observed defective confined movement.
+    - reference: DOI:10.1016/j.bpj.2014.11.3478
+      snippet: axial actomyosin contractility and cortical tension
+      notes: Scientific abstract, three-dimensional force microscopy in chemotaxing
+        Dictyostelium. The authors distinguish these two contributions to traction.
+    predicate_id: RO:0002326
+  - subject: duro_tension
+    predicate: contributes to
+    object: duro_crawl
+    description: Contractile shape changes support locomotion through narrow spaces.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2014.11.3478
+      snippet: the cell shape changes needed for locomotion
+      notes: Scientific abstract. The balance between axial contraction and cortical
+        tension affected migration speed.
+    - reference: DOI:10.1080/19420889.2021.1872917
+      snippet: cells did not manage to fully penetrate
+      notes: Figure 1D–E. The nucleus of a heavy-chain mutant remained outside a narrow
+        channel. The mutant and control speed estimates used different channel heights.
+    predicate_id: RO:0002326
+  - subject: duro_crawl
+    predicate: contributes to
+    object: duro_direction
+    description: Crawling supplies the movement whose direction is biased on the gradient.
+    evidence:
+    - reference: DOI:10.7554/eLife.96821
+      snippet: alternated sideways for gliding
+      notes: Results and Video 17. The authors observed alternating protrusions and
+        followed the direction of movement. The separate myosin deletion study addresses
+        the ability to move under confinement.
+    predicate_id: RO:0002326
+  - subject: duro_gradient
+    predicate: contributes to
+    object: duro_direction
+    description: Compared with uniform gels, the stiffness gradient favored displacement
+      toward the stiff side.
+    evidence:
+    - reference: DOI:10.7554/eLife.96821
+      snippet: stiff-side directed motility
+      notes: Figure 4A–D. The forward migration index changed. The velocity and persistence
+        comparisons were nonsignificant. The figure distinguishes replicate experiments
+        from tracks.
+    predicate_id: RO:0002326
+  - subject: duro_exposure
+    predicate: inhibits
+    object: duro_direction
+    description: The treatment reduced the measured directional bias and also slowed
+      the cells.
+    evidence:
+    - reference: DOI:10.7554/eLife.96821
+      snippet: dropped the durotactic FMI
+      notes: Figure 4E. The forward migration index approached zero. Rho activator
+        II increased directionality and speed in a separate comparison.
+    - reference: DOI:10.1073/pnas.0409528102
+      snippet: inhibits other activities in the absence of myosin II
+      notes: Scientific abstract. The drug also affected other endpoints in myosin
+        II-null cells. Its effect here cannot identify the stiffness sensor.
+    predicate_id: RO:0002212
+  - subject: duro_direction
+    predicate: confers
+    object: duro_trait
+    description: Migration toward the stiff side realizes the positive direction of
+      durotaxis.
+    evidence:
+    - reference: DOI:10.7554/eLife.96821
+      snippet: Dictyostelium durotaxis
+      notes: Results on Figure 4. This microbial example supports the positive direction.
+    - reference: DOI:10.1038/s41563-022-01294-2
+      snippet: positive or negative durotaxis
+      notes: Scientific abstract. The sign convention also accommodates motion toward
+        softer regions. The study concerns mammalian cells.
+    predicate_id: METPO:2007700

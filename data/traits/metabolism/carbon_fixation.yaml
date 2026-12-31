@@ -1,8 +1,7 @@
 identifier: traitmech:000019
 label: carbon fixation
 definition: A metabolic process in which an organism assimilates inorganic carbon
-  (CO2 or bicarbonate) into organic compounds (autotrophy). Six distinct natural autotrophic
-  carbon-fixation pathways are currently recognized.
+  (CO2 or bicarbonate) into organic compounds (autotrophy).
 definition_source: DOI:10.1128/AEM.02473-10
 trait_category: METABOLISM
 term_kind: CLASS
@@ -29,102 +28,165 @@ xrefs:
 - GO:0015977
 evidence:
 - reference: DOI:10.1128/AEM.02473-10
-  snippet: The reductive pentose phosphate cycle is the quantitatively most important
-    mechanism of autotrophic CO2 fixation in nature.
-  notes: Berg (2011) "Ecological aspects of the distribution of different autotrophic
-    CO2 fixation pathways" — authoritative review of the six known pathways.
-- reference: DOI:10.1146/annurev-marine-120709-142712
-  notes: Hügler & Sievert, "Beyond the Calvin cycle", supports multiple autotrophic
-    carbon-fixation pathways operating among ocean microorganisms.
+  snippet: carbon dioxide assimilation
+  notes: The review supports microbial autotrophic carbon assimilation and multiple
+    route architectures. Its 2011 pathway count is historical, so the fixed-count
+    sentence has been removed from the definition.
+- reference: DOI:10.1038/s41467-020-18906-7
+  snippet: autotrophic growth
+  notes: G11 serial transfers, omics and formate-labeling support a reductive-glycine
+    assimilation variant. Vitamin-containing medium and 13C-formate tracers do not
+    constitute a zero-organic-carbon mass balance or a 13CO2-only tracer experiment.
 canonical_examples:
-- taxon_id: NCBITaxon:106590
-  taxon_label: Cupriavidus necator
-  note: Model chemolithoautotroph fixing CO2 via the Calvin-Benson-Bassham cycle on
-    H2+CO2 (strain H16).
-  reference: DOI:10.1038/nbt1244
 - taxon_id: NCBITaxon:381666
   taxon_label: Cupriavidus necator H16
-  note: Strain-level CBB model paired to the reviewed plasmid cbbL2 RuBisCO large-chain
-    example.
-  reference: DOI:10.1186/s12934-020-01494-y
+  reference: DOI:10.1128/JB.181.14.4374-4380.1999
+  note: The primary study names Ralstonia eutropha H16 ATCC17699 and measures native-promoter
+    regulation, whole-cell 14CO2-fixing activity and conditional autotrophic growth.
+    Current C. necator H16 naming is independently checked in P42721. The separate
+    2020 C5-derived constructs and gas regime are not treated as the identical stock
+    or experiment.
 causal_graphs:
 - graph_id: carbon_fixation_co2_assimilation
-  title: Autotrophic carbon fixation assimilates CO2 into organic carbon
-  description: Evidence-backed causal sketch linking inorganic CO2 to organic carbon
-    via six recognized autotrophic carbon-fixation pathways.
+  title: Selected microbial carbon-fixation routes and inorganic-carbon supply
+  description: Separate proteins, catalytic functions, pathway membership and physiological
+    outcomes while retaining the experimental context of each edge.
   scope_status: MECHANISTIC
-  scope_notes: This composite graph spans multiple independent carbon-fixation pathways.
-    The C. necator H16 RuBisCO example supports the CBB branch only; the rTCA, 3HP/4HB,
-    and Wood-Ljungdahl branches require different pathway-specific proteins.
+  scope_notes: Composite comparison of selected microbial assimilation routes, not
+    one organism carrying every module or an exhaustive pathway count. H16 regulation/activity
+    and the separate H16-derived growth study support the CBB example; G11 serial-transfer
+    growth, omics and formate labeling support a glycine-reductase route. Other pathway
+    comparisons and AclAB variants use explicitly secondary context. The companion
+    CBB record contains its detailed reference reaction and energy inputs. Current
+    P42721 is a component reference, not historical-stock authentication. Native reaction
+    identities do not establish organism-specific flux, universal enzyme requirements
+    or a whole-cell energy balance.
   nodes:
   - node_id: carbon_fixation_trait
     label: carbon fixation
     node_type: TRAIT
+    description: The maintained trait concept, illustrated by explicitly bounded microbial
+      mechanisms.
     grounding: traitmech:000019
-    description: Assimilation of inorganic carbon into organic compounds (autotrophy).
-  - node_id: carbon_dioxide
-    label: carbon dioxide
-    node_type: CHEMICAL
-    grounding: CHEBI:16526
-    description: Inorganic carbon substrate fixed into biomass.
-  - node_id: carbon_fixation_process
-    label: carbon fixation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0015977
-    description: Conversion of inorganic CO2/bicarbonate into organic compounds.
-  - node_id: bicarbonate
-    label: bicarbonate
-    node_type: CHEMICAL
-    description: Dissolved inorganic carbon species; substrate/intermediate in carbon
-      fixation.
-    grounding: CHEBI:17544
-  - node_id: carbonic_anhydrase
-    label: carbonic anhydrase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme accelerating interconversion of CO2 and bicarbonate.
-    grounding: InterPro:IPR001765
+  - node_id: cbb_cycle
+    label: reductive pentose-phosphate cycle
+    node_type: PATHWAY
+    description: 'CBB pathway: RuBisCO carboxylation, reduction to triose phosphate
+      and regeneration of RuBP. The native GO definition is plant-centered; microbial
+      scope comes from the cited literature.'
+    grounding: GO:0019253
   - node_id: rubisco
-    label: ribulose-1,5-bisphosphate carboxylase/oxygenase (RubisCO)
+    label: ribulose-1,5-bisphosphate carboxylase/oxygenase (RuBisCO)
     node_type: GENE_OR_PROTEIN
-    description: Carboxylating enzyme of the Calvin-Benson-Bassham cycle that fixes
-      CO2.
-    grounding: InterPro:IPR033966
+    description: Functional carboxylating enzyme; P42721 illustrates one plasmid large-subunit
+      component. Different organisms and enzyme assemblies are not combined into one
+      assayed complex.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR033966 includes noncarboxylating RuBisCO-like proteins and
+      individual component families. GO0016984 denotes an activity. Neither is exact
+      identity for this whole functional enzyme node.
     protein_examples:
     - uniprot_id: UniProtKB:P42721
       protein_label: Ribulose bisphosphate carboxylase large chain, plasmid
       gene_symbol: cbbL2
       taxon_id: NCBITaxon:381666
-      taxon_label: Cupriavidus necator H16
+      taxon_label: Cupriavidus necator (strain ATCC 17699 / DSM 428 / KCTC 22496 /
+        NCIMB 10442 / H16 / Stanier 337)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 154
+      retrieved_on: '2026-12-12'
+      entry_version: 155
       sequence_version: 3
-      role: Large-chain component of the plasmid-encoded RuBisCO in one of the two
-        active CBB operons of C. necator H16.
+      proteome_id: UP000008210
+      role: Current plasmid-encoded large-subunit component reference for H16 RuBisCO,
+        not the complete enzyme or an authenticated historical stock. Li2020 removes
+        paired large/small subunit genes; supplement Table S1 identifies C5-derived
+        constructs despite H16 shorthand in the main text. The reference does not
+        establish equal single-subunit flux.
       evidence:
       - reference: DOI:10.1186/s12934-020-01494-y
-        snippet: both CBB operons were active and contributed almost equally to the
-          carbon fixation process
-        notes: The strain-level perturbation study supports activity of both H16 CBB
-          operons; UniProtKB P42721 identifies the reviewed plasmid cbbL2 large chain
-          in that strain.
-  - node_id: cbb_cycle
-    label: Calvin-Benson-Bassham cycle
-    node_type: PATHWAY
-    description: Canonical autotrophic carbon-fixation pathway.
+        snippet: both CBB operons were active
+        notes: Results and supplement Table S1/Figure S1 support a role for both native
+          RuBisCO gene pairs in tested autotrophic growth. Growth is an assumed fixation
+          proxy, not a direct isotope-flux measurement. P42721 independently identifies
+          the current plasmid large chain; it does not authenticate the 2020 construct
+          or resolve the source ATCC-number discrepancy.
+  - node_id: rubisco_carboxylation
+    label: ribulose-bisphosphate carboxylase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Forward carboxylation of RuBP. Native GO/Rhea write the reference
+      equation in the opposite direction; competing oxygenation is a separate reaction.
+    grounding: GO:0016984
+  - node_id: carbon_dioxide
+    label: carbon dioxide
+    node_type: CHEMICAL
+    description: CO2 substrate for RuBisCO; bicarbonate is a distinct inorganic carbon
+      species.
+    grounding: CHEBI:16526
+  - node_id: atp
+    label: ATP(4-)
+    node_type: CHEMICAL
+    description: ATP reference form used to represent pathway energy input, not a
+      universal measured ATP yield.
+    grounding: CHEBI:30616
+  - node_id: nadph
+    label: NADPH
+    node_type: CHEMICAL
+    description: Reduced nicotinamide cofactor in the reviewed CBB reduction sequence.
+      This neutral database reference is not assigned as the dominant cellular ion.
+    grounding: CHEBI:16474
+  - node_id: carbon_fixation_process
+    label: carbon fixation
+    node_type: BIOLOGICAL_PROCESS
+    description: Assimilation of inorganic carbon into organic compounds; the representative
+      routes here support microbial autotrophic assimilation. Anaplerotic incorporation
+      and CBB redox balancing do not alone establish organismal autotrophy.
+    grounding: GO:0015977
+  - node_id: bicarbonate
+    label: hydrogencarbonate
+    node_type: CHEMICAL
+    description: Alternative inorganic carbon substrate for bicarbonate-fixing pathways
+      and carbonic anhydrase.
+    grounding: CHEBI:17544
+  - node_id: carbonic_anhydrase
+    label: carbonic anhydrase
+    node_type: GENE_OR_PROTEIN
+    description: Catalyst of reversible CO2/bicarbonate interconversion, not organic-carbon
+      fixation by itself.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR001765 is a restricted family containing additional hydrolase
+      activities; GO0004089 is catalytic function, not protein identity. No universal
+      CA family or organism assignment is asserted.
+  - node_id: ca_activity
+    label: carbonate dehydratase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Reference bicarbonate dehydration; physiological direction and usefulness
+      depend on compartment, transport and demand.
+    grounding: GO:0004089
   - node_id: rtca_cycle
-    label: reverse (reductive) tricarboxylic acid cycle
+    label: reductive tricarboxylic acid cycle
     node_type: PATHWAY
-    description: Reductive TCA autotrophic carbon-fixation pathway.
+    description: Reductive citric-acid assimilation with multiple citrate-cleavage
+      architectures.
   - node_id: hp_hb_cycle
     label: 3-hydroxypropionate/4-hydroxybutyrate cycle
     node_type: PATHWAY
-    description: Autotrophic carbon-fixation pathway in some archaea.
+    description: Bicarbonate-fixing cycle with organism-dependent enzyme and cofactor
+      variants.
+  - node_id: hp_bicycle
+    label: 3-hydroxypropionate bicycle
+    node_type: PATHWAY
+    description: A distinct bicarbonate-fixing bicycle, not synonymous with the HP/HB
+      cycle.
+  - node_id: dc_hb_cycle
+    label: dicarboxylate/4-hydroxybutyrate cycle
+    node_type: PATHWAY
+    description: A distinct cycle combining carboxylation and acetyl-CoA regeneration
+      chemistry.
   - node_id: wood_ljungdahl_pathway
     label: Wood-Ljungdahl pathway
     node_type: PATHWAY
-    description: Reductive acetyl-CoA autotrophic carbon-fixation pathway.
-    grounding: GO:0030634
+    description: Reductive acetyl-CoA synthesis by methyl and carbonyl branches. The
+      bacterial pathway example does not establish all archaeal cofactor variants.
     related_records:
     - corpus: PathwayMech
       identifier: WikiPathways:WP5019
@@ -134,157 +196,289 @@ causal_graphs:
         for acetogenesis; the bacterial exemplar does not establish archaeal variants.
         No exact equivalence or transfer of organism scope is asserted.'
       source_version: aa305727458c44ab05614901334540e2c87a9f3a
+    grounding: GO:0030634
   - node_id: acetyl_coa
-    label: acetyl-CoA
+    label: acetyl-CoA(4-)
     node_type: CHEMICAL
-    description: Product of CO2 fixation via the Wood-Ljungdahl pathway.
-  - node_id: atp
-    label: ATP
-    node_type: CHEMICAL
-    description: Energy cofactor consumed by carbon-fixation pathways.
-  - node_id: nadph
-    label: NADPH
-    node_type: CHEMICAL
-    description: Reducing-equivalent cofactor consumed by carbon-fixation pathways.
-    grounding: CHEBI:16474
+    description: Reference acetyl-CoA tetraanion; reductive pathway product, distinct
+      from downstream acetate.
+    grounding: CHEBI:57288
+  - node_id: reductive_glycine_pathway
+    label: reductive glycine pathway
+    node_type: PATHWAY
+    description: 'Representative G11 route: CO2 reduction to formate, THF-dependent
+      glycine synthesis, glycine reduction to acetyl-phosphate, acetyl-CoA formation
+      and pyruvate synthesis. The favored indirect acetate route and PFOR assignment
+      are interpreted, not universal necessities.'
   - node_id: reduced_ferredoxin
     label: reduced ferredoxin
     node_type: CHEMICAL
-    description: Low-potential electron carrier required by the reverse TCA cycle.
+    description: Generic reduced electron carrier for reviewed reductive pathways,
+      without one empirical formula or fixed redox stoichiometry.
     grounding: CHEBI:17513
   - node_id: atp_citrate_lyase
-    label: ATP citrate lyase (aclAB)
+    label: ATP citrate lyase (AclAB)
     node_type: GENE_OR_PROTEIN
-    description: Key marker enzyme enabling the reverse TCA carbon-fixation cycle.
+    description: Citrate-cleaving enzyme complex of the conventional ATP-dependent
+      rTCA variant.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This node denotes the two-subunit AclAB ATP citrate lyase complex;
-      verified family terms describe individual AclA or AclB chains rather than the
-      complete complex represented here.
+    grounding_notes: AclA/AclB component families are not exact identities for the
+      complete complex; alternative citryl-CoA enzymes and other variants prevent
+      a universal aclAB requirement.
+    gene_symbols:
+    - aclA
+    - aclB
+  - node_id: atp_dependent_citrate_cleavage
+    label: ATP-dependent citrate cleavage
+    node_type: MOLECULAR_FUNCTION
+    description: Citrate cleavage in the conventional AclAB-containing rTCA variant;
+      complete reaction chemistry is summarized rather than atom-balanced here.
   edges:
-  - subject: carbon_dioxide
-    predicate: fixed by
-    object: carbon_fixation_trait
-    description: CO2 is the substrate fixed by autotrophic carbon-fixation pathways.
+  - subject: rubisco
+    predicate: catalyzes
+    predicate_id: biolink:catalyzes
+    object: rubisco_carboxylation
+    description: RuBisCO carries out the carboxylating reaction.
     evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      notes: Berg reviews the distribution of autotrophic CO2-fixation pathways.
-    predicate_id: METPO:2007404
+    - reference: DOI:10.1128/JB.181.14.4374-4380.1999
+      notes: Whole-cell radiometric 14CO2-fixation assay and conditional genetic complementation
+        support RuBisCO activity in the H16 regulatory study; the stoichiometric identity
+        is independently defined by GO0016984 and current P42721. This is not purified
+        P42721 kinetics.
+      snippet: RubisCO activities
+  - subject: rubisco_carboxylation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: carbon_dioxide
+    description: This is an input to the forward reference carboxylation.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      notes: Native molecular-function reaction reversed into the CO2-fixing direction;
+        chemical reference identities checked separately. This is not a complete CBB-cycle
+        energy balance. Only the inorganic-carbon input is shown at this route-comparison
+        level; the companion CBB graph gives the complete reference carboxylation.
+      snippet: CO2 + D-ribulose
+  - subject: rubisco_carboxylation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: cbb_cycle
+    description: RuBisCO carboxylation is the carbon-fixing step of the CBB pathway.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019253
+      notes: Native pathway definition names the carboxylase step; Berg2011 independently
+        supplies microbial pathway chemistry. Incorrect intermediate names elsewhere
+        in the plant-centered GO prose are not adopted.
+      snippet: ribulose-bisphosphate carboxylase
+  - subject: cbb_cycle
+    predicate: has input
+    predicate_id: RO:0002233
+    object: atp
+    description: CBB carbon reduction and acceptor regeneration require energy and
+      reductant.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019253
+      notes: Native pathway identity describes ATP and NADPH use; the plant-centered
+        light-reaction context is not imposed on microorganisms. Berg2011 independently
+        verifies the microbial pathway chemistry, with full net triose requirements
+        stated in the companion CBB graph.
+      snippet: uses ATP and NADPH
+  - subject: cbb_cycle
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nadph
+    description: CBB carbon reduction and acceptor regeneration require energy and
+      reductant.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019253
+      notes: Native pathway identity describes ATP and NADPH use; the plant-centered
+        light-reaction context is not imposed on microorganisms. Berg2011 independently
+        verifies the microbial pathway chemistry, with full net triose requirements
+        stated in the companion CBB graph.
+      snippet: uses ATP and NADPH
   - subject: carbon_fixation_process
     predicate: confers
-    object: carbon_fixation_trait
-    description: The autotrophic carbon-fixation process realizes the trait.
-    evidence:
-    - reference: DOI:10.1146/annurev-marine-120709-142712
-      notes: Hügler & Sievert support multiple autotrophic carbon-fixation pathways
-        operating among ocean microorganisms.
     predicate_id: METPO:2007700
-  - subject: carbonic_anhydrase
-    predicate: accelerates interconversion of
-    object: carbon_dioxide
-    description: Carbonic anhydrase speeds interconversion of CO2 and bicarbonate,
-      bridging DIC supply to demand.
+    object: carbon_fixation_trait
+    description: Assimilatory carbon fixation realizes the represented trait.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0015977
+      notes: Native broad process identity is read together with the narrower assimilatory
+        graph scope and the primary physiological examples.
+      snippet: incorporated into organic compounds
+  - subject: cbb_cycle
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: carbon_fixation_process
+    description: The CBB pathway is one route of inorganic carbon assimilation.
     evidence:
     - reference: DOI:10.1128/aem.01557-23
-      notes: 'Scott 2024: CA activity speeds the interconversion of CO2 and HCO3-.'
-  - subject: rubisco
-    predicate: uses substrate
-    object: carbon_dioxide
-    description: RubisCO fixes CO2 as its carboxylation substrate in CBB-associated
-      fixation.
-    evidence:
-    - reference: DOI:10.1128/aem.01557-23
-      notes: 'Scott 2024: RubisCO substrate is CO2; applies broadly to CBB-associated
-        fixation.'
-  - subject: cbb_cycle
-    predicate: consumes
-    object: atp
-    description: CBB carbon fixation consumes ATP (nine ATP per three CO2 fixed to
-      one GAP).
-    evidence:
-    - reference: DOI:10.1186/s40643-023-00705-9
-      notes: 'Bahrle 2023: three CO2 to one GAP at the cost of nine ATP and six NADPH.'
-    predicate_id: biolink:consumes
-  - subject: cbb_cycle
-    predicate: consumes
-    object: nadph
-    description: CBB carbon fixation consumes NADPH (six NADPH per three CO2 fixed).
-    evidence:
-    - reference: DOI:10.1186/s40643-023-00705-9
-      notes: 'Bahrle 2023: three CO2 to one GAP at the cost of nine ATP and six NADPH.'
-    predicate_id: biolink:consumes
-  - subject: rtca_cycle
-    predicate: requires
-    object: reduced_ferredoxin
-    description: The reverse TCA carbon-fixation cycle requires reduced ferredoxin
-      as a cofactor.
-    evidence:
-    - reference: DOI:10.4014/jmb.2306.06005
-      notes: 'Kang 2023: rTCA cycle cofactors include NAD(P)H, ATP, Fdred, FADH.'
-  - subject: hp_hb_cycle
-    predicate: requires
-    object: nadph
-    description: The 3HP/4HB carbon-fixation cycle requires NADPH and ATP.
-    evidence:
-    - reference: DOI:10.4014/jmb.2306.06005
-      notes: 'Kang 2023: 3-HP/4-HB cycle NADPH and ATP required.'
-  - subject: wood_ljungdahl_pathway
-    predicate: fixes CO2 to produce
-    object: acetyl_coa
-    description: The Wood-Ljungdahl pathway fixes CO2 to produce acetyl-CoA.
-    evidence:
-    - reference: DOI:10.3390/bioengineering10121357
-      notes: 'Kurt 2023: WLP is employed for CO2 fixation and acetyl-CoA production.'
-  - subject: atp_citrate_lyase
-    predicate: enables
-    object: rtca_cycle
-    description: ATP citrate lyase (aclAB) is a key enzyme enabling the reverse TCA
-      carbon-fixation cycle.
-    evidence:
-    - reference: DOI:10.1038/s41564-024-01704-y
-      notes: 'Mitchell 2024: aclAB ATP citrate lyase is one of four key enzymes to
-        run the TCA cycle in reverse.'
-    predicate_id: RO:0002327
+      notes: The review explicitly lists CBB among autotrophic DIC-fixation routes.
+        Its historical total is not adopted as an exhaustive current count.
+      snippet: Calvin-Benson-Bassham cycle
   - subject: carbonic_anhydrase
-    predicate: produces
+    predicate: catalyzes
+    predicate_id: biolink:catalyzes
+    object: ca_activity
+    description: Carbonic anhydrase accelerates inorganic-carbon interconversion.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      notes: The native activity identity supplies the catalytic-function endpoint;
+        the inspected Scott2024 review describes CA proteins accelerating DIC interconversion.
+        This activity is distinct from organic-carbon fixation.
+      snippet: carbonate dehydratase activity
+  - subject: ca_activity
+    predicate: has input
+    predicate_id: RO:0002233
     object: bicarbonate
-    description: Carbonic anhydrase interconverts CO2 and bicarbonate, supplying inorganic
-      carbon to fixation.
+    description: Bicarbonate is the carbon input in the represented dehydration direction.
     evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      notes: Connecting edge wiring the enrichment node into the graph.
-    predicate_id: METPO:2007800
-  - subject: cbb_cycle
-    predicate: contributes to
-    object: carbon_fixation_process
-    description: The Calvin-Benson cycle is an autotrophic carbon-dioxide-fixation
-      mechanism.
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      notes: Native carbonate-dehydratase equation; this parent graph summarizes the
+        carbon-species conversion. Proton/water participation is explicit in the companion
+        CBB graph, and physiological net direction is context-dependent.
+      snippet: hydrogencarbonate + H+
+  - subject: ca_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: carbon_dioxide
+    description: CO2 is the carbon output in the represented dehydration direction.
     evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: The reductive pentose phosphate cycle is the quantitatively most important
-        mechanism of autotrophic CO2 fixation in nature.
-      notes: Verified against the free public article text.
-    predicate_id: RO:0002326
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      notes: Native carbonate-dehydratase equation; this is inorganic-carbon interconversion,
+        not organic-carbon fixation or proof of physiological flux.
+      snippet: = CO2 + H2O.
   - subject: rtca_cycle
     predicate: contributes to
-    object: carbon_fixation_process
-    description: The reductive TCA cycle is an autotrophic carbon-dioxide-fixation
-      route.
-    evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: the second autotrophic CO2 fixation cycle (the reductive citric acid
-        cycle) had been discovered
-      notes: Verified against the free public article text.
     predicate_id: RO:0002326
+    object: carbon_fixation_process
+    description: This selected pathway can support autotrophic inorganic-carbon assimilation.
+    evidence:
+    - reference: DOI:10.1128/aem.01557-23
+      notes: The review lists this selected autotrophic route; this is secondary pathway
+        context, not a matched primary flux assay for every organism. The source spelling
+        in the HP/HB excerpt is retained verbatim.
+      snippet: citric acid cycle
+  - subject: hp_hb_cycle
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: carbon_fixation_process
+    description: This selected pathway can support autotrophic inorganic-carbon assimilation.
+    evidence:
+    - reference: DOI:10.1128/aem.01557-23
+      notes: The review lists this selected autotrophic route; this is secondary pathway
+        context, not a matched primary flux assay for every organism. The source spelling
+        in the HP/HB excerpt is retained verbatim.
+      snippet: hydroxypropionate/4-hydroxbutyrate cycle
+  - subject: hp_bicycle
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: carbon_fixation_process
+    description: This selected pathway can support autotrophic inorganic-carbon assimilation.
+    evidence:
+    - reference: DOI:10.1128/aem.01557-23
+      notes: The review lists this selected autotrophic route; this is secondary pathway
+        context, not a matched primary flux assay for every organism. The source spelling
+        in the HP/HB excerpt is retained verbatim.
+      snippet: hydroxypropionate bicycle
+  - subject: dc_hb_cycle
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: carbon_fixation_process
+    description: This selected pathway can support autotrophic inorganic-carbon assimilation.
+    evidence:
+    - reference: DOI:10.1128/aem.01557-23
+      notes: The review lists this selected autotrophic route; this is secondary pathway
+        context, not a matched primary flux assay for every organism. The source spelling
+        in the HP/HB excerpt is retained verbatim.
+      snippet: dicarboxylate/4-hydroxybutyrate cycle
+  - subject: wood_ljungdahl_pathway
+    predicate: has input
+    predicate_id: RO:0002233
+    object: carbon_dioxide
+    description: The reductive pathway incorporates CO2 into acetyl-CoA.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0030634
+      notes: Native reductive pathway identity and product scope. Two CO2 supply the
+        acetyl unit; no full cofactor balance or universal organism architecture is
+        inferred.
+      snippet: carbon dioxide fixation
+  - subject: wood_ljungdahl_pathway
+    predicate: has output
+    predicate_id: RO:0002234
+    object: acetyl_coa
+    description: The reductive pathway produces acetyl-CoA.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0030634
+      notes: Native reductive pathway identity and product scope. Two CO2 supply the
+        acetyl unit; no full cofactor balance or universal organism architecture is
+        inferred.
+      snippet: acetyl-CoA is completely synthesized
   - subject: wood_ljungdahl_pathway
     predicate: contributes to
+    predicate_id: RO:0002326
     object: carbon_fixation_process
-    description: The Wood-Ljungdahl pathway fixes carbon dioxide into acetyl-CoA.
+    description: Reductive acetyl-CoA synthesis is another assimilatory route.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0030634
+      notes: Native reductive pathway identity and product scope. Two CO2 supply the
+        acetyl unit; no full cofactor balance or universal organism architecture is
+        inferred.
+      snippet: carbon fixation by acetyl-CoA pathway
+  - subject: reductive_glycine_pathway
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: carbon_fixation_process
+    description: The G11 glycine-reductase variant supports autotrophic assimilation.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-18906-7
+      notes: Serial-transfer H2/CO2/sulfate growth, comparative omics and 13C-formate
+        labeling jointly support this route. Tracer experiments were not 13CO2-only
+        biomass labeling; the vitamin-containing medium does not establish a zero-organic-carbon
+        mass balance.
+      snippet: reductive glycine pathway
+  - subject: rtca_cycle
+    predicate: has input
+    predicate_id: RO:0002233
+    object: reduced_ferredoxin
+    description: Reduced ferredoxin supplies reductive carboxylation in the reviewed
+      rTCA mechanism.
     evidence:
     - reference: DOI:10.1128/AEM.02473-10
-      snippet: The Wood-Ljungdahl pathway is a noncyclic pathway that results in the
-        fixation of two CO2 molecules to form acetyl-CoA
-      notes: Verified against the free public article text.
-    predicate_id: RO:0002326
+      notes: rTCA section; cofactor and enzyme variants are not universalized to every
+        organism.
+      snippet: reduced ferredoxin
+  - subject: atp_citrate_lyase
+    predicate: catalyzes
+    predicate_id: biolink:catalyzes
+    object: atp_dependent_citrate_cleavage
+    description: AclAB catalyzes the citrate-cleavage step in this variant.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      notes: rTCA section explicitly contrasts ATP citrate lyase with citryl-CoA synthetase/lyase
+        alternatives.
+      snippet: ATP-citrate lyase
+  - subject: atp_dependent_citrate_cleavage
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: rtca_cycle
+    description: The represented cleavage reaction belongs to one rTCA architecture.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      notes: Variant-qualified pathway membership, not a necessary step implemented
+        by AclAB in all rTCA users.
+      snippet: Citrate cleavage
+  - subject: hp_hb_cycle
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nadph
+    description: NADPH supplies reduction in the reviewed HP/HB chemistry.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      notes: The 4-hydroxybutyrate-cycle caption identifies NADPH use by succinyl-CoA
+        reductase in Sulfolobales. This supports a reductant input to that HP/HB implementation
+        without assigning identical cofactors or a fixed net yield to every archaeal
+        variant.
+      snippet: Sulfolobales uses NADPH
 curation_history:
 - timestamp: '2026-05-30T00:00:00Z'
   curator: claude
@@ -411,3 +605,51 @@ curation_history:
     (Cycle 2 Stage 5 remediation of F-DEF-SRC-CARBON-FIXATION-010 in group G-C2S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS,
     issue #1995).'
   llm_assisted: true
+- timestamp: '2026-12-12T09:04:56Z'
+  curator: codex
+  action: CURATE_CARBON_FIXATION_CHEMISTRY_AND_SCOPE
+  changes: Separated functional proteins from catalytic activities and qualified pathway
+    membership, reaction chemistry and physiological effects. Native GO/ChEBI reference
+    reactions are distinguished from primary growth and enzyme assays; current P42721
+    entry 155 sequence 3 is a plasmid large-chain reference, not a whole enzyme or
+    authenticated historical stock. The broad InterPro families do not exactly identify
+    the functional RuBisCO or CA proteins and are no longer used as exact groundings.
+    H16 CbbR and whole-cell radiometric activity, the separate C5-derived 2020 growth
+    constructs, G11 assimilation, H. neapolitanus shell deletion and recombinant Cyanobium
+    CA allostery retain their separate organism, preparation and assay scopes. No
+    equal single-subunit flux, universal CA/CbbR requirement, fixed whole-cell ATP
+    yield or direct shell permeability measurement is claimed. Retained identifiers,
+    definition sources, hierarchy, synonyms, mapping status, graph IDs, pinned pathway
+    context and all prior history. Replaced newly unverified exemplar/evidence claims
+    with inspected sources and recorded unresolved source and scientific limits. All
+    29 selected originals and immutable library objects were checked; publication
+    through Drive remains pending. No paid research, delegation or independent sign-off
+    is claimed. Removed the dated fixed six-pathway count while preserving the rest
+    of the definition. Added the source-supported G11 reductive-glycine route, distinguished
+    additional selected cycle architectures and represented the AclAB-dependent rTCA
+    variant without asserting universal necessity. Detailed CBB chemistry resides
+    in the companion record.
+  llm_assisted: true
+discussions:
+- discussion_id: carbon-fixation-reaction-and-organism-scope
+  status: OPEN
+  kind: KNOWLEDGE_GAP
+  posed_by: codex
+  posed_date: '2026-12-12'
+  prompt: Add organism-matched primary measurements for unresolved pathway variants
+    and compartment effects without transferring construct or growth-condition scope.
+  rationale: This graph distinguishes native reference chemistry from physiological
+    evidence. Current P42721 identifies a plasmid large chain, not a complete assayed
+    enzyme or authenticated historical stock. The 2020 main text and supplement differ
+    in stock naming; substrate or growth effects cannot establish equal operon flux.
+    Selected main-text representations, captions and the H16 supplement were inspected,
+    but most figure pixels, raw data and sequence reads were not reanalyzed. The generic
+    enzyme nodes remain reviewed label-only because the tested InterPro families are
+    not exact identities for the functional proteins. Database reaction forms do not
+    establish dominant intracellular ionization or a complete whole-cell energy balance.
+    The selected routes are non-exhaustive. The G11 glycine-reductase route is supported
+    by growth, omics and formate labeling; its inferred acetyl-CoA/pyruvate alternatives
+    and predicted wider occurrence are not universal enzyme requirements. Detailed
+    CBB chemistry is represented in the companion CBB record.
+  attaches_to:
+  - causal_graphs#carbon_fixation_co2_assimilation

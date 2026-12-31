@@ -1,0 +1,33 @@
+# Manganese oxidation: distinct enzyme and exosporium preparations
+
+Assessed 2026-12-11 for `traitmech:000032`. This is a bounded author self-review of the causal graph, not human or independent scientific approval. The definition, hierarchy, identifier, REVIEWED status and inherited Leptothrix occurrence example are preserved without a new full assessment.
+
+## Supported mechanisms
+
+The graph separates three preparations. Butterfield et al. (2013, DOI:10.1073/pnas.1303677110) assayed a purified recombinant PL-12 Mnx preparation containing MnxE, MnxF and MnxG. Mn(II)-initiated reactions accumulated a pyrophosphate-trapped Mn(III) pool before later oxide formation; supplied Mn(III) also led to oxide. Partial mass-spectrometric coverage supports component identities, not isolated MnxG sufficiency. XANES indicates predominantly Mn(IV), with residual Mn(II/III); EXAFS varies with preparation concentration. The product is therefore an operational oxide pool, not a universal pure mineral phase.
+
+Soldatova et al. (2012, DOI:10.1007/s00775-012-0928-6) used an SG-1 exosporium preparation at pH 7.5 in pyrophosphate-containing buffer. Spectral component fitting separates Mn(III) and oxide pools. Oxygen exclusion and azide inhibit the reported Mn(II)- and Mn(III)-initiated reactions. Mn(II) controls are reported without plotted data; Mn(III) controls appear in Figure 5. These experiments establish assay-specific oxygen dependence. They do not uniquely identify an inhibited protein or establish a complete oxygen-reduction stoichiometry. The initial fitted oxide/background fraction is nonzero, so later oxide accumulation is not described as arising from an exact zero baseline.
+
+Youngs's 2003 thesis, chapter 5 (PDF pages 139–159; printed pages 122–142), provides the directly inspected fungal source. The chapter declares that it appeared in this or similar form in the 2001 Biochemistry study, DOI:10.1021/bi002104s. Quotes cite the actual [OHSU thesis](https://digitalcollections.ohsu.edu/record/2413/files/3150_etd.pdf), without claiming word-for-word identity with the journal article. Wild-type and homologously expressed MnP1 variants were assayed with MnSO4, peroxide and malonate at pH 4.5. The measured product is Mn(III)-malonate. Transient kinetics and variant effects support catalytic chemistry, without establishing manganese-supported fungal growth. The printed 0.1 M peroxide table footnote remains unresolved and is not encoded as an exact assay concentration.
+
+## Structure and protein identities
+
+Novikova et al. (2024, DOI:10.1021/jacs.3c06537) provide a 3.37 Å cryo-EM model of an inactive MnxG H340A complex. The selected OSTI object is an author manuscript. The native PDB 9BXA record and current UniProt A7KBU7 reference agree across the complete reference sequence; the construct differs at H340A, and coordinates omit the last ten residues. The assembly has one MnxG and three copies each of MnxE and MnxF. AlphaFold supplied an initial model; metal positions include inference from alignment. Manganese substrate was absent from the preparation. Proposed binuclear intermediates, tunnel transit, disproportionation and condensation are retained as hypotheses and an OPEN gap rather than encoded as directly observed steps.
+
+A7KBU7 is an unreviewed, protein-level-evidence entry with a native PDB/citation link supporting the experimental-structure route. It represents the MnxG component, not the complete complex. PDB's generic Bacillus taxon and UniProt's PL-12 taxon retain their different resolution. The predicted 299-residue Q93F68 fragment was not substituted. Current reference matching does not authenticate every historical assay stock or engineered construct.
+
+Reviewed Q02567 represents fungal MnP1. Its mature E35/E39/D179 sites correspond to precursor positions 56/60/200 after a 21-residue signal peptide. Current nomenclature is Phanerodontia chrysosporium; the chapter uses Phanerochaete chrysosporium. Native metadata retain the historical residue-75 S/L conflict. The chapter distinguishes wild-type OGC101 from expression host OGC107-1; complete stock/reference equivalence remains unproven.
+
+## Grounding and evidence boundaries
+
+GO:0016689 grounds the manganese-peroxidase activity node, while a separate protein node carries Q02567. The broad InterPro multicopper-oxidase family does not identify the Mnx assembly or prove manganese oxidation by every member. Mnx complex, MnxG and MnP1 remain explicitly reviewed label-only protein identities. CHEBI:15379 and CHEBI:16240 identify dioxygen and hydrogen peroxide. Ligand-dependent manganese pools are not assigned exact free-ion identities.
+
+All 24 edges have source evidence. Case-sensitive excerpt verification covers the new record evidence and protein examples as well as edges. The graph supports representative chemistry, not native ATP yield, organismal growth or a complete cross-taxon electron-transfer pathway. Raw datasets, supplements, complete historical stock sequences and other microbial manganese-oxidation routes remain outside the assessed scope.
+
+Butterfield main text and Figures 1–3; Soldatova main text and native figure pixels 2–5; Novikova main pages 1–8 and Figures 1–4; and Youngs chapter 5, its four figures and three tables were assessed. Soldatova figure pixels 1 and 6–8 and the rest of the thesis were not assessed. References are discovery leads, not automatically reviewed evidence.
+
+## Acquisition and validation
+
+The source manifest preserves twelve selected publication, native database and image-archive objects, including a reused dioxygen reference. Original bytes, immutable records and local receipts were verified. All receipts remain pending publication; the objects must not be described as shared through Drive. Unknown rights remain unknown. Failed downloads and the corrected artifact-registration attempt remain in private session provenance. No paid provider run, author message, delegation, PR or merge was performed. CBORG Valency and Context7 returned an account budget error; official Biopython documentation was used for the native sequence parser without changing budgets or credentials.
+
+The private canary passed strict schema, graph, predicate, protein coverage and new-snippet checks. The fresh native UniProt audit reported no findings for the two examples. An inherited definition-context reference still lacks a snippet and was not represented as newly assessed graph evidence. Guarded curation, append-only history, maintained regeneration, exact-commit QC and a separately saved structured review provide the final validation record.

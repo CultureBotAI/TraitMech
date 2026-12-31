@@ -119,17 +119,18 @@ discussions:
   prompt: Resolve canonical strain provenance while preserving source-access limits.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The named laboratory strains remain qualified life-stage observations,
-    not authority-verified canonical taxa or proof of natural provenance. Two distinct
-    supporting publications are not a claim of independent-lab replication. The 2025
-    follow-up shares authors with earlier work and is scope context, not a third definition
-    citation. Qualified MED/Crossref identities and available notice fields were checked,
-    not comprehensive correction/retraction clearance. The linked 2017 Comment/Editorial,
-    DOI:10.1080/15384101.2017.1360655, PMID:28820330, PMC5628642, has no returned
-    abstract and its content remains unread; it is not counted evidence. Publisher/PMC
-    access failures remain failures. The 2020 supplement endpoint returned an API
-    error with HTTP 200, not a ZIP; no actual supplement contents are inferred. No
-    raw-data reanalysis, paid research or human scientific sign-off is implied.
+  rationale: The DAOM BR117 designation now matches the strain taxon and reference
+    proteome. This check does not establish natural provenance or authenticate the
+    other named strains. Two distinct supporting publications are not a claim of independent-lab
+    replication. The 2025 follow-up shares authors with earlier work and is scope
+    context, not a third definition citation. Qualified MED/Crossref identities and
+    available notice fields were checked, not comprehensive correction/retraction
+    clearance. The linked 2017 Comment/Editorial, DOI:10.1080/15384101.2017.1360655,
+    PMID:28820330, PMC5628642, has no returned abstract and its content remains unread;
+    it is not counted evidence. Publisher/PMC access failures remain failures. The
+    2020 supplement endpoint returned an API error with HTTP 200, not a ZIP; no actual
+    supplement contents are inferred. No raw-data reanalysis, paid research or human
+    scientific sign-off is implied.
   posed_by: codex
   posed_date: '2026-10-15'
 curation_history:
@@ -154,3 +155,252 @@ curation_history:
     Preserved values, discrepancy, definition, source roles, snippets and previous
     history.'
   llm_assisted: true
+- timestamp: '2026-12-16T11:21:13Z'
+  curator: codex
+  action: ADD_ACTIN_AXONEME_INTERNALIZATION_GRAPH
+  changes: Distinguish intact axoneme withdrawal from shedding and degradation. Qualify
+    the actin contribution by the ten-minute endpoint, the pharmacological evidence
+    and the unresolved comparison in a second chytrid. Add the strain example and
+    verify six excerpts.
+  llm_assisted: true
+- timestamp: '2026-12-27T22:39:33Z'
+  curator: codex
+  action: DISTINGUISH_AXONEME_WITHDRAWAL_ROUTES
+  changes: Connect the actin subunit to the observed network and distinguish population
+    evidence from the selected completed events. Separate reeling, lash-around and
+    compartment loss from severing. Represent the exposed internal axoneme as an existing
+    structure in a changed state. Keep the motor, the contribution of any particular
+    isoform and later breakdown open.
+  llm_assisted: true
+causal_graphs:
+- graph_id: actin_and_intact_axoneme_withdrawal
+  title: Three routes of axoneme withdrawal in a chytrid zoospore
+  scope_status: MECHANISTIC
+  description: Spizellomyces punctatus zoospores bring the axoneme into the cell by
+    reeling it in, wrapping the cilium around the cell or losing the distinct ciliary
+    compartment. The actin network contributes to timely withdrawal. Sections of retracted
+    axonemes show the assembled structure exposed to the cytoplasm.
+  scope_notes: Venard et al. followed three modes of withdrawal in strain DAOM BR117.
+    They also observed severing, which releases the cilium. Separate electron micrographs
+    show internal axonemes with the 9 + 2 structure. The authors did not track ultrastructure
+    through each filmed event. An actin perturbation reduced the fraction of cells
+    with a retracted axoneme at ten minutes and also impaired crawling. All three
+    routes appeared among completed events in both groups. That comparison excludes
+    cells that retained their cilium. It cannot isolate a role in initiation, identify
+    a motor or establish that a particular route requires actin. The corresponding
+    test in Rhizoclosmatium globosum was inconclusive. Later axoneme breakdown falls
+    outside this graph.
+  nodes:
+  - node_id: cytoplasmic_actin_filament_subunit
+    label: cytoplasmic actin
+    node_type: GENE_OR_PROTEIN
+    description: Conventional actin forms the filaments of the cytoplasmic network
+      visible in zoospores.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR004000 also covers actin-related proteins such as Arp2. IPR004001
+      and IPR020902 identify conserved sites, and IPR043129 denotes a broader ATPase
+      domain. These annotations do not isolate the filament subunit represented here.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0L0HD30
+      protein_label: Actin-A3b, cytoplasmic
+      taxon_id: NCBITaxon:645134
+      taxon_label: Spizellomyces punctatus (strain DAOM BR117)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 45
+      sequence_version: 1
+      proteome_id: UP000053201
+      role: Sequence example of cytoplasmic actin from the strain in the retraction
+        study. UniProt maps this 375-residue sequence to SPPG_05993 and SPPG_07715.
+        The study examined actin networks and did not identify individual gene products
+        in them.
+      evidence:
+      - reference: DOI:10.1002/cm.21637
+        snippet: actin networks in both species
+        notes: Venard et al. (2020), Results on actin and Figure 3A–H. Phalloidin
+          staining and the response to latrunculin establish the network-level context.
+          The sequence assignment rests on the reference proteome and homology. The
+          study provides no isoform-specific localization or perturbation.
+  - node_id: intact_axoneme_withdrawal
+    label: withdrawal of the intact axoneme into the cell body
+    node_type: BIOLOGICAL_PROCESS
+    description: The assembled axoneme moves inside the zoospore as the external cilium
+      disappears. Internal cross-sections retain the characteristic arrangement of
+      nine outer doublets and a central pair.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0061523 denotes breakdown of a cilium and does not distinguish
+      intact withdrawal from other modes of disassembly. GO:0030041 denotes actin
+      filament polymerization, a different process.
+  - node_id: axoneme_internalization_trait
+    label: eukaryotic flagellar axoneme internalization
+    node_type: TRAIT
+    grounding: traitmech:000734
+    description: A zoospore brings its own assembled axoneme inside the cell. The
+      phenotype does not require subsequent tubulin degradation.
+  - node_id: zoospore_actin_network
+    label: actin cytoskeleton
+    node_type: CELLULAR_LOCALIZATION
+    grounding: GO:0015629
+    description: The cytoplasmic network of actin filaments that the authors visualized
+      with phalloidin. The experiment perturbed this network across the cell.
+  - node_id: reeling_in
+    label: reeling in
+    node_type: BIOLOGICAL_PROCESS
+    description: The external cilium progressively shortens as the axoneme moves into
+      the cell body. The authors group events with and without visible cortical rotation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Venard et al. use this name for a mode of intact axoneme withdrawal.
+      GO:0061523 covers cilium breakdown more broadly. The term must distinguish inward
+      movement from shortening by axoneme disassembly.
+  - node_id: lash_around
+    label: lash-around retraction
+    node_type: BIOLOGICAL_PROCESS
+    description: The cilium wraps around the outside of the zoospore before its membrane
+      appears to merge with the cell surface.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Venard et al. use this name for a mode of intact axoneme withdrawal.
+      GO:0061523 covers cilium breakdown more broadly. External wrapping alone leaves
+      the fate of the axoneme open. Membrane fusion was inferred from the images.
+  - node_id: compartment_loss
+    label: ciliary compartment loss
+    node_type: BIOLOGICAL_PROCESS
+    description: Expansion at the base of the ciliary membrane eliminates the separate
+      outline of the ciliary compartment.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Venard et al. use this name for a mode of intact axoneme withdrawal.
+      GO:0061523 covers cilium breakdown more broadly. The observation does not identify
+      which structures at the base change first.
+  - node_id: withdrawn_axoneme
+    label: axoneme
+    node_type: CELLULAR_LOCALIZATION
+    grounding: GO:0005930
+    description: The assembled microtubule core after withdrawal. Internal sections
+      show nine outer doublets and a central pair. The graph describes a change of
+      position and membrane enclosure.
+  - node_id: zoospore_cytoplasm
+    label: cytoplasm
+    node_type: CELLULAR_LOCALIZATION
+    grounding: GO:0005737
+    description: The intracellular space exposed to the retracted axoneme. Internal
+      axonemes occur both near the cortex and farther inside the zoospore.
+  edges:
+  - subject: cytoplasmic_actin_filament_subunit
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: zoospore_actin_network
+    description: Cytoplasmic actin forms the filament network in the zoospore.
+    evidence:
+    - reference: DOI:10.1002/cm.21637
+      snippet: S. punctatus had a much more extensive actin network
+      notes: Phalloidin staining identifies filamentous actin. The reference entry
+        exemplifies the subunit class. The staining cannot distinguish the two annotated
+        loci.
+  - subject: zoospore_actin_network
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: intact_axoneme_withdrawal
+    description: The actin network helps zoospores complete withdrawal within ten
+      minutes. The experiment leaves the affected step open.
+    evidence:
+    - reference: DOI:10.1002/cm.21637
+      snippet: disrupted the actin networks in both species
+      notes: The perturbation affected actin organization and also impaired crawling
+        in S. punctatus. An effect on overall zoospore behavior remains possible.
+    - reference: DOI:10.1002/cm.21637
+      snippet: retraction was significantly decreased
+      notes: After ten minutes fewer S. punctatus cells had retracted axonemes and
+        more retained external cilia. Six experiments contributed to the comparison.
+        The corresponding results in R. globosum cannot establish a difference between
+        species.
+    - reference: DOI:10.1002/cm.21637
+      snippet: only included cells that underwent a complete retraction during a movie
+      notes: The 81 control and 91 treated events include all three routes. These
+        counts cannot estimate the chance of retraction among all zoospores or distinguish
+        delayed initiation from a persistent block.
+  - subject: reeling_in
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: intact_axoneme_withdrawal
+    description: Reeling draws the axoneme inside while the visible external segment
+      shortens.
+    evidence:
+    - reference: DOI:10.1002/cm.21637
+      snippet: reel in its axoneme into the cell body
+      notes: The authors group gradual withdrawal with and without cortical rotation.
+        Figure 1d identifies this behavior in S. punctatus.
+    - reference: DOI:10.1002/cm.21637
+      snippet: (d) reeling in, (e) lash-around, and (f) ciliary compartment loss
+      notes: Panel c shows severing. Table 2 assigns nine of the 32 S. punctatus withdrawals
+        to reeling in. The three modes are alternatives.
+  - subject: lash_around
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: intact_axoneme_withdrawal
+    description: Wrapping of the external cilium precedes its incorporation at the
+      cell surface.
+    evidence:
+    - reference: DOI:10.1002/cm.21637
+      snippet: the cilium wrapped around the outside of the cell
+      notes: The authors interpret the subsequent change at the surface as rapid membrane
+        merger. The movie description supports the proposed route but does not resolve
+        a fusion protein or show that wrapping alone suffices.
+  - subject: compartment_loss
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: intact_axoneme_withdrawal
+    description: In this mode the ciliary compartment merges with the cell body as
+      the base expands.
+    evidence:
+    - reference: DOI:10.1002/cm.21637
+      snippet: the base of the ciliary membrane expanded
+      notes: The authors describe loss of a distinct ciliary compartment and classify
+        the event as internalization. The suggestion that structures at the base might
+        break down is a hypothesis.
+  - subject: intact_axoneme_withdrawal
+    predicate: has output
+    predicate_id: RO:0002234
+    object: withdrawn_axoneme
+    description: Withdrawal leaves the assembled axoneme inside the cell without its
+      surrounding ciliary membrane.
+    evidence:
+    - reference: DOI:10.1002/cm.21637
+      snippet: canonical 9 + 2 architecture of motile cilia
+      notes: The output is a pre-existing structure in a new location. Cross-sections
+        show that the core remains assembled. These cells were examined separately
+        from the filmed zoospores.
+  - subject: withdrawn_axoneme
+    predicate: located in
+    predicate_id: biolink:located_in
+    object: zoospore_cytoplasm
+    description: The internal axoneme is exposed to cytoplasm and can lie away from
+      the cortex.
+    evidence:
+    - reference: DOI:10.1002/cm.21637
+      snippet: exposed to the cytoplasm without a surrounding ciliary membrane
+      notes: The membrane boundary distinguishes this state from an external cilium
+        lying against the surface. The sections leave the mechanism of membrane removal
+        open.
+    - reference: DOI:10.1002/cm.21637
+      snippet: Off-cortex retraction was also seen in S. punctatus
+      notes: An internal axoneme need not stay at the cell cortex. The images cannot
+        assign that position to a particular live route.
+  - subject: intact_axoneme_withdrawal
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: axoneme_internalization_trait
+    description: Withdrawal preserves the assembled axoneme inside the cell, producing
+      the observed internalization phenotype.
+    evidence:
+    - reference: DOI:10.1002/cm.21637
+      snippet: axonemes remain intact during internalization
+      notes: The live observations establish inward movement. The sections independently
+        support persistence of the assembled core. Loss of the external cilium by
+        itself can also result from severing.
+canonical_examples:
+- taxon_id: NCBITaxon:645134
+  taxon_label: Spizellomyces punctatus (strain DAOM BR117)
+  reference: DOI:10.1002/cm.21637
+  note: Venard et al. (2020) name DAOM BR117 in Methods and report withdrawal in zoospores.
+    The observed internal cross-sections retain 9 + 2 architecture. The taxon matches
+    the stated culture designation. It does not authenticate the genotype of the individual
+    cells imaged.

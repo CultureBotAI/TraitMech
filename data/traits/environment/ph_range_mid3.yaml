@@ -1,8 +1,8 @@
 identifier: METPO:1000463
 label: pH range mid3
-definition: A pH range phenotype in which the growth-supporting external pH range
-  spans approximately 8–10, characteristic of alkaliphile physiology.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH range phenotype in which the observed interval of external pH values
+  supporting growth lies within approximately pH 8 to 10.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -25,166 +25,92 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: alkaliphiles
-  notes: pH-homeostasis review supports alkaliphile physiology growing across pH 8–10.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 6 categories (0–4,≥4-6, ≥6-7,≥7-<8, ≥8-10, ≥10-14)
+  notes: The 2021 table assigns up to five range classes per strain. This record uses
+    the inclusive limits of the pinned ontology.
+- reference: DOI:10.1099/ijsem.0.002543
+  snippet: type strain EGI 80668T
+  notes: The original description places this isolate under Bacillus tamaricis. The
+    NCBI species entry lists that name under Evansella tamaricis.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Range of pH where a strain can grow (from values labeled as minimum and
+    maximum)
+  notes: The revised database uses the two growth limits. Its five range classes differ
+    from the six in the original table.
+- reference: DOI:10.1099/ijsem.0.002543
+  snippet: optimally at pH 9.0
+  notes: Best growth occurred between the two limits.
 canonical_examples:
 - taxon_id: NCBITaxon:2069301
   taxon_label: Evansella tamaricis
   reference: DOI:10.1099/ijsem.0.002543
-  note: The type strain, published as Bacillus tamaricis EGI 80668T and now NCBI-labelled
-    Evansella tamaricis, grew at pH 8-10 with optimum pH 9; the complete interval
-    matches this bin.
+  note: Evansella tamaricis EGI 80668, described as Bacillus tamaricis, grew from
+    pH 8.0 to 10.0. Its reported optimum was pH 9.0.
 causal_graphs:
-- graph_id: ph_range_mid3_alkaliphile_range
-  title: pH-range-mid3 alkaliphile range
+- graph_id: external_ph_limits_of_evansella_tamaricis_egi80668
+  title: Growth of Evansella tamaricis from pH 8 to 10
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking alkaliphile cytoplasmic pH homeostasis to
-    a pH growth range of approximately 8–10.
+  scope_notes: The study identifies the external pH limits for this strain. The upper
+    value at pH 10 is shared with the next class, which cannot contain the whole interval.
+  description: EGI 80668 grew over a pH interval two units wide. The study reports
+    best growth at pH 9.0, between the two observed limits.
   nodes:
-  - node_id: ph_range_mid3_trait
+  - node_id: ph_range_mid3
     label: pH range mid3
     node_type: TRAIT
+    description: A pH range phenotype in which the observed interval of external pH
+      values supporting growth lies within approximately pH 8 to 10.
     grounding: METPO:1000463
-    description: pH growth-supporting range approximately 8–10.
+  - node_id: ph_delta
+    label: pH delta
+    node_type: TRAIT
+    description: The difference between the upper and lower pH limits supporting growth.
+    grounding: METPO:1000232
   - node_id: ph_range
     label: pH range
     node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
     grounding: METPO:1000332
-    description: Span of external pH values supporting growth.
-  - node_id: alkaliphile_homeostasis
-    label: alkaliphile pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Proton re-import via Na+/H+ antiporters maintaining a less alkaline
-      cytoplasm at high external pH.
-  - node_id: mrp_antiporter
-    label: Mrp Na+/H+ antiporter complex
-    node_type: GENE_OR_PROTEIN
+  - node_id: external_ph
+    label: external pH
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The pH of the medium in the reported growth study.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Multi-subunit cation/proton antiporter conserved in many alkaliphiles.
-  - node_id: intracellular_ph_homeostasis
-    label: intracellular pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of a less-alkaline cytoplasm under alkaline external
-      stress.
-  - node_id: nahplus_antiport_activity
-    label: Na+/H+ antiport activity
-    node_type: MOLECULAR_FUNCTION
-    description: Electrogenic exchange importing protons in exchange for sodium ions.
-  - node_id: cytoplasm_acidification
-    label: cytoplasm acidification during alkaline growth
-    node_type: BIOLOGICAL_PROCESS
-    description: Proton import that acidifies the cytoplasm relative to alkaline medium.
-  - node_id: acidic_cell_wall_polymers
-    label: acidic cell-wall polymers (teichuronic acid)
-    node_type: CHEMICAL
-    description: Negatively charged cell-wall polymers proposed to repel hydroxide
-      and adsorb cations.
-  - node_id: cardiolipin_membrane
-    label: cardiolipin-rich negatively charged membrane
-    node_type: CELLULAR_LOCALIZATION
-    description: Membrane enriched in negatively charged phospholipids including cardiolipin.
-  - node_id: carbonate_buffered_medium
-    label: carbonate-buffered alkaline medium
-    node_type: EXPERIMENTAL_FACTOR
-    description: Sodium carbonate/bicarbonate buffering used to set culture pH around
-      9.5-10.
-  - node_id: growth_range_observation
-    label: observed growth-supporting pH range ~7.5-10.2
-    node_type: EXPERIMENTAL_FACTOR
-    description: Primary growth-range measurements spanning pH 7.5 to ~10-11.
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: alkaliphile_homeostasis
-    predicate: confers
-    object: ph_range_mid3_trait
-    description: Alkaliphile pH-homeostasis enables growth across pH 8–10.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: Growth of EGI 80668 extended from pH 8.0 to 10.0.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: alkaliphiles
-      notes: Supports alkaliphile cytoplasmic pH homeostasis as the alkaline growth-range
-        mechanism.
-    predicate_id: METPO:2007700
-  - subject: ph_range_mid3_trait
+    - reference: DOI:10.1099/ijsem.0.002543
+      snippet: Strain EGI 80668T grew at pH 8.0-10.0
+      notes: The authors give both pH endpoints before the separate salinity interval.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: A growth interval from pH 8 to 10 spans two pH units.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.002543
+      snippet: pH 8.0-10.0 and with 0-10 %
+      notes: The difference uses the pH values only. The following percentages describe
+        salt concentration.
+    predicate_id: METPO:2007500
+  - subject: ph_range_mid3
     predicate: is a
     object: ph_range
-    description: pH range mid3 is a quantitative bin of the pH-range phenotype.
+    description: The complete growth interval fits the inclusive METPO limits from
+      pH 8 to 10.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: proton motive force
-      notes: Supports the pH 8–10 range as a value within the pH-range distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: pH_range Range of pH where a strain can grow
+      notes: The pH range row identifies the minimum and maximum values. The optimum
+        and width occupy different rows.
     predicate_id: rdfs:subClassOf
-  - subject: mrp_antiporter
-    predicate: maintains
-    object: intracellular_ph_homeostasis
-    description: Mrp Na+/H+ antiporter complex maintains intracellular pH homeostasis
-      under alkaline stress.
-    evidence:
-    - reference: DOI:10.1038/s41467-022-33640-y
-      notes: Mrp antiporters essential for growth of alkaliphilic bacteria under stress,
-        maintaining intracellular pH and sodium homeostasis.
-  - subject: nahplus_antiport_activity
-    predicate: causes
-    object: cytoplasm_acidification
-    description: Na+/H+ antiport activity acidifies the cytoplasm during alkaline
-      growth.
-    evidence:
-    - reference: DOI:10.1007/s13205-021-02938-x
-      notes: Alkaliphiles rely on dedicated Na+/H+ antiporters that import H+ in exchange
-        for Na+, acidifying the cytoplasm for pH homeostasis.
-    predicate_id: biolink:causes
-  - subject: cytoplasm_acidification
-    predicate: contributes to
-    object: intracellular_ph_homeostasis
-    description: Acidification of the cytoplasm contributes to intracellular pH homeostasis
-      at high external pH.
-    evidence:
-    - reference: DOI:10.1007/s13205-021-02938-x
-      notes: Proton import via antiport acidifies cytoplasm, a core alkaliphile pH-homeostasis
-        mechanism.
-    predicate_id: RO:0002326
-  - subject: acidic_cell_wall_polymers
-    predicate: contributes to
-    object: ph_range_mid3_trait
-    description: Acidic cell-wall polymers (teichuronic acid) contribute to alkaline
-      pH tolerance.
-    evidence:
-    - reference: DOI:10.1007/s13205-021-02938-x
-      notes: Alkaliphilic Bacilli reinforce the cell wall with negatively charged
-        teichuronic acid/acidic polymers, hypothesized to repel OH- and adsorb Na+/H+.
-    predicate_id: RO:0002326
-  - subject: cardiolipin_membrane
-    predicate: supports
-    object: intracellular_ph_homeostasis
-    description: Cardiolipin-rich negatively charged membranes support pH homeostasis
-      at high pH.
-    evidence:
-    - reference: DOI:10.1007/s13205-021-02938-x
-      notes: Alkaliphiles tend to enrich membranes in negatively charged phospholipids
-        including cardiolipin, noted as especially important for pH homeostasis.
-  - subject: carbonate_buffered_medium
-    predicate: enables observation of
-    object: ph_range_mid3_trait
-    description: Carbonate-buffered alkaline medium enables assay/observation of the
-      alkaliphile growth phenotype.
-    evidence:
-    - reference: DOI:10.1007/s13205-023-03733-6
-      notes: Alkaliphiles are commonly cultured with sodium carbonate/bicarbonate
-        to set pH around 9.5-10, shaping the measured pH niche.
-  - subject: growth_range_observation
-    predicate: is evidence for
-    object: ph_range_mid3_trait
-    description: Observed growth across pH ~7.5-10.2 is evidence for the pH range
-      mid3 phenotype.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2023.1228266
-      notes: C. thermarum grows pH 7.5-11; alkaliphilic methanogens grow 7.5-10.0
-        and 7.7-10.2, delimiting the pH 8-10 trait scope.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.832120+00:00'
   curator: seed_from_metpo
@@ -240,4 +166,11 @@ curation_history:
     canonical example(s): Evansella tamaricis (NCBITaxon:2069301; DOI:10.1099/ijsem.0.002543).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:26Z'
+  curator: codex
+  action: CHECK_THE_PH_LIMITS_AND_NAME_OF_EVANSELLA_TAMARICIS
+  changes: Link the study name Bacillus tamaricis to Evansella tamaricis and distinguish
+    the interval from pH 8 to 10 from its optimum at 9. Exclude the adjacent salinity
+    values from the calculation.
   llm_assisted: true

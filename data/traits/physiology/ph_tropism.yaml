@@ -10,29 +10,32 @@ parent_traits:
 - traitmech:000597
 evidence:
 - reference: DOI:10.1128/mbio.00285-23
-  snippet: F. oxysporum hyphae exposed to a pH gradient displayed robust tropism toward
-    acid.
-  notes: Fernandes et al. (2023), Discussion; exact span in directly retrieved Europe
-    PMC JATS, PMC10128062 (PMID:36861989). Results and Methods were read; Figure 1B
-    and Table S1 (10.1128/mbio.00285-23.7) were visually inspected. Opposing 25 mM
-    HCl/NaOH wells tested germ-tube direction after 8 h, with at least three experiments
-    and 500 germ tubes per experiment. Mpk1 deletion reversed direction; complementation
-    restored acidward growth, not necessarily wild-type magnitude. Panel A measures
-    invasion, not tropism. The assay does not by itself resolve the local pH profile
-    or exclude every co-varying ionic effect. The higher-pH response is an engineered-mutant
-    observation, not a natural exemplar.
+  snippet: tropism toward acid
+  notes: Fernandes et al. (2023), Discussion, exact native JATS span (PMC10128062;
+    PMID36861989). The current round read the complete Results, Discussion and assay
+    Methods and visually inspected all eight main figures and eight supplementary
+    PDF pages, including Tables S1/S2. Original Figure 1B supports acidward direction,
+    Mpk1-loss reversal and complemented restoration, without requiring wild-type magnitude.
+    Opposing 25 mM HCl/NaOH wells were scored after eight hours; at least three experiments
+    each contained 500 germ tubes. Growth and survival controls, invasion, uniform
+    pH shifts and proposed local signaling remain distinct. Methods identify Fol4287
+    as FGSC9935; Table S1 instead says FGSC4287. This collection-label discrepancy
+    is retained. The assay does not resolve the local pH profile or every ionic co-variable,
+    and the engineered alkaliward mutant is not a natural canonical exemplar.
 - reference: DOI:10.1371/journal.pbio.3002726
-  snippet: These outcomes indicate that the hyphae exhibit chemotropism towards pH
-    4 within the pH range of 3 to 8.
-  notes: Yamamoto et al. (2024), Results, Chemotropism to low pH; exact span in directly
-    retrieved Europe PMC JATS, PMC11288418 (PMID:39078817). Figure 3 and Table S1
-    (10.1371/journal.pbio.3002726.s002) were visually inspected. Aspergillus nidulans
-    tip trajectories near the pH 6.5/8 interface support reorientation. Figure 3D
-    reports n=1 experiment with 40-50 hyphae; hypha counts are not independent experimental
-    replication. Growth inhibition at pH 3 confounds the 3/4 comparison. The separate
-    summary abstract's acidic-pH avoidance wording conflicts with the main Results.
-    This is not a universal pH-4 setpoint. Strains are engineered; movies and remaining
-    supplements were not inspected.
+  snippet: chemotropism towards pH 4
+  notes: Yamamoto et al. (2024), Results, Chemotropism to low pH, exact native JATS
+    span (PMC11288418; PMID39078817). The current round read the native abstracts,
+    Results, Discussion and Methods and visually inspected all four main figures,
+    four supplementary figure images and three supplementary tables. Movies and the
+    numeric workbook were not analyzed. Boundary trajectories support reorientation;
+    Figure 3D reports one experiment with 40-50 hyphae, while Figure 4A separately
+    reports three independent experiments. pH-3 growth inhibition confounds the 3/4
+    comparison; pH 4 is not a universal setpoint. The native summary abstract describes
+    acidic-pH avoidance in conflict with the main abstract and Results. PmaA repression
+    has severe growth and acid-intolerance confounding. SNT128 and RH6 use different
+    tagged constructs; laboratory backgrounds are not equated with an unmodified natural
+    isolate.
 discussions:
 - discussion_id: ph-tropism-growth-direction-and-assay-boundaries
   prompt: Keep pH-directed growth distinct from taxis, tolerance and growth rate.
@@ -51,19 +54,28 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-04'
 - discussion_id: ph-tropism-strain-provenance-and-spatial-mechanism
-  prompt: Resolve strain identity and the spatial-sensing mechanism before enrichment.
+  prompt: Resolve local pH sensing, Mpk1 isoform identity and growth-independent PmaA
+    effects.
   kind: CURATION_TODO
   status: OPEN
-  rationale: Fernandes Methods identify Fol4287 (FGSC 9935), whereas Table S1 labels
-    its wild type FGSC 4287. Reconcile the collection label and verify natural provenance
-    and NCBI identity before canonical examples. Yamamoto Table S1 lists engineered
-    backgrounds including TH122. Keep spatial-gradient orientation separate from uniform
-    pH shifts, cytosolic-pH regulation and invasion assays. Kinase perturbations support
-    context-specific contributions, not a universal receptor or a complete spatial-sensing
-    chain. Resolve native, taxon-paired protein accessions and direct causal links
-    before adding a mechanism graph; NONMECHANISTIC is not a grounding bypass.
+  rationale: The graph now records Mpk1 deletion/complementation and a qualified PmaA
+    repression/derepression contribution in separate fungal branches. The current
+    PmaA reference is supported by reciprocal native gene/product links, complete
+    reference-sequence equality, family identity and taxon metadata; exact SNT128/RH6
+    construct sequences are not assigned. The native X0BN28 candidate belongs to a
+    different Fusarium strain/form despite an identical 418-residue Fol4287 RefSeq
+    translation, and the locus also has a 312-residue product. No assayed Mpk1 isoform
+    or cross-strain phenotype transfer is inferred. The original Fernandes collection-label
+    discrepancy and Yamamoto summary-abstract conflict remain unresolved. Spatial
+    pH sensing and the local signaling order need direct tests. Uniform-shift MAPK/pHc/lipid
+    results do not establish the spatial mechanism; Fusarium Ypk1 functionality was
+    not successfully tested by the engineered alleles. PmaA growth and acid-intolerance
+    effects require separation from orientation. Microtubule and growth-machinery
+    correlations do not establish the proposed transporter-to-tip causal chain.
   posed_by: codex
   posed_date: '2026-10-04'
+  attaches_to:
+  - causal_graphs#ph_tropism_fungal_genetic_contributions
 curation_history:
 - timestamp: '2026-10-04T19:11:26Z'
   curator: codex
@@ -76,3 +88,205 @@ curation_history:
     direction scope, source discrepancies and pending hierarchy; deferred canonical
     strains and accession-level causal mechanisms.
   llm_assisted: true
+- timestamp: '2026-12-15T04:12:41Z'
+  curator: codex
+  action: ADD_FUNGAL_PH_TROPISM_CONTRIBUTIONS
+  changes: Add one five-node, four-edge fungal pH-tropism graph with separate Fusarium
+    Mpk1 and Aspergillus PmaA contributions. Retain Mpk1 direction reversal/complementation
+    and the severe PmaA growth and acid-intolerance confound; do not infer a universal
+    receptor, local proton gradient, ordered interspecies pathway or transporter-to-microtubule
+    causality. Check the current PmaA reference, reciprocal gene/product links, complete
+    reference-sequence equality, typeIIIA family and taxon metadata without assigning
+    exact engineered-stock alleles. Retain the Mpk1 cross-strain accession and isoform
+    gap rather than assigning an unsupported protein example. Add qualified organism
+    examples, refresh both root excerpts against native originals, preserve collection-label
+    and summary-abstract discrepancies, and distinguish biological replication from
+    hypha counts. Definition, hierarchy and PROPOSED status remain unchanged.
+  llm_assisted: true
+causal_graphs:
+- graph_id: ph_tropism_fungal_genetic_contributions
+  title: Mpk1 and PmaA contributions to fungal acidward growth
+  description: Separate kinase and proton-pump contributions to pH-directed growth,
+    with assay and growth-confound limits retained.
+  scope_status: MECHANISTIC
+  scope_notes: Two separately scoped genetic contributions to fungal acidward growth.
+    Mpk1 deletion and complementation in Fusarium oxysporum Fol4287 support the germ-tube
+    directional contribution. PmaA repression and derepression in Aspergillus nidulans
+    support a qualified growth-preference contribution, with severe growth and acid-intolerance
+    confounding retained. The two branches are not an ordered interspecies pathway.
+    The graph does not identify a universal pH sensor, local proton or cytosolic-pH
+    gradient, kinase target or transporter-to-microtubule mechanism. Uniform pH shifts,
+    sphingolipid changes, invasion and proposed signaling models remain separate observations.
+    The current PmaA reference has checked native gene, sequence, family and taxon
+    identity; exact engineered-stock sequences are not asserted. A candidate Fol4287
+    418-residue RefSeq product equals X0BN28, but that native UniProt entry belongs
+    to raphani54005 and the locus has a distinct 312-residue product. No Mpk1 UniProt
+    example or assayed isoform is assigned from those cross-resource links. Bounded
+    empty queries do not prove accession or gene absence. Strain and primary-source
+    discrepancies remain explicit.
+  nodes:
+  - node_id: ph_tropism_mpk1
+    label: Mpk1 mitogen-activated protein kinase
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - mpk1
+    description: Mpk1 contribution tested by locus deletion and complementation in
+      the Fol4287 background. No assayed isoform or exact experimental-stock sequence
+      is assigned.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A generic MAP kinase conserved site, catalytic domain or MAP
+      kinase activity is not the whole Mpk1 protein. Other MAPKs in the source have
+      distinct effects. Retain the scoped protein label without claiming exhaustive
+      ontology absence; the unresolved accession and isoform mapping is recorded in
+      the graph scope and discussion.
+  - node_id: ph_tropism_pmaa
+    label: P-type ATPase subfamily IIIA (PmaA representative)
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - pmaA
+    grounding: InterPro:IPR006534
+    description: The represented PmaA proton-pump family member contributes to the
+      Aspergillus growth-preference response under the tested conditions. Family membership
+      does not generalize pH tropism to every homolog.
+    protein_examples:
+    - uniprot_id: UniProtKB:G5EB90
+      protein_label: PmaA proton-pump reference
+      gene_symbol: pmaA
+      taxon_id: NCBITaxon:227321
+      taxon_label: Aspergillus nidulans FGSC A4
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-15'
+      entry_version: 97
+      sequence_version: 1
+      proteome_id: UP000000560
+      role: Current 990-residue ANIA_04859 reference, old locus AN4859.4, with reciprocal
+        GeneID 2872657 and RefSeq XP_662463.1/XM_657371.2 links. Its complete sequence
+        equals the native RefSeq translation. C8V9W1 is a secondary accession on this
+        entry. The primary experiment tests PmaA expression in engineered laboratory
+        backgrounds; this reference does not identify the exact SNT128 or RH6 stock
+        sequence or tag arrangement.
+      evidence:
+      - reference: DOI:10.1371/journal.pbio.3002726
+        snippet: plasma membrane proton pump, PmaA
+        notes: Results, Role of proton pump and transcription factor PacC on pH chemotropism;
+          original Figure 4A-C, Supplementary Figure S4A and Tables S1/S3. SNT128
+          is TN02A3-derived alcAp-pmaA-mEosFP; the separate RH6 reporter carries pmaA-GFP.
+          Carbon repression causes severe growth defects, loss of acidward preference
+          and slow growth; glycerol derepression restores the preference. The authors
+          explicitly retain acid-intolerance/growth confounding. Native reference
+          metadata establishes identity, while this primary study supplies the scoped
+          role evidence.
+  - node_id: ph_tropism_fusarium_acidward_growth
+    label: acid-directed germ-tube growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Preferential germ-tube growth toward the acid side of opposing HCl/NaOH
+      gradients in the represented Fusarium assay.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Generic chemotropism, hyphal growth or response to pH would omit
+      the scoped directional-growth response. Keep the process distinct from locomotion,
+      invasion and uniform-pH growth tolerance; no exhaustive ontology-absence claim
+      is made.
+  - node_id: ph_tropism_aspergillus_acidward_growth
+    label: acid-directed hyphal growth preference
+    node_type: BIOLOGICAL_PROCESS
+    description: Hyphal growth preference and reorientation at an interface between
+      adjacent pH layers in the represented Aspergillus microfluidic assay.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The scoped growth-preference process is not identical to intracellular
+      pH regulation, biomass or acid tolerance. The source retains growth confounding
+      for the PmaA intervention; no exhaustive ontology-absence claim is made.
+  - node_id: ph_tropism_trait
+    label: pH tropism
+    node_type: TRAIT
+    grounding: traitmech:000602
+    description: The pH-directed polarized-growth phenotype realized by the represented
+      responses.
+  edges:
+  - subject: ph_tropism_mpk1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ph_tropism_fusarium_acidward_growth
+    description: Mpk1 contributes to acidward germ-tube growth in the tested Fusarium
+      background.
+    evidence:
+    - reference: DOI:10.1128/mbio.00285-23
+      snippet: deletion of Mpk1
+      notes: Results, Ambient pH controls infection-related development, original
+        Figure 1B and Table S1. Mpk1 deletion reverses the directional bias toward
+        alkali; complementation restores acidward growth, not necessarily wild-type
+        magnitude. This is a locus-perturbation contribution, without assigning an
+        assayed isoform, direct pH receptor, phosphorylation target or complete signaling
+        order. Figure 1A measures invasion separately. Uniform pH shifts and pHc/MAPK
+        assays do not establish the spatial tip mechanism.
+  - subject: ph_tropism_fusarium_acidward_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: ph_tropism_trait
+    description: Acid-directed germ-tube growth realizes the represented pH-tropic
+      phenotype.
+    evidence:
+    - reference: DOI:10.1128/mbio.00285-23
+      snippet: redirect growth
+      notes: Original Figure 1B and chemotropism Methods score direction after eight
+        hours at 28 C between opposing 25 mM HCl and NaOH wells. At least three independent
+        experiments each score 500 germ tubes in five batches of 100; the germ tubes
+        are not independent biological replicates. The local pH profile and every
+        co-varying ionic effect are not resolved. This edge is phenotype realization,
+        not another molecular experiment; the alkaliward mutant does not establish
+        a natural alkali-seeking exemplar.
+  - subject: ph_tropism_pmaa
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ph_tropism_aspergillus_acidward_growth
+    description: PmaA expression supports the acidward growth-preference response
+      under the tested carbon-source conditions.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.3002726
+      snippet: PmaA dependent
+      notes: Results, Role of proton pump and transcription factor PacC on pH chemotropism,
+        original Figure 4A-C and Supplementary Figure S4A. alcAp repression in glucose
+        produces severe growth defects, slow hyphal growth and loss of the pH 4 preference
+        relative to pH 6.5; derepression in glycerol restores preference. Figure 4A
+        reports three independent experiments with 40-50 hyphae each. The authors
+        explicitly state that acid intolerance and growth defects prevent clean isolation
+        of chemotropism. Interpret this as a qualified contribution to the growth-preference
+        response, not a selective requirement for pH sensing, measured local proton
+        flux or an established transporter-to-microtubule pathway.
+  - subject: ph_tropism_aspergillus_acidward_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: ph_tropism_trait
+    description: The observed acidward hyphal growth preference realizes a pH-tropic
+      response in this assay.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.3002726
+      snippet: growth direction
+      notes: Original Figures 3 and 4 show trajectories and boundary reorientation
+        in adjacent pH layers. The device was run at 30 C and 30 microlitres per hour;
+        endpoint counts were taken after 16-20 hours. The steep interface is not a
+        resolved gentle continuous gradient. Figure 3D has one experiment with 40-50
+        hyphae, distinct from Figure 4A replication. Growth inhibition at pH 3 confounds
+        the 3/4 comparison. No universal pH-4 setpoint, whole-cell taxis or independent
+        raw-data reanalysis is inferred.
+canonical_examples:
+- taxon_id: NCBITaxon:426428
+  taxon_label: Fusarium oxysporum f. sp. lycopersici 4287
+  reference: DOI:10.1128/mbio.00285-23
+  note: Qualified example for the tomato-pathogenic isolate Fol4287 named in Methods
+    and tested as wild type in original Figure 1B. Germ tubes preferentially grew
+    acidward in the eight-hour opposing-well assay. Native NCBI Taxonomy confirms
+    the named strain identifier; Methods FGSC9935 versus Table S1 FGSC4287 remains
+    an unresolved collection-label discrepancy. This records the reported laboratory
+    phenotype, not sequencing of every stock, all members of the species or a natural
+    alkaliward phenotype. Engineered deletion and complementation derivatives remain
+    intervention controls.
+- taxon_id: NCBITaxon:162425
+  taxon_label: Aspergillus nidulans
+  reference: DOI:10.1371/journal.pbio.3002726
+  note: Species-level example for wild-type-labelled comparator hyphae showing lower-pH
+    preference and interface reorientation in original Figures 3-4. Native taxonomy
+    confirms the species name. Table S1 lists engineered laboratory backgrounds including
+    TN02A3 and TH122; this example does not assign every wild-type-labelled panel
+    to one stock or give those strains an unverified FGSC A4 identifier. PmaA intervention
+    strain SNT128 and reporter RH6 remain separate. Retain the limited Figure 3D replication,
+    pH-3 growth inhibition and absence of a universal pH-4 setpoint.

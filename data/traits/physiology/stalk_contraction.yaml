@@ -37,9 +37,10 @@ evidence:
     is extrapolated through a hydrodynamic model, not directly measured zero-shortening
     force. All eight main-paper pages and actual Figures 1-5 were inspected; the supplement
     was not. Projection and geometry assumptions remain relevant. Some extracted micrometre
-    symbols appear as mm; no such numeric extraction is quoted. Culture/taxonomy correspondence
-    is unresolved. No universal rate, force, calcium threshold, ATP independence or
-    protein mechanism follows.
+    symbols appear as mm; no such numeric extraction is quoted. The reported name
+    matches Vorticella convallaria in UniProt Taxonomy (NCBITaxon:60850). The source
+    isolate remains unresolved. No universal rate, force, calcium threshold, ATP independence
+    or protein mechanism follows.
 discussions:
 - discussion_id: stalk-contraction-scope-and-parent
   prompt: Review the stalk-extension endpoint and its projection-contraction parent.
@@ -90,22 +91,23 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-15'
 - discussion_id: stalk-contraction-provenance-and-mechanism
-  prompt: Resolve source isolates and endpoint-specific mechanisms before adding taxa
-    or proteins.
+  prompt: Which isolates were studied, and which molecular components produce force
+    in their stalks?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Keep study organism names as qualified observations until culture provenance
-    and current taxonomic identities are independently verified. Two distinct experimental
+  rationale: Ryu et al. identify their laboratory culture as Vorticella convallaria.
+    Its name matches taxon 60850, but its isolate identity remains open. Kamiguri
+    et al. report Vorticella sp. only. The observed coiling explains the change in
+    extension. The molecular origin of the force remains open. Two distinct experimental
     papers support the endpoint; Part II of the Kamiguri study is not counted as independent
     replication. Preserve stimulus, load, viscosity, cell state, geometry, sampling
     and temporal resolution when comparing assays. Do not generalize calcium-wave
     models, spasmoneme chemistry, force estimates or energy claims to all microbial
     stalks. Protein sequence features alone cannot establish this phenotype. A protein-resolved
     causal graph needs authority-checked taxon-paired accessions and edge-specific
-    experimental support. Mechanism is deferred, not asserted absent. MED/Crossref
-    notice-field and limited publisher checks are not comprehensive correction/retraction
-    clearance; failed retrievals and uninspected supplements remain explicit source-access
-    limits.
+    experimental support. The protein mechanism remains unresolved. MED/Crossref notice-field
+    and limited publisher checks are not comprehensive correction/retraction clearance;
+    failed retrievals and uninspected supplements remain explicit source-access limits.
   posed_by: codex
   posed_date: '2026-10-15'
 curation_history:
@@ -121,3 +123,114 @@ curation_history:
     exact mapping or universal protein mechanism inferred. Timestamp records observed
     acceptance.
   llm_assisted: true
+- timestamp: '2026-12-26T06:57:07Z'
+  curator: codex
+  action: CURATE_PHYSICAL_MECHANISM
+  changes: Add the physical graph and the species-level Vorticella convallaria example
+    from the load study. Distinguish end-to-end extension from contour length. Keep
+    the genus-only observations separate and retain the open questions about isolate
+    identity, molecular force production and hierarchy.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:60850
+  taxon_label: Vorticella convallaria
+  reference: DOI:10.1016/j.bpj.2012.07.038
+  note: Ryu et al. followed repeated contractions of surface-attached, laboratory-cultured
+    Vorticella convallaria. Figure 2 shows the change in projected stalk length under
+    load. The taxon identifies the reported species. The original isolate and its
+    relationship to other laboratory stocks remain unknown.
+causal_graphs:
+- graph_id: vorticella_stalk_coiling_under_load
+  title: How coiling shortens the span of an anchored stalk
+  description: In Vorticella, a straight stalk winds into a helix during active retraction.
+    The two ends move closer together. Drag on the cell body opposes this motion.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: The graph explains the geometry of retraction once active coiling begins.
+    Kamiguri et al. tracked a Vorticella sp. stalk whose contour length stayed constant.
+    Ryu et al. measured projected stalk length in V. convallaria under opposing flow
+    and estimated drag from a physical model. The source isolates and the molecular
+    origin of the force remain unresolved. Other stalks may contract differently.
+  physical_driver: vorticella_stalk_coiling
+  nodes:
+  - node_id: vorticella_stalk_coiling
+    label: Active helical coiling of an anchored stalk
+    node_type: BIOLOGICAL_PROCESS
+    description: A bend forms near the cell body and the coil spreads toward the fixed
+      base. More of the stalk winds around the axis of the helix.
+  - node_id: vorticella_opposing_flow_rate
+    label: Higher opposing flow rate
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Fluid moves faster against the direction of retraction in the channel.
+  - node_id: vorticella_medium_viscosity
+    label: Higher medium viscosity
+    node_type: QUALITY
+    description: The fluid surrounding the cell offers greater resistance to shear.
+  - node_id: vorticella_opposing_drag
+    label: Viscous drag opposing retraction
+    node_type: STATE
+    description: The fluid exerts a force on the cell body opposite to its motion
+      toward the attachment point.
+  - node_id: stalk_contraction_trait
+    label: stalk contraction
+    node_type: TRAIT
+    description: The cell actively reduces the distance between the ends of its stalk.
+    grounding: traitmech:000730
+  edges:
+  - subject: vorticella_stalk_coiling
+    predicate: causes
+    predicate_id: biolink:causes
+    object: stalk_contraction_trait
+    description: As the stalk coils, its ends approach each other even when the length
+      along the stalk stays constant.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.07.038
+      snippet: The leftmost picture shows the extended state, and the rest show contracted
+        states under different flow conditions.
+      notes: Ryu et al., page 862, Figure 2A and B. The images and projected lengths
+        document retraction in V. convallaria. The authors identify the motion as
+        stalk coiling on page 860.
+    - reference: DOI:10.2142/biophysics.8.1
+      snippet: Then, it bends and coils into a helix near the zooid.
+      notes: Kamiguri et al., Results and Discussion, first paragraph and Figures
+        3–5. Tracking successive turns in Vorticella sp. distinguishes the changing
+        span from the length measured along the stalk.
+    - reference: DOI:10.2142/biophysics.8.1
+      snippet: the length of the stalk itself does not change on the contraction process
+      notes: The authors summed distances between successive turning points. Their
+        observation concerns the tracked stalk and does not establish constant contour
+        length in every species.
+  - subject: vorticella_opposing_flow_rate
+    predicate: causes
+    predicate_id: biolink:causes
+    object: vorticella_opposing_drag
+    description: Faster opposing flow increased the estimated drag on the cell body.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.07.038
+      snippet: As the flow rate and/or the medium viscosity increased, leading to
+        a higher stall force
+      notes: Ryu et al., page 862, Results and Figure 2. The authors varied the flow
+        rate at a given viscosity and estimated the load from the hydrodynamics.
+  - subject: vorticella_medium_viscosity
+    predicate: causes
+    predicate_id: biolink:causes
+    object: vorticella_opposing_drag
+    description: A more viscous fluid increased the estimated resisting force at a
+      given flow rate.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.07.038
+      snippet: The stalk contraction was stalled more as the fluid viscosity and/or
+        flow rate increased.
+      notes: Ryu et al., Figure 2A and adjoining Results. The images include fluids
+        of different viscosity at the same flow rate. The inferred load accounts for
+        the greater stall.
+  - subject: vorticella_opposing_drag
+    predicate: limits
+    predicate_id: RO:0002212
+    object: stalk_contraction_trait
+    description: Greater resistance reduced how far the stalk retracted and increased
+      the time it took.
+    evidence:
+    - reference: DOI:10.1016/j.bpj.2012.07.038
+      snippet: the drag force on the zooid stalled the stalk contraction
+      notes: Ryu et al., page 861 and Figures 2–3. The projected stalk remained longer
+        at higher resistance. The authors extrapolated the force at zero shortening.

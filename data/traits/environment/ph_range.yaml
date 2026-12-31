@@ -2,7 +2,7 @@ identifier: METPO:1000332
 label: pH range
 definition: A pH phenotype with numerical limits that bounds the minimum and maximum
   external pH supporting growth of an organism.
-definition_source: DOI:10.1038/nrmicro2549
+definition_source: DOI:10.1007/s10482-024-01948-y
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -11,179 +11,130 @@ parent_traits:
 - METPO:1000535
 created_by: Luke Wang
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: pH homeostasis
-  notes: pH-homeostasis review supports the bounded external-pH span over which cytoplasmic
-    pH homeostasis sustains growth as the basis of the pH-range phenotype.
-- reference: DOI:10.1016/j.tim.2007.02.005
-  snippet: highly impermeable cell membranes
-  notes: pH-homeostasis review supports envelope-based proton barriers as the mechanism
-    extending growth into acidic and alkaline extremes.
+- reference: DOI:10.1007/s10482-024-01948-y
+  snippet: The pH range for growth was 7.0-10.0
+  notes: The species description reports both endpoints of growth.
+- reference: DOI:10.1007/bf02818001
+  snippet: influence of pH 3-10
+  notes: The Euglena paper distinguishes the interval examined from the conditions
+    compatible with survival.
 canonical_examples:
 - taxon_id: NCBITaxon:3028314
   taxon_label: Oceanimonas pelagia
   reference: DOI:10.1007/s10482-024-01948-y
-  note: 'Oceanimonas pelagia NTOU-MSR1T grew at pH 7-10. The complete interval crosses
-    the mid2/mid3 split, so #591 places this distinct claim on the pH-range parent.'
+  note: Oceanimonas pelagia NTOU-MSR1 grew from pH 7.0 to 10.0. The complete interval
+    extends across the boundary at pH 8 between the 7–8 and 8–10 classes.
 causal_graphs:
-- graph_id: ph_range_bounded_homeostasis
-  title: pH-range bounded cytoplasmic homeostasis
+- graph_id: external_ph_limits_of_observed_growth
+  title: Which pH values support growth?
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking acid- and alkaline-tolerance to the bounded
-    span of growth-supporting external pH.
+  scope_notes: The reported range describes observed growth in the bacterium. A condition
+    at which Euglena failed to survive cannot establish positive growth at the next
+    pH examined. Cytosolic pH in Chlamydomonas does not supply external limits.
+  description: Oceanimonas pelagia NTOU-MSR1 grew over pH 7–10 and grew best over
+    pH 7–8. Two algal studies illustrate why survival and the pH inside a cell answer
+    different questions from the external pH range for growth.
   nodes:
-  - node_id: ph_range_trait
+  - node_id: ph_range
     label: pH range
     node_type: TRAIT
+    description: A pH phenotype with numerical limits that bounds the minimum and
+      maximum external pH supporting growth of an organism.
     grounding: METPO:1000332
-    description: Span of external pH values supporting growth.
+  - node_id: numeric_ph_parent
+    label: pH phenotype with numerical limits
+    node_type: TRAIT
+    description: A numerical growth phenotype indexed by the pH outside the cells.
+    grounding: METPO:1000531
+  - node_id: growth_interval_parent
+    label: growth range phenotype with numerical limits
+    node_type: TRAIT
+    description: An interval bounded by two observations of growth.
+    grounding: METPO:1000535
   - node_id: external_ph
     label: external pH
     node_type: ENVIRONMENTAL_FACTOR
-    description: Ambient proton activity (pH) imposed on the cell.
-  - node_id: acid_tolerance
-    label: acid tolerance
-    node_type: BIOLOGICAL_PROCESS
-    description: Capacity to maintain cytoplasmic pH against an inward H+ gradient
-      at low external pH.
-  - node_id: alkaline_tolerance
-    label: alkaline tolerance
-    node_type: BIOLOGICAL_PROCESS
-    description: Capacity to maintain cytoplasmic pH against an outward H+ gradient
-      at high external pH.
-  - node_id: bounded_growth_window
-    label: bounded pH growth window
-    node_type: BIOLOGICAL_PROCESS
-    description: Span of external pH between the minimum and maximum that supports
-      growth.
-  - node_id: ph_gradient
-    label: transmembrane pH gradient (ΔpH)
-    node_type: CHEMICAL
-    description: Difference between external and cytoplasmic pH, a component of the
-      proton motive force.
-  - node_id: membrane_potential
-    label: membrane potential (Δψ)
-    node_type: CHEMICAL
-    description: Electrical component of the proton motive force across the cell membrane.
-  - node_id: cytoplasmic_ph_homeostasis
-    label: cytoplasmic pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of a near-constant cytoplasmic pH compatible with macromolecular
-      function.
-    grounding: GO:0051453
-  - node_id: membrane_proton_impermeability
-    label: membrane proton impermeability
+    description: The reported pH of the environment experienced by the cells.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001842 describes acidity. The measured pH specifies a logarithmic
+      scale and an extracellular location.
+  - node_id: measured_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Reduced proton leak across the cell membrane that limits passive
-      H+ influx.
-  - node_id: mrp_antiporter_activity
-    label: Mrp Na+/H+ antiporter activity
-    node_type: MOLECULAR_FUNCTION
-    description: Cation/proton antiport that imports protons while exporting Na+ to
-      support pH homeostasis.
-  - node_id: amino_acid_decarboxylation
-    label: amino-acid decarboxylation
+    description: The rate of organismal growth at a particular external pH.
+    grounding: PATO:0001492
+  - node_id: cell_survival
+    label: survival of the observed cells
     node_type: BIOLOGICAL_PROCESS
-    description: Glutamate or arginine decarboxylation that consumes intracellular
-      protons and alkalinizes the cytoplasm.
+    description: Persistence of living Euglena cells over the observation period.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0008283 refers to proliferation. A cell can survive without
+      dividing.
+  - node_id: cytosolic_ph
+    label: cytosolic pH
+    node_type: QUALITY
+    description: The measured pH within the cytosol of the alga.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0051453 is the regulation of intracellular pH. This node identifies
+      the measured value in the cytosol.
   edges:
   - subject: external_ph
-    predicate: defines
-    object: bounded_growth_window
-    description: External pH defines the axis over which the growth window is bounded.
+    predicate: associated with
+    object: ph_range
+    description: The endpoints of the bacterial interval are values of the pH in the
+      surrounding medium.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: external pH
-      notes: Supports external pH as the axis bounding the growth window.
-    predicate_id: METPO:2007500
-  - subject: acid_tolerance
-    predicate: defines
-    object: bounded_growth_window
-    description: Acid tolerance sets the lower bound of the pH growth window.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: growth was 7.0-10.0
+      notes: The pH limits refer to growth of NTOU-MSR1.
+    predicate_id: biolink:associated_with
+  - subject: external_ph
+    predicate: regulates
+    object: measured_growth_rate
+    description: In Euglena gracilis the observed growth rate peaked at pH 7.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: highly impermeable cell membranes
-      notes: Supports envelope proton barriers as the lower-bound mechanism for low-pH
-        growth.
-    predicate_id: METPO:2007500
-  - subject: alkaline_tolerance
-    predicate: defines
-    object: bounded_growth_window
-    description: Alkaline tolerance sets the upper bound of the pH growth window.
+    - reference: DOI:10.1007/bf02818001
+      snippet: highest growth rate being detected at pH 7
+      notes: This optimum does not specify either limit.
+    predicate_id: RO:0002211
+  - subject: external_ph
+    predicate: regulates
+    object: cell_survival
+    description: The Euglena cells failed to survive below pH 4 or above pH 8 in the
+      study.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: alkaliphiles
-      notes: Supports alkaline-tolerance physiology as the upper-bound mechanism for
-        high-pH growth.
-    predicate_id: METPO:2007500
-  - subject: bounded_growth_window
-    predicate: manifests as
-    object: ph_range_trait
-    description: The bounded pH growth window manifests the pH-range phenotype.
+    - reference: DOI:10.1007/bf02818001
+      snippet: did not survive at pH < 4 and > 8
+      notes: Survival is a separate endpoint from growth.
+    predicate_id: RO:0002211
+  - subject: external_ph
+    predicate: associated with
+    object: cytosolic_ph
+    description: In an acidophilic Chlamydomonas isolate, very different external
+      values accompanied the same mean cytosolic pH of 6.6.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH homeostasis
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: ph_gradient
-    predicate: contributes to
-    object: bounded_growth_window
-    description: The transmembrane pH gradient sets whether cytoplasmic pH can be
-      maintained across the external pH range.
+    - reference: DOI:10.1242/jeb.01660
+      snippet: cytosolic pH of 6.6 in culture medium at both pH 2 and pH 7
+      notes: The cell and its surroundings have distinct pH values.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: is a
+    object: numeric_ph_parent
+    description: The growth interval is a numerical pH phenotype.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: PMF architecture (Δψ − 59 ΔpH) determines the range of pHout over which
-        bacteria can tolerate or grow.
-    predicate_id: RO:0002326
-  - subject: membrane_potential
-    predicate: compensates for
-    object: external_ph
-    description: Adjustment or reversal of the membrane-potential PMF component offsets
-      extreme external pH stress.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: pH range for growth
+      notes: The authors identify pH as the variable.
+    predicate_id: rdfs:subClassOf
+  - subject: ph_range
+    predicate: is a
+    object: growth_interval_parent
+    description: The two limits bound growth. The interval of best growth can be narrower.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: Under strong pH stress the orientation of a PMF component can reverse
-        to maintain homeostasis.
-  - subject: cytoplasmic_ph_homeostasis
-    predicate: enables
-    object: bounded_growth_window
-    description: Keeping cytoplasmic pH compatible with protein function enables growth
-      across the external pH range.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: Bacteria maintain a distinct cytoplasmic pH required for protein function,
-        bounding the phenotype.
-    predicate_id: RO:0002327
-  - subject: membrane_proton_impermeability
-    predicate: extends
-    object: acid_tolerance
-    description: Reduced proton leak helps maintain cytoplasmic pH and extends growth
-      to lower external pH.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2020.556140
-      notes: Modification of membrane lipid composition to reduce proton permeability
-        is a general acid-stress mechanism.
-  - subject: mrp_antiporter_activity
-    predicate: supports
-    object: alkaline_tolerance
-    description: Na+/H+ exchange imports protons and is a principal strategy for alkaline
-      pH homeostasis.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: Na+/H+ antiport is the principal strategy for cytoplasmic pH homeostasis
-        at high external pH.
-  - subject: amino_acid_decarboxylation
-    predicate: alkalinizes
-    object: cytoplasmic_ph_homeostasis
-    description: Glutamate or arginine decarboxylation consumes intracellular protons,
-      supporting cytoplasmic pH at acidic external pH.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2020.556140
-      notes: Decarboxylation of glutamate or arginine is a recurring proton-consuming
-        acid-response module.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: 7.0-10.0, with optimal growth at pH 7.0-8.0
+      notes: The narrower interval describes the optimum.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.815188+00:00'
   curator: seed_from_metpo
@@ -266,4 +217,11 @@ curation_history:
     canonical example(s): Oceanimonas pelagia (NCBITaxon:3028314; DOI:10.1007/s10482-024-01948-y).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:43Z'
+  curator: codex
+  action: CHECK_GROWTH_LIMITS_AGAINST_SURVIVAL_AND_INTRACELLULAR_PH
+  changes: Retain both limits for the marine bacterium and their units. Compare them
+    with observations about survival of Euglena and pH in the cytosol of an acidophilic
+    alga.
   llm_assisted: true

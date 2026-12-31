@@ -1,131 +1,87 @@
 identifier: METPO:1000430
 label: GC mid1
-definition: A GC-content phenotype with genome-wide GC composition above approximately
-  66.3% (the METPO `GC_>66.3` bin; note that the upstream label 'mid1' does not match
-  this high-end numeric threshold, but the synonym is preserved as the authoritative
-  bin definition).
-definition_source: DOI:10.1038/nrg2358
+definition: A genomic GC content from 42.65% through 57.0%, inclusive. The lower endpoint
+  also belongs to GC low and the upper endpoint to GC mid2.
+definition_source: https://w3id.org/metpo/1000430
 trait_category: GENOMICS
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000127
 synonyms:
-- synonym_text: GC_>66.3
+- synonym_text: GC_42.65_57.0
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1186/1471-2148-10-374
-  snippet: GC-biased gene conversion
-  notes: Bacterial-GC-content evolution review supports GC-biased gene conversion
-    as the mechanism elevating GC content into the high range.
+- reference: https://w3id.org/metpo/1000430
+  snippet: GC_42.65_57.0 GC mid1
+  notes: The synonym and label appear together in the METPO release. The reported
+    value lies between 42.65% and 57.0%. Each endpoint also meets a neighboring class.
+- reference: DOI:10.1099/ijsem.0.001135
+  snippet: DNA G+C content was 43.8 mol%
+  notes: The species description reports 43.8 mol% G+C after describing draft genomes
+    of two isolates. It designates NRRL B-41091 as the type strain and gives one value
+    in the abstract.
 canonical_examples:
-- taxon_id: NCBITaxon:100226
-  taxon_label: Streptomyces coelicolor A3(2)
-  reference: DOI:10.1038/417141a
-  note: The complete Streptomyces coelicolor A3(2) genome is approximately 72.1% GC,
-    wholly above this record's authoritative 66.3% threshold.
+- taxon_id: NCBITaxon:1793963
+  taxon_label: Bacillus nakamurai
+  reference: DOI:10.1099/ijsem.0.001135
+  note: The species description reports 43.8 mol% G+C after describing draft genomes
+    of two isolates. It designates NRRL B-41091 as the type strain and gives one value
+    in the abstract.
 causal_graphs:
-- graph_id: gc_mid1_high_gc_bin
-  title: GC-mid1 (METPO >66.3%) high-GC bin
+- graph_id: gc_mid1_bacillus_report
+  title: The reported 43.8 mol% G+C of Bacillus nakamurai
   scope_status: NONMECHANISTIC
-  scope_notes: This genomics record is a measurement, genomic-element classification,
-    or population-level descriptor rather than one taxon-specific protein mechanism;
-    contextual protein nodes do not receive token UniProt examples.
-  description: DOI-backed graph linking strong GC-biased gene conversion to a GC content
-    above ~66.3% (the threshold encoded by the METPO synonym GC_>66.3 on this record).
+  scope_notes: This graph classifies the value in the species description. The abstract
+    does not give separate percentages for the two isolates.
+  description: The description of Bacillus nakamurai reports 43.8 mol% G+C. The abstract
+    discusses two isolates and gives a single composition value. The reported value
+    lies between 42.65% and 57.0%. Each endpoint also meets a neighboring class.
   nodes:
   - node_id: gc_mid1_trait
     label: GC mid1
     node_type: TRAIT
+    description: A genomic GC content from 42.65% through 57.0%, inclusive. The lower
+      endpoint also belongs to GC low and the upper endpoint to GC mid2.
     grounding: METPO:1000430
-    description: GC content above ~66.3% (per METPO synonym GC_>66.3).
-  - node_id: gc_content
+  - node_id: gc_content_trait
     label: GC content
     node_type: TRAIT
+    description: A quality that is describing the percentage of guanine and cytosine
+      nucleotides in genomic DNA, calculated as the ratio of GC base pairs to total
+      base pairs.
     grounding: METPO:1000127
-    description: Percentage of guanine and cytosine nucleotides in genomic DNA.
-  - node_id: strong_gbgc
-    label: strong GC-biased gene conversion
-    node_type: BIOLOGICAL_PROCESS
-    description: Recombination-associated process strongly favoring GC alleles that
-      elevates genome-wide GC content into the high range.
-  - node_id: nhej_pathway
-    label: NHEJ pathway (Ku, LigD)
-    node_type: PATHWAY
-    description: Non-homologous end joining double-strand-break repair pathway (Ku,
-      LigD); KEGG ko03450.
-  - node_id: high_dsb_rate
-    label: high double-strand break rate
-    node_type: BIOLOGICAL_PROCESS
-    description: Elevated rate of DNA double-strand break formation that may select
-      for increased GC content.
-  - node_id: drr_system_composition
-    label: DNA replication and repair (DRR) system composition
-    node_type: PATHWAY
-    description: Composition of DRR pathways (BER/NER/MMR/HR/NHEJ/TLS) whose KEGG-ortholog
-      profile correlates with genomic GC.
-  - node_id: nhej_end_joining_efficiency
-    label: NHEJ end-joining efficiency
-    node_type: MOLECULAR_FUNCTION
-    description: Efficiency of NHEJ end-joining via stabilized short overhang / microhomology
-      pairing.
+  - node_id: gc_mid1_genome_value
+    label: 43.8% genomic GC in Bacillus nakamurai
+    node_type: QUALITY
+    description: The description of Bacillus nakamurai reports 43.8 mol% G+C. The
+      abstract discusses two isolates and gives a single composition value.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation includes a particular published value and organism.
+      METPO:1000127 describes the measured quality in general.
   edges:
-  - subject: strong_gbgc
-    predicate: confers
-    object: gc_mid1_trait
-    description: Strong GC-biased gene conversion yields high genome-wide GC composition.
-    evidence:
-    - reference: DOI:10.1186/1471-2148-10-374
-      snippet: GC-biased gene conversion
-      notes: Supports GC-biased gene conversion as the driver of high-GC composition.
-    predicate_id: METPO:2007700
   - subject: gc_mid1_trait
     predicate: is a
-    object: gc_content
-    description: GC mid1 is a quantitative bin of the GC-content phenotype.
+    object: gc_content_trait
+    description: The class restricts the percentage of genomic DNA made up of guanine
+      and cytosine.
     evidence:
-    - reference: DOI:10.1038/nrg2358
-      snippet: GC content
-      notes: Supports the >66.3% bin as a value within the GC-content distribution.
+    - reference: https://w3id.org/metpo/1000127
+      snippet: percentage of guanine and cytosine nucleotides in genomic DNA
+      notes: The release places this class directly under GC content. The numerical
+        limits restrict the value of this quality.
     predicate_id: rdfs:subClassOf
-  - subject: nhej_pathway
-    predicate: positively correlated with
+  - subject: gc_mid1_genome_value
+    predicate: confers
     object: gc_mid1_trait
-    description: Ku/NHEJ presence is strongly associated with elevated genomic GC
-      content.
+    description: The published percentage falls inside this interval.
     evidence:
-    - reference: DOI:10.1371/journal.pgen.1008493
-      notes: Strong association between Ku presence and elevated GC content; Pearson
-        r=0.54 (p<2.2e-16). Correlational across prokaryotes.
-  - subject: high_dsb_rate
-    predicate: selects for
-    object: gc_mid1_trait
-    description: Higher DSB formation rate selects for increased GC content relative
-      to genomic background.
-    evidence:
-    - reference: DOI:10.1371/journal.pgen.1008493
-      notes: Sites with higher DSB rates are under selection for increased GC content;
-        proposed unifying driver of GC content across prokaryotes.
-    predicate_id: METPO:2007401
-  - subject: drr_system_composition
-    predicate: strongly correlated with
-    object: gc_mid1_trait
-    description: DRR-system KEGG-ortholog composition explains a large fraction of
-      genomic GC variance.
-    evidence:
-    - reference: DOI:10.1128/spectrum.02145-22
-      notes: Linear model using 217 DRR-related KEGG orthologs explains up to 88%
-        of variance in genomic GC (multiple correlation 0.94).
-  - subject: gc_mid1_trait
-    predicate: may increase
-    object: nhej_end_joining_efficiency
-    description: High GC may increase NHEJ repair efficiency by stabilizing short
-      overhangs/microhomologies via extra hydrogen bonds.
-    evidence:
-    - reference: DOI:10.1371/journal.pgen.1008493
-      notes: High GC via increased hydrogen bonds may stabilize short overhang/microhomology
-        pairing and increase NHEJ efficiency.
+    - reference: DOI:10.1099/ijsem.0.001135
+      snippet: G+C content was 43.8 mol%
+      notes: The reported value lies between 42.65% and 57.0%. Each endpoint also
+        meets a neighboring class.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.817373+00:00'
   curator: seed_from_metpo
@@ -184,4 +140,12 @@ curation_history:
     canonical example(s): Streptomyces coelicolor A3(2) (NCBITaxon:100226; DOI:10.1038/417141a).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-18T14:03:26Z'
+  curator: codex
+  action: RESTORE_GC_MID1_AND_CHECK_THE_BACILLUS_MEASUREMENT
+  changes: Restore the related synonym and the inclusive lower and upper limits on
+    METPO:1000430. Report the single value of 43.8 mol% in the species description
+    without attributing separate measurements to either isolate. Move the earlier
+    high GC example to the correct interval.
   llm_assisted: true

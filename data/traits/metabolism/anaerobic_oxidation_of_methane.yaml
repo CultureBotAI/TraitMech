@@ -24,6 +24,40 @@ evidence:
 - reference: DOI:10.3389/fmars.2025.1609892
   notes: Review of AOM in marine sediments supports sulfate- and metal-coupled anaerobic
     methane oxidation as a major methane sink.
+- reference: DOI:10.1038/nature12375
+  snippet: electron balance
+  notes: Official supplementary Tables1,6,10 and FiguresS12-14 support a mixed ANME-2d/anammox
+    nitrate-AOM community, with flux allocation inferred from mass balance. The main
+    full Methods and separate Excel tables were not assessed. Co-aggregation and the
+    negative BES test do not establish DIET or MCR-specific inhibition.
+- reference: DOI:10.1038/nature12619
+  snippet: reaction products
+  notes: The primary erratum restores CO2 in the net reaction CH4 +4NO3- -> CO2 +4NO2-
+    +2H2O. It supplies corrected chemistry, not a purified enzyme experiment.
+- reference: DOI:10.1038/nature09015
+  snippet: methyl-coenzyme M
+  notes: The official supplement documents13CH4 incorporation into methyl-CoM by purified
+    M.marburgensis MCR-I. Near-equilibrium isotope exchange, NMR assignments and enzyme
+    inactivation are distinct from net AOM growth and from ANME enzyme turnover. Main
+    full Methods remain unassessed.
+- reference: DOI:10.1126/sciadv.abe4939
+  snippet: methane oxidation
+  notes: AOM50 ANME-1/SRB enrichments at50C support sulfate-dependent net methane
+    consumption, inorganic-carbon production and separate gross forward/backward radiocarbon
+    fluxes. Intracellular reversibilities and energetic partition are fitted models;
+    inhibitor concentrations conflict between Results and Methods.
+- reference: DOI:10.1038/nature08883
+  snippet: Methylomirabilis
+  notes: Ooij mixed whole cells at30C,pH7.3 support nitrite-dependent methane oxidation,
+    N2 formation and nitrite-derived oxygen production. Genomics, proteomics and propylene/isotope
+    assays support an intra-aerobic pMMO pathway; neither purified pMMO nor an identified
+    NO-dismutating enzyme was demonstrated.
+- reference: DOI:10.1038/s41467-025-63387-1
+  snippet: Methyl-Coenzyme M Reductase
+  notes: Native ANME MCR structures support complex architecture and bound cofactors,
+    without reactivated-enzyme turnover.9QR1 BLZ2 is not the current A0A284VQI9 reference.
+    Its historical alpha accession is deleted, and a webpage-linked fragment is not
+    adopted as an exact structural example.
 canonical_examples:
 - taxon_id: NCBITaxon:1392998
   taxon_label: Candidatus Methanoperedens nitratireducens
@@ -32,42 +66,116 @@ canonical_examples:
   reference: DOI:10.1038/s41564-022-01292-9
 causal_graphs:
 - graph_id: aom_anme_sulfate_consortium
-  title: AOM couples methane oxidation to sulfate reduction in ANME-SRB consortia
-  description: Evidence-backed causal sketch linking anaerobic methanotrophic archaea
-    (ANME) and sulfate-reducing bacteria to coupled methane oxidation and sulfate
-    reduction.
+  title: Distinct archaeal and bacterial routes support methane oxidation under anoxia
+  description: Separate sulfate-linked ANME consortia, nitrate-linked Methanoperedens
+    and nitrite-linked Methylomirabilis pathways retain their experimental contexts
+    and chemical inputs/outputs.
   scope_status: MECHANISTIC
-  scope_notes: This is a composite AOM graph spanning sulfate-coupled ANME-SRB consortia
-    and nitrate-dependent Ca. Methanoperedens. The mcrA example supports methane activation
-    in the nitrate-dependent branch; MCR occurrence alone does not establish reaction
-    direction or the AOM phenotype.
+  scope_notes: This representative composite separates proteins, molecular activities,
+    community pathways and measured chemical pools. MCR isotope exchange is measured
+    in a methanogen; ANME structural evidence and modelled pathway placement do not
+    substitute for native enzyme turnover. The current reference alpha has annotation-level
+    support and is not an exact assay stock. Bacterial nitrite-derived oxygen formation
+    and pMMO involvement are supported by whole-cell experiments, with explicit inference
+    for the methane-to-methanol step and no identified NO-dismutase protein. The chemically
+    incorrect methane-to-sulfate edge, universal MCR-core claim and comparative-genomic
+    DIET sufficiency claim are removed. Definition, hierarchy, canonical example and
+    REVIEWED status are preserved.
   nodes:
   - node_id: aom_trait
     label: anaerobic oxidation of methane
     node_type: TRAIT
+    description: Methane oxidation under externally anoxic conditions. Archaeal and
+      bacterial routes have distinct cellular chemistry; intracellular oxygen production
+      is compatible with the bacterial operational phenotype.
     grounding: traitmech:000033
-    description: Anaerobic methane oxidation, classically coupled to sulfate reduction.
   - node_id: methane
     label: methane
     node_type: CHEMICAL
+    description: Carbon substrate in the represented assays; isotope labels distinguish
+      gross flux from net consumption.
     grounding: CHEBI:16183
-    description: Substrate oxidized under anoxic conditions.
+  - node_id: inorganic_carbon_product_pool
+    label: inorganic carbon product pool
+    node_type: CHEMICAL
+    description: Operational inorganic carbon product of the represented archaeal
+      cultures. Dissolved carbon measurements and the corrected CO2 reaction notation
+      do not determine every protonation fraction.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: An operational CO2/bicarbonate pool is not identified with a
+      single pure species.
   - node_id: sulfate
     label: sulfate
     node_type: CHEMICAL
+    description: Acceptor consumed in the represented ANME-1/SRB sulfate-AOM community.
     grounding: CHEBI:16189
-    description: Terminal electron acceptor for AOM.
-  - node_id: reverse_methanogenesis
-    label: reverse methanogenesis
-    node_type: PATHWAY
-    description: Core pathway by which methane is activated and oxidized to CO2 during
-      AOM.
+  - node_id: sulfide_product_pool
+    label: sulfide product pool
+    node_type: CHEMICAL
+    description: Operational reduced-sulfur product assayed in the sulfate-AOM community;
+      no single aqueous protonation state is assigned.
+  - node_id: nitrate
+    label: nitrate
+    node_type: CHEMICAL
+    description: Acceptor of the represented Methanoperedens pathway. Community N2
+      formation additionally involves anammox metabolism.
+    grounding: CHEBI:17632
+  - node_id: nitrite
+    label: nitrite
+    node_type: CHEMICAL
+    description: Product of nitrate reduction in the archaeal branch and supplied
+      substrate in the separate bacterial branch.
+    grounding: CHEBI:16301
+  - node_id: dinitrogen
+    label: dinitrogen
+    node_type: CHEMICAL
+    description: Labelled nitrogen product in the Ooij nitrite-dependent whole-cell
+      experiments.
+    grounding: CHEBI:17997
+  - node_id: dioxygen
+    label: dioxygen
+    node_type: CHEMICAL
+    description: Nitrite-derived oxygen detected in propylene incubations; little
+      oxygen accumulates with methane, interpreted as faster consumption. External
+      oxygen is not required in the represented bacterial condition.
+    grounding: CHEBI:15379
+  - node_id: methanol
+    label: methanol
+    node_type: CHEMICAL
+    description: Expected first carbon product of the inferred pMMO methane-oxygenation
+      reaction. The selected whole-cell evidence does not independently quantify a
+      purified-enzyme methane-to-methanol reaction.
+    grounding: CHEBI:17790
+  - node_id: methyl_com
+    label: methyl-CoM(1-)
+    node_type: CHEMICAL
+    description: Methyl-CoM reference form;13CH4-derived label is measured in its
+      S-methyl group in the purified methanogen assay.
+    grounding: CHEBI:58286
+  - node_id: com_cob_heterodisulfide
+    label: CoM-S-S-CoB(4-)
+    node_type: CHEMICAL
+    description: Heterodisulfide reference form in the reversible MCR reaction. The
+      assay also contains thiols and homodisulfides in exchange; reference identity
+      does not imply a chemically pure pool.
+    grounding: CHEBI:58411
+  - node_id: coenzyme_b
+    label: coenzyme B(3-)
+    node_type: CHEMICAL
+    description: Coenzyme-B thiol reference form in the reverse MCR reaction; no independently
+      quantified net thiol yield or physiological protonation fraction is asserted.
+    grounding: CHEBI:58596
   - node_id: mcr
-    label: methyl-coenzyme M reductase (MCR)
+    label: methyl coenzyme M reductase complex
     node_type: GENE_OR_PROTEIN
-    description: Enzyme that activates methane (to methyl-S-CoM) as the initial step
-      of AOM.
+    description: Taxon-agnostic alpha2beta2gamma2 assembly. Purified M.marburgensis
+      isotope exchange, native ANME structures and the current annotated Methanoperedens
+      alpha example are distinct evidence contexts.
     grounding: GO:0044674
+    gene_symbols:
+    - mcrA
+    - mcrB
+    - mcrG
     protein_examples:
     - uniprot_id: UniProtKB:A0A284VQI9
       protein_label: coenzyme-B sulfoethylthiotransferase
@@ -76,110 +184,391 @@ causal_graphs:
       taxon_label: Candidatus Methanoperedens nitratireducens
       entry_status: UNREVIEWED
       proteome_id: UP000218615
-      retrieved_on: '2026-10-22'
-      entry_version: 22
+      retrieved_on: '2026-12-11'
+      entry_version: 23
       sequence_version: 1
-      role: McrA alpha component of methyl-coenzyme M reductase in nitrate-dependent
-        reverse methanogenesis; this accession is not the complete MCR complex and
-        is not a directionality marker by itself.
+      role: Annotation-level McrA alpha reference from the Methanoperedens proteome,
+        not a complete MCR complex or a directionality marker. Current567-residue
+        sequence is distinct from the562-residue BLZ2 structural alpha and the397-residue
+        environmental amplicon. No exact experimental-stock equivalence, protein-level
+        existence or purified AOM turnover is asserted.
       evidence:
-      - reference: DOI:10.1038/nature12375
-        snippet: independent AOM through reverse methanogenesis using nitrate as the
-          terminal electron acceptor
-        notes: The primary isotope, genome, and transcript study establishes nitrate-dependent
-          AOM by Ca. M. nitroreducens through reverse methanogenesis.
       - reference: DOI:10.1007/s00253-016-8065-8
-        snippet: complete reverse methanogenesis pathway including the mcrABCDG genes
-          was identified
-        notes: The taxon-specific study verifies mcrA in Ca. M. nitroreducens; UniProtKB
-          maps A0A284VQI9 to mcrA in its reference proteome.
-  - node_id: diet
-    label: direct interspecies electron transfer (DIET)
+        snippet: methyl-coenzyme M reductase
+        notes: The primary mcrA marker study supplies Methanoperedens gene-family
+          context. Current UniProt supplies the specific accession and proteome mapping;
+          the marker study is not a direct assay of this567-residue reference protein,
+          and marker detection alone does not establish the phenotype.
+  - node_id: mcr_methane_functionalization
+    label: MCR-dependent methane functionalization
+    node_type: MOLECULAR_FUNCTION
+    description: Methane-to-methyl-CoM direction demonstrated by isotope exchange
+      with purified methanogen MCR-I at60C. This biochemical feasibility does not
+      demonstrate an isolated ANME enzyme or net AOM growth.
+  - node_id: sulfate_coupled_aom
+    label: sulfate-coupled ANME–SRB methane oxidation
+    node_type: PATHWAY
+    description: AOM50 ANME-1/Ca.Desulfofervidus auxilii enrichment at50C. Community
+      net and gross fluxes support sulfate-dependent AOM; fitted intracellular reversibility
+      and native electron transfer are not direct enzyme measurements.
+  - node_id: nitrate_coupled_aom
+    label: nitrate-coupled Methanoperedens methane oxidation
+    node_type: PATHWAY
+    description: Archaeal nitrate-to-nitrite AOM branch inferred within the Haroon2013
+      mixed ANME-2d/anammox community using supplementary mass balances and corrected
+      reaction chemistry. Not an axenic preparation.
+  - node_id: nitrite_dependent_intra_aerobic_methane_oxidation
+    label: nitrite-dependent intra-aerobic methane oxidation
+    node_type: PATHWAY
+    description: Ettwig2010 Ooij mixed whole cells at30C,pH7.3. Nitrite addition supports
+      methane consumption and N2 formation without extracellular oxygen; the proposed
+      pathway uses internally produced oxygen. Twente genomic references are not exact
+      Ooij protein sequences.
+  - node_id: nitrite_supported_oxygen_formation
+    label: nitrite-supported oxygen formation
     node_type: BIOLOGICAL_PROCESS
-    description: Electron transfer from ANME to sulfate-reducing bacteria via conserved
-      outer-membrane complexes in sulfate-AOM syntrophy.
-  - node_id: nitrate
-    label: nitrate
-    node_type: CHEMICAL
-    grounding: CHEBI:17632
-    description: Terminal electron acceptor for nitrate-dependent AOM.
-  - node_id: nitrite
-    label: nitrite
-    node_type: CHEMICAL
-    grounding: CHEBI:16301
-    description: Terminal electron acceptor for nitrite-dependent AOM.
+    description: Operational whole-cell oxygen-producing process detected with propylene,nitrite
+      and18O-labelled water. NO dismutation is the proposed explanation; its enzyme
+      identity and isolated sufficiency remain unresolved.
+  - node_id: particulate_methane_monooxygenase
+    label: particulate methane monooxygenase complex
+    node_type: GENE_OR_PROTEIN
+    description: Source-defined membrane enzyme implicated by gene/protein expression
+      and whole-cell propylene oxygenation. No exact Ooij sequence example or purified
+      pMMO assay is claimed.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The protein complex is kept distinct from its oxygenation activity.
+      The selected evidence does not authenticate an exact assayed Ooij protein accession.
+    gene_symbols:
+    - pmoC
+    - pmoA
+    - pmoB
+  - node_id: pmmO_methane_oxygenation
+    label: pMMO-dependent methane oxygenation
+    node_type: MOLECULAR_FUNCTION
+    description: Inferred methane-to-methanol step in the bacterial route. Genomic/proteomic
+      context, propylene oxygenation, isotope incorporation and acetylene sensitivity
+      support pMMO involvement; the selected experiments do not isolate this complete
+      reaction.
   edges:
-  - subject: methane
-    predicate: oxidized to
-    object: sulfate
-    description: Methane oxidation is coupled to sulfate reduction in the ANME-SRB
-      consortium.
-    evidence:
-    - reference: DOI:10.1038/35036572
-      notes: Boetius et al. described the marine ANME-SRB consortium mediating AOM.
-    predicate_id: METPO:2007405
-  - subject: aom_trait
-    predicate: associated with
-    object: methane
-    description: AOM is a major biological sink for methane in anoxic sediments.
-    evidence:
-    - reference: DOI:10.3389/fmars.2025.1609892
-      notes: AOM review supports sulfate- and metal-coupled methane oxidation as a
-        major methane sink.
-    predicate_id: biolink:associated_with
-  - subject: aom_trait
-    predicate: has core pathway
-    object: reverse_methanogenesis
-    description: AOM proceeds via the reverse methanogenesis pathway, oxidizing methane
-      to CO2.
-    evidence:
-    - reference: DOI:10.3390/fermentation9070645
-      notes: 'AOM proceeds via the reverse methanogenesis pathway: CH4 is converted
-        to methyl-S-CoM by Mcr then oxidized to CO2.'
   - subject: mcr
-    predicate: catalyzes initial step of
-    object: aom_trait
-    description: MCR activates methane as the initial step of AOM (reverse methanogenesis).
+    predicate: enables
+    predicate_id: RO:0002327
+    object: mcr_methane_functionalization
+    description: The represented MCR assembly catalyzes biochemical methane functionalization.
     evidence:
-    - reference: DOI:10.1021/acs.est.3c07197
-      notes: Methane activation by methyl-coenzyme M reductase (MCR) is the methane-activation
-        step in reverse methanogenesis.
-  - subject: sulfate
-    predicate: serves as terminal electron acceptor for
-    object: aom_trait
-    description: Sulfate is the terminal electron acceptor in sulfate-coupled AOM.
+    - reference: DOI:10.1038/nature09015
+      snippet: purified methyl-coenzyme
+      notes: Supplementary Tables1-3 and NMR assignments concern M.marburgensis MCR-I,
+        not a purified Methanoperedens alpha or reactivated ANME enzyme.
+  - subject: mcr_methane_functionalization
+    predicate: has input
+    predicate_id: RO:0002233
+    object: methane
+    description: Methane supplies the labelled carbon for the reverse MCR reaction.
     evidence:
-    - reference: DOI:10.1371/journal.pbio.3002292
-      notes: Sulfate-coupled AOM is performed by consortia of ANME in obligate syntrophic
-        partnership with sulfate-reducing bacteria.
-  - subject: diet
-    predicate: confers
-    object: aom_trait
-    description: DIET via conserved ANME-to-SRB outer-membrane complexes enables sulfate-coupled
-      AOM syntrophy.
+    - reference: DOI:10.1038/nature09015
+      snippet: partial pressure
+      notes: Supplementary Table2 varies13CH4 headspace pressure and measures incorporation
+        into the methyl-CoM S-methyl group. This is a near-equilibrium exchange assay.
+  - subject: mcr_methane_functionalization
+    predicate: has input
+    predicate_id: RO:0002233
+    object: com_cob_heterodisulfide
+    description: The heterodisulfide participates in the methane-functionalizing direction.
     evidence:
-    - reference: DOI:10.1371/journal.pbio.3002292
-      notes: Protein complexes involved in direct interspecies electron transfer (DIET)
-        from ANME to the SRB outer membrane are conserved.
-    predicate_id: METPO:2007700
-  - subject: nitrate
-    predicate: serves as terminal electron acceptor for
-    object: aom_trait
-    description: Nitrate serves as terminal electron acceptor in nitrate-dependent
-      AOM via reverse methanogenesis.
+    - reference: DOI:10.1038/nature09015
+      snippet: heterodisulfide
+      notes: Supplementary equation2 gives the reverse reaction; FigureS4 resolves
+        disulfide/thiol mixtures. Initial methyl-CoM and ongoing forward turnover
+        are not omitted from the assay interpretation.
+  - subject: mcr_methane_functionalization
+    predicate: has output
+    predicate_id: RO:0002234
+    object: methyl_com
+    description: The reverse reaction forms methane-derived methyl-CoM.
     evidence:
-    - reference: DOI:10.1021/acs.est.3c07197
-      notes: Methane oxidation via a reverse methanogenesis pathway coupled to nitrate
-        reduction to nitrite.
-  - subject: nitrite
-    predicate: serves as terminal electron acceptor for
-    object: aom_trait
-    description: Nitrite serves as terminal electron acceptor in nitrite-dependent
-      AOM (n-DAMO).
+    - reference: DOI:10.1038/nature09015
+      snippet: S-methyl group
+      notes: Supplementary Tables1-2 and FigureS4 support isotope incorporation and
+        product assignment by NMR; slowing reflects enzyme inactivation and exchange
+        toward equilibrium.
+  - subject: mcr_methane_functionalization
+    predicate: has output
+    predicate_id: RO:0002234
+    object: coenzyme_b
+    description: The reverse MCR reaction yields the coenzyme-B thiol.
     evidence:
-    - reference: DOI:10.1021/acs.est.3c07197
-      notes: Nitrite-dependent methane oxidation reduces nitrite to nitric oxide in
-        an intra-aerobic pathway.
+    - reference: DOI:10.1038/nature09015
+      snippet: coenzyme B and
+      notes: Supplementary equation2 and FigureS4 assign the reaction and thiol/disulfide
+        pool. No independent quantitative net thiol production or in vivo flux is
+        inferred.
+  - subject: mcr_methane_functionalization
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: sulfate_coupled_aom
+    description: MCR-dependent activation is the inferred entry step of the archaeal
+      sulfate-AOM route.
+    evidence:
+    - reference: DOI:10.1126/sciadv.abe4939
+      snippet: methanogenesis pathway
+      notes: The AOM50 isotope study models the archaeal reverse pathway. Its Mcr
+        flux is inferred, while the isolated reverse chemistry is measured in a different
+        methanogen preparation.
+  - subject: mcr_methane_functionalization
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: nitrate_coupled_aom
+    description: MCR-dependent activation is the inferred entry step of the nitrate-linked
+      archaeal route.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-63387-1
+      snippet: reverse direction
+      notes: Muller2025 describes the nitrate-grown ANME-2d pathway and resolves native
+        MCR structures. No reactivated ANME turnover was obtained, and no exact equivalence
+        to the current alpha example is asserted.
+  - subject: sulfate_coupled_aom
+    predicate: has input
+    predicate_id: RO:0002233
+    object: methane
+    description: The represented sulfate-AOM community consumes methane.
+    evidence:
+    - reference: DOI:10.1126/sciadv.abe4939
+      snippet: net AOM rate
+      notes: High/low-sulfate time series distinguish net methane consumption from
+        gross14CH4-to-inorganic-carbon and reverse tracer fluxes.
+  - subject: sulfate_coupled_aom
+    predicate: has input
+    predicate_id: RO:0002233
+    object: sulfate
+    description: Sulfate supplies the acceptor for the represented community pathway.
+    evidence:
+    - reference: DOI:10.1126/sciadv.abe4939
+      snippet: sulfate concentrations
+      notes: Experiments compare initial11mM and1mM sulfate and measure sulfate by
+        ion chromatography. Net methane oxidation stops as sulfate becomes very low
+        with methane remaining.
+  - subject: sulfate_coupled_aom
+    predicate: has output
+    predicate_id: RO:0002234
+    object: inorganic_carbon_product_pool
+    description: The represented community forms inorganic carbon from methane.
+    evidence:
+    - reference: DOI:10.1126/sciadv.abe4939
+      snippet: dissolved inorganic
+      notes: Carbon-pool measurements and14CH4 conversion support the output. Methane
+        carbon-isotope change alone is not treated as proof of net AOM.
+  - subject: sulfate_coupled_aom
+    predicate: has output
+    predicate_id: RO:0002234
+    object: sulfide_product_pool
+    description: The represented sulfate-reducing community forms a sulfide pool.
+    evidence:
+    - reference: DOI:10.1126/sciadv.abe4939
+      snippet: sulfide concentrations
+      notes: Methods measure fixed sulfide by a diamine assay. A reported aliquot-unit
+        inconsistency is not adopted as a new protocol; exact aqueous speciation is
+        not asserted.
+  - subject: sulfate_coupled_aom
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: aom_trait
+    description: The measured sulfate-coupled community pathway supports the AOM phenotype.
+    evidence:
+    - reference: DOI:10.1126/sciadv.abe4939
+      snippet: rates of AOM
+      notes: This is a sediment-free enrichment with a minor side community. Protein
+        occurrence, fitted energetics and a conserved DIET inventory do not independently
+        confer the phenotype.
+  - subject: nitrate_coupled_aom
+    predicate: has input
+    predicate_id: RO:0002233
+    object: methane
+    description: Methane is consumed in the nitrate-linked community branch.
+    evidence:
+    - reference: DOI:10.1038/nature12375
+      snippet: methane consumption
+      notes: Supplementary Table10 and FigureS12 report measured pool changes. Allocation
+        to Methanoperedens nitrate reduction is a mass-balance inference, not a separate
+        single-cell flux measurement.
+  - subject: nitrate_coupled_aom
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nitrate
+    description: Nitrate supplies the acceptor for the archaeal branch.
+    evidence:
+    - reference: DOI:10.1038/nature12375
+      snippet: nitrate reduction
+      notes: Supplementary Table10 estimates the branch while accounting for anammox
+        nitrate production; the corrected net reaction requires four nitrate per methane.
+  - subject: nitrate_coupled_aom
+    predicate: has output
+    predicate_id: RO:0002234
+    object: inorganic_carbon_product_pool
+    description: The corrected nitrate-AOM reaction includes inorganic carbon production.
+    evidence:
+    - reference: DOI:10.1038/nature12619
+      snippet: CO2 missing from
+      notes: The erratum explicitly restores CO2; supplementary FigureS12 independently
+        shows increasing total CO2. Neither determines every dissolved protonation
+        state.
+  - subject: nitrate_coupled_aom
+    predicate: has output
+    predicate_id: RO:0002234
+    object: nitrite
+    description: Nitrate reduction in the represented archaeal branch produces nitrite.
+    evidence:
+    - reference: DOI:10.1038/nature12375
+      snippet: nitrite produced
+      notes: Supplementary Table10 assigns downstream nitrite consumption to anammox
+        from nitrogen/electron balances. Community N2 production is not represented
+        as a direct Methanoperedens product here.
+  - subject: nitrate_coupled_aom
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: aom_trait
+    description: The nitrate-linked community branch supports archaeal AOM.
+    evidence:
+    - reference: DOI:10.1038/nature12375
+      snippet: mass balance
+      notes: The measured rates constrain the inferred partition; nitrogen/electron
+        discrepancies are retained. Co-aggregation and unsuccessful BES inhibition
+        do not prove DIET or an isolated MCR lesion.
+  - subject: nitrite_dependent_intra_aerobic_methane_oxidation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: methane
+    description: Nitrite addition supports methane consumption by the Ooij enrichment.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: methane oxidation
+      notes: Figure3 compares nitrate-only and nitrate/N2O conditions before15N-nitrite
+        addition. Activity requires supplied nitrite under the tested conditions;
+        this is not a universal nitrate/N2O incapacity claim.
+  - subject: nitrite_dependent_intra_aerobic_methane_oxidation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nitrite
+    description: Nitrite supports the represented bacterial pathway.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: nitrite reduction
+      notes: Whole-cell isotope and acceptor-addition experiments at30C,pH7.3 support
+        coupling without detectable extracellular oxygen. The cells and conditions
+        differ from the archaeal cultures.
+  - subject: nitrite_dependent_intra_aerobic_methane_oxidation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: dinitrogen
+    description: The nitrite-dependent whole-cell pathway produces labelled dinitrogen.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: dinitrogen gas
+      notes: Figure3 detects15N-labelled N2 after nitrite addition. Small N2O signals
+        remain; the pool-trapping experiment does not strictly exclude every tightly
+        coupled unknown N2O route.
+  - subject: nitrite_dependent_intra_aerobic_methane_oxidation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: aom_trait
+    description: The externally anoxic bacterial pathway supports the operational
+      AOM phenotype.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: enrichment culture
+      notes: Internal oxygen production distinguishes this pathway from archaeal reverse
+        methanogenesis. Mixed whole-cell evidence is not enzyme or gene sufficiency.
+  - subject: nitrite_supported_oxygen_formation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nitrite
+    description: Nitrite supplies the oxygen ultimately recovered as dioxygen in the
+      assay.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: nitrite into
+      notes: 18O water rapidly exchanges with nitrite; isotope controls distinguish
+        incorporation from direct water/O2 exchange and from the aerobic methanotroph
+        control.
+  - subject: nitrite_supported_oxygen_formation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: dioxygen
+    description: The nitrite-supported whole-cell process produces dioxygen.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: labelled oxygen
+      notes: Figure4 and GC-MS detect oxygen in propylene incubations, including with
+        acetylene. Little accumulation with methane is interpreted as faster consumption,
+        not directly measured intracellular oxygen kinetics.
+  - subject: nitrite_supported_oxygen_formation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: nitrite_dependent_intra_aerobic_methane_oxidation
+    description: Nitrite-derived oxygen formation is the proposed oxygen-supplying
+      segment of the bacterial pathway.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: oxygen production
+      notes: The process is supported operationally; assigning it to a specific NO
+        dismutase protein, NorZ or a multicopper candidate would exceed the evidence.
+  - subject: particulate_methane_monooxygenase
+    predicate: enables
+    predicate_id: RO:0002327
+    object: pmmO_methane_oxygenation
+    description: The pMMO complex is implicated as the methane-oxygenating enzyme.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: pMMO activity
+      notes: Expression plus whole-cell propylene oxygenation, isotope incorporation
+        and acetylene inhibition support involvement. These experiments do not purify
+        pMMO or establish one subunit as sufficient.
+  - subject: pmmO_methane_oxygenation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: methane
+    description: Methane is the inferred carbon substrate of the bacterial oxygenation
+      step.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: methane mono-oxygenase
+      notes: Figure1 and pathway discussion assign methane hydroxylation to pMMO.
+        The detailed surrogate activity assay uses propylene, which is not silently
+        equated with a direct methane-product assay.
+  - subject: pmmO_methane_oxygenation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: dioxygen
+    description: The inferred pMMO reaction uses internally generated oxygen.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: oxygen produced
+      notes: The primary study weighs direct NO use against oxygen production and
+        detects oxygen separately. The supported model retains an unresolved oxygen-producing
+        catalyst.
+  - subject: pmmO_methane_oxygenation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: methanol
+    description: The inferred pMMO reaction yields methanol.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: yielding methanol
+      notes: This is the source-described reaction assignment supported by pathway
+        expression and surrogate oxygenation. No independent purified Ooij methane-to-methanol
+        product measurement is claimed.
+  - subject: pmmO_methane_oxygenation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: nitrite_dependent_intra_aerobic_methane_oxidation
+    description: The inferred oxygenation step initiates the bacterial carbon-oxidation
+      pathway.
+    evidence:
+    - reference: DOI:10.1038/nature08883
+      snippet: aerobic methane
+      notes: The remaining methanol/C1 pathway is expressed, but the selected evidence
+        does not separately reconstitute every downstream reaction or ATP yield.
 curation_history:
 - timestamp: '2026-05-30T00:00:00Z'
   curator: claude
@@ -234,3 +623,44 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:A0A284VQI9 (21 -> 22 on mcr).'
   llm_assisted: true
+- timestamp: '2026-12-11T19:52:40Z'
+  curator: codex
+  action: CURATE_DISTINCT_AOM_MECHANISMS
+  changes: Rebuilt the representative AOM graph as 21 nodes and 29 edges with separate
+    sulfate-linked ANME/SRB, nitrate-linked Methanoperedens and nitrite-linked Methylomirabilis
+    branches. Replaced methane-to-sulfate oxidation with chemical inputs and products;
+    limited reverse methanogenesis to the archaeal routes and represented nitrite-derived
+    oxygen in the bacterial route. Distinguished purified methanogen MCR isotope exchange,
+    ANME structural evidence, community fluxes and inferred pMMO methane oxygenation.
+    Removed conserved-DIET-protein sufficiency and retained unresolved native catalysis,
+    oxygen-producing enzyme identity, electron transfer and energetics as an OPEN
+    discussion. Refreshed active A0A284VQI9 to entry23 with sequence1, retaining an
+    explicitly annotation-level Mnv1 reference example; rejected a nonidentical fragment
+    and a deleted structural accession. Added six bounded primary record-evidence
+    entries and corrected nitrate-AOM chemistry from the primary erratum. Preserved
+    definition, hierarchy, canonical example, graph ID and REVIEWED status. No paid
+    research or independent scientific sign-off is claimed.
+  llm_assisted: true
+discussions:
+- discussion_id: aom-native-catalysis-oxygen-source-and-lineage-boundaries
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-11'
+  prompt: Resolve native ANME catalysis, nitrite-derived oxygen formation and lineage-specific
+    electron transfer.
+  rationale: The graph separates archaeal reverse-methanogenesis and bacterial intra-aerobic
+    routes. Scheller2010 measures purified methanogen MCR isotope exchange; Muller2025
+    structures do not demonstrate reactivated ANME turnover. The active McrA reference
+    is an annotation-level example, not any experimental stock. Haroon2013 supplementary
+    community mass balances do not isolate every organismal flux; main full Methods
+    and separate Excel tables remain unassessed. Ettwig2010 leaves the NO-dismutating
+    enzyme unidentified and does not reconstitute the complete methane-to-methanol
+    pathway. Its negative nitrate/N2O tests apply to Ooij under the tested conditions,
+    not all Methylomirabilis. Native electron transfer, measured energy coupling,
+    alternative acceptors and other lineages require separate evidence. The comparative-genomic
+    DIET sufficiency claim is removed; conserved proteins and co-aggregation alone
+    do not establish it. Inherited definition-context references and the canonical
+    example are retained without a new full assessment.
+  attaches_to:
+  - causal_graphs#aom_anme_sulfate_consortium

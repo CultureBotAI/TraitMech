@@ -1,8 +1,8 @@
 identifier: METPO:1000445
 label: temperature optimum mid3
-definition: A temperature optimum phenotype with the best-growth ambient temperature
-  between approximately 30 and 34 °C, characteristic of mesophilic physiology.
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature optimum phenotype in which the reported temperature of best
+  growth falls between approximately 30 and 34 °C.
+definition_source: DOI:10.1099/ijsem.0.000463
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -19,153 +19,66 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: https://w3id.org/metpo/releases/2026-06-12/metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports the 30–34 °C optimum as a typical mesophile
-    setpoint near common host body temperatures.
+- reference: DOI:10.1099/ijsem.0.000463
+  snippet: 16-38 °C (optimum, 32 °C)
+  notes: The temperature entry gives one optimum inside a wider interval.
+- reference: DOI:10.1111/gcb.13641
+  snippet: at low nitrogen and phosphorus concentrations
+  notes: A separate experiment in Thalassiosira pseudonana found that nutrient availability
+    affected the location of the peak.
 canonical_examples:
-- taxon_id: NCBITaxon:36080
-  taxon_label: Mucor circinelloides
-  reference: DOI:10.1016/j.heliyon.2024.e30812
-  note: Unperturbed Mucor circinelloides on cheese-based agar had fitted temperature
-    optima of 32.1-32.5 degrees C without added salt, wholly inside the approximately
-    30-34-degree bin.
+- taxon_id: NCBITaxon:1166482
+  taxon_label: Pseudomaricurvus alcaniphilus
+  reference: DOI:10.1099/ijsem.0.000463
+  note: The tidal flat isolate MEBiC06469 grew at 16–38 °C. The original description
+    reports best growth at 32 °C.
 causal_graphs:
-- graph_id: temperature_optimum_mid3_upper_mesophile
-  title: Temperature-optimum-mid3 upper-mesophile setpoint
+- graph_id: best_growth_temperature_of_a_tidal_flat_isolate
+  title: Best growth at 32 °C in Pseudomaricurvus alcaniphilus
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking upper-mesophile membrane and enzyme adaptation
-    to a temperature optimum between 30 and 34 °C.
+  scope_notes: This class covers a measured temperature of best growth. The nutrient
+    experiment in a diatom does not establish why the peak occurs at 32 °C for the
+    bacterium.
+  description: MEBiC06469 grew over a span of 22 °C. The authors report the best temperature
+    directly as 32 °C. Neither the span nor the upper temperature of 38 °C determines
+    the optimum class.
   nodes:
-  - node_id: temperature_optimum_mid3_trait
+  - node_id: temperature_optimum_mid3
     label: temperature optimum mid3
     node_type: TRAIT
+    description: A temperature optimum phenotype in which the reported temperature
+      of best growth falls between approximately 30 and 34 °C.
     grounding: METPO:1000445
-    description: Temperature optimum approximately 30–34 °C.
   - node_id: temperature_optimum
     label: temperature optimum
     node_type: TRAIT
+    description: The temperature at which growth is best in a comparison.
     grounding: METPO:1000304
-    description: Ambient temperature supporting maximal growth.
-  - node_id: upper_mesophilic_environment
-    label: upper-mesophilic environment
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Habitat ambient temperature in the 30–34 °C range.
-  - node_id: upper_mesophile_adaptation
-    label: upper-mesophile adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Membrane lipid composition and enzyme repertoire tuned for ambient
-      temperatures near common animal host body temperatures.
-  - node_id: decreased_temperature
-    label: decreased temperature
-    node_type: ENVIRONMENTAL_FACTOR
-    description: A drop in ambient temperature toward the lower mesophilic range.
-    grounding: PATO:0001306
-  - node_id: membrane_bilayer
-    label: membrane bilayer
-    node_type: CELLULAR_LOCALIZATION
-    description: The lipid bilayer of the cell membrane whose physical state depends
-      on temperature.
-  - node_id: homeoviscous_adaptation
-    label: homeoviscous adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Lipid remodeling that maintains membrane fluidity across temperatures.
-    grounding: METPO:1016200
-  - node_id: liquid_crystalline_membrane_state
-    label: liquid-crystalline membrane state
-    node_type: STATE
-    description: Fluid, functional physical state of the membrane bilayer supporting
-      growth.
-  - node_id: mufa_incorporation
-    label: monounsaturated fatty acid incorporation
-    node_type: BIOLOGICAL_PROCESS
-    description: Incorporation of cis-monounsaturated fatty acids into membrane lipids.
-  - node_id: membrane_fluidity
-    label: membrane fluidity
-    node_type: QUALITY
-    description: Degree of fluidity/disorder of the membrane lipid bilayer.
-    grounding: METPO:1007505
-  - node_id: chaperone_network
-    label: molecular chaperone network
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: DnaK/DnaJ, GroEL/GroES, ClpB, HtpG chaperone system.
-  - node_id: proteostasis
-    label: proteostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of protein folding homeostasis during temperature shifts.
+  - node_id: growth_temperature_interval
+    label: temperature range
+    node_type: TRAIT
+    description: The interval of temperatures reported to support growth of this isolate.
+    grounding: METPO:1000306
   edges:
-  - subject: upper_mesophilic_environment
-    predicate: engages
-    object: upper_mesophile_adaptation
-    description: Upper-mesophilic environments engage upper-mesophile adaptation.
+  - subject: growth_temperature_interval
+    predicate: associated with
+    object: temperature_optimum_mid3
+    description: The best growth of MEBiC06469 occurred at 32 °C within the interval
+      extending from 16 to 38 °C.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports homoviscous adaptation at upper-mesophilic temperatures.
-  - subject: upper_mesophile_adaptation
-    predicate: confers
-    object: temperature_optimum_mid3_trait
-    description: Upper-mesophile adaptation yields a 30–34 °C optimum.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports the 30–34 °C optimum as the upper-mesophile outcome.
-    predicate_id: METPO:2007700
-  - subject: temperature_optimum_mid3_trait
+    - reference: DOI:10.1099/ijsem.0.000463
+      snippet: Growth was observed at 16-38 °C
+      notes: Both temperatures delimit growth of the tidal flat isolate.
+    predicate_id: biolink:associated_with
+  - subject: temperature_optimum_mid3
     predicate: is a
     object: temperature_optimum
-    description: Temperature optimum mid3 is a quantitative bin of the temperature-optimum
-      phenotype.
+    description: The optimum of 32 °C is inside the 30–34 °C class.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 30–34 °C optimum as a value within the temperature-optimum
-        distribution.
+    - reference: DOI:10.1099/ijsem.0.000463
+      snippet: optimum, 32 °C
+      notes: The species description reports this value for growth.
     predicate_id: rdfs:subClassOf
-  - subject: decreased_temperature
-    predicate: rigidifies
-    object: membrane_bilayer
-    description: Cooler conditions rigidify and thicken the membrane bilayer, triggering
-      fluidity-restoring responses.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03925-23
-      notes: 'Core homeoviscous trigger: "upon temperature decrease the membrane rigidifies
-        and thickens."'
-  - subject: homeoviscous_adaptation
-    predicate: restores
-    object: liquid_crystalline_membrane_state
-    description: Homeoviscous adaptation restores the fluid, liquid-crystalline membrane
-      state across mesophilic temperatures.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: 'General process-level support: "These changes are often referred to
-        as homeoviscous adaptation."'
-  - subject: mufa_incorporation
-    predicate: increases
-    object: membrane_fluidity
-    description: Incorporation of cis-monounsaturated fatty acids increases membrane
-      fluidity at lower temperatures.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: '"The most common adaptation is the incorporation of monounsaturated
-        fatty acids (MUFA), preferably cis-unsaturated ones."'
-    predicate_id: RO:0002213
-  - subject: chaperone_network
-    predicate: maintains
-    object: proteostasis
-    description: The chaperone network prevents and resolves aggregates, maintaining
-      proteostasis during temperature shifts.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: 'General proteostasis module: "DnaK-DnaJ, GroEL-GroES, HtpG, ClpB" prevent/resolve
-        aggregates.'
 curation_history:
 - timestamp: '2026-05-05T01:35:46.820979+00:00'
   curator: seed_from_metpo
@@ -250,4 +163,11 @@ curation_history:
   action: GROUND_CAUSAL_NODES
   changes: Grounded 1 causal-node grounding field(s) via mappings/node_grounding.tsv
     (METPO:1016200×1).
+  llm_assisted: true
+- timestamp: '2026-12-19T05:23:09Z'
+  curator: codex
+  action: VERIFY_THE_32_DEGREE_OPTIMUM_OF_PSEUDOMARICURVUS_ALCANIPHILUS
+  changes: Use the directly reported optimum of MEBiC06469 for the 30–34 °C class.
+    Keep its endpoints separate and remove the unsupported attribution of this interval
+    to a common adaptation.
   llm_assisted: true

@@ -1,11 +1,9 @@
 identifier: METPO:1000526
 label: chemical entity
-definition: A material entity that is a physical entity of interest in chemistry,
-  including molecular entities, parts thereof, and chemical substances. Used as the
-  range class for the majority of METPO chemical-use OBJECT_PROPERTYs (uses_as_carbon_source,
-  uses_as_electron_donor, ferments, oxidizes, etc.) so that organism-to-chemical assertions
-  resolve to a curated chemical class.
-definition_source: DOI:10.1093/nar/gkv1031
+definition: A material entity of interest in chemistry, including a molecular entity,
+  a part of one, or a chemical substance. METPO uses this class for the chemical participant
+  in relations such as use as a carbon source or electron donor.
+definition_source: http://purl.obolibrary.org/obo/CHEBI_24431
 trait_category: UPPER
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,15 +12,18 @@ parent_traits:
 xrefs:
 - CHEBI:24431
 evidence:
+- reference: http://purl.obolibrary.org/obo/CHEBI_24431
+  snippet: physical entity of interest in chemistry
+  notes: ChEBI identifies the material category. The active OLS entry and the pinned
+    ChEBI release agree on its definition.
+- reference: https://w3id.org/metpo/2000001
+  snippet: organism interacts with chemical
+  notes: The range of this relation is METPO:1000526. The carbon source and electron
+    donor relations inherit that range via subPropertyOf.
 - reference: DOI:10.1093/nar/gkv1031
-  snippet: ChEBI is a freely available dictionary of molecular entities
-  notes: ChEBI's 'chemical entity' (CHEBI:24431) is the canonical upper-root for the
-    chemical objects participating in METPO chemical-use predicates and is the recommended
-    grounding for METPO:1000526.
-- reference: DOI:10.3233/AO-220262
-  snippet: BFO is a genuine top-level ontology
-  notes: Supports METPO:1000186 (material entity) as the BFO-aligned parent of chemical
-    entity.
+  snippet: a role ontology
+  notes: The Introduction distinguishes classification of chemical entities from their
+    roles. A particular role is not inherent in the class definition.
 curation_history:
 - timestamp: '2026-05-16T09:30:00-07:00'
   curator: claude
@@ -33,3 +34,81 @@ curation_history:
     (same definition, same root position). TraitMech records can use either METPO:1000526
     or CHEBI:24431 as range_; this xref makes them interconvertible.
   llm_assisted: true
+- timestamp: '2026-12-17T01:52:24Z'
+  curator: codex
+  action: DISTINGUISH_CHEMICAL_ENTITY_FROM_METABOLIC_ROLE
+  changes: Use the ChEBI term as the source of its definition. Verify the material
+    parent and the inherited range of chemical-use relations in METPO. Distinguish
+    a molecular entity from its possible role in metabolism.
+  llm_assisted: true
+causal_graphs:
+- graph_id: chemical_entity_material_and_metabolic_context
+  title: Chemical identity and participation in metabolism
+  description: A molecular entity is one kind of chemical entity. A molecule can participate
+    in metabolism without being defined by one particular metabolic role.
+  scope_status: NONMECHANISTIC
+  scope_notes: This upper class identifies a material participant. The context graph
+    leaves open which organism uses which compound, what role it serves and which
+    reaction occurs. No unique protein is implied.
+  nodes:
+  - node_id: upperchem_entity
+    label: chemical entity
+    node_type: TRAIT
+    description: A class of chemical participants, including both molecular entities
+      and substances.
+    xrefs:
+    - CHEBI:24431
+    grounding: METPO:1000526
+  - node_id: upperchem_material
+    label: material entity
+    node_type: TRAIT
+    description: The shared parent of the three material classes in the pinned METPO
+      release.
+    grounding: METPO:1000186
+  - node_id: upperchem_molecular
+    label: molecular entity
+    node_type: CHEMICAL
+    description: A distinguishable atom, molecule, ion or other entity within the
+      chemical hierarchy.
+    grounding: CHEBI:23367
+  - node_id: upperchem_metabolism
+    label: metabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: A process in which an organism transforms chemical substances.
+    grounding: GO:0008152
+  edges:
+  - subject: upperchem_entity
+    predicate: is a
+    object: upperchem_material
+    description: METPO explicitly places chemical entity under material entity.
+    evidence:
+    - reference: https://w3id.org/metpo/1000526
+      snippet: A material entity that is a physical entity
+      notes: The definition and the subclass axiom agree on the immediate parent.
+    predicate_id: rdfs:subClassOf
+  - subject: upperchem_molecular
+    predicate: is a
+    object: upperchem_entity
+    description: A molecular entity is one of the categories covered by the chemical
+      entity class.
+    evidence:
+    - reference: http://purl.obolibrary.org/obo/CHEBI_24431
+      snippet: including molecular entities, parts thereof, and chemical substances
+      notes: The term definition includes molecular entities. CHEBI:23367 has CHEBI:24431
+        as an explicit parent in release 254.
+    predicate_id: rdfs:subClassOf
+  - subject: upperchem_molecular
+    predicate: can participate in
+    object: upperchem_metabolism
+    description: A molecular entity may be transformed during metabolism. Assigning
+      a metabolite role is a separate step.
+    evidence:
+    - reference: DOI:10.1093/nar/gkv1031
+      snippet: classified in the chemical entity ontology
+      notes: In the discussion of the metabolite classification, individual entities
+        are linked to their metabolite roles after structural classification.
+    - reference: http://purl.obolibrary.org/obo/GO_0008152
+      snippet: a living organism transforms chemical substances
+      notes: The GO definition identifies the material undergoing transformation without
+        specifying a particular organism or chemical.
+    predicate_id: biolink:participates_in

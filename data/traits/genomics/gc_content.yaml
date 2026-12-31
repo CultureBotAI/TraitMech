@@ -2,7 +2,7 @@ identifier: METPO:1000127
 label: GC content
 definition: A quality that is describing the percentage of guanine and cytosine nucleotides
   in genomic DNA, calculated as the ratio of GC base pairs to total base pairs.
-definition_source: DOI:10.1038/nrg2358
+definition_source: https://w3id.org/metpo/1000127
 trait_category: GENOMICS
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -10,222 +10,146 @@ parent_traits:
 - METPO:1000188
 created_by: Luke Wang
 evidence:
-- reference: DOI:10.1038/nrg2358
-  snippet: GC content
-  notes: Bacterial-genome review supports GC content as a fundamental genome-composition
-    descriptor varying widely across prokaryotic lineages.
-- reference: DOI:10.1186/1471-2148-10-374
-  snippet: GC-biased gene conversion
-  notes: Bacterial-GC-content evolution review supports GC-biased gene conversion
-    and mutation bias as the mechanistic drivers of genomic GC composition.
+- reference: https://w3id.org/metpo/1000127
+  snippet: ratio of GC base pairs to total base pairs
+  notes: METPO defines the genomic proportion. The percentage is this ratio multiplied
+    by 100.
+- reference: DOI:10.3390/microorganisms11041034
+  snippet: 2,589,406 bp, 35.4% GC content
+  notes: The genome report gives the length and the composition of the same dairy
+    isolate.
+- reference: DOI:10.1093/femsre/fuw028
+  snippet: Pantoea sp. symbiont A
+  notes: Table 1 lists 57.0% GC for this symbiont. The displayed value is a shared
+    boundary of GC mid1 and GC mid2. Rounding may hide which side the underlying measurement
+    is on.
 canonical_examples:
-- taxon_id: NCBITaxon:562
-  taxon_label: Escherichia coli
-  reference: PMID:9278503
-  note: The complete E. coli K-12 genome provides a source-backed whole-genome GC-composition
-    measurement and is used here as a family-level exemplar, distinct from the bin-specific
-    taxa below.
+- taxon_id: NCBITaxon:1360
+  taxon_label: Lactococcus lactis subsp. lactis
+  reference: DOI:10.3390/microorganisms11041034
+  note: The dairy isolate LL16 illustrates two distinct genome measurements. Its genome
+    size is 2,589,406 bp and its reported GC content is 35.4%.
 causal_graphs:
-- graph_id: gc_content_composition_drivers
-  title: GC content composition drivers
+- graph_id: gc_content_measurement_and_intervals
+  title: Genomic GC percentage and its four METPO intervals
   scope_status: NONMECHANISTIC
-  scope_notes: This genomics record is a measurement, genomic-element classification,
-    or population-level descriptor rather than one taxon-specific protein mechanism;
-    contextual protein nodes do not receive token UniProt examples.
-  description: DOI-backed graph linking mutation bias, GC-biased gene conversion,
-    and selection on codon usage to the genome-wide GC content phenotype, with `is
-    a` edges to the four METPO GC-content bins.
+  scope_notes: A genome percentage describes composition. The comparison across bacterial
+    species supports an association with GC content at synonymous sites. It does not
+    identify the evolutionary cause of an individual value.
+  description: GC content measures the fraction of a genome made up of guanine and
+    cytosine. The four METPO intervals share endpoints at 42.65%, 57.0% and 66.3%.
+    A reported value on one of these boundaries can meet two definitions.
   nodes:
   - node_id: gc_content_trait
     label: GC content
     node_type: TRAIT
+    description: A quality that is describing the percentage of guanine and cytosine
+      nucleotides in genomic DNA, calculated as the ratio of GC base pairs to total
+      base pairs.
     grounding: METPO:1000127
-    description: Percentage of guanine and cytosine nucleotides in genomic DNA.
-  - node_id: genomic_dna
-    label: genomic DNA
-    node_type: CELLULAR_LOCALIZATION
-    description: Bacterial or archaeal chromosomal DNA on which GC composition is
-      measured.
-  - node_id: mutation_bias
-    label: GC/AT mutation bias
-    node_type: BIOLOGICAL_PROCESS
-    description: Asymmetric substitution rates between GC and AT base pairs across
-      the genome.
-  - node_id: gc_biased_gene_conversion
-    label: GC-biased gene conversion
-    node_type: BIOLOGICAL_PROCESS
-    description: Recombination-associated process favoring fixation of GC alleles
-      at heterozygous sites.
-  - node_id: codon_usage_selection
-    label: selection on codon usage
-    node_type: BIOLOGICAL_PROCESS
-    description: Translational and gene-expression selection shaping synonymous-codon
-      GC content.
-  - node_id: gc_high_bin
-    label: GC high
-    node_type: TRAIT
-    grounding: METPO:1000432
-    description: METPO GC-high bin (synonym GC_<=42.65; see record).
-  - node_id: gc_low_bin
+  - node_id: gc_dairy_value
+    label: 35.4% genomic GC in Lactococcus lactis subsp. lactis
+    node_type: QUALITY
+    description: The genome of Lactococcus lactis subsp. lactis LL16 has a reported
+      GC content of 35.4%.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation combines the taxon and its published genome composition.
+      METPO:1000127 is the general quality.
+  - node_id: gc_synonymous_fraction
+    label: GC content at synonymous sites
+    node_type: QUALITY
+    description: The proportion of guanine and cytosine among synonymous sites in
+      the comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: METPO:1000127 describes genome-wide composition. The association
+      concerns a subset of coding sites.
+  - node_id: gc_low_trait
     label: GC low
     node_type: TRAIT
+    description: A genomic GC content of 42.65% or less. The upper endpoint also belongs
+      to GC mid1.
     grounding: METPO:1000429
-    description: METPO GC-low bin (synonym GC_42.65_57.0; see record).
-  - node_id: gc_mid1_bin
+  - node_id: gc_mid1_trait
     label: GC mid1
     node_type: TRAIT
+    description: A genomic GC content from 42.65% through 57.0%, inclusive. The lower
+      endpoint also belongs to GC low and the upper endpoint to GC mid2.
     grounding: METPO:1000430
-    description: METPO GC-mid1 bin (synonym GC_>66.3; see record).
-  - node_id: gc_mid2_bin
+  - node_id: gc_mid2_trait
     label: GC mid2
     node_type: TRAIT
+    description: A genomic GC content from 57.0% through 66.3%, inclusive. The lower
+      endpoint also belongs to GC mid1 and the upper endpoint to GC high.
     grounding: METPO:1000431
-    description: METPO GC-mid2 bin (synonym GC_57.0_66.3; see record).
-  - node_id: cytosine_deamination
-    label: cytosine deamination
-    node_type: BIOLOGICAL_PROCESS
-    description: Hydrolytic deamination of cytosine to uracil/thymine, a GC-to-AT
-      mutational lesion.
-  - node_id: guanine_oxidation
-    label: guanine oxidation (8-oxoG)
-    node_type: BIOLOGICAL_PROCESS
-    description: Oxidative damage forming 8-oxoguanine that mispairs and biases the
-      mutational spectrum toward AT.
-  - node_id: dna_repair_replication_system
-    label: DNA replication and repair (DRR) system change
-    node_type: BIOLOGICAL_PROCESS
-    description: Evolutionary change in DNA replication/repair machinery producing
-      mutational biases that shape GC composition.
-  - node_id: translesion_synthesis
-    label: error-prone translesion synthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Error-prone DNA synthesis past lesions by specialized polymerases,
-      causally linked to increased genomic GC.
-    grounding: GO:0042276
+  - node_id: gc_high_trait
+    label: GC high
+    node_type: TRAIT
+    description: A genomic GC content of 66.3% or more under the formal METPO restriction.
+      The lower endpoint also belongs to GC mid2.
+    grounding: METPO:1000432
   edges:
-  - subject: genomic_dna
-    predicate: carries
+  - subject: gc_dairy_value
+    predicate: confers
     object: gc_content_trait
-    description: Genomic DNA is the substrate on which the GC content phenotype is
-      measured.
+    description: The reported percentage is an instance of genomic GC content.
     evidence:
-    - reference: DOI:10.1038/nrg2358
-      snippet: GC content
-      notes: Supports GC content as a property of the genomic DNA sequence.
-  - subject: mutation_bias
-    predicate: causes
+    - reference: DOI:10.3390/microorganisms11041034
+      snippet: 35.4% GC content
+      notes: The report identifies the value for LL16.
+    predicate_id: METPO:2007700
+  - subject: gc_synonymous_fraction
+    predicate: associated with
     object: gc_content_trait
-    description: Asymmetric GC/AT mutation bias shapes the equilibrium genome-wide
-      GC content.
+    description: The proportion at synonymous sites correlated with the genome-wide
+      proportion.
     evidence:
-    - reference: DOI:10.1186/1471-2148-10-374
-      snippet: mutation bias
-      notes: Supports mutation bias as a primary driver of bacterial GC content.
-    predicate_id: biolink:causes
-  - subject: gc_biased_gene_conversion
-    predicate: causes
-    object: gc_content_trait
-    description: GC-biased gene conversion elevates GC content at recombination hotspots
-      and across the genome.
-    evidence:
-    - reference: DOI:10.1186/1471-2148-10-374
-      snippet: GC-biased gene conversion
-      notes: Supports GC-biased gene conversion as a recombination-driven contributor
-        to GC content.
-    predicate_id: biolink:causes
-  - subject: codon_usage_selection
-    predicate: contributes to
-    object: gc_content_trait
-    description: Selection on synonymous codon usage contributes to genome-wide GC
-      content patterns.
-    evidence:
-    - reference: DOI:10.1038/nrg2358
-      snippet: codon usage
-      notes: Supports translational selection on codon usage as a contributor to GC
-        composition.
-    predicate_id: RO:0002326
-  - subject: gc_high_bin
+    - reference: DOI:10.1371/journal.pgen.1001107
+      snippet: synonymous GC-content is highly correlated to genomic GC-content
+      notes: The authors studied variation across 149 bacterial species. They interpret
+        the pattern as evidence of selection in many bacteria. The comparison cannot
+        identify the cause of a particular genome percentage.
+    predicate_id: biolink:associated_with
+  - subject: gc_low_trait
     predicate: is a
     object: gc_content_trait
-    description: GC high is a quantitative bin of the GC-content phenotype.
+    description: This class restricts the numerical value of genomic GC content.
     evidence:
-    - reference: DOI:10.1038/nrg2358
-      snippet: GC content
-      notes: Supports the binned phenotype as a value within the GC-content distribution.
+    - reference: https://w3id.org/metpo/1000429
+      snippet: GC_<=42.65 GC low
+      notes: A genomic GC content of 42.65% or less. The upper endpoint also belongs
+        to GC mid1.
     predicate_id: rdfs:subClassOf
-  - subject: gc_low_bin
+  - subject: gc_mid1_trait
     predicate: is a
     object: gc_content_trait
-    description: GC low is a quantitative bin of the GC-content phenotype.
+    description: This class restricts the numerical value of genomic GC content.
     evidence:
-    - reference: DOI:10.1038/nrg2358
-      snippet: GC content
-      notes: Supports the binned phenotype as a value within the GC-content distribution.
+    - reference: https://w3id.org/metpo/1000430
+      snippet: GC_42.65_57.0 GC mid1
+      notes: A genomic GC content from 42.65% through 57.0%, inclusive. The lower
+        endpoint also belongs to GC low and the upper endpoint to GC mid2.
     predicate_id: rdfs:subClassOf
-  - subject: gc_mid1_bin
+  - subject: gc_mid2_trait
     predicate: is a
     object: gc_content_trait
-    description: GC mid1 is a quantitative bin of the GC-content phenotype.
+    description: This class restricts the numerical value of genomic GC content.
     evidence:
-    - reference: DOI:10.1038/nrg2358
-      snippet: GC content
-      notes: Supports the binned phenotype as a value within the GC-content distribution.
+    - reference: https://w3id.org/metpo/1000431
+      snippet: GC_57.0_66.3 GC mid2
+      notes: A genomic GC content from 57.0% through 66.3%, inclusive. The lower endpoint
+        also belongs to GC mid1 and the upper endpoint to GC high.
     predicate_id: rdfs:subClassOf
-  - subject: gc_mid2_bin
+  - subject: gc_high_trait
     predicate: is a
     object: gc_content_trait
-    description: GC mid2 is a quantitative bin of the GC-content phenotype.
+    description: This class restricts the numerical value of genomic GC content.
     evidence:
-    - reference: DOI:10.1038/nrg2358
-      snippet: GC content
-      notes: Supports the binned phenotype as a value within the GC-content distribution.
+    - reference: https://w3id.org/metpo/1000432
+      snippet: GC_>66.3 GC high
+      notes: A genomic GC content of 66.3% or more under the formal METPO restriction.
+        The lower endpoint also belongs to GC mid2. The related synonym uses a strict
+        inequality. The formal minimum is inclusive.
     predicate_id: rdfs:subClassOf
-  - subject: cytosine_deamination
-    predicate: decreases
-    object: gc_content_trait
-    description: Cytosine deamination introduces GC-to-AT changes, reducing genome-wide
-      GC content.
-    evidence:
-    - reference: DOI:10.1128/spectrum.02145-22
-      snippet: cytosine deamination reduces the GC content
-      notes: Strong mechanistic statement from bacterial comparative study; general
-        mutation-bias edge.
-    predicate_id: RO:0002212
-  - subject: guanine_oxidation
-    predicate: decreases
-    object: gc_content_trait
-    description: Guanine oxidation (8-oxoG) promotes G:C to A:T mispairing, biasing
-      composition toward lower GC.
-    evidence:
-    - reference: DOI:10.1128/spectrum.02145-22
-      snippet: guanine oxidation (8OG) causes A mis-pairing
-      notes: Source-backed oxidative-damage mechanism shifting the mutational spectrum
-        toward AT.
-    predicate_id: RO:0002212
-  - subject: dna_repair_replication_system
-    predicate: causes
-    object: gc_content_trait
-    description: Changes in the DNA replication and repair system drive mutational
-      biases that shape GC-content evolution.
-    evidence:
-    - reference: DOI:10.1128/spectrum.02145-22
-      snippet: ancient adaptations transformed the DRR system, producing mutational
-        biases that shaped GC-content evolution
-      notes: Core, directly stated high-level mechanistic edge for the mutation-bias
-        module.
-    predicate_id: biolink:causes
-  - subject: translesion_synthesis
-    predicate: increases
-    object: gc_content_trait
-    description: Error-prone translesion synthesis polymerases are causally linked
-      to increases in genomic GC content.
-    evidence:
-    - reference: DOI:10.1128/spectrum.02145-22
-      snippet: Error-prone polymerases are causally linked to increases in genomic
-        GC
-      notes: Direction explicit in comparative study; complements existing mutation-bias
-        drivers.
-    predicate_id: RO:0002213
 curation_history:
 - timestamp: '2026-05-05T01:35:46.811180+00:00'
   curator: seed_from_metpo
@@ -291,3 +215,15 @@ curation_history:
     retains the measured value or scopes broad-class examples to the cited branch;
     no paid research was used.'
   llm_assisted: true
+- timestamp: '2026-12-18T14:03:25Z'
+  curator: codex
+  action: DISTINGUISH_GENOME_COMPOSITION_FROM_THE_EVOLUTION_OF_BASE_FREQUENCIES
+  changes: Use the METPO definition and related synonym. Connect the four classes
+    to genomic composition and document all shared boundaries. Compare a dairy isolate
+    with a value reported on a boundary. Keep the population association separate
+    from causal claims about individual genomes.
+  llm_assisted: true
+synonyms:
+- synonym_text: GC percentage
+  synonym_type: RELATED_SYNONYM
+  source: metpo.owl

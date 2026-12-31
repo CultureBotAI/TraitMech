@@ -35,13 +35,14 @@ canonical_examples:
   reference: PMID:12000953
 causal_graphs:
 - graph_id: saprotrophy_decomposition_cycling
-  title: Saprotrophy decomposes dead organic matter and drives nutrient cycling
+  title: How microbes break down plant litter
   scope_status: NONMECHANISTIC
-  scope_notes: This broad ecological, host-relationship, habitat, or hazard classification
-    spans multiple taxa and mechanisms; contextual protein nodes do not receive token
-    UniProt examples.
-  description: Evidence-backed causal sketch linking decomposer activity on dead organic
-    matter to carbon and nutrient cycling.
+  scope_notes: This overview combines observations from different bacteria and fungi.
+    The enzymes and regulatory responses vary among decomposers. Soluble products
+    can feed another organism in the community.
+  description: Cellulose, hemicellulose and lignin are three components of plant cell
+    walls. Extracellular enzymes break them down. Some of the products supply carbon
+    for growth and some carbon returns to the environment through mineralization.
   nodes:
   - node_id: saprotrophy_trait
     label: saprotrophy
@@ -55,8 +56,8 @@ causal_graphs:
   - node_id: decomposition
     label: organic matter decomposition
     node_type: BIOLOGICAL_PROCESS
-    description: Microbial mineralization of organic matter releasing CO2 and inorganic
-      nutrients.
+    description: Microbes break down nonliving organic matter. Further metabolism
+      can release carbon dioxide and inorganic nutrients.
   - node_id: extracellular_exoenzymes
     grounding_status: REVIEWED_LABEL_ONLY
     grounding_notes: Contextual protein family or multiprotein aggregate reviewed
@@ -221,6 +222,163 @@ causal_graphs:
       notes: Verified against the open Gurovic et al. text; the edge is a broad carbon-catabolite-repression
         regulatory edge.
     predicate_id: RO:0002212
+  - subject: extracellular_exoenzymes
+    predicate: contributes to
+    object: decomposition
+    description: Extracellular enzymes begin the breakdown of insoluble polymers before
+      cells can take up the products.
+    evidence:
+    - reference: DOI:10.1128/mmbr.66.3.506-577.2002
+      snippet: extracellular cellulases must be produced that are either free or cell
+        associated
+      notes: Cellulases provide one example. Both free enzymes and enzymes that remain
+        associated with the cell can act outside it.
+    predicate_id: RO:0002326
+  - subject: decomposition
+    predicate: consumes
+    object: cellulose
+    description: Decomposers use the cellulose fraction of dead plant material.
+    evidence:
+    - reference: DOI:10.1128/mmbr.66.3.506-577.2002
+      snippet: agents of decomposition of organic matter in general and of cellulosic
+        substrates in particular
+      notes: The review describes fungi that break down cellulosic material. The capacity
+        also occurs in bacteria.
+    predicate_id: biolink:consumes
+  - subject: decomposition
+    predicate: consumes
+    object: hemicellulose
+    description: Hemicellulose is another substrate during the breakdown of plant
+      cell walls.
+    evidence:
+    - reference: DOI:10.1128/mmbr.66.3.506-577.2002
+      snippet: cellulose, hemicellulose, and lignin
+      notes: Lynd and colleagues describe enzymes for each of these substrates in
+        the white rot fungus Phanerochaete chrysosporium.
+    - reference: DOI:10.1016/j.cbpa.2015.10.018
+      snippet: to deconstruct lignocellulose
+      notes: Cragg and colleagues review how sets of enzymes act on lignocellulose.
+        A given organism can attack only part of the mixture.
+    predicate_id: biolink:consumes
+  - subject: decomposition
+    predicate: consumes
+    object: lignin
+    description: Some decomposers also break down lignin in plant material.
+    evidence:
+    - reference: DOI:10.1021/bi500285t
+      snippet: inefficient in degrading lignin compared to strain SCWT
+      notes: The authors compared Streptomyces coelicolor A3(2) with a strain lacking
+        its small laccase on Miscanthus material. The difference supports a role in
+        lignin breakdown. It leaves the metabolic fate of that carbon open.
+    predicate_id: biolink:consumes
+- graph_id: saprotrophic_use_of_cellulose
+  scope_status: MECHANISTIC
+  scope_notes: This comparison in Acetivibrio thermocellus addresses one part of saprotrophy,
+    obtaining carbon for growth from a nonliving polymer. The substrate was purified
+    cellulose. The study leaves whole litter decay, carbon dioxide release in soil
+    and nutrient cycling in a community unmeasured.
+  title: How cellulose breakdown supports microbial growth
+  description: Cells lacking Cel48S consumed crystalline cellulose more slowly and
+    formed less biomass. The difference in growth narrowed on cellobiose, a soluble
+    sugar. The cells could still use cellulose without Cel48S.
+  nodes:
+  - node_id: saprotrophy_trait
+    label: saprotrophy
+    node_type: TRAIT
+    grounding: traitmech:000055
+    description: Feeding on dead or decaying organic matter.
+  - node_id: cellobiohydrolase
+    label: reducing-end cellobiohydrolase
+    node_type: GENE_OR_PROTEIN
+    description: An exoglucanase that acts from a reducing chain end and releases
+      cellobiose. Other exoglucanases can differ in direction and products.
+    grounding: GO:0102252
+    protein_examples:
+    - uniprot_id: UniProtKB:P0C2S5
+      protein_label: Cellulose 1,4-beta-cellobiosidase (reducing end) CelS
+      gene_symbol: celS
+      taxon_id: NCBITaxon:1515
+      taxon_label: Acetivibrio thermocellus
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 82
+      sequence_version: 1
+      role: CelS is a component of the extracellular cellulose-degrading complex in
+        Acetivibrio thermocellus. Olson and colleagues call this protein Cel48S.
+      evidence:
+      - reference: DOI:10.1016/s0022-2836(02)00497-7
+        snippet: Cellobiohydrolase CelS plays an important role in the cellulosome
+        notes: The structure paper names the bacterium Clostridium thermocellum. The
+          reviewed entry lists that synonym and cites the structure. Its sequence
+          begins with residues assigned from PDB 1L1Y. The entry identifies a species
+          example and leaves the exact sequence of the strain in the growth comparison
+          open.
+  - node_id: cellulose_breakdown
+    label: cellulose catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Several enzyme activities act together to release smaller sugars
+      from cellulose.
+    grounding: GO:0030245
+  - node_id: growth_on_nonliving_cellulose
+    label: growth on cellulose as a carbon source
+    node_type: BIOLOGICAL_PROCESS
+    description: A microorganism gains biomass while using the products of extracellular
+      cellulose breakdown.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison links biomass formation to a specific insoluble
+      carbon source. A general term for growth or cellulose breakdown alone would
+      omit one of those features.
+  edges:
+  - subject: cellobiohydrolase
+    predicate: contributes to
+    object: cellulose_breakdown
+    description: Cel48S helps the extracellular enzyme complex break down crystalline
+      cellulose.
+    evidence:
+    - reference: DOI:10.1073/pnas.1003584107
+      snippet: a decrease in the enzymatic hydrolysis rate
+      notes: Olson et al. compared isolated enzyme complexes as well as growing cells.
+        Both comparisons implicate Cel48S in the rate of hydrolysis.
+    - reference: DOI:10.1073/pnas.1003584107
+      snippet: all of the strains eventually solubilized >97% of the Avicel
+      notes: The rate fell in the absence of Cel48S. All three strains eventually
+        solubilized nearly all the cellulose. Other components therefore retained
+        substantial activity.
+    predicate_id: RO:0002326
+  - subject: cellulose_breakdown
+    predicate: contributes to
+    object: growth_on_nonliving_cellulose
+    description: The contribution of Cel48S to growth was most evident when the cells
+      had to break down the polymer first.
+    evidence:
+    - reference: DOI:10.1073/pnas.1003584107
+      snippet: consumed the Avicel more slowly and made less biomass
+      notes: Table 1 reports a lower maximum rate of biomass production on cellulose
+        in cells lacking Cel48S. On cellobiose the printed maximum rates were the
+        same for all three strains. The authors leave open how much the smaller biomass
+        itself slowed cellulose use.
+    - reference: DOI:10.1073/pnas.1003584107
+      snippet: Biomass production was inferred from pellet nitrogen measurements.
+      notes: The authors used nitrogen in the pellet to estimate biomass. The maximum
+        rate of biomass formation and the final amount of biomass are different measurements.
+    predicate_id: RO:0002326
+  - subject: growth_on_nonliving_cellulose
+    predicate: contributes to
+    object: saprotrophy_trait
+    description: Growth supported by a nonliving cellulose substrate illustrates how
+      a decomposer can obtain carbon from organic matter.
+    evidence:
+    - reference: DOI:10.1073/pnas.1003584107
+      snippet: Avicel or cellobiose as growth substrate
+      notes: The investigators measured substrate consumption alongside biomass formation.
+        This connects extracellular breakdown to nutrition in the cellulose comparison.
+    - reference: DOI:10.1128/mmbr.66.3.506-577.2002
+      snippet: Microcrystalline celluloses (e.g., Avicel and Sigmacell) are nearly
+        pure cellulose
+      notes: Lynd and colleagues distinguish purified cellulose from intact plant
+        material. The contribution here concerns one polymer. Other enzymes and organisms
+        can participate when a community breaks down plant litter.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-06-02T00:00:00Z'
   curator: claude
@@ -320,4 +478,12 @@ curation_history:
   changes: 'Addressed PR #664 adversarial review issue #696: requoted the CAZyme hemicellulose
     edge with Cragg et al. enzymatic cellulose-and-hemicellulose depolymerization
     support.'
+  llm_assisted: true
+- timestamp: '2026-12-27T12:15:40Z'
+  curator: codex
+  action: LINK_CELLULOSE_DECOMPOSITION_TO_MICROBIAL_GROWTH
+  changes: Connect the five parts of the ecological overview. Compare growth on cellulose
+    and cellobiose in Acetivibrio thermocellus. Distinguish the rate of hydrolysis
+    from the final extent of solubilization and the amount of biomass. Keep the Streptomyces
+    example separate.
   llm_assisted: true

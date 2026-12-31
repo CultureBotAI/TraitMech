@@ -1,8 +1,7 @@
 identifier: traitmech:000099
 label: genome streamlining
-definition: A genomics trait describing selective reduction of genome size and gene
-  content in free-living microbes with very large effective population sizes, minimizing
-  the cellular cost of replication and biosynthesis.
+definition: An evolutionary reduction in genome size and gene content attributed to
+  selection for efficient nutrient use in a large population of free-living microbes.
 definition_source: DOI:10.1038/ismej.2014.60
 trait_category: GENOMICS
 term_kind: CLASS
@@ -15,138 +14,387 @@ synonyms:
   source: DOI:10.1038/ismej.2014.60
 evidence:
 - reference: DOI:10.1038/ismej.2014.60
-  snippet: minimizes resources required for replication
-  notes: Giovannoni et al. set out streamlining theory, explaining small streamlined
-    genomes of abundant oligotrophic microbes.
-- reference: DOI:10.1038/nrmicro3331
-  notes: Batut et al. compare reductive genome evolution at both ends of the bacterial
-    population-size spectrum.
+  snippet: selection for efficient use of nutrients
+  notes: Streamlining theory proposes a particular selective explanation for small
+    genomes in large populations under nutrient limitation.
+- reference: DOI:10.1126/science.1114057
+  snippet: few paralogs
+  notes: A free-living marine bacterium has few duplicate genes and very little DNA
+    between genes.
+- reference: DOI:10.1038/ismej.2014.61
+  snippet: attributed to streamlining selection
+  notes: The article presents this interpretation of genome reduction separately from
+    the observed nutrient requirement.
 canonical_examples:
 - taxon_id: NCBITaxon:1219
   taxon_label: Prochlorococcus marinus
-  note: 'Paradigm of genome streamlining: the most abundant photoautotroph, with one
-    of the smallest genomes of any free-living phototroph.'
-  reference: PMID:12917486
+  reference: DOI:10.1073/pnas.1733211100
+  note: The SS120 chromosome spans 1,751,080 base pairs. A separate phylogenetic comparison
+    places extensive gene loss early in the history of this genus.
+- taxon_id: NCBITaxon:335992
+  taxon_label: Candidatus Pelagibacter ubique HTCC1062
+  reference: DOI:10.1038/ismej.2014.61
+  note: This free-living marine bacterium has a compact genome. It depends on an external
+    source of the pyrimidine precursor of thiamin.
 causal_graphs:
-- graph_id: streamlining_oligotrophic_selection
-  title: Oligotrophic environments select for streamlined genomes
-  scope_status: NONMECHANISTIC
-  scope_notes: This genomics record is a measurement, genomic-element classification,
-    or population-level descriptor rather than one taxon-specific protein mechanism;
-    contextual protein nodes do not receive token UniProt examples.
-  description: Evidence-backed causal sketch linking oligotrophic, high-Ne lifestyles
-    to selective reduction of genome content.
+- graph_id: streamlining_gene_content_and_precursor_dependence
+  title: What a streamlined marine bacterium loses and retains
+  scope_status: MECHANISTIC
+  scope_notes: Selection for efficient nutrient use is an evolutionary explanation.
+    The genome comparison establishes compactness and the physiological studies establish
+    particular dependencies. Neither establishes a selective advantage for losing
+    thiC. The HMP uptake study proposes ThiV as a candidate. The entry for SAR11_0811
+    in HTCC1062 assigns only a broad transporter family. The binding protein shown
+    here acts on osmolytes and has no assigned role in HMP uptake. Most binding proteins
+    in the survey recognized a narrower range of substrates.
+  description: Pelagibacter has short stretches of DNA between genes and lacks the
+    usual route to make the pyrimidine part of thiamin. One strain depends on an external
+    source of that precursor, and another takes it up from solution. A separate uptake
+    system in the first strain recognizes several osmolytes.
   nodes:
+  - node_id: metabolic_cross_feeding
+    label: predicted metabolic cross-feeding
+    node_type: BIOLOGICAL_PROCESS
+    description: Marine community models predict that some organisms use metabolites
+      released by others.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The evidence describes predicted exchange of metabolites between
+      community members. A term for uptake alone omits the proposed origin in a partner.
+  - node_id: streamlined_signaling_repertoire
+    label: reduced repertoire of signaling proteins
+    node_type: STATE
+    description: The SS120 cyanobacterial genome encodes relatively few components
+      of signal transduction systems.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The genomic comparison concerns the number of signaling components.
+      A term for signal transduction describes a process that can still take place.
   - node_id: streamlining_trait
     label: genome streamlining
     node_type: TRAIT
+    description: An evolutionary reduction in genome size and gene content attributed
+      to selection for efficient nutrient use in a large population of free-living
+      microbes.
     grounding: traitmech:000099
-    description: Selective reduction of genome size and gene content.
-  - node_id: oligotrophic_environment
-    label: oligotrophic environment
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Low-nutrient habitat supporting large free-living populations.
-  - node_id: reductive_genome_evolution
-    label: reductive genome evolution
+  - node_id: genome_size_trait
+    label: genome size
+    node_type: TRAIT
+    description: Sequence length of one copy of the genome. A small value can have
+      several evolutionary causes.
+    grounding: traitmech:000098
+  - node_id: selection_for_nutrient_economy
+    label: selection for efficient nutrient use
     node_type: BIOLOGICAL_PROCESS
-    description: Selective and drift-driven loss of genomic content.
-    grounding: METPO:1007721
-  - node_id: smaller_microbial_genome
-    label: smaller microbial genome size
-    node_type: QUALITY
-    description: Reduced genome size in free-living microbes.
-  - node_id: depletion_metabolic_genes
-    label: depletion of metabolic genes
-    node_type: QUALITY
-    description: 'Generalizable signature: loss of metabolic gene content in streamlined
-      genomes.'
-  - node_id: metabolic_cross_feeding
-    label: metabolic cross-feeding
+    description: Under nutrient limitation, selection can favor traits that reduce
+      cellular nutrient requirements in large populations.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The proposed selective advantage concerns nutrient economy. A
+      cellular response to nutrient availability does not describe selection across
+      generations.
+  - node_id: short_intergenic_spacers
+    label: short intergenic regions
+    node_type: GENETIC_ELEMENT
+    description: Little DNA separates adjacent coding regions in the compact genome.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation concerns the lengths of the intervening sequences.
+      An intergenic region alone does not specify how long it is.
+  - node_id: loss_of_coding_potential
+    label: reduction in gene content
     node_type: BIOLOGICAL_PROCESS
-    description: Community-level exchange of metabolites among auxotrophic members.
-  - node_id: reduced_cofactor_biosynthesis
-    label: reduced cofactor/vitamin biosynthesis
+    description: A lineage retains fewer coding sequences. Changes in intergenic length
+      can occur independently.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation concerns the number of genes retained over evolutionary
+      time. Programmed DNA elimination within a cell describes a different process.
+  - node_id: absence_of_pyrimidine_synthesis
+    label: absence of the usual route to the thiamin pyrimidine
+    node_type: STATE
+    description: The surveyed HTCC1062 genome lacks thiC, and the authors found no
+      alternative route to produce the required pyrimidine.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The finding is a missing capability in the surveyed genome. A
+      positive annotation to the synthase activity would reverse its meaning.
+  - node_id: requirement_for_external_hmp
+    label: dependence on an external source of HMP
+    node_type: STATE
+    description: This bacterium requires 4-amino-5-hydroxymethyl-2-methylpyrimidine
+      (HMP) from its surroundings.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The requirement is for the pyrimidine precursor. A general requirement
+      for thiamin would include organisms that can use the intact vitamin.
+  - node_id: pyrimidine_precursor
+    label: 4-amino-5-hydroxymethyl-2-methylpyrimidine
+    node_type: CHEMICAL
+    description: The pyrimidine precursor HMP occurs dissolved in seawater.
+    grounding: CHEBI:16892
+  - node_id: pyrimidine_transport
+    label: pyrimidine-containing compound transmembrane transport
     node_type: BIOLOGICAL_PROCESS
-    description: Loss of cofactor and vitamin biosynthetic capacity.
-  - node_id: exogenous_bvitamin_dependence
-    label: dependence on exogenous B-vitamin precursors
+    description: Transport of HMP across the cell membrane, measured in another SAR11
+      isolate.
+    grounding: GO:0072531
+  - node_id: thiamine_synthesis
+    label: thiamine biosynthetic process
     node_type: BIOLOGICAL_PROCESS
-    description: Reliance on externally supplied B1/B12 precursors and products.
+    description: The retained part of thiamin biosynthesis can use the imported pyrimidine.
+    grounding: GO:0009228
+  - node_id: osmolyte_solute_binding_protein
+    label: bacterial solute-binding protein
+    node_type: GENE_OR_PROTEIN
+    description: One member of a family of extracellular solute-binding proteins recognizes
+      several osmolytes.
+    gene_symbols:
+    - potD
+    protein_examples:
+    - uniprot_id: UniProtKB:Q4FKZ8
+      protein_label: Spermidine/putrescine-binding periplasmic protein
+      gene_symbol: potD
+      taxon_id: NCBITaxon:335992
+      taxon_label: Pelagibacter ubique (strain HTCC1062)
+      entry_status: UNREVIEWED
+      proteome_id: UP000002528
+      entry_version: 85
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: The locus SAR11_1336 encodes a protein that binds glycine betaine and
+        other osmolytes. The submitted UniProt name reflects an earlier prediction
+        of polyamine binding.
+      evidence:
+      - reference: DOI:10.1038/s41586-024-07924-w
+        snippet: SAR11_1336 (encoded by potD)
+        notes: The primary study tested this locus. The unreviewed accession identifies
+          the protein in HTCC1062. Its name alone does not establish substrate specificity.
+    grounding: InterPro:IPR006059
+  - node_id: quaternary_ammonium_binding
+    label: quaternary ammonium group binding
+    node_type: MOLECULAR_FUNCTION
+    description: Binding of a compound with a quaternary ammonium group, here glycine
+      betaine.
+    grounding: GO:0050997
+  - node_id: glycine_betaine
+    label: glycine betaine
+    node_type: CHEMICAL
+    description: An osmolyte recognized by the binding protein and taken up by intact
+      cells.
+    grounding: CHEBI:17750
+  - node_id: glycine_betaine_transport
+    label: glycine betaine transport
+    node_type: BIOLOGICAL_PROCESS
+    description: Movement of glycine betaine into the cell.
+    grounding: GO:0031460
+  - node_id: use_of_a_shared_osmolyte_transporter
+    label: shared uptake of several osmolytes
+    node_type: CAPACITY
+    description: A single transport system can recognize more than one osmolyte.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison concerns overlap among the substrates recognized
+      by one system. A term for the uptake of one solute does not express that overlap.
   edges:
-  - subject: oligotrophic_environment
-    predicate: selects for
-    object: streamlining_trait
-    description: Resource limitation and large Ne favor minimizing cellular cost via
-      genome reduction.
+  - subject: loss_of_coding_potential
+    predicate: contributes to
+    object: genome_size_trait
+    description: The inferred loss of many coding sequences accounts for much of the
+      early reduction in genome size in Prochlorococcus.
     evidence:
-    - reference: DOI:10.1038/ismej.2014.60
-      notes: Giovannoni et al. articulate streamlining theory for abundant oligotrophic
-        microbes.
-    predicate_id: METPO:2007401
-  - subject: reductive_genome_evolution
-    predicate: causes
-    object: streamlining_trait
-    description: Reductive evolution is the population-genetic process realizing the
-      streamlined-genome phenotype.
-    evidence:
-    - reference: DOI:10.1038/nrmicro3331
-      notes: Batut et al. compare reductive genome evolution across the bacterial
-        population-size spectrum.
-    predicate_id: biolink:causes
-  - subject: oligotrophic_environment
-    predicate: selects for
-    object: smaller_microbial_genome
-    description: Resource-poor oligotrophic waters select for smaller microbial genomes
-      across free-living marine microbes.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-36988-x
-      notes: 'Ngugi 2023: "small microbial genomes in the resource-poor photic ocean";
-        broad comparative support across 364 marine metagenomes.'
-    predicate_id: METPO:2007401
-  - subject: streamlining_trait
+    - reference: DOI:10.1371/journal.pone.0088837
+      snippet: loss of many genes
+      notes: The reconstruction compared Prochlorococcus with marine Synechococcus
+        and placed much of the change before the later diversification of Prochlorococcus.
+    predicate_id: RO:0002326
+  - subject: loss_of_coding_potential
     predicate: associated with
-    object: depletion_metabolic_genes
-    description: Streamlined genomes show a generalizable depletion of metabolic genes.
+    object: streamlined_signaling_repertoire
+    description: The SS120 genome illustrates uneven reduction across functional categories.
     evidence:
-    - reference: DOI:10.1038/s41467-024-50368-z
-      notes: 'Dong 2024: "reduced genome sizes associated with a depletion of metabolic
-        genes"; generalizable signature of streamlined genomes under stress.'
+    - reference: DOI:10.1073/pnas.1733211100
+      snippet: particularly drastic reduction
+      notes: The genome retains many basic biosynthetic genes despite the small number
+        of signal transduction components.
     predicate_id: biolink:associated_with
   - subject: streamlining_trait
-    predicate: promotes
-    object: metabolic_cross_feeding
-    description: Streamlining and resulting auxotrophies promote metabolic cross-feeding
-      in bacterioplankton communities.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-46374-w
-      notes: 'Giordano 2024: "genome streamlining and metabolic auxotrophies as central
-        joint mechanisms shaping bacterioplankton community assembly".'
-    predicate_id: RO:0002213
-  - subject: reduced_cofactor_biosynthesis
-    predicate: increases dependence on
-    object: exogenous_bvitamin_dependence
-    description: Loss of cofactor/vitamin biosynthesis increases reliance on exogenous
-      B-vitamin precursors and products.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-46374-w
-      notes: 'Giordano 2024: "reliance ... on exogenous B1 and B12 precursors/products";
-        Black Queen-like public-goods dependency.'
-  - subject: streamlining_trait
     predicate: associated with
-    object: exogenous_bvitamin_dependence
-    description: Community metabolic modelling associates genome streamlining and
-      auxotrophy with predicted exchange of B vitamins; this is a model-supported
-      association, not a universal causal consequence of streamlining.
+    object: metabolic_cross_feeding
+    description: Community models link streamlining and nutrient dependencies to possible
+      exchanges between plankton.
     evidence:
     - reference: DOI:10.1038/s41467-024-46374-w
       snippet: genome streamlining and metabolic auxotrophies may act as joint mechanisms
-      notes: The authors explicitly frame the streamlining-auxotrophy relationship
-        as a model-supported possibility.
+      notes: The authors infer a possible role in community assembly.
     - reference: DOI:10.1038/s41467-024-46374-w
       snippet: conserved metabolic cross-feedings, in particular of specific amino
         acids and group B vitamins
-      notes: The same community models predict B-vitamin exchange among co-active
-        bacterioplankton communities.
+      notes: These are model predictions. They do not show which organism supplied
+        HMP to a particular cell.
+    predicate_id: biolink:associated_with
+  - subject: selection_for_nutrient_economy
+    predicate: contributes to
+    object: streamlining_trait
+    description: Streamlining theory predicts that selection for nutrient economy
+      favors compact genomes when nutrients limit growth and the effective population
+      is large.
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.60
+      snippet: nutrients limit growth
+      notes: This is a prediction about selection. Genetic drift can also leave a
+        lineage with a small genome.
+    - reference: DOI:10.1371/journal.pone.0088837
+      snippet: selection favored a streamlined genome
+      notes: The authors infer selection for nutrient economy in Prochlorococcus.
+    - reference: DOI:10.1038/nrmicro3331
+      snippet: small effective population sizes
+      notes: This comparative review describes similar reductions in small and very
+        large populations.
+    predicate_id: RO:0002326
+  - subject: streamlining_trait
+    predicate: associated with
+    object: genome_size_trait
+    description: Small genome size is one feature of the proposed evolutionary strategy.
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.60
+      snippet: small cells and genomes
+      notes: Sequence length alone cannot identify the process that produced the genome.
+    predicate_id: biolink:associated_with
+  - subject: short_intergenic_spacers
+    predicate: contributes to
+    object: genome_size_trait
+    description: Short intervals between genes reduce the amount of noncoding DNA
+      in the genome.
+    evidence:
+    - reference: DOI:10.1126/science.1114057
+      snippet: the shortest intergenic spacers
+      notes: This comparison concerns the genomes available when the study appeared.
+    predicate_id: RO:0002326
+  - subject: streamlining_trait
+    predicate: associated with
+    object: loss_of_coding_potential
+    description: Some streamlined genomes have lost coding functions.
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.60
+      snippet: lost coding potential
+      notes: The review describes consequences of gene loss regardless of whether
+        selection or drift predominates.
+    predicate_id: biolink:associated_with
+  - subject: loss_of_coding_potential
+    predicate: associated with
+    object: absence_of_pyrimidine_synthesis
+    description: The missing thiamin gene illustrates a specific gap in the gene complement
+      of a streamlined bacterium.
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.61
+      snippet: HMP synthase (thiC) are absent
+      notes: The survey established absence in the genomes examined. It did not reconstruct
+        when the gene was lost or why.
+    predicate_id: biolink:associated_with
+  - subject: absence_of_pyrimidine_synthesis
+    predicate: contributes to
+    object: requirement_for_external_hmp
+    description: The missing pathway explains why HTCC1062 depends on an external
+      pyrimidine source.
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.61
+      snippet: auxotrophic for the thiamin precursor HMP
+      notes: The growth requirement independently supports the genomic prediction.
+    predicate_id: RO:0002326
+  - subject: requirement_for_external_hmp
+    predicate: associated with
+    object: pyrimidine_precursor
+    description: The required compound is HMP. The intact vitamin did not meet this
+      requirement.
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.61
+      snippet: thiamin and AmMP were not used
+      notes: This conclusion applies to the named isolate and the compounds compared.
+    predicate_id: biolink:associated_with
+  - subject: pyrimidine_transport
+    predicate: has input
+    object: pyrimidine_precursor
+    description: Cells of the related isolate HTCC7211 take up HMP.
+    evidence:
+    - reference: DOI:10.1111/1758-2229.70023
+      snippet: transport specificity for HMP
+      notes: The authors measured uptake by intact cells.
+    predicate_id: RO:0002233
+  - subject: pyrimidine_transport
+    predicate: contributes to
+    object: thiamine_synthesis
+    description: Import supplies the pyrimidine needed for the remaining biosynthetic
+      steps.
+    evidence:
+    - reference: DOI:10.1111/1758-2229.70023
+      snippet: must acquire this compound
+      notes: This inference combines the missing pathway with the observed uptake.
+        It does not identify the protein responsible.
+    - reference: DOI:10.1111/1758-2229.70023
+      snippet: likely candidate for HMP transport
+      notes: Comparative evidence points to ThiV. The study distinguishes uptake by
+        HTCC7211 from the proposed function of SAR11_0811 in HTCC1062.
+    predicate_id: RO:0002326
+  - subject: thiamine_synthesis
+    predicate: has input
+    object: pyrimidine_precursor
+    description: HMP supplies the pyrimidine portion of thiamin.
+    evidence:
+    - reference: DOI:10.1038/ismej.2014.61
+      snippet: thiamin biosynthetic pathway
+      notes: The other components of the pathway were predicted from the genome.
+    predicate_id: RO:0002233
+  - subject: osmolyte_solute_binding_protein
+    predicate: enables
+    object: quaternary_ammonium_binding
+    description: The protein recognizes several osmolytes including glycine betaine.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: specificity for glycine betaine
+      notes: The experiment resolves the binding specificity despite a different annotation
+        for the sequence.
+    predicate_id: RO:0002327
+  - subject: quaternary_ammonium_binding
+    predicate: has input
+    object: glycine_betaine
+    description: Glycine betaine is one measured ligand.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: SAR11_1336 + glycine betaine
+      notes: The study measured binding to the protein.
+    predicate_id: RO:0002233
+  - subject: quaternary_ammonium_binding
+    predicate: contributes to
+    object: glycine_betaine_transport
+    description: Agreement between binding and uptake supports a role for this protein
+      in glycine betaine acquisition.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: matches the transport activity
+      notes: The protein assignment rests on a comparison with uptake by whole cells.
+    predicate_id: RO:0002326
+  - subject: glycine_betaine_transport
+    predicate: has input
+    object: glycine_betaine
+    description: The intact bacterium takes up the same osmolyte.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.14649
+      snippet: affinity for glycine betaine
+      notes: The uptake comparison concerns HTCC1062 and HTCC7211.
+    predicate_id: RO:0002233
+  - subject: glycine_betaine_transport
+    predicate: associated with
+    object: use_of_a_shared_osmolyte_transporter
+    description: Competition between osmolytes supports a shared uptake system.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.14649
+      snippet: transporting multiple substrates
+      notes: The data support substrate overlap without requiring every substrate
+        to have the same fate.
+    predicate_id: biolink:associated_with
+  - subject: use_of_a_shared_osmolyte_transporter
+    predicate: associated with
+    object: streamlining_trait
+    description: Broad recognition lets a small set of transporters cover several
+      substrates in this example.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: limited number of transporters
+      notes: The authors tested this hypothesis and found that most binding proteins
+        actually showed narrow specificity.
     predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-06-05T00:00:00Z'
@@ -202,4 +450,13 @@ curation_history:
     present on oligotrophic.yaml causal_graphs[0].edges[2].evidence[0]) to record-level
     evidence[0] to match definition_source (Cycle 5 Stage 5 remediation of F-C5S4-DEF-SRC-003
     in group G-C5S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-18T20:20:59Z'
+  curator: codex
+  action: SEPARATE_STREAMLINING_SELECTION_FROM_MEASURED_NUTRIENT_DEPENDENCIES
+  changes: Separate the evolutionary hypothesis from direct observations in SAR11
+    and Prochlorococcus. Distinguish HMP dependence in HTCC1062 from transport in
+    HTCC7211. Assign the verified HTCC1062 binding protein to osmolytes and keep ThiV
+    tentative. Retain the model evidence for metabolic exchange with its inferential
+    limits.
   llm_assisted: true

@@ -24,14 +24,32 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (non-hemolytic-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
-definition_source: DOI:10.14202/vetworld.2025.3622-3630
+- timestamp: '2026-12-26T15:47:16Z'
+  curator: codex
+  action: CLASSIFY_NON_HEMOLYTIC_OBSERVATION_AND_VERIFY_EXAMPLE
+  changes: Ground the definition in METPO and distinguish a negative reading from
+    a genetic cause or safety conclusion. Record WiKim39 as a strain-specific example
+    and link the open question to the reported result. Preserve the neutral parent
+    pending ontology review.
+  llm_assisted: true
+definition_source: https://w3id.org/metpo/1005027
 evidence:
 - reference: DOI:10.14202/vetworld.2025.3622-3630
   snippet: Hemolysis testing revealed γ-hemolysis for all strains, confirming non-hemolytic
     and non-pathogenic properties.
-  notes: Petjul et al. examined hemolytic patterns on Columbia agar supplemented with
-    5% sheep blood and reported gamma hemolysis for all assayed Bacillus isolates,
-    supporting non-hemolysis as absence of red-blood-cell lysis on blood agar.
+  notes: Petjul et al. report gamma hemolysis for the isolates they examined. The
+    excerpt is retained from the earlier review. Its broader claim about pathogenicity
+    does not follow from the hemolysis result alone.
+- reference: DOI:10.1099/ijsem.0.002327
+  snippet: WiKim39T showed non-haemolysis (γ-haemolysis) and tellurite tolerance.
+  notes: Jung et al. report the non-hemolytic phenotype of the type strain of Lactobacillus
+    allii. The superscript T identifies the type strain. The authors report tellurite
+    tolerance separately.
+- reference: DOI:10.3390/microorganisms12040776
+  snippet: Both strains exhibited γ-hemolysis, indicating no hemolytic activity
+  notes: Lee et al. report this result for Limosilactobacillus mucosae NK41 and Bifidobacterium
+    longum NK46. Figure 4a concerns hemolysis. The other panel concerns a different
+    activity.
 discussions:
 - discussion_id: non-hemolytic-parent-gap
   prompt: Resolve a neutral parent axis for absence of hemolysis before narrowing
@@ -45,15 +63,17 @@ discussions:
   posed_by: codex
   posed_date: '2026-09-11'
 - discussion_id: non-hemolytic-causal-graph-source-gap
-  prompt: Add primary literature evidence for the genetic absence of hemolysin/cytolysin
-    operons in gamma-hemolytic strains before considering a mechanism representation.
+  prompt: What explains the absence of detectable red cell lysis in an individual
+    strain?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: This record represents a negative diagnostic phenotype (gamma-hemolysis
-    / absence of red-blood-cell lysis in DOI:10.14202/vetworld.2025.3622-3630) supported
-    by a single screening snippet without a canonical example.
+  - causal_graphs#non_hemolytic_result
+  rationale: The scoring rule explains how the authors classified the observation.
+    The same classification can apply to different organisms. The result alone does
+    not identify a missing gene, establish what happens under other conditions or
+    demonstrate that an organism is harmless. A biological explanation requires independent
+    evidence in the strain where the observation was made.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
@@ -61,6 +81,62 @@ discussions:
     supports: PARTIAL
     snippet: Hemolysis testing revealed γ-hemolysis for all strains, confirming non-hemolytic
       and non-pathogenic properties.
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    explanation: The earlier excerpt reports the same reading for several isolates.
+      Its conclusion about pathogenicity needs separate evidence. The reading alone
+      does not explain why those isolates showed no lysis.
+canonical_examples:
+- taxon_id: NCBITaxon:1847728
+  taxon_label: Companilactobacillus allii
+  reference: DOI:10.1099/ijsem.0.002327
+  note: Jung et al. report gamma hemolysis for WiKim39, the type strain of the species
+    they described as Lactobacillus allii. The taxonomy entry for Companilactobacillus
+    allii retains that name and the strain aliases KCTC 21077 and JCM 31938. The observation
+    applies to WiKim39.
+causal_graphs:
+- graph_id: non_hemolytic_observation
+  title: How an observation of no visible halo supports a non-hemolytic classification
+  description: Lee and colleagues identify the reading they call gamma hemolysis.
+    Jung and colleagues use that term for the absence of hemolysis in a named strain.
+  scope_status: NONMECHANISTIC
+  scope_notes: This graph records the interpretation of an observation. The word hemolysis
+    in the name of the gamma category can be misleading because this category denotes
+    no detectable lysis. The graph leaves the biological cause in each strain open.
+    It makes no claim about pathogenicity or about other conditions.
+  nodes:
+  - node_id: no_visible_halo
+    label: no visible halo around a colony
+    node_type: QUALITY
+    description: The observer sees neither a greenish halo nor a clear one.
+  - node_id: gamma_hemolysis_reading
+    label: gamma hemolysis
+    node_type: STATE
+    description: The negative category in the scoring system described by Lee and
+      colleagues.
+  - node_id: non_hemolytic_result
+    label: non-hemolytic
+    node_type: TRAIT
+    grounding: METPO:1005027
+    description: No red cell lysis was detected in the reported observation.
+  edges:
+  - subject: no_visible_halo
+    predicate: defines
+    object: gamma_hemolysis_reading
+    description: The authors score the absence of a visible halo as gamma hemolysis.
+    evidence:
+    - reference: DOI:10.3390/microorganisms12040776
+      snippet: The presence of a greenish, clear, or no halo surrounding the colonies
+        was respectively considered as α-hemolysis, β-hemolysis, or γ-hemolysis.
+      notes: The authors give the three readings in order. The third observation corresponds
+        to the gamma category.
+    predicate_id: METPO:2007500
+  - subject: gamma_hemolysis_reading
+    predicate: defines
+    object: non_hemolytic_result
+    description: The gamma category denotes a non-hemolytic observation.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.002327
+      snippet: WiKim39T showed non-haemolysis (γ-haemolysis)
+      notes: The paired terms explicitly identify gamma hemolysis with non-hemolysis.
+        This independent report supports the meaning of the category. The scoring
+        rule comes from the separate study by Lee et al.
+    predicate_id: METPO:2007500

@@ -1,8 +1,8 @@
 identifier: METPO:1000468
 label: NaCl optimum high
-definition: A NaCl optimum phenotype with the best-growth NaCl concentration above
-  approximately 8% (w/v), corresponding to extreme-halophile physiology.
-definition_source: DOI:10.1093/femsre/fuy009
+definition: A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations
+  above approximately 8% (w/v).
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -16,178 +16,86 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: extreme halophile
-  notes: Osmoadaptation review supports >8% NaCl optimum as the extreme-halophile
-    category.
-- reference: DOI:10.1186/1746-1448-4-2
-  snippet: KCl accumulating Halobacterium salinarum
-  notes: Saline-Systems review supports the salt-in (intracellular KCl) strategy as
-    the mechanism for extreme-halophile growth.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 4 categories (<1, ≥1-3, ≥3-8, ≥8)
+  notes: Table 1 lists these cutoffs in the NaCl_opt row. METPO supplies the boundaries
+    used for this record.
+- reference: DOI:10.1128/aem.02702-13
+  snippet: Wallemia ichthyophaga is a fungus
+  notes: The example concerns a halophilic fungus. The authors measured growth over
+    a series of salinities.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Salinity for optimal strain growth
+  notes: The later BactoTraits release distinguishes growth intervals from optima.
+    It uses a boundary at 4% where the earlier classification uses 3%.
 canonical_examples:
 - taxon_id: NCBITaxon:245174
   taxon_label: Wallemia ichthyophaga
   reference: DOI:10.1128/aem.02702-13
-  note: Extremely halophilic fungus whose NaCl optimum was determined kinetically
-    from exponential-phase doubling times across a salinity series. The reported 15-20%
-    (w/v) optimum lies wholly above this bin's >8% (w/v) threshold. The same organism
-    grows from 10% to saturated (~32%) NaCl; that wider interval is its growth range,
-    not its optimum.
+  note: Wallemia ichthyophaga grew best at 15 to 20% (w/v) NaCl. Its observed growth
+    interval extended from 10% to saturation.
 causal_graphs:
-- graph_id: nacl_optimum_high_extreme_halophile
-  title: NaCl-optimum-high extreme-halophile setpoint
+- graph_id: optimal_nacl_interval_in_wallemia_ichthyophaga
+  title: Optimal growth of Wallemia ichthyophaga at 15 to 20% NaCl
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking salt-in ion-accumulation strategy under hypersaline
-    NaCl to a >8% (w/v) NaCl-optimum (extreme halophile).
+  scope_notes: The optimum pertains to the fungal growth study. The concentration
+    alone does not identify the process responsible for this optimum.
+  description: This fungus grew from 10% (w/v) NaCl to saturation. Its best growth
+    occurred within a narrower interval from 15 to 20%.
   nodes:
-  - node_id: nacl_optimum_high_trait
+  - node_id: nacl_optimum_high
     label: NaCl optimum high
     node_type: TRAIT
+    description: A NaCl optimum phenotype in which the best growth occurs at NaCl
+      concentrations above approximately 8% (w/v).
     grounding: METPO:1000468
-    description: NaCl optimum exceeding ~8% w/v.
   - node_id: nacl_optimum
     label: NaCl optimum
     node_type: TRAIT
+    description: The concentration or interval that the study identifies as best for
+      growth.
     grounding: METPO:1000333
-    description: NaCl concentration supporting maximal growth.
-  - node_id: hypersaline_nacl
-    label: hypersaline NaCl
-    node_type: ENVIRONMENTAL_FACTOR
-    description: External NaCl above ~8% w/v, typical of brines and salt lakes.
-  - node_id: salt_in_strategy
-    label: salt-in strategy
-    node_type: BIOLOGICAL_PROCESS
-    description: Intracellular K+ accumulation balancing high external NaCl osmotic
-      activity.
-    grounding: METPO:1007720
-  - node_id: intracellular_kcl
-    label: intracellular KCl concentration
+  - node_id: nacl_range
+    label: NaCl range
+    node_type: TRAIT
+    description: The observed interval of NaCl concentrations that permit growth of
+      the study organism.
+    grounding: METPO:1000334
+  - node_id: sodium_chloride
+    label: sodium chloride
     node_type: CHEMICAL
-    description: High cytoplasmic potassium chloride (>3 M) balancing external osmolarity
-      in salt-in halophiles.
-  - node_id: potassium_uptake_system
-    label: potassium uptake system
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: K+ transporters/channels (Trk-family) mediating potassium accumulation
-      for the salt-in strategy.
-  - node_id: na_h_antiporter
-    label: Na+/H+ antiporter
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Sodium/proton antiporter mediating Na+ exclusion and ion homeostasis
-      under high salt.
-  - node_id: acidic_proteome
-    label: acidic proteome
-    node_type: QUALITY
-    description: Proteome enriched in acidic residues (Asp/Glu) with low median pI,
-      hallmark of salt-in halophiles.
-  - node_id: protein_function_high_salinity
-    label: protein function at high salinity
-    node_type: MOLECULAR_FUNCTION
-    description: Maintenance of protein structure and activity at molar intracellular
-      salt concentrations.
-  - node_id: acidic_aa_content
-    label: increased acidic amino-acid content
-    node_type: QUALITY
-    description: Elevated Asp/Glu content in proteins promoting solubility in high
-      intracellular KCl.
-  - node_id: protein_solubility_high_salt
-    label: protein solubility in high salt
-    node_type: QUALITY
-    description: Salt-induced stabilization and solubility of halophilic proteins
-      at high salinity.
+    description: The salt identified in the reported growth comparison.
+    grounding: CHEBI:26710
   edges:
-  - subject: hypersaline_nacl
-    predicate: selects for
-    object: salt_in_strategy
-    description: Hypersaline conditions select for intracellular ion-accumulation
-      osmoadaptation.
+  - subject: sodium_chloride
+    predicate: associated with
+    object: nacl_range
+    description: The reported growth interval starts at 10% NaCl and extends to saturation.
     evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: KCl accumulating Halobacterium salinarum
-      notes: Supports the salt-in strategy in extreme-halophile lineages.
-    predicate_id: METPO:2007401
-  - subject: salt_in_strategy
-    predicate: confers
-    object: nacl_optimum_high_trait
-    description: Salt-in ion accumulation yields a >8% NaCl-optimum setpoint.
+    - reference: DOI:10.1128/aem.02702-13
+      snippet: 10% (wt/vol) NaCl and saturated NaCl solution
+      notes: The authors give the lower limit as a mass per volume concentration.
+        They describe the upper limit by saturation.
+    predicate_id: biolink:associated_with
+  - subject: nacl_range
+    predicate: associated with
+    object: nacl_optimum
+    description: The authors identified 15 to 20% NaCl as optimal for growth.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: extreme halophile
-      notes: Supports the >8% optimum as the extreme-halophile outcome.
-    predicate_id: METPO:2007700
-  - subject: nacl_optimum_high_trait
+    - reference: DOI:10.1128/aem.02702-13
+      snippet: between 15 and 20% (wt/vol) NaCl
+      notes: This optimum interval falls above the lower limit for detectable growth.
+    predicate_id: biolink:associated_with
+  - subject: nacl_optimum_high
     predicate: is a
     object: nacl_optimum
-    description: NaCl optimum high is a quantitative bin of the NaCl-optimum phenotype.
+    description: Even the lower endpoint of the optimum, 15%, exceeds 8%.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: optimal NaCl
-      notes: Supports >8% optimum as a value within the NaCl-optimum distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: NaCl concentration for optimal strain growth
+      notes: Table 1 gives the optimum its own row. The endpoints of the growth interval
+        need not be optimal.
     predicate_id: rdfs:subClassOf
-  - subject: salt_in_strategy
-    predicate: increases
-    object: intracellular_kcl
-    description: Salt-in osmoadaptation accumulates high intracellular KCl.
-    evidence:
-    - reference: DOI:10.1002/pro.5003
-      notes: Halophiles accumulate intracellular concentrations of potassium chloride
-        even above 3 M.
-    predicate_id: RO:0002213
-  - subject: salt_in_strategy
-    predicate: requires
-    object: potassium_uptake_system
-    description: Salt-in strategy depends on K+ uptake systems to accumulate cytoplasmic
-      potassium.
-    evidence:
-    - reference: DOI:10.1002/pro.5003
-      notes: Upregulating potassium-selective ion channels supports salt-in K+ accumulation.
-  - subject: na_h_antiporter
-    predicate: supports
-    object: salt_in_strategy
-    description: Na+/H+ antiporter activity supports salt-in osmoadaptation via Na+
-      exclusion.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: Na+ extrusion via Na+/H+ antiporters driven by a proton electrochemical
-        gradient.
-  - subject: intracellular_kcl
-    predicate: selects for
-    object: acidic_proteome
-    description: High intracellular KCl selects for an acidic proteome.
-    evidence:
-    - reference: DOI:10.1038/s41559-024-02505-6
-      notes: The salt-in strategy is concomitant with an excess of acidic amino acids.
-    predicate_id: METPO:2007401
-  - subject: acidic_proteome
-    predicate: enables
-    object: protein_function_high_salinity
-    description: Acidic proteome enables protein function at high salinity.
-    evidence:
-    - reference: DOI:10.1038/s41559-024-02505-6
-      notes: Proteome acidification preserves protein structure/function under high
-        intracellular salt.
-    predicate_id: RO:0002327
-  - subject: acidic_aa_content
-    predicate: increases
-    object: protein_solubility_high_salt
-    description: Increased acidic amino-acid content increases protein solubility
-      in high salt.
-    evidence:
-    - reference: DOI:10.1002/pro.5003
-      notes: Increase the number of short, polar and acidic amino acids to improve
-        salt-induced stabilization and solubility.
-    predicate_id: RO:0002213
 curation_history:
 - timestamp: '2026-05-05T01:35:46.835295+00:00'
   curator: seed_from_metpo
@@ -284,4 +192,10 @@ curation_history:
     from the NaCl-optimum parent under the #478 most-specific-placement policy. Its
     complete measured optimum interval, 15-20% (w/v), is above this bin''s >8% (w/v)
     threshold.'
+  llm_assisted: true
+- timestamp: '2026-12-19T06:54:30Z'
+  curator: codex
+  action: VERIFY_OPTIMAL_NACL_INTERVAL_IN_WALLEMIA
+  changes: Keep the Wallemia example on the most specific optimum class and distinguish
+    optimal growth from detectable growth at lower and higher NaCl concentrations.
   llm_assisted: true

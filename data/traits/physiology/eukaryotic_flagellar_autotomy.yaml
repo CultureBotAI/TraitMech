@@ -12,26 +12,33 @@ evidence:
 - reference: DOI:10.1186/1471-2121-4-11
   snippet: fla10 cells lose flagella by deflagellation at 33 degrees C.
   notes: Parker and Quarmby 2003, PMID:12930563, PMCID:PMC194436, scientific abstract
-    Results, second sentence. Direct MED text match; native VERIFIED applies to that
+    Results, second sentence. Direct MED text match. Native VERIFIED applies to that
     text, not the PDF degree-symbol typography. Background distinguishes basal axonemal
     severing from resorption. The quoted response concerns source-named Chlamydomonas
     fla10 in calcium-containing medium, not reference strain WTB214. Released flagella
-    were counted per 100 cells, with the initial count subtracted; lengths are a separate
+    were counted per 100 cells, with the initial count subtracted. Lengths are a separate
     endpoint. Low calcium is not calcium-free, and buffer exchange is a confound.
-    All twelve main PDF pages and eight figures were inspected. No universal IFT or
-    calcium requirement follows.
+    An earlier assessment covered all 12 PDF pages and eight figures. No universal
+    IFT or calcium requirement follows. Fresh native article text, all eight captions
+    and the exact MED abstract excerpt were checked on 2026-12-15. The earlier PDF/image
+    inspection remains historical. Fixed-cell lengths are nested within cultures and
+    are not release trajectories.
 - reference: DOI:10.1534/g3.116.034264
   snippet: Wild-type cells deflagellate completely in response to pH shock or dibucaine,
     regardless of the temperature
   notes: Hilton et al. 2016, PMID:27520959, PMCID:PMC5068960.1, page 3416, Results
     and Discussion subsection ADF2 and ADF4 remain unassigned, first paragraph and
-    Figure 4A. Contiguous JATS and typeset match; native NOT_IN_ABSTRACT retained.
-    The comparison is 21 versus 33 degrees C after six hours, not every temperature.
-    The assay scores the control-normalized decrease in biflagellate cells per 100
-    cells, not a direct count of released flagella or proof that every responding
-    cell loses both. Figure 4A reports three independent experiments with SD. All
-    ten main pages, four figures and three tables were inspected; supplements remain
-    unread. Phototaxis screening alone is not the shedding endpoint.
+    Figure 4A. The passage matches both the XML and typeset text. Native NOT_IN_ABSTRACT
+    retained. The comparison is 21 versus 33 degrees C after six hours, not every
+    temperature. The assay scores the control-normalized decrease in biflagellate
+    cells per 100 cells, not a direct count of released flagella or proof that every
+    responding cell loses both. Figure 4A reports three independent experiments with
+    SD. All ten main pages, four figures and three tables were inspected. The 2026-12-15
+    review also covered all three original supplementary tables. Table S1 contains
+    25 rows for 24 unique displayed sample names, including two adf1-3R runs. These
+    are not independent phenotype replicates. The primary 29-strain WGS statement
+    and supplementary sample listing are not treated as identical denominators. Phototaxis
+    screening alone is not the shedding endpoint.
 discussions:
 - discussion_id: eukaryotic-flagellar-autotomy-scope
   prompt: Review the basal axonemal shedding endpoint and its phenotype parent.
@@ -68,16 +75,18 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-15'
 - discussion_id: eukaryotic-flagellar-autotomy-mechanism
-  prompt: Keep the shedding phenotype separate from universal katanin or sequence-based
-    mechanism claims.
+  prompt: Resolve molecular ordering, the native severing catalyst and stimulus-specific
+    protein roles.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: A protein-resolved graph requires taxon-paired authority-checked accessions
-    and edge-specific experiments. Domain, motif, gene or mutant names alone do not
-    establish the organismal phenotype. The p60 study constrains a proposed universal
-    severing mechanism; it does not establish dispensability of every katanin function.
-    No universal FA1, FA2, TRP15, IFT or calcium requirement is asserted. Mechanisms
-    are deferred, not claimed absent.
+  rationale: The genetic comparisons implicate Fa2, TRP15 and FAP16. Their order of
+    action remains unknown. The K46R mutation may impair kinase activity, TRP15 may
+    carry calcium and FAP16 may serve a docking function. None of these molecular
+    steps was measured directly. Rescue with multigene fragments leaves the sufficiency
+    of the individual genes unresolved. Cells still shed flagella in the tested p60
+    mutants and after transcript knockdown. Residual protein function remains possible.
+    Identifying the severing enzyme, kinase substrate and calcium sensor will require
+    separate evidence for each step, taxon and stimulus.
   evidence:
   - reference: DOI:10.1242/jcs.096941
     reference_title: PF19 encodes the p60 catalytic subunit of katanin and is required
@@ -88,28 +97,36 @@ discussions:
     explanation: Supports the bounded mechanistic limitation, not an additional definition
       citation or a claim that every katanin function is dispensable.
     notes: Dymek and Smith 2012, PMID:22467860, PMCID:PMC3516377, Discussion subsection
-      Is katanin required for flagellar excision in Chlamydomonas? Direct HTML match;
-      native NOT_IN_ABSTRACT retained. Main text and all six figures were inspected;
-      supplements were not. Figure 5A assays cellular shedding; Figure 2 assays purified
+      Is katanin required for flagellar excision in Chlamydomonas? Direct HTML match.
+      Native NOT_IN_ABSTRACT retained. Main text and all six figures were inspected.
+      Supplements were not. Figure 5A assays cellular shedding. Figure 2 assays purified
       protein. Transcript knockdown is not verified protein depletion. The reference
-      A54-e18 carries listed mutations, and the tested mutants are not nulls.
+      A54-e18 carries listed mutations, and the tested mutants are not nulls. Fresh
+      reading on 2026-12-15 covers all main text and six captions, with original pixels
+      specifically for Figures 2 and 5. The earlier all-figure assessment remains
+      historical. Figure 5A plots WT, p60-GFP, pf19, pf15, pf15pf19 and A5. All three
+      amiRNA strains are described in text, but G3/H6 have no separate bars. The n=100
+      axis is a cell count without a stated independent-culture denominator. Premitotic
+      remnants in Figure 5B are a different endpoint.
   posed_by: codex
   posed_date: '2026-10-15'
+  attaches_to:
+  - causal_graphs#eukauto_chlamydomonas_genetic_contributions
 - discussion_id: eukaryotic-flagellar-autotomy-provenance
-  prompt: Resolve strain provenance and preserve source-access limits before adding
-    canonical taxa.
+  prompt: Resolve historical experimental-stock sequences and retain source-access
+    and annotation limits.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Study organism and strain names remain qualified observations, not canonical
-    taxon assertions. Distinct papers from the Quarmby group are not independent-laboratory
-    replication. MED/Crossref fields and available PubMed/publisher records were checked
-    for notices; this is not comprehensive correction/retraction clearance. Publisher
-    DOI requests failed in the follow-up, some PMC requests returned challenge pages,
-    and the 2003 PubMed page yielded no usable text. Those failures do not negate
-    earlier directly retrieved primary materials, but are not successful source checks.
-    The 2016 supplementary index digest mismatch remains recorded; nine substantive
-    assets matched supplied digests. No paid research, human sign-off or raw-data
-    reanalysis is implied.
+  rationale: The phenotype example comes from 137c/CC-125. The Fa2 reference comes
+    from CC-503/cw92 mt+ (GCA_000002595.3). Neither identifies the sequences of S1D2/CC-2290,
+    B214/G1 or all mutant stocks. The review covered the article text, selected original
+    figures, the complete Hilton PDF and all three supplementary tables. The new full
+    archive listing and selected PDF digests were checked separately from the earlier
+    index discrepancy. Allele numbering, gene models, splice sites, predicted lengths,
+    primer positions and variant calls still need reconciliation. Some Fa2 and Dymek
+    panels and the Dymek supplements remain outside this review. Metadata and access
+    challenges were excluded. The papers overlap in authorship. Independent replication,
+    raw-data reanalysis, exhaustive notice checks and human review remain open.
   posed_by: codex
   posed_date: '2026-10-15'
 curation_history:
@@ -125,3 +142,192 @@ curation_history:
     or universal protein requirement is inferred. The timestamp records observed acceptance,
     not a reconstructed acquisition time.
   llm_assisted: true
+- timestamp: '2026-12-16T06:43:11Z'
+  curator: codex
+  action: ADD_CHLAMYDOMONAS_AUTOTOMY_PROTEIN_CONTRIBUTIONS
+  changes: Separate stimulus-induced basal release from progressive resorption. Fa2,
+    TRP15 and FAP16 have parallel genetic support. The graph leaves molecular order,
+    the severing catalyst, Fa2 substrates and direct TRP15 conductance unresolved.
+    Distinguish stimulus, genotype and sampling limits. Retain the different gene
+    models and seven assigned adf1 alleles. Link the qualified Fa2 sequence to its
+    reference proteome and the phenotype to the reported laboratory material. Check
+    eight excerpts against the selected originals, including the p60 limitation. Preserve
+    the definition, hierarchy and earlier history.
+  llm_assisted: true
+causal_graphs:
+- graph_id: eukauto_chlamydomonas_genetic_contributions
+  title: Genetic contributions to flagellar shedding in Chlamydomonas
+  description: In Chlamydomonas reinhardtii, mutations in FA2, TRP15 or FAP16 impair
+    the release of flagella in response to acid. These experiments leave the order
+    of action unresolved.
+  scope_status: MECHANISTIC
+  scope_notes: Three lines of genetic evidence converge on shedding near the axoneme
+    base. Wild-type FA2 restores the response in fa2-1, whereas K46R fails to do so.
+    Seven adf1 alleles implicate TRP15 and two adf3 alleles implicate FAP16. Both
+    genomic rescue fragments contain several genes, so neither experiment establishes
+    that one protein suffices. The responses to acid and dibucaine differ. The studies
+    also differ in strain, temperature and how they score flagellar loss. The enzyme
+    that cuts the axoneme, the native Fa2 substrate, TRP15 conductance and FAP16 interactions
+    remain open questions. Experiments with p60 constrain the proposed role of katanin
+    but leave some functions possible. These findings concern induced shedding in
+    this alga. They do not establish family-wide requirements or explain resorption
+    or premitotic basal-body release.
+  nodes:
+  - node_id: eukauto_fa2
+    label: NIMA-family protein kinase
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR051131
+    gene_symbols:
+    - FA2
+    description: Fa2 is a NIMA-related kinase that contributes to induced flagellar
+      shedding. The genetic comparison leaves its catalytic activity and substrate
+      unresolved.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A2K3DLA6
+      protein_label: Fa2 NIMA-related protein kinase
+      gene_symbol: CHLRE_07g351150v5
+      taxon_id: NCBITaxon:3055
+      taxon_label: Chlamydomonas reinhardtii
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-15'
+      entry_version: 3
+      sequence_version: 1
+      proteome_id: UP000006906
+      role: Fa2 contributes to induced deflagellation. The reference sequence matches
+        all 618 residues of the earlier Fa2 entry.
+      evidence:
+      - reference: DOI:10.1091/mbc.E04-07-0571
+        snippet: Fa2p is an axonemal protein
+        notes: Mahjoub et al. (2004, PMID:15371535), Figures 1, 4 and 7. Tagged wild-type
+          FA2 restores pH-induced shedding in fa2-1. K46R fails despite comparable
+          expression and proximal localization. The authors inferred loss of kinase
+          activity by analogy. The study includes B214, G1, cc620/cc621 and laboratory
+          fa2 alleles. Q8S3U7 links the original characterization (PMID:11950892)
+          and XP_001692604.1 but lacks a qualifying proteome or PDB link. A0A2K3DLA6
+          shares the complete sequence and RefSeq locus. Entry version 3, sequence
+          version 1, belongs to UP000006906 for CC-503 (GCA_000002595.3). This reference
+          does not authenticate the experimental stocks, HA tag or K46R construct.
+  - node_id: eukauto_trp15
+    label: TRP15 protein
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - ADF1
+    - TRP15
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The algal protein falls outside the established metazoan TRP
+      subfamilies in the published phylogeny. IPR002153 refers to the narrower canonical
+      TRPC family. The graph therefore retains the name TRP15. The current A0A2K3DEN8
+      locus record leaves discrepancies in the historical gene model and variant numbering
+      unresolved. Neither calcium selectivity nor acid gating was measured directly.
+    description: Mutations at the ADF1 locus implicate TRP15 in acid-induced flagellar
+      loss. Its proposed role in calcium entry remains untested in these assays.
+  - node_id: eukauto_fap16
+    label: EML-like WD-repeat protein
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR050630
+    gene_symbols:
+    - ADF3
+    - FAP16
+    description: FAP16 is an EML-like WD-repeat protein implicated by two adf3 alleles.
+      The family annotation supports its identity. The functional evidence comes from
+      genetics. The A0A2K3DR49 locus record cannot verify the sequence of each experimental
+      strain. Direct docking and severing remain hypotheses.
+  - node_id: eukauto_basal_release
+    label: stimulus-induced basal axoneme release
+    node_type: BIOLOGICAL_PROCESS
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Among the GO candidates examined, cilium disassembly (GO:0061523)
+      includes resorption and microtubule severing (GO:0051013) omits the site and
+      organelle release. GO:0008568 specifies an ATPase activity that the experiments
+      did not establish for these proteins. GO:0008351 is obsolete. A descriptive
+      label captures the measured response pending an exact match.
+    description: A stimulus triggers severing near the axoneme base and releases the
+      flagellum. Progressive shortening of a retained flagellum is a separate endpoint.
+  - node_id: eukauto_trait
+    label: eukaryotic flagellar autotomy
+    node_type: TRAIT
+    grounding: traitmech:000731
+    description: The ability to shed a flagellum by regulated severing near its base.
+  edges:
+  - subject: eukauto_fa2
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: eukauto_basal_release
+    description: Fa2 helps cells shed their flagella after a change in pH.
+    evidence:
+    - reference: DOI:10.1091/mbc.E04-07-0571
+      snippet: none of the cells expressing the Fa2p-HA-K46R were rescued
+      notes: Mahjoub et al. (2004), Results and Figures 1 and 7. The tagged wild-type
+        construct restores shedding and K46R does not. About 18% of 33 K46R transformants
+        and 30% of 65 wild-type transformants expressed the constructs. Expression,
+        localization, cell size and mitotic progression help distinguish the shedding
+        defect from other effects of the mutation. The volume assay sampled 100 cells
+        per culture and the time course sampled 300 fixed cells per time point. These
+        are cell counts. Proximal localization in Figure 4 leaves the source of force
+        and the phosphorylation target unknown.
+  - subject: eukauto_trp15
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: eukauto_basal_release
+    description: TRP15 contributes to flagellar loss in response to acid.
+    evidence:
+    - reference: DOI:10.1534/g3.116.034264
+      snippet: ADF1 encodes TRP15
+      notes: Hilton et al. (2016), Figures 1 and 2, Table 3 and Tables S1 and S2.
+        Six protein variants and the adf1-3 deletion account for seven adf1 alleles.
+        Mapping, coding lesions, backcrosses and recovery of regional sequence coverage
+        support the assignment. A 47.3 kb fragment containing 11 genes rescued one
+        transformant among at least 250 screened. The current sequence agrees at six
+        variant starts. Figure 2 gives L138FS where Table 3 gives L139fsX221. Table
+        3 gives Cre09.g396142 where Figure 1 and Table S2 give Cre09.g397142. Figure
+        1C reports SD across three independent experiments and Figure 2B reports SEM
+        across at least two. The assay measured the relative decrease in biflagellate
+        cells. Some mutants retained a response. The authors proposed acid-activated
+        calcium entry without measuring conductance.
+  - subject: eukauto_fap16
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: eukauto_basal_release
+    description: FAP16 contributes to the acid response. The mutants retain much of
+      their response to dibucaine.
+    evidence:
+    - reference: DOI:10.1534/g3.116.034264
+      snippet: ADF3 encodes the flagellar protein FAP16
+      notes: Hilton et al. (2016), Figure 3, Table 3 and Table S3. Both adf3 alleles
+        carry FAP16 lesions and show condition-dependent defects. Each yielded one
+        rescued line among 200 screened. The 73 kb fragment contains ten genes. Despite
+        differences in local read coverage, FAP16 was the only gene in that region
+        with called variants in both mutants. The Results and Table 3 disagree about
+        the splice site and exon. The Y841* annotation also conflicts with the predicted
+        700-residue product in Figure 3. Panels A and B show SD across two and four
+        independent experiments, respectively. The proposed link between signaling
+        and severing has no direct binding, localization or calcium-sensing test here.
+  - subject: eukauto_basal_release
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: eukauto_trait
+    description: Regulated release by basal axonemal severing produces the shedding
+      phenotype.
+    evidence:
+    - reference: DOI:10.1186/1471-2121-4-11
+      snippet: active severing of the axoneme at the base of the flagellum
+      notes: Parker and Quarmby (2003), Abstract, Background, Methods and Figure 1.
+        The authors counted free flagella per 100 cells after six hours and subtracted
+        the starting count, using at least three independent cultures. At 33 °C in
+        calcium-containing media, fla10 and fla2 shed flagella and B214 lacked the
+        same temperature response. Low-calcium HEPES contained traces of calcium without
+        a chelator, and cells needed time to adapt after buffer exchange. Free flagella
+        distinguish release from shortening in fixed samples. Figure 8 proposes regulatory
+        and severing complexes. This endpoint alone cannot establish those intermediates
+        or the sufficiency of any one protein.
+canonical_examples:
+- taxon_id: NCBITaxon:3055
+  taxon_label: Chlamydomonas reinhardtii
+  reference: DOI:10.1534/g3.116.034264
+  note: Hilton et al. (2016), Methods and Figure 4A. The authors identify wild-type
+    137c mt+ as CC-125 and distinguish it from the mapping strain S1D2/CC-2290. The
+    temperature comparison used six hours at 21 or 33 °C. Three independent experiments
+    report the mean and SD of the control-normalized decrease in biflagellate cells
+    per 100 cells. This measures the response indirectly. The acid and dibucaine assays
+    were separate. Taxonomy records list 137c/CC-125 but cannot authenticate the assay
+    stock or equate it with the CC-503 reference genome.

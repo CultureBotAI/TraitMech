@@ -1,0 +1,11 @@
+# Ste2 contribution to fungal chemotropism
+
+[Sridhar et al. (2020)](https://doi.org/10.1038/s41598-020-67597-z) support a stimulus-specific Ste2 contribution to directional hyphal growth in Fusarium graminearum GZ-3639. Three deletion isolates lose the tested pheromone, wheat-head-exudate and horseradish-peroxidase responses; reintroduction restores them. Methionine attraction remains detectable. The graph connects this contribution to the measured growth response and then to the chemotropism phenotype.
+
+All seven original main figures, six supplementary figures and primer-table pages were inspected. The scoring procedure selects single germ tubes and restricted orientations. Deletion conidia are shorter, and nonsignificant growth comparisons do not establish equivalence. Primer/genotype labels, dimensional units and replication descriptions contain unresolved discrepancies. The graph uses qualitative contribution evidence without claiming direct ligand binding, an identified peroxidase-generated signal, a complete MAPK cascade or mediation of infection.
+
+The PH-1 reference protein I1RG07 matches the complete 386-residue translation of RefSeq XP_011318606.1. The native transcript names FGSG_02655, and published internal primers predict the reported 657-base-pair product. This supports a qualified reference bridge without asserting the complete sequence of the experimental GZ-3639 allele. The generic receptor node uses the whole Ste2-family identity; the organism-specific accession remains a protein example.
+
+[Rhoades et al. (2024)](https://doi.org/10.3390/toxins16090408), Table 1, identifies GZ3639 as a Kansas wheat isolate and lists PH-1 separately. This bounded provenance check, native species taxonomy and the measured wild-type response support a qualified species-level canonical example. The provenance study is not cited as a chemotropism experiment.
+
+Seven selected native objects include one reused family reference. The companion manifest records hashes, exact inspection limits and actual library receipt states. The 2020 root excerpt is shortened and reverified; the earlier definition source retains its historical scope. The polarity-neutral definition, hierarchy and PROPOSED status are preserved. This is author self-review.

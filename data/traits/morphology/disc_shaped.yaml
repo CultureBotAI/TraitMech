@@ -1,7 +1,7 @@
 identifier: METPO:1000689
 label: disc shaped
 definition: A cell shape in which an organism is flat and circular.
-definition_source: DOI:10.1099/ijs.0.65431-0
+definition_source: DOI:10.1038/s41467-024-45196-0
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -12,106 +12,260 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: cell shape is genetically determined
-  notes: Cell-shape review supports flat-disc geometry as a determined morphological
-    phenotype.
-- reference: DOI:10.1099/ijs.0.65431-0
-  snippet: flat square or disc-shaped cells
-  notes: Halophilic-archaea description supports flat disc-shaped cell morphology
-    in the wild.
+- reference: DOI:10.1038/s41467-024-45196-0
+  snippet: flat, polygonal pleomorphic disks
+  notes: The authors call the flat forms discs while allowing differences in outline.
+    The graph refers to the rounded members of this broader group.
+- reference: DOI:10.3389/fmicb.2023.1270665
+  snippet: closest to a circle
+  notes: The authors classified outlines with circularity from 0.8 to 1 as plates.
+    This measure of the face of a cell does not give its thickness.
 canonical_examples:
 - taxon_id: NCBITaxon:2246
   taxon_label: Haloferax volcanii
-  note: Pleomorphic haloarchaeon that forms flat disks in mid- and late-log growth;
-    the cited genetic and imaging study directly verifies this conditional disk state
-    and its DdfA dependence.
+  note: Haloferax volcanii can switch between rods and flat discs. The proportion
+    of disc forms changes during growth and differs between strains.
   reference: DOI:10.1038/s41467-024-45196-0
+- taxon_id: NCBITaxon:309800
+  taxon_label: Haloferax volcanii (strain DS2)
+  reference: DOI:10.3389/fmicb.2023.1270665
+  note: Figure 1 shows that plate cells predominate in the DS2 series. The protein
+    examples refer to DS2. The genetic comparisons used laboratory derivatives of
+    this strain.
 causal_graphs:
 - graph_id: disc_shaped_anisotropic_wall_growth
-  title: Disc-shape anisotropic cell-wall growth
-  description: DOI-backed graph linking anisotropic, planar peptidoglycan or S-layer
-    growth and suppressed axial extension to flat disc-shaped cell geometry.
-  scope_status: NONMECHANISTIC
-  scope_notes: This is a geometric shape classification; the cited sources do not
-    establish a taxon-matched protein determinant for disc geometry, so no token protein
-    node or example is added.
+  title: Formation and persistence of discs in Haloferax volcanii
+  description: As the population shifts from rods toward discs, DdfA supports the
+    change and volactin influences its timing. The later contribution of CetZ2 concerns
+    cells that have already returned to a plate shape.
+  scope_status: MECHANISTIC
+  scope_notes: The graph covers the rounded subset of the flat forms that the studies
+    call discs or plates. The reference strain DS2 and its derivatives differ in their
+    distributions of cell shape. DdfA and volactin were tested separately. The responses
+    do not establish an order of action or explain how thickness is controlled. Neither
+    a short rod nor a polygonal plate automatically meets the definition of a disc.
   nodes:
   - node_id: disc_shaped_trait
     label: disc shaped
     node_type: TRAIT
+    description: A cell shape in which an organism is flat and circular.
     grounding: METPO:1000689
-    description: Flat, circular cellular morphology.
-  - node_id: planar_envelope_growth
-    label: planar envelope growth
+  - node_id: archaeal_disk_determining_factor_a
+    label: disc formation factor DdfA
+    node_type: GENE_OR_PROTEIN
+    description: A protein required for the switch to discs in the genetic comparison.
+    gene_symbols:
+    - ddfA
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A384L0Y7
+      protein_label: Disk-determining factor A
+      gene_symbol: ddfA
+      taxon_id: NCBITaxon:309800
+      taxon_label: Haloferax volcanii (strain DS2)
+      entry_status: REVIEWED
+      proteome_id: UP000008243
+      retrieved_on: '2026-12-17'
+      entry_version: 23
+      sequence_version: 1
+      role: This entry identifies the DdfA locus. The native start is unresolved,
+        so the short database sequence cannot be assumed to represent the active form.
+      evidence:
+      - reference: DOI:10.1038/s41467-024-45196-0
+        snippet: disk-determining factor A
+        notes: The authors name HVO_2176 and distinguish the annotated protein from
+          the extended form that restored disc formation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR040624 describes one domain. It does not identify the full
+      DdfA protein, whose native amino terminus also remains uncertain.
+  - node_id: volactin
+    label: volactin
+    node_type: GENE_OR_PROTEIN
+    description: An actin relative that forms dynamic filaments and affects the timing
+      of a shape change.
+    gene_symbols:
+    - volA
+    protein_examples:
+    - uniprot_id: UniProtKB:D4GU28
+      protein_label: Volactin
+      gene_symbol: volA
+      taxon_id: NCBITaxon:309800
+      taxon_label: Haloferax volcanii (strain DS2)
+      entry_status: REVIEWED
+      proteome_id: UP000008243
+      retrieved_on: '2026-12-17'
+      entry_version: 52
+      sequence_version: 1
+      role: Volactin is the actin relative examined in the transition from rods to
+        discs.
+      evidence:
+      - reference: DOI:10.1038/s41467-024-45196-0
+        snippet: HVO_2015 as volactin
+        notes: The study connects this locus to the protein and distinguishes its
+          effect on the timing of the transition from its distribution within cells.
+    grounding: InterPro:IPR057363
+  - node_id: tubulin_like_cetz2
+    label: tubulin-like protein CetZ2
+    node_type: GENE_OR_PROTEIN
+    description: An archaeal tubulin relative associated with maintenance of plate
+      cells late in growth.
+    gene_symbols:
+    - cetZ2
+    protein_examples:
+    - uniprot_id: UniProtKB:D4GTC1
+      protein_label: Tubulin-like protein CetZ2
+      gene_symbol: cetZ2
+      taxon_id: NCBITaxon:309800
+      taxon_label: Haloferax volcanii (strain DS2)
+      entry_status: REVIEWED
+      proteome_id: UP000008243
+      retrieved_on: '2026-12-17'
+      entry_version: 77
+      sequence_version: 1
+      role: CetZ2 helps cells retain the plate form late in growth. Its paralogue
+        CetZ1 has a different role.
+      evidence:
+      - reference: DOI:10.1128/mbio.00854-26
+        snippet: tubulin-like protein CetZ2
+        notes: The study distinguishes CetZ2 from CetZ1. The reviewed entries assign
+          the two names to different loci.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR032907 includes both CetZ2 and the rod-promoting CetZ1. The
+      shared family would obscure which paralogue affected late cell shape.
+  - node_id: extracellular_disc_promoting_activity
+    label: extracellular activity that favors disc formation
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Material released by cells can shift the shape distribution of a
+      population toward discs.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The experiments measured a transferable activity in conditioned
+      medium. The chemical identity of the signal remains open.
+  - node_id: rod_to_plate_conversion
+    label: transition from rods to discs
     node_type: BIOLOGICAL_PROCESS
-    description: Cell-envelope (peptidoglycan or S-layer) expansion in a 2D plane.
-  - node_id: axial_extension_suppression
-    label: axial extension suppression
+    description: Elongated cells give way to a population with more flat, rounded
+      forms.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The transition names a direction of change between two cell shapes.
+      Neither endpoint alone identifies this process.
+  - node_id: stationary_plate_maintenance
+    label: retention of the plate form in stationary phase
     node_type: BIOLOGICAL_PROCESS
-    description: Reduced or absent extension along the orthogonal cell axis.
-  - node_id: flat_geometry
-    label: flat disc geometry
-    node_type: BIOLOGICAL_PROCESS
-    description: Resulting flat, plate-like cell body.
+    description: Cells retain a broad plate shape after the shift back from rods.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison distinguishes persistence after the transition
+      from initial disc formation. A general term for morphogenesis would merge these
+      events.
   - node_id: slayer_glycoprotein_maturation
-    label: S-layer glycoprotein C-terminal processing and lipid anchoring
+    label: processing and lipid attachment of surface proteins
     node_type: BIOLOGICAL_PROCESS
-    description: ArtA peptidase and Pss enzyme dependent C-terminal processing and
-      covalent lipid attachment of the surface (S-layer) glycoprotein.
-  - node_id: rod_shaped_state
-    label: rod-shaped morphology
-    node_type: STATE
-    description: Elongated rod cell type that disc/plate cells interconvert with.
+    description: Maturation of surface proteins includes attachment of lipid to the
+      surface layer glycoprotein.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The study monitors lipid labeling of one protein and proteolytic
+      processing of a second substrate. A single enzyme activity would conflate these
+      readouts.
+  - node_id: rounded_flat_plate_form
+    label: flat cell with a rounded face
+    node_type: QUALITY
+    description: The cell has a broad, nearly circular face and a small thickness
+      relative to its breadth.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The two dimensions matter together. A circular projection alone
+      could also represent a sphere.
   edges:
-  - subject: planar_envelope_growth
-    predicate: causes
-    object: flat_geometry
-    description: Planar envelope growth produces a 2D-expanded cell body.
-    evidence:
-    - reference: DOI:10.1099/ijs.0.65431-0
-      snippet: flat square or disc-shaped cells
-      notes: Supports planar envelope growth producing flat morphology in disc-shaped
-        halophiles.
-    predicate_id: biolink:causes
-  - subject: axial_extension_suppression
+  - subject: archaeal_disk_determining_factor_a
     predicate: contributes to
-    object: flat_geometry
-    description: Suppression of axial extension keeps cells thin.
+    object: rod_to_plate_conversion
+    description: The transition depends on DdfA in the tested background.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: cell shape is genetically determined
-      notes: Supports anisotropic growth as a control mechanism for cell shape.
+    - reference: DOI:10.1038/s41467-024-45196-0
+      snippet: DdfA is required to complete the transition to disks
+      notes: The mutant remained rod shaped in Figure 3. The authors report restoration
+        of discs with an extended form of DdfA. The annotated short form did not restore
+        the phenotype.
     predicate_id: RO:0002326
-  - subject: flat_geometry
-    predicate: manifests as
-    object: disc_shaped_trait
-    description: Flat geometry manifests the disc-shaped trait.
+  - subject: volactin
+    predicate: contributes to
+    object: rod_to_plate_conversion
+    description: Volactin helps the transition occur on time.
     evidence:
-    - reference: DOI:10.1099/ijs.0.65431-0
-      snippet: disc-shaped cells
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
+    - reference: DOI:10.1038/s41467-024-45196-0
+      snippet: they formed disks like wild type
+      notes: Figure 5 and the accompanying results show an excess of rods midway through
+        growth and a later recovery of discs. The cells retained some copies of the
+        gene. This comparison cannot establish the effect of complete loss.
+    predicate_id: RO:0002326
+  - subject: extracellular_disc_promoting_activity
+    predicate: contributes to
+    object: rod_to_plate_conversion
+    description: An extracellular signal can shift the population toward discs.
+    evidence:
+    - reference: DOI:10.1128/mbio.01036-26
+      snippet: resulting fraction of disk-shaped cells
+      notes: Figure 5e compares responses to conditioned medium. The response shifted
+        in the regulator mutant, but disc formation remained possible. This experiment
+        does not establish direct binding of the signal to a particular protein.
+    predicate_id: RO:0002326
+  - subject: tubulin_like_cetz2
+    predicate: contributes to
+    object: stationary_plate_maintenance
+    description: CetZ2 helps preserve a plate shape after the initial transition.
+    evidence:
+    - reference: DOI:10.1128/mbio.00854-26
+      snippet: more cell elongation in late stationary phase
+      notes: The difference in Figure 2 is strongest late in growth. The increase
+        in the reporter follows the return to plates, which argues against assigning
+        the initial transition to this increase.
+    predicate_id: RO:0002326
+  - subject: rod_to_plate_conversion
+    predicate: has output
+    object: rounded_flat_plate_form
+    description: The population gains plate cells, including forms that approach a
+      circular outline.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2023.1270665
+      snippet: The proportion of plate cells increased
+      notes: Figure 1 records changing frequencies of outline classes in DS2. It does
+        not follow the fate of each rod. The independently described flat discs can
+        also be polygonal.
+    predicate_id: RO:0002234
+  - subject: stationary_plate_maintenance
+    predicate: contributes to
+    object: rounded_flat_plate_form
+    description: Cells that retain the plate form remain less elongated than rods.
+    evidence:
+    - reference: DOI:10.1128/mbio.00854-26
+      snippet: mainly plate cells with some short rod shapes
+      notes: The late population in Figure 2 is a mixture. Circularity was measured
+        in the image plane. The authors also refer to plate cells as disc-like.
+    predicate_id: RO:0002326
   - subject: slayer_glycoprotein_maturation
-    predicate: enables
-    object: flat_geometry
-    description: C-terminal processing and lipid anchoring of the S-layer glycoprotein
-      is required for stable flat plate-shaped cell formation.
+    predicate: associated with
+    object: rounded_flat_plate_form
+    description: Cells with defects in surface protein maturation show a shift away
+      from the disc form.
     evidence:
-    - reference: DOI:10.1099/mic.0.001012
-      notes: Required for the C-terminal processing and covalent lipid attachment
-        of S-layer glycoprotein, required for effective and stable plate-shaped cell
-        formation.
-    predicate_id: RO:0002327
-  - subject: disc_shaped_trait
-    predicate: interconverts with
-    object: rod_shaped_state
-    description: Disc/plate cell type interconverts with the rod cell type as part
-      of regulated shape switching.
+    - reference: DOI:10.1128/mBio.00349-20
+      snippet: significantly enriched in rod-shaped cells
+      notes: In Figure 2 the H53 parent shows predominantly discs. The affected populations
+        show more rods, with some discs remaining in the two lipid biosynthesis comparisons.
+    - reference: DOI:10.1128/mBio.00349-20
+      snippet: lipid labeling of the SLG
+      notes: Figure 3 directly tests labeling in the HvPssA comparison. The assay
+        of proteolysis uses a separate substrate. The observations leave open whether
+        a change in this glycoprotein alone alters shape.
+    predicate_id: biolink:associated_with
+  - subject: rounded_flat_plate_form
+    predicate: confers
+    object: disc_shaped_trait
+    description: The flat forms with nearly circular faces exemplify the disc shape.
     evidence:
-    - reference: DOI:10.1038/nature13983
-      notes: H. volcanii exhibits interconvertible plate and rod cell types; transition
-        from a disk-shape to a rod-shape.
+    - reference: DOI:10.3389/fmicb.2023.1270665
+      snippet: a circularity between 1 and 0.8 included
+      notes: This is the study’s interval for a plate outline. It provides a practical
+        approximation to the round face in the definition. The genetic study separately
+        describes the flat morphology.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.897674+00:00'
   curator: seed_from_metpo
@@ -174,4 +328,12 @@ curation_history:
   changes: Added growth-phase-qualified Haloferax volcanii as a disk-shaped exemplar
     from this record's own research artifact and direct genetics/imaging source; NCBITaxon:2246
     and its current label were verified against NCBI.
+  llm_assisted: true
+- timestamp: '2026-12-17T11:10:29Z'
+  curator: codex
+  action: DISTINGUISH_DISC_FORMATION_TIMING_AND_MAINTENANCE
+  changes: Replace two unrelated citations with observations of flat cells and the
+    distribution of their outlines. Separate the requirement for DdfA, the delay in
+    the volactin comparison and the late contribution of CetZ2. Qualify the association
+    with surface protein maturation.
   llm_assisted: true

@@ -1,8 +1,9 @@
 identifier: METPO:1000482
 label: NaCl delta high
-definition: A NaCl delta phenotype with a growth-supporting NaCl breadth above approximately
-  8% (w/v), characteristic of extreme-euryhaline organisms.
-definition_source: DOI:10.1093/femsre/fuy009
+definition: A NaCl delta phenotype in which the difference between the highest and
+  lowest NaCl concentrations that support growth is more than approximately 8 percentage
+  points on a percent mass per volume scale.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,233 +14,140 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: salinity range
-  notes: Osmoadaptation review supports very wide salinity-tolerance breadths as the
-    extreme-euryhaline phenotype.
-- reference: DOI:10.1186/1746-1448-4-2
-  snippet: cope with the high salt concentrations
-  notes: Saline-Systems review supports combined osmolyte / salt-in flexibility as
-    the basis of very wide salinity tolerance.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 4 categories (<1, ≥1-3, ≥3-8, ≥8)
+  notes: Table 1 uses these thresholds for NaCl delta. The row distinguishes the width
+    from the individual concentrations that permit growth.
+- reference: DOI:10.1128/aem.02702-13
+  snippet: obligate halophily
+  notes: The authors describe an obligate halophile. A high lower limit for NaCl can
+    coexist with a wide interval of growth.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of salinity percentage in which a strain can grow
+  notes: The later BactoTraits release also uses the two limits to describe the span.
+    It uses different thresholds. The class here follows the release of METPO used
+    by TraitMech.
+- reference: DOI:10.3390/jof6040316
+  snippet: A. sydowii EXF-12860 grew on YMA with 1.0 M and 5.13 M NaCl
+  notes: The two concentrations in the same strain differ by 4.13 mol per litre. With
+    58.44 grams per mole for NaCl, that is about 241 grams per litre, or 24.1 percentage
+    points by mass per volume.
 canonical_examples:
-- taxon_id: NCBITaxon:75750
-  taxon_label: Aspergillus sydowii
-  reference: DOI:10.3389/fmicb.2022.840408
-  note: 'The artifact''s strongest illustrative phenotype for extreme euryhalinity:
-    grows from no added NaCl up to saturated (5.13 M) NaCl, noting growth at saturation
-    is weak. The cited multi-omics study establishes growth at 1 M and at saturated
-    NaCl; even that conservatively evidenced interval spans roughly 24 percentage
-    points w/v, far above the ~8% (w/v) bin threshold.'
 - taxon_id: NCBITaxon:245174
   taxon_label: Wallemia ichthyophaga
   reference: DOI:10.1128/aem.02702-13
-  note: Measured NaCl growth range of 10% to saturated (~32% w/v) with a 15-20% optimum,
-    a ~22% (w/v) breadth, from the osmoadaptation study that also quantified salinity-dependent
-    glycerol accumulation. The artifact flags the high lower bound as obligate halophily,
-    which its own boundary rules permit alongside this trait when the measured interval
-    is wide enough.
+  note: Wallemia ichthyophaga grew at 10% (w/v) NaCl and grew best at 15 to 20%. These
+    observations alone establish a width of at least 10 percentage points. The upper
+    limit is described as saturation.
+- taxon_id: NCBITaxon:75750
+  taxon_label: Aspergillus sydowii
+  reference: DOI:10.3390/jof6040316
+  note: Aspergillus sydowii EXF-12860 grew at 1.0 and 5.13 M NaCl. The observed span
+    is about 24.1 percentage points on the mass per volume scale. It is a lower bound
+    on the full width.
 causal_graphs:
-- graph_id: nacl_delta_high_extreme_euryhaline
-  title: NaCl-delta-high extreme-euryhaline breadth
+- graph_id: wide_nacl_growth_interval_and_glycerol_in_wallemia
+  title: Growth over a wide NaCl interval and glycerol accumulation in Wallemia ichthyophaga
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking maximal osmoadaptive flexibility to NaCl growth
-    breadths exceeding 8% (w/v).
+  scope_notes: The observed span gives a lower bound. Saturation depends on the solution,
+    and the abstract does not give its numerical concentration. The glycerol response
+    does not establish which processes determine either limit. The Aspergillus comparison
+    provides an independent example of width.
+  description: The fungus grew slowly at 10% (w/v) NaCl and grew best at 15 to 20%.
+    The difference between 10 and 20 gives a minimum width of ten percentage points.
+    The investigators also measured a rise in glycerol accumulation with salinity.
   nodes:
-  - node_id: nacl_delta_high_trait
+  - node_id: nacl_delta_high
     label: NaCl delta high
     node_type: TRAIT
+    description: A NaCl delta phenotype in which the difference between the highest
+      and lowest NaCl concentrations that support growth is more than approximately
+      8 percentage points on a percent mass per volume scale.
     grounding: METPO:1000482
-    description: NaCl growth-supporting breadth exceeding ~8% w/v.
   - node_id: nacl_delta
     label: NaCl delta
     node_type: TRAIT
+    description: The difference in percentage points between two NaCl concentrations
+      at the limits of observed growth.
     grounding: METPO:1000335
-    description: Breadth of the growth-supporting NaCl range.
-  - node_id: maximal_osmoadaptive_flexibility
-    label: maximal osmoadaptive flexibility
+  - node_id: nacl_range
+    label: NaCl range
+    node_type: TRAIT
+    description: The lowest and highest NaCl concentrations with reported growth for
+      the same isolate.
+    grounding: METPO:1000334
+  - node_id: sodium_chloride
+    label: sodium chloride
+    node_type: CHEMICAL
+    description: Sodium chloride is the salt whose concentration the authors report.
+    grounding: CHEBI:26710
+  - node_id: cellular_response_to_salt
+    label: cellular response to salt stress
     node_type: BIOLOGICAL_PROCESS
-    description: Combined osmolyte-remodeling and salt-in capacity supporting growth
-      across an extreme salinity span.
-  - node_id: high_external_salinity
-    label: high external salinity
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Elevated extracellular NaCl/salt concentration imposing osmotic stress.
-  - node_id: compatible_solute_accumulation
-    label: compatible-solute accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Intracellular accumulation of compatible solutes (e.g. glycine betaine,
-      glutamate, proline) with rising salinity.
-  - node_id: intracellular_k_accumulation
-    label: intracellular K+ accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Cytoplasmic accumulation of potassium ions as part of osmoadaptation.
-  - node_id: salt_in_osmoadaptation
-    label: salt-in osmoadaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Salt-in strategy maintaining high intracellular ion concentrations
-      to balance external salinity.
-  - node_id: acidic_proteome
-    label: acidic proteome
-    node_type: QUALITY
-    description: Proteome-wide bias toward low isoelectric points, a hallmark of salt-in
-      extreme halophily.
-  - node_id: salinity_transition
-    label: salinity transition across biomes
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Evolutionary shift in environmental salinity across biomes.
-  - node_id: proteome_reorganization
-    label: proteome reorganization
-    node_type: BIOLOGICAL_PROCESS
-    description: Systematic shifts in amino-acid composition and isoelectric-point
-      distributions accompanying salinity change.
-  - node_id: hybrid_salt_osmoregulation
-    label: hybrid salt-in/salt-out osmoregulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Genomic capacity for both salt-in and salt-out strategies enabling
-      response to variable salinity.
-  - node_id: fluctuating_salinity_environment
-    label: fluctuating salinity environment
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Habitat with strongly varying salinity over time.
-  - node_id: hypersaline_environment
-    label: hypersaline environment
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Environment containing >100-150 g/L salts.
-  - node_id: halophilic_osmoadaptation
-    label: halophilic osmoadaptation strategies
-    node_type: BIOLOGICAL_PROCESS
-    description: Suite of osmoadaptation strategies selected for in hypersaline conditions.
+    description: Changes in the intracellular solute pool of the fungus as the external
+      salt concentration changes.
+    grounding: GO:0071472
+  - node_id: glycerol
+    label: glycerol
+    node_type: CHEMICAL
+    description: The principal solute that varied with salinity in this study.
+    grounding: CHEBI:17754
   edges:
-  - subject: maximal_osmoadaptive_flexibility
-    predicate: confers
-    object: nacl_delta_high_trait
-    description: Maximal osmoadaptive flexibility yields an extreme NaCl-delta breadth.
+  - subject: sodium_chloride
+    predicate: associated with
+    object: nacl_range
+    description: The authors report growth from 10% (w/v) NaCl to saturation. Growth
+      at the lower limit was slow.
     evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: cope with the high salt concentrations
-      notes: Supports maximal osmoadaptive flexibility as the basis of extreme euryhalinity.
-    predicate_id: METPO:2007700
-  - subject: nacl_delta_high_trait
+    - reference: DOI:10.1128/aem.02702-13
+      snippet: 10% (wt/vol) NaCl
+      notes: The abstract identifies the lower endpoint and describes saturation as
+        the upper limit. It gives no mass per volume value for saturation.
+    predicate_id: biolink:associated_with
+  - subject: nacl_range
+    predicate: defines
+    object: nacl_delta
+    description: The upper end of the optimum is 20%. Growth at 10 and 20% proves
+      a width of at least 10 percentage points without assigning a concentration to
+      saturated brine.
+    evidence:
+    - reference: DOI:10.1128/aem.02702-13
+      snippet: 15 and 20% (wt/vol) NaCl
+      notes: The optimum supplies a second positive observation. Twenty percent is
+        not an estimate of the upper limit.
+    predicate_id: METPO:2007500
+  - subject: nacl_delta_high
     predicate: is a
     object: nacl_delta
-    description: NaCl delta high is a quantitative bin of the NaCl-delta phenotype.
+    description: A lower bound of ten percentage points already exceeds the cutoff
+      of eight.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports >8% breadth as a value within the NaCl-delta distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: calculated from NaCl_Range trait
+      notes: Table 1 assigns one class to the width of each strain’s NaCl interval.
+        The limits and the optimum have their own entries.
     predicate_id: rdfs:subClassOf
-  - subject: high_external_salinity
-    predicate: increases
-    object: compatible_solute_accumulation
-    description: Rising external salinity increases intracellular compatible-solute
-      content.
-    evidence:
-    - reference: DOI:10.1128/aem.00145-24
-      notes: Intracellular content of compatible solutes (glycine betaine, glutamate,
-        proline) increases with rising salinity levels.
-    predicate_id: RO:0002213
-  - subject: intracellular_k_accumulation
-    predicate: supports
-    object: salt_in_osmoadaptation
-    description: Cytoplasmic K+ accumulation supports the salt-in osmoadaptation strategy.
-    evidence:
-    - reference: DOI:10.1038/s41559-024-02505-6
-      notes: Halophiles accumulate up to 4 M K+ in their cytoplasm as part of a salt-in
-        strategy; concept-level edge across taxa.
-  - subject: salt_in_osmoadaptation
+  - subject: sodium_chloride
     predicate: associated with
-    object: acidic_proteome
-    description: The salt-in strategy is associated with an acidic, low-pI proteome.
+    object: cellular_response_to_salt
+    description: Glycerol accumulation in Wallemia increased as the NaCl concentration
+      rose.
     evidence:
-    - reference: DOI:10.1038/s41559-024-02505-6
-      notes: Proteome acidification is a hallmark of extreme halophily; median protein
-        isoelectric points <=4.4.
+    - reference: DOI:10.1128/aem.02702-13
+      snippet: accumulation increased with salinity
+      notes: The authors report the direction of the response. The association concerns
+        the fungal cells in this study.
     predicate_id: biolink:associated_with
-  - subject: salinity_transition
-    predicate: drives
-    object: proteome_reorganization
-    description: Salinity transitions across biomes drive proteome reorganization
-      and pI shifts.
+  - subject: glycerol
+    predicate: participates in
+    object: cellular_response_to_salt
+    description: Glycerol was the principal solute in the measured osmotic response.
     evidence:
-    - reference: DOI:10.1126/sciadv.adg2059
-      notes: Transitions accompanied by systematic changes in amino acid composition
-        and isoelectric point distributions.
-  - subject: hybrid_salt_osmoregulation
-    predicate: supports survival in
-    object: fluctuating_salinity_environment
-    description: Hybrid salt-in/salt-out osmoregulation supports survival across fluctuating
-      salinity.
-    evidence:
-    - reference: DOI:10.3389/frmbi.2023.1329925
-      notes: MAGs contain genes for both the cheaper salt-in and more expensive salt-out
-        strategies.
-  - subject: hypersaline_environment
-    predicate: selects for
-    object: halophilic_osmoadaptation
-    description: Hypersaline environments select for halophilic osmoadaptation strategies.
-    evidence:
-    - reference: DOI:10.1038/s44185-024-00050-w
-      notes: Hypersaline environments containing >100-150 g/L salts; halophiles grow
-        at >100-150 g/L.
-    predicate_id: METPO:2007401
-  - subject: compatible_solute_accumulation
-    predicate: part of
-    object: halophilic_osmoadaptation
-    description: Compatible-solute accumulation is one of the major halophilic osmoadaptation
-      strategies.
-    evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: organic-solutes-in strategy
-      notes: The review identifies synthesis or accumulation of organic compatible
-        solutes as a general strategy used by halophilic microorganisms.
-    predicate_id: biolink:part_of
-  - subject: salt_in_osmoadaptation
-    predicate: part of
-    object: halophilic_osmoadaptation
-    description: Salt-in osmoadaptation is one of the major halophilic osmoadaptation
-      strategies.
-    evidence:
-    - reference: DOI:10.1186/1746-1448-4-2
-      snippet: molar concentrations of KCl
-      notes: The review identifies intracellular KCl accumulation as a general strategy
-        for osmotic balance in halophilic microorganisms.
-    predicate_id: biolink:part_of
-  - subject: salt_in_osmoadaptation
-    predicate: part of
-    object: hybrid_salt_osmoregulation
-    description: The salt-in strategy is one constituent of hybrid salt-in/salt-out
-      osmoregulation.
-    evidence:
-    - reference: DOI:10.3389/frmbi.2023.1329925
-      snippet: not mutually exclusive
-      notes: The Dead Sea biofilm study concludes that salt-in and salt-out strategies
-        can operate together in bacteria exposed to salinity fluctuations.
-    predicate_id: biolink:part_of
-  - subject: proteome_reorganization
-    predicate: part of
-    object: halophilic_osmoadaptation
-    description: Long-term proteome reorganization is part of evolutionary adaptation
-      across aquatic salinity transitions.
-    evidence:
-    - reference: DOI:10.1126/sciadv.adg2059
-      snippet: isoelectric point distributions
-      notes: Cross-biome transitions are accompanied by systematic shifts in proteome
-        amino-acid composition and inferred-proteome pI distributions.
-    predicate_id: biolink:part_of
-  - subject: hybrid_salt_osmoregulation
-    predicate: contributes to
-    object: maximal_osmoadaptive_flexibility
-    description: Combining salt-in and salt-out responses contributes to flexibility
-      under rapid, extreme salinity changes.
-    evidence:
-    - reference: DOI:10.3389/frmbi.2023.1329925
-      snippet: cope with such atypical changes
-      notes: The study links simultaneous ion transport and compatible-solute responses
-        to bacteria inhabiting a rapidly fluctuating salinity environment.
-    predicate_id: RO:0002326
+    - reference: DOI:10.1128/aem.02702-13
+      snippet: results also showed that glycerol was the major osmotically regulated
+        solute
+      notes: The authors also detected smaller amounts of other polyols.
+    predicate_id: biolink:participates_in
 curation_history:
 - timestamp: '2026-05-05T01:35:46.842691+00:00'
   curator: seed_from_metpo
@@ -314,4 +222,11 @@ curation_history:
     extreme-euryhaline graph core (issues 426 and 183). Preserved the record as a
     measured NaCl growth-breadth bin; generic salt mechanisms do not directly establish
     the high-breadth trait, and no gene or operon was promoted to a primary entry.
+  llm_assisted: true
+- timestamp: '2026-12-19T06:54:30Z'
+  curator: codex
+  action: VERIFY_WIDE_NACL_GROWTH_IN_TWO_FUNGI
+  changes: Establish the high class from observed concentrations in Wallemia ichthyophaga
+    and Aspergillus sydowii. Keep the glycerol response specific to Wallemia and distinguish
+    the measured width from an unobserved upper limit.
   llm_assisted: true

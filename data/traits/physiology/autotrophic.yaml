@@ -3,7 +3,7 @@ label: autotrophic
 definition: A trophic type in which an organism produces organic compounds from inorganic
   carbon sources (primarily carbon dioxide or bicarbonate) using energy from light
   (photoautotrophy) or from the oxidation of inorganic compounds (chemoautotrophy).
-definition_source: DOI:10.1038/nrmicro.2016.130
+definition_source: DOI:10.1128/AEM.01557-23
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -21,131 +21,192 @@ synonyms:
   source: metpo.owl
 created_by: Jed Dongjin Kim-Ozaeta
 evidence:
-- reference: DOI:10.1038/nrmicro.2016.130
-  snippet: require only CO2 as a carbon source
-  notes: Review defines autotrophic organisms by CO2 use as carbon source for growth.
-- reference: DOI:10.1128/AEM.02473-10
-  snippet: autotrophic CO2 fixation
-  notes: Minireview supports Calvin-Benson and other microbial CO2-fixation pathways.
-- reference: PMID:8590279
-  snippet: Synechocystis sp. strain PCC6803
-  notes: 'Organism example: Synechocystis sp. PCC 6803 is a model autotrophic cyanobacterium
-    that fixes CO2 via the Calvin-Benson cycle (Kaneko et al. 1996, DNA Res, full
-    genome).'
+- reference: DOI:10.1128/AEM.01557-23
+  snippet: dissolved inorganic carbon (DIC) as a major carbon source
+  notes: The carbon source defines this nutritional capacity. An isolated inorganic
+    carbon incorporation reaction is insufficient to establish autotrophic growth.
+- reference: DOI:10.1038/s41467-020-18906-7
+  snippet: photoautotrophic and chemoautotrophic microorganisms
+  notes: Different energy sources can support assimilation of inorganic carbon.
+- reference: DOI:10.1128/JB.185.23.6809-6814.2003
+  snippet: derived from fructose
+  notes: The same organism can use an alternative carbon source. Autotrophic capacity
+    need not be obligatory.
 canonical_examples:
 - taxon_id: NCBITaxon:381666
   taxon_label: Cupriavidus necator H16
-  note: H2/CO2 chemolithoautotroph with two active Calvin-Benson-Bassham operons
-  reference: DOI:10.1038/nbt1244
+  note: The H16 study compared the contributions of two Rubisco operons to autotrophic
+    growth. The supplement and the protein entry differ on the stock number.
+  reference: DOI:10.1186/s12934-020-01494-y
 - taxon_id: NCBITaxon:915
   taxon_label: Nitrosomonas europaea
-  note: ammonia-oxidising chemoautotroph
-  reference: DOI:10.1128/JB.185.9.2759-2773.2003
+  note: Ammonia can support growth on carbon dioxide. In a different physiological
+    state, cells also assimilate fructose.
+  reference: DOI:10.1128/JB.185.23.6809-6814.2003
 - taxon_id: NCBITaxon:32046
   taxon_label: Synechococcus elongatus
-  note: photoautotrophic cyanobacterium
-  reference: DOI:10.1038/srep08132
+  note: The review discusses the importance of carbonic anhydrase localization during
+    growth at low carbon dioxide in this cyanobacterium.
+  reference: DOI:10.1128/AEM.01557-23
 causal_graphs:
 - graph_id: autotrophic_inorganic_carbon_fixation
-  title: Autotrophic inorganic carbon fixation
-  description: DOI-backed graph linking inorganic carbon, energy and reductant supply,
-    CO2-fixation pathways, carboxylating enzymes, precursor metabolites, and biomass.
+  title: How bacteria turn inorganic carbon into cell material
+  description: Carbon dioxide and bicarbonate can supply biosynthetic carbon. In some
+    bacteria a carboxysome concentrates carbon dioxide around Rubisco. Other bacteria
+    use the Wood-Ljungdahl pathway or the reductive glycine pathway. These routes
+    can support growth with different sources of energy.
   scope_status: MECHANISTIC
-  scope_notes: This cross-pathway graph represents alternative autotrophic carbon-fixation
-    mechanisms rather than a claim that one organism carries the Calvin-Benson and
-    Wood-Ljungdahl pathways together. The C. necator H16 example anchors the RuBisCO
-    branch.
+  scope_notes: The graph compares routes in different organisms. The hydrogen example
+    concerns Cupriavidus necator H16. Both Rubisco operons affected growth, without
+    resolving their individual fluxes. The supplement lists ATCC 17669 and the sequence
+    entry lists ATCC 17699. The carboxysome observations concern Cyanobium and Halothiobacillus.
+    They are not transferred to H16. The linked PathwayMech record illustrates a bacterial
+    acetogen, and the glycine pathway evidence concerns strain G11. A fixation enzyme
+    alone cannot establish the source of most cell carbon.
   nodes:
   - node_id: autotrophic_trait
     label: autotrophic
     node_type: TRAIT
+    description: The capacity to produce cell material using inorganic carbon as the
+      principal carbon source.
     grounding: METPO:1000632
-    description: Trophic type producing organic compounds from inorganic carbon.
   - node_id: carbon_dioxide
     label: carbon dioxide
     node_type: CHEMICAL
+    description: Inorganic carbon incorporated through carboxylation.
     grounding: CHEBI:16526
-    description: Inorganic carbon source fixed by autotrophs.
-  - node_id: bicarbonate
-    label: bicarbonate
-    node_type: CHEMICAL
-    grounding: CHEBI:17544
-    description: Dissolved inorganic carbon species used by many microbes.
-  - node_id: energy_and_reductant
-    label: energy and reductant
-    node_type: CHEMICAL
-    description: ATP and reducing equivalents required for carbon fixation.
-  - node_id: co2_fixation_pathway
-    label: CO2-fixation pathway
-    node_type: PATHWAY
-    description: Autotrophic pathway converting inorganic carbon into cellular carbon.
-    grounding: GO:0015977
-  - node_id: calvin_benson_cycle
-    label: Calvin-Benson cycle
-    node_type: PATHWAY
-    description: Common autotrophic CO2-fixation pathway using RuBisCO.
-    grounding: GO:0019253
   - node_id: rubisco
-    label: RuBisCO
+    label: ribulose bisphosphate carboxylase complex
     node_type: GENE_OR_PROTEIN
-    description: Carboxylating enzyme of the Calvin-Benson cycle.
-    grounding: InterPro:IPR033966
+    description: Rubisco combines carbon dioxide with ribulose bisphosphate. The sequence
+      example identifies a large chain in a bacterial form I enzyme.
     protein_examples:
     - uniprot_id: UniProtKB:P42721
       protein_label: Ribulose bisphosphate carboxylase large chain, plasmid
       gene_symbol: cbbL2
       taxon_id: NCBITaxon:381666
-      taxon_label: Cupriavidus necator H16
+      taxon_label: Cupriavidus necator (strain ATCC 17699 / DSM 428 / KCTC 22496 /
+        NCIMB 10442 / H16 / Stanier 337)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 154
+      retrieved_on: '2026-12-12'
+      entry_version: 155
       sequence_version: 3
-      role: Large-chain component of the plasmid-encoded RuBisCO in one of the two
-        active CBB operons of C. necator H16.
+      role: The plasmid locus encodes a large chain of Rubisco in Cupriavidus necator
+        H16. The study tested operons and does not isolate the contribution of this
+        one chain. Table S1 gives a different stock number from UniProt.
       evidence:
       - reference: DOI:10.1186/s12934-020-01494-y
-        snippet: both CBB operons were active and contributed almost equally to the
-          carbon fixation process
-        notes: The strain-level perturbation study supports activity of both H16 CBB
-          operons; UniProtKB P42721 identifies the reviewed plasmid cbbL2 large chain
-          in that strain.
-  - node_id: precursor_metabolites
-    label: precursor metabolites
+        snippet: RuBisCO operon on the megaplasmid
+        notes: The chromosome and plasmid copies each affected growth. Figure S1B
+          compares the operon phenotypes, without assigning a fraction of fixed carbon
+          to cbbL2.
+    grounding: GO:0048492
+  - node_id: rubisco_carboxylase_activity
+    label: ribulose-bisphosphate carboxylase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Carboxylation and cleavage of ribulose bisphosphate yield two three-carbon
+      products.
+    grounding: GO:0016984
+  - node_id: ribulose_bisphosphate
+    label: D-ribulose 1,5-bisphosphate(4-)
     node_type: CHEMICAL
-    description: Fixed-carbon intermediates feeding biosynthesis.
-  - node_id: biomass
-    label: biomass
+    description: The five-carbon acceptor that the cycle regenerates.
+    grounding: CHEBI:57870
+  - node_id: three_phosphoglycerate
+    label: 3-phosphonato-D-glycerate(3-)
     node_type: CHEMICAL
-    description: Cellular material produced from fixed inorganic carbon.
-    grounding: METPO:1007501
+    description: The three-carbon product of carboxylation.
+    grounding: CHEBI:58272
+  - node_id: calvin_benson_bassham_cycle
+    label: reductive pentose-phosphate cycle
+    node_type: PATHWAY
+    description: Carbon fixation by the Calvin cycle requires energy, reducing equivalents
+      and regeneration of the acceptor.
+    grounding: GO:0019253
+  - node_id: co2_fixation_pathway
+    label: carbon fixation
+    node_type: PATHWAY
+    description: Inorganic carbon is converted to organic compounds used for biosynthesis.
+    grounding: GO:0015977
+  - node_id: growth_on_fixed_inorganic_carbon
+    label: growth supported by inorganic carbon assimilation
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell uses fixed carbon as its main source of biosynthetic carbon.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This growth process distinguishes substantial reliance on inorganic
+      carbon from anaplerotic incorporation during heterotrophy.
+  - node_id: molecular_hydrogen
+    label: dihydrogen
+    node_type: CHEMICAL
+    description: An electron donor for one bacterial example.
+    grounding: CHEBI:18276
+  - node_id: hydrogen_oxidation_process
+    label: oxidation of molecular hydrogen
+    node_type: BIOLOGICAL_PROCESS
+    description: Hydrogen oxidation can supply both energy and reducing equivalents.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The H16 system uses more than one hydrogenase. A particular hydrogenase
+      reaction does not capture the physiological contribution of both.
   - node_id: environmental_ph
     label: environmental pH
     node_type: ENVIRONMENTAL_FACTOR
-    description: Ambient pH that controls the speciation of dissolved inorganic carbon.
-  - node_id: dissolved_inorganic_carbon
-    label: dissolved inorganic carbon
+    description: The acidity of the external environment affects inorganic carbon
+      speciation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This variable describes the extracellular environment. Cytosolic
+      pH and the acidity of an isolated compound are distinct properties.
+  - node_id: availability_of_inorganic_carbon_species
+    label: relative amounts of dissolved inorganic carbon species
+    node_type: STATE
+    description: The proportions present as carbon dioxide, bicarbonate and carbonate
+      vary with pH.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The ratio of chemical species is distinct from the identity of
+      any individual carbon source.
+  - node_id: bicarbonate
+    label: hydrogencarbonate
     node_type: CHEMICAL
-    description: Pool of CO2, bicarbonate, and carbonate available to autotrophs.
-  - node_id: carbon_concentrating_mechanism
-    label: carbon-concentrating mechanism
+    description: Bicarbonate can accumulate in cells and supply carbon dioxide for
+      Rubisco.
+    grounding: CHEBI:17544
+  - node_id: bicarbonate_transport
+    label: bicarbonate transport
     node_type: BIOLOGICAL_PROCESS
-    description: System that elevates intracellular CO2 around RuBisCO to favor carboxylation.
+    description: Uptake across membranes allows cells to build up an intracellular
+      pool.
+    grounding: GO:0015701
   - node_id: carboxysome
     label: carboxysome
     node_type: ORGANELLE
-    description: Protein-shell microcompartment encapsulating RuBisCO and carbonic
-      anhydrase.
+    description: A protein microcompartment enclosing Rubisco and carbonic anhydrase
+      in some bacteria.
     grounding: GO:0031470
-  - node_id: carbonic_anhydrase
-    label: carbonic anhydrase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme interconverting bicarbonate and CO2, supplying CO2 to RuBisCO.
-    grounding: InterPro:IPR001765
+  - node_id: carbonic_anhydrase_activity
+    label: carbonate dehydratase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The reversible interconversion of bicarbonate and carbon dioxide
+      supplies substrate inside a carboxysome.
+    grounding: GO:0004089
+  - node_id: carboxysome_shell_barrier
+    label: restriction of carbon dioxide leakage
+    node_type: STATE
+    description: The carboxysome shell slows loss of carbon dioxide from the compartment.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The state concerns permeability of a particular microcompartment.
+      Its cellular component identifier belongs to the shell-bearing organelle.
+  - node_id: carbon_concentrating_mechanism
+    label: local concentration of carbon dioxide near Rubisco
+    node_type: BIOLOGICAL_PROCESS
+    description: Transport, carbonic anhydrase and compartmentation raise the local
+      concentration of substrate.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node covers the bacterial carboxysome mechanism. A cellular
+      component or a bicarbonate transport term alone would capture only one part.
   - node_id: wood_ljungdahl_pathway
     label: Wood-Ljungdahl pathway
     node_type: PATHWAY
-    description: Reductive acetyl-CoA pathway fixing two CO2 into acetyl-CoA.
-    grounding: GO:0030634
+    description: The reductive acetyl-CoA route combines carbon entering methyl and
+      carbonyl branches.
     related_records:
     - corpus: PathwayMech
       identifier: WikiPathways:WP5019
@@ -155,187 +216,301 @@ causal_graphs:
         for acetogenesis; the bacterial exemplar does not establish archaeal variants.
         No exact equivalence or transfer of organism scope is asserted.'
       source_version: aa305727458c44ab05614901334540e2c87a9f3a
+    grounding: GO:0030634
   - node_id: acetyl_coa
     label: acetyl-CoA
     node_type: CHEMICAL
+    description: A two-carbon product that supplies acetyl groups to cellular metabolism.
     grounding: CHEBI:15351
-    description: Central metabolite product of Wood-Ljungdahl CO2 fixation.
   - node_id: codh_acs
-    label: CO dehydrogenase/acetyl-CoA synthase (CODH/ACS)
+    label: carbon monoxide dehydrogenase and acetyl-CoA synthase complex
     node_type: GENE_OR_PROTEIN
-    description: Enzyme complex catalyzing the terminal acetyl-CoA-forming step of
-      the Wood-Ljungdahl pathway.
+    description: The coupled carbonyl-forming and acetyl-forming machinery in the
+      bacterial example.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: CODH/ACS is a multisubunit, taxon-variable complex whose CODH
-      and ACS components have distinct protein families; no one protein-family term
-      exactly represents this composite node.
-  - node_id: molecular_hydrogen
-    label: molecular hydrogen
+    grounding_notes: A carbon monoxide dehydrogenase activity term alone omits the
+      acetyl-CoA synthase partner. The pathway also includes other enzymes.
+  - node_id: reductive_glycine_pathway
+    label: reductive glycine pathway
+    node_type: PATHWAY
+    description: Strain G11 assimilates inorganic carbon through formate and glycine
+      before making acetyl-CoA.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This route differs from the reductive acetyl-CoA pathway. GO:0030699
+      denotes just the glycine reductase activity.
+  - node_id: formate
+    label: formate
     node_type: CHEMICAL
-    grounding: CHEBI:18276
-    description: Electron donor supplying reducing equivalents for CO2 reduction.
+    description: The first reduced one-carbon intermediate in the G11 pathway.
+    grounding: CHEBI:15740
   edges:
   - subject: autotrophic_trait
     predicate: has carbon source
     object: carbon_dioxide
-    description: Autotrophs use CO2 as an inorganic carbon source.
+    description: Carbon dioxide can supply the carbon needed for growth.
     evidence:
-    - reference: DOI:10.1038/nrmicro.2016.130
-      snippet: require only CO2 as a carbon source
-      notes: Supports CO2 as the defining autotrophic carbon source.
+    - reference: DOI:10.1128/JB.185.23.6809-6814.2003
+      snippet: carbon for growth from CO(2)
+      notes: The study identifies carbon dioxide as a sufficient carbon source for
+        the ammonia oxidizer.
     predicate_id: METPO:2007806
-  - subject: bicarbonate
-    predicate: alternative inorganic carbon source for
+  - subject: co2_fixation_pathway
+    predicate: contributes to
+    object: growth_on_fixed_inorganic_carbon
+    description: Cells use the products of fixation for biosynthesis.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: synthesis of cellular building blocks
+      notes: Carbon dioxide was the only carbon source in the growth comparison. The
+        study used growth as an indirect measure of fixation.
+    predicate_id: RO:0002326
+  - subject: growth_on_fixed_inorganic_carbon
+    predicate: confers
     object: autotrophic_trait
-    description: Bicarbonate is another inorganic carbon species available for autotrophic
-      fixation.
+    description: Growth on fixed inorganic carbon establishes the capacity for autotrophy.
     evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: autotrophic carbon dioxide assimilation pathway
-      notes: Supports inorganic carbon assimilation by autotrophic pathways.
-  - subject: energy_and_reductant
-    predicate: regulates
-    object: co2_fixation_pathway
-    description: Autotrophic carbon fixation requires energy and reducing power.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2365
-      snippet: energy demand of the autotrophic pathways
-      notes: Supports energy requirements of autotrophic carbon fixation pathways.
-    predicate_id: RO:0002211
-  - subject: carbon_dioxide
-    predicate: fixed by
-    object: co2_fixation_pathway
-    description: CO2 is converted into organic carbon by autotrophic fixation pathways.
-    evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: autotrophic CO2 fixation
-      notes: Supports CO2 fixation as the core autotrophic biosynthetic process.
-    predicate_id: METPO:2007404
-  - subject: calvin_benson_cycle
+    - reference: DOI:10.1038/s41467-020-18906-7
+      snippet: microbial autotrophic growth fully supported
+      notes: The strain G11 study shows that a pathway other than the Calvin cycle
+        can sustain growth.
+    predicate_id: METPO:2007700
+  - subject: calvin_benson_bassham_cycle
     predicate: example of
     object: co2_fixation_pathway
-    description: The Calvin-Benson cycle is a major autotrophic CO2-fixation pathway.
+    description: Rubisco-dependent carbon entry is one route to fixed carbon.
     evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: Calvin-Benson reductive pentose phosphate cycle
-      notes: Supports the Calvin-Benson cycle as a microbial autotrophic pathway.
+    - reference: DOI:10.1186/s12934-022-01962-7
+      snippet: CBB cycle for CO2 fixation
+      notes: The Cupriavidus comparison identifies the pathway in a hydrogen-oxidizing
+        bacterium.
     predicate_id: rdfs:subClassOf
   - subject: rubisco
-    predicate: catalyzes
-    object: calvin_benson_cycle
-    description: RuBisCO is the key carboxylating enzyme of the Calvin-Benson cycle.
+    predicate: enables
+    object: rubisco_carboxylase_activity
+    description: The assembled Rubisco enzyme catalyzes carboxylation.
     evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: ribulose-1,5-bisphosphate carboxylase
-      notes: Supports RuBisCO as the marker enzyme for Calvin-Benson autotrophy.
-    predicate_id: biolink:catalyzes
-  - subject: co2_fixation_pathway
-    predicate: has output
-    object: precursor_metabolites
-    description: Fixed carbon is converted into central biosynthetic precursors.
-    evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: converted to other central intermediates
-      notes: Supports conversion of fixed carbon into central metabolites.
-    predicate_id: RO:0002234
-  - subject: precursor_metabolites
-    predicate: incorporated into
-    object: biomass
-    description: Fixed-carbon precursors are incorporated into cellular biomass.
-    evidence:
-    - reference: DOI:10.1038/nrmicro.2016.130
-      snippet: microbial autotrophic production
-      notes: Supports production of biomass and products from autotrophic CO2 fixation.
-    predicate_id: biolink:part_of
-  - subject: environmental_ph
-    predicate: determines speciation of
-    object: dissolved_inorganic_carbon
-    description: pH sets the relative abundance of CO2, bicarbonate, and carbonate
-      available for fixation.
-    evidence:
-    - reference: DOI:10.1128/aem.01557-23
-      notes: CO2 predominates below ~pH 6.4, HCO3- at circumneutral pH, and CO32-
-        above ~pH 10.3; DIC form availability constrains the fixation route.
-  - subject: carbon_concentrating_mechanism
-    predicate: supplies substrate to
-    object: co2_fixation_pathway
-    description: CCMs elevate intracellular CO2 to enhance autotrophic carbon fixation.
-    evidence:
-    - reference: DOI:10.1128/aem.01557-23
-      notes: Transporters and CO2-active systems generate elevated intracellular HCO3-
-        delivered for carboxysomal CO2 fixation.
-  - subject: carboxysome
-    predicate: contains
-    object: rubisco
-    description: Carboxysomes encapsulate RuBisCO to concentrate CO2 around the carboxylating
-      enzyme.
-    evidence:
-    - reference: DOI:10.1111/ppl.14140
-      notes: Carboxysomes are protein shell encapsulated ribulose-1,5-bisphosphate
-        carboxylase/oxygenase (RuBisCO).
-  - subject: carboxysome
-    predicate: contains
-    object: carbonic_anhydrase
-    description: Carboxysomes house carbonic anhydrase alongside RuBisCO.
-    evidence:
-    - reference: DOI:10.1128/aem.01075-24
-      notes: 'Carboxysomes contain two key enzymes: carbonic anhydrase and RuBisCO.'
-  - subject: carbonic_anhydrase
-    predicate: converts
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: RuBisCO catalyzes
+      notes: The enzyme catalyzes a single reaction in the cycle. The sequence example
+        represents one subunit.
+    predicate_id: RO:0002327
+  - subject: rubisco_carboxylase_activity
+    predicate: has input
     object: carbon_dioxide
-    description: Carbonic anhydrase converts bicarbonate to CO2 for RuBisCO fixation.
+    description: Carbon dioxide is incorporated into the reaction products.
     evidence:
-    - reference: DOI:10.1128/aem.01075-24
-      notes: When cytoplasmic HCO3- enters carboxysomes, CA converts it to CO2, which
-        is fixed by RuBisCO.
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: (RuBP) with CO2
+      notes: The operon study describes the substrates of the first Calvin cycle reaction.
+    predicate_id: RO:0002233
+  - subject: rubisco_carboxylase_activity
+    predicate: has input
+    object: ribulose_bisphosphate
+    description: Ribulose bisphosphate accepts carbon dioxide.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: converting ribulose-1,5-diphosphate
+      notes: The article uses diphosphate terminology for the Calvin cycle acceptor.
+        The compound has phosphates at positions 1 and 5.
+    predicate_id: RO:0002233
+  - subject: rubisco_carboxylase_activity
+    predicate: has output
+    object: three_phosphoglycerate
+    description: Each carboxylation yields two molecules of 3-phosphoglycerate.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: 2 molecules of 3-phosphoglyceric acid
+      notes: The node denotes the ionized form of the product. Water and protons are
+        omitted from this carbon accounting.
+    predicate_id: RO:0002234
+  - subject: rubisco_carboxylase_activity
+    predicate: part of
+    object: calvin_benson_bassham_cycle
+    description: Carboxylation incorporates new carbon into the Calvin cycle.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: first step of the cycle
+      notes: The reaction is one step of a multienzyme cycle.
+    predicate_id: biolink:part_of
+  - subject: hydrogen_oxidation_process
+    predicate: has input
+    object: molecular_hydrogen
+    description: Hydrogen acts as an electron donor.
+    evidence:
+    - reference: DOI:10.1186/s12934-022-01962-7
+      snippet: hydrogen and oxygen as electron donor
+      notes: The study distinguishes hydrogen from oxygen, which accepts electrons
+        during respiration.
+    predicate_id: RO:0002233
+  - subject: hydrogen_oxidation_process
+    predicate: contributes to
+    object: calvin_benson_bassham_cycle
+    description: Hydrogen oxidation can provide energy and reductant for the Calvin
+      cycle.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: energy and the reducing equivalents
+      notes: This role of hydrogenases is described for the H16 example.
+    predicate_id: RO:0002326
+  - subject: environmental_ph
+    predicate: contributes to
+    object: availability_of_inorganic_carbon_species
+    description: Acidity changes the predominant dissolved species.
+    evidence:
+    - reference: DOI:10.1128/AEM.01557-23
+      snippet: sensitive to pH
+      notes: Carbon dioxide tends to predominate at lower pH and bicarbonate nearer
+        neutrality.
+    predicate_id: RO:0002326
+  - subject: availability_of_inorganic_carbon_species
+    predicate: associated with
+    object: bicarbonate
+    description: The bicarbonate fraction is high around neutral pH.
+    evidence:
+    - reference: DOI:10.1128/AEM.01557-23
+      snippet: HCO3− at circumneutral pH
+      notes: The review contrasts bicarbonate with the forms that predominate at more
+        extreme pH values.
+    predicate_id: biolink:associated_with
+  - subject: bicarbonate_transport
+    predicate: has input
+    object: bicarbonate
+    description: Some cyanobacteria take up extracellular bicarbonate.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      snippet: primarily HCO3− and CO2
+      notes: The authors describe energy-coupled inorganic carbon transporters. Bicarbonate
+        transport is one component of the system.
+    predicate_id: RO:0002233
+  - subject: bicarbonate_transport
+    predicate: contributes to
+    object: carbon_concentrating_mechanism
+    description: Transport increases the pool available to the concentrating system.
+    evidence:
+    - reference: DOI:10.1128/AEM.01557-23
+      snippet: elevated intracellular HCO3− concentrations
+      notes: The review identifies several transport systems. The graph does not require
+        the same transporter in all cells.
+    predicate_id: RO:0002326
+  - subject: carbonic_anhydrase_activity
+    predicate: located in
+    object: carboxysome
+    description: Carboxysomes contain carbonic anhydrase activity.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      snippet: carboxysomes that house CA and Rubisco
+      notes: This example concerns a bacterial microcompartment. Other carbonic anhydrases
+        can be found elsewhere.
+    predicate_id: biolink:located_in
+  - subject: carbonic_anhydrase_activity
+    predicate: has input
+    object: bicarbonate
+    description: The concentrating system uses the dehydration direction.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      snippet: CA converts HCO3− to CO2
+      notes: Carbonic anhydrase accelerates reversible interconversion. The direction
+        shown is local to this compartment.
+    predicate_id: RO:0002233
+  - subject: carbonic_anhydrase_activity
+    predicate: has output
+    object: carbon_dioxide
+    description: Bicarbonate supplies carbon dioxide to the carboxylase.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      snippet: directly supplies Rubisco with CO2
+      notes: The reaction changes the form of the substrate without fixing carbon
+        into organic compounds.
+    predicate_id: RO:0002234
+  - subject: carboxysome
+    predicate: contributes to
+    object: carboxysome_shell_barrier
+    description: The shell slows carbon dioxide escape.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0007521
+      snippet: diffusion barrier property of the carboxysome shell
+      notes: A comparison in Halothiobacillus indicated that impaired shell function
+        can occur despite an apparently normal shape.
+    predicate_id: RO:0002326
+  - subject: carboxysome_shell_barrier
+    predicate: contributes to
+    object: carbon_concentrating_mechanism
+    description: Retention helps maintain an elevated concentration near the enzyme.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0007521
+      snippet: preventing leakage
+      notes: The authors distinguish permeability from catalytic competence of the
+        enclosed enzymes.
+    predicate_id: RO:0002326
+  - subject: carbon_concentrating_mechanism
+    predicate: contributes to
+    object: rubisco_carboxylase_activity
+    description: An elevated local carbon dioxide concentration favors carboxylation.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      snippet: increasing its substrate turnover
+      notes: The concentrating system changes availability of substrate for Rubisco.
+        It is not universal among autotrophs.
+    predicate_id: RO:0002326
   - subject: wood_ljungdahl_pathway
     predicate: example of
     object: co2_fixation_pathway
-    description: The Wood-Ljungdahl pathway is an autotrophic CO2-fixation pathway
-      producing acetyl-CoA.
+    description: Some anaerobes use the reductive acetyl-CoA route to make cell carbon.
     evidence:
-    - reference: DOI:10.1039/D4CB00099D
-      notes: Two CO2 molecules are fixed to acetyl-CoA via the WLP, requiring one
-        ATP and eight electrons.
+    - reference: DOI:10.1196/annals.1419.015
+      snippet: Wood-Ljungdahl pathway for cell carbon synthesis
+      notes: The review distinguishes its use for biosynthesis from roles in energy
+        conservation or organic carbon metabolism.
     predicate_id: rdfs:subClassOf
+  - subject: codh_acs
+    predicate: participates in
+    object: wood_ljungdahl_pathway
+    description: Carbon monoxide dehydrogenase and acetyl-CoA synthase act in this
+      pathway.
+    evidence:
+    - reference: DOI:10.1196/annals.1419.015
+      snippet: CO dehydrogenase/acetyl-CoA synthase
+      notes: This enzyme system represents part of the route in acetogens. The pathway
+        context link concerns Acetobacterium woodii.
+    predicate_id: biolink:participates_in
   - subject: wood_ljungdahl_pathway
     predicate: has output
     object: acetyl_coa
-    description: The Wood-Ljungdahl pathway yields acetyl-CoA from fixed CO2.
+    description: The methyl and carbonyl branches converge on acetyl-CoA.
     evidence:
-    - reference: DOI:10.1039/D4CB00099D
-      notes: Two CO2 molecules to acetyl-CoA via the WLP.
+    - reference: DOI:10.1196/annals.1419.015
+      snippet: into acetyl-CoA by the Wood-Ljungdahl pathway
+      notes: This shows the product of the pathway. Acetyl-CoA alone does not identify
+        how it was formed.
     predicate_id: RO:0002234
-  - subject: codh_acs
-    predicate: catalyzes
-    object: wood_ljungdahl_pathway
-    description: CODH/ACS catalyzes the terminal acetyl-CoA-forming step of the Wood-Ljungdahl
-      pathway.
-    evidence:
-    - reference: DOI:10.1039/D4CB00099D
-      notes: CO dehydrogenase/acetyl-CoA synthase (CODH/ACS) produces acetyl-CoA in
-        the WLP.
-    predicate_id: biolink:catalyzes
-  - subject: molecular_hydrogen
-    predicate: provides reductant for
-    object: wood_ljungdahl_pathway
-    description: H2 supplies reducing equivalents driving CO2 reduction in the Wood-Ljungdahl
-      pathway.
-    evidence:
-    - reference: DOI:10.1039/D4CB00099D
-      notes: H2 or CO must be utilized as an energy source to provide reducing equivalents
-        for full CO2 reduction.
-  - subject: dissolved_inorganic_carbon
-    predicate: participates in
+  - subject: reductive_glycine_pathway
+    predicate: example of
     object: co2_fixation_pathway
-    description: The environmental dissolved-inorganic-carbon pool supplies substrate
-      to autotrophic carbon-fixation pathways.
+    description: A third route assimilates carbon through glycine.
     evidence:
-    - reference: DOI:10.1128/aem.01557-23
-      snippet: DIC transporters and carbonic anhydrase enzymes (CA) to facilitate
-        DIC fixation
-      notes: Verified against the open Applied and Environmental Microbiology article.
+    - reference: DOI:10.1038/s41467-020-18906-7
+      snippet: assimilates CO2 via the reductive glycine pathway
+      notes: The reported organism is Desulfovibrio desulfuricans G11.
+    predicate_id: rdfs:subClassOf
+  - subject: formate
+    predicate: participates in
+    object: reductive_glycine_pathway
+    description: The G11 route reduces carbon dioxide to formate before forming glycine.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-18906-7
+      snippet: reduced to formate
+      notes: The subsequent reaction incorporates another molecule of carbon dioxide.
     predicate_id: biolink:participates_in
+  - subject: reductive_glycine_pathway
+    predicate: has output
+    object: acetyl_coa
+    description: The glycine route produces acetyl-CoA through acetyl phosphate.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-18906-7
+      snippet: then to acetyl-CoA
+      notes: The route shares a product with the Wood-Ljungdahl pathway while using
+        different chemistry.
+    predicate_id: RO:0002234
 curation_history:
 - timestamp: '2026-05-05T01:35:46.867544+00:00'
   curator: seed_from_metpo
@@ -504,4 +679,12 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P42721 (153 -> 154 on rubisco).'
+  llm_assisted: true
+- timestamp: '2026-12-18T03:28:54Z'
+  curator: codex
+  action: DISTINGUISH_AUTOTROPHIC_CARBON_SOURCES_AND_FIXATION_ROUTES
+  changes: Describe how carbon speciation, transport and carboxysome function affect
+    substrate supply. Separate the Calvin cycle from the reductive acetyl-CoA and
+    reductive glycine routes. Preserve the existing PathwayMech context. Verify the
+    H16 protein and document the disagreement over the stock number.
   llm_assisted: true

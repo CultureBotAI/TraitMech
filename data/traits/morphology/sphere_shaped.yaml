@@ -1,8 +1,8 @@
 identifier: METPO:1000683
 label: sphere shaped
-definition: A cell shape in which an organism has a spherical or nearly spherical
-  morphology with roughly equal dimensions in all directions.
-definition_source: DOI:10.1038/nrmicro3088
+definition: A cell shape in which the whole cell is spherical or nearly spherical,
+  with similar diameters along each axis.
+definition_source: DOI:10.1128/jb.182.6.1693-1701.2000
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -17,175 +17,214 @@ synonyms:
   source: metpo.owl
 created_by: Anthea Guo
 evidence:
+- reference: DOI:10.1128/jb.182.6.1693-1701.2000
+  snippet: a completely spherical morphology
+  notes: The authors describe individual cells viewed by several microscopy methods.
+    They do not set a numerical tolerance for a near sphere.
+- reference: DOI:10.1083/jcb.131.6.1529
+  snippet: become round and show a complete loss of cell polarity
+  notes: Figure 1 distinguishes these whole cells from the branched and bent examples.
 - reference: DOI:10.1038/nrmicro3088
-  snippet: spherical cocci synthesize peptidoglycan only at the division septum
-  notes: Supports spherical bacterial morphology as associated with septal peptidoglycan
-    synthesis.
+  snippet: round, rod-shaped, curved and spiral cells
+  notes: The bacterial review places round cells among other forms. Its scope does
+    not extend to a universal explanation for a spherical cell.
 canonical_examples:
-- taxon_id: NCBITaxon:1280
-  taxon_label: Staphylococcus aureus
-  note: spherical coccus
-  reference: PMID:40704795
-- taxon_id: NCBITaxon:1313
-  taxon_label: Streptococcus pneumoniae
-  note: near-spherical diplococcus
-  reference: PMID:31172911
+- taxon_id: NCBITaxon:4896
+  taxon_label: Schizosaccharomyces pombe
+  reference: DOI:10.1083/jcb.131.6.1529
+  note: Figure 1b shows the round orb6-25 phenotype. The wild-type cells in Figure
+    1a are elongated. This example applies to the observed phenotype.
 causal_graphs:
-- graph_id: sphere_shaped_septal_peptidoglycan
-  title: Spherical shape septal peptidoglycan mechanism
-  description: Evidence-backed causal sketch linking spherical cell shape to FtsZ-associated
-    septal synthesis, peptidoglycan remodeling, and limited lateral elongation.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: spherical_cell_outline_and_growth_polarity_in_fission_yeast
+  title: Fission yeast cells round up when growth loses its polarity
+  description: Orb6 helps maintain growth along an axis. As the amount of Orb6 falls,
+    actin patches disperse and fission yeast cells become spherical. Other spherical
+    fission yeast cells still divide, often with a different septum orientation in
+    the next generation.
+  scope_status: MECHANISTIC
+  scope_notes: The mechanism concerns rounding in cells of Schizosaccharomyces pombe
+    that lose growth polarity. A single circular projection cannot establish the third
+    diameter. Other routes to a spherical cell remain possible. The observations do
+    not establish that a change in septum orientation causes rounding.
   nodes:
   - node_id: sphere_shaped_trait
     label: sphere shaped
     node_type: TRAIT
+    description: A cell shape in which the whole cell is spherical or nearly spherical,
+      with similar diameters along each axis.
     grounding: METPO:1000683
-    description: Spherical bacterial cell morphology.
-  - node_id: ftsZ_division_ring
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FtsZ division ring
+  - node_id: orb6_kinase
+    label: polarity kinase Orb6
     node_type: GENE_OR_PROTEIN
-    description: Tubulin-like division scaffold.
-  - node_id: septal_peptidoglycan_synthesis
-    label: septal peptidoglycan synthesis
+    description: A serine and threonine kinase that helps maintain polarized growth
+      in fission yeast.
+    gene_symbols:
+    - orb6
+    protein_examples:
+    - uniprot_id: UniProtKB:O13310
+      protein_label: Serine/threonine-protein kinase orb6
+      taxon_id: NCBITaxon:284812
+      taxon_label: Schizosaccharomyces pombe (strain 972 / ATCC 24843)
+      entry_status: REVIEWED
+      proteome_id: UP000002485
+      retrieved_on: '2026-12-17'
+      entry_version: 185
+      sequence_version: 1
+      role: Orb6 helps fission yeast maintain polarized growth. The accession represents
+        the reference protein, distinct from the mutant form shown in the micrographs.
+      evidence:
+      - reference: DOI:10.1073/pnas.95.13.7526
+        snippet: Orb6 protein kinase
+        notes: The study identifies Orb6 in fission yeast. The reviewed entry links
+          this article to the protein encoded at SPAC821.12 in the reference strain.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PF00069 identifies a broadly shared kinase domain. The protein
+      example identifies Orb6 in the reference strain.
+  - node_id: maintenance_of_polarity
+    label: maintenance of cell polarity
     node_type: BIOLOGICAL_PROCESS
-    description: Cell-wall synthesis localized to the division septum.
-  - node_id: peptidoglycan_cell_wall
-    label: peptidoglycan cell wall
+    description: Growth remains directed toward particular regions of the cell during
+      interphase.
+    grounding: GO:0030011
+  - node_id: less_orb6
+    label: decrease in cellular Orb6 abundance
+    node_type: BIOLOGICAL_PROCESS
+    description: The amount of Orb6 protein falls over time in the fission yeast cells
+      studied.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The change concerns the abundance of a particular kinase, distinct
+      from its catalytic activity or cellular location.
+  - node_id: loss_of_growth_polarity
+    label: loss of polarized growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Growth no longer remains focused along the established axis of the
+      cell.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0030011 concerns maintenance of polarity. Here cells lose
+      it after establishing an axis.
+  - node_id: cell_rounding
+    label: rounding of the fission yeast cell
+    node_type: BIOLOGICAL_PROCESS
+    description: The elongated cell acquires a rounded outline as it grows.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0000902 covers cell morphogenesis regardless of the starting
+      or final shape.
+  - node_id: actin_organization
+    label: actin cytoskeleton organization
+    node_type: BIOLOGICAL_PROCESS
+    description: Actin redistributes during changes in the direction of growth.
+    grounding: GO:0030036
+  - node_id: dispersed_actin
+    label: dispersed cortical actin
+    node_type: QUALITY
+    description: Actin patches extend around the cell periphery with little concentration
+      at growing ends.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0015629 names the cytoskeleton and GO:0005938 names the cortex.
+      This observation concerns the distribution of patches.
+  - node_id: cell_cortex
+    label: cell cortex
     node_type: CELLULAR_LOCALIZATION
-    grounding: GO:0009274
-    description: Cell-wall polymer network maintaining bacterial shape.
-  - node_id: lateral_elongation
-    label: lateral cell-wall elongation
-    node_type: BIOLOGICAL_PROCESS
-    description: Sidewall growth mode that lengthens rods.
-  - node_id: mreB_elongation_machinery
+    description: The peripheral region of the cell where actin patches were observed.
+    grounding: GO:0005938
+  - node_id: divergence_of_septum_angles
+    label: variable orientation of successive septa
+    node_type: QUALITY
+    description: Division scars and new septa lie at different angles on the same
+      rounded cell.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: MreB-mediated elongation machinery
-    node_type: GENE_OR_PROTEIN
-    description: Actin-like MreB cytoskeleton directing lateral (rod) elongation.
-  - node_id: divisome_pbps
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: divisome and PBPs
-    node_type: GENE_OR_PROTEIN
-    description: Division machinery and penicillin-binding proteins recruited to mid-cell.
-  - node_id: ftsZ_treadmilling
-    label: FtsZ treadmilling
-    node_type: BIOLOGICAL_PROCESS
-    description: Treadmilling of FtsZ polymers distributing PG synthases around the
-      Z-ring.
-  - node_id: ftsW_flippase
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FtsW lipid II flippase
-    node_type: GENE_OR_PROTEIN
-    description: Septally localized flippase that translocates lipid II across the
-      membrane.
-  - node_id: lipid_ii
-    label: lipid II
-    node_type: CHEMICAL
-    description: Membrane-bound peptidoglycan precursor and PBP substrate.
-    grounding: CHEBI:27692
+    grounding_notes: GO:0000918 concerns selection of a site. This observation compares
+      septum orientation across generations.
   edges:
-  - subject: ftsZ_division_ring
-    predicate: enables
-    object: septal_peptidoglycan_synthesis
-    description: The FtsZ division ring organizes septal wall synthesis.
-    evidence:
-    - reference: DOI:10.1038/nrmicro1205
-      snippet: FtsZ collaborates with penicillin binding proteins
-      notes: Supports FtsZ-PBP cooperation in division-associated shape generation.
-    predicate_id: RO:0002327
-  - subject: septal_peptidoglycan_synthesis
-    predicate: builds
-    object: peptidoglycan_cell_wall
-    description: Septal synthesis builds and remodels the spherical cell wall.
-    evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      snippet: synthesize peptidoglycan only at the division septum
-      notes: Supports septal-only PG synthesis in spherical cocci.
-    predicate_id: biolink:produces
-  - subject: lateral_elongation
-    predicate: reduced in
-    object: sphere_shaped_trait
-    description: Reduced lateral elongation helps preserve a sphere rather than a
-      rod.
-    evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      snippet: mechanisms controlling growth and division of coccoid bacteria
-      notes: Broad review supports different growth mechanisms for coccoid versus
-        rod-shaped bacteria.
-  - subject: peptidoglycan_cell_wall
-    predicate: regulates
-    object: sphere_shaped_trait
-    description: Peptidoglycan wall geometry maintains the spherical shape.
-    evidence:
-    - reference: DOI:10.1038/nrmicro1205
-      snippet: primary role in maintaining cell shape
-      notes: Supports the cell wall as central to bacterial shape maintenance.
-    predicate_id: RO:0002211
-  - subject: septal_peptidoglycan_synthesis
+  - subject: orb6_kinase
     predicate: contributes to
-    object: sphere_shaped_trait
-    description: Septal-only peptidoglycan synthesis in cocci produces spherical morphology.
+    object: maintenance_of_polarity
+    description: Orb6 helps maintain polarity during interphase.
     evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      notes: spherical cocci synthesize peptidoglycan only at the division septum
+    - reference: DOI:10.1073/pnas.95.13.7526
+      snippet: maintain cell polarity
+      notes: The authors identify the kinase as necessary for this function during
+        interphase.
     predicate_id: RO:0002326
-  - subject: mreB_elongation_machinery
+  - subject: orb6_kinase
+    predicate: contributes to
+    object: actin_organization
+    description: The same kinase contributes to rearrangement of actin as the cell
+      cycle progresses.
+    evidence:
+    - reference: DOI:10.1073/pnas.95.13.7526
+      snippet: actin reorganization
+      notes: The study distinguishes maintenance of polarity from the changes in actin
+        organization at transitions in growth.
+    predicate_id: RO:0002326
+  - subject: orb6_kinase
+    predicate: associated with
+    object: less_orb6
+    description: The comparison concerns the amount of Orb6 in each cell.
+    evidence:
+    - reference: DOI:10.1073/pnas.95.13.7526
+      snippet: Orb6 protein levels
+      notes: The authors distinguish a decrease in abundance from an increase.
+    predicate_id: biolink:associated_with
+  - subject: less_orb6
     predicate: causally upstream of
-    object: lateral_elongation
-    description: Loss of the MreB cytoskeleton removes the elongation capacity that
-      lengthens rods.
+    object: loss_of_growth_polarity
+    description: Cells lose polarized growth as the amount of Orb6 decreases.
     evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      notes: loss of the MreB cytoskeleton is the main factor that prevents cocci
-        from elongating into rods
-  - subject: ftsZ_division_ring
-    predicate: recruits
-    object: divisome_pbps
-    description: FtsZ assembly into a mid-cell Z ring recruits PBPs and divisome components.
+    - reference: DOI:10.1073/pnas.95.13.7526
+      snippet: loss of polarized cell shape
+      notes: The direction of the response depends on whether the amount of kinase
+        falls or rises.
+    predicate_id: RO:0002411
+  - subject: loss_of_growth_polarity
+    predicate: contributes to
+    object: cell_rounding
+    description: When growth loses its direction the cells round up. The earlier study
+      observed rounding even when division did not proceed.
     evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      notes: cell division is initiated by FtsZ assembly into a mid-cell Z ring that
-        recruits PBPs and divisome components
-  - subject: ftsZ_treadmilling
-    predicate: regulates
-    object: septal_peptidoglycan_synthesis
-    description: FtsZ treadmilling distributes the PG synthases that form the septum.
+    - reference: DOI:10.1083/jcb.131.6.1529
+      snippet: complete loss of cell polarity
+      notes: Figure 2 separates the rounding phenotype from progression through division.
+    predicate_id: RO:0002326
+  - subject: loss_of_growth_polarity
+    predicate: associated with
+    object: dispersed_actin
+    description: Loss of growth polarity coincides with widespread actin patches.
     evidence:
-    - reference: DOI:10.1042/bsr20221664
-      notes: The FtsZ polymers undergo treadmilling around the Z-ring to distribute
-        the PG synthases forming the septum
-    predicate_id: RO:0002211
-  - subject: ftsW_flippase
-    predicate: transports
-    object: lipid_ii
-    description: FtsW flips lipid II to the outer septal face for PG synthesis.
+    - reference: DOI:10.1083/jcb.131.6.1529
+      snippet: mislocalized actin patches
+      notes: Figure 6h shows the distribution in orb6-25 cells. The comparison does
+        not establish the order of these changes.
+    predicate_id: biolink:associated_with
+  - subject: dispersed_actin
+    predicate: located in
+    object: cell_cortex
+    description: Dispersed actin was visible throughout the cortex of the round cells.
     evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      notes: lipid II is flipped to the outside by the septally localized flippase
-        FtsW
-    predicate_id: METPO:2007812
-  - subject: lipid_ii
-    predicate: enables
-    object: septal_peptidoglycan_synthesis
-    description: Lipid II serves as the PBP substrate for septal peptidoglycan synthesis.
+    - reference: DOI:10.1073/pnas.95.13.7526
+      snippet: throughout the cell cortex
+      notes: The results describe the distribution seen in Figure 3.
+    predicate_id: biolink:located_in
+  - subject: cell_rounding
+    predicate: confers
+    object: sphere_shaped_trait
+    description: The authors describe the resulting whole cells as spherical.
     evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      notes: PG synthesis uses lipid II as the PBP substrate
-    predicate_id: RO:0002327
+    - reference: DOI:10.1073/pnas.95.13.7526
+      snippet: cells became spherical
+      notes: This is a morphological description based on microscopy.
+    predicate_id: METPO:2007700
+  - subject: divergence_of_septum_angles
+    predicate: associated with
+    object: sphere_shaped_trait
+    description: A separate study found that successive septa often lost their parallel
+      orientation in spherical cells.
+    evidence:
+    - reference: DOI:10.1128/jb.182.6.1693-1701.2000
+      snippet: division scars and septa usually lie at angles
+      notes: These cells could still divide. This is an observation in four other
+        mutant groups, with no specific Orb6 assignment.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-05T01:35:46.894456+00:00'
   curator: seed_from_metpo
@@ -275,4 +314,12 @@ curation_history:
     the tranche: set graph scope sphere_shaped_septal_peptidoglycan=NONMECHANISTIC
     with scope_notes; marked 4 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (ftsZ_division_ring, mreB_elongation_machinery, divisome_pbps, ftsW_flippase).'
+  llm_assisted: true
+- timestamp: '2026-12-18T21:54:47Z'
+  curator: codex
+  action: REVIEW_SPHERICAL_CELLS_AND_FISSION_YEAST_POLARITY
+  changes: Define the whole-cell geometry separately from a circular projection. Trace
+    the evidence for maintenance of polarized growth by Orb6 in fission yeast, distinguish
+    dispersal of actin from its possible consequences and keep the comparison of division
+    angles tied to the separate study that measured them.
   llm_assisted: true

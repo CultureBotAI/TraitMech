@@ -1,8 +1,8 @@
 identifier: METPO:1003022
 label: black pigmented
-definition: A pigmentation phenotype in which microbial colonies or cells appear black
-  or very dark due to accumulation of dark pigments such as melanins.
-definition_source: DOI:10.1016/j.biotechadv.2021.107773
+definition: A pigmentation phenotype in which microbial cells, spores or colonies
+  appear black.
+definition_source: DOI:10.1093/genetics/82.4.595
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,225 +13,166 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1016/j.biotechadv.2021.107773
-  snippet: dark-colored pigment
-  notes: Supports black/dark microbial pigmentation as a melanin-associated color
-    phenotype.
+- reference: https://w3id.org/metpo/1003022
+  snippet: black pigmented
+  notes: The METPO label and synonym identify this class. The wording of the definition
+    is a curatorial gloss. METPO supplies no textual definition for this child.
+- reference: DOI:10.1093/genetics/82.4.595
+  snippet: black ascospores
+  notes: The wording covers pigmentation of a microbial spore. The surrounding fruiting
+    body can have a different color.
 canonical_examples:
-- taxon_id: NCBITaxon:837
-  taxon_label: Porphyromonas gingivalis
-  note: black-pigmented anaerobe on blood agar
-  reference: PMID:26903954
-- taxon_id: NCBITaxon:28132
-  taxon_label: Prevotella melaninogenica
-  note: black-pigmented anaerobe
-  reference: DOI:10.1099/00207713-32-4-399
+- taxon_id: NCBITaxon:5141
+  taxon_label: Neurospora crassa
+  reference: DOI:10.1093/genetics/82.4.595
+  note: Three strains produced black ascospores inside orange perithecia. The color
+    assignment is specific to the spores. The comparison also included strains with
+    white ascospores.
 causal_graphs:
 - graph_id: black_pigmented_melanin_polymer
-  title: Black pigmentation melanin polymer mechanism
-  description: Evidence-backed causal sketch linking black microbial pigmentation
-    to phenolic precursors, oxidase-catalyzed melanin biosynthesis, dark melanin polymers,
-    and visible black color.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  title: Black ascospore walls in Neurospora crassa
+  description: A polyketide pathway produces a melanin that accumulates in the spore
+    wall. Black spores can develop within an orange fruiting body.
+  scope_status: MECHANISTIC
+  scope_notes: The observation concerns ascospore color. Different variants of per-1
+    have different phenotypes. The reference protein identifies the locus and carries
+    no assignment to a particular historical variant. Other pigments can give other
+    cells a similar appearance.
   nodes:
   - node_id: black_pigmented_trait
     label: black pigmented
     node_type: TRAIT
+    description: A pigmentation phenotype in which microbial cells, spores or colonies
+      appear black.
     grounding: METPO:1003022
-    description: Microbial pigmentation appearing black or very dark.
-  - node_id: phenolic_precursors
-    label: phenolic precursors
-    node_type: CHEMICAL
-    description: Tyrosine-derived, DOPA-like, DHN-like, or HGA-like precursors for
-      melanin formation.
-  - node_id: tyrosinase_laccase_oxidases
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: tyrosinase/laccase oxidases
+  - node_id: pigmentation_trait
+    label: pigmentation
+    node_type: TRAIT
+    description: A phenotype characterized by the color of pigments produced by a
+      microorganism.
+    grounding: METPO:1003021
+  - node_id: ascospore_melanin_pks
+    label: polyketide synthase for fungal DHN melanin
     node_type: GENE_OR_PROTEIN
-    description: Oxidative enzymes that can catalyze melanin precursor oxidation.
-  - node_id: melanin_biosynthesis
-    label: melanin biosynthesis
+    description: A fungal polyketide synthase involved in making the precursors of
+      dihydroxynaphthalene melanin.
+    gene_symbols:
+    - per-1
+    protein_examples:
+    - uniprot_id: UniProtKB:Q7S736
+      protein_label: Polyketide synthase
+      gene_symbol: per-1
+      taxon_id: NCBITaxon:367110
+      taxon_label: Neurospora crassa (strain ATCC 24698 / 74-OR23-1A / CBS 708.71
+        / DSM 1257 / FGSC 987)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001805
+      entry_version: 140
+      sequence_version: 3
+      retrieved_on: '2026-12-17'
+      role: PER-1 supplies the polyketide synthase function in the route to ascospore
+        melanin.
+      evidence:
+      - reference: DOI:10.1016/j.funbio.2018.10.005
+        snippet: polyketide synthase (PER-1)
+        notes: The study identifies the synthase by name. NCBI Gene 3876733 links
+          per-1 to NCU03584 and Q7S736 in the reference strain. This entry does not
+          represent the sequences of the historical color variants.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The broad synthase activity covers many products. InterPro IPR030918
+      identifies a domain found in fungal synthases and cannot establish the product
+      or tissue.
+  - node_id: fungal_dhn_synthesis
+    label: 1,8-dihydroxynaphthalene-melanin biosynthetic process
     node_type: BIOLOGICAL_PROCESS
-    description: Oxidative polymerization process producing microbial melanins.
-    grounding: GO:0042438
-  - node_id: black_brown_melanin
-    label: black-brown melanin
+    description: A polyketide pathway supplies 1,8-dihydroxynaphthalene. Oxidative
+      polymerization then forms melanin.
+    grounding: GO:0140614
+  - node_id: fungal_dhn_polymer
+    label: 1,8-dihydroxynaphthalene-melanin
     node_type: CHEMICAL
-    description: Dark melanin polymer causing black or brown pigmentation.
-  - node_id: visible_black_color
-    label: visible black color
-    node_type: MOLECULAR_FUNCTION
-    description: Observed black or very dark colony or cell color.
-  - node_id: dopaquinone
-    label: dopaquinone/dihydroxyindole intermediates
-    node_type: CHEMICAL
-    description: Reactive quinone and dihydroxyindole intermediates that polymerize
-      into eumelanin.
-  - node_id: dhn_precursor
-    label: DHN (1,8-dihydroxynaphthalene)
-    node_type: CHEMICAL
-    description: Naphthalene-derived precursor polymerized into DHN-melanin.
-  - node_id: polyketide_synthase
-    label: polyketide synthase (PKS)
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme synthesizing tetrahydroxynaphthalene precursor of the DHN-melanin
-      pathway.
-    grounding: GO:0016218
-  - node_id: dhn_melanin
-    label: DHN-melanin (allomelanin)
-    node_type: CHEMICAL
-    description: Dark melanin polymer formed from DHN via laccase-catalyzed polymerization.
-  - node_id: tyrosinase
-    label: tyrosinase
-    node_type: GENE_OR_PROTEIN
-    description: Copper-dependent oxidase catalyzing hydroxylation and oxidation steps
-      of the DOPA-melanin pathway.
-    grounding: GO:0004503
-  - node_id: hydroxyphenylpyruvate
-    label: 4-hydroxyphenylpyruvate
-    node_type: CHEMICAL
-    description: Tyrosine-catabolism intermediate, substrate of HppD.
-    grounding: CHEBI:36242
-  - node_id: copper_ion
-    label: copper ion
-    node_type: CHEMICAL
-    description: Copper cofactor required for catalytic activity of tyrosinase.
-  - node_id: l_tyrosine
-    label: L-tyrosine
-    node_type: CHEMICAL
-    description: Aromatic amino acid precursor for DOPA-melanin biosynthesis.
-  - node_id: dopa_melanin
-    label: DOPA-melanin (eumelanin)
-    node_type: CHEMICAL
-    description: Black-to-brown eumelanin polymer formed from DOPA-derived intermediates.
-  - node_id: hppd
+    description: The polymer made from the naphthalenediol precursor.
+    grounding: CHEBI:167605
+  - node_id: ascospore_wall_pigment
+    label: melanin in the ascospore wall
+    node_type: STATE
+    description: The pigment occurs in the wall of the developing spore.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: HppD (4-hydroxyphenylpyruvate dioxygenase)
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme converting 4-hydroxyphenylpyruvate to homogentisic acid in
-      the pyomelanin route.
-  - node_id: homogentisic_acid
-    label: homogentisic acid (HGA)
-    node_type: CHEMICAL
-    description: Pyomelanin precursor that auto-oxidizes and polymerizes into pyomelanin.
-  - node_id: hmga
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: HmgA (homogentisate 1,2-dioxygenase)
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme converting HGA to maleylacetoacetate; loss leads to HGA accumulation
-      and pyomelanin.
+    grounding_notes: A spore wall identifier would describe the structure without
+      specifying which pigment has accumulated in it.
+  - node_id: pigment_black_hue
+    label: black
+    node_type: QUALITY
+    description: The observed hue of individual ascospores.
+    grounding: PATO:0000317
   edges:
-  - subject: phenolic_precursors
-    predicate: feed into
-    object: melanin_biosynthesis
-    description: Phenolic precursors feed oxidative melanin-forming pathways.
+  - subject: black_pigmented_trait
+    predicate: is a
+    object: pigmentation_trait
+    description: The named phenotype is a subclass of microbial pigmentation.
     evidence:
-    - reference: DOI:10.1007/s11274-020-02941-z
-      snippet: oxidative polymerization of tyrosine derivatives
-      notes: Supports phenolic or tyrosine-derived precursors as melanin biosynthetic
-        substrates.
-  - subject: tyrosinase_laccase_oxidases
-    predicate: catalyzes
-    object: melanin_biosynthesis
-    description: Oxidases catalyze precursor oxidation in melanin formation.
+    - reference: https://w3id.org/metpo/1003021
+      snippet: color of pigments produced by a microorganism
+      notes: METPO defines the parent through the color of microbial pigments. The
+        ontology places the named colors and carotenoid pigmentation directly under
+        this class.
+    predicate_id: rdfs:subClassOf
+  - subject: ascospore_melanin_pks
+    predicate: contributes to
+    object: fungal_dhn_synthesis
+    description: The polyketide synthase is one of several proteins required for ascospore
+      melanization.
     evidence:
-    - reference: DOI:10.1016/j.biotechadv.2021.107773
-      snippet: biosynthesis ... oxidative polymerization
-      notes: Supports oxidative enzymatic routes for microbial melanin formation.
-    predicate_id: biolink:catalyzes
-  - subject: melanin_biosynthesis
+    - reference: DOI:10.1016/j.funbio.2018.10.005
+      snippet: PER-1, PKH-1, PKR-1 and SCY-1 are required
+      notes: The study assigns the synthase to the DHN pathway and identifies three
+        other proteins needed for pigmentation.
+    predicate_id: RO:0002326
+  - subject: fungal_dhn_synthesis
     predicate: has output
-    object: black_brown_melanin
-    description: Melanin biosynthesis produces dark melanin polymers.
+    object: fungal_dhn_polymer
+    description: Oxidative polymerization of the precursor gives the pigment.
     evidence:
-    - reference: DOI:10.1016/j.biotechadv.2021.107773
-      snippet: Eumelanin and allomelanin impart black/brown color
-      notes: Supports black-brown melanins as microbial colorants.
+    - reference: DOI:10.1016/j.funbio.2018.10.005
+      snippet: conversion of DHN into melanin
+      notes: The study assigns the final oxidation to a laccase. The synthase acts
+        earlier.
     predicate_id: RO:0002234
-  - subject: black_brown_melanin
-    predicate: causes
-    object: visible_black_color
-    description: Dark melanin polymers cause visible black pigmentation when sufficiently
-      accumulated.
+  - subject: fungal_dhn_polymer
+    predicate: contributes to
+    object: ascospore_wall_pigment
+    description: The developing ascospore incorporates melanin in its wall.
     evidence:
-    - reference: DOI:10.1016/j.biotechadv.2021.107773
-      snippet: black/brown color
-      notes: Supports black color as an outcome of dark melanin accumulation.
-    predicate_id: biolink:causes
-  - subject: visible_black_color
-    predicate: manifests as
+    - reference: DOI:10.1016/j.funbio.2018.10.005
+      snippet: melanized peridium and ascospore cell walls
+      notes: The authors identify two sites of pigmentation. This graph follows the
+        spore. Localization observations in the peridium are specific to that tissue.
+    predicate_id: RO:0002326
+  - subject: ascospore_wall_pigment
+    predicate: contributes to
+    object: pigment_black_hue
+    description: Wall melanization accounts for the dark spore phenotype.
+    evidence:
+    - reference: DOI:10.1093/genetics/82.4.595
+      snippet: orange perithecia and black ascospores
+      notes: The historical study distinguishes spore color from that of the surrounding
+        tissue. The chemical assignment comes from the subsequent pathway study.
+    - reference: DOI:10.1016/j.funbio.2018.10.005
+      snippet: DHN melanin pathway
+      notes: The later study establishes the chemical route in developing spores.
+        The conclusion combines this evidence with the reported spore color.
+    predicate_id: RO:0002326
+  - subject: pigment_black_hue
+    predicate: confers
     object: black_pigmented_trait
-    description: Visible black color manifests the black-pigmented phenotype.
+    description: A black spore meets the color definition irrespective of the surrounding
+      tissue.
     evidence:
-    - reference: DOI:10.1016/j.biotechadv.2021.107773
-      snippet: black/brown color to the cells
-      notes: Supports the trait-level assignment.
-    predicate_id: METPO:2007400
-  - subject: tyrosinase
-    predicate: catalyzes conversion of
-    object: l_tyrosine
-    description: Tyrosinase hydroxylates L-tyrosine to L-DOPA, initiating the DOPA-melanin
-      pathway.
-    evidence:
-    - reference: DOI:10.3390/ijms25053013
-      notes: Tyrosinase first catalyzes the hydroxylation of L-tyrosine to L-DOPA.
-  - subject: dopaquinone
-    predicate: polymerizes into
-    object: dopa_melanin
-    description: Dopaquinone/dihydroxyindole intermediates polymerize into DOPA-melanin
-      (eumelanin).
-    evidence:
-    - reference: DOI:10.3390/jof9090891
-      notes: Dopaquinone oxidized to dopachrome then dihydroxy-indoles which polymerize
-        to form DOPA-melanins.
-  - subject: copper_ion
-    predicate: required cofactor for
-    object: tyrosinase
-    description: Copper ions are required cofactors for tyrosinase catalytic activity.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12071352
-      notes: Tyrosinases are copper-dependent enzymes.
-  - subject: polyketide_synthase
-    predicate: synthesizes precursor for
-    object: dhn_precursor
-    description: Polyketide synthase forms tetrahydroxynaphthalene leading to DHN,
-      precursor of DHN-melanin.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12071352
-      notes: Polyketide synthase forms 1,3,6,8-tetrahydroxynaphthalene; polymerization
-        of DHN leads to melanin.
-  - subject: dhn_precursor
-    predicate: polymerizes into
-    object: dhn_melanin
-    description: DHN polymerizes into DHN-melanin (allomelanin), a dark pigment.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12071352
-      notes: Polymerization of DHN leads to the formation of melanin.
-  - subject: hppd
-    predicate: converts
-    object: hydroxyphenylpyruvate
-    description: HppD converts 4-hydroxyphenylpyruvate to homogentisic acid in the
-      pyomelanin pathway.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00410-24
-      notes: hppD codes for a protein responsible for conversion of 4-hydroxyphenylpyruvate
-        to HGA.
-  - subject: hmga
-    predicate: converts
-    object: homogentisic_acid
-    description: HmgA (homogentisate 1,2-dioxygenase) converts HGA to maleylacetoacetate.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00410-24
-      notes: Homogentisate 1,2-dioxygenase encoded by hmgA converts HGA to maleylacetoacetate.
+    - reference: DOI:10.1093/genetics/82.4.595
+      snippet: Three of the mutant strains produced orange perithecia and black ascospores
+      notes: The comparison is among strains. Three had black ascospores and the other
+        eight had white ones.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.942877+00:00'
   curator: seed_from_metpo
@@ -326,4 +267,12 @@ curation_history:
     the tranche: set graph scope black_pigmented_melanin_polymer=NONMECHANISTIC with
     scope_notes; marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (tyrosinase_laccase_oxidases, hppd, hmga).'
+  llm_assisted: true
+- timestamp: '2026-12-18T11:22:21Z'
+  curator: codex
+  action: TRACE_BLACK_ASCOSPORES_TO_DHN_MELANIN
+  changes: Separate ascospore color from the appearance of the surrounding perithecium.
+    Use the genetic comparison for the visible phenotype and the pathway study for
+    the role of PER-1. Identify the reference locus independently of the historical
+    variants.
   llm_assisted: true

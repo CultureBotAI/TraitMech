@@ -10,22 +10,33 @@ parent_traits:
 - METPO:1000059
 evidence:
 - reference: DOI:10.1099/ijsem.0.002327
-  snippet: enzyme detection with an API zym kit was positive for alkaline phosphatase,
-    esterase, leucine arylamidase, valine arylamidase, acid phosphatase
-  notes: Jung et al. detected leucine arylamidase in Lactobacillus allii strain WiKim39
-    with the API ZYM enzyme activity panel.
+  snippet: esterase, leucine arylamidase, valine arylamidase
+  notes: Native full-text API ZYM results and Table 1 caption support WiKim39 positivity.
+    The panel does not identify a causal enzyme, allele, secretion pathway or structurally
+    characterized products. The existing cellular phenotype definition is retained.
 - reference: DOI:10.1155/2021/8888641
-  snippet: According to the API ZYM assays, all three isolates were positive for alkaline
-    phosphatase, leucine aryl amidase, acid phosphatase, and naphthol_AS_BI_phosphohydrolase.
-  notes: Mekonnen et al. treated leucine arylamidase as an assayed bacterial exoenzyme
-    phenotype in rapid urease-producing soil isolates.
+  snippet: all three isolates were positive for alkaline phosphatase, leucine aryl
+    amidase
+  notes: Native abstract, Methods 2.8, Results 3.3 and Table 2 support positivity
+    in three isolates selected after urease screening. This does not establish secretion,
+    a PepN identity or environmental prevalence; isolate naming and nearest-relative
+    inconsistencies are not resolved by assuming exact strain equivalence.
 canonical_examples:
 - taxon_id: NCBITaxon:1847728
   taxon_label: Companilactobacillus allii
-  note: The Lactobacillus allii WiKim39 type strain described by Jung et al. is now
-    classified as Companilactobacillus allii and was positive for leucine arylamidase
-    in the API ZYM panel.
+  note: WiKim39 (= KCTC 21077 = JCM 31938) is positive in the native 2017 API ZYM
+    report. The current taxonomy registry places species 1847728 in Companilactobacillus
+    allii and retains the earlier Lactobacillus name and strain aliases. Its reported
+    genome accessions are not experimental identification of the enzyme responsible
+    for panel positivity.
   reference: DOI:10.1099/ijsem.0.002327
+- taxon_id: NCBITaxon:1359
+  taxon_label: Lactococcus lactis subsp. cremoris
+  reference: DOI:10.1128/aem.56.2.526-532.1990
+  note: The Wg2 proteinase-negative variant supplied a purified cell-extract enzyme
+    active on leucyl-p-nitroanilide. This establishes a representative microbial route;
+    no API ZYM result, exact whole-genome accession, obligatory extracellular localization
+    or growth benefit is assigned to Wg2.
 discussions:
 - discussion_id: leucine-arylamidase-activity-xref-gap
   prompt: Resolve an exact external ontology class for leucine arylamidase activity
@@ -38,26 +49,33 @@ discussions:
   posed_by: codex
   posed_date: '2026-09-11'
 - discussion_id: leucine-arylamidase-activity-causal-graph-source-gap
-  prompt: Add primary microbial literature evidence for leucyl aminopeptidase (PepA/Lap,
-    EC 3.4.11.1) catalysis and peptide turnover in the exemplar taxon before constructing
-    causal_graphs.
+  prompt: Establish a source-backed microbial leucine-arylamide hydrolysis mechanism
+    with a matched protein example.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
-  rationale: The current record pairs one IUBMB EC 3.4.11.1 reaction snippet with
-    a diagnostic API ZYM panel snippet, leaving only one catalytic reaction quote.
+  - causal_graphs#leucine_arylamidase_pepn_hydrolysis
+  rationale: Primary Wg2 enzyme activity and sequence linkage now support a representative
+    PepN/Lap route, EC 3.4.11.2. The earlier gap named PepA/EC 3.4.11.1 and described
+    an IUBMB snippet absent from the inspected original record; neither establishes
+    the mechanism of this assay phenotype. A causal protein example need not be the
+    same taxon as the diagnostic canonical example.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.1099/ijsem.0.002327
-    supports: PARTIAL
-    snippet: enzyme detection with an API zym kit was positive for alkaline phosphatase,
-      esterase, leucine arylamidase, valine arylamidase, acid phosphatase
-    explanation: Existing record-level evidence supports the trait definition and
-      diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
-      quotes and strain-matched UniProtKB protein accessions needed for a connected
-      causal graph.
+  - reference: DOI:10.1128/aem.56.2.526-532.1990
+    supports: SUPPORT
+    snippet: Substrate specificity
+    explanation: Extracted Table 3 and adjacent Results support leucyl-p-nitroanilide
+      turnover. The current reviewed reference links the Wg2 purification and genomic
+      studies; limits on original pixels, assay products and cellular location remain
+      explicit.
+  resolved_date: '2026-12-13'
+  resolution_note: Added seven nodes and six edges for a representative bacterial
+    arylamide reaction, with a versioned protein example and separate native chemical
+    identities. Preserved the organism-level definition, identifier, parent, PROPOSED
+    status and external-xref gap. Diagnostic positivity is not promoted to an enzyme
+    allele, secretion or growth claim.
 curation_history:
 - timestamp: '2026-09-11T16:42:06Z'
   curator: codex
@@ -72,3 +90,197 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (leucine-arylamidase-activity-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-13T08:31:40Z'
+  curator: codex
+  action: CURATE_LEUCINE_ARYLAMIDASE_PEPN_HYDROLYSIS
+  changes: Add a representative bacterial PepN graph with seven nodes and six evidence-backed
+    relationships. Separate the aminopeptidase N-type family, broader GO molecular
+    function and cellular leucine-arylamidase phenotype. Represent an explicit L-leucyl-p-nitroanilide
+    substrate, inferred net water input, free leucine and 4-nitroaniline products.
+    Keep the chromogenic turnover experiment distinct from structure-based product
+    interpretation and peptide TLC. Add current reviewed P0C2T8 entry 68/sequence
+    1, with native Wg2 citation linkage and no inferred proteome or genome. Preserve
+    the boundaries between Wg2 activity, sequence-reference metadata, WiKim39 taxonomy
+    and diagnostic API panels. GO terminology does not override the measured Wg2 substrate
+    preference; conditional metal rescue, proposed secretion and signal processing
+    are not promoted to demonstrated elementary mechanism. Fourteen source objects,
+    comprising thirteen native originals and one explicitly derived publisher-text
+    extraction, and eleven exact evidence occurrences verify locally. The original
+    1990 PDF and page pixels were unavailable; the 1992 sequence study remains abstract-level.
+    Twelve selected sources were registered and two existing sources reverified; Drive
+    publication remains pending. Preserve definition, identifier, parent, PROPOSED
+    status and organism-level external-xref gap. No paid research, independent sign-off
+    or status promotion.
+  llm_assisted: true
+causal_graphs:
+- graph_id: leucine_arylamidase_pepn_hydrolysis
+  title: Representative bacterial PepN leucyl-arylamide hydrolysis
+  description: A characterized bacterial aminopeptidase connects a family and molecular
+    function to a leucyl arylamide, water, free leucine and 4-nitroaniline, explaining
+    one route to the cellular phenotype.
+  scope_status: MECHANISTIC
+  scope_notes: 'Representative Wg2 PepN route, not assignment of a PepN allele to
+    WiKim39 or the soil isolates. PubChem and ChEBI structures define a balanced neutral-parent
+    equation: C12H17N3O3+H2O gives C6H13NO2+C6H6N2O2, net charge 0. Product structure,
+    protonation convention and water input are chemical interpretations; no independent
+    structural analysis of both arylamide products or net proton transport is asserted.
+    Chelator inhibition and Zn/Co rescue remain conditional observations, with no
+    atomic metal-binding, exclusive-zinc or cysteine-catalysis edge. Proposed extracellular
+    location and signal processing are not accepted as demonstrated. The 1990 paper
+    is inspected as publisher-derived text without original PDF or figure/table pixels;
+    the 1992 sequence paper is abstract-level. Registry identity, primary activity
+    and panel phenotype remain distinct evidence tiers.'
+  nodes:
+  - node_id: leucine_arylamidase_pepn_family
+    label: Aminopeptidase N-type protein family
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR034016
+    gene_symbols:
+    - pepN
+    - lap
+    protein_examples:
+    - uniprot_id: UniProtKB:P0C2T8
+      protein_label: Aminopeptidase N
+      gene_symbol: pepN
+      taxon_id: NCBITaxon:1359
+      taxon_label: Lactococcus lactis subsp. cremoris
+      entry_status: REVIEWED
+      entry_version: 68
+      sequence_version: 1
+      retrieved_on: '2026-12-13'
+      role: 'Reviewed 846-residue PepN/Lap reference with protein-level evidence.
+        Both native UniProt citations identify Wg2: 1990 protein sequence 2–34 and
+        1992 genomic sequence. Initiator-Met removal gives chain 2–846. No Proteomes
+        cross-reference is present; no genome is invented. Metal ligands and active-site
+        annotations are inferred, not directly observed in these selected studies.
+        The MG1363 A2RI32 reference and its separate genetic studies are not substituted.'
+      evidence:
+      - reference: DOI:10.1128/aem.56.2.526-532.1990
+        snippet: protein sequence
+        notes: Publisher PDF text extraction identifies the purified Wg2 enzyme sequence;
+          the native UniProt entry links this paper to positions 2–34. Original PDF
+          and page pixels were unavailable, so the extraction remains a derived source.
+      - reference: DOI:10.1016/0378-1119(92)90676-g
+        snippet: direct in vivo synthesis of LAP activity in Escherichia coli
+        notes: The native primary abstract reports a cloned Wg2 gene encoding 846
+          residues and recombinant activity. It does not specify the recombinant assay
+          substrate or directly measure zinc coordination; full article and raw genomic
+          sequence were not inspected.
+    description: Broad M1 aminopeptidase family with the characterized bacterial Wg2
+      PepN example. Family membership alone does not establish this substrate specificity;
+      mammalian membrane topology, receptor roles and unchecked InterPro narrative
+      are not transferred to Wg2.
+  - node_id: leucine_arylamidase_pepn_function
+    label: alanyl aminopeptidase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0016285
+    description: The broad GO function includes peptide, amide and arylamide hydrolysis;
+      EC 3.4.11.2 is a narrower match. The graph represents its leucyl-arylamide branch.
+      The GO class name does not assign alanine preference to Wg2, whose measured
+      preferred chromogenic substrate is lysyl-p-nitroanilide.
+  - node_id: leucine_arylamidase_leucyl_pna
+    label: L-leucine p-nitroanilide
+    node_type: CHEMICAL
+    grounding: PubChem:2733285
+    description: Neutral (2S) parent arylamide, formula C12H17N3O3. It supplies the
+      modeled leucyl group and arylamine leaving group; a hydrochloride salt, D-substrate
+      exclusion and the exact API ZYM substrate are not asserted.
+  - node_id: leucine_arylamidase_water
+    label: water
+    node_type: CHEMICAL
+    grounding: CHEBI:15377
+    description: Net hydrolysis input inferred from amide chemistry. Water consumption
+      and isotope incorporation were not directly measured.
+  - node_id: leucine_arylamidase_leucine
+    label: L-leucine zwitterion
+    node_type: CHEMICAL
+    grounding: CHEBI:57427
+    description: Charge-zero leucine representation for the modeled net cleavage.
+      Product identity follows substrate structure and hydrolysis chemistry; the chromogenic
+      arylamide assay did not independently quantify both product structures or acid-base
+      species.
+  - node_id: leucine_arylamidase_nitroaniline
+    label: 4-nitroaniline
+    node_type: CHEMICAL
+    grounding: CHEBI:17064
+    description: Free arylamine product, distinct from the p-nitroanilide moiety of
+      the substrate. The primary extracted text calls the released chromophore p-nitroanilide;
+      this graph explicitly uses the chemically interpreted free amine.
+  - node_id: leucine_arylamidase_activity_trait
+    label: leucine arylamidase activity
+    node_type: TRAIT
+    grounding: traitmech:000143
+    description: A physiological enzyme-activity phenotype in which a cell produces
+      active leucine arylamidase enzymes that hydrolyze leucine arylamide substrates.
+  edges:
+  - subject: leucine_arylamidase_pepn_family
+    predicate: has function
+    predicate_id: RO:0000085
+    object: leucine_arylamidase_pepn_function
+    description: The characterized Wg2 family member supplies arylamide-hydrolyzing
+      aminopeptidase activity.
+    evidence:
+    - reference: DOI:10.1128/aem.56.2.526-532.1990
+      snippet: hydrolysis by the enzyme
+      notes: Results adjacent to Table 3 identify direct leucyl-p-nitroanilide turnover
+        by the purified enzyme. The measured substrate preference is not generalized
+        to every family member. Evidence comes from publisher-derived text; original
+        table pixels were not inspected.
+  - subject: leucine_arylamidase_pepn_function
+    predicate: has input
+    predicate_id: RO:0002233
+    object: leucine_arylamidase_leucyl_pna
+    description: The representative reaction consumes a leucyl arylamide substrate.
+    evidence:
+    - reference: DOI:10.1128/aem.56.2.526-532.1990
+      snippet: leucyl-p-nitroanilide
+      notes: Table 3 gives Leu-pNA activity relative to Lys-pNA; native PubChem CID
+        2733285 supplies the explicit L-parent structure used for the model. This
+        does not establish stereoselectivity or equivalence to an API ZYM substrate.
+  - subject: leucine_arylamidase_pepn_function
+    predicate: has input
+    predicate_id: RO:0002233
+    object: leucine_arylamidase_water
+    description: Amide cleavage has water as a net chemical input.
+    evidence:
+    - reference: DOI:10.1128/aem.56.2.526-532.1990
+      snippet: hydrolytic action
+      notes: Hydrolysis is established by the biochemical assay. Water input is inferred
+        from the substrate and product structures, not a measured water flux, transport
+        event or directly observed attacking-water intermediate.
+  - subject: leucine_arylamidase_pepn_function
+    predicate: has output
+    predicate_id: RO:0002234
+    object: leucine_arylamidase_leucine
+    description: The modeled cleavage releases the leucine moiety as free amino acid.
+    evidence:
+    - reference: DOI:10.1128/aem.56.2.526-532.1990
+      snippet: N-terminal amino acid
+      notes: The enzyme releases N-terminal amino acids from peptides. For the represented
+        arylamide, free leucine is the structure-based net product interpretation;
+        peptide TLC is not recast as direct structural identification of the two arylamide
+        products.
+  - subject: leucine_arylamidase_pepn_function
+    predicate: has output
+    predicate_id: RO:0002234
+    object: leucine_arylamidase_nitroaniline
+    description: The modeled cleavage releases the chromogenic arylamine.
+    evidence:
+    - reference: DOI:10.1128/aem.56.2.526-532.1990
+      snippet: followed spectrophotometrically at 410 nm
+      notes: The chromogenic readout supports arylamide cleavage. The free-amine identity
+        is normalized explicitly with native ChEBI 17064 and PubChem substrate structure;
+        the primary text uses p-nitroanilide for the released chromophore.
+  - subject: leucine_arylamidase_pepn_function
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: leucine_arylamidase_activity_trait
+    description: Production of an active leucyl-arylamide hydrolase supports the cellular
+      enzyme-activity phenotype.
+    evidence:
+    - reference: DOI:10.1128/aem.56.2.526-532.1990
+      snippet: crude cell extracts
+      notes: The native Wg2 source preparation supports cellular production of the
+        characterized enzyme. This does not prove obligatory secretion, universal
+        PepN causation of positive diagnostic panels or improved growth on a natural
+        substrate.

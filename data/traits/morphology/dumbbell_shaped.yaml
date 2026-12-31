@@ -1,9 +1,7 @@
 identifier: METPO:1000672
 label: dumbbell shaped
-definition: A cell shape in which an organism consists of two rounded cell bodies
-  connected by a narrower central isthmus, often resulting from incomplete or snapping
-  cell division.
-definition_source: DOI:10.1111/j.1574-6976.2011.00298.x
+definition: A cell shape with two rounded lobes joined by a narrower central region.
+definition_source: DOI:10.1073/pnas.84.9.2838
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -17,170 +15,261 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1111/j.1574-6976.2011.00298.x
-  snippet: snapping cell division
-  notes: Corynebacterineae review supports snapping/V-form division producing transient
-    dumbbell pairs.
+- reference: DOI:10.1073/pnas.84.9.2838
+  snippet: dumbbell-shaped cells
+  notes: The study describes the outline of the mother and daughter together. It reports
+    the position of the nucleus separately.
+- reference: DOI:10.1242/jcs.110460
+  snippet: prevention of neck widening
+  notes: The second study identifies a mechanism for preserving the constriction during
+    budding. It does not address the cause of the terminal phenotype in the first
+    study.
 canonical_examples:
-- taxon_id: NCBITaxon:1717
-  taxon_label: Corynebacterium diphtheriae
-  reference: DOI:10.1111/j.1574-6976.2011.00298.x
-  note: Corynebacterium diphtheriae undergoes snapping division that leaves daughter
-    cells in V-shaped and transient dumbbell arrangements; the cited review synthesizes
-    the primary corynebacterial division observations.
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1073/pnas.84.9.2838
+  note: The authors describe a dumbbell outline in the terminal phenotype of pol1
+    mutants. The two lobes correspond to the mother and daughter.
 causal_graphs:
-- graph_id: dumbbell_shaped_snapping_division
-  title: Dumbbell-shape snapping division intermediate
-  description: DOI-backed graph linking pre-separation septum constriction and snapping/incomplete
-    cell division to dumbbell cell pairs.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is retained as a transient morphology classification. The
-    sources support snapping division and discuss RipA/RpfB hydrolases broadly, but
-    do not establish a taxon-matched protein as the determinant of the asserted dumbbell
-    trait; no token protein example is assigned.
+- graph_id: dumbbell_outline_and_control_of_bud_neck_expansion
+  title: How budding yeast keeps a narrow neck between two lobes
+  description: A large bud and its mother can form a dumbbell outline. When septin
+    organization is impaired, links between chitin and glucan help keep the neck narrow
+    while the bud grows. The diameter of the septin ring also varies with mother cell
+    volume.
+  scope_status: MECHANISTIC
+  scope_notes: The mechanism explains control of the narrowing between two lobes in
+    budding yeast. A separate study describes the whole-cell shape in pol1 mutants.
+    The studies do not show that altered crosslinking caused that terminal phenotype.
+    A change in nuclear shape or the angle between separated cells cannot establish
+    this outline.
   nodes:
   - node_id: dumbbell_shaped_trait
     label: dumbbell shaped
     node_type: TRAIT
+    description: A cell shape with two rounded lobes joined by a narrower central
+      region.
     grounding: METPO:1000672
-    description: Two-lobe cell body joined by a central isthmus.
-  - node_id: midcell_constriction
-    label: midcell constriction
-    node_type: BIOLOGICAL_PROCESS
-    description: Division-site constriction pinching the cell at midcell.
-  - node_id: snapping_division
-    label: snapping division
-    node_type: BIOLOGICAL_PROCESS
-    description: Incomplete outer-layer separation that keeps daughter cells linked.
-  - node_id: dumbbell_intermediate
-    label: dumbbell intermediate
-    node_type: BIOLOGICAL_PROCESS
-    description: Two-lobe cell pair joined by an isthmus prior to full separation.
-  - node_id: septal_pg_hydrolysis
-    label: septal peptidoglycan hydrolysis
-    node_type: BIOLOGICAL_PROCESS
-    description: Precisely timed and localized hydrolysis of septal peptidoglycan
-      at the division junction.
-  - node_id: daughter_cell_separation
-    label: daughter cell separation
-    node_type: BIOLOGICAL_PROCESS
-    description: Resolution of the septum into two physically separated daughter cells,
-      often via V-snapping.
-    grounding: GO:0000920
-  - node_id: outer_envelope_continuity
-    label: outer envelope layer continuity
-    node_type: STATE
-    description: Arabinogalactan and mycolic-acid outer layers remaining continuous
-      across the septum.
-  - node_id: mechanical_snapping_separation
-    label: mechanical snapping separation
-    node_type: BIOLOGICAL_PROCESS
-    description: Rupture of continuous outer envelope layers producing an uneven mechanical
-      snap.
-  - node_id: v_shaped_daughters
-    label: V-shaped attached daughters
+  - node_id: mother_and_bud_outline
+    label: two lobes joined at a narrow neck
     node_type: QUALITY
-    description: Angular V-shaped arrangement of partially attached daughter cells
-      from snapping division.
-  - node_id: septal_hydrolases
-    label: septal peptidoglycan hydrolases (RipA/RpfB)
-    node_type: GENE_OR_PROTEIN
-    description: Peptidoglycan-cleaving enzymes that cut the septum to separate daughter
-      cells.
+    description: The outlines of a mother cell and a large bud meet at an isthmus.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: RipA and RpfB are distinct hydrolase families; this aggregate
-      cannot be represented by one exact protein-family identifier.
-  - node_id: polar_growth
-    label: polar growth from nascent septum
+    grounding_notes: PATO:0001876 describes roughly spherical lobes of equal size
+      connected by a bar. The study describes a constriction without establishing
+      equal size.
+  - node_id: mother_bud_neck
+    label: cellular bud neck
+    node_type: CELLULAR_LOCALIZATION
+    description: The constriction between a mother cell and its bud.
+    grounding: GO:0005935
+  - node_id: crh_family
+    label: Crh family cell wall enzymes
+    node_type: GENE_OR_PROTEIN
+    description: In budding yeast, Crh1 and Crh2 have overlapping activities that
+      join chitin to glucan.
+    gene_symbols:
+    - CRH1
+    - UTR2
+    protein_examples:
+    - uniprot_id: UniProtKB:P53301
+      protein_label: Congo red hypersensitive protein 1
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-17'
+      entry_version: 181
+      sequence_version: 1
+      role: Crh1 transfers chitin to wall glucan. Its activity overlaps with that
+        of Crh2 in budding yeast.
+      evidence:
+      - reference: DOI:10.1111/j.1365-2958.2006.05565.x
+        snippet: CRH1 or the CRH2/UTR2 gene
+        notes: The primary study connects both genes with the wall crosslinks. The
+          reviewed S288C entry places CRH1 at YGR189C.
+    - uniprot_id: UniProtKB:P32623
+      protein_label: Congo red hypersensitive protein 2
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-17'
+      entry_version: 190
+      sequence_version: 3
+      role: Crh2 is a second enzyme for the same transfer reaction. The literature
+        also calls its gene CRH2.
+      evidence:
+      - reference: DOI:10.1111/j.1365-2958.2006.05565.x
+        snippet: CRH2/UTR2
+        notes: The paper explicitly identifies the gene for Crh2 as UTR2. The reference
+          entry maps UTR2 to YEL040W.
+    grounding: InterPro:IPR017168
+  - node_id: chitin_transfer_to_glucan
+    label: transfer of chitin chains to glucan
+    node_type: MOLECULAR_FUNCTION
+    description: The enzyme transfers a fragment of chitin to a glucan acceptor.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0071966 covers cell wall polysaccharide metabolism. This function
+      specifies the donor and acceptor of one transfer reaction.
+  - node_id: cross_linking_at_the_neck
+    label: linking chitin to beta-1,3-glucan at the neck
     node_type: BIOLOGICAL_PROCESS
-    description: Apical cell-wall growth initiated from the new pole at the nascent
-      septum.
+    description: Covalent links join chitin in the ring to glucan in the neck wall.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0071969 covers metabolism of beta-1,3-glucan in fungal walls.
+      This step specifies both wall polymers and the site of the linkage.
+  - node_id: expansion_of_neck
+    label: widening of the bud neck
+    node_type: BIOLOGICAL_PROCESS
+    description: The opening between mother and bud increases in diameter during bud
+      development.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0007117 refers to growth of the bud. The neck can enlarge
+      to a different extent.
+  - node_id: septin_ring
+    label: cellular bud neck septin ring
+    node_type: CELLULAR_LOCALIZATION
+    description: A ring of septins at the site where the bud forms.
+    grounding: GO:0000144
+  - node_id: bud_growth
+    label: budding cell bud growth
+    node_type: BIOLOGICAL_PROCESS
+    description: The bud enlarges as the daughter develops.
+    grounding: GO:0007117
+  - node_id: ring_diameter
+    label: diameter
+    node_type: QUALITY
+    description: The distance across the septin ring, estimated by imaging.
+    grounding: PATO:0001334
+  - node_id: cell_volume
+    label: volume
+    node_type: QUALITY
+    description: The volume of the mother cell used in comparisons across cells.
+    grounding: PATO:0000918
+  - node_id: fungal_wall
+    label: fungal-type cell wall
+    node_type: CELLULAR_LOCALIZATION
+    description: The yeast wall containing chitin and glucan.
+    grounding: GO:0009277
   edges:
-  - subject: midcell_constriction
-    predicate: has output
-    object: dumbbell_intermediate
-    description: Strong midcell constriction creates a two-lobe pre-division morphology.
-    evidence:
-    - reference: DOI:10.1111/j.1574-6976.2011.00298.x
-      snippet: snapping cell division
-      notes: Supports midcell constriction as the proximate event preceding dumbbell
-        intermediates.
-    predicate_id: RO:0002234
-  - subject: snapping_division
-    predicate: stabilizes
-    object: dumbbell_intermediate
-    description: Snapping/V-form division preserves linkage between daughter cells.
-    evidence:
-    - reference: DOI:10.1111/j.1574-6976.2011.00298.x
-      snippet: snapping cell division
-      notes: Supports snapping division as the mechanism stabilizing post-division
-        dumbbells.
-  - subject: dumbbell_intermediate
-    predicate: manifests as
-    object: dumbbell_shaped_trait
-    description: The dumbbell intermediate manifests the dumbbell-shaped trait.
-    evidence:
-    - reference: DOI:10.1111/j.1574-6976.2011.00298.x
-      snippet: snapping cell division
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: septal_pg_hydrolysis
+  - subject: crh_family
     predicate: enables
-    object: daughter_cell_separation
-    description: Timed, localized septal PG hydrolysis enables daughter-cell separation
-      / V-snapping.
+    object: chitin_transfer_to_glucan
+    description: Crh1 and Crh2 can each catalyze transfer to glucan.
     evidence:
-    - reference: DOI:10.1073/pnas.2214599119
-      notes: Daughter cell separation requires precisely timed and localized peptidoglycan
-        hydrolysis at the septal junction.
+    - reference: DOI:10.1111/febs.13176
+      snippet: transglycosylase activity of redundant proteins Crh1 and Crh2
+      notes: The biochemical study identifies overlapping catalytic roles.
     predicate_id: RO:0002327
-  - subject: septal_pg_hydrolysis
-    predicate: combined with
-    object: mechanical_snapping_separation
-    description: Septal PG cleavage while outer AG/MA layers remain continuous leads
-      to mechanical snapping separation.
+  - subject: chitin_transfer_to_glucan
+    predicate: contributes to
+    object: cross_linking_at_the_neck
+    description: This reaction joins the chitin ring to glucan at the neck.
     evidence:
-    - reference: DOI:10.1128/mmbr.00028-07
-      notes: Overlying envelope layers (AG, mycolic acids) remain continuous across
-        the septum; separation occurs by rupture of these outer layers, an uneven
-        mechanical snap.
-  - subject: outer_envelope_continuity
-    predicate: promotes
-    object: mechanical_snapping_separation
-    description: Continuity of outer envelope layers forces a final mechanical rupture
-      (snap) to complete separation.
+    - reference: DOI:10.1111/febs.13176
+      snippet: onto the glucan acceptor
+      notes: The activity transfers a chitin fragment.
+    - reference: DOI:10.1242/jcs.110460
+      snippet: linkage to β(1-3)glucan
+      notes: The neck study identifies the specific glucan linked to the chitin ring.
+    predicate_id: RO:0002326
+  - subject: cross_linking_at_the_neck
+    predicate: occurs in
+    object: fungal_wall
+    description: The linked polymers are wall constituents.
     evidence:
-    - reference: DOI:10.1128/mmbr.00028-07
-      notes: Continuity/intertwining of AG and mycolate outer layers forces a final
-        mechanical rupture.
-    predicate_id: RO:0002213
-  - subject: mechanical_snapping_separation
-    predicate: has output
-    object: v_shaped_daughters
-    description: Uneven rupture of intertwined outer envelope layers produces V-shaped
-      attached daughters.
+    - reference: DOI:10.1111/febs.13176
+      snippet: at the yeast cell wall
+      notes: This study examines the covalent links between these polysaccharides.
+    predicate_id: biolink:occurs_in
+  - subject: cross_linking_at_the_neck
+    predicate: occurs in
+    object: mother_bud_neck
+    description: The neck is one site of linkage to beta-1,3-glucan.
     evidence:
-    - reference: DOI:10.1128/mmbr.00028-07
-      notes: Uneven rupturing produces the V-shape; snapping division produces angular
-        daughter arrangements.
-    predicate_id: RO:0002234
-  - subject: septal_hydrolases
-    predicate: mediates
-    object: septal_pg_hydrolysis
-    description: Septal PG hydrolases (RipA, RpfB) cleave the septum to separate daughter
-      cells.
+    - reference: DOI:10.1111/j.1365-2958.2006.05565.x
+      snippet: at the mother-bud neck
+      notes: The authors distinguish the neck from the lateral wall.
+    predicate_id: biolink:occurs_in
+  - subject: cross_linking_at_the_neck
+    predicate: negatively regulates
+    object: expansion_of_neck
+    description: When septin organization is impaired, the links limit expansion of
+      the neck as the bud grows.
     evidence:
-    - reference: DOI:10.1038/nrmicro3299
-      notes: RipA and RpfB cleave the septum to separate the daughter cells.
-  - subject: polar_growth
-    predicate: aggravates
-    object: mechanical_snapping_separation
-    description: Polar growth from the nascent septum can aggravate rupture/snapping
-      of outer layers.
+    - reference: DOI:10.1242/jcs.110460
+      snippet: control of neck growth
+      notes: Removing the links in this background allowed neck expansion even when
+        a chitin ring was present.
+    predicate_id: RO:0002212
+  - subject: expansion_of_neck
+    predicate: occurs in
+    object: mother_bud_neck
+    description: Widening changes the diameter of the constriction itself.
     evidence:
-    - reference: DOI:10.1128/mmbr.00028-07
-      notes: Polar growth from the nascent septum can aggravate rupture; relevant
-        to transient two-bulb dumbbell form before full snap.
+    - reference: DOI:10.1242/jcs.110460
+      snippet: Neck diameters were measured
+      notes: Figure 2 compares small and fully developed buds. With both systems impaired
+        the corresponding means were 2.2 and 2.68 µm.
+    predicate_id: biolink:occurs_in
+  - subject: expansion_of_neck
+    predicate: associated with
+    object: bud_growth
+    description: In that comparison the neck widened during bud growth.
+    evidence:
+    - reference: DOI:10.1242/jcs.110460
+      snippet: widens during bud development
+      notes: Measurements at the two stages address widening after bud emergence.
+    predicate_id: biolink:associated_with
+  - subject: septin_ring
+    predicate: located in
+    object: mother_bud_neck
+    description: The septin ring surrounds the neck of the emerging bud.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-16764-x
+      snippet: septin ring at the bud neck
+      notes: The imaging study identifies the site at which ring diameter was measured.
+    predicate_id: biolink:located_in
+  - subject: septin_ring
+    predicate: associated with
+    object: ring_diameter
+    description: Ring diameter is one measure of the geometry of this structure.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-16764-x
+      snippet: diameter of the septin ring
+      notes: The ring measurement and the diameter of the whole bud refer to different
+        structures.
+    predicate_id: biolink:associated_with
+  - subject: cell_volume
+    predicate: associated with
+    object: ring_diameter
+    description: Larger mother cells tend to have wider rings.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-16764-x
+      snippet: ring diameter increases with cell volume
+      notes: This comparison is across cells. It does not imply progressive neck expansion
+        as each bud grows.
+    predicate_id: biolink:associated_with
+  - subject: mother_bud_neck
+    predicate: associated with
+    object: mother_and_bud_outline
+    description: The mother and daughter meet at the constricted region of the outline.
+    evidence:
+    - reference: DOI:10.1073/pnas.84.9.2838
+      snippet: isthmus separating the mother and the daughter
+      notes: The description places the isthmus between the two cell bodies.
+    predicate_id: biolink:associated_with
+  - subject: mother_and_bud_outline
+    predicate: confers
+    object: dumbbell_shaped_trait
+    description: The two lobes and their narrow connection give the whole cell its
+      dumbbell outline.
+    evidence:
+    - reference: DOI:10.1073/pnas.84.9.2838
+      snippet: terminal phenotype of pol1 temperature-sensitive mutants is dumbbell-shaped
+      notes: The authors apply the term to the cells themselves.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.888187+00:00'
   curator: seed_from_metpo
@@ -264,4 +353,13 @@ curation_history:
     canonical example(s): Corynebacterium diphtheriae (NCBITaxon:1717; DOI:10.1111/j.1574-6976.2011.00298.x).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-18T21:54:47Z'
+  curator: codex
+  action: REVIEW_DUMBBELL_SHAPE_AND_BUD_NECK_GROWTH
+  changes: Distinguish the outline of the whole cell from the shape of its nucleus
+    and the angle between separated cells. Use a direct yeast observation for the
+    example. Connect Crh enzymes, the chitin–glucan linkage and restraint of neck
+    growth in the context studied. Keep the control of neck width separate from the
+    origin of the terminal phenotype.
   llm_assisted: true

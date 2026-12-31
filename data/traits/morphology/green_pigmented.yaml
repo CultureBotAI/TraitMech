@@ -1,8 +1,7 @@
 identifier: METPO:1003025
 label: green pigmented
-definition: A pigmentation phenotype in which microbial colonies or cultures appear
-  green or blue-green due to pigments such as pyocyanin and pyoverdine.
-definition_source: DOI:10.1186/s12934-023-02122-1
+definition: A pigmentation phenotype in which microbial cells or colonies appear green.
+definition_source: DOI:10.1083/jcb.63.3.806
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,202 +12,199 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1186/s12934-023-02122-1
-  snippet: green colorization of the culture plate
-  notes: Supports green/blue-green pigmentation from pyocyanin and fluorescein or
-    pyoverdine-like pigments in representative bacteria.
+- reference: https://w3id.org/metpo/1003025
+  snippet: green pigmented
+  notes: The METPO label and synonym identify this class. The wording of the definition
+    is a curatorial gloss. METPO supplies no textual definition for this child.
+- reference: DOI:10.1083/jcb.63.3.806
+  snippet: green in the dark
+  notes: The left column of page 817 describes wild-type cells of Chlamydomonas reinhardtii
+    and Chlorella. The category names a visible hue.
 canonical_examples:
-- taxon_id: NCBITaxon:1097
-  taxon_label: Chlorobaculum tepidum
-  note: green sulfur bacterium (bacteriochlorophyll/chlorosome)
-  reference: PMID:12093901
-- taxon_id: NCBITaxon:1108
-  taxon_label: Chloroflexus aurantiacus
-  note: green non-sulfur bacterium
-  reference: PMID:21714912
+- taxon_id: NCBITaxon:3055
+  taxon_label: Chlamydomonas reinhardtii
+  reference: DOI:10.1083/jcb.63.3.806
+  note: The authors describe wild-type cells as green in darkness. The accompanying
+    discussion distinguishes strains that turn green only in the light.
 causal_graphs:
-- graph_id: green_pigmented_pyocyanin_phenazine
-  title: Green pigmentation pyocyanin phenazine mechanism
-  description: Evidence-backed causal sketch linking green or blue-green microbial
-    pigmentation to phenazine biosynthesis, phz genes, pyocyanin production, and visible
-    green culture color.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: green_pigmented_chlorophyll_in_darkness
+  title: Why Chlamydomonas can stay green in darkness
+  description: An enzyme complex containing ChlL converts protochlorophyllide to chlorophyllide
+    without light. Continued chlorophyll formation contributes to the green appearance
+    of the algal cells.
+  scope_status: MECHANISTIC
+  scope_notes: The comparison concerns wild-type cells and variants with a conditional
+    color phenotype. Light can support a different route to chlorophyll. Green appearance
+    alone gives no information about which route is active or whether another microorganism
+    uses the same pigments.
   nodes:
   - node_id: green_pigmented_trait
     label: green pigmented
     node_type: TRAIT
+    description: A pigmentation phenotype in which microbial cells or colonies appear
+      green.
     grounding: METPO:1003025
-    description: Microbial pigmentation appearing green or blue-green.
-  - node_id: phz_operons
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: PhzA-G phenazine-biosynthesis enzyme modules
+  - node_id: pigmentation_trait
+    label: pigmentation
+    node_type: TRAIT
+    description: A phenotype characterized by the color of pigments produced by a
+      microorganism.
+    grounding: METPO:1003021
+  - node_id: pigment_chll
+    label: iron-sulfur ATP-binding subunit of light-independent protochlorophyllide
+      reductase
     node_type: GENE_OR_PROTEIN
-    description: Phenazine-biosynthesis protein modules in representative bacteria.
+    description: The L component provides electrons to the other components of the
+      reductase.
     gene_symbols:
-    - phzA
-    - phzB
-    - phzC
-    - phzD
-    - phzE
-    - phzF
-    - phzG
-    operon: phzA-G
-  - node_id: phenazine_biosynthesis
-    label: phenazine biosynthesis
-    node_type: PATHWAY
-    description: Biosynthetic pathway producing phenazine pigments.
-    grounding: GO:0002047
-  - node_id: pyocyanin
-    label: pyocyanin
-    node_type: CHEMICAL
-    description: Blue-green phenazine pigment produced by Pseudomonas aeruginosa.
-  - node_id: visible_green_color
-    label: visible green color
-    node_type: MOLECULAR_FUNCTION
-    description: Observed green or blue-green culture color.
-  - node_id: chorismate
-    label: chorismate
-    node_type: CHEMICAL
-    description: Shikimate-pathway intermediate; precursor of phenazines.
-    grounding: CHEBI:29748
-  - node_id: phenazine_1_carboxylic_acid
-    label: phenazine-1-carboxylic acid (PCA)
-    node_type: CHEMICAL
-    description: Core phenazine intermediate converted toward pyocyanin.
-  - node_id: quorum_sensing
-    label: quorum sensing
+    - chlL
+    protein_examples:
+    - uniprot_id: UniProtKB:Q00469
+      protein_label: Light-independent protochlorophyllide reductase iron-sulfur ATP-binding
+        protein
+      gene_symbol: chlL
+      taxon_id: NCBITaxon:3055
+      taxon_label: Chlamydomonas reinhardtii
+      entry_status: REVIEWED
+      proteome_id: UP000006906
+      entry_version: 151
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: ChlL is the electron-donating component of the reductase system that operates
+        without light.
+      evidence:
+      - reference: DOI:10.1105/tpc.4.8.929
+        snippet: chloroplast gene chlL (frxC)
+        notes: The reviewed entry has both gene names and cites the genetic study.
+          The experimental phenotype identifies the role of the subunit in this alga.
+    grounding: InterPro:IPR005971
+  - node_id: algal_dark_reduction
+    label: light-independent reduction of protochlorophyllide
     node_type: BIOLOGICAL_PROCESS
-    description: Cell-density-dependent regulatory signaling controlling phenazine
-      production.
-    grounding: GO:0009372
-  - node_id: pyocyanin_redox_ph
-    label: pyocyanin redox state and pH
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Environmental redox/pH conditions altering apparent pyocyanin color.
-  - node_id: pyoverdine_biosynthesis
-    label: pyoverdine biosynthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: NRPS-driven biosynthesis of the fluorescent siderophore pyoverdine.
-  - node_id: pvd_nrps
+    description: A multi-subunit enzyme system reduces the precursor without the need
+      for illumination.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: pyoverdine NRPS enzymes (PvdL/PvdI/PvdJ/PvdD)
-    node_type: GENE_OR_PROTEIN
-    description: Nonribosomal peptide synthetases assembling the pyoverdine peptide
-      backbone.
-  - node_id: iron_limitation
-    label: iron-deficient conditions
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Low-iron growth conditions that induce pyoverdine biosynthesis.
+    grounding_notes: GO:0016630 specifies a reaction with NADPH. That term does not
+      describe this ATP-dependent system. GO:0036068 covers the larger biosynthetic
+      pathway.
+  - node_id: algal_protochlorophyllide
+    label: protochlorophyllide
+    node_type: CHEMICAL
+    description: The precursor that accumulates when the light-independent reduction
+      is impaired.
+    grounding: CHEBI:16673
+  - node_id: algal_chlorophyllide
+    label: chlorophyllide
+    node_type: CHEMICAL
+    description: The reduced intermediate lacks the long esterifying side chain of
+      the mature pigment.
+    grounding: CHEBI:38206
+  - node_id: algal_chlorophyll_in_darkness
+    label: light-independent chlorophyll biosynthetic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Synthesis of chlorophyll in the absence of light includes conversion
+      of chlorophyllide to the mature pigment.
+    grounding: GO:0036068
+  - node_id: algal_chlorophyll
+    label: chlorophyll
+    node_type: CHEMICAL
+    description: A family of green photosynthetic pigments. The observation concerns
+      the overall color of the cells.
+    grounding: CHEBI:28966
+  - node_id: pigment_green_hue
+    label: green
+    node_type: QUALITY
+    description: The hue of wild-type algal cells in darkness.
+    grounding: PATO:0000320
   edges:
-  - subject: phz_operons
-    predicate: encodes
-    object: phenazine_biosynthesis
-    description: phz operons encode enzymes required for phenazine biosynthesis.
+  - subject: green_pigmented_trait
+    predicate: is a
+    object: pigmentation_trait
+    description: The named phenotype is a subclass of microbial pigmentation.
     evidence:
-    - reference: DOI:10.1186/s12934-023-02122-1
-      snippet: phenazine synthesis operons including phzA1, phzA2, phzS, and phzM
-      notes: Supports phz genes as pyocyanin/phenazine biosynthesis machinery.
-    predicate_id: METPO:2007813
-  - subject: phenazine_biosynthesis
-    predicate: has output
-    object: pyocyanin
-    description: Phenazine biosynthesis produces pyocyanin.
-    evidence:
-    - reference: DOI:10.1128/jb.138.3.846-852.1979
-      snippet: pyocyanine biosynthesis
-      notes: Supports pyocyanin production as a phenazine biosynthetic process.
-    predicate_id: RO:0002234
-  - subject: pyocyanin
-    predicate: causes
-    object: visible_green_color
-    description: Pyocyanin contributes blue-green visible pigmentation.
-    evidence:
-    - reference: DOI:10.1186/s12934-023-02122-1
-      snippet: Pyocyanin is a blue phenazine pigment
-      notes: Supports pyocyanin as a visible blue/green pigment.
-    predicate_id: biolink:causes
-  - subject: visible_green_color
-    predicate: manifests as
-    object: green_pigmented_trait
-    description: Visible green or blue-green culture color manifests the green-pigmented
-      phenotype.
-    evidence:
-    - reference: DOI:10.1186/s12934-023-02122-1
-      snippet: lead to the green colorization of the culture plate
-      notes: Supports trait-level green pigmentation from pyocyanin and related pigments
-        in representative cultures.
-    predicate_id: METPO:2007400
-  - subject: chorismate
-    predicate: precursor of
-    object: phenazine_1_carboxylic_acid
-    description: Chorismate is the shikimate-pathway precursor of phenazine-1-carboxylic
-      acid.
-    evidence:
-    - reference: DOI:10.1007/s11274-023-03548-w
-      notes: Biosynthesis of PYO and other phenazines proceeds from chorismate via
-        the shikimate pathway.
-  - subject: phenazine_1_carboxylic_acid
-    predicate: precursor of
-    object: pyocyanin
-    description: Phenazine-1-carboxylic acid is the core intermediate converted toward
-      pyocyanin.
-    evidence:
-    - reference: DOI:10.1007/s11274-023-03548-w
-      notes: PCA is the central phenazine from which pyocyanin is derived via the
-        shikimate/phenazine pathway.
-  - subject: quorum_sensing
-    predicate: positively regulates
-    object: pyocyanin
-    description: Quorum sensing positively regulates pyocyanin production.
-    evidence:
-    - reference: DOI:10.1186/s12934-023-02122-1
-      notes: Quorum sensing controls pyocyanin synthesis; AHL and PQS autoinducers
-        and LasR-LasI/RhlR-RhlI systems activate pyocyanin expression.
-    predicate_id: RO:0002213
-  - subject: pyocyanin_redox_ph
-    predicate: modifies
-    object: visible_green_color
-    description: Redox state and pH alter the apparent color of pyocyanin pigment.
-    evidence:
-    - reference: DOI:10.1007/s11274-023-03548-w
-      notes: PYO exhibits blue-green color at neutral/alkaline pH, shifting to pink-red
-        in acidic conditions; oxidized PYO is blue while reduced form is transparent.
-  - subject: pvd_nrps
-    predicate: participates in
-    object: pyoverdine_biosynthesis
-    description: PvdL/PvdI/PvdJ/PvdD NRPS enzymes synthesize the pyoverdine peptide
-      backbone.
-    evidence:
-    - reference: DOI:10.3390/ijms25116013
-      notes: The pyoverdine peptide backbone is synthesized by four NRPSs (PvdL, PvdI,
-        PvdJ, PvdD).
-    predicate_id: biolink:participates_in
-  - subject: iron_limitation
-    predicate: induces
-    object: pyoverdine_biosynthesis
-    description: Iron-deficient conditions induce expression of pyoverdine biosynthetic
-      enzymes.
-    evidence:
-    - reference: DOI:10.3390/ijms25116013
-      notes: Expression of the fluorescent (pyoverdine) enzymes was induced by iron-deficient
-        growing conditions.
-  - subject: pyoverdine_biosynthesis
+    - reference: https://w3id.org/metpo/1003021
+      snippet: color of pigments produced by a microorganism
+      notes: METPO defines the parent through the color of microbial pigments. The
+        ontology places the named colors and carotenoid pigmentation directly under
+        this class.
+    predicate_id: rdfs:subClassOf
+  - subject: pigment_chll
     predicate: contributes to
-    object: visible_green_color
-    description: Pyoverdine, a yellow-green fluorescent pigment, contributes to green
-      coloration alongside pyocyanin.
+    object: algal_dark_reduction
+    description: The L component works together with the other reductase subunits.
     evidence:
-    - reference: DOI:10.1186/s12934-023-02122-1
-      notes: Blue (pyocyanin) and yellow (fluorescein/pyoverdine-like) pigments combine
-        to produce green colorization of the culture.
+    - reference: DOI:10.1105/tpc.12.4.559
+      snippet: chlL, chlN, and chlB
+      notes: The protein comparisons show that the yellow strains examined lack normal
+        ChlL in darkness. The other two components are detectable.
+    - reference: DOI:10.1105/tpc.4.8.929
+      snippet: light-independent conversion of protochlorophyllide to chlorophyllide
+      notes: The genetic analysis independently connects chlL with this conversion.
     predicate_id: RO:0002326
+  - subject: algal_dark_reduction
+    predicate: has input
+    object: algal_protochlorophyllide
+    description: The reductase system consumes protochlorophyllide.
+    evidence:
+    - reference: DOI:10.1105/tpc.4.8.929
+      snippet: dark accumulation of protochlorophyllide
+      notes: The precursor accumulated when chlL function was lost.
+    predicate_id: RO:0002233
+  - subject: algal_dark_reduction
+    predicate: has output
+    object: algal_chlorophyllide
+    description: The reduction produces chlorophyllide.
+    evidence:
+    - reference: DOI:10.1083/jcb.63.3.806
+      snippet: reduce enzymatically PCHLD to CHLD
+      notes: The left column on page 817 uses abbreviations introduced on page 806
+        for the precursor and product.
+    predicate_id: RO:0002234
+  - subject: algal_dark_reduction
+    predicate: part of
+    object: algal_chlorophyll_in_darkness
+    description: The reduction allows the biosynthetic pathway to continue in darkness.
+    evidence:
+    - reference: DOI:10.1105/tpc.12.4.559
+      snippet: reduction leading to chlorophyll formation in the dark
+      notes: The pathway requires contributions from both chloroplast and nuclear
+        genes.
+    predicate_id: biolink:part_of
+  - subject: algal_chlorophyll_in_darkness
+    predicate: has output
+    object: algal_chlorophyll
+    description: Esterification of chlorophyllide yields chlorophyll.
+    evidence:
+    - reference: DOI:10.1083/jcb.63.3.806
+      snippet: Esterification of CHLD
+      notes: The introduction on page 806 describes addition of the side chain to
+        make chlorophyll a. The graph follows overall chlorophyll formation.
+    predicate_id: RO:0002234
+  - subject: algal_chlorophyll
+    predicate: contributes to
+    object: pigment_green_hue
+    description: Cells capable of forming chlorophyll in the dark can retain a green
+      appearance.
+    evidence:
+    - reference: DOI:10.1083/jcb.63.3.806
+      snippet: are green in the dark
+      notes: The authors relate the color to reduction of the precursor on page 817.
+        The page also distinguishes the light-dependent route.
+    - reference: DOI:10.1105/tpc.4.8.929
+      snippet: yellow-in-the-dark
+      notes: The comparison supports the contribution of chlorophyll formation to
+        the green appearance under this condition.
+    predicate_id: RO:0002326
+  - subject: pigment_green_hue
+    predicate: confers
+    object: green_pigmented_trait
+    description: The reported hue places wild-type Chlamydomonas in the green class.
+    evidence:
+    - reference: DOI:10.1083/jcb.63.3.806
+      snippet: Wild-type cells of C. reinhardtii
+      notes: The color statement on page 817 concerns wild-type cells. The assignment
+        is independent of whether another species can make chlorophyll in darkness.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.944814+00:00'
   curator: seed_from_metpo
@@ -320,4 +316,11 @@ curation_history:
     the tranche: set graph scope green_pigmented_pyocyanin_phenazine=NONMECHANISTIC
     with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (phz_operons, pvd_nrps).'
+  llm_assisted: true
+- timestamp: '2026-12-18T11:22:22Z'
+  curator: codex
+  action: EXPLAIN_GREEN_CHLAMYDOMONAS_IN_DARKNESS
+  changes: Use the original description of wild-type cells to anchor color. Distinguish
+    the L component of the reductase from the multicomponent enzyme, trace precursor
+    reduction and esterification, and restrict the conclusion to the reported conditions.
   llm_assisted: true

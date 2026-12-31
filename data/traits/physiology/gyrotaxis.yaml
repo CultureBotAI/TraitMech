@@ -21,9 +21,10 @@ evidence:
     not a universal requirement or exclusion of imposed shear. Results, Figures 5-7,
     and Materials and Methods distinguish gravitational reorientation from wall-contact
     effects in Heterosigma akashiwo GY-H24. Shape asymmetry and density asymmetry
-    are alternatives; bottom-heaviness is not universal. The full main article was
-    read; supplementary material and movies were not inspected. No gravity-sensing
-    receptor is asserted.'
+    are alternatives; bottom-heaviness is not universal. The main article and supplementary
+    Figures S9 and S10 were examined. The fitted bulk reorientation is separate from
+    the sharp turns near a wall. The movies remain unchecked. No gravity-sensing receptor
+    is asserted.'
 - reference: DOI:10.1126/science.1167334
   snippet: The swimming direction, θ, is then set by the balance of viscous and gravitactic
     torques
@@ -47,24 +48,29 @@ canonical_examples:
     or diurnal phase. This example follows Zeng's explicit still-water usage of gyrotaxis;
     it is not an imposed-shear experiment. The NCBI identifier is species-level, not
     a resolved GY-H24 strain accession.
+- taxon_id: NCBITaxon:3055
+  taxon_label: Chlamydomonas reinhardtii
+  reference: DOI:10.1242/bio.015669
+  note: The authors attribute the focusing of swimming 137c cells in downflow to gyrotaxis.
+    Figures 1 and 5 compare motile and nonmotile populations and relate lateral concentrations
+    to the independently measured flow. This is a population-level inference. The
+    surface vortex also depends on illumination.
 discussions:
 - discussion_id: gyrotaxis-physical-mechanism-representation
-  prompt: Represent physical torque-mediated orientation without inventing a protein
-    sensor.
+  prompt: How does flagellar geometry affect the turning of a motile cell in measured
+    shear?
   kind: CURATION_TODO
   status: OPEN
-  rationale: 'The primary papers describe a physical mechanism, so the absence of
-    a protein accession is not absence of mechanistic evidence. This identity/evidence
-    pass omits a graph: the current MECHANISTIC coverage audit requires a protein
-    node and protein example, whereas NONMECHANISTIC is reserved for measurement or
-    classification contexts. Resolve a faithful representation separately instead
-    of relabeling the physical mechanism or inventing a sensor. Keep gravity-viscous
-    orientation distinct from wall-contact responses and high-shear trapping. Gyrotaxis
-    is not an exact synonym of gravitaxis, rheotaxis, bioconvection or thin-layer
-    formation. QuickGO returned no gyrotaxis term on 2026-10-04; no exact external
-    xref is asserted.'
+  rationale: Loss of swimming removes the opportunity for directional swimming. This
+    comparison cannot distinguish a steering defect from loss of propulsion. Direct
+    angular trajectories, flow fields and matched swimming speeds would help resolve
+    the contribution of the stroke to torque. Neither RSP3 nor inner arm dynein is
+    established as a sensor. Keep wall interactions and high-shear trapping separate
+    from the orientation bias.
   posed_by: codex
   posed_date: '2026-10-04'
+  attaches_to:
+  - causal_graphs#gyrotactic_bias_in_downflow
 curation_history:
 - timestamp: '2026-10-04T01:16:29Z'
   curator: codex
@@ -83,3 +89,214 @@ curation_history:
     still-water usage to the specific introduction passage and qualified the canonical
     example. Definition and hierarchy unchanged.'
   llm_assisted: true
+- timestamp: '2026-12-16T19:52:51Z'
+  curator: codex
+  action: ADD_GYROTACTIC_REORIENTATION_MECHANISM
+  changes: Separate the flagellar contribution to propulsion from changes in swimming
+    direction under flow. Keep the shear-layer example distinct from wall effects,
+    settling and passive trapping.
+  llm_assisted: true
+causal_graphs:
+- graph_id: gyrotactic_bias_in_downflow
+  title: Gravity and fluid rotation steer swimming algae toward downflow
+  description: Radial spokes help the flagella propel the cell. The balance of gravitational
+    and viscous torques biases the direction of travel. This can concentrate swimmers
+    near a descending stream.
+  scope_status: MECHANISTIC
+  scope_notes: The protein evidence concerns propulsion. The flow study compared motile
+    and immotile cells. It inferred hydrodynamic focusing from cell distributions
+    and background velocity. It did not measure torque on individual mutants. The
+    RSP3 rescue study measured swimming without a shear comparison. The Heterosigma
+    observations in still water concern the restoring term. The surface vortex, wall
+    turns and formation of dense layers are separate outcomes.
+  nodes:
+  - node_id: gyro_component
+    label: Radial spoke 3
+    node_type: GENE_OR_PROTEIN
+    description: A protein family whose members contribute to assembly of the radial
+      spokes in motile axonemes.
+    protein_examples:
+    - uniprot_id: UniProtKB:P12759
+      protein_label: Flagellar radial spoke protein 3
+      gene_symbol: RSP3
+      taxon_id: NCBITaxon:3055
+      taxon_label: Chlamydomonas reinhardtii
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 104
+      sequence_version: 1
+      role: A component of the radial spoke required for normal assembly and swimming
+        in the studied Chlamydomonas background. The reference represents the functional
+        product. A sensory role has not been demonstrated.
+      evidence:
+      - reference: DOI:10.1083/jcb.109.1.235
+        snippet: the pf-14 mutation was identified
+        notes: Scientific abstract. The authors localized the mutation in the structural
+          gene for radial spoke protein 3 and detected much less mutant protein. The
+          reviewed reference cites this study.
+    grounding: InterPro:IPR009290
+  - node_id: gyro_assembly
+    label: radial spoke assembly
+    node_type: BIOLOGICAL_PROCESS
+    description: Spoke components associate with the axoneme of the flagellum.
+    grounding: GO:0062177
+  - node_id: gyro_movement
+    label: cilium movement involved in cell motility
+    node_type: BIOLOGICAL_PROCESS
+    description: Coordinated beating of the two flagella propels the swimming alga.
+    grounding: GO:0060294
+  - node_id: gyro_asymmetry
+    label: asymmetry of the flagellated cell
+    node_type: STATE
+    description: The fore and aft ends differ in shape and in how they interact with
+      fluid during settling.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This physical asymmetry includes flagellar drag and is distinct
+      from a distribution of cell mass alone.
+  - node_id: gyro_restore
+    label: gravity-dependent restoring torque
+    node_type: STATE
+    description: A tilted cell tends to turn back toward vertical. Asymmetric drag
+      during sedimentation and an offset in cell mass can each contribute.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is the restoring moment on a swimming cell, distinct from
+      the acceleration of gravity or a cell signaling process.
+  - node_id: gyro_shear
+    label: vorticity around a downwelling region
+    node_type: EXPERIMENTAL_FACTOR
+    description: Local fluid rotation accompanies the spatial variation in flow velocity
+      across the plume.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A downward current alone does not specify the local rotation
+      of the fluid.
+  - node_id: gyro_turn
+    label: viscous torque from background flow
+    node_type: STATE
+    description: Fluid rotation exerts a turning moment on the alga.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The turning moment depends on the cell and flow. It is distinct
+      from the viscosity of the medium itself.
+  - node_id: gyro_bias
+    label: biased swimming toward downwelling fluid
+    node_type: BIOLOGICAL_PROCESS
+    description: The swimming direction is biased toward the center of a descending
+      stream when the opposing torques allow a stable tilt.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Downflow-directed swimming in shear specifies both an orientation
+      and a physical context. It differs from mean upward swimming or simple transport
+      with the fluid.
+  - node_id: gyro_trait
+    label: gyrotaxis
+    node_type: TRAIT
+    description: Gravitational and viscous torques jointly bias the orientation of
+      a swimmer.
+    grounding: traitmech:000583
+  edges:
+  - subject: gyro_component
+    predicate: contributes to
+    object: gyro_assembly
+    description: Functional RSP3 helps assemble radial spokes on the axoneme.
+    evidence:
+    - reference: DOI:10.1083/jcb.109.1.235
+      snippet: fails to assemble radial spokes
+      notes: Scientific abstract. The authors describe the assembly defect reported
+        for pf-14 and identify a lesion in the corresponding structural gene.
+    - reference: DOI:10.1083/jcb.123.1.183
+      snippet: pivotal to the assembly of the entire spoke
+      notes: Scientific abstract. RSP3 bound isolated axonemes from pf14. The authors
+        also tested assembly and motility in transformed cells.
+    predicate_id: RO:0002326
+  - subject: gyro_assembly
+    predicate: contributes to
+    object: gyro_movement
+    description: An intact spoke system supports beating that produces swimming.
+    evidence:
+    - reference: DOI:10.1186/1471-2229-11-22
+      snippet: the RSP3-HA fusion protein is able to rescue the pf14 mutant
+      notes: Results and Table 1. The investigators recovered swimming after complementation.
+        Transformants differed in the fraction of cells that swam. Visible flagella
+        alone did not establish motility.
+    predicate_id: RO:0002326
+  - subject: gyro_movement
+    predicate: contributes to
+    object: gyro_bias
+    description: Flagellar propulsion lets the alga swim across streamlines as its
+      orientation changes.
+    evidence:
+    - reference: DOI:10.1242/bio.015669
+      snippet: inhomogeneous distributions were only created by motile cells
+      notes: Figure 1 caption. The pf14 cells remained dispersed. The panel labels
+        and caption identify D as the motile comparison with bubbles, despite a conflicting
+        panel callout in the text.
+    - reference: DOI:10.1007/s11538-011-9673-1
+      snippet: swimming behavior of and fluid flow around gyrotactic prolate spheroidal
+        biflagellates
+      notes: Scientific abstract. The calculations distinguish a swimming cell from
+        the inactive body. The participation of RSP3 in a directional response was
+        not tested.
+    predicate_id: RO:0002326
+  - subject: gyro_asymmetry
+    predicate: contributes to
+    object: gyro_restore
+    description: Flagella alter viscous drag during settling and can thereby favor
+      upward alignment.
+    evidence:
+    - reference: DOI:10.1242/jeb.205989
+      snippet: a considerable contribution from shape asymmetry to the upward orientation
+      notes: Scientific abstract. Measurements and models address passive reorientation
+        in Chlamydomonas. The role of mass asymmetry varies between swimmers.
+    - reference: DOI:10.1007/s11538-011-9673-1
+      snippet: reorientation mechanisms associated with bottom-heaviness and sedimentation
+      notes: Scientific abstract and manuscript discussion. Computed moments can reinforce
+        each other.
+    predicate_id: RO:0002326
+  - subject: gyro_shear
+    predicate: contributes to
+    object: gyro_turn
+    description: The gradient in fluid velocity rotates the cell.
+    evidence:
+    - reference: DOI:10.1242/bio.015669
+      snippet: hydrodynamic torque, due to the background vorticity
+      notes: Interpretation of Figure 5B. The velocity comparison was made separately
+        in pure water.
+    predicate_id: RO:0002326
+  - subject: gyro_restore
+    predicate: contributes to
+    object: gyro_bias
+    description: A tendency to reorient vertically opposes flow-driven rotation and
+      affects the tilt of a swimming cell.
+    evidence:
+    - reference: DOI:10.1242/bio.015669
+      snippet: counter torque due to bottom-heaviness and fore-aft body asymmetry
+      notes: Interpretation of the vertical layers. The paper does not measure the
+        relative contributions of the two sources of torque.
+    - reference: DOI:10.1073/pnas.2206738119
+      snippet: gravitational torque against the viscous resistance
+      notes: Figure 6 and supplementary Figure S9. The Heterosigma observations constrain
+        the restoring contribution in still water, separately from the downflow experiment.
+    predicate_id: RO:0002326
+  - subject: gyro_turn
+    predicate: contributes to
+    object: gyro_bias
+    description: The flow turns swimming cells toward the downward stream while gravity
+      tends to restore vertical alignment.
+    evidence:
+    - reference: DOI:10.1007/s11538-011-9673-1
+      snippet: toward downwelling fluid (gyrotaxis)
+      notes: Scientific abstract. This is the imposed-flow use of the term. The calculations
+        include flagellar beats based on microscopy.
+    - reference: DOI:10.1126/science.1167334
+      snippet: viscous and gravitactic torques
+      notes: Page 1068. The shear experiment distinguishes conditions permitting stable
+        swimming angles from stronger shear that disrupts upward progress.
+    predicate_id: RO:0002326
+  - subject: gyro_bias
+    predicate: confers
+    object: gyro_trait
+    description: Swimming biased by the balance of the two torques expresses gyrotaxis.
+    evidence:
+    - reference: DOI:10.1073/pnas.2206738119
+      snippet: gravity-viscous torque balance
+      notes: Introduction. The term also covers the limit in which viscosity resists
+        reorientation without imposed shear.
+    predicate_id: METPO:2007700

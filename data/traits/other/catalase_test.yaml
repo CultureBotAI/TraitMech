@@ -35,35 +35,133 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (catalase-test-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T21:45:31Z'
+  curator: codex
+  action: DESCRIBE_CATALASE_GAS_READOUT
+  changes: Relate peroxide decomposition to oxygen bubbles. Distinguish qualitative
+    scoring from calibrated measurement of foam and from enzyme identity.
+  llm_assisted: true
 definition_source: http://purl.obolibrary.org/obo/OMP_0000218
 evidence:
 - reference: https://asm.org/protocols/catalase-test-protocol
   snippet: The catalase test facilitates the detection of this enzyme in bacteria
-  notes: The American Society for Microbiology catalase-test protocol describes the
-    bacterial assay context for detecting catalase.
+  notes: ASM overview. The text identifies the enzyme being assayed. The PDF linked
+    from that page uses slightly different wording.
 - reference: DOI:10.1038/srep03081
-  snippet: The enzyme-generated oxygen bubbles trapped by Triton X-100 were visualized
-    as foam
-  notes: Iwase et al. support the visible oxygen-bubble readout produced by catalase-mediated
-    hydrogen-peroxide decomposition.
+  snippet: oxygen bubbles trapped by Triton X-100
+  notes: Iwase et al., abstract. In the quantitative adaptation a surfactant holds
+    the released gas as foam. The ordinary qualitative test reports visible bubbles.
 discussions:
 - discussion_id: catalase-test-causal-graph-source-gap
   prompt: Add multi-step mechanistic evidence or keep causal mechanism curation on
     the corresponding enzyme-activity record (catalase_positive / catalase activity)
     rather than the diagnostic assay class.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
+  - causal_graphs#catalase_bubble_detection
   rationale: METPO:1007080 represents a diagnostic biochemical test protocol (ASM
     catalase test protocol; DOI:10.1038/srep03081) rather than a cellular physiological
     pathway; the underlying H2O2 disproportionation mechanism is curated on catalase_positive.yaml.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: https://asm.org/protocols/catalase-test-protocol
+  - reference: https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf
     supports: PARTIAL
-    snippet: The catalase test facilitates the detection of this enzyme in bacteria
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: No bubble formation
+    explanation: Page 3, Figure 1 distinguishes the negative visual result from the
+      enzyme responsible for a positive reaction.
+  resolved_date: '2026-12-16'
+  resolution_note: The measurement graph links peroxide breakdown to visible gas.
+    The molecular basis of catalysis belongs to the catalase activity record. The
+    assay does not identify an isozyme.
+causal_graphs:
+- graph_id: catalase_bubble_detection
+  title: Oxygen bubbles make catalase activity visible
+  description: Catalase releases oxygen as it decomposes hydrogen peroxide. The test
+    uses visible bubbles as its readout.
+  scope_status: NONMECHANISTIC
+  scope_notes: This class represents an assay with either outcome. The graph links
+    a measured activity to a physical readout. The separate activity record explains
+    enzyme function. Foam height in a calibrated method and presence of bubbles in
+    a qualitative test are distinct observations.
+  nodes:
+  - node_id: catread_peroxide
+    label: hydrogen peroxide
+    node_type: CHEMICAL
+    description: Substrate for the reaction assessed in the catalase test.
+    grounding: CHEBI:16240
+  - node_id: catread_activity
+    label: catalase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The activity being assayed can release oxygen from hydrogen peroxide.
+    grounding: GO:0004096
+  - node_id: catread_oxygen
+    label: dioxygen
+    node_type: CHEMICAL
+    description: The gaseous product that can become visible during the test.
+    grounding: CHEBI:15379
+  - node_id: catread_bubbles
+    label: visible oxygen bubbles in the test sample
+    node_type: EXPERIMENTAL_FACTOR
+    description: Gas released during testing becomes visible as bubbles. Foam height
+      is a related readout in a quantitative adaptation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Dioxygen identifies the molecule. This observation also depends
+      on gas accumulation and its visual detection in a test sample.
+  - node_id: catread_assay
+    label: catalase test
+    node_type: TRAIT
+    description: A biochemical assay that uses visible gas release to indicate catalase
+      activity.
+    grounding: METPO:1007080
+  edges:
+  - subject: catread_activity
+    predicate: has input
+    object: catread_peroxide
+    description: Catalase acts on hydrogen peroxide in the test sample.
+    evidence:
+    - reference: DOI:10.1038/srep03081
+      snippet: decomposition of hydrogen peroxide by catalase
+      notes: Reaction principle. Catalase decomposes the supplied peroxide.
+    predicate_id: RO:0002233
+  - subject: catread_activity
+    predicate: has output
+    object: catread_oxygen
+    description: The reaction produces oxygen as well as water.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf
+      snippet: into water and oxygen
+      notes: Page 2. The displayed reaction identifies both products.
+    predicate_id: RO:0002234
+  - subject: catread_oxygen
+    predicate: contributes to
+    object: catread_bubbles
+    description: Released oxygen accumulates in bubbles.
+    evidence:
+    - reference: DOI:10.1038/srep03081
+      snippet: trapped oxygen gas
+      notes: Results on Figure 1. In the quantitative adaptation the released gas
+        is trapped as foam.
+    predicate_id: RO:0002326
+  - subject: catread_bubbles
+    predicate: provides the signal for
+    object: catread_assay
+    description: Visible bubbles are the qualitative signal of a reaction.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf
+      snippet: rapid formation of bubbles
+      notes: Page 2 and Figure 1 on page 3. The top slide shows the positive reaction.
+        The lower slide lacks visible bubbling.
+    - reference: DOI:10.1038/srep03081
+      snippet: height of foam
+      notes: Figure 1 reports a separate calibrated adaptation.
+  - subject: catread_activity
+    predicate: is detected by
+    object: catread_assay
+    description: The test reports activity without distinguishing catalase isozymes.
+    evidence:
+    - reference: DOI:10.1038/srep03081
+      snippet: Only HPI or HPII
+      notes: Results on Figure 2A. Individual mutants could retain activity of one
+        isozyme.

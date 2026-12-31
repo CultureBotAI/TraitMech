@@ -31,142 +31,287 @@ canonical_examples:
   reference: DOI:10.1038/nbt749
 - taxon_id: NCBITaxon:211586
   taxon_label: Shewanella oneidensis MR-1
-  note: Strain-level metal reducer paired to the MtrC surface decaheme cytochrome
-    example supporting efficient Mn(IV) reduction.
-  reference: DOI:10.1073/pnas.0604517103
+  note: MR-1 supplies the protein and whole-cell perturbation branch. Historical OmcB
+    is MtrC. MtrC/OmcA insertion mutants retain manganese reduction, with cytochrome-localization
+    confounds; neither protein is asserted universally necessary.
+  reference: DOI:10.1128/AEM.67.1.260-269.2001
 causal_graphs:
 - graph_id: dmr_mn_oxide_respiration
-  title: Dissimilatory manganese reduction respires Mn(IV) to Mn(II)
-  description: Evidence-backed causal sketch linking Mn(IV) oxide as terminal electron
-    acceptor to soluble Mn(II) and anaerobic respiration.
+  title: Growth-coupled metal reduction and experimentally bounded terminal mechanisms
+  description: Separate strain-specific respiratory physiology and protein-level evidence
+    with explicit acceptor/product measurements.
   scope_status: MECHANISTIC
-  scope_notes: The MtrC protein example and protein-to-Mn(IV) edge are specific to
-    the extracellular metal-reduction route characterized in S. oneidensis MR-1; they
-    are not asserted as universal across manganese reducers.
+  scope_notes: GS-15 growth-coupled physiology and MR-1 protein experiments are separate
+    evidence branches, not a composite organism or a complete conserved electron chain.
+    The historical GS-15 paper does not assign a modern species and is not silently
+    equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor
+    and product pools replace generic role-as-chemical or free-ion/mineral conflation.
+    MtrC/OmcA perturbations retain Mn reduction and include localization confounds;
+    they do not establish a unique isolated manganese reductase. Two printed primer
+    discrepancies remain unresolved. Hydrogen-fed routes, flavin mediation, methane-associated
+    communities, other taxa and complete ATP/proton coupling are outside this selected
+    graph. Native selected figures and all GS-15 scanned pages were inspected; supplements,
+    raw data, full constructs and experimental-stock sequences were not fully assessed.
   nodes:
   - node_id: dmr_trait
     label: dissimilatory manganese reduction
     node_type: TRAIT
     grounding: traitmech:000108
-    description: Anaerobic respiration on Mn(IV) oxide as terminal acceptor.
-  - node_id: mn_iv_oxide
-    label: Mn(IV) oxide
+    description: The respiratory disposition exemplified by explicitly separate physiological
+      and protein experiments.
+  - node_id: metal_acetate
+    label: acetate
     node_type: CHEMICAL
-    description: Insoluble Mn(IV) oxide used as terminal electron acceptor.
-  - node_id: mn_ii
-    label: manganese(2+)
-    node_type: CHEMICAL
-    description: Soluble Mn(II) released after reduction.
-    grounding: CHEBI:29035
-  - node_id: organic_matter
-    label: organic matter
-    node_type: CHEMICAL
-    description: Organic carbon electron donor oxidized during Mn(IV) respiration.
-  - node_id: hydrogen
-    label: dihydrogen
-    node_type: CHEMICAL
-    description: H2 used as electron donor for dissimilatory manganese reduction.
-    grounding: CHEBI:18276
-  - node_id: anoxia
-    label: anoxic conditions
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Absence of oxygen permitting anaerobic Mn(IV) respiration.
-  - node_id: methane_oxidation
-    label: anaerobic methane oxidation
+    grounding: CHEBI:30089
+    description: Consumed electron donor and carbon source in the GS-15 growth experiments.
+      No specific acetate-oxidation enzyme or first protein donor is assigned.
+  - node_id: metal_gs15_manganese
+    label: GS-15 acetate-coupled Mn(IV) respiration
     node_type: BIOLOGICAL_PROCESS
-    description: Anaerobic oxidation of methane (AOM) coupled to metal-oxide reduction.
-  - node_id: mtrc
-    label: MtrC-family surface decaheme c-type cytochrome
+    description: Historical isolate GS-15 consumes acetate while producing reduced
+      metal and increasing cell numbers under the specified anaerobic culture conditions.
+      This source does not assign a modern species or identify its respiratory proteins.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0009061 is the general anaerobic-respiration parent concept,
+      not an exact identity for this strain- and substrate-specific process.
+  - node_id: metal_mno2
+    label: manganese dioxide
+    node_type: CHEMICAL
+    grounding: CHEBI:136511
+    description: MnO2 chemical identity. GS-15 assays used a poorly crystalline birnessite-like
+      preparation, while Myers et al. used delta-MnO2 described as vernadite. This
+      grounding does not identify a specific mineral polymorph or particle surface.
+  - node_id: metal_mnii_pool
+    label: assayed Mn(II) product pool
+    node_type: CHEMICAL
+    description: Reduced manganese measured in filtered MR-1 assay samples or acid-extracted
+      GS-15 cultures. GS-15 also precipitates rhodochrosite, so the latter pool is
+      not exclusively soluble.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: CHEBI:29035 identifies the free manganese(2+) ion, whereas the
+      GS-15 extraction includes MnCO3. Keep the measured pool distinct from a free-ion
+      identity.
+  - node_id: metal_mr1_mn_reduction
+    label: MR-1 whole-cell manganese-dioxide reduction
+    node_type: BIOLOGICAL_PROCESS
+    description: Reduction of delta-MnO2 by native MR-1 and insertion mutants in medium
+      containing both lactate and formate plus Casamino Acids. Filtered Mn(II) accumulation
+      is measured directly.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This strain- and medium-defined whole-cell assay is distinct
+      from a purified manganese-reductase activity or general anaerobic-respiration
+      class.
+  - node_id: metal_mtrC
+    label: MtrC surface decaheme cytochrome
     node_type: GENE_OR_PROTEIN
-    description: Cell-surface decaheme cytochrome supporting extracellular reduction
-      of manganese oxide in Shewanella.
-    grounding: InterPro:IPR020014
+    description: The specifically named MR-1 surface component. Myers et al. call
+      MtrC OmcB; this historical synonym does not denote a second protein.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Native IPR020014 spans OmcA/MtrC and other homologues, including
+      MtrF; it is broader than this specifically named protein. Individual reference
+      accessions are examples, not generic node groundings.
+    gene_symbols:
+    - mtrC
     protein_examples:
     - uniprot_id: UniProtKB:Q8EG34
       protein_label: Extracellular iron oxide respiratory system surface decaheme
         cytochrome c component MtrC
       gene_symbol: mtrC
       taxon_id: NCBITaxon:211586
-      taxon_label: Shewanella oneidensis MR-1
+      taxon_label: Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686
+        / LMG 19005 / NCIMB 14063 / MR-1)
       entry_status: UNREVIEWED
       proteome_id: UP000008186
-      retrieved_on: '2026-10-22'
-      entry_version: 126
+      retrieved_on: '2026-12-11'
+      entry_version: 127
       sequence_version: 1
-      role: MtrC cell-surface component implicated in efficient Mn(IV) reduction;
-        this accession is not presented as the complete MtrCAB conduit.
+      role: Historical OmcB/MtrC reference SO_1778/AAN54831.1; the 19 identified N-terminal
+        residues match positions26-44, while the initial experimental X remains unidentified.
+        The B5 printed primer has two reference mismatches.
       evidence:
-      - reference: DOI:10.1073/pnas.0604517103
-        snippet: The decaheme c-type cytochrome MtrC (SO1778) had been implicated
-          in efficient reduction of Fe(III) and Mn(IV) by MR-1.
-        notes: The primary S. oneidensis MR-1 study supports the MtrC role in metal
-          reduction. UniProtKB Q8EG34 is the exact unreviewed MtrC entry from reference
-          proteome UP000008186 and verifies the strain taxon.
+      - reference: DOI:10.1128/AEM.67.1.260-269.2001
+        notes: The primary experiment identifies this MR-1 component. The complete
+          native AE014299.2 CDS translation and UniProt sequence/MD5 match; the reference
+          proteome identifies MR-1. This does not certify an engineered stock or complete
+          expression construct.
+        snippet: OmcB
+  - node_id: metal_omcA
+    label: OmcA surface decaheme cytochrome
+    node_type: GENE_OR_PROTEIN
+    description: The specifically named MR-1 surface component. OmcA is distinct from
+      MtrC even though both belong to the broader decaheme family.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Native IPR020014 spans OmcA/MtrC and other homologues, including
+      MtrF; it is broader than this specifically named protein. Individual reference
+      accessions are examples, not generic node groundings.
+    gene_symbols:
+    - omcA
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8EG33
+      protein_label: Extracelllular iron oxide respiratory system surface decaheme
+        cytochrome c component OmcA
+      gene_symbol: omcA
+      taxon_id: NCBITaxon:211586
+      taxon_label: Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686
+        / LMG 19005 / NCIMB 14063 / MR-1)
+      entry_status: UNREVIEWED
+      proteome_id: UP000008186
+      retrieved_on: '2026-12-11'
+      entry_version: 128
+      sequence_version: 1
+      role: OmcA reference SO_1779/AAN54832.1. Printed primer A5 contains an unresolved
+        R-versus-T mismatch. This is a reference sequence, not full mutant-stock or
+        construct verification.
+      evidence:
+      - reference: DOI:10.1128/AEM.67.1.260-269.2001
+        notes: The primary experiment identifies this MR-1 component. The complete
+          native AE014299.2 CDS translation and UniProt sequence/MD5 match; the reference
+          proteome identifies MR-1. This does not certify an engineered stock or complete
+          expression construct.
+        snippet: OmcA
   edges:
-  - subject: mn_iv_oxide
-    predicate: oxidized to
-    object: mn_ii
-    description: Mn(IV) oxide is reduced to soluble Mn(II).
+  - subject: metal_gs15_manganese
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: dmr_trait
+    description: The measured growth-coupled process exemplifies the respiratory trait
+      in GS-15.
     evidence:
-    - reference: DOI:10.1128/mr.55.2.259-287.1991
-      notes: Lovley establishes Mn(IV) reduction coupled to organic-matter oxidation
-        as energy-conserving anaerobic respiration.
-    predicate_id: METPO:2007405
+    - reference: DOI:10.1128/AEM.54.6.1472-1480.1988
+      notes: 'Figure5 and manganese-reduction Results, pages1476-1477: coupled acetate
+        loss, reduced-metal formation and cell counts establish the represented physiology.
+        The paper does not measure an ATP/proton yield or isolate a terminal reductase.'
+      snippet: microbial growth
+  - subject: metal_gs15_manganese
+    predicate: has input
+    predicate_id: RO:0002233
+    object: metal_acetate
+    description: Acetate is consumed during the measured growth and metal reduction.
+    evidence:
+    - reference: DOI:10.1128/AEM.54.6.1472-1480.1988
+      notes: 'Figure5 and manganese-reduction Results, pages1476-1477: coupled acetate
+        loss, reduced-metal formation and cell counts establish the represented physiology.
+        The paper does not measure an ATP/proton yield or isolate a terminal reductase.
+        Carbon can also enter biomass; the graph does not equate all consumed acetate
+        with measured carbon dioxide.'
+      snippet: oxidized acetate
+  - subject: metal_gs15_manganese
+    predicate: has input
+    predicate_id: RO:0002233
+    object: metal_mno2
+    description: The supplied oxidized metal serves as the respiratory acceptor.
+    evidence:
+    - reference: DOI:10.1128/AEM.54.6.1472-1480.1988
+      notes: 'Figure5 and manganese-reduction Results, pages1476-1477: Uninoculated
+        controls do not reduce the oxide, and repeated transfers sustain reduction.
+        The nitrate-grown inoculum was used after nitrate depletion.'
+      snippet: Mn(IV)-reducing microorganism
+  - subject: metal_gs15_manganese
+    predicate: has output
+    predicate_id: RO:0002234
+    object: metal_mnii_pool
+    description: Reduced metal accumulates in the whole-cell assay.
+    evidence:
+    - reference: DOI:10.1128/AEM.54.6.1472-1480.1988
+      notes: 'Figure5 and manganese-reduction Results, pages1476-1477: Acid extraction
+        and atomic absorption quantify Mn(II), including rhodochrosite identified
+        by X-ray diffraction. The Mn measurement pools material from three counted
+        cultures per timepoint; it is not three independent instrumental readings.'
+      snippet: reduced to Mn(II)
   - subject: dmr_trait
     predicate: has electron acceptor
-    object: mn_iv_oxide
-    description: Mn(IV) acts as terminal electron acceptor enabling DMR.
-    evidence:
-    - reference: PMID:7826009
-      notes: Nealson & Saffarini place Mn(IV) as a terminal electron acceptor in anaerobic
-        respiration.
     predicate_id: METPO:2007702
-  - subject: organic_matter
-    predicate: is oxidized coupled to
-    object: dmr_trait
-    description: Oxidation of organic matter is coupled to Mn(IV) reduction.
+    object: metal_mno2
+    description: This acceptor supports the represented respiratory phenotype.
     evidence:
-    - reference: DOI:10.1128/mr.55.2.259-287.1991
-      notes: 'Lovley: oxidation of organic matter coupled to reduction of Fe(III)
-        or Mn(IV); fatty acids and aromatics fully oxidized with Mn(IV) as sole acceptor.'
-  - subject: hydrogen
-    predicate: donates electrons to
-    object: dmr_trait
-    description: H2 serves as electron donor for dissimilatory manganese reduction.
+    - reference: DOI:10.1128/AEM.54.6.1472-1480.1988
+      notes: 'Figure5 and manganese-reduction Results, pages1476-1477: coupled acetate
+        loss, reduced-metal formation and cell counts establish the represented physiology.
+        The paper does not measure an ATP/proton yield or isolate a terminal reductase.'
+      snippet: sole electron acceptor
+  - subject: dmr_trait
+    predicate: has electron donor
+    predicate_id: METPO:2007701
+    object: metal_acetate
+    description: Acetate is the donor in the represented GS-15 respiratory cultures.
     evidence:
-    - reference: DOI:10.1128/mr.55.2.259-287.1991
-      notes: 'Lovley: organisms with Mn(IV) as sole electron acceptor can completely
-        oxidize hydrogen.'
-    predicate_id: METPO:2007403
-  - subject: anoxia
+    - reference: DOI:10.1128/AEM.54.6.1472-1480.1988
+      notes: Acetate consumption, reduced metal and cell growth are measured together.
+        This donor assignment belongs to GS-15; it is not the artificial methyl-viologen
+        donor in proteoliposomes or the mixed substrates in MR-1 manganese assays.
+      snippet: sole electron donor
+  - subject: metal_mtrC
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: metal_mr1_mn_reduction
+    description: The component contributes to normal manganese-reduction activity
+      under the tested MR-1 conditions.
+    evidence:
+    - reference: DOI:10.1128/AEM.67.1.260-269.2001
+      notes: 'Table4 and Figure9, with Figures1-2 and7-8: Independent omcB insertion
+        mutants retain partial Mn reduction and mislocalize other outer-membrane cytochromes.
+        Thus the phenotype includes assembly/localization effects and does not prove
+        isolated MtrC catalysis. The approximately25percent rate statement is not
+        the Figure9 endpoint ratio. Two parallel independent experiments use range
+        bars, not SD; the rate is calculated to the observed maximum over four days.
+        No rescue experiment is established by these selected figures.'
+      snippet: markedly deficient
+    - reference: DOI:10.1128/AEM.01142-09
+      notes: The separate in-frame MR-1 mtrC mutant retains partial activity in a
+        lactate/MnO2 assay measuring remaining Mn(IV). Complementation is reported
+        for PV-4, not MR-1. Table3/prose relative activities and Fe-assay replication
+        descriptions disagree, so no pooled exact effect size is asserted.
+      snippet: still able to reduce
+  - subject: metal_omcA
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: metal_mr1_mn_reduction
+    description: The component contributes to normal manganese-reduction activity
+      under the tested MR-1 conditions.
+    evidence:
+    - reference: DOI:10.1128/AEM.67.1.260-269.2001
+      notes: 'Table4 and Figure9, with Figures1-2 and7-8: The omcA insertion mutant
+        retains partial Mn reduction. The study supports a contribution to the normal
+        measured rate, not absolute necessity or isolated OmcA sufficiency. Two parallel
+        independent experiments use range bars, not SD; the rate is calculated to
+        the observed maximum over four days. No rescue experiment is established by
+        these selected figures.'
+      snippet: OmcA contributes
+  - subject: metal_mr1_mn_reduction
+    predicate: has input
+    predicate_id: RO:0002233
+    object: metal_mno2
+    description: The supplied delta-MnO2 is reduced in the whole-cell assay.
+    evidence:
+    - reference: DOI:10.1128/AEM.67.1.260-269.2001
+      notes: Methods and Figure9 use 5mM delta-MnO2 (vernadite), 15mM lactate and
+        15mM formate with Casamino Acids. This mixed medium does not isolate a lactate-specific
+        electron-delivery pathway.
+      snippet: δMnO 2 (vernadite)
+  - subject: metal_mr1_mn_reduction
+    predicate: has output
+    predicate_id: RO:0002234
+    object: metal_mnii_pool
+    description: Filtered Mn(II) accumulation reports the reduction product.
+    evidence:
+    - reference: DOI:10.1128/AEM.67.1.260-269.2001
+      notes: Methods specify formaldoxime measurement of filtered Mn(II). Residual
+        mutant activity can include redox cycling of the medium iron; it does not
+        prove an alternative named Mn reductase.
+      snippet: formaldoxime method
+  - subject: metal_mr1_mn_reduction
     predicate: confers
-    object: dmr_trait
-    description: Anoxic conditions enable anaerobic Mn(IV) respiration.
-    evidence:
-    - reference: DOI:10.1128/mr.55.2.259-287.1991
-      notes: Lovley frames Mn(IV) reduction as anaerobic respiration in aquatic sediments,
-        soils, and groundwater under anaerobic conditions.
     predicate_id: METPO:2007700
-  - subject: methane_oxidation
-    predicate: is coupled to
     object: dmr_trait
-    description: Anaerobic methane oxidation can be coupled to Mn reduction (Fe-Mn-AOM).
+    description: The measured terminal reduction supplies a mechanistic component
+      of the manganese-respiration phenotype.
     evidence:
-    - reference: DOI:10.5194/egusphere-2024-1829
-      notes: 'Sivan: AOM coupled with Fe-Mn reduction (Fe-Mn-AOM) is a globally important
-        biogeochemical process with MnO2-coupled AOM reactions.'
-  - subject: mtrc
-    predicate: enables reduction of
-    object: mn_iv_oxide
-    description: Cell-surface MtrC supports efficient extracellular reduction of Mn(IV)
-      acceptors in S. oneidensis MR-1.
-    evidence:
-    - reference: DOI:10.1073/pnas.0604517103
-      snippet: The decaheme c-type cytochrome MtrC (SO1778) had been implicated in
-        efficient reduction of Fe(III) and Mn(IV) by MR-1.
-      notes: This primary-source edge is restricted to the S. oneidensis MR-1 route;
-        methane-coupled and other manganese-reduction mechanisms may use different
-        proteins.
+    - reference: DOI:10.1128/AEM.67.1.260-269.2001
+      notes: The native cellular perturbations identify contributions to metal reduction;
+        these kinetics are not a direct energy-yield assay. The separate GS-15 branch
+        supplies growth-coupled physiology without transferring the Shewanella proteins
+        to that isolate.
+      snippet: anaerobic conditions
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -241,3 +386,44 @@ curation_history:
     of F-C3S4-DEF-SRC-012 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS,
     issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-11T15:45:47Z'
+  curator: codex
+  action: CURATE_PRIMARY_METAL_MECHANISM
+  changes: Corrected the Mn(IV)-to-Mn(II) oxidation predicate and simple anoxia-to-trait
+    shortcut; replaced background-only MtrC necessity with partial MtrC/OmcA contributions
+    and localization caveats. Rebuilt the graph from separately scoped GS-15 growth
+    physiology and MR-1 protein experiments, with 8 nodes and 11 source-backed edges.
+    Corrected oxidation-direction/type mistakes and acceptor-role/free-ion/mineral
+    conflation using measured input/output pools. Replaced background-only MtrC support
+    with primary component assembly/reconstitution or conditional native mutant contributions;
+    retained localization, substrate, replication and access limitations. Refreshed
+    exact reference-proteome examples and complete CDS links without treating an accession
+    as a whole complex. Retained broad IPR020014 as contextual rather than exact identity
+    and preserved the two printed primer discrepancies. Updated the MR-1 canonical
+    note and added an OPEN native-chain/energetics/other-route gap. Definitions, hierarchy,
+    REVIEWED status, other canonical examples and inherited record evidence remain
+    outside comprehensive revalidation.
+  llm_assisted: true
+discussions:
+- discussion_id: metal-native-chain-and-route-boundaries
+  prompt: Resolve native upstream electron delivery, direct energetic coupling and
+    additional microbial routes using independently tested strain and substrate contexts.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-11'
+  attaches_to:
+  - causal_graphs#dmr_mn_oxide_respiration
+  rationale: GS-15 growth-coupled physiology and MR-1 protein experiments are separate
+    evidence branches, not a composite organism or a complete conserved electron chain.
+    The historical GS-15 paper does not assign a modern species and is not silently
+    equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor
+    and product pools replace generic role-as-chemical or free-ion/mineral conflation.
+    MtrC/OmcA perturbations retain Mn reduction and include localization confounds;
+    they do not establish a unique isolated manganese reductase. Two printed primer
+    discrepancies remain unresolved. Hydrogen-fed routes, flavin mediation, methane-associated
+    communities, other taxa and complete ATP/proton coupling are outside this selected
+    graph. Native selected figures and all GS-15 scanned pages were inspected; supplements,
+    raw data, full constructs and experimental-stock sequences were not fully assessed.
+    Existing definition sources and non-MR-1 canonical examples were retained outside
+    the focused graph reassessment.

@@ -143,6 +143,120 @@ causal_graphs:
       notes: Publisher's free Excerpt defines galvanotaxis and allows either pole.
         Direction depends on organism and context, rather than being a universal part
         of this trait definition.
+- graph_id: galvanotaxis_amoeboid_directionality
+  title: RasG and the direction of amoeboid movement in an electric field
+  description: In Dictyostelium, RasG contributes to the direction of movement. Cells
+    lacking RasG showed lower directedness than wild type, while their speeds changed
+    similarly. Actin filaments assembled at the leading edge during the response.
+  scope_status: MECHANISTIC
+  scope_notes: This graph covers orientation in Dictyostelium. It leaves the field
+    sensor and the molecular steps linking orientation to actin assembly unresolved.
+    The evidence for RasG concerns the direction of movement and the actin observation
+    concerns its location in a moving cell. The cathodal direction observed in one
+    study does not define galvanotaxis across taxa.
+  nodes:
+  - node_id: galvanotaxis_amoeba_field
+    node_type: ENVIRONMENTAL_FACTOR
+    label: electric field
+    description: The external field provides the directional cue. Electric potential
+      and electric energy are distinct quantities.
+  - node_id: galvanotaxis_amoeba_ras
+    node_type: GENE_OR_PROTEIN
+    label: Small GTPase, Ras-type
+    grounding: InterPro:IPR020849
+    gene_symbols:
+    - rasG
+    description: The Ras-type family member studied here is RasG. The directional
+      response was demonstrated for this protein in Dictyostelium.
+    protein_examples:
+    - uniprot_id: UniProtKB:P15064
+      protein_label: Ras-like protein rasG
+      gene_symbol: rasG
+      taxon_id: NCBITaxon:44689
+      taxon_label: Dictyostelium discoideum
+      entry_status: REVIEWED
+      proteome_id: UP000002195
+      retrieved_on: '2026-12-14'
+      entry_version: 180
+      sequence_version: 1
+      role: RasG contributes to the directional bias of Dictyostelium discoideum amoebae
+        in an electric field. The comparison with wild type showed a reduction in
+        directedness with a similar time course of movement speed.
+      evidence:
+      - reference: DOI:10.1242/bio.042457
+        snippet: we examined migration directionality and speed in cells lacking RasG
+        notes: Jeon and colleagues identify the species as Dictyostelium discoideum
+          and compare the cells with parental Ax2 in Figure 5. UniProt identifies
+          RasG as P15064.
+  - node_id: galvanotaxis_amoeba_actin_assembly
+    node_type: BIOLOGICAL_PROCESS
+    label: actin filament polymerization
+    grounding: GO:0030041
+    description: Assembly of actin filaments at the leading edge of an amoeba moving
+      in an electric field.
+  - node_id: galvanotaxis_amoeba_taxis
+    node_type: BIOLOGICAL_PROCESS
+    label: taxis
+    grounding: GO:0042330
+    description: Directed movement in response to a stimulus. In this example, moving
+      amoebae bias their trajectories in response to an electric field.
+  - node_id: galvanotaxis_amoeba_phenotype
+    node_type: TRAIT
+    label: galvanotaxis
+    grounding: traitmech:000581
+    description: The capacity for active movement biased by an electric field.
+  edges:
+  - subject: galvanotaxis_amoeba_field
+    predicate: modulates
+    predicate_id: RO:0002211
+    object: galvanotaxis_amoeba_taxis
+    description: The electric field biases the direction in which the amoebae move.
+    evidence:
+    - reference: DOI:10.1083/jcb.200112070
+      snippet: Dictyostelium amoebae show striking electrotaxis in an applied direct
+        current electric field.
+      notes: Zhao and colleagues report a directional response and distinguish it
+        from attraction to a chemical cue.
+  - subject: galvanotaxis_amoeba_ras
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: galvanotaxis_amoeba_taxis
+    description: RasG contributes to orientation. The comparison separates directional
+      bias from changes in speed.
+    evidence:
+    - reference: DOI:10.1242/bio.042457
+      snippet: directedness in rasG null cells (0.17±0.05) was significantly lower
+        than in wild-type cells (0.36±0.06).
+      notes: The mean directedness was lower in cells lacking RasG. The trajectory
+        speed response was similar in the two groups. These values use the convention
+        of the Jeon study.
+  - subject: galvanotaxis_amoeba_actin_assembly
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: galvanotaxis_amoeba_taxis
+    description: Actin filaments assemble at the front of the moving amoeba during
+      this response.
+    evidence:
+    - reference: DOI:10.1083/jcb.200112070
+      snippet: F-actin was polymerized at the leading edge of cells during electrotaxis.
+      notes: The authors describe the location of actin assembly in migrating cells.
+        This observation leaves the identity of the field sensor open.
+    - reference: DOI:10.1186/s13578-021-00580-x
+      snippet: asymmetric anterior redistribution of PIP3/F-actin
+      notes: Song and colleagues report an anterior actin signal. This supports the
+        location of filamentous actin during movement. The earlier study directly
+        reports polymerization.
+  - subject: galvanotaxis_amoeba_taxis
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: galvanotaxis_amoeba_phenotype
+    description: Active movement biased by an electric field exhibits the galvanotactic
+      phenotype.
+    evidence:
+    - reference: DOI:10.1242/jcs.03248
+      snippet: electric fields direct Dictyostelium cells to migrate cathodally
+      notes: Shanley and colleagues observed movement toward the cathode in this study.
+        The direction reported here applies to these amoebae.
 discussions:
 - discussion_id: galvanotaxis-orientation-and-mapping-boundaries
   prompt: Resolve electrical orientation mechanisms without equating active motility
@@ -183,4 +297,11 @@ curation_history:
     proteome. Ignored-and-hidden searches found no exact trait or METPO class; reserved
     METPO:1053500 in proposal v458. Kept electrical orientation and source-data sign
     conventions as open questions.
+  llm_assisted: true
+- timestamp: '2026-12-20T16:55:58Z'
+  curator: codex
+  action: ADD_AMOEBOID_GALVANOTAXIS_GRAPH
+  changes: Add a separate graph for the RasG comparison and the observed location
+    of actin assembly in Dictyostelium. Preserve the original graph, canonical examples
+    and discussion of direction conventions.
   llm_assisted: true

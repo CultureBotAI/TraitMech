@@ -1,9 +1,8 @@
 identifier: METPO:1000486
 label: temperature delta mid2
-definition: A temperature delta phenotype with a growth-supporting temperature breadth
-  of approximately 20–30 °C, characteristic of organisms with broad thermal-tolerance
-  breadth.
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature delta phenotype in which the highest and lowest temperatures
+  reported to support growth differ by approximately 20–30 °C.
+definition_source: DOI:10.1099/ijsem.0.003657
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,155 +13,87 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports broad homoviscous remodeling capacity
-    as the basis of eurythermal physiology.
+- reference: DOI:10.1099/ijsem.0.003657
+  snippet: grew at 12-40 °C (optimum, 28-30 °C)
+  notes: The interval supporting growth covers 28 °C. The interval of best growth
+    covers only 2 °C.
+- reference: DOI:10.3389/fmicb.2021.642811
+  snippet: All strains were able to grow at the highest tested temperature
+  notes: The diatom comparison illustrates why the last positive measurement can leave
+    an upper physiological limit open.
 canonical_examples:
 - taxon_id: NCBITaxon:2593654
   taxon_label: Pseudomonas mangiferae
   reference: DOI:10.1099/ijsem.0.003657
-  note: Pseudomonas mangiferae DMKU BBB3-04T grew from 12 to 40 degrees C, a 28-degree
-    breadth wholly inside the approximately 20-30-degree delta bin.
+  note: The mango bark isolate DMKU BBB3-04 grew from 12 to 40 °C, a breadth of 28
+    °C. Best growth occurred at 28–30 °C.
 causal_graphs:
-- graph_id: temperature_delta_mid2_broad_breadth
-  title: Temperature-delta-mid2 broad-breadth thermal adaptation
+- graph_id: pseudomonas_mangiferae_observed_thermal_breadth
+  title: A 28 °C growth span in a mango bark isolate
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking broad thermal-adaptation flexibility to a
-    20–30 °C temperature growth breadth.
+  scope_notes: The class describes the difference between reported growth temperatures
+    for this isolate. The source does not identify a shared pathway responsible for
+    a breadth of 20–30 °C.
+  description: The authors report growth of Pseudomonas mangiferae DMKU BBB3-04 from
+    12 to 40 °C. The reported optimum covers only 28–30 °C. Its width of 2 °C describes
+    the peak alone.
   nodes:
-  - node_id: temperature_delta_mid2_trait
+  - node_id: temperature_delta_mid2
     label: temperature delta mid2
     node_type: TRAIT
+    description: A temperature delta phenotype in which the highest and lowest temperatures
+      reported to support growth differ by approximately 20–30 °C.
     grounding: METPO:1000486
-    description: Temperature growth-supporting breadth approximately 20–30 °C.
   - node_id: temperature_delta
     label: temperature delta
     node_type: TRAIT
+    description: The difference between the two reported growth temperatures at the
+      ends of an interval.
     grounding: METPO:1000303
-    description: Breadth of the growth-supporting ambient-temperature range.
-  - node_id: broad_thermal_adaptation
-    label: broad thermal-adaptation flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Strong capacity to remodel membrane lipids and enzymes across temperature
-      shifts of ~20–30 °C.
-  - node_id: des_desaturase
-    label: acyl-lipid desaturase (Des)
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Membrane desaturase that introduces double bonds into existing acyl
-      chains.
-  - node_id: unsaturated_fatty_acids
-    label: unsaturated fatty acids
-    node_type: CHEMICAL
-    description: Acyl chains bearing double bonds (CHEBI:27208) that fluidize the
-      membrane.
-    grounding: CHEBI:27208
-  - node_id: membrane_fluidity
-    label: membrane fluidity
-    node_type: QUALITY
-    description: Physical state of the lipid bilayer that must be maintained across
-      temperatures for transport and growth.
-    grounding: METPO:1007505
-  - node_id: rpos_sigma_factor
-    label: RpoS sigma factor (sigma-S)
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: General stress-response sigma factor controlling stress regulons.
-  - node_id: otsab_operon
-    label: otsAB trehalose biosynthesis operon
-    node_type: PATHWAY
-    description: otsA/otsB pathway synthesizing trehalose-6-phosphate and trehalose.
-  - node_id: trehalose
-    label: trehalose
-    node_type: CHEMICAL
-    description: Compatible solute (CHEBI:18150) supporting cold/stress tolerance.
-  - node_id: cold_tolerance
-    label: cold / cold-shock tolerance
-    node_type: BIOLOGICAL_PROCESS
-    description: Response to cold supporting growth/survival at low temperatures.
+  - node_id: growth_temperature_interval
+    label: temperature range
+    node_type: TRAIT
+    description: The temperatures from 12 to 40 °C at which the study reports growth
+      of Pseudomonas mangiferae.
+    grounding: METPO:1000306
+  - node_id: growth_temperature_optimum
+    label: temperature optimum
+    node_type: TRAIT
+    description: The temperature or temperatures at which the authors report best
+      growth for this isolate.
+    grounding: METPO:1000304
   edges:
-  - subject: broad_thermal_adaptation
-    predicate: confers
-    object: temperature_delta_mid2_trait
-    description: Broad thermal-adaptation flexibility yields a 20–30 °C temperature-delta
-      breadth.
+  - subject: growth_temperature_optimum
+    predicate: associated with
+    object: growth_temperature_interval
+    description: The best growth of DMKU BBB3-04 occurred between 28 and 30 °C, inside
+      the full growth interval.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports broad remodeling flexibility as the basis of broad breadth.
-    predicate_id: METPO:2007700
-  - subject: temperature_delta_mid2_trait
+    - reference: DOI:10.1099/ijsem.0.003657
+      snippet: optimum, 28-30 °C
+      notes: The optimum itself covers a span of only 2 °C.
+    predicate_id: biolink:associated_with
+  - subject: growth_temperature_interval
+    predicate: defines
+    object: temperature_delta_mid2
+    description: Subtracting the lower growth temperature from the upper one gives
+      40 − 12 = 28 °C.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.003657
+      snippet: The strain grew at 12-40 °C
+      notes: The two limits refer to growth of the same isolate.
+    predicate_id: METPO:2007500
+  - subject: temperature_delta_mid2
     predicate: is a
     object: temperature_delta
-    description: Temperature delta mid2 is a quantitative bin of the temperature-delta
-      phenotype.
+    description: A difference of 28 °C falls within the 20–30 °C class of temperature
+      delta.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 20–30 °C breadth as a value within the temperature-delta
-        distribution.
+    - reference: DOI:10.1099/ijsem.0.003657
+      snippet: designated DMKU BBB3-04T
+      notes: The calculated breadth belongs to this isolate. Its lower optimum happens
+        to have the same numerical value as the breadth.
     predicate_id: rdfs:subClassOf
-  - subject: des_desaturase
-    predicate: increases abundance of
-    object: unsaturated_fatty_acids
-    description: Desaturase remodels existing lipids, raising unsaturated:saturated
-      fatty acid ratio.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03925-23
-      notes: A rapid change in the saturated:unsaturated fatty acid ratio by desaturation
-        of existing lipids.
-  - subject: unsaturated_fatty_acids
-    predicate: increases
-    object: membrane_fluidity
-    description: Unsaturation fluidizes the membrane, supporting homeoviscous adaptation.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03925-23
-      notes: Desaturation fluidizes the membrane; strong general mechanism.
-    predicate_id: RO:0002213
-  - subject: membrane_fluidity
-    predicate: enables
-    object: broad_thermal_adaptation
-    description: Maintaining membrane fluidity across temperatures underpins broad
-      thermal-adaptation flexibility.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03925-23
-      notes: Homeoviscous adaptation via fluidity maintenance underlies adaptation
-        across a temperature range.
-    predicate_id: RO:0002327
-  - subject: rpos_sigma_factor
-    predicate: positively regulates expression of
-    object: otsab_operon
-    description: RpoS controls cold-shock-triggered induction of the otsAB operon.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: otsAB induction is RpoS-dependent and triggered by osmotic stress, cold
-        shock, or stationary phase.
-  - subject: otsab_operon
-    predicate: has output
-    object: trehalose
-    description: The otsAB pathway synthesizes trehalose.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: Trehalose is synthesized by the otsAB operon.
-    predicate_id: RO:0002234
-  - subject: trehalose
-    predicate: contributes to
-    object: cold_tolerance
-    description: Trehalose acts as a compatible solute supporting cold-shock tolerance.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: Trehalose helps cold shock tolerance.
-    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.844944+00:00'
   curator: seed_from_metpo
@@ -251,4 +182,10 @@ curation_history:
   action: NORMALIZED_CAUSAL_NODE_LABELS
   changes: Normalized the homeoviscous-adaptation causal-node label before grounding
     it through proposals/metpo_traitmech_v85.
+  llm_assisted: true
+- timestamp: '2026-12-19T03:58:55Z'
+  curator: codex
+  action: DISTINGUISH_GROWTH_BREADTH_FROM_THE_WIDTH_OF_THE_OPTIMUM_IN_DMKU_BBB3_04
+  changes: Verify the 12–40 °C interval of DMKU BBB3-04. Use the full interval to
+    calculate the difference and keep the 28–30 °C optimum separate.
   llm_assisted: true

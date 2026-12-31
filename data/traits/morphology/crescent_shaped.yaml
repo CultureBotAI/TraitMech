@@ -16,161 +16,169 @@ created_by: Luke Wang
 evidence:
 - reference: DOI:10.1016/S0092-8674(03)00935-8
   snippet: required for the vibrioid and helical shapes of Caulobacter
-  notes: Supports crescentin as a bacterial cytoskeletal determinant of curved Caulobacter
-    cell shape.
+  notes: The original characterization describes wild-type morphology and straight
+    rods in the absence of crescentin. This record concerns the crescent form.
+- reference: DOI:10.1016/j.bpj.2009.02.010
+  snippet: adopts a helical crescent shape
+  notes: The species is an example of crescent morphology. The model questions whether
+    elasticity alone can account for that shape.
 canonical_examples:
 - taxon_id: NCBITaxon:155892
   taxon_label: Caulobacter vibrioides
-  note: Curved/crescent (vibrioid) cell; classic strain CB15, long called Caulobacter
-    crescentus.
-  reference: PMID:19383443
+  note: The paper describes crescent morphology in the species under the name Caulobacter
+    crescentus. The continuum model concerns how a cell can sustain curvature.
+  reference: DOI:10.1016/j.bpj.2009.02.010
 - taxon_id: NCBITaxon:565050
   taxon_label: Caulobacter vibrioides NA1000
-  note: Strain-level crescentin exemplar.
+  note: Figure 3A shows the curved CB15N parent alongside two derivatives with different
+    amounts of crescentin. NA1000 and CB15N designate the reference lineage.
   reference: DOI:10.1038/emboj.2009.61
 causal_graphs:
 - graph_id: crescent_shaped_crescentin_curvature
-  title: Crescent-shape crescentin curvature mechanism
-  description: Evidence-backed causal sketch linking crescent morphology to crescentin
-    localization, inner-curvature mechanical constraint, peptidoglycan growth bias,
-    and curved cell-body geometry.
+  title: How unequal wall growth curves a Caulobacter cell
+  description: Crescentin filaments lie near the membrane along the inside of the
+    bend. As the cell grows, its wall extends farther on the outside than on the inside.
+    The different lengths give the cell its curved outline.
   scope_status: MECHANISTIC
-  scope_notes: The taxon-matched protein example anchors one experimentally supported
-    causal branch; it is not presented as a universal mechanism for every taxon or
-    every contextual branch in this graph.
+  scope_notes: The graph describes the CB15N lineage. The wall-labeling experiment
+    compares straight and hypercurved derivatives. Its images establish the direction
+    of the difference in that comparison. The physical link between the filament and
+    the envelope and the effect of local stress on insertion chemistry remain open.
+    Other organisms can achieve a crescent outline by other mechanisms.
   nodes:
-  - node_id: crescent_shaped_trait
-    label: crescent shaped
-    node_type: TRAIT
-    grounding: METPO:1000669
-    description: Curved crescent-like bacterial cell morphology.
   - node_id: crescentin
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
+    label: crescentin
+    node_type: GENE_OR_PROTEIN
+    description: The intermediate filament-like protein encoded by creS assembles
+      into filaments.
+    gene_symbols:
+    - creS
     protein_examples:
     - uniprot_id: UniProtKB:A0A0H3CD98
       protein_label: Crescentin
       gene_symbol: creS
       taxon_id: NCBITaxon:565050
-      taxon_label: Caulobacter vibrioides NA1000
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
       entry_status: UNREVIEWED
       proteome_id: UP000001364
-      retrieved_on: '2026-08-25'
-      entry_version: 36
+      retrieved_on: '2026-12-17'
+      entry_version: 37
       sequence_version: 1
-      role: NA1000 crescentin localizes at the inner curvature and mechanically biases
-        wall growth to generate cell curvature.
+      role: The reference creS product belongs to the CB15N background used to compare
+        cell shape and wall growth. The entry represents the native protein. The study
+        also examines altered forms and cells producing extra crescentin.
       evidence:
       - reference: DOI:10.1038/emboj.2009.61
-        snippet: crescentin localizes to the inner cell curvature
-        notes: The cited source supports the represented protein-to-trait branch;
-          UniProt verifies this current strain-matched protein entry.
-    label: crescentin
-    node_type: GENE_OR_PROTEIN
-    description: Intermediate-filament-like cytoskeletal protein encoded by creS.
+        snippet: wild-type levels of crescentin
+        notes: Figure 3A names CB15N. The microscopy compares the parent with cells
+          that lack crescentin or produce more of it. UniProt establishes the reference
+          protein identity.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR043652 and IPR057274 describe regions of CreS. Neither identifies
+      the entire protein.
   - node_id: inner_cell_curvature
     label: inner cell curvature
     node_type: CELLULAR_LOCALIZATION
-    description: Concave side of a crescent-shaped cell.
-  - node_id: peptidoglycan_growth_bias
-    label: peptidoglycan growth bias
-    node_type: BIOLOGICAL_PROCESS
-    description: Differential wall growth or strain that bends the cell body.
-  - node_id: crescent_cell_curvature
-    label: crescent cell curvature
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of a curved crescent cell body.
-  - node_id: pg_insertion_inner_curvature
-    label: peptidoglycan insertion at inner curvature
-    node_type: BIOLOGICAL_PROCESS
-    description: Rate of new peptidoglycan insertion on the concave (inner) side of
-      the cell.
-  - node_id: differential_pg_insertion
-    label: differential peptidoglycan insertion rates
-    node_type: BIOLOGICAL_PROCESS
-    description: Gradient of peptidoglycan insertion rates around the cell circumference.
+    description: The inner side of the bend, adjacent to the cytoplasmic membrane.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The relevant location is one side of a curved cell. A general
+      membrane term lacks that spatial distinction.
   - node_id: crescentin_envelope_association
-    label: crescentin envelope association
+    label: association of crescentin filaments with the envelope
     node_type: STATE
-    description: Attachment of crescentin to the cell envelope, required for its curvature
-      function.
+    description: The assembly lies close to the inner membrane on the concave side.
+      How it attaches remains unresolved.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The association is defined by the location and identity of the
+      filaments. Direct binding to a membrane lipid has not been demonstrated.
+  - node_id: differential_pg_insertion
+    label: unequal insertion of peptidoglycan around the sidewall
+    node_type: BIOLOGICAL_PROCESS
+    description: New wall material spans a longer zone along the outer side of the
+      bend than along the inner side in the curved cells examined.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A term for peptidoglycan synthesis would omit the circumferential
+      difference in longitudinal growth.
+  - node_id: crescent_cell_curvature
+    label: difference in length between the two sides of the cell wall
+    node_type: QUALITY
+    description: The outer arc of the curved sacculus is longer than the inner arc.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The difference compares opposite sides of a single sacculus.
+      Overall cell length does not capture it.
+  - node_id: crescent_shaped_trait
+    label: crescent shaped
+    node_type: TRAIT
+    description: A cell shape in which an organism has a curved crescent-like morphology
+      with a concave inner side and a convex outer side.
+    grounding: METPO:1000669
   edges:
   - subject: crescentin
     predicate: localizes to
     object: inner_cell_curvature
-    description: Crescentin localizes along the inner curvature of the cell.
+    description: Crescentin filaments lie along the concave face.
     evidence:
-    - reference: DOI:10.1038/emboj.2009.61
-      snippet: localizes to the inner cell curvature
-      notes: Supports crescentin as an inner-curvature-localized shape protein.
+    - reference: DOI:10.1073/pnas.2309984121
+      snippet: on the concave side of the cell
+      notes: Figure 6A shows a band near the inner membrane in CJW1430. The amount
+        of crescentin was elevated. The reported band dimensions need not apply at
+        normal expression.
     predicate_id: biolink:located_in
   - subject: crescentin
-    predicate: regulates
-    object: peptidoglycan_growth_bias
-    description: Crescentin mechanically constrains cell-wall growth to create differential
-      curvature.
+    predicate: contributes to
+    object: crescentin_envelope_association
+    description: Crescentin can assemble into filaments that associate with the cell
+      envelope.
     evidence:
+    - reference: DOI:10.1073/pnas.2309984121
+      snippet: prominent bundles that detach
+      notes: Results for Figure 6B. The comparison separates filament assembly from
+        association with the membrane. The authors could not establish direct binding
+        to lipids.
+    predicate_id: RO:0002326
+  - subject: crescentin_envelope_association
+    predicate: contributes to
+    object: differential_pg_insertion
+    description: The envelope-associated assembly biases wall growth as the cell elongates.
+    evidence:
+    - reference: DOI:10.1128/JB.01371-09
+      snippet: associate with the cell envelope
+      notes: The altered surface polymer in the perturbation interfered with association
+        and cells lost curvature. The authors distinguish this effect from a general
+        requirement for the normal surface polymer.
     - reference: DOI:10.1038/emboj.2009.61
-      snippet: mechanical control of cell growth
-      notes: Supports a mechanical growth-control role for crescentin.
-    predicate_id: RO:0002211
-  - subject: peptidoglycan_growth_bias
-    predicate: generates
+      snippet: a bias in new wall insertion
+      notes: Figures 3 and 6 connect changes in growth and loss of curvature with
+        the filament and its attachment. The dependence of asymmetric insertion on
+        attachment is inferred across these experiments.
+    predicate_id: RO:0002326
+  - subject: differential_pg_insertion
+    predicate: has output
     object: crescent_cell_curvature
-    description: Biased peptidoglycan growth or strain generates curved geometry.
+    description: Unequal extension gives the two sides of a growing cell different
+      lengths.
     evidence:
     - reference: DOI:10.1038/emboj.2009.61
-      snippet: bacterial cell curvature through mechanical control
-      notes: Supports differential growth mechanics as a curvature mechanism.
-    predicate_id: biolink:produces
+      snippet: midcell clearing, with longer cleared spaces at the outer curvature
+      notes: Figure 3F compares hypercurved CJW1430 sacculi with straight CJW2855
+        sacculi. The cleared zone marks wall inserted during the chase. Only the hypercurved
+        example shows a large difference between sides.
+    predicate_id: RO:0002234
   - subject: crescent_cell_curvature
     predicate: confers
     object: crescent_shaped_trait
-    description: Curved cell-body geometry produces the crescent-shaped trait.
+    description: The length difference gives the growing cell its crescent outline.
     evidence:
+    - reference: DOI:10.1038/emboj.2009.61
+      snippet: a longitudinal cell length differential
+      notes: Figure 3E illustrates the geometry. Figure 3C shows that the curvature
+        persists in isolated wall material. Figures 2F and 2G show that straightening
+        after filament disruption depends on growth.
     - reference: DOI:10.1016/S0092-8674(03)00935-8
-      snippet: required for the ... shapes of Caulobacter
-      notes: Supports crescentin-dependent curved morphology as the trait endpoint.
+      snippet: the cells adopt a straight-rod morphology
+      notes: The original study describes the phenotype without crescentin. A longer
+        helical form is outside the scope of this edge.
     predicate_id: METPO:2007700
-  - subject: crescentin
-    predicate: decreases rate of
-    object: pg_insertion_inner_curvature
-    description: Crescentin reduces peptidoglycan insertion on the side where it is
-      located, setting up a growth-rate gradient.
-    evidence:
-    - reference: DOI:10.1038/emboj.2009.61
-      notes: the crescentin structure would not only reduce peptidoglycan insertion
-        at the side where crescentin is located but would also generate a gradient
-        of increasing peptidoglycan growth rates
-  - subject: pg_insertion_inner_curvature
-    predicate: contributes to
-    object: differential_pg_insertion
-    description: Reduced inner-side insertion creates a gradient of differential peptidoglycan
-      insertion rates around the circumference.
-    evidence:
-    - reference: DOI:10.1038/emboj.2009.61
-      notes: would also generate a gradient of increasing peptidoglycan growth rates
-    predicate_id: RO:0002326
-  - subject: differential_pg_insertion
-    predicate: confers
-    object: crescent_shaped_trait
-    description: Differential peptidoglycan insertion rates around the cell circumference
-      produce cell curvature.
-    evidence:
-    - reference: DOI:10.1038/emboj.2009.61
-      notes: the crescentin structure caused differential peptidoglycan insertion
-        rates around the cell circumference to produce cell curvature
-    predicate_id: METPO:2007700
-  - subject: crescentin_envelope_association
-    predicate: required for
-    object: crescent_shaped_trait
-    description: Association of crescentin with the cell envelope is required to produce
-      curvature; attachment-defective mutants fail to curve.
-    evidence:
-    - reference: DOI:10.1128/jb.01371-09
-      notes: Envelope association is required for crescentin function (attachment-defective
-        mutants fail to produce curvature)
 curation_history:
 - timestamp: '2026-05-05T01:35:46.886631+00:00'
   curator: seed_from_metpo
@@ -253,4 +261,11 @@ curation_history:
     with scope_notes; marked 1 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (crescentin); added taxon-paired protein example(s) UniProtKB:A0A0H3CD98 on crescentin
     (NCBITaxon:565050); added canonical example(s) NCBITaxon:565050.'
+  llm_assisted: true
+- timestamp: '2026-12-17T09:33:47Z'
+  curator: codex
+  action: TRACE_CRESCENTIN_ASSOCIATION_AND_ASYMMETRIC_WALL_GROWTH
+  changes: Separate the observed difference between the inner and outer sides from
+    the proposed effect of stress on wall synthesis. Replace overlapping paths and
+    check which measurements used derivatives of CB15N.
   llm_assisted: true

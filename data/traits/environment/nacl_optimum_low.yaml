@@ -1,8 +1,8 @@
 identifier: METPO:1000465
 label: NaCl optimum low
-definition: A NaCl optimum phenotype with the best-growth NaCl concentration at or
-  below approximately 1% (w/v), corresponding to non-halophilic or halotolerant physiology.
-definition_source: DOI:10.1093/femsre/fuy009
+definition: A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations
+  of at most approximately 1% (w/v).
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -19,170 +19,90 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: optimal NaCl
-  notes: Osmoadaptation review supports low-salt optima as the non-halophilic / halotolerant
-    end of the halophily axis.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 4 categories (<1, ≥1-3, ≥3-8, ≥8)
+  notes: Table 1 lists these cutoffs in the NaCl_opt row. METPO supplies the boundaries
+    used for this record.
+- reference: DOI:10.1099/ijs.0.052894-0
+  snippet: designated strain SY-6T
+  notes: The species description identifies the forest soil isolate whose growth was
+    measured.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Salinity for optimal strain growth
+  notes: The later BactoTraits release distinguishes growth intervals from optima.
+    It uses a boundary at 4% where the earlier classification uses 3%.
 canonical_examples:
 - taxon_id: NCBITaxon:575322
   taxon_label: Sphingomonas oligoaromativorans
   reference: DOI:10.1099/ijs.0.052894-0
-  note: Type strain SY-6T grew optimally at 0.01% (w/v) NaCl, wholly within the at-most-1%
-    bin; its full reported growth range was 0-0.5%.
+  note: Sphingomonas oligoaromativorans SY-6 grew best at 0.01% (w/v) NaCl. Growth
+    also occurred without added NaCl and at 0.5%.
 causal_graphs:
-- graph_id: nacl_optimum_low_non_halophile_setpoint
-  title: NaCl-optimum-low non-halophile setpoint
+- graph_id: nacl_optimum_of_the_forest_soil_isolate_sy6
+  title: Best growth of strain SY-6 at a low NaCl concentration
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking minimal osmoadaptive load at low ambient NaCl
-    to a low NaCl-optimum (≤1% w/v) consistent with non-halophilic or halotolerant
-    physiology.
+  scope_notes: The measurement concerns the type strain in the species description.
+    The optimum alone does not identify the cellular processes that limit growth as
+    the salt concentration rises.
+  description: Sphingomonas oligoaromativorans SY-6 grew over an interval from 0 to
+    0.5% (w/v) NaCl. The authors found the best growth at 0.01%, near the lower end
+    of that interval.
   nodes:
-  - node_id: nacl_optimum_low_trait
+  - node_id: nacl_optimum_low
     label: NaCl optimum low
     node_type: TRAIT
+    description: A NaCl optimum phenotype in which the best growth occurs at NaCl
+      concentrations of at most approximately 1% (w/v).
     grounding: METPO:1000465
-    description: NaCl optimum at or below ~1% w/v.
   - node_id: nacl_optimum
     label: NaCl optimum
     node_type: TRAIT
+    description: The concentration or interval that the study identifies as best for
+      growth.
     grounding: METPO:1000333
-    description: NaCl concentration supporting maximal growth.
-  - node_id: low_ambient_nacl
-    label: low ambient NaCl
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Freshwater-like or mildly saline external NaCl ≤ ~1% w/v.
-  - node_id: minimal_osmoadaptive_load
-    label: minimal osmoadaptive load
-    node_type: BIOLOGICAL_PROCESS
-    description: Low demand on osmolyte and ion-transport machinery at low salt.
-  - node_id: non_halophile_optimum_definition
-    label: non-halophilic optimum NaCl (<0.2 M / ~1% w/v)
+  - node_id: nacl_range
+    label: NaCl range
     node_type: TRAIT
-    description: Optimal growth at less than 0.2 M (about 1% w/v) NaCl, defining non-halophilic
-      physiology.
-  - node_id: halotolerant_organism
-    label: halotolerant organism
-    node_type: TRAIT
-    description: A non-halophilic organism able to grow at high salt concentrations.
-  - node_id: compatible_solute_accumulation
-    label: compatible solute accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Intracellular accumulation of low-molecular-weight compatible solutes
-      (osmolytes) in response to osmotic stress.
-  - node_id: osmotic_stress_adaptation
-    label: osmotic stress adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Cellular adaptation maintaining turgor and function under osmotic
-      stress.
-  - node_id: cyclic_di_amp
-    label: cyclic di-AMP
+    description: The observed interval of NaCl concentrations that permit growth of
+      the study organism.
+    grounding: METPO:1000334
+  - node_id: sodium_chloride
+    label: sodium chloride
     node_type: CHEMICAL
-    description: Second messenger nucleotide that regulates osmolyte and ion transport.
-    grounding: CHEBI:71578
-  - node_id: k_uptake_systems
-    label: K+ uptake systems (Trk/Ktr/Kup/KimA)
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Potassium uptake transporters whose activity responds to osmotic
-      signaling.
-  - node_id: opua_opuc_transport
-    label: OpuA/OpuC compatible-solute transporters
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: ABC-type importers of compatible solutes such as glycine betaine.
+    description: The salt identified in the reported growth comparison.
+    grounding: CHEBI:26710
   edges:
-  - subject: low_ambient_nacl
-    predicate: imposes
-    object: minimal_osmoadaptive_load
-    description: Low ambient NaCl imposes minimal osmoadaptive demand on the cell.
+  - subject: sodium_chloride
+    predicate: associated with
+    object: nacl_range
+    description: Growth of SY-6 extended from 0 to 0.5% (w/v) NaCl.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: optimal NaCl
-      notes: Supports low-salt environments as the context for non-halophilic optima.
-  - subject: minimal_osmoadaptive_load
-    predicate: confers
-    object: nacl_optimum_low_trait
-    description: Minimal osmoadaptive demand yields a low NaCl-optimum setpoint.
+    - reference: DOI:10.1099/ijs.0.052894-0
+      snippet: at salinities of 0-0.5% (w/v) NaCl
+      notes: The authors specify sodium chloride and express concentration by mass
+        per volume.
+    predicate_id: biolink:associated_with
+  - subject: nacl_range
+    predicate: associated with
+    object: nacl_optimum
+    description: Best growth occurred close to the lower end of the observed interval,
+      at 0.01% (w/v) NaCl.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: optimal NaCl
-      notes: Supports low-salt optima as the non-halophile / halotolerant outcome.
-    predicate_id: METPO:2007700
-  - subject: nacl_optimum_low_trait
+    - reference: DOI:10.1099/ijs.0.052894-0
+      snippet: growing optimally at 0.01% (w/v) NaCl
+      notes: The authors report this concentration directly. The midpoint of the interval
+        would be 0.25%.
+    predicate_id: biolink:associated_with
+  - subject: nacl_optimum_low
     predicate: is a
     object: nacl_optimum
-    description: NaCl optimum low is a quantitative bin of the NaCl-optimum phenotype.
+    description: The reported optimum of 0.01% lies below 1%.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: optimal NaCl
-      notes: Supports low-salt optima as a value within the NaCl-optimum distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: NaCl concentration for optimal strain growth
+      notes: Table 1 gives the optimum its own row. The endpoints of the growth interval
+        need not be optimal.
     predicate_id: rdfs:subClassOf
-  - subject: non_halophile_optimum_definition
-    predicate: defined as
-    object: nacl_optimum_low_trait
-    description: Non-halophilic optimum at <0.2 M (~1% w/v) NaCl corresponds to the
-      NaCl-optimum-low trait.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2019.01895
-      notes: non-halophilic microorganisms grow optimally at less than 0.2 M (1%)
-        NaCl.
-  - subject: halotolerant_organism
-    predicate: is a
-    object: non_halophile_optimum_definition
-    description: Halotolerant organisms are non-halophiles (low-NaCl optimum) able
-      to grow at high salt.
-    evidence:
-    - reference: DOI:10.1007/s40201-020-00519-3
-      notes: halotolerant organisms are those non-halophilic able to grow at high
-        salt concentrations.
-    predicate_id: rdfs:subClassOf
-  - subject: compatible_solute_accumulation
-    predicate: supports
-    object: osmotic_stress_adaptation
-    description: Accumulation of compatible solutes supports adaptation to osmotic
-      stress.
-    evidence:
-    - reference: DOI:10.1128/aem.00619-25
-      notes: Bacteria respond to osmotic stress by intracellularly accumulating compatible
-        solutes.
-  - subject: minimal_osmoadaptive_load
-    predicate: reduces demand for
-    object: compatible_solute_accumulation
-    description: At low ambient NaCl, minimal osmoadaptive load reduces the need for
-      compatible-solute accumulation.
-    evidence:
-    - reference: DOI:10.1128/aem.00619-25
-      notes: Compatible solutes are accumulated in response to osmotic stress; low
-        salt imposes minimal such demand.
-  - subject: cyclic_di_amp
-    predicate: inhibits
-    object: k_uptake_systems
-    description: Cyclic di-AMP binds gating subunits of Trk/Ktr/Kup/KimA and inhibits
-      K+ uptake.
-    evidence:
-    - reference: DOI:10.1128/mmbr.00181-23
-      notes: gating subunits of Trk/Ktr bind cyclic di-AMP; KUP-family activity is
-        inhibited by cyclic di-AMP.
-    predicate_id: RO:0002212
-  - subject: cyclic_di_amp
-    predicate: negatively regulates
-    object: opua_opuc_transport
-    description: Cyclic di-AMP binds OpuA/OpuC importers and negatively regulates
-      compatible-solute transport.
-    evidence:
-    - reference: DOI:10.1128/mmbr.00181-23
-      notes: c-di-AMP binds CBS and RCK_C domains of OpuA/OpuC and negatively regulates
-        their transport activity.
-    predicate_id: RO:0002212
 curation_history:
 - timestamp: '2026-05-05T01:35:46.833539+00:00'
   curator: seed_from_metpo
@@ -254,4 +174,10 @@ curation_history:
     canonical example(s): Sphingomonas oligoaromativorans (NCBITaxon:575322; DOI:10.1099/ijs.0.052894-0).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T06:54:30Z'
+  curator: codex
+  action: VERIFY_LOW_NACL_OPTIMUM_IN_SY6
+  changes: Use the reported optimum of SY-6, distinguish it from the growth interval
+    and remove the inference of a particular salt transport mechanism.
   llm_assisted: true

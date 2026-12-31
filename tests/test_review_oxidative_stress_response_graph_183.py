@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
+
+from tests.graph_migration_snapshot import BEFORE_REVIEW, historical_trait
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -22,30 +23,8 @@ from review_oxidative_stress_response_graph_183 import (  # noqa: E402
 )
 
 
-def _current() -> dict:
-    path = ROOT / "data" / "traits" / f"{SLUG}.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
-
-
 def _before() -> dict:
-    doc = _current()
-    graph = doc["causal_graphs"][0]
-    after_record_evidence = {
-        tuple(sorted(replacement["after"].items())): replacement["before"]
-        for replacement in RECORD_EVIDENCE_REPLACEMENTS
-    }
-    after_edges_by_key = {
-        _edge_key(replacement["after"]): replacement["before"] for replacement in EDGE_REPLACEMENTS
-    }
-
-    doc["evidence"] = [
-        copy.deepcopy(after_record_evidence.get(tuple(sorted(item.items())), item))
-        for item in doc["evidence"]
-    ]
-    graph["edges"] = [
-        copy.deepcopy(after_edges_by_key.get(_edge_key(edge), edge)) for edge in graph["edges"]
-    ]
-    return doc
+    return historical_trait(SLUG, BEFORE_REVIEW)
 
 
 def _transform_from_before() -> dict:

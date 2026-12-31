@@ -2,7 +2,7 @@ identifier: METPO:1000656
 label: photoautotrophic
 definition: A trophic type characterized by the use of light as the energy source
   and carbon dioxide as the primary carbon source for biosynthesis.
-definition_source: DOI:10.3390/life10050071
+definition_source: DOI:10.1038/s41467-026-74903-2
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -29,283 +29,747 @@ synonyms:
   source: metpo.owl
 created_by: Anthea Guo
 evidence:
-- reference: DOI:10.3390/life10050071
-  snippet: capture solar energy
-  notes: Review supports cyanobacterial photoautotrophic use of solar energy and CO2
-    fixation.
-- reference: DOI:10.1128/AEM.02473-10
-  snippet: Calvin-Benson reductive pentose phosphate cycle
-  notes: Review supports the Calvin-Benson cycle as a microbial autotrophic CO2-fixation
-    pathway.
-- reference: PMID:8590279
-  snippet: Synechocystis sp. strain PCC6803
-  notes: 'Organism example: Synechocystis sp. PCC 6803 is a model photoautotrophic
-    cyanobacterium that uses oxygenic photosynthesis to drive Calvin-Benson CO2 fixation
-    (Kaneko et al. 1996, DNA Res, full genome).'
+- reference: DOI:10.1038/s41467-026-74903-2
+  snippet: photoautotrophic
+  notes: The primary paper combines glucose-free growth, bicarbonate-label incorporation
+    into sucrose and oxygen evolution. The existing broad trophic definition is retained;
+    the represented canonical oxygenic route is not universal across photoautotrophs.
 canonical_examples:
-- taxon_id: NCBITaxon:1111708
+- taxon_id: NCBITaxon:1148
   taxon_label: Synechocystis sp. PCC 6803
-  note: oxygenic photoautotroph
-  reference: DOI:10.3390/md11082894
-- taxon_id: NCBITaxon:194439
-  taxon_label: Chlorobaculum tepidum TLS
-  note: anoxygenic photoautotroph
-  reference: DOI:10.1073/pnas.132181499
+  reference: DOI:10.1038/s41467-026-74903-2
+  note: Wild-type and engineered/evolved lineages in the inspected primary paper illustrate
+    photoautotrophic growth. The parent taxon example does not authenticate every
+    experimental stock against the Kazusa D1 sequence reference.
 causal_graphs:
 - graph_id: photoautotrophic_cyanobacterial_carbon_fixation
-  title: Photoautotrophic light-powered CO2 fixation
-  description: DOI-backed graph linking light capture, photosynthetic electron transport,
-    ATP/reductant supply, and Calvin-Benson carbon fixation.
+  title: Cyanobacterial light energy, carbon assimilation and compartment effects
+  description: Separate light reactions, CBB carboxylation/reduction/regeneration,
+    carboxysomal interconversion and bounded cytosolic-CA perturbation effects.
   scope_status: MECHANISTIC
-  scope_notes: This graph specifically represents oxygenic cyanobacterial photoautotrophy,
-    even though the trait also has an anoxygenic canonical example. The Synechocystis
-    protein example is the D1 component of photosystem II and does not denote the
-    complete multisubunit complex.
+  scope_notes: One connected representative cyanobacterial mechanism with explicitly
+    separate Synechocystis growth, recombinant Cyanobium CsoSCA and Synechococcus
+    PCC7942 perturbation contexts. The canonical PSII/PSI route does not describe
+    the unresolved engineered/evolved PSI-less route. Carbonic-anhydrase exchange,
+    compartmentalized chemistry and photosynthetic physiology are distinct endpoints.
+    No universal carboxysome/CBB/PSI requirement, fixed oxygenase-suppression percentage
+    or measured full cellular carbon/ATP/NADPH budget is asserted. The D1 sequence
+    is a reference component; the inactive CsoSCA accession chain is preserved as
+    a mapping gap, not an active example.
   nodes:
   - node_id: photoautotrophic_trait
     label: photoautotrophic
     node_type: TRAIT
+    description: Light supplies energy and inorganic carbon supplies the primary biosynthetic
+      carbon. The represented cyanobacterial implementation is not the entire trophic
+      class.
     grounding: METPO:1000656
-    description: Trophic type using light energy and carbon dioxide for biosynthesis.
   - node_id: light
-    label: light
+    label: incident light
     node_type: ENVIRONMENTAL_FACTOR
-    description: Energy source for photoautotrophic metabolism.
-    grounding: PATO:0001717
+    description: Illumination supplies energy to the represented photosynthetic pathway.
+      The prior PATO emission-quality grounding is not an exact identity for incident
+      light.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001717 denotes a light-emission quality rather than incident
+      illumination. Preserve the local reviewed label without changing the shared
+      mapping owner.
   - node_id: photosystem_ii
     label: photosystem II
     node_type: GENE_OR_PROTEIN
-    description: Oxygenic photosystem that extracts electrons from water in cyanobacteria.
+    description: Water-oxidizing pigment-protein complex in the oxygenic cyanobacterial
+      context. D1 is one component, not the complete complex. The broader GO type-II
+      identity alone does not establish oxygen evolution.
     grounding: GO:0009523
     protein_examples:
     - uniprot_id: UniProtKB:P16033
       protein_label: Photosystem II protein D1 2
       gene_symbol: psbA2
       taxon_id: NCBITaxon:1111708
-      taxon_label: Synechocystis sp. PCC 6803
+      taxon_label: Synechocystis sp. PCC 6803 (strain Kazusa)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 187
+      retrieved_on: '2026-12-12'
+      entry_version: 188
       sequence_version: 1
-      role: D1 reaction-center component of photosystem II; this accession is not
-        presented as the complete water-oxidizing complex.
+      proteome_id: UP000001425
+      role: D1 component reference, not the complete PSII complex. The native entry
+        includes both psbA2/slr1311 and psbA3/sll1867; psbA2 is the representative
+        gene label here, not an experimentally assigned isoform. The 360-aa precursor
+        has chain 1-344 and propeptide 345-360 annotations. Neither the exact historical
+        mutant stock nor its D1 locus/sequence was authenticated.
       evidence:
-      - reference: DOI:10.1074/jbc.M806116200
-        snippet: the PsbA (D1) subunit of photosystem II (PSII)
-        notes: A primary Synechocystis PCC 6803 study identifies PsbA/D1 as a PSII
-          subunit and studies its biogenesis; UniProtKB P16033 verifies the reviewed
-          PsbA2 protein and strain taxon.
+      - reference: DOI:10.1073/pnas.91.17.8082
+        snippet: D1 protein of the photosystem II (PSII) complex
+        notes: The complete primary abstract identifies the D1 component. The separately
+          verified native P16033 entry supplies the current Kazusa reference versions
+          and psbA2/psbA3 context; neither source authenticates every experimental
+          strain or assigns a single isoform to the 2026 phenotype.
   - node_id: water
     label: water
     node_type: CHEMICAL
+    description: Electron donor for the represented water-oxidizing reaction.
     grounding: CHEBI:15377
-    description: Electron donor for oxygenic photosynthesis.
   - node_id: molecular_oxygen
     label: molecular oxygen
     node_type: CHEMICAL
+    description: Water-oxidation product; net whole-cell oxygen evolution also depends
+      on oxygen consumption.
     grounding: CHEBI:15379
-    description: Product of oxygenic water splitting.
-  - node_id: photosynthetic_electron_transport
+  - node_id: photosynthetic_etc
     label: photosynthetic electron transport
     node_type: PATHWAY
-    description: Electron-transfer pathway generating ATP and NADPH.
+    description: Canonical cyanobacterial linear electron transfer from water through
+      PSII and PSI to NADP+, coupled to proton-gradient formation. It is not the unresolved
+      route in evolved PSI-less cells.
     grounding: GO:0009767
-  - node_id: atp_nadph
-    label: ATP and NADPH
+  - node_id: nadph
+    label: NADPH
     node_type: CHEMICAL
-    description: Energy and reductant supply for CO2 assimilation.
+    description: Reduced product of FNR activity, distinct from its oxidized substrate.
+      No cellular NADPH flux or pool size is inferred.
+    grounding: CHEBI:16474
+  - node_id: proton_motive_force
+    label: proton motive force
+    node_type: STATE
+    description: Transthylakoid electrochemical proton gradient supported by canonical
+      light-driven water oxidation and electron transfer. The retained METPO grounding
+      is a repository proposal placeholder; no fixed proton/electron ratio is asserted.
+    grounding: METPO:1007500
+  - node_id: atp_synthase
+    label: proton-transporting ATP synthase complex
+    node_type: GENE_OR_PROTEIN
+    description: F-type ATP synthase complex coupling proton movement to ATP synthesis
+      in the represented direction. Native GO establishes complex identity, not a
+      measured cyanobacterial subunit count or coupling ratio.
+    grounding: GO:0045259
+  - node_id: atp
+    label: ATP
+    node_type: CHEMICAL
+    description: Product of photophosphorylation; the native chemical reference form
+      is not a measurement of cellular ATP charge or dominant intracellular speciation.
+    grounding: CHEBI:15422
+  - node_id: pauto_water_oxidation
+    label: photosystem II water oxidation
+    node_type: BIOLOGICAL_PROCESS
+    description: Light-driven donor-side water oxidation by mature PSII. This is distinct
+      from reaction-center photochemistry alone or net oxygen evolution after cellular
+      oxygen consumption.
+  - node_id: pauto_atp_synthesis
+    label: photophosphorylation ATP synthesis
+    node_type: BIOLOGICAL_PROCESS
+    description: Proton-gradient-driven ATP formation through ATP synthase. No ATP/proton
+      ratio or complete cellular energy allocation is assigned.
+    grounding: GO:0006754
   - node_id: carbon_dioxide
     label: carbon dioxide
     node_type: CHEMICAL
+    description: Inorganic-carbon substrate of Rubisco carboxylation. The CO2 reference
+      identity is distinct from the bicarbonate supplied in isotope experiments and
+      from exact intracellular speciation.
     grounding: CHEBI:16526
-    description: Primary inorganic carbon source.
-  - node_id: calvin_benson_cycle
-    label: Calvin-Benson cycle
-    node_type: PATHWAY
-    description: Reductive pentose phosphate CO2-fixation cycle.
-    grounding: GO:0019253
-  - node_id: rubisco
-    label: RuBisCO
-    node_type: GENE_OR_PROTEIN
-    description: Carboxylating enzyme of the Calvin-Benson cycle.
-    grounding: InterPro:IPR033966
-  - node_id: biomass
-    label: biomass
-    node_type: CHEMICAL
-    description: Cellular material formed from fixed carbon.
-    grounding: METPO:1007501
-  - node_id: carbon_concentrating_mechanism
-    label: carbon-concentrating mechanism
-    node_type: BIOLOGICAL_PROCESS
-    description: Inorganic carbon-concentrating mechanism that elevates CO2 around
-      RuBisCO.
-  - node_id: rubisco_oxygenase_activity
-    label: RuBisCO oxygenase activity
+  - node_id: rubisco_carboxylation
+    label: ribulose-bisphosphate carboxylase activity
     node_type: MOLECULAR_FUNCTION
-    description: Wasteful oxygenation side-reaction of RuBisCO leading to photorespiration.
+    description: Forward carboxylation of RuBP. Native GO/Rhea write the reference
+      equation in the opposite direction; competing oxygenation is a separate reaction.
+    grounding: GO:0016984
+  - node_id: rubp
+    label: D-ribulose 1,5-bisphosphate(4-)
+    node_type: CHEMICAL
+    description: Reference RuBP anion used in the native carboxylase equation, without
+      measured assay speciation.
+    grounding: CHEBI:57870
+  - node_id: three_pga
+    label: 3-phosphonato-D-glycerate(3-)
+    node_type: CHEMICAL
+    description: Reference (2R)-3-phosphoglycerate anion; two molecules are produced
+      per RuBP carboxylation.
+    grounding: CHEBI:58272
+  - node_id: hydron
+    label: hydron
+    node_type: CHEMICAL
+    description: Reference H+ balance, not a measurement of intracellular protonation
+      or bulk pH change.
+    grounding: CHEBI:15378
+  - node_id: cbb_pathway
+    label: reductive pentose-phosphate cycle
+    node_type: PATHWAY
+    description: 'CBB pathway: RuBisCO carboxylation, reduction to triose phosphate
+      and regeneration of RuBP. The native GO definition is plant-centered; microbial
+      scope comes from the cited literature.'
+    grounding: GO:0019253
+  - node_id: triose_reduction
+    label: phosphoglycerate reduction to triose phosphate
+    node_type: PATHWAY
+    description: ATP-dependent phosphorylation and reductive conversion of phosphoglycerate
+      to glyceraldehyde-3-phosphate; intermediate and cofactor turnover are summarized.
+  - node_id: rubp_regeneration
+    label: RuBP regeneration
+    node_type: PATHWAY
+    description: Sugar-phosphate rearrangements and phosphoribulokinase regenerate
+      the CO2 acceptor. This summary does not assert one aldolase/transaldolase architecture
+      in all organisms.
+  - node_id: triose_phosphate
+    label: glyceraldehyde-3-phosphate
+    node_type: CHEMICAL
+    description: Triose-phosphate intermediate and net assimilation product; no exact
+      protonation or complete net equation is assigned to this label-only intermediate.
+  - node_id: pauto_rubisco
+    label: ribulose-bisphosphate carboxylase/oxygenase
+    node_type: GENE_OR_PROTEIN
+    description: Functional cyanobacterial Rubisco enzyme, separate from its carboxylase
+      activity and from the complete CBB cycle. No C. necator protein is imported
+      as a cyanobacterial instance.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR033966 includes noncarboxylating relatives and component families;
+      GO0016984 denotes molecular activity. Neither is exact identity for the functional
+      whole enzyme class.
+  - node_id: pauto_photoautotrophic_growth
+    label: photoautotrophic growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Growth with light energy and inorganic carbon in the represented
+      Synechocystis cultures. Glucose-free growth, bicarbonate incorporation into
+      sucrose and net oxygen release are separate supporting endpoints.
   - node_id: carboxysome
     label: carboxysome
     node_type: ORGANELLE
-    description: Proteinaceous microcompartment housing RuBisCO and carbonic anhydrase
-      for CO2 fixation.
+    description: Proteinaceous bacterial microcompartment housing Rubisco and carbonic
+      anhydrase. Alpha-cyanobacterial CsoSCA biochemistry and Synechococcus PCC7942
+      physiology below are distinct experimental contexts.
     grounding: GO:0031470
-  - node_id: carboxysomal_carbonic_anhydrase
-    label: carboxysomal carbonic anhydrase
+  - node_id: pauto_alpha_carboxysomal_ca
+    label: alpha-carboxysomal carbonic anhydrase
     node_type: GENE_OR_PROTEIN
-    description: Carbonic anhydrase that dehydrates bicarbonate to CO2 inside the
-      carboxysome.
+    description: CsoSCA class illustrated by recombinant Cyanobium PCC7001 enzyme
+      lacking its first 116 residues. RuBP regulation is source-specific; the truncated
+      assay construct is not an intact native carboxysome.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Cyanobacterial carboxysomes recruit different carbonic-anhydrase
-      families and architectures; the graph does not identify a single exact family.
+    grounding_notes: The primary study identifies RefSeq WP_071778263.1. Native UniProt
+      B5ILN4 demerged to A0ACD6B9N8, which is deleted for reference-proteome policy.
+      Neither is used as an active protein example. This reviewed functional class
+      is not identified with all carbonic-anhydrase families, an isolated domain or
+      the carbonate-dehydratase activity term.
+  - node_id: pauto_carboxysomal_ca_activity
+    label: carboxysomal carbonate dehydratase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Reversible bicarbonate/CO2 interconversion. The represented physiological
+      direction supplies CO2; the primary recombinant MIMS experiment measures isotope
+      exchange, not net dehydration, fixation or growth.
+    grounding: GO:0004089
   - node_id: bicarbonate
-    label: bicarbonate
+    label: hydrogencarbonate
     node_type: CHEMICAL
-    description: Inorganic carbon species accumulated and converted to CO2 for fixation.
+    description: Inorganic-carbon anion accumulated by the CCM and available to carboxysomal
+      carbonic anhydrase. Transport proteins and exact ionic speciation are not reconstructed.
     grounding: CHEBI:17544
+  - node_id: pauto_ectopic_cytosolic_ca
+    label: ectopic cytoplasmic carbonic anhydrase
+    node_type: GENE_OR_PROTEIN
+    description: Human CAII experimentally expressed in Synechococcus PCC7942; this
+      is a heterologous perturbation, not deletion of a native cyanobacterial CA.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The primary abstract identifies expressed HCAII but exact construct
+      sequence and current protein mapping were not authenticated. The graph retains
+      its experimental role at class level.
+  - node_id: pauto_cytosolic_ca_activity
+    label: ectopic cytoplasmic carbonate dehydratase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Induced heterologous CA activity reported in the soluble/cytosolic
+      fraction. Localization is part of the scoped activity identity; detailed fractionation
+      controls were not inspected.
+  - node_id: pauto_internal_ci_accumulation
+    label: intracellular inorganic-carbon accumulation
+    node_type: STATE
+    description: Maintained intracellular inorganic-carbon accumulation, reduced after
+      ectopic CA induction in PCC7942. This is a physiological state, not a measured
+      carboxysomal CO2 concentration or a transport-enzyme identity.
+  - node_id: pauto_high_ci_requirement
+    label: high inorganic-carbon requirement for photosynthesis
+    node_type: STATE
+    description: Increased apparent inorganic-carbon half-saturation requirement reported
+      after ectopic CA induction. This does not mean all photosynthesis ceases or
+      that native growth was directly quantified.
+  - node_id: pauto_early_co2_efflux
+    label: early onset of CO2 efflux
+    node_type: BIOLOGICAL_PROCESS
+    description: CO2 efflux beginning after a shorter lag following initial light-driven
+      inorganic-carbon accumulation in the ectopic-CA experiment. No larger steady-state
+      efflux rate is inferred.
   edges:
   - subject: photoautotrophic_trait
     predicate: has energy source
-    object: light
-    description: Photoautotrophy uses light as the energy source.
-    evidence:
-    - reference: DOI:10.3390/life10050071
-      snippet: capture solar energy
-      notes: Supports light capture by cyanobacteria under photoautotrophic metabolism.
     predicate_id: METPO:2007807
-  - subject: photosystem_ii
-    predicate: oxidizes
-    object: water
-    description: Oxygenic photosynthesis extracts electrons from water through PSII.
+    object: light
+    description: Light provides the trophic energy source.
     evidence:
-    - reference: DOI:10.3390/life10050071
-      snippet: uses it to split H2O
-      notes: Supports water splitting by PSII in cyanobacteria.
-    predicate_id: METPO:2007803
-  - subject: water
-    predicate: oxidized to
-    object: molecular_oxygen
-    description: Water oxidation releases molecular oxygen.
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: light-driven
+      notes: Canonical light-reaction context in the 2026 Introduction/Figure 1, distinguished
+        from its new engineered/evolved PSI-less experiments. The broad trait does
+        not require this particular reaction-center architecture.
+  - subject: photoautotrophic_trait
+    predicate: has carbon source
+    predicate_id: METPO:2007806
+    object: carbon_dioxide
+    description: Inorganic carbon supplies the primary biosynthetic carbon.
     evidence:
-    - reference: DOI:10.3390/life10050071
-      snippet: split H2O molecules into O2
-      notes: Supports oxygen as the product of water splitting.
-    predicate_id: METPO:2007405
-  - subject: photosystem_ii
-    predicate: feeds electrons into
-    object: photosynthetic_electron_transport
-    description: PSII feeds electrons into the photosynthetic electron transport chain.
-    evidence:
-    - reference: DOI:10.3390/life10050071
-      snippet: passes its reducing equivalents to an electron transfer chain
-      notes: Supports electron flow from PSII/plastoquinol into photosynthetic electron
-        transport.
-    predicate_id: METPO:2007402
-  - subject: photosynthetic_electron_transport
-    predicate: has output
-    object: atp_nadph
-    description: Photosynthetic electron transport generates ATP and NADPH.
-    evidence:
-    - reference: DOI:10.3390/life10050071
-      snippet: generate chemical energy (ATP) and reducing power (NADPH)
-      notes: Supports ATP and NADPH generation by photosynthetic electron transport.
-    predicate_id: RO:0002234
-  - subject: carbon_dioxide
-    predicate: fixed by
-    object: calvin_benson_cycle
-    description: CO2 is assimilated through the Calvin-Benson cycle in many photoautotrophs.
-    evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: Calvin-Benson reductive pentose phosphate cycle
-      notes: Supports Calvin-Benson cycle as an autotrophic CO2-fixation route.
-    predicate_id: METPO:2007404
-  - subject: rubisco
-    predicate: catalyzes
-    object: calvin_benson_cycle
-    description: RuBisCO is a key carboxylating enzyme for Calvin-Benson CO2 fixation.
-    evidence:
-    - reference: DOI:10.3390/life10050071
-      snippet: Calvin cycle enzymes, RuBisCO
-      notes: Supports RuBisCO as a Calvin-cycle enzyme tied to CO2 fixation rate.
-    predicate_id: biolink:catalyzes
-  - subject: calvin_benson_cycle
-    predicate: has output
-    object: biomass
-    description: Fixed carbon supports biosynthesis and biomass production.
-    evidence:
-    - reference: DOI:10.3390/life10050071
-      snippet: fix ... CO2 into ... biomass
-      notes: Supports CO2 fixation into biomass by cyanobacterial photoautotrophy.
-    predicate_id: RO:0002234
-  - subject: photosynthetic_electron_transport
-    predicate: enables
-    object: calvin_benson_cycle
-    description: Light-driven photosynthetic electron transport supplies the energy/reductant
-      that drives CBB-cycle CO2 fixation.
-    evidence:
-    - reference: DOI:10.3389/fpls.2024.1417680
-      notes: Phototrophs use light energy to drive a photosynthetic electron transport
-        chain, and CO2 fixation occurs via the Calvin-Benson-Bassham cycle.
-    predicate_id: RO:0002327
-  - subject: carbon_concentrating_mechanism
-    predicate: lowers
-    object: rubisco_oxygenase_activity
-    description: The CCM enriches intracellular inorganic carbon, suppressing the
-      wasteful RuBisCO oxygenase reaction.
-    evidence:
-    - reference: DOI:10.3389/fpls.2024.1417680
-      notes: The CCM lowers RuBisCO's oxygenase reaction to below ~1% by enriching
-        intracellular inorganic carbon.
-  - subject: bicarbonate
-    predicate: diffuses into
-    object: carboxysome
-    description: Cytoplasmic bicarbonate enters the carboxysome where it is converted
-      to CO2 for fixation.
-    evidence:
-    - reference: DOI:10.1111/ppl.14140
-      notes: Cytoplasmic HCO3- diffuses into the carboxysome.
-  - subject: carboxysomal_carbonic_anhydrase
-    predicate: converts
-    object: bicarbonate
-    description: Carboxysomal carbonic anhydrase dehydrates bicarbonate to CO2 to
-      feed RuBisCO.
-    evidence:
-    - reference: DOI:10.1111/ppl.14140
-      notes: Bicarbonate is converted back to CO2 by carbonic anhydrase inside carboxysomes
-        (CA produces CO2).
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: inorganic carbon
+      notes: Growth without glucose and with citrate removed is separate from bicarbonate-label
+        incorporation. Partial carbon fixation during organic-carbon growth alone
+        would not establish this phenotype.
   - subject: light
     predicate: enables
-    object: photosynthetic_electron_transport
-    description: Captured light enables the high-energy electron transfer through
-      the photosystems that constitutes photosynthetic electron transport.
-    evidence:
-    - reference: DOI:10.1111/1751-7915.14519
-      snippet: Photosynthesis in cyanobacteria requires effective light harvesting
-        and the transfer of high-energy electrons through two photosystems
-      notes: The review directly links light harvesting to electron transfer through
-        PSII and PSI in cyanobacterial photosynthesis.
     predicate_id: RO:0002327
-  - subject: carbon_concentrating_mechanism
-    predicate: includes
+    object: photosynthetic_etc
+    description: Illumination supplies energy for photosynthetic electron transfer.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: light-driven
+      notes: Canonical light-reaction context in the 2026 Introduction/Figure 1, distinguished
+        from its new engineered/evolved PSI-less experiments. This does not imply
+        light is the only determinant of growth or that all light levels are beneficial.
+  - subject: photosystem_ii
+    predicate: enables
+    predicate_id: RO:0002327
+    object: pauto_water_oxidation
+    description: Mature PSII supports donor-side water oxidation.
+    evidence:
+    - reference: DOI:10.1073/pnas.91.17.8082
+      snippet: water oxidation
+      notes: The CtpA insertion abstract separates donor-side water oxidation from
+        retained reaction-center activity. D1 is a component reference, not the entire
+        catalytically sufficient complex.
+  - subject: pauto_water_oxidation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: water
+    description: Water supplies donor-side electrons.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: from water at
+      notes: Canonical light-reaction context in the 2026 Introduction/Figure 1, distinguished
+        from its new engineered/evolved PSI-less experiments. A substrate relation,
+        not a measured whole-cell water budget.
+  - subject: pauto_water_oxidation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: molecular_oxygen
+    description: Water oxidation produces molecular oxygen.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: oxygen evolution
+      notes: Canonical light-reaction context in the 2026 Introduction/Figure 1, distinguished
+        from its new engineered/evolved PSI-less experiments. Net oxygen release also
+        depends on cellular consumption; artificial-acceptor PSII assays and net whole-cell
+        measurements are distinct.
+  - subject: pauto_water_oxidation
+    predicate: part of
+    predicate_id: BFO:0000050
+    object: photosynthetic_etc
+    description: Water oxidation supplies the canonical electron-transfer route.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: electron transport
+      notes: Canonical light-reaction context in the 2026 Introduction/Figure 1, distinguished
+        from its new engineered/evolved PSI-less experiments. The route includes PSII,
+        carriers, PSI and FNR as described in the pathway node, without asserting
+        this route for evolved PSI-less cells.
+  - subject: photosynthetic_etc
+    predicate: generates
+    predicate_id: biolink:produces
+    object: proton_motive_force
+    description: Water oxidation and membrane electron transfer build the proton gradient.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: proton gradient
+      notes: Canonical light-reaction context in the 2026 Introduction/Figure 1, distinguished
+        from its new engineered/evolved PSI-less experiments. Later numerical proton
+        and energy partitions in the paper are model outputs and are not adopted here.
+  - subject: proton_motive_force
+    predicate: enables
+    predicate_id: RO:0002327
+    object: pauto_atp_synthesis
+    description: The electrochemical gradient drives ATP synthesis.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: ATP synthesis
+      notes: Canonical light-reaction context in the 2026 Introduction/Figure 1, distinguished
+        from its new engineered/evolved PSI-less experiments. No universal coupling
+        ratio is inferred.
+  - subject: atp_synthase
+    predicate: enables
+    predicate_id: RO:0002327
+    object: pauto_atp_synthesis
+    description: ATP synthase catalyzes gradient-driven ATP formation.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: ATP synthase
+      notes: Biochemical coupling context in the primary paper and native GO complex
+        identity; this is not a newly inspected ATP-synthase knockout experiment.
+  - subject: pauto_atp_synthesis
+    predicate: has output
+    predicate_id: RO:0002234
+    object: atp
+    description: Photophosphorylation produces ATP.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: ATP synthesis
+      notes: Canonical light-reaction context in the 2026 Introduction/Figure 1, distinguished
+        from its new engineered/evolved PSI-less experiments. ATP production is separate
+        from reductant production and from an atom-balanced cellular budget.
+  - subject: photosynthetic_etc
+    predicate: has output
+    predicate_id: RO:0002234
+    object: nadph
+    description: The canonical reductant-producing branch supplies NADPH.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: NADPH is produced
+      notes: Canonical light-reaction context in the 2026 Introduction/Figure 1, distinguished
+        from its new engineered/evolved PSI-less experiments. The summarized route
+        includes ferredoxin and FNR. It does not assert direct PSII-to-NADP transfer,
+        a measured net NADPH yield or the direction of NDH-1 in evolved strains.
+  - subject: pauto_rubisco
+    predicate: catalyzes
+    predicate_id: biolink:catalyzes
+    object: rubisco_carboxylation
+    description: Rubisco catalyzes the carboxylation step.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      snippet: RubisCO catalyzes
+      notes: Berg explains the standard reaction as secondary biochemical context;
+        this edge does not identify the entire cycle with one enzyme or adopt all
+        family members as carboxylases.
+  - subject: rubisco_carboxylation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: carbon_dioxide
+    description: Forward carboxylation consumes the represented substrate.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      snippet: CO2 + D-ribulose
+      notes: Native GO reaction identity; the registry displays the equation in the
+        reverse direction. Biological carboxylation direction comes from the literature,
+        and reference charge states do not establish intracellular speciation.
+  - subject: rubisco_carboxylation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: rubp
+    description: Forward carboxylation consumes the represented substrate.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      snippet: D-ribulose 1,5-bisphosphate
+      notes: Native GO reaction identity; the registry displays the equation in the
+        reverse direction. Biological carboxylation direction comes from the literature,
+        and reference charge states do not establish intracellular speciation.
+  - subject: rubisco_carboxylation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: water
+    description: Forward carboxylation consumes the represented substrate.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      snippet: 1,5-bisphosphate + H2O
+      notes: Native GO reaction identity; the registry displays the equation in the
+        reverse direction. Biological carboxylation direction comes from the literature,
+        and reference charge states do not establish intracellular speciation.
+  - subject: rubisco_carboxylation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: three_pga
+    description: Forward carboxylation produces the represented reaction product.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      snippet: 2 (2R)-3-phosphoglycerate
+      notes: The native reaction specifies two phosphoglycerate products and hydrons.
+        This is reaction bookkeeping, not a complete net CBB or cellular energy equation.
+  - subject: rubisco_carboxylation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: hydron
+    description: Forward carboxylation produces the represented reaction product.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      snippet: (2R)-3-phosphoglycerate + 2 H+
+      notes: The native reaction specifies two phosphoglycerate products and hydrons.
+        This is reaction bookkeeping, not a complete net CBB or cellular energy equation.
+  - subject: rubisco_carboxylation
+    predicate: part of
+    predicate_id: BFO:0000050
+    object: cbb_pathway
+    description: Carboxylation is the carbon-entry step of the CBB cycle.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019253
+      snippet: ribulose-bisphosphate carboxylase
+      notes: The pathway identity is retained; its plant-centered definition and problematic
+        intermediate wording are not adopted as a microbial mechanism description.
+  - subject: cbb_pathway
+    predicate: has input
+    predicate_id: RO:0002233
+    object: atp
+    description: The cycle uses ATP for reduction and regeneration.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      snippet: ATP equivalents
+      notes: The review describes a net triose-phosphate budget; no measured ATP flux
+        or universal proton coupling is inferred.
+  - subject: cbb_pathway
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nadph
+    description: The reductive cycle consumes NADPH.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      snippet: and six NADPHs
+      notes: Standard pathway context, not a measured matched cofactor budget in the
+        2026 cultures.
+  - subject: triose_reduction
+    predicate: has input
+    predicate_id: RO:0002233
+    object: three_pga
+    description: The represented subpathway connects carbon-fixation products and
+      acceptor regeneration.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      snippet: 3-phosphoglycerate
+      notes: Secondary CBB description; individual intermediate reactions, enzyme
+        variants and all cofactors are summarized rather than reconstructed as a complete
+        stoichiometric model.
+  - subject: triose_reduction
+    predicate: has output
+    predicate_id: RO:0002234
+    object: triose_phosphate
+    description: The represented subpathway connects carbon-fixation products and
+      acceptor regeneration.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      snippet: glyceraldehyde-3-phosphate
+      notes: Secondary CBB description; individual intermediate reactions, enzyme
+        variants and all cofactors are summarized rather than reconstructed as a complete
+        stoichiometric model.
+  - subject: rubp_regeneration
+    predicate: has input
+    predicate_id: RO:0002233
+    object: triose_phosphate
+    description: The represented subpathway connects carbon-fixation products and
+      acceptor regeneration.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      snippet: triose phosphates
+      notes: Secondary CBB description; individual intermediate reactions, enzyme
+        variants and all cofactors are summarized rather than reconstructed as a complete
+        stoichiometric model.
+  - subject: rubp_regeneration
+    predicate: has output
+    predicate_id: RO:0002234
+    object: rubp
+    description: The represented subpathway connects carbon-fixation products and
+      acceptor regeneration.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      snippet: ribulose-1,5-bisphosphate
+      notes: Secondary CBB description; individual intermediate reactions, enzyme
+        variants and all cofactors are summarized rather than reconstructed as a complete
+        stoichiometric model.
+  - subject: triose_reduction
+    predicate: part of
+    predicate_id: BFO:0000050
+    object: cbb_pathway
+    description: Phosphoglycerate reduction belongs to the CBB cycle.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019253
+      snippet: reduced by NADPH
+      notes: Native pathway identity corroborates the separately described microbial
+        biochemical sequence; malformed intermediate names in the registry prose are
+        not copied.
+  - subject: rubp_regeneration
+    predicate: part of
+    predicate_id: BFO:0000050
+    object: cbb_pathway
+    description: Acceptor regeneration closes the CBB cycle.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019253
+      snippet: ribulose 5-phosphate is phosphorylated
+      notes: Native pathway identity; no single sugar-rearrangement architecture is
+        asserted for all microbes.
+  - subject: cbb_pathway
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: pauto_photoautotrophic_growth
+    description: Carbon assimilation through the represented CBB route supports the
+      tested phenotype.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: Calvin–Benson
+      notes: The primary paper links inorganic-carbon incorporation into sucrose with
+        glucose-free growth. Sucrose is a downstream product, not a direct one-step
+        cycle output; the paper does not provide a new Rubisco knockout or directly
+        resolve every cycle flux.
+  - subject: pauto_photoautotrophic_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: photoautotrophic_trait
+    description: The observed light-grown inorganic-carbon phenotype realizes photoautotrophy.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: photoautotrophic
+      notes: The source includes wild-type and engineered/evolved Synechocystis contexts.
+        PSI-less growth is supported, while reverse NDH-1 transfer, co-mutation effects
+        and natural occurrence remain unresolved.
+  - subject: pauto_alpha_carboxysomal_ca
+    predicate: part of
+    predicate_id: BFO:0000050
     object: carboxysome
-    description: The cyanobacterial carbon-concentrating mechanism includes the carboxysome
-      microcompartment as a functional component.
+    description: CsoSCA is the alpha-carboxysomal CA component.
     evidence:
     - reference: DOI:10.1126/sciadv.adk7283
-      snippet: Proteinaceous microcompartments, called carboxysomes, play a critical
-        role in CCM function
-      notes: A primary structural and biochemical study identifies carboxysomes as
-        a critical component of cyanobacterial CCM function.
-    predicate_id: biolink:has_part
-  - subject: carboxysome
-    predicate: includes
-    object: rubisco
-    description: The carboxysome houses RuBisCO for concentrated CO2 fixation.
+      snippet: housing two enzymes
+      notes: The native paper distinguishes carboxysome context from assays of N-terminally
+        truncated recombinant protein. This is not evidence that the truncated assay
+        construct encapsulates normally.
+  - subject: pauto_alpha_carboxysomal_ca
+    predicate: catalyzes
+    predicate_id: biolink:catalyzes
+    object: pauto_carboxysomal_ca_activity
+    description: CsoSCA catalyzes inorganic-carbon interconversion.
     evidence:
     - reference: DOI:10.1126/sciadv.adk7283
-      snippet: carboxysomes that house CA and Rubisco
-      notes: The primary study explicitly places RuBisCO within the carboxysome together
-        with carbonic anhydrase.
-    predicate_id: biolink:has_part
+      snippet: CsoSCA activity
+      notes: MIMS measures oxygen-isotope exchange in recombinant Cyanobium enzyme
+        lacking 116 N-terminal residues. The comparison H. neapolitanus enzyme lacks
+        49 residues; these are distinct constructs, not native growth assays.
+  - subject: pauto_carboxysomal_ca_activity
+    predicate: occurs in
+    predicate_id: BFO:0000066
+    object: carboxysome
+    description: The physiological activity is compartmentalized in the carboxysome.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      snippet: within the carboxysome
+      notes: Localization is biological context, separate from the soluble recombinant
+        isotope-exchange assay. No direct luminal CO2 concentration or permeability
+        measurement is asserted.
+  - subject: pauto_carboxysomal_ca_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: bicarbonate
+    description: The represented dehydration direction consumes this substrate.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      snippet: hydrogencarbonate
+      notes: Native reversible reaction identity; biological direction depends on
+        compartment and concentrations. Isotope exchange alone does not establish
+        net dehydration flux.
+  - subject: pauto_carboxysomal_ca_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: hydron
+    description: The represented dehydration direction consumes this substrate.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      snippet: hydrogencarbonate + H+
+      notes: Native reversible reaction identity; biological direction depends on
+        compartment and concentrations. Isotope exchange alone does not establish
+        net dehydration flux.
+  - subject: pauto_carboxysomal_ca_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: carbon_dioxide
+    description: The represented dehydration direction produces this product.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      snippet: = CO2 + H2O.
+      notes: Native reversible reaction identity. CO2 supplies the separate Rubisco
+        carboxylation step; carbonic anhydrase itself does not fix carbon.
+  - subject: pauto_carboxysomal_ca_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: water
+    description: The represented dehydration direction produces this product.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      snippet: H+ = CO2 + H2O.
+      notes: Native reversible reaction identity. CO2 supplies the separate Rubisco
+        carboxylation step; carbonic anhydrase itself does not fix carbon.
+  - subject: rubp
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: pauto_carboxysomal_ca_activity
+    description: RuBP activates the tested Cyanobium CsoSCA construct.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      snippet: allosterically activated
+      notes: The sigmoidal biochemical response and targeted mutants support allostery
+        in the truncated recombinant enzyme. H. neapolitanus comparison protein is
+        not similarly RuBP-dependent. The exact signal-propagation switch, native
+        growth benefit and net fixation enhancement are not established.
+  - subject: pauto_rubisco
+    predicate: part of
+    predicate_id: BFO:0000050
+    object: carboxysome
+    description: The carboxysomal Rubisco realization shares the compartment with
+      CA.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      snippet: CA and Rubisco
+      notes: This is the represented cyanobacterial carboxysomal context, not a claim
+        that all Rubisco, all CBB users or all photoautotrophs require a carboxysome.
+  - subject: pauto_ectopic_cytosolic_ca
+    predicate: enables
+    predicate_id: RO:0002327
+    object: pauto_cytosolic_ca_activity
+    description: Induced heterologous HCAII supplies cytosolic CA activity.
+    evidence:
+    - reference: DOI:10.1104/pp.91.2.505
+      snippet: carbonic anhydrase
+      notes: The complete primary abstract reports expression and apparent soluble/cytosolic
+        localization. Exact construct sequence, fractionation controls and detailed
+        Methods were not inspected.
+  - subject: pauto_cytosolic_ca_activity
+    predicate: negatively regulates
+    predicate_id: RO:0002212
+    object: pauto_internal_ci_accumulation
+    description: Induced cytosolic CA reduces internal inorganic-carbon accumulation.
+    evidence:
+    - reference: DOI:10.1104/pp.91.2.505
+      snippet: internal C(i)
+      notes: Abstract-reported perturbation in high- and low-Ci-grown PCC7942 cells.
+        Inhibitor reversal supports CA involvement but does not establish exhaustive
+        ethoxyzolamide specificity or a universal effect in every autotroph.
+  - subject: pauto_cytosolic_ca_activity
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: pauto_high_ci_requirement
+    description: Ectopic CA increases the apparent Ci requirement for photosynthesis.
+    evidence:
+    - reference: DOI:10.1104/pp.91.2.505
+      snippet: requiring phenotype
+      notes: A photosynthetic half-saturation phenotype is distinguished from growth
+        rate, complete loss of photosynthesis or direct enzyme inhibition. Numerical
+        kinetics and original assay details were not inspected.
+  - subject: pauto_cytosolic_ca_activity
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: pauto_early_co2_efflux
+    description: Ectopic CA shortens the lag before CO2 efflux.
+    evidence:
+    - reference: DOI:10.1104/pp.91.2.505
+      snippet: efflux of CO(2)
+      notes: The primary abstract reports timing after initial accumulation following
+        illumination. This is not a claim of increased steady-state efflux rate or
+        a directly measured shell permeability.
+  - subject: pauto_internal_ci_accumulation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: rubisco_carboxylation
+    description: Maintaining inorganic carbon supports the substrate supply for carboxylation.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      snippet: bicarbonate pool
+      notes: Physiological interpretation of compartmentalized substrate supply, supported
+        by the paper context and the separate PCC7942 perturbation. These experiments
+        do not measure a shared organism-matched transport, CA and Rubisco flux budget.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.879777+00:00'
   curator: seed_from_metpo
@@ -458,3 +922,48 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P16033 (186 -> 187 on photosystem_ii).'
   llm_assisted: true
+- timestamp: '2026-12-12T20:42:40Z'
+  curator: codex
+  action: CURATE_PHOTOAUTOTROPHIC_ENERGY_CARBON_COMPARTMENTS
+  changes: Rebuild the representative cyanobacterial graph with 32 nodes and 43 edges.
+    Separate water oxidation, ATP production, NADPH supply, Rubisco carboxylation,
+    CBB reduction/regeneration and photoautotrophic growth. Replace the combined ATP/NADPH
+    chemical and direct cycle-to-biomass shortcut with explicit processes and products.
+    Add scoped alpha-carboxysomal CA interconversion and recombinant Cyanobium RuBP
+    allostery; distinguish these from the separate PCC7942 ectopic cytosolic-CA effects
+    on internal Ci, photosynthetic Ci requirement and CO2-efflux timing. Do not claim
+    net dehydration from isotope exchange, native growth benefit from recombinant
+    allostery, a universal oxygenase-suppression percentage or a complete measured
+    energy/carbon budget. Retain the broad definition, identifier, related synonyms,
+    hierarchy and REVIEWED disposition while replacing its source with assessed primary
+    physiology and consolidating the canonical example at Synechocystis PCC6803. Refresh
+    D1 P16033 to entry188/sequence1 as a Kazusa component reference, not an authenticated
+    experimental stock. Review functional Rubisco and incident light locally without
+    changing shared mapping owners. Preserve the CsoSCA B5ILN4 demerge and deleted
+    A0ACD6B9N8 successor as a mapping gap, not active protein examples or evidence
+    against the biochemical result. Twenty-six source objects and immutable local
+    library records are verified, with publication pending; forty-five exact evidence
+    occurrences are retained. No paid research, independent review or status promotion.
+  llm_assisted: true
+discussions:
+- discussion_id: photoautotrophic-compartment-and-energy-limits
+  prompt: Resolve organism-matched energy/carbon flux and native carboxysome regulation
+    while preserving alternative photoautotrophic realizations.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#photoautotrophic_cyanobacterial_carbon_fixation
+  rationale: The selected studies concern distinct organisms and assays. Reverse NDH-1
+    flux in engineered PSI-less cells remains proposed; CsoSCA allostery was measured
+    in a truncated recombinant protein, not native growth; the PCC7942 CA experiment
+    is available as an inspected primary abstract with original full-paper access
+    failures retained. B5ILN4 demerged to deleted A0ACD6B9N8, so no active UniProt
+    CsoSCA example is claimed. The previous quantified oxygenase-suppression claim,
+    combined ATP/NADPH chemical, whole-cycle Rubisco catalysis and direct cycle-to-biomass
+    output are replaced. Incident-light emission grounding and overbroad IPR033966
+    enzyme identity are removed locally. The previous Chlorobaculum example is outside
+    the currently inspected physiological evidence, not asserted incapable of photoautotrophy.
+    Anoxygenic alternatives and matched in-vivo transport/CA/carboxylation budgets
+    remain outside this representative graph.
+  posed_by: codex
+  posed_date: '2026-12-12'

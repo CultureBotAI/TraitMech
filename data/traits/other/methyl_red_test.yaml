@@ -37,44 +37,40 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (methyl-red-test-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T17:59:27Z'
+  curator: codex
+  action: DESCRIBE_METHYL_RED_INDICATOR_RESPONSE
+  changes: Connect acidity at sampling to the distribution of indicator forms, color
+    and assay interpretation. Resolve the scope discussion and record the differences
+    between manual thresholds and published calls.
+  llm_assisted: true
 definition_source: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
 evidence:
 - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
-  snippet: Escherichia coli and other members of the low-ratio organisms described
-    by Clark and Lubs ferment sugars by the mixed acid pathway resulting in a low
-    ratio of CO2 to H2 gas produced by fermentation. The mixed acid pathway gives
-    4 mol of acidic products (mainly lactic and acetic acid), 1 mol of neutral fermentation
-    product (ethanol), 1 mol of CO2, and 1 mol of H2 per mol of glucose fermented
-    (9). The large quantity of acids produced causes a significant decrease in the
-    pH of the culture medium. In contrast, Enterobacter aerogenes and other members
-    of the high-ratio organisms (those that produce a high ratio of CO2 to H2 from
-    the fermentation of glucose) ferment sugars via the butanediol fermentation pathway,
-    producing only 1 mol of acid per mol of glucose. This pathway results in a lower
-    degree of acidification of the culture medium.
-  notes: The ASM protocol contrasts mixed-acid fermentation's 4 mol acidic products
-    per mol glucose with the butanediol pathway's 1 mol acid per mol glucose and lower
-    medium acidification.
+  snippet: a significant decrease in the pH of the culture medium
+  notes: McDevitt, page 3. Fermentation of glucose can acidify the medium. The test
+    reports the acidity that persists at sampling.
 - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
-  snippet: When the culture medium turns red after addition of methyl red, because
-    of a pH at or below 4.4 from the fermentation of glucose, the culture has a positive
-    result for the MR test (Fig.1A).
-  notes: The ASM protocol PDF defines the methyl-red-test positive readout as acidification
-    to pH 4.4 or below after glucose fermentation.
+  snippet: a pH at or below 4.4
+  notes: McDevitt, page 3. The manual describes a red positive endpoint at this pH.
+    Its companion figure distinguishes yellow from intermediate orange.
 - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
-  snippet: A negative MR test is indicated by a yellow color in the culture medium
-    (Fig. 1B), which occurs when less acid is produced (pH is higher) from the fermentation
-    of glucose.
-  notes: The same protocol defines the negative readout as a yellow culture reflecting
-    less glucose-derived acid production.
+  snippet: A negative MR test is indicated by a yellow color
+  notes: McDevitt, page 3. The test does not identify the products individually.
+- reference: DOI:10.1128/AEM.00374-11
+  snippet: Results of the MR-VP assay and pH values for supernatants
+  notes: Maughan and Nicholson, Table 5. The study records the two test results and
+    pH separately. It reports some positive methyl red calls above the cutoff in the
+    ASM manual.
 discussions:
 - discussion_id: methyl-red-test-causal-graph-source-gap
   prompt: Keep causal mechanism curation on mixed_acid_fermentation.yaml or add organism-level
     enzymatic evidence for mixed-acid pyruvate catabolism alongside the pH-indicator
     protocol.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
+  - causal_graphs#methyl_red_ph_indicator
   rationale: METPO:1005013 represents the diagnostic methyl red pH-indicator assay
     protocol (ASM Methyl Red and Voges-Proskauer protocol), whereas the underlying
     metabolic pathway is curated on mixed_acid_fermentation.yaml.
@@ -83,17 +79,128 @@ discussions:
   evidence:
   - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
     supports: PARTIAL
-    snippet: Escherichia coli and other members of the low-ratio organisms described
-      by Clark and Lubs ferment sugars by the mixed acid pathway resulting in a low
-      ratio of CO2 to H2 gas produced by fermentation. The mixed acid pathway gives
-      4 mol of acidic products (mainly lactic and acetic acid), 1 mol of neutral fermentation
-      product (ethanol), 1 mol of CO2, and 1 mol of H2 per mol of glucose fermented
-      (9). The large quantity of acids produced causes a significant decrease in the
-      pH of the culture medium. In contrast, Enterobacter aerogenes and other members
-      of the high-ratio organisms (those that produce a high ratio of CO2 to H2 from
-      the fermentation of glucose) ferment sugars via the butanediol fermentation
-      pathway, producing only 1 mol of acid per mol of glucose. This pathway results
-      in a lower degree of acidification of the culture medium.
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: a lower degree of acidification
+    explanation: McDevitt, page 3. The comparison illustrates variation in net acidification.
+      An indicator result alone cannot specify all products or their stoichiometry.
+  resolved_date: '2026-12-16'
+  resolution_note: The graph describes the indicator response. Specific pathways that
+    produce or consume acid belong to metabolic records and to evidence for particular
+    microbial outcomes.
+causal_graphs:
+- graph_id: methyl_red_ph_indicator
+  title: How extracellular pH determines the methyl red response
+  description: Acidification changes the balance of the red and yellow forms of methyl
+    red. The color reports the state of the sample when it is tested.
+  scope_status: NONMECHANISTIC
+  scope_notes: This record describes an assay. The indicator can respond to net acidification
+    from different sources. A test result cannot identify a specific enzyme, prove
+    a product balance or establish the time course of pH. The graph preserves differences
+    between the manual and a published microbial comparison.
+  nodes:
+  - node_id: mrread_acidity
+    label: acidity remaining after glucose fermentation
+    node_type: EXPERIMENTAL_FACTOR
+    description: The acid burden that remains relative to buffering and other pH-changing
+      processes when the sample is read.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The assay concerns a mixture at a specified endpoint. Neither
+      an individual acid nor a general metabolic pathway captures that context.
+  - node_id: mrread_ph
+    label: culture pH at testing
+    node_type: EXPERIMENTAL_FACTOR
+    description: The extracellular pH at the time of the test. This can differ from
+      the lowest pH reached during growth.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation includes the compartment and time of reading.
+      A generic pH quality would omit both restrictions.
+  - node_id: mrread_dye
+    label: methyl red
+    node_type: CHEMICAL
+    description: The dye used as a pH indicator.
+    grounding: CHEBI:49770
+  - node_id: mrread_balance
+    label: relative abundance of the two indicator forms
+    node_type: EXPERIMENTAL_FACTOR
+    description: In the transition region, lower pH favors the red acid form and higher
+      pH favors the yellow base form.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This ratio concerns two forms of the same dye in solution. It
+      is distinct from the identity of the dye.
+  - node_id: mrread_color
+    label: observed methyl red color
+    node_type: EXPERIMENTAL_FACTOR
+    description: Red and yellow are the endpoint colors. An intermediate orange can
+      be inconclusive.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This node includes the scoring context for several colors. A
+      term for one hue cannot capture it.
+  - node_id: mrread_assay
+    label: methyl red test
+    node_type: TRAIT
+    description: The assay uses a pH indicator to assess sustained acidification after
+      glucose fermentation.
+    grounding: METPO:1005013
+  edges:
+  - subject: mrread_acidity
+    predicate: contributes to
+    object: mrread_ph
+    description: Acid production can lower the pH, while subsequent metabolism can
+      counter the change.
+    evidence:
+    - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
+      snippet: a red coloration as a result of high acid production
+      notes: McDevitt, Figure 1A. The caption links acid production, lower pH and
+        color.
+    - reference: DOI:10.1128/mbio.03387-23
+      snippet: acetate production is a significant source of acidification
+      notes: Tran et al., Results associated with Figure 2. The authors also observed
+        a subsequent pH increase. This example concerns B. subtilis biofilms and does
+        not calibrate the assay.
+    predicate_id: RO:0002326
+  - subject: mrread_dye
+    predicate: participates in
+    object: mrread_balance
+    description: Methyl red interconverts between the two forms shown in the indicator
+      equilibrium.
+    evidence:
+    - reference: DOI:10.1021/ed035p514
+      snippet: Figure 1 shows the acidic (HMR) and basic
+      notes: Tobey, page 514, Figure 1 and equations 1 and 2. The figure identifies
+        the red and yellow forms.
+    predicate_id: biolink:participates_in
+  - subject: mrread_ph
+    predicate: contributes to
+    object: mrread_balance
+    description: The relative amounts of the two forms depend on pH.
+    evidence:
+    - reference: DOI:10.1021/ed035p514
+      snippet: as a function of pH the value of pK
+      notes: Tobey, page 515, Table 2 and text. The ratio of base to acid increases
+        from 0.62 at pH 4.85 to 6.52 at pH 5.82 in the reported solutions.
+    predicate_id: RO:0002326
+  - subject: mrread_balance
+    predicate: contributes to
+    object: mrread_color
+    description: The two forms absorb visible light differently. Their relative amounts
+      determine the observed color.
+    evidence:
+    - reference: DOI:10.1021/ed035p514
+      snippet: the absorption peaks are not completely separated
+      notes: Tobey, pages 514 and 515, Figures 1 and 2. The measured spectra have
+        different maxima and overlap. The solution data explain the indicator response.
+    predicate_id: RO:0002326
+  - subject: mrread_color
+    predicate: provides the signal for
+    object: mrread_assay
+    description: The manual interprets red as positive and yellow as negative. A transitional
+      color can leave the result uncertain.
+    evidence:
+    - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
+      snippet: an inconclusive orange color
+      notes: McDevitt, Figure 1 and interpretation on page 5. A borderline color is
+        insufficient to assign a firm outcome.
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: MR, methyl red assay for acid
+      notes: Maughan and Nicholson, Table 5 footnote. The authors list positive reactions
+        for WN716 at pH 4.5 and WN718 at pH 6.0. These are reported calls, separate
+        from the manual thresholds.

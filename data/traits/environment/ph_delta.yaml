@@ -2,7 +2,7 @@ identifier: METPO:1000232
 label: pH delta
 definition: A pH phenotype with numerical limits expressing the breadth (maximum minus
   minimum) of external pH supporting growth of an organism.
-definition_source: DOI:10.1038/nrmicro2549
+definition_source: DOI:10.1242/jeb.01660
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -10,167 +10,138 @@ parent_traits:
 - METPO:1000531
 - METPO:1000534
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: pH homeostasis
-  notes: pH-homeostasis review supports the breadth of the pH-tolerance span as a
-    derived descriptor reflecting overall pH-homeostasis flexibility.
-- reference: DOI:10.1016/j.tim.2007.02.005
-  snippet: proton motive force
-  notes: pH-homeostasis review supports the proton motive force as the energetic constraint
-    underlying broad versus narrow pH tolerance.
+- reference: DOI:10.1007/s10482-024-01948-y
+  snippet: pH range for growth was 7.0-10.0
+  notes: The two limits reported for NTOU-MSR1 give a difference of three pH units.
+- reference: DOI:10.1242/jeb.01660
+  snippet: wide pH range (1.5-7.0)
+  notes: The independent algal example concerns the pH of the external medium.
 canonical_examples:
 - taxon_id: NCBITaxon:3028314
   taxon_label: Oceanimonas pelagia
   reference: DOI:10.1007/s10482-024-01948-y
-  note: 'Oceanimonas pelagia NTOU-MSR1T grew at pH 7-10, a breadth of 3 pH units.
-    Because 3 is a bin boundary, #591 keeps this distinct claim on the delta parent.'
+  note: Oceanimonas pelagia NTOU-MSR1 grew from pH 7.0 to 10.0. The difference of
+    3.0 pH units falls on the shared boundary of the 2–3 and 3–4 classes.
 causal_graphs:
-- graph_id: ph_delta_homeostasis_flexibility
-  title: pH-delta homeostasis flexibility
+- graph_id: external_ph_breadth_and_cytosolic_ph_control
+  title: Growth breadth on the external pH scale
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking the flexibility of pH-homeostasis machinery
-    to the breadth of the pH growth range (delta = max − min).
+  scope_notes: The breadth is a difference on the external pH scale. The energy comparison
+    concerns the alga alone. It neither identifies the process setting either bacterial
+    growth limit nor measures cytosolic pH throughout the algal range.
+  description: Oceanimonas pelagia NTOU-MSR1 grew from pH 7 to 10, a breadth of three
+    pH units. In Chlamydomonas sp. PRA-125, mean cytosolic pH was 6.6 at both pH 2
+    and pH 7 outside the cell. The peak rate of ATP consumption differed between those
+    conditions.
   nodes:
-  - node_id: ph_delta_trait
+  - node_id: ph_delta
     label: pH delta
     node_type: TRAIT
+    description: A pH phenotype with numerical limits expressing the breadth (maximum
+      minus minimum) of external pH supporting growth of an organism.
     grounding: METPO:1000232
-    description: Breadth of the growth-supporting external pH range.
-  - node_id: ph_homeostasis_flexibility
-    label: pH-homeostasis flexibility
+  - node_id: numeric_ph_parent
+    label: pH phenotype with numerical limits
+    node_type: TRAIT
+    description: A numerical growth phenotype indexed by the pH outside the cells.
+    grounding: METPO:1000531
+  - node_id: difference_of_growth_limits
+    label: delta phenotype with numerical limits
+    node_type: TRAIT
+    description: The numerical difference between the upper and lower limits on the
+      same measurement scale.
+    grounding: METPO:1000534
+  - node_id: ph_range
+    label: pH range
+    node_type: TRAIT
+    description: The observed interval of external pH supporting growth.
+    grounding: METPO:1000332
+  - node_id: external_ph
+    label: external pH
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The reported pH of the environment experienced by the cells.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001842 describes acidity. The measured pH specifies a logarithmic
+      scale and an extracellular location.
+  - node_id: intracellular_ph_control
+    label: regulation of intracellular pH
     node_type: BIOLOGICAL_PROCESS
-    description: Capacity to remodel proton extrusion, K+/H+ antiport, and envelope
-      buffering across a wide span of external pH.
-  - node_id: tolerance_breadth
-    label: pH tolerance breadth
+    description: Maintenance of similar mean cytosolic pH at two external pH values
+      in the acidophilic alga.
+    grounding: GO:0051453
+  - node_id: atp_use
+    label: ATP metabolic process
     node_type: BIOLOGICAL_PROCESS
-    description: Span between the minimum and maximum growth-supporting external pH.
-  - node_id: ph_homeostasis
-    label: external pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of intracellular pH within viable bounds across external
-      pH variation.
-  - node_id: proton_motive_force_generation
-    label: proton motive force generation
-    node_type: BIOLOGICAL_PROCESS
-    description: Establishment of the transmembrane electrochemical proton gradient.
-  - node_id: f0f1_atpase_activity
-    label: F0F1-ATPase activity
-    node_type: MOLECULAR_FUNCTION
-    description: F-type H+-transporting ATPase coupling proton flux to ATP synthesis/hydrolysis.
-  - node_id: cation_proton_antiporter_activity
-    label: monovalent cation:H+ antiporter activity
-    node_type: MOLECULAR_FUNCTION
-    description: Exchange of Na+/K+ for H+ to support pH homeostasis, notably under
-      alkaline conditions.
-  - node_id: membrane_lipid_remodeling
-    label: saturated membrane fatty acid remodeling
-    node_type: BIOLOGICAL_PROCESS
-    description: Enrichment of saturated membrane fatty acids that reduces membrane
-      proton permeability.
-  - node_id: proton_permeability
-    label: membrane proton permeability
-    node_type: QUALITY
-    description: Passive permeability of the cell membrane to protons.
-  - node_id: amino_acid_decarboxylase_acid_resistance
-    label: amino-acid decarboxylase acid-resistance system
-    node_type: PATHWAY
-    description: Decarboxylase systems that consume intracellular protons and export
-      amines under acid stress.
-  - node_id: oxidative_phosphorylation
-    label: oxidative phosphorylation
-    node_type: PATHWAY
-    description: Respiratory generation of PMF and proton export contributing to cytoplasmic
-      pH defense.
-    grounding: GO:0006119
+    description: The part of ATP metabolism measured here is ATP consumption in Chlamydomonas
+      sp. PRA-125.
+    grounding: GO:0046034
   edges:
-  - subject: ph_homeostasis_flexibility
-    predicate: enables
-    object: tolerance_breadth
-    description: pH-homeostasis flexibility enables broad pH tolerance.
+  - subject: external_ph
+    predicate: regulates
+    object: atp_use
+    description: Peak ATP consumption in Chlamydomonas sp. PRA-125 was about 7% higher
+      at pH 2 than at pH 7.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH homeostasis
-      notes: Supports the breadth of pH homeostasis as the basis of broad pH tolerance.
-    predicate_id: RO:0002327
-  - subject: tolerance_breadth
-    predicate: manifests as
-    object: ph_delta_trait
-    description: The breadth between minimum and maximum growth-supporting external
-      pH manifests the pH-delta phenotype.
+    - reference: DOI:10.1242/jeb.01660
+      snippet: 7% more ATP per second
+      notes: This is a difference in peak consumption between the two conditions.
+    predicate_id: RO:0002211
+  - subject: atp_use
+    predicate: associated with
+    object: intracellular_ph_control
+    description: The authors estimated that the extra ATP use could account for the
+      energetic cost of maintaining a proton gradient.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: proton motive force
-      notes: Supports the bounded proton motive force as the determinant of the pH
-        tolerance breadth.
-    predicate_id: METPO:2007400
-  - subject: ph_homeostasis
-    predicate: confers
-    object: ph_delta_trait
-    description: External pH homeostasis enables a broader external pH growth breadth.
+    - reference: DOI:10.1242/jeb.01660
+      snippet: maintenance of the transmembrane H+ gradient
+      notes: The energy comparison supports an interpretation of the cost of pH regulation.
+    predicate_id: biolink:associated_with
+  - subject: external_ph
+    predicate: associated with
+    object: intracellular_ph_control
+    description: Mean cytosolic pH was 6.6 at both external pH values in the alga.
     evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Na+/H+ and K+/H+ antiporters and proton-pumping systems prevent internal
-        pH from becoming too low, underpinning growth across pH (general bacteria,
-        review).
-    predicate_id: METPO:2007700
-  - subject: proton_motive_force_generation
-    predicate: supports
-    object: ph_homeostasis
-    description: Proton motive force generation supports external pH homeostasis.
+    - reference: DOI:10.1242/jeb.01660
+      snippet: average cytosolic pH of 6.6
+      notes: The authors measured the cytosol at two external values.
+    predicate_id: biolink:associated_with
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: For NTOU-MSR1 both growth limits refer to the pH of the medium.
     evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: PMF-linked systems regulate internal pH; decarboxylation can store free
-        energy as PMF (general bacteria, review).
-  - subject: f0f1_atpase_activity
-    predicate: supports
-    object: ph_homeostasis
-    description: F0F1-ATPase activity supports external pH homeostasis.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: range for growth was 7.0-10.0
+      notes: The description distinguishes this interval from the optimum.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: Subtracting 7.0 from 10.0 gives a breadth of 3.0 pH units for NTOU-MSR1.
     evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: F0F1-ATPase uses 3-5 protons per ATP and is among systems that prevent
-        internal pH from becoming too low (general bacteria, review).
-  - subject: cation_proton_antiporter_activity
-    predicate: supports
-    object: ph_homeostasis
-    description: Monovalent cation:H+ antiporter activity supports pH homeostasis
-      under alkaline conditions.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: growth was 7.0-10.0
+      notes: The difference is calculated from the reported pair.
+    predicate_id: METPO:2007500
+  - subject: ph_delta
+    predicate: is a
+    object: numeric_ph_parent
+    description: The width uses the pH scale of the reported interval.
     evidence:
-    - reference: DOI:10.1128/AEM.00569-24
-      notes: Monovalent antiporters exchange Na+/K+ to facilitate proton entry for
-        alkali tolerance (generic transporter class).
-  - subject: membrane_lipid_remodeling
-    predicate: decreases
-    object: proton_permeability
-    description: Saturated membrane fatty acid remodeling decreases membrane proton
-      permeability.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: The pH range for growth
+      notes: The paper identifies the environmental variable.
+    predicate_id: rdfs:subClassOf
+  - subject: ph_delta
+    predicate: is a
+    object: difference_of_growth_limits
+    description: The calculation uses the full limits even when best growth spans
+      a narrower interval.
     evidence:
-    - reference: DOI:10.3389/fmicb.2022.1034164
-      notes: Membranes enriched in saturated fatty acids reduce proton permeability,
-        minimizing proton influx in acidic environments (generalizable low-pH mechanism).
-    predicate_id: RO:0002212
-  - subject: amino_acid_decarboxylase_acid_resistance
-    predicate: increases
-    object: ph_delta_trait
-    description: Amino-acid decarboxylase acid-resistance systems increase low-pH
-      tolerance.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12091774
-      notes: Amino-acid decarboxylase systems consume protons and export corresponding
-        amines as a key acid-resistance mechanism (authoritative review).
-    predicate_id: RO:0002213
-  - subject: oxidative_phosphorylation
-    predicate: supports
-    object: ph_homeostasis
-    description: Oxidative phosphorylation upregulation supports proton export and
-      resistance to cytoplasmic acidification.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081565
-      notes: Increased oxidative phosphorylation generates PMF and a higher proton
-        export rate, causally helping cells resist decreases in cytoplasmic pH.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: optimal growth at pH 7.0-8.0
+      notes: The optimum would give a different width.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.812528+00:00'
   curator: seed_from_metpo
@@ -269,4 +240,11 @@ curation_history:
     canonical example(s): Oceanimonas pelagia (NCBITaxon:3028314; DOI:10.1007/s10482-024-01948-y).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:43Z'
+  curator: codex
+  action: RECALCULATE_GROWTH_BREADTH_ON_THE_EXTERNAL_PH_SCALE
+  changes: Recalculate the difference between the external pH limits for NTOU-MSR1
+    and compare the result with measurements of cytosolic pH and ATP consumption in
+    Chlamydomonas.
   llm_assisted: true

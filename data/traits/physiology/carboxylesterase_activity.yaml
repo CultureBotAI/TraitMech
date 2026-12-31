@@ -14,36 +14,38 @@ synonyms:
   source: https://iubmb.qmul.ac.uk/enzyme/EC3/1/1/1.html
 evidence:
 - reference: https://iubmb.qmul.ac.uk/enzyme/EC3/1/1/1.html
-  snippet: 'Reaction: A carboxylic ester + H_{2}O = an alcohol + a carboxylate'
-  notes: The NC-IUBMB EC 3.1.1.1 entry defines carboxylesterase by its accepted reaction,
-    grounding the ester-hydrolase activity named by the organism-level carboxylesterase
-    phenotype.
-- reference: DOI:10.1128/JCM.43.8.3713-3717.2005
-  snippet: Alkaline phosphatase, esterase (C4), esterase lipase (C8), leucine arylamidase,
-    acid phosphatase, and naphthol-AS-BI-phosphohydrolase were clearly positive
-  notes: Otsuka et al. detected clear esterase (C4) and esterase lipase (C8) API ZYM
-    reactions in the five Corynebacterium resistens isolates they characterized, supporting
-    this as a directly assayed bacterial carboxylesterase activity phenotype.
+  snippet: an alcohol + a carboxylate
+  notes: EC 3.1.1.1 names the products of carboxylic ester hydrolysis. The charge-balanced
+    reaction in GO also shows a proton.
 - reference: DOI:10.1016/0378-1119(94)90630-0
-  snippet: A Bacillus subtilis PNB carboxy-esterase (PNBCE) catalyzes hydrolysis of
-    several beta-lactam antibiotic PNB esters to the corresponding free acid and PNB
-    alcohol. This communication (i) describes cloning the pnbA gene, which encodes
-    PNBCE, (ii) provides the nucleotide sequence of the pnbA open reading frame (ORF)
-    and (iii) describes a method for efficiently expressing the ORF in Escherichia
-    coli.
-  notes: Zock et al. cloned and sequenced the Bacillus subtilis 168 pnbA gene encoding
-    para-nitrobenzyl carboxylesterase (UniProtKB:P37967).
+  snippet: the corresponding free acid and PNB alcohol
+  notes: Zock and colleagues report an acid and an alcohol from hydrolysis by the
+    B. subtilis enzyme. They describe the acid without specifying ionization. The
+    P37967 bibliography associates this paper with NRRL B8079.
+- reference: DOI:10.1039/d3ra00490b
+  snippet: Kinetic parameters of the purified esterase pnbA-BS
+  notes: Qiao and colleagues distinguish the purified parent enzyme from an altered
+    form in Table 3. The methods name a nitrophenyl ester, while the table footnote
+    names a nitrobenzyl ester. These names describe different compounds. No rate is
+    assigned here to either reporter.
+- reference: DOI:10.1128/JCM.43.8.3713-3717.2005
+  snippet: esterase (C4), esterase lipase (C8)
+  notes: The bacterial panel supports the cellular phenotype on the indicator substrates.
+    These measurements cannot assign PnbA to the isolates.
 canonical_examples:
 - taxon_id: NCBITaxon:258224
   taxon_label: Corynebacterium resistens
-  note: Otsuka et al. detected clear esterase (C4) and esterase lipase (C8) API ZYM
-    reactions in Corynebacterium resistens isolates.
+  note: Otsuka and colleagues report positive C4 esterase and C8 esterase lipase reactions.
+    The panel establishes activity on the indicator substrates and leaves the responsible
+    proteins unidentified.
   reference: DOI:10.1128/JCM.43.8.3713-3717.2005
 - taxon_id: NCBITaxon:224308
   taxon_label: Bacillus subtilis 168
-  note: Zock et al. cloned and sequenced the Bacillus subtilis 168 pnbA gene encoding
-    para-nitrobenzyl carboxylesterase (PnbA) that hydrolyzes carboxylic esters.
-  reference: DOI:10.1016/0378-1119(94)90630-0
+  note: Qiao and colleagues identify Bacillus subtilis 168 as the source of the parent
+    esterase pnbA-BS. Table 3 reports activity of the purified parent protein. The
+    example concerns the enzyme from this strain and does not establish its expression
+    level in native cells.
+  reference: DOI:10.1039/d3ra00490b
 discussions:
 - discussion_id: carboxylesterase-activity-xref-gap
   prompt: Resolve an exact external ontology class for carboxylesterase activity before
@@ -71,11 +73,9 @@ discussions:
   evidence:
   - reference: https://iubmb.qmul.ac.uk/enzyme/EC3/1/1/1.html
     supports: PARTIAL
-    snippet: 'Reaction: A carboxylic ester + H_{2}O = an alcohol + a carboxylate'
-    explanation: Existing record-level evidence supports the trait definition and
-      diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
-      quotes and strain-matched UniProtKB protein accessions needed for a connected
-      causal graph.
+    snippet: A carboxylic ester + H2O = an alcohol + a carboxylate
+    explanation: The EC equation names both products. The GO equation also includes
+      the balancing proton. The enzyme studies connect this chemistry to PnbA.
   resolved_date: '2026-10-30'
   resolution_note: Added connected NONMECHANISTIC causal_graphs entry (carboxylesterase_hydrolysis_sketch)
     anchored on existing verbatim record evidence snippets, and tracked the remaining
@@ -99,11 +99,9 @@ discussions:
   evidence:
   - reference: DOI:10.1128/JCM.43.8.3713-3717.2005
     supports: PARTIAL
-    snippet: Alkaline phosphatase, esterase (C4), esterase lipase (C8), leucine arylamidase,
-      acid phosphatase, and naphthol-AS-BI-phosphohydrolase were clearly positive
-    explanation: Existing record-level evidence supports the connected NONMECHANISTIC
-      pathway/function graph but does not provide strain-matched UniProtKB protein
-      accessions for protein_examples.
+    snippet: alkaline phosphatase, esterase (C4), esterase lipase (C8)
+    explanation: The activity panel leaves the enzyme unidentified. P37967 and the
+      strain 168 paper provide a separate example in Bacillus subtilis.
   resolved_date: '2026-10-31'
   resolution_note: Added canonical_examples entry Bacillus subtilis 168 (NCBITaxon:224308;
     DOI:10.1016/0378-1119(94)90630-0) and promoted carboxylesterase_hydrolysis_sketch
@@ -142,108 +140,184 @@ curation_history:
     (PnbA / pnbA, correcting the EstA symbol mislabeled in the open discussion prompt)
     backed by DOI:10.1016/0378-1119(94)90630-0; resolved carboxylesterase-activity-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-26T12:21:35Z'
+  curator: codex
+  action: REVIEW_PNBA_ESTER_HYDROLYSIS
+  changes: Separate the evidence for strain 168 from the earlier paper associated
+    with NRRL B8079. Use the type-B family in place of a shared domain. Add the ester
+    and water as inputs and both the carboxylate and balancing proton alongside the
+    alcohol. Keep the indicator panel and the two reporter names distinct.
+  llm_assisted: true
 causal_graphs:
 - graph_id: carboxylesterase_hydrolysis_sketch
-  title: Carboxylesterase hydrolysis of carboxylic esters
-  description: Evidence-backed physiological mechanism sketch linking carboxylesterase
-    catalytic activity and alcohol release from carboxylic esters to the carboxylesterase
-    activity phenotype.
+  title: How PnbA hydrolyzes a carboxylic ester
+  description: A carboxylic ester reacts with water. Its alcohol component is released,
+    and its acyl group gives a carboxylic acid. In the charged equation the acid appears
+    as a carboxylate and a proton.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by EC 3.1.1.1, DOI:10.1128/JCM.43.8.3713-3717.2005,
-    and DOI:10.1016/0378-1119(94)90630-0; exemplified on carboxylesterase_pnba with
-    Bacillus subtilis 168 (NCBITaxon:224308; UP000001570) para-nitrobenzyl esterase
-    PnbA (UniProtKB:P37967).
+  scope_notes: The graph illustrates a reaction of the Bacillus subtilis enzyme PnbA.
+    Zock and colleagues identify the gene and report both products at the species
+    level. The reference protein entry associates their paper with NRRL B8079. Qiao
+    and colleagues explicitly identify the source of their parent enzyme as strain
+    168. Their study establishes activity of the purified parent protein. The graph
+    makes no claim about a physiological substrate, a rate in native cells or the
+    identity of the enzymes behind the separate C4 and C8 tests.
   nodes:
-  - node_id: carboxylesterase_activity_trait
-    label: carboxylesterase activity
-    node_type: TRAIT
-    grounding: traitmech:000156
-    description: Physiological enzyme-activity phenotype in which a cell produces
-      active carboxylesterase enzymes that hydrolyze carboxylic esters with water
-      to yield an alcohol and a carboxylate.
-  - node_id: carboxylesterase_catalytic_activity
-    label: carboxylesterase activity
-    node_type: MOLECULAR_FUNCTION
-    grounding: GO:0106435
-    description: Carboxylic-ester hydrolase catalytic activity hydrolyzing a carboxylic
-      ester and water into an alcohol and a carboxylate (EC 3.1.1.1).
-  - node_id: carboxylesterase_alcohol
-    label: alcohol
-    node_type: CHEMICAL
-    grounding: CHEBI:30879
-    description: Alcohol product released alongside a carboxylate by carboxylesterase-catalyzed
-      hydrolysis of a carboxylic ester.
   - node_id: carboxylesterase_pnba
-    label: para-nitrobenzyl esterase PnbA
+    label: Type-B Carboxylesterase/Lipase
     node_type: GENE_OR_PROTEIN
-    grounding: InterPro:IPR002018
+    description: The type-B family includes the para-nitrobenzyl esterase PnbA. The
+      catalytic assignment here applies to that example. InterPro IPR002018 covers
+      a domain within the protein.
     gene_symbols:
     - pnbA
-    description: Carboxylesterase type B family enzyme (PnbA; EC 3.1.1.1) that catalyzes
-      the hydrolysis of carboxylic esters into a carboxylate and an alcohol.
     protein_examples:
     - uniprot_id: UniProtKB:P37967
       protein_label: Para-nitrobenzyl esterase
       gene_symbol: pnbA
       taxon_id: NCBITaxon:224308
-      taxon_label: Bacillus subtilis 168
-      entry_status: REVIEWED
+      taxon_label: Bacillus subtilis (strain 168)
       proteome_id: UP000001570
-      retrieved_on: '2026-10-31'
-      entry_version: 146
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-18'
+      entry_version: 147
       sequence_version: 2
-      role: PnbA is the Bacillus subtilis 168 para-nitrobenzyl carboxylesterase (EC
-        3.1.1.1) that catalyzes hydrolysis of carboxylic esters to the free acid and
-        alcohol.
+      role: PnbA from Bacillus subtilis 168 exemplifies hydrolysis of carboxylic esters.
+        The reaction products are supported by the earlier species-level study, and
+        the later study measured the purified parent enzyme from strain 168.
       evidence:
       - reference: DOI:10.1016/0378-1119(94)90630-0
-        snippet: A Bacillus subtilis PNB carboxy-esterase (PNBCE) catalyzes hydrolysis
-          of several beta-lactam antibiotic PNB esters to the corresponding free acid
-          and PNB alcohol. This communication (i) describes cloning the pnbA gene,
-          which encodes PNBCE, (ii) provides the nucleotide sequence of the pnbA open
-          reading frame (ORF) and (iii) describes a method for efficiently expressing
-          the ORF in Escherichia coli.
-        notes: Zock et al. cloned and sequenced the Bacillus subtilis 168 pnbA gene
-          encoding para-nitrobenzyl esterase (UniProtKB:P37967).
+        snippet: pnbA gene, which encodes PNBCE
+        notes: The gene study connects pnbA to the enzyme. Its abstract supports the
+          species. The reviewed entry associates this reference with NRRL B8079.
+      - reference: DOI:10.1039/d3ra00490b
+        snippet: para-nitrobenzyl esterase from Bacillus subtilis 168
+        notes: The authors explicitly name strain 168 as the source of the parent
+          protein studied here.
+      - reference: https://rest.uniprot.org/uniprotkb/P37967.json
+        snippet: Para-nitrobenzyl esterase
+        notes: P37967 identifies the strain, gene and family. Its partial EC number
+          covers ester hydrolases. The electronic cholinesterase annotation alone
+          cannot establish the measured substrate.
+    grounding: InterPro:IPR050309
+  - node_id: carboxylesterase_catalytic_activity
+    label: carboxylesterase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The enzyme hydrolyzes a carboxylic ester with water. In the charge-balanced
+      equation the products are an alcohol, a carboxylate and a proton.
+    grounding: GO:0106435
+  - node_id: carboxylesterase_ester
+    label: carboxylic ester
+    node_type: CHEMICAL
+    description: The ester links the acyl group to the group that yields the alcohol.
+      Para-nitrobenzyl esters are substrates of the bacterial example.
+    grounding: CHEBI:33308
+  - node_id: carboxylesterase_water
+    label: water
+    node_type: CHEMICAL
+    description: Water is consumed in the net hydrolysis reaction.
+    grounding: CHEBI:15377
+  - node_id: carboxylesterase_alcohol
+    label: alcohol
+    node_type: CHEMICAL
+    description: The alcohol retains the group attached to the ester oxygen. The bacterial
+      example releases para-nitrobenzyl alcohol.
+    grounding: CHEBI:30879
+  - node_id: carboxylesterase_carboxylate
+    label: carboxylic acid anion
+    node_type: CHEMICAL
+    description: The acyl group gives a carboxylic acid, represented here in its deprotonated
+      form.
+    grounding: CHEBI:29067
+  - node_id: carboxylesterase_hydron
+    label: hydron
+    node_type: CHEMICAL
+    description: A proton balances the charge when the acid product is represented
+      as a carboxylate.
+    grounding: CHEBI:15378
+  - node_id: carboxylesterase_activity_trait
+    label: carboxylesterase activity
+    node_type: TRAIT
+    description: The organism produces an enzyme that catalyzes carboxylic ester hydrolysis.
+      A positive indicator reaction alone does not identify the enzyme.
+    grounding: traitmech:000156
   edges:
-  - subject: carboxylesterase_catalytic_activity
-    predicate: confers
-    predicate_id: METPO:2007700
-    object: carboxylesterase_activity_trait
-    description: Cellular production of active carboxylesterase detected in C4 esterase
-      enzyme strips confers the carboxylesterase activity phenotype.
-    evidence:
-    - reference: DOI:10.1128/JCM.43.8.3713-3717.2005
-      snippet: Alkaline phosphatase, esterase (C4), esterase lipase (C8), leucine
-        arylamidase, acid phosphatase, and naphthol-AS-BI-phosphohydrolase were clearly
-        positive
-      notes: Otsuka et al. report that all five Corynebacterium resistens isolates
-        tested clearly positive for esterase (C4) and esterase lipase (C8) activities
-        in API ZYM strips.
-  - subject: carboxylesterase_catalytic_activity
-    predicate: has output
-    predicate_id: RO:0002234
-    object: carboxylesterase_alcohol
-    description: Carboxylesterase catalyzes the hydrolysis of a carboxylic ester and
-      water to produce an alcohol and a carboxylate.
-    evidence:
-    - reference: https://iubmb.qmul.ac.uk/enzyme/EC3/1/1/1.html
-      snippet: 'Reaction: A carboxylic ester + H_{2}O = an alcohol + a carboxylate'
-      notes: IUBMB EC 3.1.1.1 defines the carboxylesterase reaction as a carboxylic
-        ester + H2O = an alcohol + a carboxylate.
   - subject: carboxylesterase_pnba
     predicate: enables
-    predicate_id: RO:0002327
     object: carboxylesterase_catalytic_activity
-    description: Para-nitrobenzyl esterase PnbA enables carboxylesterase catalytic
-      activity.
+    description: The PnbA example catalyzes hydrolysis of a carboxylic ester.
     evidence:
     - reference: DOI:10.1016/0378-1119(94)90630-0
-      snippet: A Bacillus subtilis PNB carboxy-esterase (PNBCE) catalyzes hydrolysis
-        of several beta-lactam antibiotic PNB esters to the corresponding free acid
-        and PNB alcohol. This communication (i) describes cloning the pnbA gene, which
-        encodes PNBCE, (ii) provides the nucleotide sequence of the pnbA open reading
-        frame (ORF) and (iii) describes a method for efficiently expressing the ORF
-        in Escherichia coli.
-      notes: Zock et al. characterized Bacillus subtilis 168 PnbA as a carboxylesterase
-        hydrolyzing carboxylic esters into the free acid and alcohol.
+      snippet: PNB carboxy-esterase (PNBCE) catalyzes hydrolysis
+      notes: The B. subtilis study reports hydrolysis by the enzyme encoded by pnbA.
+        The tested esters yielded the corresponding acid and alcohol.
+    - reference: DOI:10.1039/d3ra00490b
+      snippet: Kinetic parameters of the purified esterase pnbA-BS
+      notes: Table 3 separately reports the parent protein from strain 168. The different
+        reporter names in the paper limit assignment of a rate to a particular compound.
+    predicate_id: RO:0002327
+  - subject: carboxylesterase_catalytic_activity
+    predicate: has input
+    object: carboxylesterase_ester
+    description: The substrate contains the carboxylic ester bond that is hydrolyzed.
+    evidence:
+    - reference: https://iubmb.qmul.ac.uk/enzyme/EC3/1/1/1.html
+      snippet: A carboxylic ester
+      notes: The enzyme nomenclature entry defines the substrate class.
+    predicate_id: RO:0002233
+  - subject: carboxylesterase_catalytic_activity
+    predicate: has input
+    object: carboxylesterase_water
+    description: One molecule of water is consumed for each ester bond hydrolyzed.
+    evidence:
+    - reference: https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO%3A0106435
+      snippet: a carboxylic ester + H2O
+      notes: The GO activity definition gives the reactants and cites RHEA:21164.
+    predicate_id: RO:0002233
+  - subject: carboxylesterase_catalytic_activity
+    predicate: has output
+    object: carboxylesterase_alcohol
+    description: Hydrolysis releases the alcohol portion of the ester.
+    evidence:
+    - reference: https://rest.uniprot.org/uniprotkb/P37967.json
+      snippet: free acid and PNB alcohol
+      notes: The PnbA entry names the alcohol released from the para-nitrobenzyl esters.
+    - reference: DOI:10.1016/0378-1119(94)90630-0
+      snippet: the corresponding free acid and PNB alcohol
+      notes: The original study identifies the alcohol component of the tested esters.
+    predicate_id: RO:0002234
+  - subject: carboxylesterase_catalytic_activity
+    predicate: has output
+    object: carboxylesterase_carboxylate
+    description: The acid product is represented as a carboxylate.
+    evidence:
+    - reference: https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO%3A0106435
+      snippet: a carboxylate + an alcohol
+      notes: The molecular function uses the conjugate base of the acid described
+        in the bacterial study.
+    - reference: DOI:10.1016/0378-1119(94)90630-0
+      snippet: the corresponding free acid
+      notes: The authors describe an acid product. The charged representation in GO
+        accounts for its dissociation.
+    predicate_id: RO:0002234
+  - subject: carboxylesterase_catalytic_activity
+    predicate: has output
+    object: carboxylesterase_hydron
+    description: A proton accompanies the anionic product in the formal equation.
+    evidence:
+    - reference: https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO%3A0106435
+      snippet: an alcohol + H+
+      notes: The equation conserves charge. It does not imply a measured change in
+        cellular pH.
+    predicate_id: RO:0002234
+  - subject: carboxylesterase_catalytic_activity
+    predicate: confers
+    object: carboxylesterase_activity_trait
+    description: A cell producing active PnbA has carboxylesterase activity.
+    evidence:
+    - reference: DOI:10.1039/d3ra00490b
+      snippet: the purified esterase pnbA-BS
+      notes: The authors measured the purified parent enzyme from strain 168. This
+        supports the catalytic capacity of its gene product. It does not quantify
+        activity in native cells.
+    predicate_id: METPO:2007700

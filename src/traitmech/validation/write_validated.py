@@ -53,6 +53,8 @@ from linkml.validator import Validator
 from linkml.validator.plugins import JsonschemaValidationPlugin
 from linkml.validator.report import Severity, ValidationResult
 
+from traitmech.validation.physical_mechanism import physical_graph_errors
+
 DEFAULT_SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schema" / "traitmech.yaml"
 DEFAULT_TARGET_CLASS = "TraitRecord"
 
@@ -93,6 +95,19 @@ def _get_validator(schema_path: Path) -> Validator:
         return _VALIDATORS[key]
 
 
+def physical_validation_errors(doc: dict[str, Any]) -> list[ValidationResult]:
+    """Apply cross-field checks after validating the closed TraitRecord shape."""
+    return [
+        ValidationResult(
+            type="physical_mechanism",
+            severity=Severity.ERROR,
+            message=f"causal_graphs[{index}] ({graph['graph_id']}): {reason}",
+        )
+        for index, graph in enumerate(doc.get("causal_graphs") or [])
+        for reason in physical_graph_errors(doc, graph)
+    ]
+
+
 def validate_trait(
     doc: dict[str, Any],
     *,
@@ -102,7 +117,12 @@ def validate_trait(
     """Return the list of ERROR-severity validation results (empty when clean)."""
     validator = _get_validator(schema_path)
     report = validator.validate(doc, target_class=target_class)
-    return [r for r in report.results if r.severity == Severity.ERROR]
+    errors = [r for r in report.results if r.severity == Severity.ERROR]
+    if not errors and target_class == DEFAULT_TARGET_CLASS and (
+        Path(schema_path).resolve() == DEFAULT_SCHEMA_PATH
+    ):
+        return physical_validation_errors(doc)
+    return errors
 
 
 # The emission options, at module scope so a test can import THEM rather than

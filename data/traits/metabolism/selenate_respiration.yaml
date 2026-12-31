@@ -41,9 +41,11 @@ evidence:
     N-termini of SerA and SerB, to clone from a gene bank a DNA fragment that contained
     the corresponding genes. After sequencing, serA, serB and serC were identified
     by sequence comparison with the N-termini of the three subunits.
-  notes: Krafft et al. cloned and sequenced the Thauera selenatis serABC operon encoding
-    the periplasmic respiratory selenate reductase subunits SerA (UniProtKB:Q9S1H0),
-    SerB (UniProtKB:Q9S1G9), and SerC (UniProtKB:Q9S1G7).
+  notes: The primary abstract reports purified SerABC subunits, N-terminal comparison
+    and Tn5-assisted gene-cluster cloning. Native AJ007744 directly cites PMID10826693
+    and its complete CDSs match reviewed Q9S1H0/Q9S1G9/Q9S1G7. Full Methods and figures
+    were unavailable; no clean deletion/complementation or experimentally established
+    SerD assembly role is inferred.
 canonical_examples:
 - taxon_id: NCBITaxon:1111735
   taxon_label: Sedimenticola selenatireducens DSM 17993
@@ -52,9 +54,10 @@ canonical_examples:
   reference: DOI:10.1016/j.syapm.2005.12.011
 - taxon_id: NCBITaxon:33058
   taxon_label: Thauera selenatis
-  note: Krafft et al. cloned and sequenced the Thauera selenatis serABC operon encoding
-    the periplasmic respiratory selenate reductase subunits SerA (UniProtKB:Q9S1H0),
-    SerB, and SerC catalyzing selenate reduction during selenate respiration.
+  note: Native Thauera selenatis SerABC was purified and characterized in the cited
+    gene/subunit study. Complete AJ007744 CDSs match current reviewed SerA/B/C entries.
+    The deposit has species-level taxon33058 without a strain qualifier; a reference
+    genome from Thauera MZ1T is not the assayed organism.
   reference: DOI:10.3109/10425170009015604
 discussions:
 - discussion_id: selenate-respiration-xref-gap
@@ -90,9 +93,13 @@ discussions:
       quotes and strain-matched UniProtKB protein accessions needed for a connected
       causal graph.
   resolved_date: '2026-11-05'
-  resolution_note: Added connected NONMECHANISTIC causal_graphs entry (selenate_respiration_reduction_sketch)
+  resolution_note: 'Added connected NONMECHANISTIC causal_graphs entry (selenate_respiration_reduction_sketch)
     anchored on existing verbatim record evidence snippets, and tracked the remaining
     strain-matched UniProtKB protein-example requirement in selenate-respiration-protein-example-gap.
+    Follow-up on2026-12-11: the terminal mechanism now distinguishes exact chemical
+    input/output, SerABC activity and in-vitro cytochrome donor capability. SerA identity
+    was refreshed and sequence-linked SerB/C examples added. The prior resolution
+    did not certify every donor, upstream membrane connection or energetic step.'
 - discussion_id: selenate-respiration-protein-example-gap
   prompt: Add strain-matched UniProtKB protein_examples for periplasmic selenate reductase
     SerABC in Sedimenticola selenatireducens DSM 17993 (NCBITaxon:1111735) or Thauera
@@ -118,11 +125,31 @@ discussions:
       pathway/function graph but does not provide strain-matched UniProtKB protein
       accessions for protein_examples.
   resolved_date: '2026-11-05'
-  resolution_note: Added canonical_examples entry Thauera selenatis (NCBITaxon:33058;
+  resolution_note: 'Added canonical_examples entry Thauera selenatis (NCBITaxon:33058;
     DOI:10.3109/10425170009015604) and promoted selenate_respiration_reduction_sketch
     to MECHANISTIC by adding InterPro:IPR017840-grounded GENE_OR_PROTEIN node selenate_reductase_sera
     (operon serABC) with reviewed Thauera selenatis (NCBITaxon:33058) protein_examples
-    UniProtKB:Q9S1H0 (SerA) backed by DOI:10.3109/10425170009015604.
+    UniProtKB:Q9S1H0 (SerA) backed by DOI:10.3109/10425170009015604. Follow-up on2026-12-11:
+    the terminal mechanism now distinguishes exact chemical input/output, SerABC activity
+    and in-vitro cytochrome donor capability. SerA identity was refreshed and sequence-linked
+    SerB/C examples added. The prior resolution did not certify every donor, upstream
+    membrane connection or energetic step.'
+- discussion_id: selenate-native-donor-coupling-and-example-gap
+  prompt: Resolve native cytochrome c4 necessity and eligible example metadata, membrane
+    electron delivery and directly measured energy coupling.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-11'
+  attaches_to:
+  - causal_graphs#selenate_respiration_reduction_sketch
+  rationale: GU570563/ADD80241.1 matches D4P4Y6 exactly, but the current native entry
+    is unreviewed PE4 without Proteomes or experimental PDB metadata, so it cannot
+    satisfy the maintained ProteinExample route. Purified donor capability does not
+    prove in-vivo necessity or exclusivity. Growth-inhibitor results support QCR participation
+    indirectly; the alternative QDH identity, physical donor chain, SerD assembly
+    and ATP/proton stoichiometry remain unresolved. Source supplements and full older
+    Methods were unavailable.
 curation_history:
 - timestamp: '2026-09-15T03:22:39Z'
   curator: codex
@@ -154,48 +181,60 @@ curation_history:
     with reviewed Thauera selenatis (NCBITaxon:33058) protein_examples UniProtKB:Q9S1H0
     (SerA) backed by DOI:10.3109/10425170009015604; resolved selenate-respiration-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-11T14:23:14Z'
+  curator: codex
+  action: CURATE_PRIMARY_SELENATE_MECHANISM
+  changes: Expanded the four-node/three-edge selenate sketch to seven nodes/six edges
+    distinguishing SerA membership, complete SerABC activity, chemical input/output
+    and purified cytochrome c4 donor capability. Replaced the generic electron-acceptor
+    role with active CHEBI15075 selenate and added active CHEBI18212 selenite and
+    GO0033797 activity. Retracted broad IPR017840 as an exact SerA grounding. Refreshed
+    SerA and added sequence-linked SerB/C examples using complete AJ007744 CDS comparisons.
+    GU570563 matches D4P4Y6, but the native unreviewed PE4 entry lacks eligible proteome/structure
+    metadata; retained this identity and example gap without inventing metadata. Qualified
+    older abstract-only evidence and appended historical clarification plus an OPEN
+    gap for native donor necessity, membrane coupling, QDH identity, SerD assembly
+    and direct energy measurements. Removed conflation with further elemental-selenium
+    reduction. Preserved inherited definition, hierarchy, other occurrence evidence
+    and PROPOSED status.
+  llm_assisted: true
 causal_graphs:
 - graph_id: selenate_respiration_reduction_sketch
-  title: Anaerobic respiratory electron transport with selenate as terminal electron
-    acceptor
-  description: Evidence-backed metabolic mechanism sketch linking anaerobic respiratory
-    electron transport with selenate terminal electron acceptors to the selenate respiration
-    phenotype.
+  title: SerABC terminal selenate reduction and a characterized cytochrome donor
+  description: A bounded native Thauera mechanism separates enzyme membership, reductase
+    activity, chemical input/output and an experimentally assayed donor capability.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by DOI:10.1128/AEM.02737-06, DOI:10.1016/j.syapm.2005.12.011,
-    and DOI:10.3109/10425170009015604; exemplified on selenate_reductase_sera with
-    Thauera selenatis (NCBITaxon:33058) periplasmic selenate reductase alpha subunit
-    SerA (UniProtKB:Q9S1H0).
+  scope_notes: Primary purified-protein assays and sequence-linked SerABC references
+    support this terminal branch. Microplate growth inhibition supports QCR involvement
+    indirectly, while the QCR/QDH branch and proton yield remain models and are not
+    asserted as established directed steps. Full 2000 text and 2010 supplements were
+    unavailable. Native precursors, mature annotations and peptide-based identity
+    are distinguished; no complete stock/construct or observed-peptide identity is
+    claimed. Selenite-to-elemental-selenium reduction is excluded from this respiratory
+    branch.
   nodes:
   - node_id: selenate_respiration_trait
     label: selenate respiration
     node_type: TRAIT
+    description: Organismal selenate respiration, with the assessed terminal branch
+      exemplified in Thauera selenatis.
     grounding: traitmech:000202
-    description: Anaerobic respiration phenotype in which a microorganism uses selenate
-      (SeO4^2-) as the terminal electron acceptor to support growth.
-  - node_id: selenate_respiration_anaerobic_respiration
-    label: anaerobic respiration
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0009061
-    description: Anaerobic respiratory electron transport coupling electron donor
-      oxidation to the dissimilatory reduction of selenate to selenite or elemental
-      selenium.
   - node_id: selenate_respiration_terminal_acceptor
-    label: terminal electron acceptor
+    label: selenate
     node_type: CHEMICAL
-    grounding: METPO:1007504
-    description: Oxyanion terminal electron acceptor (selenate) reduced during anaerobic
-      respiratory energy conservation.
+    description: Selenate dianion, the supplied terminal electron acceptor. This chemical
+      identity is separate from the generic electron-acceptor role.
+    grounding: CHEBI:15075
   - node_id: selenate_reductase_sera
     label: selenate reductase catalytic subunit SerA
     node_type: GENE_OR_PROTEIN
-    grounding: InterPro:IPR017840
-    gene_symbols:
-    - serA
-    operon: serABC
-    description: Periplasmic molybdopterin-binding catalytic alpha subunit (SerA;
-      EC 1.97.1.9; InterPro:IPR017840) of the respiratory selenate reductase complex
-      SerABC that reduces selenate to selenite during anaerobic selenate respiration.
+    description: Catalytic alpha component of the native SerABC enzyme. A component
+      is distinct from the complete reductase or its molecular function.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The checked IPR017840 family includes several type-II molybdopterin
+      enzymes, so it is broader than this specifically named SerA entity. The species-specific
+      accession remains an example; no exact narrower family identifier is established
+      by the selected evidence.
     protein_examples:
     - uniprot_id: UniProtKB:Q9S1H0
       protein_label: Selenate reductase subunit alpha
@@ -203,69 +242,170 @@ causal_graphs:
       taxon_id: NCBITaxon:33058
       taxon_label: Thauera selenatis
       entry_status: REVIEWED
-      retrieved_on: '2026-11-05'
+      retrieved_on: '2026-12-11'
       entry_version: 105
       sequence_version: 1
-      role: Periplasmic molybdopterin-containing catalytic alpha subunit SerA of the
-        Thauera selenatis selenate reductase complex (SerABC) that catalyzes respiratory
-        selenate reduction to selenite.
+      role: 918-residue precursor matching AJ007744/CAB53372.1; native entry annotates
+        signal1-36 and mature chain37-918. The species-level deposit lacks a strain
+        qualifier. Subunit identity does not establish isolated-subunit necessity
+        or complete observed peptide coverage.
       evidence:
-      - reference: DOI:10.3109/10425170009015604
-        snippet: The periplasmic selenate reductase (Ser) of Thauera selennatis is
-          a component of the electron transport chain catalyzing selenate reduction
-          with acetate as the electron donor (i.e., selenate respiration). The purified
-          enzyme consists of three subunits (SerA, SerB and SerC). Using transposon
-          (i.e., Tn5) mutagenesis selenate reductase mutants were isolated. Junction
-          fragments of DNA adjacent to the integrated Tn5 were used, together with
-          oligonucleotides derived from the N-termini of SerA and SerB, to clone from
-          a gene bank a DNA fragment that contained the corresponding genes. After
-          sequencing, serA, serB and serC were identified by sequence comparison with
-          the N-termini of the three subunits.
-        notes: Krafft et al. cloned and sequenced Thauera selenatis serA encoding
-          the periplasmic selenate reductase alpha subunit (UniProtKB:Q9S1H0).
+      - reference: PMID:10826693
+        snippet: serA
+        notes: Primary abstract identifies the purified subunit and gene by N-terminal
+          comparison; the native gene deposit directly cites this PMID and its complete
+          CDS translates identically to the current reviewed UniProt entry. Full 2000
+          Methods and figures were unavailable.
+    gene_symbols:
+    - serA
+  - node_id: selenate_reductase_serabc
+    label: SerABC selenate reductase module
+    node_type: GENE_OR_PROTEIN
+    description: Periplasmic three-component reductase containing SerA, iron-sulfur
+      SerB and b-heme SerC. The serABDC gene arrangement does not make putative SerD
+      a structural component or demonstrate its assembly role.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A complete module is distinct from the broad IPR017840 alpha-subunit
+      family and the separately represented GO0033797 activity. No exact whole-module
+      identity is established by the checked candidates.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9S1G9
+      protein_label: Selenate reductase subunit beta
+      gene_symbol: serB
+      taxon_id: NCBITaxon:33058
+      taxon_label: Thauera selenatis
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 98
+      sequence_version: 4
+      role: 327-residue gene product matching AJ007744/CAB53373.1, including current
+        sequence version4; native entry annotates chain2-327. The species-level deposit
+        lacks a strain qualifier. Subunit identity does not establish isolated-subunit
+        necessity or complete observed peptide coverage.
+      evidence:
+      - reference: PMID:10826693
+        snippet: serB
+        notes: Primary abstract identifies the purified subunit and gene by N-terminal
+          comparison; the native gene deposit directly cites this PMID and its complete
+          CDS translates identically to the current reviewed UniProt entry. Full 2000
+          Methods and figures were unavailable.
+    - uniprot_id: UniProtKB:Q9S1G7
+      protein_label: Selenate reductase subunit gamma
+      gene_symbol: serC
+      taxon_id: NCBITaxon:33058
+      taxon_label: Thauera selenatis
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 75
+      sequence_version: 1
+      role: 239-residue precursor matching AJ007744/CAB53375.1; native entry annotates
+        signal1-28 and chain29-239. The 2010 heme-potential measurement used intact
+        purified SerABC; its ligand model is not an experimental structure. The species-level
+        deposit lacks a strain qualifier. Subunit identity does not establish isolated-subunit
+        necessity or complete observed peptide coverage.
+      evidence:
+      - reference: PMID:10826693
+        snippet: serC
+        notes: Primary abstract identifies the purified subunit and gene by N-terminal
+          comparison; the native gene deposit directly cites this PMID and its complete
+          CDS translates identically to the current reviewed UniProt entry. Full 2000
+          Methods and figures were unavailable.
+    gene_symbols:
+    - serA
+    - serB
+    - serC
+    operon: serABDC
+  - node_id: selenate_reductase_activity
+    label: selenate reductase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Terminal selenate-to-selenite reduction. The purified cytochrome
+      assay measures donor oxidation and assigns the reduction product; it does not
+      establish a complete product balance or energy yield.
+    grounding: GO:0033797
+  - node_id: selenate_respiration_selenite
+    label: selenite(2-)
+    node_type: CHEMICAL
+    description: Formal reduction product of the represented enzyme reaction. Assay-dependent
+      ionic speciation is not measured. Further reduction to elemental selenium is
+      outside this respiratory terminal branch.
+    grounding: CHEBI:18212
+  - node_id: selenate_respiration_cytochrome_c4
+    label: Cytochrome c4 electron donor
+    node_type: GENE_OR_PROTEIN
+    description: Native cytc-Ts4 can donate electrons to purified SerABC in vitro.
+      The study-linked GU570563 sequence matches D4P4Y6, but this current unreviewed
+      PE4 entry has no proteome or experimental PDB cross-reference and is not encoded
+      as an eligible ProteinExample.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A reviewed contextual donor label is retained without claiming
+      an exact family identifier from the checked native sources. Sequence identity
+      is recorded separately from ProteinExample eligibility; no unrelated reviewed
+      homolog or Thauera MZ1T proteome is substituted.
   edges:
-  - subject: selenate_respiration_anaerobic_respiration
+  - subject: selenate_respiration_trait
+    predicate: has electron acceptor
+    predicate_id: METPO:2007702
+    object: selenate_respiration_terminal_acceptor
+    description: Selenate is the terminal acceptor in the represented respiratory
+      phenotype.
+    evidence:
+    - reference: DOI:10.1074/jbc.M110.115873
+      snippet: terminal electron acceptors
+      notes: Anaerobic acetate/selenate culture and growth curves establish organismal
+        context. They do not prove individual gene necessity or a measured ATP yield.
+  - subject: selenate_reductase_sera
+    predicate: part of
+    predicate_id: RO:0000050
+    object: selenate_reductase_serabc
+    description: SerA is the catalytic alpha component of the three-subunit enzyme.
+    evidence:
+    - reference: PMID:10826693
+      snippet: three subunits
+      notes: Purified-subunit and N-terminal/gene comparisons support membership.
+        Native AJ007744 and reviewed UniProt sequence identity were checked; Tn5 isolation
+        is not represented as a clean deletion/complementation result.
+  - subject: selenate_reductase_serabc
+    predicate: enables
+    predicate_id: RO:0002327
+    object: selenate_reductase_activity
+    description: Purified native SerABC enables terminal selenate reduction.
+    evidence:
+    - reference: DOI:10.1074/jbc.M110.115873
+      snippet: donate electrons to SerABC
+      notes: Methods, Figure3 and the donor-assay Results support the complete enzyme
+        activity. The graph does not attribute the whole reaction to an isolated subunit.
+  - subject: selenate_reductase_activity
     predicate: has input
     predicate_id: RO:0002233
     object: selenate_respiration_terminal_acceptor
-    description: Anaerobically grown selenate-respiring bacteria use selenate as a
-      terminal electron acceptor.
+    description: Selenate is supplied as substrate to the purified reductase assay.
     evidence:
-    - reference: DOI:10.1128/AEM.02737-06
-      snippet: use selenate as a terminal electron acceptor
-      notes: Narasingarao and Haggblom report organisms capable of using selenate
-        as a terminal electron acceptor during anaerobic growth.
-  - subject: selenate_respiration_anaerobic_respiration
-    predicate: confers
-    predicate_id: METPO:2007700
-    object: selenate_respiration_trait
-    description: Anaerobic respiratory growth coupling organic electron donors to
-      selenate reduction defines selenate-respiring bacteria and confers the selenate
-      respiration phenotype.
+    - reference: DOI:10.1074/jbc.M110.115873
+      snippet: SerABC and selenate were added
+      notes: Anaerobic pH7.5 assay with approximately5micromolar purified cytochrome,1micromolar
+        SerABC and20millimolar selenate. Substrate addition and donor oxidation do
+        not establish universal specificity.
+  - subject: selenate_reductase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: selenate_respiration_selenite
+    description: Selenite is the assigned terminal reduction product.
     evidence:
-    - reference: DOI:10.1016/j.syapm.2005.12.011
-      snippet: Here we characterize a novel selenate-respiring bacterium, strain AK4OH1,
-        isolated from an estuarine sediment enrichment culture
-      notes: Narasingarao and Haggblom characterize Sedimenticola selenatireducens
-        strain AK4OH1T as a novel selenate-respiring bacterium.
-  - subject: selenate_reductase_sera
-    predicate: is causal agent in
-    predicate_id: RO:0002608
-    object: selenate_respiration_anaerobic_respiration
-    description: Periplasmic selenate reductase catalytic subunit SerA is a causal
-      agent in anaerobic respiratory electron transport reducing selenate to selenite.
+    - reference: DOI:10.1074/jbc.M110.115873
+      snippet: reduction of selenate to selenite
+      notes: The source assigns this reduction chemistry and the native GO definition
+        agrees. This assay monitors cytochrome oxidation, not a new complete selenium
+        mass balance. No selenite-to-elemental-selenium respiratory step is asserted.
+  - subject: selenate_respiration_cytochrome_c4
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: selenate_reductase_activity
+    description: Purified native cytc-Ts4 can supply electrons to SerABC in vitro.
     evidence:
-    - reference: DOI:10.3109/10425170009015604
-      snippet: The periplasmic selenate reductase (Ser) of Thauera selennatis is a
-        component of the electron transport chain catalyzing selenate reduction with
-        acetate as the electron donor (i.e., selenate respiration). The purified enzyme
-        consists of three subunits (SerA, SerB and SerC). Using transposon (i.e.,
-        Tn5) mutagenesis selenate reductase mutants were isolated. Junction fragments
-        of DNA adjacent to the integrated Tn5 were used, together with oligonucleotides
-        derived from the N-termini of SerA and SerB, to clone from a gene bank a DNA
-        fragment that contained the corresponding genes. After sequencing, serA, serB
-        and serC were identified by sequence comparison with the N-termini of the
-        three subunits.
-      notes: Krafft et al. demonstrate that the periplasmic selenate reductase (SerABC)
-        of Thauera selenatis is an electron-transport-chain component catalyzing selenate
-        reduction during selenate respiration.
+    - reference: DOI:10.1074/jbc.M110.115873
+      snippet: donating electrons to SerABC
+      notes: Figure3 shows donor spectral oxidation. No shifts with enzyme alone,
+        selenate alone or selenite alone are explicitly reported, but control traces
+        are data not shown. The separate cytc-Ts7 donor-negative result is also data
+        not shown. This supports donor capability, without proving native gene necessity,
+        exclusivity, physical upstream QCR contact or energy-coupling stoichiometry.

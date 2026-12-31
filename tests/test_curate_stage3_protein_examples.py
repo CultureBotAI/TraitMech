@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
+
+from tests.graph_migration_snapshot import migration_record, stage_inputs
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -104,30 +105,14 @@ def test_stage3_scope_excludes_do_not_work_and_matches_counts() -> None:
         len(spec["new_node"]["protein_examples"]) for spec in C11S3_COHORT_N_PROMOTIONS.values()
     )
     assert total_c11s3_examples == 4
-    all_files = (
-        {r[0] for r in ENTRY_VERSION_REFRESHES}
-        | set(NEW_PROTEIN_EXAMPLES)
-        | set(C2S3_COHORT_C_PROMOTIONS)
-        | set(C2S3_COHORT_C_BLOCKERS)
-        | set(C3S3_COHORT_E_PROMOTIONS)
-        | set(C3S3_COHORT_E_BLOCKERS)
-        | set(C4S3_COHORT_G_PROMOTIONS)
-        | set(C5S3_COHORT_H_PROMOTIONS)
-        | set(C6S3_COHORT_I_PROMOTIONS)
-        | set(C7S3_COHORT_J_PROMOTIONS)
-        | set(C8S3_COHORT_K_PROMOTIONS)
-        | set(C9S3_COHORT_L_PROMOTIONS)
-        | set(C10S3_COHORT_M_PROMOTIONS)
-        | set(C11S3_COHORT_N_PROMOTIONS)
-    )
+    all_files = _migration_paths()
     assert len(all_files) == 146
     assert "data/traits/physiology/spore_germination.yaml" not in all_files
 
 
-def test_new_protein_examples_committed_and_schema_valid() -> None:
+def test_new_protein_examples_at_migration_are_schema_valid() -> None:
     for rel_path, spec in NEW_PROTEIN_EXAMPLES.items():
-        path = REPO_ROOT / rel_path
-        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        doc = migration_record(rel_path)
         assert doc["identifier"] == spec["identifier"]
         assert validate_trait(doc) == []
         assert any(h.get("changes") == spec["changes_summary"] for h in doc["curation_history"])
@@ -151,7 +136,7 @@ def test_new_protein_examples_committed_and_schema_valid() -> None:
                 assert pe.get("evidence"), f"{rel_path}/{node_id}: missing evidence"
 
 
-def test_c2s3_and_c3s3_promotions_and_blockers_committed() -> None:
+def test_c2s3_and_c3s3_promotions_and_blockers_at_migration() -> None:
     promotions = [
         (C2S3_COHORT_C_PROMOTIONS, C2S3_RETRIEVED_ON),
         (C3S3_COHORT_E_PROMOTIONS, C3S3_RETRIEVED_ON),
@@ -166,8 +151,7 @@ def test_c2s3_and_c3s3_promotions_and_blockers_committed() -> None:
     ]
     for promo_dict, expected_date in promotions:
         for rel_path, spec in promo_dict.items():
-            path = REPO_ROOT / rel_path
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            doc = migration_record(rel_path)
             assert doc["identifier"] == spec["identifier"]
             assert validate_trait(doc) == []
             assert any(h.get("changes") == spec["changes_summary"] for h in doc["curation_history"])
@@ -226,8 +210,7 @@ def test_c2s3_and_c3s3_promotions_and_blockers_committed() -> None:
 
     blockers = {**C2S3_COHORT_C_BLOCKERS, **C3S3_COHORT_E_BLOCKERS}
     for rel_path, spec in blockers.items():
-        path = REPO_ROOT / rel_path
-        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        doc = migration_record(rel_path)
         assert doc["identifier"] == spec["identifier"]
         assert validate_trait(doc) == []
         assert any(h.get("changes") == spec["changes_summary"] for h in doc["curation_history"])
@@ -239,9 +222,9 @@ def test_c2s3_and_c3s3_promotions_and_blockers_committed() -> None:
         assert discussions[0]["notes"] == spec["blocker_message"]["body"]
 
 
-def test_entry_version_refreshes_committed() -> None:
+def test_entry_version_refreshes_at_migration() -> None:
     for rel_path, graph_id, node_id, curie, _old_v, new_v in ENTRY_VERSION_REFRESHES:
-        doc = yaml.safe_load((REPO_ROOT / rel_path).read_text(encoding="utf-8"))
+        doc = migration_record(rel_path)
         found = False
         for g in doc.get("causal_graphs", []):
             if g.get("graph_id") == graph_id:
@@ -255,12 +238,26 @@ def test_entry_version_refreshes_committed() -> None:
         assert found, f"Missing {curie} in {rel_path} ({graph_id}/{node_id})"
 
 
-def test_process_all_is_idempotent_on_committed_corpus() -> None:
-    assert process_all(apply=False) == (0, 0, 0)
+def test_process_all_is_idempotent_on_migration_snapshot(tmp_path: Path) -> None:
+    stage_inputs(tmp_path, _migration_paths())
+    assert process_all(apply=False, repo_root=tmp_path) == (0, 0, 0)
 
 
 def test_protected_record_guard_raises(tmp_path: Path) -> None:
-    all_rels = (
+    all_rels = _migration_paths()
+    for rel_path in all_rels:
+        src = REPO_ROOT / rel_path
+        dst = tmp_path / rel_path
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+    first_rel = sorted(NEW_PROTEIN_EXAMPLES)[0]
+    (tmp_path / "DO_NOT_WORK.md").write_text(f"- `{first_rel}`\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="DO_NOT_WORK protected trait"):
+        process_all(apply=False, repo_root=tmp_path)
+
+
+def _migration_paths() -> set[str]:
+    return (
         {r[0] for r in ENTRY_VERSION_REFRESHES}
         | set(NEW_PROTEIN_EXAMPLES)
         | set(C2S3_COHORT_C_PROMOTIONS)
@@ -276,12 +273,3 @@ def test_protected_record_guard_raises(tmp_path: Path) -> None:
         | set(C10S3_COHORT_M_PROMOTIONS)
         | set(C11S3_COHORT_N_PROMOTIONS)
     )
-    for rel_path in all_rels:
-        src = REPO_ROOT / rel_path
-        dst = tmp_path / rel_path
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
-    first_rel = sorted(NEW_PROTEIN_EXAMPLES)[0]
-    (tmp_path / "DO_NOT_WORK.md").write_text(f"- `{first_rel}`\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="DO_NOT_WORK protected trait"):
-        process_all(apply=False, repo_root=tmp_path)

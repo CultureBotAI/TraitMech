@@ -28,235 +28,190 @@ canonical_examples:
     magnetite chains for magnetotaxis). AMB-1 (NCBITaxon:342108) is a co-equal model.
   reference: DOI:10.1038/s41579-025-01234-2
 causal_graphs:
-- graph_id: magnetosome_magnetotaxis
-  title: Magnetosome chains enable magnetotactic navigation
-  description: Evidence-backed causal sketch linking membrane-bounded magnetic-mineral
-    organelles arranged in chains to alignment with geomagnetic fields and magnetotactic
-    navigation.
+- graph_id: magnetosome_mamb_membrane_and_mineral_biogenesis
+  title: Separable MamB contributions to membrane and magnetite biogenesis
+  description: Representative MSR-1 magnetite-organelle biogenesis separates membrane
+    assembly from mineral formation, supported by genetic perturbation, complementation,
+    induction and cryo-electron tomography.
   scope_status: MECHANISTIC
-  scope_notes: The taxon-matched protein example anchors one experimentally supported
-    causal branch; it is not presented as a universal mechanism for every taxon or
-    every contextual branch in this graph.
+  scope_notes: Representative Magnetospirillum gryphiswaldense MSR-1 lineage under
+    the published culture and construct conditions. Raschdorf et al. 2016 use R3/S1-derived
+    strains; Uebe et al. 2018 use DeltaA34 for native-operon D50A replacement because
+    replacement in the original wild type was unsuccessful. D50A leaves empty membrane
+    vesicles but abolishes detectable magnetite in the tested conditions. Its transport-deficient
+    interpretation is based on homologous CDF site chemistry, not directly measured
+    MamB iron flux. The two contribution branches are not a claim that MamB alone
+    is sufficient for an organelle, that an empty vesicle meets the mineral-containing
+    trait definition, or that either input alone suffices. The assembly node names
+    the combined organelle-development process, not an additional experimentally resolved
+    molecular reaction. No fixed timing, universal invagination sequence, membrane
+    scission mechanism, proven DMM precursor, native recruitment hierarchy or direct
+    MamB-MamM binding mechanism is inferred. Chain organization and field-guided swimming
+    are distinct from organelle production; they are addressed in the companion magnetotaxis
+    record. Greigite-producing taxa and minimal-gene sufficiency remain outside this
+    representative graph.
   nodes:
   - node_id: magnetosome_trait
     label: magnetosome
     node_type: TRAIT
+    description: A membrane-bounded organelle containing a magnetic mineral crystal;
+      this graph represents the magnetite-containing MSR-1 example.
     grounding: traitmech:000071
-    description: Membrane-bounded organelle containing a magnetic iron-mineral crystal.
-  - node_id: magnetic_mineral_crystal
-    label: magnetic iron-mineral crystal
-    node_type: CHEMICAL
-    description: Magnetite (Fe3O4) or greigite (Fe3S4) crystal inside the magnetosome.
-  - node_id: magnetotaxis
-    label: magnetotaxis
-    node_type: BIOLOGICAL_PROCESS
-    grounding: traitmech:000176
-    description: Movement biased along geomagnetic field lines.
-  - node_id: mamk_protein
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    protein_examples:
-    - uniprot_id: UniProtKB:Q6NE59
-      protein_label: Actin-like protein MamK
-      gene_symbol: mamK
-      taxon_id: NCBITaxon:431944
-      taxon_label: Magnetospirillum gryphiswaldense MSR-1
-      entry_status: REVIEWED
-      proteome_id: UP000018922
-      retrieved_on: '2026-10-22'
-      entry_version: 87
-      sequence_version: 1
-      role: MamK polymerizes into an actin-like scaffold that organizes magnetosomes
-        into chains.
-      evidence:
-      - reference: DOI:10.1128/mbio.01649-23
-        snippet: MamK organizes magnetosome chains
-        notes: The cited source supports the represented protein-to-trait branch;
-          UniProt verifies this current strain-matched protein entry.
-    label: MamK
-    node_type: GENE_OR_PROTEIN
-    description: Actin-like cytoskeletal protein that organizes magnetosomes into
-      chains.
-  - node_id: mamk_filaments
-    label: actin-like MamK filaments
-    node_type: CELLULAR_LOCALIZATION
-    description: Long actin-like cytoskeletal filaments formed by MamK polymerization.
-  - node_id: magnetosome_chain
-    label: magnetosome chain assembly
-    node_type: BIOLOGICAL_PROCESS
-    description: Linear arrangement of magnetosomes into a chain acting as a cellular
-      compass.
-  - node_id: mamab_operon
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: MamAB magnetosome protein module
-    node_type: GENE_OR_PROTEIN
-    description: Core magnetosome gene operon sufficient for rudimentary biomineralization.
-    gene_symbols:
-    - mamA
-    - mamB
-    - mamE
-    - mamI
-    - mamK
-    - mamL
-    - mamM
-    - mamO
-    - mamQ
-    operon: mamAB
-  - node_id: biomineralization
-    label: magnetosome biomineralization
-    node_type: BIOLOGICAL_PROCESS
-    description: Intracellular formation of the magnetic iron-mineral crystal.
   - node_id: mamb_protein
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
     label: MamB
     node_type: GENE_OR_PROTEIN
-    description: Magnetosome membrane protein implicated in membrane invagination
-      and crystal formation.
-  - node_id: membrane_invagination
-    label: magnetosome membrane invagination
+    description: Named magnetosome membrane protein with genetically separable contributions
+      to membrane assembly and magnetite formation. Proposed transport chemistry is
+      distinguished from directly observed cellular phenotypes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node denotes the whole named MamB protein. A broad CDF family/domain
+      is not an exact identifier for this scope; the organism-specific native accession
+      is a qualified protein example.
+    protein_examples:
+    - uniprot_id: UniProtKB:V6F510
+      protein_label: Magnetosome protein MamB
+      gene_symbol: mamB
+      taxon_id: NCBITaxon:431944
+      taxon_label: Magnetospirillum gryphiswaldense (strain DSM 6361 / JCM 21280 /
+        NBRC 15271 / MSR-1)
+      entry_status: REVIEWED
+      proteome_id: UP000018922
+      retrieved_on: '2026-12-10'
+      entry_version: 59
+      sequence_version: 1
+      role: Native MSR-1 MamB reference for the protein with separable contributions
+        to membrane assembly and magnetite biomineralization. Exact identity to R3/S1,
+        DeltaA34, D50A/D247A mutants, tagged constructs or the QH-2 isolated domain
+        is not established; none of those constructs is relabeled as this native reference.
+      evidence:
+      - reference: DOI:10.1111/mmi.13899
+        snippet: dual role
+        notes: Primary MSR-1 deletion, complementation and D50A experiments establish
+          separable membrane and mineral phenotypes. The native UniProt response independently
+          verifies accession, gene, taxonomy, proteome, length and versions. Direct
+          iron transport by purified full-length MamB was not measured.
+  - node_id: magnetosome_membrane_assembly
+    label: magnetosome membrane assembly
     node_type: BIOLOGICAL_PROCESS
-    description: Invagination of the cytoplasmic membrane forming the magnetosome
-      vesicle.
-  - node_id: low_sulfide_environment
-    label: oxygen-poor, low-sulfide environment
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Habitat with low oxygen and low sulfide favoring magnetite mineralization.
+    description: Development of wild-type-like magnetosome membrane compartments in
+      the represented MSR-1 backgrounds. Empty vesicles can form without detectable
+      magnetite; rare dense structures in deletions are not equated to normal compartments.
+  - node_id: magnetite_biomineralization
+    label: magnetosome magnetite biomineralization
+    node_type: BIOLOGICAL_PROCESS
+    description: Formation of magnetite particles inside the represented organelle
+      system. Genetic and imaging experiments support a MamB contribution without
+      measuring direct iron-flux kinetics or a complete nucleation reaction.
+  - node_id: magnetosome_organelle_assembly
+    label: magnetite-containing magnetosome assembly
+    node_type: BIOLOGICAL_PROCESS
+    description: Combined development of the membrane compartment and contained magnetic
+      mineral. This aggregate process requires other cellular components; separate
+      contributions do not assert sufficiency.
   - node_id: magnetite_magnetosome
     label: magnetite crystal
     node_type: CHEMICAL
-    description: Iron oxide magnetite (Fe3O4) crystal contained within a magnetosome.
-  - node_id: sulfide_rich_habitat
-    label: sulfide-rich habitat
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Sulfide-rich habitat favoring greigite mineralization.
-  - node_id: greigite_magnetosome
-    label: greigite crystal
-    node_type: CHEMICAL
-    description: Iron sulfide greigite (Fe3S4) crystal contained within a magnetosome.
+    description: Magnetite particle contained within the membrane-bounded organelle
+      in the represented MSR-1 system.
   edges:
-  - subject: magnetic_mineral_crystal
-    predicate: located in
-    object: magnetosome_trait
-    description: The magnetic mineral crystal sits inside the magnetosome membrane.
-    evidence:
-    - reference: DOI:10.1038/nrmicro.2016.99
-      notes: Uebe & Schüler review magnetosome biogenesis as the formation of membrane-bounded
-        magnetic-mineral organelles.
-    predicate_id: biolink:located_in
-  - subject: magnetosome_trait
-    predicate: enables
-    object: magnetotaxis
-    description: Chains of magnetosomes act as a cellular compass, aligning the organism
-      with geomagnetic field lines.
-    evidence:
-    - reference: DOI:10.1038/nrmicro842
-      notes: Bazylinski & Frankel describe magnetosomes and the magnetotactic lifestyle
-        they enable.
-    predicate_id: RO:0002327
-  - subject: mamk_protein
-    predicate: organizes
-    object: magnetosome_chain
-    description: The actin-like protein MamK organizes magnetosomes into chains.
-    evidence:
-    - reference: DOI:10.1128/mbio.01649-23
-      notes: MTB align their magnetosome organelles into chains, organized by the
-        actin-like MamK; broadly conserved.
-  - subject: mamk_protein
-    predicate: polymerizes into
-    object: mamk_filaments
-    description: MamK polymerizes into long actin-like filaments that scaffold the
-      magnetosome chain.
-    evidence:
-    - reference: DOI:10.1128/mbio.01649-23
-      notes: MamK polymerizes into long, actin-like filaments.
-  - subject: magnetosome_chain
-    predicate: enables
-    object: magnetotaxis
-    description: Chain assembly of magnetosomes underlies the cellular compass enabling
-      magnetotaxis.
-    evidence:
-    - reference: DOI:10.1128/mbio.01649-23
-      notes: Magnetosomes aligned into chains by MamK form the magnetic compass for
-        navigation.
-    predicate_id: RO:0002327
-  - subject: mamab_operon
-    predicate: sufficient for
-    object: biomineralization
-    description: The mamAB operon is sufficient for rudimentary magnetosome biomineralization.
-    evidence:
-    - reference: DOI:10.1111/mmi.15330
-      notes: The mamAB operon is sufficient for rudimentary biomineralization.
-  - subject: biomineralization
-    predicate: has output
-    object: magnetic_mineral_crystal
-    description: Biomineralization forms the magnetic iron-mineral crystal within
-      the magnetosome.
-    evidence:
-    - reference: DOI:10.1111/mmi.15330
-      notes: Magnetosome biomineralization yields the intracellular magnetic mineral
-        crystal.
-    predicate_id: RO:0002234
   - subject: mamb_protein
-    predicate: promotes
-    object: membrane_invagination
-    description: MamB promotes invagination of the cytoplasmic membrane to form the
-      magnetosome vesicle.
+    predicate: contributes to
+    object: magnetosome_membrane_assembly
+    description: MamB contributes to the formation of normal magnetosome membrane
+      compartments.
+    predicate_id: RO:0002326
     evidence:
-    - reference: DOI:10.1111/mmi.15330
-      notes: MamB likely recruits MAPs and promotes membrane invagination.
-    predicate_id: RO:0002213
-  - subject: low_sulfide_environment
-    predicate: favors
+    - reference: DOI:10.1111/mmi.13899
+      snippet: empty magnetosome membrane vesicles
+      notes: 'Results and Figures 4–6: DeltaA34 mamB deletion lacks normal chains
+        and retains rare isolated putative dense membrane structures; D50A retains
+        empty wild-type-sized vesicles and MamD-GFP chain localization. Deletion and
+        altered-protein phenotypes distinguish membrane assembly from mineral production.
+        Raschdorf 2016 Figure 3 and complete S1 table separately report 5 of 18 mamB-deletion
+        cells with isolated putative structures, not total absence of every membrane.'
+  - subject: mamb_protein
+    predicate: contributes to
+    object: magnetite_biomineralization
+    description: Functional MamB contributes to magnetite production under the tested
+      conditions.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1111/mmi.13899
+      snippet: absence of magnetite nanoparticles
+      notes: 'Results/Figure 1: native-operon D50A replacement in DeltaA34 eliminates
+        detectable magnetite despite detected MamB expression, including enhanced-mineralization
+        culture conditions. Wild-type MamB complementation in the deletion background
+        restores mineralization. Homologous-site reasoning suggests transport loss
+        but no direct full-length iron-flux assay establishes that step; equal abundance
+        does not prove equal folding.'
+  - subject: magnetosome_membrane_assembly
+    predicate: contributes to
+    object: magnetosome_organelle_assembly
+    description: Membrane-compartment formation supplies one component of organelle
+      assembly.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1111/mmi.13899
+      snippet: empty magnetosome membrane vesicles
+      notes: Figures 4–6 distinguish empty D50A vesicles from crystal-containing wild-type
+        compartments. The membrane contribution alone does not confer the complete
+        mineral-containing trait. Tomography has missing-wedge and membrane-visibility
+        limitations; particle counts are not independent biological replicates.
+  - subject: magnetite_biomineralization
+    predicate: contributes to
+    object: magnetosome_organelle_assembly
+    description: Magnetic-mineral formation supplies the other represented organelle
+      component.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1111/mmi.13899
+      snippet: restored magnetite biomineralization
+      notes: 'Results and Figures 1, 3 and 5: complementation and mutant comparisons
+        distinguish mineral-containing organelles from empty compartments. Other proteins
+        and conditions remain necessary context; this is not a claim that mineral
+        precipitation alone constructs the organelle or that every vesicle must already
+        contain a crystal.'
+  - subject: magnetosome_organelle_assembly
+    predicate: confers
+    object: magnetosome_trait
+    description: Development of membrane-enclosed magnetic particles instantiates
+      the organelle trait.
+    predicate_id: METPO:2007700
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1006101
+      snippet: de novo magnetosome formation
+      notes: 'Results/Figure 6: controlled mamB induction in a deletion background
+        produces crystal-containing membrane vesicles and subsequently magnetic cultures.
+        Liquid induction, separate CET time points and tagged-protein agar-pad tracking
+        are different experiments. No-MamB repression controls and the retained native
+        machinery bound the result; MamB alone is not demonstrated sufficient.'
+  - subject: magnetite_biomineralization
+    predicate: has output
     object: magnetite_magnetosome
-    description: Oxygen-poor, low-sulfide environments favor magnetite magnetosomes.
+    description: The represented biomineralization process yields magnetite particles.
+    predicate_id: RO:0002234
     evidence:
-    - reference: DOI:10.1111/mmi.15330
-      notes: Magnetite is more common in oxygen-poor, low-sulfide environments.
-  - subject: sulfide_rich_habitat
-    predicate: favors
-    object: greigite_magnetosome
-    description: Sulfide-rich habitats favor greigite magnetosomes.
-    evidence:
-    - reference: DOI:10.1111/mmi.15330
-      notes: Greigite dominates in sulfide-rich habitats.
-  - subject: membrane_invagination
-    predicate: precedes
-    object: biomineralization
-    description: Magnetosome-membrane invagination forms the vesicle before mineral
-      biomineralization begins.
-    evidence:
-    - reference: DOI:10.1111/mmi.15330
-      snippet: Biomineralization of magnetite crystals occurs after the formation
-        of magnetosome vesicles
-      notes: Verified against the public PMC full text; this orders two existing biogenesis
-        stages without asserting simultaneity is impossible.
+    - reference: DOI:10.1371/journal.pgen.1006101
+      snippet: magnetite particles
+      notes: Figure 6 and Results identify particles after MamB induction and follow
+        their size and abundance. Early small particles precede a detectable bulk
+        magnetic response; Cmag and microscopy are different measurements. This edge
+        does not equate particle number with cell-level replication or specify unmeasured
+        iron transport stoichiometry.
   - subject: magnetite_magnetosome
     predicate: located in
     object: magnetosome_trait
-    description: Magnetite is one mineral-crystal form contained by magnetosomes.
-    evidence:
-    - reference: DOI:10.1111/mmi.15330
-      snippet: The structure and morphology of magnetosomes differ across all MTB
-        species, with some producing iron oxide magnetite (Fe3O4)
-      notes: Verified against the public PMC full text; the node wording is tightened
-        from a whole organelle to its mineral crystal.
+    description: The represented magnetic particle lies within a membrane-bounded
+      magnetosome.
     predicate_id: biolink:located_in
-  - subject: greigite_magnetosome
-    predicate: located in
-    object: magnetosome_trait
-    description: Greigite is one mineral-crystal form contained by magnetosomes.
     evidence:
-    - reference: DOI:10.1111/mmi.15330
-      snippet: others synthesizing iron sulfide greigite (Fe3S4), and some capable
-        of producing both, depending on their environmental conditions
-      notes: Verified against the public PMC full text; the environmental preference
-        remains explicitly contextual.
-    predicate_id: biolink:located_in
+    - reference: DOI:10.1371/journal.pgen.1006101
+      snippet: single crystal containing MM vesicles
+      notes: CET Figure 6B and associated Results directly associate the crystal with
+        the membrane compartment. Sampling does not resolve every transient invagination
+        intermediate or prove permanent separation from the cytoplasmic membrane.
+        The scope is magnetite-containing MSR-1 organelles, not a universal mineral
+        identity for all magnetosomes.
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -353,3 +308,36 @@ curation_history:
     to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-006
     in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-10T12:27:47Z'
+  curator: codex
+  action: REFINE_MAGNETOSOME_PRIMARY_BIOGENESIS
+  changes: Replaced a broad review-led sketch with a primary-supported MSR-1 MamB
+    graph separating membrane assembly and magnetite formation. Added the qualified
+    native V6F510 reference and preserved explicit limits on transport chemistry,
+    gene-set sufficiency, mineral diversity and chain organization. Kept definition,
+    prior record-level evidence, canonical example and mapping status unchanged.
+  llm_assisted: true
+discussions:
+- discussion_id: magnetosome-primary-biogenesis-scope
+  prompt: Extend primary-supported magnetosome biogenesis beyond the representative
+    MamB branch.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: 'The revised graph separates experimentally supported membrane and mineral
+    contributions without turning inferred transport, recruitment, membrane scission
+    or DMM maturation into demonstrated molecular steps. It replaces a broader review-led
+    sketch; this scope change is not a finding that all former contextual claims are
+    false. The mamAB sufficiency claim needs explicit host/background and phenotype
+    criteria: the seven-gene membrane cassette in Raschdorf 2016 retains other MAI
+    genes, produces irregular compartments and does not restore normal magnetic mineralization.
+    Greigite and environmental mineral-selection branches require taxon-specific primary
+    evidence. Awal 2023 supports bounded MamK-related chain organization and heterologous
+    complementation, but chain organization is not necessary for the existence of
+    every magnetosome; the companion magnetotaxis graph represents its navigation
+    consequence. Native MamB reference identity is not exact experimental-allele identity.
+    Definition, prior record-level evidence, mapping status and canonical example
+    remain preserved context.'
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#magnetosome_mamb_membrane_and_mineral_biogenesis

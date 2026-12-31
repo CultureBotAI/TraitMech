@@ -44,40 +44,45 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (methyl-red-test-negative-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T17:59:27Z'
+  curator: codex
+  action: ADD_PH_RECOVERY_FOR_NEGATIVE_MR
+  changes: Link the acetoin pathway to pH recovery and distinguish that experiment
+    from negative methyl red results in liquid samples. Retain the mixed outcomes
+    of the historical panel.
+  llm_assisted: true
 definition_source: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
 evidence:
 - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
-  snippet: A negative MR test is indicated by a yellow color in the culture medium
-    (Fig. 1B), which occurs when less acid is produced (pH is higher) from the fermentation
-    of glucose.
-  notes: The ASM protocol PDF defines the negative methyl-red-test readout as a yellow
-    culture after methyl red is added, reflecting less acidification during glucose
-    fermentation.
+  snippet: A negative MR test is indicated by a yellow color
+  notes: McDevitt, page 3 and Figure 1B. A negative result reflects the acidity of
+    the sample when the indicator is read.
 - reference: DOI:10.1128/JCM.42.8.3665-3669.2004
-  snippet: 'In the ASM Manual of Clinical Microbiology, only 6 of the 18 biochemical
-    tests used in the present investigation are listed for Klebsiella species: indole,
-    MR, VP, LDC, ODC, and malonate'
-  notes: Hansen et al. evaluated methyl red as a conventional Klebsiella biochemical
-    test; their Table 2 reports K. pneumoniae methyl-red result percentages across
-    CPHL, NRL, and SSI.
+  snippet: tests used in the present investigation
+  notes: Hansen et al., text before Table 1. The grouped headings and methyl red row
+    of Table 2 give the percentages of positive reactions for the reference panels.
 - reference: DOI:10.1128/JCM.42.8.3665-3669.2004
-  snippet: 'Variable results were of two types: (i) those in which all three laboratories
-    found a mixture of positive and negative results among the representatives of
-    a species for a specific test (e.g., K. pneumoniae and l-sorbose), suggesting
-    a truly variable reaction, and (ii) those in which one center found most strains
-    to be negative while another found most positive (e.g., K. rhinoscleromatis and
-    MR) or vice versa, suggesting that the results were method dependent.'
-  notes: The same interlaboratory evaluation found that MR could be method dependent
-    for some Klebsiella species/test combinations, so the K. pneumoniae canonical
-    example is recorded from Table 2 results rather than treated as a species-wide
-    invariant.
+  snippet: suggesting that the results were method dependent.
+  notes: Hansen et al., discussion of variability. The authors cite a different species
+    as an example of method dependence. Their data do not establish a reason for each
+    negative reaction.
+- reference: DOI:10.1128/AEM.00374-11
+  snippet: did not produce significant acid by the MR test
+  notes: Maughan and Nicholson, Table 5. The ancestral and earlier isolates were scored
+    negative with pH 7.0. The test does not exclude the production of some organic
+    acid.
 canonical_examples:
 - taxon_id: NCBITaxon:573
   taxon_label: Klebsiella pneumoniae
-  note: 'Hansen et al. Table 2 reported mostly methyl-red-negative results for K.
-    pneumoniae across three reference laboratories: 10.7%, 3.6%, and 10.7% MR-positive
-    strains.'
+  note: Hansen et al., Table 2. Most of 28 K. pneumoniae strains tested negative.
+    The three laboratories reported 10.7%, 3.6% and 10.7% positive results, respectively.
   reference: DOI:10.1128/JCM.42.8.3665-3669.2004
+- taxon_id: NCBITaxon:1423
+  taxon_label: Bacillus subtilis
+  reference: DOI:10.1128/AEM.00374-11
+  note: WN624 and WN715 were negative by the qualitative methyl red test and positive
+    for acetoin in Table 5. Figure 6 shows that both produced some acetate as well.
+    Other B. subtilis isolates tested positive for acid.
 discussions:
 - discussion_id: methyl-red-test-negative-assay-parent-gap
   prompt: Resolve a non-assay parent for negative methyl-red-test phenotypes before
@@ -96,24 +101,186 @@ discussions:
     assay-parent gap, not the broader non-assay parent question for assay-outcome
     phenotypes.
 - discussion_id: methyl-red-test-negative-causal-graph-source-gap
-  prompt: Add primary literature evidence for neutral fermentation end-product routing
-    (acetoin/2,3-butanediol conversion) in methyl-red-negative Klebsiella pneumoniae
-    before constructing causal_graphs.
+  prompt: What accounts for the negative reactions in the historical K. pneumoniae
+    panel?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: This record represents a negative diagnostic test-outcome phenotype supported
-    by ASM protocol color-threshold and clinical panel reproducibility snippets (DOI:10.1128/JCM.42.8.3665-3669.2004)
-    without enzymatic pathway quotes.
+  - causal_graphs#mr_negative_limited_acidification
+  rationale: A panel frequency does not establish which substrates the strains consumed
+    or which products they formed. The B. subtilis comparison supplies a separate
+    example of limited net acidification.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
   - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
     supports: PARTIAL
-    snippet: A negative MR test is indicated by a yellow color in the culture medium
-      (Fig. 1B), which occurs when less acid is produced (pH is higher) from the fermentation
-      of glucose.
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: when less acid is produced
+    explanation: McDevitt, page 3. This is an interpretation of a color endpoint.
+      Net acidification can depend on several processes and on the medium.
+causal_graphs:
+- graph_id: mr_negative_limited_acidification
+  title: Acetoin biosynthesis can counter acidification before the methyl red test
+  description: The acetoin pathway can help Bacillus subtilis restore extracellular
+    pH. Several acetoin-producing isolates had near-neutral supernatants and negative
+    methyl red results.
+  scope_status: MECHANISTIC
+  scope_notes: The causal test of pH recovery used NCIB 3610 biofilms. The separate
+    WN strain study measured endpoints in liquid cultures and did not establish pH
+    recovery in them. Limited acid production or buffering could also yield a negative
+    test. A negative result neither excludes organic acids nor requires acetoin production.
+  nodes:
+  - node_id: mrneg_synthase
+    label: catabolic acetolactate synthase AlsS
+    node_type: GENE_OR_PROTEIN
+    description: The enzyme that converts pyruvate to acetolactate in the acetoin
+      branch.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q04789
+      protein_label: Acetolactate synthase
+      gene_symbol: alsS
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 158
+      sequence_version: 3
+      role: The reviewed reference from strain 168 represents the first enzyme. The
+        genetic pH comparison used NCIB 3610 and the test observations concern WN
+        strains.
+      evidence:
+      - reference: DOI:10.1128/jb.175.12.3863-3875.1993
+        snippet: genes encoding these enzymes, alsS and alsD
+        notes: Renna et al., abstract. The authors identified the structural genes.
+          The reviewed entry assigns the synthase to alsS.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0003984 identifies the catalytic activity. The protein identity
+      here is specific to the catabolic role. The reviewed accession is a strain example.
+  - node_id: mrneg_decarboxylase
+    label: acetolactate decarboxylase AlsD
+    node_type: GENE_OR_PROTEIN
+    description: The enzyme that releases acetoin from acetolactate.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q04777
+      protein_label: Alpha-acetolactate decarboxylase
+      gene_symbol: alsD
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 152
+      sequence_version: 1
+      role: The strain 168 decarboxylase represents the second enzyme of the acetoin
+        branch. The accession does not identify a sequence from the tested isolates.
+      evidence:
+      - reference: DOI:10.1128/JB.06425-11
+        snippet: acetolactate decarboxylase, both encoded by the alsSD operon
+        notes: Frädrich et al., abstract. The reviewed entry links this activity to
+          alsD.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0047605 names the activity. The protein identity is separate
+      from that activity and from the single reference strain.
+  - node_id: mrneg_synthesis
+    label: acetoin biosynthetic process
+    node_type: BIOLOGICAL_PROCESS
+    description: The two enzyme reactions produce acetoin from pyruvate. Both steps
+      consume protons in the published model.
+    grounding: GO:0045151
+  - node_id: mrneg_recovery
+    label: recovery of extracellular pH after acidification
+    node_type: BIOLOGICAL_PROCESS
+    description: The culture environment can return toward neutrality after an initial
+      fall in pH.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The measured recovery concerns the extracellular environment
+      during a particular growth phase. A term for intracellular pH homeostasis would
+      change the compartment.
+  - node_id: mrneg_endpoint
+    label: near-neutral culture supernatant at sampling
+    node_type: EXPERIMENTAL_FACTOR
+    description: A final pH of 7.0 in the negative WN examples. The endpoint alone
+      gives no time course.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation combines compartment, time of sampling and a
+      pH value. A generic notion of pH cannot identify it.
+  - node_id: mrneg_negative
+    label: methyl red test negative
+    node_type: TRAIT
+    description: The test sample scores negative for sustained acidification.
+    grounding: METPO:1005015
+  edges:
+  - subject: mrneg_synthase
+    predicate: participates in
+    object: mrneg_synthesis
+    description: AlsS provides the first step of the acetoin branch.
+    evidence:
+    - reference: DOI:10.1128/mbio.03387-23
+      snippet: AlsS (acetolactate synthase) converts pyruvate to acetolactate
+      notes: Tran et al., Results accompanying Figure 2. The authors describe the
+        reaction and test its role in pH recovery.
+    predicate_id: biolink:participates_in
+  - subject: mrneg_decarboxylase
+    predicate: participates in
+    object: mrneg_synthesis
+    description: AlsD provides the second step.
+    evidence:
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: alsD-encoded α-acetolactate decarboxylase
+      notes: Maughan and Nicholson, Results before Table 5. The paper identifies the
+        second enzyme and the product of its reaction.
+    predicate_id: biolink:participates_in
+  - subject: mrneg_synthesis
+    predicate: contributes to
+    object: mrneg_recovery
+    description: Acetoin biosynthesis can counter acidification. The authors attribute
+      this effect to proton consumption during synthesis.
+    evidence:
+    - reference: DOI:10.1128/mbio.03387-23
+      snippet: restoration of the alkalinization phase
+      notes: Tran et al., Figure 2 and accompanying Results. Loss of either enzyme
+        removed the pH recovery phase in NCIB 3610 biofilms. Genetic complementation
+        restored it.
+    - reference: DOI:10.1128/mbio.03387-23
+      snippet: each step consuming a proton
+      notes: Tran et al., description of Figure 2a. Adding acetoin itself did not
+        reproduce the effect. The study distinguishes the process from its product.
+    predicate_id: RO:0002326
+  - subject: mrneg_recovery
+    predicate: contributes to
+    object: mrneg_endpoint
+    description: A rise after initial acidification can return the medium toward neutrality.
+      This is one possible explanation for a near-neutral endpoint.
+    evidence:
+    - reference: DOI:10.1128/mbio.03387-23
+      snippet: the preferred neutrophile range
+      notes: Tran et al., extracellular pH measurements. The time course was measured
+        in biofilms. It was not measured for the overnight WN samples.
+    predicate_id: RO:0002326
+  - subject: mrneg_synthesis
+    predicate: associated with
+    object: mrneg_endpoint
+    description: The WN strains that produced acetoin had near-neutral supernatants
+      at the time of testing.
+    evidence:
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: supernatants from their overnight cultures were pH 7
+      notes: Maughan and Nicholson, Results and Table 5. The earlier isolates and
+        both ancestors gave positive acetoin tests and negative acid tests. This comparison
+        does not isolate the role of acetoin biosynthesis.
+    predicate_id: biolink:associated_with
+  - subject: mrneg_endpoint
+    predicate: contributes to
+    object: mrneg_negative
+    description: At the measured endpoint the indicator does not report sustained
+      strong acidification.
+    evidence:
+    - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
+      snippet: yellow color indicating a less acidic medium
+      notes: McDevitt, Figure 1B. The manual distinguishes the yellow negative endpoint
+        from an inconclusive orange result.
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: MR, methyl red assay for acid
+      notes: Maughan and Nicholson, Table 5 and footnote. The investigators reported
+        the negative calls and pH separately. The later chromatographic measurements
+        include acetate in WN624 and WN715.
+    predicate_id: RO:0002326

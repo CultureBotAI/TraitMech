@@ -1,0 +1,7 @@
+# Lecithinase activity: representative bacterial PC-PLC hydrolysis
+
+The graph links a zinc-dependent PLC protein domain and its molecular function to phosphatidylcholine cleavage, diacylglycerol and phosphocholine products, and the cellular lecithinase phenotype. Water and proton entries express net reference chemistry; zinc is represented as bound cofactor context.
+
+The complete [1977 purified-enzyme study](https://doi.org/10.1111/j.1432-1033.1977.tb11828.x) supports extracellular bacterial enzyme production and substrate hydrolysis. Primary abstracts of the [1988 sequence paper](https://doi.org/10.1016/0378-1119(88)90466-0), [1993 inhibitor-analog structure](https://doi.org/10.1006/jmbi.1993.1572) and [1999 kinetic study](https://doi.org/10.1021/bi9821216) provide additional scoped evidence. The catalytic sequence remains a proposed model. Current [P09598](https://www.uniprot.org/uniprotkb/P09598/entry) is a versioned reference, with historical sequence and strain limits retained.
+
+All seven scanned pages of the [1961 assay survey](https://doi.org/10.1128/jb.81.6.939-945.1961) distinguish assay-dependent detection from exact cleavage chemistry. Selected sections of the [2022 isolate study](https://doi.org/10.2147/IDR.S365254) separate the egg-yolk phenotype from pc-plc PCR and sequence authentication. The source manifest records 23 native objects, 13 verified evidence occurrences and pending Drive publication. Definition, hierarchy, PROPOSED disposition and the organism-level ontology gap are retained.

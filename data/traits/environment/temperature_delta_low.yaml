@@ -1,9 +1,8 @@
 identifier: METPO:1000484
 label: temperature delta low
-definition: A temperature delta phenotype with a growth-supporting temperature breadth
-  of approximately 5–10 °C, characteristic of organisms with limited thermal-tolerance
-  breadth.
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature delta phenotype in which the highest and lowest temperatures
+  reported to support growth differ by approximately 5–10 °C.
+definition_source: DOI:10.3354/ab00256
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,141 +13,79 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports limited thermal-adaptation flexibility
-    as the basis of narrow thermal-tolerance breadths.
+- reference: DOI:10.3354/ab00256
+  snippet: narrower growth temperature range (6°C)
+  notes: The authors report the width for CCMP 1871 directly in their discussion.
+- reference: DOI:10.3389/fmicb.2021.642811
+  snippet: Nitzschia filiformis did not grow at 5°C
+  notes: In a separate diatom comparison the authors distinguish no growth from the
+    positive growth rates of other strains at the same temperature.
 causal_graphs:
-- graph_id: temperature_delta_low_limited_breadth
-  title: Temperature-delta-low limited-breadth thermal adaptation
+- graph_id: phaeocystis_antarctica_observed_thermal_breadth
+  title: A 6 °C growth span for Phaeocystis antarctica CCMP 1871
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking limited thermal-adaptation flexibility to
-    a 5–10 °C temperature growth breadth.
+  scope_notes: This estimate depends on which temperatures were tested. The authors
+    cite observations of growth below 0 °C elsewhere. A limit for the whole species
+    or a common molecular explanation for a 6 °C span would go beyond these observations.
+  description: CCMP 1871 grew at 0, 2, 4 and 6 °C and showed no growth at −2 or 8
+    °C. The fastest growth occurred at 4 °C, inside the observed interval.
   nodes:
-  - node_id: temperature_delta_low_trait
+  - node_id: temperature_delta_low
     label: temperature delta low
     node_type: TRAIT
+    description: A temperature delta phenotype in which the highest and lowest temperatures
+      reported to support growth differ by approximately 5–10 °C.
     grounding: METPO:1000484
-    description: Temperature growth-supporting breadth approximately 5–10 °C.
   - node_id: temperature_delta
     label: temperature delta
     node_type: TRAIT
+    description: The difference between the two reported growth temperatures at the
+      ends of an interval.
     grounding: METPO:1000303
-    description: Breadth of the growth-supporting ambient-temperature range.
-  - node_id: limited_thermal_adaptation
-    label: limited thermal-adaptation flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Modest capacity to remodel membrane lipids and enzymes across small
-      temperature shifts.
-  - node_id: temperature_decrease
-    label: temperature decrease
-    node_type: ENVIRONMENTAL_FACTOR
-    description: A drop in ambient growth temperature (cooling).
-  - node_id: membrane_rigidity
-    label: membrane rigidification/thickening
+  - node_id: growth_temperature_interval
+    label: temperature range
+    node_type: TRAIT
+    description: The temperatures from 0 to 6 °C at which the study reports growth
+      of Phaeocystis antarctica.
+    grounding: METPO:1000306
+  - node_id: maximum_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Reduced bilayer fluidity and increased thickness on cooling, with
-      liquid-crystalline-to-gel transition.
-  - node_id: unsaturated_fatty_acids
-    label: membrane unsaturated fatty acids
-    node_type: CHEMICAL
-    description: Unsaturated fatty acids incorporated into membrane lipids that lower
-      the bilayer melting point.
-  - node_id: homeoviscous_adaptation
-    label: homeoviscous adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Lipid remodeling that maintains membrane fluidity across temperature,
-      restoring bilayer fluidity.
-    grounding: METPO:1016200
-  - node_id: anteiso_bcfa_shift
-    label: iso-to-anteiso branched-chain fatty acid shift
-    node_type: BIOLOGICAL_PROCESS
-    description: Long-term membrane fluidization via iso-to-anteiso branched-chain
-      fatty acid switching.
+    description: The maximum growth rate estimated from chlorophyll measurements at
+      each temperature in the comparison.
+    grounding: PATO:0001492
   edges:
-  - subject: limited_thermal_adaptation
-    predicate: confers
-    object: temperature_delta_low_trait
-    description: Limited thermal-adaptation flexibility yields a 5–10 °C temperature-delta
-      breadth.
+  - subject: maximum_growth_rate
+    predicate: associated with
+    object: growth_temperature_interval
+    description: The growth rate of CCMP 1871 rose from 0 to 4 °C and fell at 6 °C.
+      The observation at 6 °C still counts as growth.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports limited thermal-adaptation flexibility as the basis of narrow
-        breadth.
-    predicate_id: METPO:2007700
-  - subject: temperature_delta_low_trait
+    - reference: DOI:10.3354/ab00256
+      snippet: increased significantly from 0 to 4°C
+      notes: The authors report a decrease at 6 °C and a positive rate in Table 1.
+    predicate_id: biolink:associated_with
+  - subject: growth_temperature_interval
+    predicate: defines
+    object: temperature_delta_low
+    description: The two positive endpoints give a breadth of 6 − 0 = 6 °C.
+    evidence:
+    - reference: DOI:10.3354/ab00256
+      snippet: 0 to 6, and 4 to 8°C
+      notes: The first interval quoted here is for P. antarctica. The second belongs
+        to P. pouchetii.
+    predicate_id: METPO:2007500
+  - subject: temperature_delta_low
     predicate: is a
     object: temperature_delta
-    description: Temperature delta low is a quantitative bin of the temperature-delta
-      phenotype.
+    description: A width of 6 °C places this observation in the 5–10 °C temperature
+      delta class.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 5–10 °C breadth as a value within the temperature-delta
-        distribution.
+    - reference: DOI:10.3354/ab00256
+      snippet: 16–32, 0–6, and 4–8°C
+      notes: In the abstract the middle interval is for P. antarctica. The width is
+        a temperature difference.
     predicate_id: rdfs:subClassOf
-  - subject: temperature_decrease
-    predicate: causes
-    object: membrane_rigidity
-    description: Cooling reduces bilayer fluidity, inducing membrane rigidification
-      and thickening.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03925-23
-      notes: Decreasing temperature induces membrane rigidification and thickening,
-        producing a liquid-crystalline-to-gel phase transition.
-    predicate_id: biolink:causes
-  - subject: unsaturated_fatty_acids
-    predicate: contributes to
-    object: homeoviscous_adaptation
-    description: Increased membrane unsaturated fatty acids counter low-temperature
-      rigidification and restore bilayer fluidity.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: Bacteria perform homoviscous adaptation by increasing membrane unsaturated
-        fatty acids as growth temperature decreases, thereby restoring bilayer fluidity.
-    predicate_id: RO:0002326
-  - subject: homeoviscous_adaptation
-    predicate: counteracts
-    object: membrane_rigidity
-    description: Homeoviscous adaptation restores fluidity, opposing cold-induced
-      membrane rigidification.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: Homeoviscous adaptation restores bilayer fluidity against rigidification
-        as growth temperature decreases.
-  - subject: temperature_decrease
-    predicate: shifts
-    object: anteiso_bcfa_shift
-    description: Low-temperature acclimation drives iso-to-anteiso branched-chain
-      fatty acid switching for membrane fluidization.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Predominant long-term adaptation to low temperatures occurs via fluidization
-        of the membrane by chain branching, specifically iso-to-anteiso SFA switching.
-  - subject: anteiso_bcfa_shift
-    predicate: contributes to
-    object: homeoviscous_adaptation
-    description: Branched-chain fatty acid remodeling fluidizes the membrane, supporting
-      homeoviscous adaptation.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Long-term low-temperature adaptation fluidizes the membrane via introduction
-        of chain branching, a homeoviscous mechanism.
-    predicate_id: RO:0002326
-  - subject: limited_thermal_adaptation
-    predicate: limits
-    object: homeoviscous_adaptation
-    description: Impaired acyl-chain remodeling capacity constrains homeoviscous adaptation
-      flexibility, narrowing thermal breadth.
-    evidence:
-    - reference: DOI:10.1101/2023.11.10.566608
-      notes: 'Impaired homeoviscous adaptation: unable to regulate the acyl chain
-        profile to the same extent in response to temperature fluctuations.'
-    predicate_id: RO:0002212
 curation_history:
 - timestamp: '2026-05-05T01:35:46.843770+00:00'
   curator: seed_from_metpo
@@ -228,3 +165,16 @@ curation_history:
   changes: Grounded 1 causal-node grounding field(s) via mappings/node_grounding.tsv
     (METPO:1016200×1).
   llm_assisted: true
+- timestamp: '2026-12-19T03:58:54Z'
+  curator: codex
+  action: GROUND_LOW_TEMPERATURE_DELTA_IN_A_REPORTED_ANTARCTIC_GROWTH_SERIES
+  changes: Link CCMP 1871 to the 5–10 °C temperature delta class using growth at 0
+    and 6 °C. Keep the optimum at 4 °C separate and remove unsupported claims about
+    limits on membrane adaptation.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:33657
+  taxon_label: Phaeocystis antarctica
+  reference: DOI:10.3354/ab00256
+  note: CCMP 1871 from the Bellingshausen Sea grew from 0 to 6 °C in this study, a
+    span of 6 °C. The authors recorded no growth at −2 or 8 °C.

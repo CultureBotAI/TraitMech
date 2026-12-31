@@ -45,6 +45,14 @@ evidence:
     functional absence. Full text and figures were not accessed; no canonical example
     or nitrogen/sulfur mechanism is imported. Host versus plastid assimilation remains
     unresolved.
+- reference: DOI:10.1093/ismejo/wrag204
+  snippet: sequestered plastids (sPls) are no longer surrounded by the cryptophyte
+    periplast but remain cup-shaped
+  notes: Jacobs et al., Figure 1. The centrin signal outlining the prey in the feeding
+    panel disappears while the photosystem II D1 signal still outlines plastids. Loss
+    of this exterior marker suggests removal or digestion of the periplast. Its fate
+    cannot be determined from staining alone. The researchers collected the microscopy
+    and RNA samples in separate experiments.
 canonical_examples:
 - taxon_id: NCBITaxon:1112050
   taxon_label: Rapaza viridis
@@ -57,12 +65,19 @@ canonical_examples:
     Collection provenance at https://mcc.nbrp.jp/strainList.do?strainId=4475&strainNumberEn=NIES-4477
     conflicts with the primary papers on the ATCC alias; retain NIES-4477 without
     silently equating the conflicting aliases.
+- taxon_id: NCBITaxon:1132834
+  taxon_label: Mesodinium chamaeleon
+  reference: DOI:10.1093/ismejo/wrag204
+  note: Mesodinium chamaeleon NRMC-1802 acquired plastids from Storeatula major strain
+    g. Figure 1 shows cup-shaped plastids on days 1 and 2 and an enlarged plastid
+    alongside a prey nucleus on day 21. The images sample different cells, so the
+    age of an individual plastid remains unknown.
 discussions:
 - discussion_id: kleptoplasty-retention-and-hierarchy-scope
   prompt: Keep plastid retention distinct from uptake and acquired photosynthesis.
   kind: CURATION_TODO
   status: OPEN
-  rationale: This is an organism-level physiological trait, not an organelle or sequence
+  rationale: 'This is an organism-level physiological trait, not an organelle or sequence
     feature. Whole living algal endosymbionts are not equivalent to extracted plastids.
     Phagocytosis traitmech:000627 describes uptake; phagotrophy traitmech:000628 requires
     nutrient assimilation. Neither is exact. Phototrophic METPO:1000660 and mixotrophic
@@ -72,9 +87,38 @@ discussions:
     not generalized to all kleptoplasty. Retain phenotype METPO:1000059 pending a
     closer organelle-acquisition hierarchy. No fixed retention duration, plastid replication,
     complete nutritional dependence or loss of every other prey organelle is asserted.
-    No unverified synonym or ontology xref is added.
+    No unverified synonym or ontology xref is added. The two hosts illustrate why
+    the fate of the prey nucleus needs its own assessment. Rapaza loses the algal
+    nucleus during sorting. Mesodinium chamaeleon retains nuclear material alongside
+    plastids. See karyoklepty (traitmech:000630) for the separate question of nuclear
+    retention and use.
+
+
+    In Rapaza, a higher count of plastid pieces after uptake can coexist with a lower
+    count per cell after the host divides. Fission creates more pieces from one captured
+    plastid. Host division distributes those pieces among more cells. The researchers
+    observed no increase in chlorophyll per unit of culture. That measurement leaves
+    the share received by each daughter open. The observations in Mesodinium do not
+    establish this route in that ciliate.'
   posed_by: codex
   posed_date: '2026-10-05'
+  evidence:
+  - reference: DOI:10.1073/pnas.2220100120
+    snippet: the nucleus of Tetraselmis sp. was eliminated
+    notes: Karnkowska et al., Results on plastid sorting. The authors report nuclear
+      loss and refer to their supplementary Figure S3. This comparison relies on the
+      written result. The route of nuclear loss remains unresolved.
+  - reference: DOI:10.1093/ismejo/wrag204
+    snippet: a single KN remained closely associated with each plastid
+    notes: Jacobs et al., Results and Figures 1 and S1B. The authors describe close
+      association. Counts of nuclei and distinguishable plastids covary across ciliates,
+      with some points off the equality line. The counts cannot establish an invariant
+      ratio or a mechanism of inheritance.
+  - reference: DOI:10.1073/pnas.2220100120
+    snippet: The total amount of chlorophyll per unit culture did not increase
+    notes: Karnkowska et al., Results and Discussion, p. 2. The authors distinguish
+      the amount of pigment in the culture from the number of visible plastid pieces
+      in one cell. Figure S6 was outside this review.
 - discussion_id: kleptoplasty-rapaza-strain-alias-conflict
   prompt: Resolve the discordant ATCC alias with the collection.
   kind: CURATION_TODO
@@ -109,3 +153,233 @@ curation_history:
     photosynthesis, preserved the collection alias conflict and deferred unresolved
     protein groundings without inferring a causal graph.
   llm_assisted: true
+- timestamp: '2026-12-26T07:45:19Z'
+  curator: codex
+  action: CURATE_PHYSICAL_MECHANISM
+  changes: Connect separation of a prey plastid within the phagosome to its retention
+    when the host expels the remaining prey cytoplasm. Distinguish the observed sequence
+    from the membrane model. Keep donor recognition, protein import and the collection
+    alias unresolved.
+  llm_assisted: true
+- timestamp: '2026-12-27T01:44:21Z'
+  curator: codex
+  action: TRACE_PLASTID_SORTING_AND_CARGO_FATES
+  changes: Connect engulfment to phagosome formation and identify the incoming plastid
+    in the Rapaza graph. Distinguish the proposed location of sorting from observed
+    expulsion. Add Mesodinium chamaeleon as a second example of plastid retention
+    and document its accompanying prey nucleus.
+  llm_assisted: true
+- timestamp: '2026-12-27T08:48:54Z'
+  curator: codex
+  action: TRACE_PLASTID_FISSION_AND_INHERITANCE
+  changes: Distinguish the initial sorting of a prey plastid from its fission and
+    inheritance. Trace the smaller chloroplasts into daughter cells and explain why
+    their number per cell falls during repeated host division. Keep equal partition
+    and the force behind fission open.
+  llm_assisted: true
+causal_graphs:
+- graph_id: rapaza_plastid_separation
+  title: How Rapaza keeps a prey plastid and passes its pieces to daughter cells
+  description: Rapaza viridis NIES-4477 separates the plastid of an ingested Tetraselmis
+    cell from the material it expels. The plastid splits into smaller pieces. When
+    Rapaza divides, its daughters receive portions of that same algal material.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: Figure 1 in Karnkowska et al. shows engulfment, expulsion and subdivision.
+    Figure 2 illustrates the authors’ interpretation of sorting in the phagosome and
+    subsequent partition between daughters. The fixed sections show different cells.
+    They cannot trace one plastid through every division or establish equal shares.
+    Host division begins while some plastids are still dividing. The mechanism of
+    recognition, the origin of the surrounding membranes and the force behind fission
+    remain open. This account applies to the Rapaza and Tetraselmis pair.
+  physical_driver: prey_plastid_segregation_inside_phagosome
+  nodes:
+  - node_id: rapaza_prey_engulfment
+    label: phagocytosis, engulfment
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0006911
+    description: Rapaza encloses an entire Tetraselmis cell. This step ends at uptake,
+      before the prey components have different fates.
+  - node_id: rapaza_prey_phagosome
+    label: phagocytic vesicle
+    node_type: ORGANELLE
+    grounding: GO:0045335
+    description: The phagosome initially encloses the whole alga, including its plastid
+      and the cytoplasm that Rapaza later expels.
+  - node_id: rapaza_incoming_prey_plastid
+    label: plastid
+    node_type: ORGANELLE
+    grounding: GO:0009536
+    description: The plastid inside the newly ingested alga has a conspicuous large
+      pyrenoid. Older kleptoplasts can already be present elsewhere in the host.
+  - node_id: prey_plastid_segregation_inside_phagosome
+    label: Separation of the prey plastid inside the phagosome
+    node_type: BIOLOGICAL_PROCESS
+    description: The phagosome initially contains an entire algal cell. The plastid
+      separates from the rest of the ingested cytoplasm before that material leaves
+      the host.
+  - node_id: rapaza_kleptoplast_fission
+    label: plastid fission
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0043572
+    description: After sorting, the algal plastid divides into smaller pieces within
+      Rapaza. The host begins to divide during the later stages of this process.
+  - node_id: rapaza_subdivided_chloroplasts
+    label: chloroplast
+    node_type: ORGANELLE
+    grounding: GO:0009507
+    description: The smaller kleptoplasts are portions of the captured algal chloroplast.
+      Fluorescence reveals chlorophyll in the pieces. Electron microscopy shows smaller
+      pyrenoids traversed by thylakoids.
+  - node_id: rapaza_plastid_inheritance
+    label: plastid inheritance
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0009665
+    description: As Rapaza divides, daughter cells receive pieces of the plastid that
+      the parent kept from its prey. Repeated host division leaves fewer pieces per
+      cell.
+  - node_id: kleptoplasty_trait
+    label: kleptoplasty
+    node_type: TRAIT
+    description: Rapaza retains plastid material after expelling other parts of the
+      prey. Partition at cell division extends that retention into the daughter cells.
+    grounding: traitmech:000629
+  edges:
+  - subject: rapaza_prey_engulfment
+    predicate: has output
+    predicate_id: RO:0002234
+    object: rapaza_prey_phagosome
+    description: Engulfment forms the phagosome that encloses the prey.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: R. viridis captures and engulfs cells of Tetraselmis sp., forming the
+        phagosome
+      notes: Karnkowska et al., Figure 1A–C. The authors identify phagosome formation
+        during capture of the alga.
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: The cell of Tetraselmis is entirely contained within the phagosome
+        of R. viridis
+      notes: Figure 1M. An early electron micrograph shows the complete algal cell
+        within the compartment. The section establishes enclosure. Retention becomes
+        evident only after the host expels other prey material.
+  - subject: rapaza_prey_phagosome
+    predicate: contains process
+    predicate_id: BFO:0000067
+    object: prey_plastid_segregation_inside_phagosome
+    description: The authors place separation of the plastid from the surrounding
+      prey cytoplasm inside this phagosome.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: R. viridis segregates the plastid of the ingested Tetraselmis from
+        the other cytoplasmic components within the phagosome
+      notes: Figure 2B interprets the enclosed prey in Figure 1M and the expulsion
+        in Figure 1D–F. The drawing locates sorting inside the compartment. The images
+        leave the detailed membrane rearrangements unresolved.
+  - subject: rapaza_incoming_prey_plastid
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: prey_plastid_segregation_inside_phagosome
+    description: The plastid separated from the prey cytoplasm belongs to the newly
+      engulfed alga.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: a whole Tetraselmis cell containing its plastid (TP)
+      notes: Figure 1M labels the incoming plastid TP and its large pyrenoid Tpy.
+        The same section distinguishes previously captured kleptoplasts labeled kP.
+        Figure 1D–F and the accompanying Results identify which part of the prey Rapaza
+        keeps.
+  - subject: prey_plastid_segregation_inside_phagosome
+    predicate: causes
+    predicate_id: biolink:causes
+    object: kleptoplasty_trait
+    description: Physical separation keeps the plastid out of the material expelled
+      by Rapaza. The host therefore retains the plastid after it has discarded the
+      rest of the prey cytoplasm.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: the plastid of Tetraselmis sp. was sorted and segregated from the other
+        cellular material
+      notes: Karnkowska et al., Results, page 2. The authors describe separation within
+        the first half hour after ingestion. They report that the rest of the material
+        subsequently leaves the cell.
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: R. viridis excretes the ingested cytoplasmic components of the Tetraselmis,
+        except the plastid
+      notes: Figure 1D–F, page 3. The authors identify expulsion in the half-hour
+        to one-hour window. Panels G–L show plastid material in the host at later
+        times. Uptake alone would leave the fate of the plastid unresolved.
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: R. viridis segregates the plastid of the ingested Tetraselmis from
+        the other cytoplasmic components within the phagosome
+      notes: Figure 2B, page 4. The drawing interprets the sequence in Figure 1. It
+        locates the separation inside the phagosome. The membrane rearrangements depicted
+        in the drawing remain a model.
+  - subject: rapaza_incoming_prey_plastid
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: rapaza_kleptoplast_fission
+    description: The plastid that Rapaza separated from the rest of the prey undergoes
+      fission inside the host.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: the segregated kleptoplast was subdivided into smaller pieces
+      notes: Karnkowska et al. follow the fate of the newly captured plastid after
+        sorting. Figure 1M also shows older plastids, so a count of all plastids cannot
+        identify which ones came from this meal.
+  - subject: rapaza_kleptoplast_fission
+    predicate: has output
+    predicate_id: RO:0002234
+    object: rapaza_subdivided_chloroplasts
+    description: Fission produces smaller chloroplasts from the captured one. A rise
+      in their number alone says little about how much plastid material the host has.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: resulted in the presence of ≤10 small pieces of kleptoplast in a single
+        R. viridis cell
+      notes: Figure 1G–L pairs light microscopy with chlorophyll fluorescence at 6,
+        10 and 14 hours. The authors report up to ten pieces during fission. This
+        count describes one host cell and sets no limit on the number passed to either
+        daughter.
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: formation of multiple smaller pyrenoids that contain pyrenoid-penetrated
+        thylakoids
+      notes: The electron micrographs show internal features of the smaller plastids.
+        The pyrenoids lie inside chloroplasts. Counting pyrenoids would answer a different
+        question from counting chloroplasts.
+  - subject: rapaza_subdivided_chloroplasts
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: rapaza_plastid_inheritance
+    description: The host apportions the resulting pieces between its daughter cells
+      as it divides.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: the subdivided kleptoplasts were simply apportioned among the daughter
+        cells of R. viridis
+      notes: Karnkowska et al. report partition during host division. Figure 2C–D
+        illustrates their interpretation. The drawing gives no measured ratio between
+        daughters.
+    - reference: DOI:10.1038/s41467-026-70516-x
+      snippet: kleptoplasts containing one or more pyrenoids are inherited by daughter
+        cells during exponential growth
+      notes: Kashiyama et al. summarize inheritance in a schematic. This is a second
+        account of the process. It supplies no independent count of plastids in paired
+        daughters.
+  - subject: rapaza_plastid_inheritance
+    predicate: causes
+    predicate_id: biolink:causes
+    object: kleptoplasty_trait
+    description: Partition gives daughters material from the plastid their parent
+      retained. This explains persistence across host division. Initial retention
+      already occurred when the parent sorted the prey.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: the multiplied kleptoplasts are distributed to the daughter cells with
+        no increase in size
+      notes: The daughters receive portions of a previously captured plastid. This
+        explains how they can retain that material without making a new plastid.
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: the number of kleptoplasts per cell decreased as cell division was
+        repeated
+      notes: The decline limits how long partition alone can account for retention.
+        Neither permanent inheritance nor a fixed number of divisions follows from
+        the comparison.

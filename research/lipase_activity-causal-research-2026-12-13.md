@@ -1,0 +1,7 @@
+# Lipase activity: representative extracellular LipA hydrolysis
+
+The graph separates the EstA/EstB protein family, triacylglycerol-lipase molecular function and cellular production phenotype. It represents the first triglyceride cleavage to diacylglycerol and fatty acid, with water as an inferred chemical input. Further monoacylglycerol formation is documented without asserting complete glycerol release or growth on the substrate.
+
+[Lesuisse et al.](https://doi.org/10.1111/j.1432-1033.1993.tb18127.x) provide purified-enzyme and product evidence. [Eggert et al.](https://doi.org/10.1016/S0014-5793(01)02665-5) distinguish native LipA secretion from LipB regulation and mutant behavior. The [LipA structure](https://doi.org/10.1006/jmbi.2001.4659) supports catalytic-site geometry and absence of a lid; its substrate complex is modeled. Current [P37957](https://www.uniprot.org/uniprotkb/P37957/entry) is a versioned reference with explicit historical sequence limits.
+
+The [Savalia screening study](https://doi.org/10.22207/JPAM.16.4.27) supplies the HAL-2 example with its S113 naming uncertainty. The [Carrazco-Palafox method](https://doi.org/10.1016/j.mex.2018.01.004) makes the lipase/esterase screening boundary explicit. The source manifest records thirteen verified original objects, eleven exact evidence occurrences and pending library publication. Definition, hierarchy and PROPOSED disposition are retained.

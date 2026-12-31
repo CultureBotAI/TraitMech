@@ -16,39 +16,56 @@ synonyms:
   source: DOI:10.1016/j.bbapap.2008.08.012
 evidence:
 - reference: DOI:10.1016/j.bbapap.2008.08.012
-  snippet: use the reductive acetyl-CoA or Wood-Ljungdahl pathway as their main mechanism
-    for energy conservation and for synthesis of acetyl-CoA and cell carbon from CO2
-  notes: Ragsdale & Pierce (2008) review the enzymology and bioenergetics of the Wood–Ljungdahl
-    pathway.
-- reference: DOI:10.1128/AEM.02473-10
-  notes: Berg review places the reductive acetyl-CoA (Wood-Ljungdahl) pathway among
-    the recognized autotrophic carbon-fixation pathways.
+  snippet: acetyl-CoA synthesis
+  notes: Sections III-V support reductive bacterial carbon fixation and distinguish
+    the acetyl-CoA endpoint from subsequent acetate formation. The represented core
+    does not independently establish every variant in the preserved broad definition.
+- reference: DOI:10.1073/pnas.220404397
+  snippet: CO oxidation activity
+  notes: Primary cloning/reconstitution work supports subunit identity, activation
+    and exchange/oxidation activity. It does not directly measure a complete forward
+    CO2-to-acetate pathway. The graph separately cites Seravalli for forward product
+    formation.
 canonical_examples:
 - taxon_id: NCBITaxon:1525
   taxon_label: Neomoorella thermoacetica
-  note: Model acetogen used to elucidate the reductive acetyl-CoA / Wood-Ljungdahl
-    pathway (formerly Moorella/Clostridium thermoaceticum).
-  reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC2575129/
+  reference: DOI:10.1016/j.bbapap.2008.08.012
+  note: The review describes M. thermoacetica as a model acetogen and the organism
+    used to resolve the bacterial reductive pathway. Current N. thermoacetica naming
+    is independently checked in P27988. Native DSM521 and recombinant host preparations
+    in the separate primary ACS study are not identical stocks.
 causal_graphs:
 - graph_id: wood_ljungdahl_reductive_acetyl_coa
-  title: Wood-Ljungdahl pathway reduces 2 CO2 to acetyl-CoA
-  description: Evidence-backed causal sketch linking reduction of two CO2 molecules
-    into acetyl-CoA via the reductive acetyl-CoA pathway.
+  title: Reductive acetyl-CoA pathway with directly tested ACS condensation
+  description: Separate protein, activity, pathway and phenotype evidence while preserving
+    their organism and assay boundaries.
   scope_status: MECHANISTIC
-  scope_notes: Represents the methyl and carbonyl branches through acetyl-CoA formation,
-    with an explicit alpha-subunit protein exemplar for the CODH/ACS complex; energetic
-    variants outside this canonical acetogen route are not generalized.
+  scope_notes: The folate-dependent bacterial branches are review-supported context;
+    direct primary evidence concerns ACS condensation in native M. thermoacetica DSM521
+    and a distinct recombinant E. coli preparation. Loke exchange assays do not measure
+    net forward acetyl-CoA synthesis. P27988 is a current component reference, not
+    a verified historical construct. The represented chemical inputs/outputs are not
+    a fully speciated carrier equation, and no elementary nickel-state cycle is asserted.
+    The reductive pathway ends at acetyl-CoA; downstream acetate reactions are separate.
+    Where present, Rnf/phenotype edges concern A. woodii DSM1030, not a composite
+    single-organism pathway. Mutant residual acetate, conditional product panels and
+    incomplete assay recovery remain explicit. No fixed ATP yield, universal Rnf/Ech
+    architecture or full archaeal variant coverage is claimed. Source text/captions
+    were inspected with the retained access limitations; original figure pixels and
+    raw data were unavailable.
   nodes:
-  - node_id: wood_ljungdahl_trait
+  - node_id: wood_ljungdahl_pathway_trait
     label: Wood-Ljungdahl pathway
     node_type: TRAIT
+    description: The maintained trait concept. The represented bacterial examples
+      do not establish every organism, substrate or energetic variant.
     grounding: traitmech:000022
-    description: Reductive acetyl-CoA pathway combining 2 CO2 into acetyl-CoA.
   - node_id: wood_ljungdahl_pathway
     label: Wood-Ljungdahl pathway
     node_type: PATHWAY
-    grounding: GO:0030634
-    description: Acetyl-CoA biosynthetic process from carbon dioxide.
+    description: Reductive carbon fixation by the acetyl-CoA pathway, ending at acetyl-CoA.
+      The represented folate-dependent bacterial route is distinct from downstream
+      acetate production and reverse acetyl-CoA oxidation.
     related_records:
     - corpus: PathwayMech
       identifier: WikiPathways:WP5019
@@ -58,58 +75,29 @@ causal_graphs:
         for acetogenesis; the bacterial exemplar does not establish archaeal variants.
         No exact equivalence or transfer of organism scope is asserted.'
       source_version: aa305727458c44ab05614901334540e2c87a9f3a
-  - node_id: carbon_dioxide
-    label: carbon dioxide
-    node_type: CHEMICAL
-    grounding: CHEBI:16526
-    description: Inorganic carbon substrate reduced to acetyl-CoA.
+    grounding: GO:0030634
   - node_id: methyl_branch
-    label: methyl branch
+    label: folate-dependent methyl branch
     node_type: PATHWAY
-    description: Eastern branch of WLP reducing CO2 stepwise to methyl-tetrahydrofolate.
+    description: Bacterial route through formate, formyl-, methenyl-, methylene- and
+      methyl-folate, followed by transfer to the corrinoid carrier. ATP use, cofactors
+      and reductant modules are summarized rather than assigned universally.
   - node_id: carbonyl_branch
-    label: carbonyl branch
+    label: carbonyl branch CO formation
     node_type: PATHWAY
-    description: Western branch of WLP reducing CO2 to CO at the CODH/ACS complex.
-  - node_id: formate_dehydrogenase
-    label: formate dehydrogenase (FDH)
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme reducing CO2 to formate, the first step of the WLP methyl
-      branch.
-    grounding: GO:0009326
-  - node_id: formate
-    label: formate
-    node_type: CHEMICAL
-    description: C1 intermediate produced by reduction of CO2 in the methyl branch.
-  - node_id: formyl_thf_synthetase
-    label: formyl-THF synthetase (FTS/Fhs)
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme forming formyl-THF from formate, consuming one ATP.
-    grounding: GO:0004329
-  - node_id: atp
-    label: ATP
-    node_type: CHEMICAL
-    description: Adenosine triphosphate consumed during formate activation in the
-      WLP.
-  - node_id: methyltransferase
-    label: methyltransferase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme transferring the methyl group onto the corrinoid iron-sulfur
-      protein.
-    grounding: GO:0102036
-  - node_id: cofesp
-    label: corrinoid iron-sulfur protein (CoFeSP)
-    node_type: GENE_OR_PROTEIN
-    description: Corrinoid iron-sulfur protein carrying the methyl group to ACS.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: CoFeSP is a multisubunit corrinoid iron-sulfur carrier; no checked
-      single semantic family or complex term exactly covers the combined carrier represented
-      by this node.
+    description: CO2 reduction to CO by the CODH component in the represented bacterial
+      route; this is not the ACS alpha-subunit reaction.
   - node_id: acetyl_coa_synthase
-    label: acetyl-CoA synthase (ACS)
+    label: ACS catalytic protein component
     node_type: GENE_OR_PROTEIN
-    description: Enzyme condensing CO, methyl-CoFeSP and CoA into acetyl-CoA.
-    grounding: GO:0043884
+    description: ACS component performing condensation. The combined CODH/ACS assembly,
+      ACS catalytic activity and reference alpha protein are distinct.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0043884 is an activity, not a protein. The checked IPR004461
+      candidate has divergent subunit nomenclature and mixed functional description,
+      so it is not asserted as an exact component grounding.
+    gene_symbols:
+    - acsB
     protein_examples:
     - uniprot_id: UniProtKB:P27988
       protein_label: Carbon monoxide dehydrogenase/acetyl-CoA synthase subunit alpha
@@ -117,173 +105,206 @@ causal_graphs:
       taxon_id: NCBITaxon:1525
       taxon_label: Neomoorella thermoacetica
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 126
+      retrieved_on: '2026-12-12'
+      entry_version: 127
       sequence_version: 1
-      role: Alpha subunit that combines CO, CoA, and the CoFeSP-borne methyl group
-        to form acetyl-CoA; this accession is one component of the alpha2-beta2 CODH/ACS
-        complex.
+      role: Reference ACS alpha component from N. thermoacetica; acsB is the paper-based
+        gene name, not a field supplied by this native entry. This is not the full
+        CODH/ACS complex or an authenticated historical construct. Native DSM521 and
+        separately expressed BL21 preparations in Seravalli are distinct from the
+        Loke JM109 preparation.
       evidence:
       - reference: DOI:10.1073/pnas.220404397
-        snippet: Genes acsA and acsB encode the beta and alpha subunits
-        notes: The primary cloning and reconstitution study identifies acsB as the
-          alpha component and tests active AcsAB from C. thermoaceticum; UniProtKB
-          P27988 verifies the reviewed current taxon mapping.
+        notes: Methods, Table 1 and Results support recombinant subunit identity and
+          activation/exchange assays, not a measured complete forward acetogenic pathway.
+          Historical residue numbering is not mapped to the current reference. Forward
+          product formation is supported separately by the Seravalli edge evidence;
+          this reference does not itself establish net forward synthesis.
+        snippet: CO/acetyl-CoA exchange
+  - node_id: acs_activity
+    label: CO-methylating acetyl-CoA synthase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Forward acetyl-CoA formation in the selected native and recombinant
+      preparations; the native GO/UniProt equation is written in the reverse direction.
+    grounding: GO:0043884
+  - node_id: carbon_dioxide
+    label: carbon dioxide
+    node_type: CHEMICAL
+    description: Carbon source for the two summarized reductive branches.
+    grounding: CHEBI:16526
+  - node_id: carbon_monoxide
+    label: carbon monoxide
+    node_type: CHEMICAL
+    description: Carbonyl input to ACS. Free CO reference identity does not specify
+      an enzyme-bound metal-carbonyl state or whole-cell CO growth.
+    grounding: CHEBI:17245
+  - node_id: coa
+    label: coenzyme A(4-)
+    node_type: CHEMICAL
+    description: CoA substrate, represented by the checked tetraanion; assay-dominant
+      protonation is not measured.
+    grounding: CHEBI:57287
   - node_id: acetyl_coa
-    label: acetyl-CoA
+    label: acetyl-CoA(4-)
     node_type: CHEMICAL
-    description: Central product of the WLP, the convergence point of both branches.
-  - node_id: tetrahydrofolate
-    label: tetrahydrofolate (THF)
+    description: Acetyl-CoA product, represented by the checked tetraanion rather
+      than the older neutral reference.
+    grounding: CHEBI:57288
+  - node_id: methyl_cfesp
+    label: methylated corrinoid iron-sulfur carrier
     node_type: CHEMICAL
-    description: C1 carrier cofactor of the WLP methyl branch.
-  - node_id: net_zero_atp_slp
-    label: zero net ATP from substrate-level phosphorylation
-    node_type: QUALITY
-    description: 'Energetic property: formate activation offsets SLP so the WLP nets
-      zero ATP.'
+    description: Protein-bound methyl donor used in the ACS experiment. CHEBI:85035
+      denotes only a methyl-cobalt moiety and is not an exact identity for this complete
+      carrier.
+  - node_id: demethylated_cfesp
+    label: demethylated corrinoid iron-sulfur carrier
+    node_type: CHEMICAL
+    description: Carrier after methyl transfer; the complete ligated protein state
+      is not equated with monatomic cobalt(I) CHEBI:85033. Detailed activation/redox
+      cycling is outside this graph.
   edges:
-  - subject: wood_ljungdahl_pathway
-    predicate: confers
-    object: wood_ljungdahl_trait
-    description: The reductive acetyl-CoA pathway underlies the trait.
+  - subject: acetyl_coa_synthase
+    predicate: catalyzes
+    object: acs_activity
+    description: The ACS component catalyzes the condensation reaction.
+    evidence:
+    - reference: DOI:10.1074/jbc.M709470200
+      notes: Methods and Results, native and recombinant ACS preparations and radiolabeled
+        product recovery; not sequence authentication.
+      snippet: condensation
+    predicate_id: biolink:catalyzes
+  - subject: acs_activity
+    predicate: has input
+    object: carbon_monoxide
+    description: Selected substrate of the forward ACS condensation.
+    evidence:
+    - reference: DOI:10.1074/jbc.M709470200
+      notes: Pulse-chase experiments and acetyl-CoA HPLC recovery. Dephospho-CoA is
+        a separate surrogate; isotope recovery is not total net product yield.
+      snippet: carbonylation
+    predicate_id: RO:0002233
+  - subject: acs_activity
+    predicate: has input
+    object: coa
+    description: Selected substrate of the forward ACS condensation.
+    evidence:
+    - reference: DOI:10.1074/jbc.M709470200
+      notes: Pulse-chase experiments and acetyl-CoA HPLC recovery. Dephospho-CoA is
+        a separate surrogate; isotope recovery is not total net product yield.
+      snippet: substrates, CoA
+    predicate_id: RO:0002233
+  - subject: acs_activity
+    predicate: has input
+    object: methyl_cfesp
+    description: Selected substrate of the forward ACS condensation.
+    evidence:
+    - reference: DOI:10.1074/jbc.M709470200
+      notes: Pulse-chase experiments and acetyl-CoA HPLC recovery. Dephospho-CoA is
+        a separate surrogate; isotope recovery is not total net product yield.
+      snippet: methylated CFeSP
+    predicate_id: RO:0002233
+  - subject: acs_activity
+    predicate: has output
+    object: acetyl_coa
+    description: Labeled carbon is recovered in acetyl-CoA.
+    evidence:
+    - reference: DOI:10.1074/jbc.M709470200
+      notes: Results, native/recombinant enzyme pulse-chase assays; distinct from
+        the CO/acetyl-CoA exchange assay and from complete CO2 fixation.
+      snippet: acetyl-CoA synthesis
+    predicate_id: RO:0002234
+  - subject: acs_activity
+    predicate: has output
+    object: demethylated_cfesp
+    description: Methyl transfer leaves the demethylated corrinoid carrier.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043884
+      notes: Native GO reaction definition identifies the demethylated carrier side
+        of the reversible reaction. Forward direction is supported by the separately
+        cited primary condensation experiments; direct isolated carrier-state recovery
+        is not claimed.
+      snippet: Co(I)-[corrinoid Fe-S protein]
+    predicate_id: RO:0002234
+  - subject: methyl_branch
+    predicate: has input
+    object: carbon_dioxide
+    description: CO2 supplies carbon to this reductive branch.
     evidence:
     - reference: DOI:10.1016/j.bbapap.2008.08.012
-      snippet: use the reductive acetyl-CoA or Wood-Ljungdahl pathway as their main
-        mechanism for energy conservation and for synthesis of acetyl-CoA and cell
-        carbon from CO2
-      notes: Ragsdale & Pierce review the Wood-Ljungdahl pathway as the reference
-        reductive acetyl-CoA pathway.
-    predicate_id: METPO:2007700
-  - subject: carbon_dioxide
-    predicate: fixed by
-    object: wood_ljungdahl_trait
-    description: Two molecules of CO2 are fixed and combined into acetyl-CoA.
+      notes: 'Sections V.A and V.B: reviewed bacterial pathway chemistry, not new
+        direct measurements in the selected ACS study.'
+      snippet: carbon dioxide
+    predicate_id: RO:0002233
+  - subject: methyl_branch
+    predicate: has output
+    object: methyl_cfesp
+    description: The branch supplies one of the ACS carbon inputs.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: WLP is the key pathway for acetogens to fix CO2 and generate acetate
-      notes: Berg places Wood-Ljungdahl among the recognized autotrophic carbon-fixation
-        pathways.
-    predicate_id: METPO:2007404
-  - subject: wood_ljungdahl_pathway
-    predicate: has part
-    object: methyl_branch
-    description: The WLP comprises a methyl (eastern) branch.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: WLP consists of two branches, the methyl branch and the carbonyl branch
-      notes: 'The Wood-Ljungdahl pathway is a two-branch autotrophic CO2 fixation
-        pathway: a methyl branch and a carbonyl branch.'
-  - subject: wood_ljungdahl_pathway
-    predicate: has part
-    object: carbonyl_branch
-    description: The WLP comprises a carbonyl (western) branch.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: The carbonyl-branch involves a single reaction facilitated by a multi-component
-        enzyme complex
-      notes: The Wood-Ljungdahl pathway is a two-branch autotrophic CO2 fixation pathway
-        with a carbonyl branch.
-  - subject: formate_dehydrogenase
-    predicate: reduces
+    - reference: DOI:10.1016/j.bbapap.2008.08.012
+      notes: 'Sections V.A and V.B: summarized folate/methyl transfer and CODH chemistry.
+        Species-specific cofactors are not universalized.'
+      snippet: methyltransferase
+    predicate_id: RO:0002234
+  - subject: carbonyl_branch
+    predicate: has input
     object: carbon_dioxide
-    description: 'FDH reduces CO2 to formate, the first methyl-branch step (product:
-      formate node).'
+    description: CO2 supplies carbon to this reductive branch.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: reduction of CO2 to formate catalyzed by formate dehydrogenase (FDH)
-      notes: Formate dehydrogenase (FDH) reduces CO2 to formate; canonical bacterial
-        WLP step.
-    predicate_id: METPO:2007802
-  - subject: formate_dehydrogenase
-    predicate: produces
-    object: formate
-    description: FDH-catalyzed reduction of CO2 yields formate.
+    - reference: DOI:10.1016/j.bbapap.2008.08.012
+      notes: 'Sections V.A and V.B: reviewed bacterial pathway chemistry, not new
+        direct measurements in the selected ACS study.'
+      snippet: carbon dioxide
+    predicate_id: RO:0002233
+  - subject: carbonyl_branch
+    predicate: has output
+    object: carbon_monoxide
+    description: The branch supplies one of the ACS carbon inputs.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: the first reaction of methyl branch is the reduction of CO2 to formate
-      notes: Formate dehydrogenase (FDH) reduces CO2 to formate.
-    predicate_id: METPO:2007800
-  - subject: formyl_thf_synthetase
-    predicate: requires
-    object: atp
-    description: Formyl-THF synthetase consumes one ATP to activate formate.
+    - reference: DOI:10.1016/j.bbapap.2008.08.012
+      notes: 'Sections V.A and V.B: summarized folate/methyl transfer and CODH chemistry.
+        Species-specific cofactors are not universalized.'
+      snippet: carbon monoxide
+    predicate_id: RO:0002234
+  - subject: methyl_branch
+    predicate: part of
+    object: wood_ljungdahl_pathway
+    description: This component belongs to the represented reductive pathway.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: catalyzed by formyl-THF synthetase (FTS) and consuming one ATP
-      notes: Formyl-THF synthetase (FTS) forms formyl-THF, consuming one ATP.
-  - subject: methyltransferase
-    predicate: transfers methyl to
-    object: cofesp
-    description: Methyltransferase transfers the methyl group onto the corrinoid iron-sulfur
-      protein.
+    - reference: DOI:10.1016/j.bbapap.2008.08.012
+      notes: Sections IV-V and Figure 1 caption; original figure pixels and underlying
+        cited experiments are not independently inspected.
+      snippet: Wood-Ljungdahl
+    predicate_id: biolink:part_of
+  - subject: carbonyl_branch
+    predicate: part of
+    object: wood_ljungdahl_pathway
+    description: This component belongs to the represented reductive pathway.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: the methyl group of methyl-THF is transferred to a corrinoid iron-sulfur-containing
-        protein (CoFeSP) via the methyltransferase (MT)
-      notes: Methyltransferase transfers the methyl onto a corrinoid iron-sulfur protein
-        (CoFeSP).
-  - subject: acetyl_coa_synthase
-    predicate: produces
-    object: acetyl_coa
-    description: ACS condenses CO, methyl-CoFeSP and CoA into acetyl-CoA, the terminal
-      WLP step.
+    - reference: DOI:10.1016/j.bbapap.2008.08.012
+      notes: Sections IV-V and Figure 1 caption; original figure pixels and underlying
+        cited experiments are not independently inspected.
+      snippet: Wood-Ljungdahl
+    predicate_id: biolink:part_of
+  - subject: acs_activity
+    predicate: part of
+    object: wood_ljungdahl_pathway
+    description: This component belongs to the represented reductive pathway.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: converts CO, methyl-CoFeSP and CoA into acetyl-CoA
-      notes: ACS combines CO, methyl-CoFeSP and CoA into acetyl-CoA; central terminal
-        step of WLP.
-    predicate_id: METPO:2007800
-  - subject: tetrahydrofolate
-    predicate: functions as C1 carrier in
-    object: methyl_branch
-    description: THF serves as the C1 carrier of the WLP methyl branch.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: Formate then undergoes a reaction with tetrahydrofolate (THF) to form
-        formyl-THF
-      notes: WLP converts two CO2 to one acetyl-CoA using THF as the C1 carrier.
+    - reference: DOI:10.1016/j.bbapap.2008.08.012
+      notes: Sections IV-V and Figure 1 caption; original figure pixels and underlying
+        cited experiments are not independently inspected.
+      snippet: acetyl-CoA synthesis
+    predicate_id: biolink:part_of
   - subject: wood_ljungdahl_pathway
-    predicate: has quality
-    object: net_zero_atp_slp
-    description: Formate activation offsets SLP so the WLP nets zero ATP by substrate-level
-      phosphorylation.
+    predicate: confers
+    object: wood_ljungdahl_pathway_trait
+    description: Reductive acetyl-CoA synthesis supplies the represented pathway contribution.
     evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: the activation of formate consumes one ATP, resulting in zero net ATP
-        yield through SLP
-      notes: Activation of formate consumes one ATP, so substrate-level phosphorylation
-        nets zero ATP.
-  - subject: formyl_thf_synthetase
-    predicate: contributes to
-    object: wood_ljungdahl_pathway
-    description: Formyl-THF synthetase performs the ATP-consuming formate step.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: The second step is the reaction of formate with tetrahydrofolate (THF),
-        catalyzed by formyl-THF synthetase (FTS) and consuming one ATP
-      notes: Verified against the freely available article PDF.
-    predicate_id: RO:0002326
-  - subject: methyltransferase
-    predicate: contributes to
-    object: wood_ljungdahl_pathway
-    description: The methyltransferase loads the WLP corrinoid protein.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: the methyl group of methyl-THF is transferred to a corrinoid iron-sulfur-containing
-        protein (CoFeSP) via the methyltransferase (MT)
-      notes: Verified against the freely available article PDF.
-    predicate_id: RO:0002326
-  - subject: acetyl_coa_synthase
-    predicate: contributes to
-    object: wood_ljungdahl_pathway
-    description: CODH/ACS performs the acetyl-CoA-forming WLP step.
-    evidence:
-    - reference: DOI:10.3389/fbioe.2024.1395540
-      snippet: In the final step of WLP, the bi-functional CODH/ACS enzyme complex
-        catalyzes the reaction that converts CO, methyl-CoFeSP and CoA into acetyl-CoA
-      notes: Verified against the freely available article PDF.
-    predicate_id: RO:0002326
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0030634
+      notes: Native GO definition identifies this reductive carbon-fixation pathway.
+        It does not establish all taxonomic or bioenergetic variants.
+      snippet: carbon dioxide fixation
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-08-23T09:09:00Z'
   curator: codex
@@ -403,3 +424,45 @@ curation_history:
     match definition_source (Cycle 2 Stage 5 remediation of F-DEF-SRC-WOOD-LJUNGDAHL-011
     in group G-C2S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #1995).'
   llm_assisted: true
+- timestamp: '2026-12-12T07:34:16Z'
+  curator: codex
+  action: CURATE_ACETOGENIC_CHEMISTRY_AND_PHYSIOLOGY
+  changes: Separated ACS protein from catalytic activity, complete methylated/demethylated
+    corrinoid carriers, CO and CoA inputs, and acetyl-CoA output. Seravalli2008 forward
+    product measurements are distinct from Loke2000 recombinant exchange/oxidation
+    assays; current P27988 is a component reference rather than an authenticated historical
+    construct. Kept bacterial reductive pathway context distinct from downstream acetate
+    formation and organism-specific physiology. Preserved identifiers, definitions
+    and definition sources, hierarchy, synonyms, mapping status, graph IDs, pinned
+    WP5019 links and all prior history. Corrected evidence wording and replaced exemplar
+    references with actually inspected sources without invalidating the older publications.
+    Reviewed 24 locally retained source objects and 71 excerpt occurrences across
+    this three-record batch. Native GO/ChEBI identities are distinguished from organism-specific
+    experiments; IPR004461 and cobalt moieties are not asserted as exact protein/carrier
+    groundings. No exact nickel-state mechanism, historical sequence, fixed ATP/ion
+    yield or universal Rnf architecture is claimed. Source-copy extraction and abstract-only
+    limitations are explicit; original figure pixels and raw measurements were unavailable.
+    Source publication through Drive remains pending. No paid research, delegation
+    or independent sign-off is claimed. Represented the folate-dependent bacterial
+    methyl branch, carbonyl branch and ACS condensation. Branch summaries are secondary-review
+    evidence and the pathway ends at acetyl-CoA; complete archaeal cofactor variants
+    and detailed organism-matched branch mechanisms remain an OPEN discussion.
+  llm_assisted: true
+discussions:
+- discussion_id: wood-ljungdahl-pathway-primary-chemistry-and-physiology-boundaries
+  status: OPEN
+  kind: KNOWLEDGE_GAP
+  posed_by: codex
+  posed_date: '2026-12-12'
+  prompt: Extend the summarized bacterial branches with organism-matched primary evidence
+    for cofactor coupling, carrier-state identities and energetic variants.
+  rationale: The selected primary evidence separates forward ACS product formation
+    from recombinant exchange assays. The review supports the pathway context but
+    its tentative energy-coupling and gene assignments are not converted into established
+    mechanism. Whole carrier structures, exact historical sequences, uninspected figure
+    pixels and complete product/energy balances remain unresolved. The preserved definition
+    has broader scope than this representative bacterial graph. The exemplar now uses
+    the inspected review instead of treating the previously linked genome paper as
+    newly authenticated.
+  attaches_to:
+  - causal_graphs#wood_ljungdahl_reductive_acetyl_coa

@@ -30,17 +30,29 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (nitrite-respiration-causal-graph-source-gap)
     documenting the source-limited mechanism gap for causal_graphs.
   llm_assisted: true
+- timestamp: '2026-12-11T03:29:56Z'
+  curator: codex
+  action: CURATE_NRF_NAP_CAUSAL_GRAPH
+  changes: Added a bounded Wolinella NrfAH nitrite-respiratory mechanism with separate
+    family, activity, chemical and trait nodes, native reference examples and genotype-qualified
+    N2 material. Inspected original Simon2000/2001/2003 papers, all main figures/tables
+    and native identity records; retained construct-polarity, artificial-donor, no-cognate-rescue
+    and stock-identity limits, including the NrfA residue45 reference conflict. No
+    isolated-protein sufficiency, resolved Nap donor chain, direct proton pumping
+    or ATP yield is claimed. Updated OPEN follow-up scope and preserved definition,
+    synonyms, hierarchy and mapping status.
+  llm_assisted: true
 discussions:
 - discussion_id: nitrite-respiration-causal-graph-source-gap
-  prompt: Add a second independent evidence snippet covering electron donation or
-    proton-motive-force coupling alongside NrfA/NirS/NirK nitrite reduction and a
-    strain-matched canonical example before constructing causal_graphs.
+  prompt: Extend the representative NrfAH branch with source-backed alternative nitrite-respiration
+    pathways and complete native donor-chain/energy-coupling steps.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The current record carries a single evidence item (DOI:10.1074/jbc.M709090200)
-    on Escherichia coli NrfA reduction of nitrite to ammonium; a connected multi-edge
-    graph requires at least two independent verbatim snippets so no single quote is
-    reused or clause-split across edges.
+  rationale: The source-backed Wolinella NrfAH catalytic, electron-delivery and conditional
+    respiratory branch is now represented. The broader gap remains open for NirS/NirK
+    routes, complete native donor chains, direct energy-coupling measurements and
+    experimentally verified stock identities. Do not generalize the purified E. coli
+    electrochemistry in the older record evidence to the Wolinella mutant experiments.
   posed_by: claude
   posed_date: '2026-10-21'
   evidence:
@@ -51,3 +63,205 @@ discussions:
     explanation: Existing record-level evidence supports the high-level metabolic
       trait definition but does not provide multi-step enzymatic mechanism quotes
       for a connected causal graph.
+  attaches_to:
+  - causal_graphs#nitrite_respiration_nrfah_ammonification
+causal_graphs:
+- graph_id: nitrite_respiration_nrfah_ammonification
+  title: NrfAH-mediated respiratory nitrite ammonification
+  description: NrfH electron delivery, NrfA catalytic activity and a conditional respiratory
+    phenotype are represented with distinct protein, activity, chemical and trait
+    nodes.
+  scope_status: MECHANISTIC
+  scope_notes: One Wolinella branch supported by purified preparations, whole-chain
+    reconstitution and separate genotype-qualified growth/activity controls. N2 and
+    stopH are engineered backgrounds; current UniProt strains and original deposition
+    sequences are not treated as identical experimental stocks. The NrfA residue45
+    reference conflict is explicit. Detailed heme transfer, membrane topology, direct
+    NrfH proton pumping, ATP yield, complete formate-oxidation machinery and NirS/NirK
+    branches remain outside this graph.
+  nodes:
+  - node_id: nrfA
+    label: NrfA cytochrome c nitrite reductase
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR017570
+    gene_symbols:
+    - nrfA
+    description: Taxon-agnostic subunit family, represented by a checked Wolinella
+      reference. NrfA supplies catalytic nitrite-reducing activity; physiological
+      electron donation additionally requires partner machinery.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9S1E5
+      protein_label: Cytochrome c-552
+      gene_symbol: nrfA
+      taxon_id: NCBITaxon:273121
+      taxon_label: Wolinella succinogenes (strain ATCC 29543 / DSM 1740 / CCUG 13145
+        / JCM 31913 / LMG 7466 / NCTC 11488 / FDC 602W)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 165
+      sequence_version: 2
+      role: Current Wolinella reference for the nrfA subunit, linked natively to the
+        inspected Simon2000 paper and AJ245540. The original AJ245540/CAB53160.1 translation
+        has Lys45 whereas this current reference has Glu45; it is not an exact sequence
+        copy of that experimental deposition. The paper/deposit species identity and
+        the database strain assignment remain distinct.
+      evidence:
+      - reference: DOI:10.1046/j.1365-2958.2000.01742.x
+        snippet: NrfA
+        notes: The original study identifies the subunit in purified material through
+          sequence and biochemical analysis. Native UniProt/ENA cross-references verify
+          the reference mapping; no protein accession denotes the complete complex
+          or an engineered mutant.
+  - node_id: nrfH
+    label: NrfH cytochrome c electron-transfer subunit
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR017571
+    gene_symbols:
+    - nrfH
+    description: Taxon-agnostic subunit family, represented by a checked Wolinella
+      reference. NrfH supplies electron delivery and membrane association in the represented
+      Wolinella system; it is not a demonstrated proton pump.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9S1E6
+      protein_label: Cytochrome c-type protein NrfH
+      gene_symbol: nrfH
+      taxon_id: NCBITaxon:273121
+      taxon_label: Wolinella succinogenes (strain ATCC 29543 / DSM 1740 / CCUG 13145
+        / JCM 31913 / LMG 7466 / NCTC 11488 / FDC 602W)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 128
+      sequence_version: 1
+      role: Current Wolinella reference for the nrfH subunit, linked natively to the
+        inspected Simon2000 paper and AJ245540. The AJ245540/CAB53159.1 translation
+        equals this reference sequence; that comparison does not certify later engineered
+        stocks. The paper/deposit species identity and the database strain assignment
+        remain distinct.
+      evidence:
+      - reference: DOI:10.1046/j.1365-2958.2000.01742.x
+        snippet: NrfH
+        notes: The original study identifies the subunit in purified material through
+          sequence and biochemical analysis. Native UniProt/ENA cross-references verify
+          the reference mapping; no protein accession denotes the complete complex
+          or an engineered mutant.
+  - node_id: nitrite_reductase_activity
+    label: nitrite reductase (cytochrome, ammonia-forming) activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0042279
+    description: Catalytic nitrite-to-ammonium reduction represented separately from
+      its protein carrier. Native GO uses the reverse reaction convention; the primary
+      studies establish the direction represented here.
+  - node_id: nitrite
+    label: nitrite
+    node_type: CHEMICAL
+    grounding: CHEBI:16301
+    description: Nitrite anion serving as the acceptor in the represented formate-dependent
+      respiratory branch.
+  - node_id: ammonium
+    label: ammonium
+    node_type: CHEMICAL
+    grounding: CHEBI:28938
+    description: Ammonium is the represented reduced nitrogen product identity; ammonia/ammonium
+      speciation depends on assay pH. The cited donor-oxidation assays do not independently
+      quantify product stoichiometry or every protonation state.
+  - node_id: nitrite_respiration_trait
+    label: nitrite respiration
+    node_type: TRAIT
+    grounding: traitmech:000123
+    description: The organismal respiratory trait, represented here by the ammonifying
+      Wolinella branch rather than every nitrite-reducing pathway.
+  edges:
+  - subject: nrfH
+    predicate: transfers electrons to
+    predicate_id: METPO:2007403
+    object: nrfA
+    description: NrfH supplies physiological electron delivery to NrfA in the represented
+      membrane complex.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2000.01742.x
+      snippet: quinol to the catalytic subunit
+      notes: Purified NrfAH, unlike NrfA-only material, reacts with the soluble menaquinol
+        analogue DMNH2. Native-quinone reconstitution with formate dehydrogenase supports
+        the complete chain. The stopH study independently separates retained artificial-donor
+        NrfA activity from lost physiological electron transport. This is a functional
+        delivery link, not an experimentally resolved sequence of transfers among
+        individual hemes.
+  - subject: nrfA
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nitrite_reductase_activity
+    description: NrfA supplies the catalytic nitrite-reducing activity.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2000.01742.x
+      snippet: benzyl viologen
+      notes: NrfA-only and NrfAH preparations support artificial viologen-dependent
+        nitrite reduction, whereas quinol-analogue turnover requires the complex.
+        Donor oxidation is the biochemical readout; no sufficiency of NrfA alone for
+        cellular respiration is implied.
+  - subject: nitrite_reductase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nitrite
+    description: The represented catalytic reduction consumes nitrite.
+    evidence:
+    - reference: DOI:10.1046/j.0014-2956.2001.02520.x
+      snippet: potassium nitrite
+      notes: The whole-cell assay supplies 5 mM nitrite and 50 mM formate at 37 C
+        in pH8.5 Bicine and measures nitrite consumption over time. Table2 contrasts
+        WT/N2 with ΔnrfH and stopH. Units expressed as formate equivalents do not
+        mean that formate was directly measured.
+  - subject: nitrite_reductase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: ammonium
+    description: The represented ammonifying reduction yields ammonium.
+    evidence:
+    - reference: DOI:10.1046/j.0014-2956.2001.02520.x
+      snippet: nitrite reduction to ammonia
+      notes: The original paper identifies the Nrf reaction as ammonia-forming, drawing
+        on prior purified-enzyme and reconstitution evidence. Its own physiological
+        activity assay measures nitrite depletion and its artificial-donor assay measures
+        donor oxidation; it does not independently provide an ammonium mass balance.
+        The graph records product identity without asserting a newly measured yield
+        or full intermediate sequence.
+  - subject: nitrite_reductase_activity
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: nitrite_respiration_trait
+    description: Nrf-mediated terminal reduction contributes to formate-dependent
+      nitrite respiration in the tested Wolinella background.
+    evidence:
+    - reference: DOI:10.1046/j.0014-2956.2001.02520.x
+      snippet: nitrite respiration
+      notes: Table2 reports growth for WT and restored-locus N2 but not ΔnrfH or stopH.
+        The polar deletion also loses NrfA; stopH retains NrfA and artificial-donor
+        activity while losing physiological electron transport. N2 restores the deletion
+        background and is not a separately demonstrated rescue of the stopH allele.
+        No single-protein sufficiency, universal Nrf requirement, quantitative growth
+        rate or ATP yield is asserted.
+  - subject: nitrite_respiration_trait
+    predicate: has electron acceptor
+    predicate_id: METPO:2007702
+    object: nitrite
+    description: Nitrite serves as terminal electron acceptor in this representative
+      respiratory branch.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2000.01742.x
+      snippet: nitrite as terminal electron acceptor
+      notes: Growth comparisons and substrate-dependent reconstitution distinguish
+        a nitrite-respiratory role. Whole-chain TPP+ uptake is lost with protonophore
+        while electron flow remains, but this does not establish proton pumping by
+        NrfH itself. Formate dehydrogenase and menaquinone are required context, not
+        evidence for every alternative donor pathway.
+canonical_examples:
+- taxon_id: NCBITaxon:844
+  taxon_label: Wolinella succinogenes
+  reference: DOI:10.1046/j.0014-2956.2001.02520.x
+  note: Engineered strain N2 with the restored nrfHAIJ locus supports nitrite respiration
+    in Table2, alongside the wild type. The contrasted stopH construct replaces NrfH
+    Ser29/Lys30 codons with stops. The main paper identifies the species and construct,
+    but does not explicitly name a deposited WT strain; this example therefore does
+    not assign the experimental stock the UniProt reference strain taxon. Growth media
+    use formate and cite the earlier protocol; direct transport measurements use 37
+    C, pH8.5, 50 mM formate and 5 mM nitrite. These assay conditions are not silently
+    relabelled as a complete growth protocol.

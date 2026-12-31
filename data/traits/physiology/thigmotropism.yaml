@@ -16,7 +16,10 @@ evidence:
     Candida albicans hyphae entered membrane pores after contacting their lips, including
     from the underside while growing away from nutrient agar. This supports the authors'
     contact-guidance interpretation, not exclusion of every chemical influence or
-    proof of tissue invasion in vivo.
+    proof of tissue invasion in vivo. Current round freshly rechecked the original
+    native Europe PMC author abstract and identity metadata. Original full methods
+    and figures remain outside this refresh; no current patch-clamp assignment to
+    a named protein or calcium selectivity is inferred.
 - reference: DOI:10.1099/00221287-144-3-689
   snippet: both compounds reduced the percentage of hyphae reorienting on contact
     with a ridge without markedly affecting hyphal extension rate
@@ -24,18 +27,22 @@ evidence:
     The compounds are GdCl3 and verapamil at the tested low concentrations. Reorientation
     and extension rate are distinct readouts. Pharmacological attenuation and membrane
     channel recordings suggest channel involvement but do not identify a unique molecular
-    mechanosensor.
+    mechanosensor. Current round freshly rechecked the original native Europe PMC
+    author abstract and identity metadata. Original full methods and figures remain
+    outside this refresh; no current patch-clamp assignment to a named protein or
+    calcium selectivity is inferred.
 - reference: DOI:10.1016/j.cub.2006.12.043
-  snippet: The establishment and maintenance of directional growth in relation to
-    these environmental cues was Ca(2+) dependent.
-  notes: Abstract, exact-matched at Europe PMC (PMID:17275302). PMC1885950 full text
-    distinguishes contact-dependent thigmotropism from electric-field galvanotropism.
-    In the reported ridge assays, channel-component mutations reduced reorientation
-    without reducing hyphal extension rates. Calcineurin was required for cathodal
-    emergence but not thigmotropism; do not transfer that pathway requirement between
-    the two responses. Localized channel activation and calcium influx remain a proposed
-    model, not a universal mechanism established in every microbe. Supplement not
-    inspected.
+  snippet: Ca2+ dependent
+  notes: Current round read native Results/Discussion and assay methods; original
+    Figure 3 distinguishes CCH1/MID1/FIG1 restoration from CRZ1 loss without rescue.
+    Original Figure 4 presents a model. Fresh visual checks of Figures 3-4 and supplemental
+    pages S2-S3 cover uptake, constructs and Table S1. Other figure/page checks are
+    retained earlier galvanotropism work. Calcium uptake was measured separately in
+    yeast cells, not as contact-localized influx. CCH1/MID1/double-mutant yeast growth
+    was reduced; unchanged hyphal extension is stated with data not shown and is not
+    a plotted control for every Fig1/Crz1 comparison. Calcineurin is not required
+    for the tested contact response. Keep MID1 coding-length and RPS1/RPS10 nomenclature
+    discrepancies unresolved.
 - reference: DOI:10.1111/cmi.12369
   snippet: In vitro, hyphal tips reorient thigmotropically on contact with small obstacles.
   notes: Abstract, exact-matched at Europe PMC (PMID:25262778). PMC4371639 full text,
@@ -46,7 +53,16 @@ evidence:
     reporters and an rsr1 deletion; the paper's wild-type designation is not proof
     of natural strain provenance. Spitzenkorper position correlated with growth but
     was not an absolute predictor. Force magnitudes are not curated because main-text
-    and supplementary Fig. S2 units disagree. Movies were not inspected.
+    and supplementary Fig. S2 units disagree. Movies were not inspected. Current round
+    freshly checked the native JATS abstract, complete Results/Discussion/Methods
+    and all eight main-figure captions. Historical Figure 6/Table S1 inspection above
+    is not relabeled as a fresh original-image or DOCX inspection. The supplement
+    archive timed out, a longer retry returned HTTP500, and the publisher DOCX returned
+    HTTP403. Native JATS itself preserves main-text micronewtons versus supplementary-caption
+    nanonewtons. Figure 6 n=3/SEM versus general Methods n=6/SD and Figure 4 counts
+    versus directional-memory n=67 remain unresolved. No quantitative force, exact
+    reporter-stock sequence, calcium-to-Rsr1 order or complete mechanistic model is
+    adopted.
 discussions:
 - discussion_id: thigmotropism-growth-and-contact-boundaries
   prompt: Keep contact-directed growth distinct from locomotion and passive bending.
@@ -63,21 +79,25 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-04'
 - discussion_id: thigmotropism-strain-and-mechanism-grounding
-  prompt: Resolve natural strain provenance and protein-level mechanism evidence.
+  prompt: Resolve local contact signaling and additional polarity mechanisms.
   kind: CURATION_TODO
   status: OPEN
-  rationale: Retain the reported Candida albicans observations as qualified evidence.
-    The inspected strain table includes engineered backgrounds and fluorescent reporters;
-    verify direct measurements in naturally occurring strains and NCBI identities
-    before adding canonical examples. Resolve taxon-paired protein accessions and
-    distinguish channel deletion evidence from inhibitor specificity and proposed
-    localized calcium signals before adding a causal graph. Keep calcineurin's galvanotropic
-    role separate from the reported thigmotropic response. Rsr1-dependent polarity
-    positioning does not make Spitzenkorper position an absolute predictor of growth
-    direction. Inspect remaining full texts and supplements before strengthening these
-    claims; no NONMECHANISTIC graph should bypass missing protein or taxon grounding.
+  rationale: The bounded graph now represents four source-backed genetic contributions,
+    separate Cch1/Mid1 uptake evidence and an explicitly inferred transport-to-turning
+    connection. Current taxon-paired references and a qualified species-level laboratory
+    control example are recorded without inventing natural-isolate status or exact
+    historical alleles. Local mechanical gating, calcium microdomains, Crz1 targets
+    and their order relative to influx remain unresolved. Fig1 uptake is not required
+    by the low-calcium experiment, and calcineurin dependence is not transferred from
+    electrical emergence. Rsr1-associated polarity behavior is source-backed qualitative
+    context, but no ordered channel-to-Rsr1 pathway or absolute Spitzenkorper direction
+    rule is established. Fresh Thomson original figures/supplemental tables and the
+    older papers' full methods remain follow-up; preserve force-unit and sample-count
+    discrepancies.
   posed_by: codex
   posed_date: '2026-10-04'
+  attaches_to:
+  - causal_graphs#thigmotropism_channel_regulator_contributions
 curation_history:
 - timestamp: '2026-10-04T10:24:00Z'
   curator: codex
@@ -90,3 +110,319 @@ curation_history:
     examples and accession-level mechanism grounding; did not infer them from engineered
     strains.
   llm_assisted: true
+- timestamp: '2026-12-15T03:12:46Z'
+  curator: codex
+  action: ADD_CONTACT_TURNING_MECHANISM
+  changes: Add a bounded seven-node, eight-edge Candida contact-turning mechanism
+    with Cch1, Mid1, Fig1 and Crz1 genetic contributions. Separate Cch1/Mid1 bulk
+    uptake from an explicitly inferred transport-to-turning link and phenotype realization.
+    Retain residual turning, rescue/construct distinctions, unresolved local gating
+    and Crz1 pathway order; do not impose Fig1 uptake or a calcineurin requirement.
+    Check four taxon-paired current references, two specific protein-family groundings
+    and a qualified species-level CAI4/CIp10 control example without equating current
+    sequences and historical experimental stocks. Refresh four root citations against
+    native originals, preserve historical Thomson image/table scope and fresh access
+    failures, and retain unit, sample and coding-length discrepancies. Definition,
+    hierarchy and PROPOSED status remain unchanged.
+  llm_assisted: true
+causal_graphs:
+- graph_id: thigmotropism_channel_regulator_contributions
+  title: Channel and regulator contributions to contact turning
+  description: Genetic contributions to fungal contact turning, with a separate uptake
+    branch and an explicitly inferred calcium connection.
+  scope_status: MECHANISTIC
+  scope_notes: Representative channel and regulator contributions to Candida albicans
+    contact-directed hyphal growth in CAI4-derived laboratory strains. CCH1, MID1,
+    FIG1 and CRZ1 perturbations directly support contributions to ridge turning; only
+    the first three have restoration controls in original Figure 3A. Separate CCH1/MID1
+    yeast-cell tracer experiments support calcium uptake. Their connection to contact-induced
+    polarity is explicit inference across assays. Physical Mid1-to-Cch1 gating, local
+    calcium microdomains, vesicle targeting and an ordered connection to Rsr1/polarity
+    complexes were not directly established. Significant residual turning precludes
+    a universal obligatory sensor. FIG1 loss does not reduce uptake under the tested
+    low-calcium condition. No calcineurin requirement or Crz1 pathway order is imported
+    from galvanotropism. Yeast growth changes and the authors' unplotted hyphal-extension
+    statement are distinct from directional measurements. Current SC5314 protein references
+    do not prove exact sequences of every assayed stock. Host invasion, mating phenotypes,
+    other fungi and quantitative force thresholds are outside the represented mechanism.
+  nodes:
+  - node_id: thigmotropism_cch1
+    label: Cch1 calcium-channel protein
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - CCH1
+    description: The represented CCH1 protein contribution is established in the specified
+      Candida laboratory context; family identity does not generalize the phenotype
+      to every homolog.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q5A936
+      protein_label: Cch1 calcium-channel reference
+      gene_symbol: CCH1
+      taxon_id: NCBITaxon:237561
+      taxon_label: Candida albicans SC5314
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-15'
+      entry_version: 141
+      sequence_version: 1
+      proteome_id: UP000000559
+      role: Current 2254-residue SC5314 reference, CAALFM_C101100WA/orf19.10808, GeneID
+        3640175 and CGD CAL0000177769. CGD separately resolves the historical CCH1/orf19.3298
+        name. Primary genetic loss and conditional restoration support contact-turning
+        and separate bulk-uptake contributions. The current accession is not proven
+        identical to all historical CAI4-derived experimental alleles.
+      evidence:
+      - reference: DOI:10.1016/j.cub.2006.12.043
+        snippet: CaCCH1
+        notes: Results, original Figure 3A and Supplementary Figure S2/Methods/Table
+          S1. NGY166 is the CCH1-null stock and NGY364 conditionally regulates the
+          remaining native allele. Three disruption rounds were needed; maltose induction
+          is not full-length plasmid complementation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A whole fungal Cch1 protein is not identical to a generic voltage-gated-channel
+      domain, calcium-channel activity or the complete Cch1-Mid1 complex. Retain the
+      scoped protein label; no exhaustive ontology-absence claim is made.
+  - node_id: thigmotropism_mid1
+    label: Mid1/Yam8 protein family
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - MID1
+    description: The represented MID1 protein contribution is established in the specified
+      Candida laboratory context; family identity does not generalize the phenotype
+      to every homolog.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A1D8PNU4
+      protein_label: Mid1 channel-associated reference
+      gene_symbol: MID1
+      taxon_id: NCBITaxon:237561
+      taxon_label: Candida albicans SC5314
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-15'
+      entry_version: 35
+      sequence_version: 1
+      proteome_id: UP000000559
+      role: Current 559-residue SC5314 reference, CAALFM_C503990WA/orf19.10724, GeneID
+        3647441 and CGD CAL0000179656. Native GO mutant annotations cite PMID17275302.
+        CGD separately resolves historical MID1/orf19.3212. This is a qualified same-gene
+        reference; the primary supplement reports inconsistent 1677/1641-bp coding
+        lengths, precluding an inferred exact historical allele or stock sequence
+        match.
+      evidence:
+      - reference: DOI:10.1016/j.cub.2006.12.043
+        snippet: CaMID1
+        notes: Results and original Figure 3A support loss/reintegration effects on
+          turning; Supplementary Figure S2 supports bulk uptake. Table S1 identifies
+          NGY167 null and NGY468 reintegrated stocks. The primary protein sequence
+          comparison and native family annotation support identity, not direct contact-associated
+          channel opening.
+    grounding: InterPro:IPR024338
+  - node_id: thigmotropism_fig1
+    label: Fig1 protein family
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - FIG1
+    description: The represented FIG1 protein contribution is established in the specified
+      Candida laboratory context; family identity does not generalize the phenotype
+      to every homolog.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q59WR6
+      protein_label: Fig1 membrane-protein reference
+      gene_symbol: FIG1
+      taxon_id: NCBITaxon:237561
+      taxon_label: Candida albicans SC5314
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-15'
+      entry_version: 79
+      sequence_version: 1
+      proteome_id: UP000000559
+      role: Current 265-residue SC5314 reference, CAALFM_C601310WA/orf19.7782, GeneID
+        3644025 and CGD CAL0000178722. CGD separately resolves FIG1/orf19.138, the
+        name used by the primary study. Loss and reintegration support contact turning.
+        Exact historical allele equality and a calcium-import role in this assay are
+        not inferred.
+      evidence:
+      - reference: DOI:10.1016/j.cub.2006.12.043
+        snippet: CaFIG1
+        notes: Original Figure 3A and Supplementary Methods/Table S1 compare NGY372
+          null and NGY373 reintegrated stocks. The separate low-calcium uptake assay
+          did not show reduced accumulation after FIG1 deletion. A proposed vesicle-delivery
+          mechanism is not represented as measured fact.
+    grounding: InterPro:IPR016509
+  - node_id: thigmotropism_crz1
+    label: Crz1 transcription-factor protein
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - CRZ1
+    description: The represented CRZ1 protein contribution is established in the specified
+      Candida laboratory context; family identity does not generalize the phenotype
+      to every homolog.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q5A4H5
+      protein_label: Crz1 transcription-factor reference
+      gene_symbol: CRZ1
+      taxon_id: NCBITaxon:237561
+      taxon_label: Candida albicans SC5314
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-15'
+      entry_version: 130
+      sequence_version: 1
+      proteome_id: UP000000559
+      role: Current reviewed 731-residue SC5314 reference, CAALFM_C305780CA/CaO19.7359,
+        GeneID 3641722 and CGD CAL0000176618. Native references include the Karababa
+        2006 source of the primary-study mutant. CRZ1 loss supports a contribution
+        to turning; this does not identify the relevant transcriptional targets, their
+        position relative to influx or exact historical experimental-stock sequence.
+      evidence:
+      - reference: DOI:10.1016/j.cub.2006.12.043
+        snippet: CaCRZ1
+        notes: Calcium-signaling Results, original Figure 3A and Supplementary Table
+          S1 identify the CRZ1-null strain MKY380 and reduced turning. No Crz1 rescue
+          is shown in this figure. Calcineurin perturbations do not reproduce the
+          thigmotropic defect, so a calcineurin-to-Crz1 dependency is not imported
+          from galvanotropism.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The native reference contains broad C2H2 zinc-finger domains.
+      These do not establish exact identity of the whole Crz1 protein, and generic
+      transcription-factor activity would change the node semantics. Retain the reviewed
+      label without claiming exhaustive term absence.
+  - node_id: thigmotropism_calcium_import
+    label: calcium ion import across plasma membrane
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0098703
+    description: Import implicated by bulk calcium accumulation in a separate yeast-cell
+      assay. It is not a measured contact-associated calcium microdomain or single-channel
+      current.
+  - node_id: thigmotropism_contact_turning
+    label: contact-induced reorientation of hyphal growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Active reorientation of polarized growth after a growing hyphal tip
+      interacts with a ridge in the represented assay.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Generic hyphal growth or polarity establishment omits contact
+      guidance. Keep the scoped process distinct from locomotion, passive bending
+      and the encompassing phenotype; no exhaustive ontology-absence claim is made.
+  - node_id: thigmotropism_trait
+    label: thigmotropism
+    node_type: TRAIT
+    grounding: traitmech:000594
+    description: The contact-directed growth phenotype realized by this fungal mechanism.
+  edges:
+  - subject: thigmotropism_cch1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: thigmotropism_calcium_import
+    description: Cch1 contributes to calcium uptake under the tested conditions.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2006.12.043
+      snippet: regulatable CaCCH1
+      notes: Original Supplementary Figure S2 and uptake Methods measure bulk 45Ca
+        accumulation in yeast cells at 30 C after two hours. Triplicate filters are
+        technical samples within three independent experiments. This supports an interpretation
+        of import but does not directly measure conductance, cytosolic localization
+        or contact-exposed hyphal flux. CCH1 loss reduces accumulation; conditional
+        induction restores it with normalization to matched maltose controls.
+  - subject: thigmotropism_mid1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: thigmotropism_calcium_import
+    description: Mid1 contributes to calcium uptake under the tested conditions.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2006.12.043
+      snippet: reintegration of CaMID1
+      notes: Original Supplementary Figure S2 and uptake Methods measure bulk 45Ca
+        accumulation in yeast cells at 30 C after two hours. Triplicate filters are
+        technical samples within three independent experiments. This supports an interpretation
+        of import but does not directly measure conductance, cytosolic localization
+        or contact-exposed hyphal flux. MID1 loss reduces accumulation and reintegration
+        supports restoration. Similar single/double-mutant phenotypes are compatible
+        with a shared pathway but do not directly demonstrate a physical gating sequence.
+  - subject: thigmotropism_calcium_import
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: thigmotropism_contact_turning
+    description: Calcium import is an inferred contributor to contact-guided growth
+      reorientation.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2006.12.043
+      snippet: localized Ca2+ influx
+      notes: Explicit mechanistic inference connecting separate bulk-uptake and ridge-turning
+        experiments. The contact Results and original Figure 4B propose local influx
+        as the link to polarity. Neither local calcium imaging nor direct mechanical
+        gating is demonstrated. The older blocker/patch-clamp study does not establish
+        ion selectivity or identify the recorded conductance as Cch1/Mid1. No universal
+        necessity or sufficiency is claimed.
+  - subject: thigmotropism_cch1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: thigmotropism_contact_turning
+    description: Cch1 contributes to the ridge-induced turning response.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2006.12.043
+      snippet: restored to normal
+      notes: Contact Results and original Figure 3A show attenuation after CCH1 loss
+        or conditional repression and restoration under maltose induction. The triplicated
+        locus, conditional native allele and matched carbon-source controls remain
+        distinct from plasmid complementation. Inducing MID1 in the CCH1-deficient
+        double mutant does not restore turning. Residual responses preclude an absolute
+        requirement for every interaction.
+  - subject: thigmotropism_mid1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: thigmotropism_contact_turning
+    description: Mid1 contributes to the ridge-induced turning response.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2006.12.043
+      snippet: CaMID1 reduced
+      notes: Contact Results and original Figure 3A compare MID1 deletion and reintegration.
+        Turning is attenuated but persists in a substantial fraction of ridge interactions.
+        This is genetic contribution, not a unique obligatory sensor, purified-channel
+        conductance or direct mechanical-gating measurement.
+  - subject: thigmotropism_fig1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: thigmotropism_contact_turning
+    description: Fig1 contributes to the ridge-induced turning response.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2006.12.043
+      snippet: reorientation response
+      notes: 'The FIG1-deletion paragraph and original Figure 3A show attenuated turning
+        and a reintegrated control; Table S1 identifies NGY372 and NGY373. No Fig1-to-calcium-import
+        edge is assigned: deletion did not reduce accumulation in the separate low-calcium
+        assay. Proposed vesicle targeting is not directly established.'
+  - subject: thigmotropism_crz1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: thigmotropism_contact_turning
+    description: Crz1 contributes to the ridge-induced turning response.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2006.12.043
+      snippet: Crz1p dependent
+      notes: Calcium-signaling Results and original Figure 3A show reduced turning
+        in the CRZ1-null stock MKY380; no specific Crz1 rescue is shown here. CNA1/CNB1
+        deletion and FK506 do not reproduce this contact phenotype. Relevant transcriptional
+        targets and their position upstream or downstream of influx are unresolved.
+  - subject: thigmotropism_contact_turning
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: thigmotropism_trait
+    description: Contact-directed growth reorientation realizes the represented thigmotropic
+      response.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2006.12.043
+      snippet: hyphal reorientation
+      notes: The primary ridge assay scores the proportion of tip-ridge interactions
+        producing a changed growth direction after six hours at 37 C. At least 100
+        interactions per strain are scored in each of three independent experiments;
+        cells are not independent experimental replicates. Quartz ridges are 0.79
+        micrometres high with 25-micrometre pitch. This is phenotype realization,
+        not an extra molecular experiment or evidence of whole-cell locomotion.
+canonical_examples:
+- taxon_id: NCBITaxon:5476
+  taxon_label: Candida albicans
+  reference: DOI:10.1016/j.cub.2006.12.043
+  note: Species-level identity for the documented CAI4/CIp10 laboratory control NGY152,
+    explicitly listed in original Supplementary Table S1. Original Figure 3 shows
+    contact-induced reorientation on ridged quartz in the reported six-hour, 37 C
+    serum/glucose assay. This is a qualified laboratory phenotype example, not an
+    unmodified natural isolate, all members of the species or an invented strain-level
+    taxon. It is not equated with the current SC5314 reference proteome; intervention
+    stocks remain separate.

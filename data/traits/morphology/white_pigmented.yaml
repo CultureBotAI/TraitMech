@@ -1,8 +1,7 @@
 identifier: METPO:1003029
 label: white pigmented
-definition: A pigmentation phenotype in which microbial colonies or cells appear white
-  or nonpigmented because visible chromophore accumulation is absent or low.
-definition_source: DOI:10.2147/IDR.S49039
+definition: A pigmentation phenotype in which microbial cells or colonies appear white.
+definition_source: DOI:10.1186/1756-0500-1-1
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,193 +12,129 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.2147/IDR.S49039
-  snippet: white phenotypic variant of Staphylococcus aureus
-  notes: Supports white colony appearance as a microbial pigmentation phenotype tied
-    to absent or inducible staphyloxanthin production in a representative bacterium.
+- reference: https://w3id.org/metpo/1003029
+  snippet: white pigmented
+  notes: The METPO label and synonym identify this class. The wording of the definition
+    is a curatorial gloss. METPO supplies no textual definition for this child.
+- reference: DOI:10.1186/1756-0500-1-1
+  snippet: white colonies (versus pink)
+  notes: The authors used visible colony color to distinguish the AM1 backgrounds
+    CM502 and CM501. A report of a colorless extract alone would not identify a white
+    colony.
 canonical_examples:
-- taxon_id: NCBITaxon:615
-  taxon_label: Serratia marcescens
-  reference: DOI:10.3389/fmicb.2021.793202
-  note: Specifically the SCQ1 delta-slyA deletion mutant, which showed a white colony
-    and lost prodigiosin synthesis; this is a mutant-specific example and does not
-    assert that all Serratia marcescens isolates are white.
+- taxon_id: NCBITaxon:272630
+  taxon_label: Methylorubrum extorquens AM1
+  reference: DOI:10.1186/1756-0500-1-1
+  note: Marx used the name Methylobacterium extorquens AM1. The strain table describes
+    CM502 as a white isolate of AM1-W and CM501 as a pink isolate of wild-type AM1.
+    The taxon identifies the AM1 background. The white phenotype applies to the derivative.
 causal_graphs:
 - graph_id: white_pigmented_low_chromophore
   scope_status: NONMECHANISTIC
-  scope_notes: White pigmentation is a visual color classification produced by several
-    unrelated low-chromophore or regulatory states. The graph is illustrative context,
-    not one universal protein-mediated mechanism.
-  title: White pigmentation low-chromophore mechanism
-  description: Evidence-backed causal sketch linking white colony pigmentation to
-    reduced visible pigment accumulation, staphyloxanthin biosynthesis machinery,
-    and absence or silencing of carotenoid production in representative bacteria.
+  scope_notes: Colony appearance determines this classification. CM502 was white.
+    YA3663 and YA3664 still looked light pink even though both lacked the major carotenoid
+    detected in their parent. The historical gene name leaves the protein assignment
+    for CM502 unresolved.
+  title: Which AM1 colonies did the authors describe as white?
+  description: The wild-type AM1 isolate CM501 was pink and the AM1-W isolate CM502
+    was white. The two reports agree on these colors. The 2008 paper also reports
+    two white and two pink isolates from the same comparison.
   nodes:
   - node_id: white_pigmented_trait
     label: white pigmented
     node_type: TRAIT
+    description: A pigmentation phenotype in which microbial cells or colonies appear
+      white.
     grounding: METPO:1003029
-    description: White or nonpigmented microbial colony or cell appearance.
-  - node_id: staphyloxanthin_enzyme_module
+  - node_id: pigmentation_trait
+    label: pigmentation
+    node_type: TRAIT
+    description: A phenotype characterized by the color of pigments produced by a
+      microorganism.
+    grounding: METPO:1003021
+  - node_id: pigment_am1_carotenoid_defect
+    label: impaired carotenoid production in the white AM1 lineage
+    node_type: STATE
+    description: The authors attributed the color of CM502 to impaired carotenoid
+      production. Other derivatives retained visible color after losing the major
+      carotenoid.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This module contains multiple distinct carotenoid-pathway protein
-      families; no single family identifier denotes the full enzyme set.
-    label: CrtOPQMN staphyloxanthin enzyme module
-    node_type: GENE_OR_PROTEIN
-    description: S. aureus carotenoid enzymes for staphyloxanthin production.
-    gene_symbols:
-    - crtO
-    - crtP
-    - crtQ
-    - crtM
-    - crtN
-    operon: crtOPQMN
-  - node_id: staphyloxanthin_biosynthesis
-    label: staphyloxanthin biosynthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Biosynthesis of the golden carotenoid pigment staphyloxanthin.
-  - node_id: staphyloxanthin
-    label: staphyloxanthin
-    node_type: CHEMICAL
-    description: Golden carotenoid pigment of Staphylococcus aureus.
-    grounding: CHEBI:71690
-  - node_id: low_visible_chromophore
-    label: low visible chromophore accumulation
-    node_type: CHEMICAL
-    description: Absence or low accumulation of colored pigment molecules.
-  - node_id: visible_white_color
-    label: visible white color
-    node_type: MOLECULAR_FUNCTION
-    description: Observed white or nonpigmented colony color.
-  - node_id: melanin_biosynthesis
-    label: melanin biosynthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: PKS-type biosynthesis of melanin pigments (e.g. DHN melanin) in fungi
-      and bacteria.
-    grounding: GO:0042438
-  - node_id: melanin
-    label: melanin
-    node_type: CHEMICAL
-    description: Dark brown/black chromophore pigment class; a major visible microbial
-      pigment.
-    grounding: CHEBI:89634
-  - node_id: reduced_melanin
-    label: reduced melanin accumulation
-    node_type: CHEMICAL
-    description: Absent or lowered accumulation of melanin chromophore.
-  - node_id: sigB
+    grounding_notes: This state describes impaired production in one background. A
+      general biosynthetic process would lose the direction of the change.
+  - node_id: pigment_am1_pink_loss
+    label: loss of visible pink pigment
+    node_type: QUALITY
+    description: The colorless AM1 derivative lacks the visible pink pigmentation
+      of the parent.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: SigB is a contextual regulatory example and not a universal determinant
-      of the visually classified white phenotype.
-    label: SigB (sigma factor B)
-    node_type: GENE_OR_PROTEIN
-    description: Alternative sigma factor B; positive regulator of staphyloxanthin
-      biosynthesis genes.
-  - node_id: glmS
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: GlmS is a contextual metabolic example and not a universal determinant
-      of the visually classified white phenotype.
-    label: GlmS
-    node_type: GENE_OR_PROTEIN
-    description: Glucosamine-6-phosphate synthase; transcriptional upregulator of
-      sigB.
+    grounding_notes: Loss of one visible pigment does not rule out colorless compounds
+      or pigments below visual detection.
+  - node_id: pigment_white_hue
+    label: white
+    node_type: QUALITY
+    description: The colony color reported for CM502, CM1263 and CM1266.
+    grounding: PATO:0000323
   edges:
-  - subject: staphyloxanthin_enzyme_module
-    predicate: catalyzes
-    object: staphyloxanthin_biosynthesis
-    description: The CrtOPQMN enzyme module catalyzes staphyloxanthin biosynthesis.
+  - subject: white_pigmented_trait
+    predicate: is a
+    object: pigmentation_trait
+    description: The named phenotype is a subclass of microbial pigmentation.
     evidence:
-    - reference: DOI:10.1038/s41426-018-0078-1
-      snippet: controlled by the crtOPQMN operon
-      notes: Supports the operon as staphyloxanthin biosynthetic machinery.
-    predicate_id: METPO:2007813
-  - subject: staphyloxanthin_biosynthesis
-    predicate: has output
-    object: staphyloxanthin
-    description: Staphyloxanthin biosynthesis produces the golden carotenoid pigment.
+    - reference: https://w3id.org/metpo/1003021
+      snippet: color of pigments produced by a microorganism
+      notes: METPO defines the parent through the color of microbial pigments. The
+        ontology places the named colors and carotenoid pigmentation directly under
+        this class.
+    predicate_id: rdfs:subClassOf
+  - subject: pigment_am1_carotenoid_defect
+    predicate: contributes to
+    object: pigment_am1_pink_loss
+    description: Carroll and colleagues attributed the loss of pink color in CM502
+      to a defect in carotenoid production. The affected product remains uncertain.
     evidence:
-    - reference: DOI:10.1084/jem.20050846
-      snippet: Golden color imparted by carotenoid pigments
-      notes: Supports the link from carotenoid biosynthesis to visible golden pigment
-        in S. aureus.
-    predicate_id: RO:0002234
-  - subject: low_visible_chromophore
-    predicate: results from reduced
-    object: staphyloxanthin_biosynthesis
-    description: Reduced or absent staphyloxanthin biosynthesis lowers visible pigment
-      accumulation.
+    - reference: DOI:10.1371/journal.pgen.1003427
+      snippet: mutation in carotenoid biosynthesis
+      notes: The article links the difference between CM501 and CM502 to carotenoid
+        production. This is a later account of the same comparison.
+    - reference: DOI:10.1128/AEM.69.12.7563-7566.2003
+      snippet: A colorless mutant was obtained
+      notes: Van Dien and colleagues identified a defect in one of four candidate
+        genes. The abstract does not provide an ordered locus identifier.
+    predicate_id: RO:0002326
+  - subject: pigment_am1_pink_loss
+    predicate: associated with
+    object: pigment_white_hue
+    description: The descriptions of AM1-W and CM502 connect loss of the usual pink
+      color with a white colony appearance.
     evidence:
-    - reference: DOI:10.2147/IDR.S49039
-      snippet: white-colony phenotype actually lacked the crtOPQMN operon
-      notes: Supports white colony phenotype when staphyloxanthin synthesis machinery
-        is absent in a representative case.
-  - subject: low_visible_chromophore
-    predicate: causes
-    object: visible_white_color
-    description: Lack of accumulated chromophore yields a white or nonpigmented colony
-      appearance.
-    evidence:
-    - reference: DOI:10.2147/IDR.S49039
-      snippet: white phenotypic variant
-      notes: Supports white appearance as a phenotype of low or absent visible pigment.
-    predicate_id: biolink:causes
-  - subject: visible_white_color
-    predicate: manifests as
+    - reference: DOI:10.1186/1756-0500-1-1
+      snippet: Isolate of AM1-W
+      notes: Marx, Table 1. The CM502 row identifies the isolate as white and traces
+        it to AM1-W. The CM501 row describes a pink isolate of wild-type AM1.
+    - reference: DOI:10.1128/AEM.69.12.7563-7566.2003
+      snippet: a pigment-free strain
+      notes: The original paper identifies a pigment-free derivative. The separate
+        report of colony appearance establishes white color.
+    predicate_id: biolink:associated_with
+  - subject: pigment_white_hue
+    predicate: confers
     object: white_pigmented_trait
-    description: Visible white colony color manifests the white-pigmented trait.
+    description: The authors explicitly describe CM502, CM1263 and CM1266 as white.
     evidence:
-    - reference: DOI:10.2147/IDR.S49039
-      snippet: white phenotypic variant of Staphylococcus aureus
-      notes: Supports trait-level white pigmentation in a representative microbial
-        context.
-    predicate_id: METPO:2007400
-  - subject: melanin_biosynthesis
-    predicate: has output
-    object: melanin
-    description: PKS-mediated melanin biosynthesis produces the melanin chromophore.
-    evidence:
-    - reference: DOI:10.1007/s00792-024-01354-2
-      notes: pks1 mutation abolishes melanization / decreased DHN melanin accumulation,
-        establishing the PKS biosynthetic route to melanin.
-    predicate_id: RO:0002234
-  - subject: reduced_melanin
-    predicate: results from reduced
-    object: melanin_biosynthesis
-    description: Reduced melanin biosynthesis lowers melanin chromophore accumulation.
-    evidence:
-    - reference: DOI:10.1080/21501203.2023.2249010
-      notes: Knockout of PKS gene (pksA) reduced melanin production, yielding melanin-deficient
-        cells.
-  - subject: reduced_melanin
-    predicate: causes
-    object: visible_white_color
-    description: Loss of melanin chromophore yields a white colony surface / white
-      cells.
-    evidence:
-    - reference: DOI:10.1080/21501203.2023.2249010
-      notes: Mel- colonies are uneven with a white surface and white conidia; generic
-        melanin-loss to white-pigment link.
-    predicate_id: biolink:causes
-  - subject: sigB
-    predicate: positively regulates
-    object: staphyloxanthin_biosynthesis
-    description: Sigma factor B positively regulates staphyloxanthin biosynthesis
-      genes; its loss reduces pigment.
-    evidence:
-    - reference: DOI:10.1128/mbio.00346-24
-      notes: SigB positively regulates genes involved in staphyloxanthin synthesis;
-        disruptive sigB mutations give white colonies.
-    predicate_id: RO:0002213
-  - subject: glmS
-    predicate: positively regulates
-    object: sigB
-    description: GlmS directly upregulates sigB transcription, feeding the carotenoid-pigment
-      regulatory cascade.
-    evidence:
-    - reference: DOI:10.1080/21505594.2024.2352476
-      notes: GlmS directly upregulates sigB transcription (dual-luciferase and EMSA
-        promoter binding); glmS knockout reduces sigB and golden pigment.
-    predicate_id: RO:0002213
+    - reference: DOI:10.1371/journal.pgen.1003427
+      snippet: naturally pink (CM501), and another that is white (CM502)
+      notes: Carroll and colleagues describe the two AM1 isolates in the same sentence.
+        Their account agrees with the colors in the earlier strain table.
+    - reference: DOI:10.1186/1756-0500-1-1
+      snippet: CM1263 (white) and CM1264 (pink)
+      notes: Marx reports these colors in both the Results and Table 1. The Results
+        assign this pair to CM502 and the table assigns it to CM501. The edge uses
+        only the reported colors.
+    - reference: DOI:10.1186/1756-0500-1-1
+      snippet: CM1265 (pink) and CM1266 (white)
+      notes: The Results assign the second pair to CM501 and Table 1 assigns it to
+        CM502. Both accounts describe CM1265 as pink and CM1266 as white.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.946745+00:00'
   curator: seed_from_metpo
@@ -330,3 +265,68 @@ curation_history:
     explicitly retaining SCQ1 delta-slyA context in the note; verified the current
     species taxon and label through NCBI Taxonomy.
   llm_assisted: true
+- timestamp: '2026-12-18T11:22:20Z'
+  curator: codex
+  action: DISTINGUISH_WHITE_COLONIES_FROM_LOSS_OF_ONE_PIGMENT
+  changes: Use the original contrast in colony appearance. Separate the report of
+    pigment loss from the later strain identification and avoid assigning the historical
+    allele to an ambiguous protein entry.
+  llm_assisted: true
+- timestamp: '2026-12-27T12:45:28Z'
+  curator: codex
+  action: DISTINGUISH_WHITE_COLONIES_FROM_PALE_PINK_AM1
+  changes: Compare reported colony colors with the strain table. Preserve the conflicting
+    parent assignments for four isolates and document why pigment loss alone cannot
+    assign a white phenotype or a particular protein. Use the NCBI label for the same
+    AM1 taxon and retain the historical species name in the example.
+  llm_assisted: true
+discussions:
+- discussion_id: white-am1-pigment-identity
+  prompt: Which change in carotenoid production accounts for the white colonies of
+    CM502?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Mo and colleagues found that two other AM1 derivatives retained a light
+    pink color after losing the major carotenoid. Extracts of both strains contained
+    other compounds with absorption characteristic of carotenoids. The composition
+    of the pigment mixture in CM502 remains uncertain. The 2003 abstract identifies
+    four candidate genes, and the publication record lists GenBank AY331188. The archived
+    AM1 protein entries use similar names at different loci. None of the three entries
+    checked links the deposited accession to CM502. Assigning a particular enzyme
+    to the white phenotype requires a direct identification of the historical allele.
+  posed_by: codex
+  posed_date: '2026-12-27'
+  attaches_to:
+  - causal_graphs#white_pigmented_low_chromophore
+  evidence:
+  - reference: DOI:10.1016/j.synbio.2023.08.002
+    snippet: YA3663 abolished the production of compound 1
+    supports: PARTIAL
+    explanation: Mo et al. identify compound 1 as the major AM1 carotenoid. They detected
+      two other peaks with absorption characteristic of carotenoids in YA3663.
+  - reference: DOI:10.1016/j.synbio.2023.08.002
+    snippet: The strain YA3663 still shows light pink color
+    supports: PARTIAL
+    explanation: The authors report residual color in the same derivative. Loss of
+      compound 1 alone does not establish white pigmentation.
+  - reference: DOI:10.1016/j.synbio.2023.08.002
+    snippet: YA3664 lost the capacity to produce carotenoid 1
+    supports: PARTIAL
+    explanation: The comparison in YA3664 also found several other peaks with absorption
+      characteristic of carotenoids.
+  - reference: DOI:10.1016/j.synbio.2023.08.002
+    snippet: The strain YA3664 still shows light pink color
+    supports: PARTIAL
+    explanation: This second derivative also retained visible pink color. Neither
+      derivative is CM502.
+  - reference: DOI:10.1128/AEM.69.12.7563-7566.2003
+    snippet: Four genes for putative phytoene desaturases were identified.
+    supports: PARTIAL
+    explanation: Van Dien and colleagues identified four candidates in the parental
+      background. The abstract gives no ordered locus for the one associated with
+      color loss.
+  - reference: DOI:10.1128/AEM.69.12.7563-7566.2003
+    snippet: Mutations in the other three did not affect color.
+    supports: PARTIAL
+    explanation: Three of the candidates showed no visible effect in the reported
+      comparison. A shared annotation cannot distinguish the relevant protein.

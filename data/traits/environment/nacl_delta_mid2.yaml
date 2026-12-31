@@ -1,8 +1,9 @@
 identifier: METPO:1000481
 label: NaCl delta mid2
-definition: A NaCl delta phenotype with a growth-supporting NaCl breadth of approximately
-  3–8% (w/v), characteristic of organisms with broad salinity tolerance.
-definition_source: DOI:10.1093/femsre/fuy009
+definition: A NaCl delta phenotype in which the difference between the highest and
+  lowest NaCl concentrations that support growth is approximately 3 to 8 percentage
+  points on a percent mass per volume scale.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,174 +14,92 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: salinity range
-  notes: Osmoadaptation review supports broad osmoadaptive breadths as the halotolerant
-    / moderately euryhaline phenotype.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 4 categories (<1, ≥1-3, ≥3-8, ≥8)
+  notes: Table 1 uses these thresholds for NaCl delta. The row distinguishes the width
+    from the individual concentrations that permit growth.
+- reference: DOI:10.1007/s10482-014-0366-2
+  snippet: The type strain is 435(T)
+  notes: The description links the measurements to the type strain from Arctic marine
+    sediment.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of salinity percentage in which a strain can grow
+  notes: The later BactoTraits release also uses the two limits to describe the span.
+    It uses different thresholds. The class here follows the release of METPO used
+    by TraitMech.
 canonical_examples:
-- taxon_id: NCBITaxon:718002
-  taxon_label: Peribacillus endoradicis
-  reference: DOI:10.1099/ijs.0.028936-0
-  note: The type strain, published as Bacillus endoradicis CCBAU 05776T and now NCBI-labelled
-    Peribacillus endoradicis, grew from 0 to 7% NaCl, a 7-point breadth inside the
-    3-8% delta bin.
+- taxon_id: NCBITaxon:1520782
+  taxon_label: Colwellia arctica
+  reference: DOI:10.1007/s10482-014-0366-2
+  note: Colwellia arctica strain 435 grew at 0.5 to 6.0% (w/v) NaCl. The difference
+    between these two concentrations is 5.5 percentage points.
 causal_graphs:
-- graph_id: nacl_delta_mid2_broad_breadth
-  title: NaCl-delta-mid2 broad-breadth osmoadaptation
+- graph_id: nacl_growth_interval_of_colwellia_arctica_435
+  title: NaCl growth limits of Colwellia arctica 435
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking robust osmoadaptive flexibility to a 3–8%
-    (w/v) NaCl growth breadth.
+  scope_notes: The reported limits apply to the Arctic sediment isolate. The measurements
+    do not show which molecular responses determine these limits or establish the
+    optimum within them.
+  description: The type strain grew from 0.5 to 6.0% (w/v) NaCl. Its growth interval
+    therefore spans 5.5 percentage points. The nonzero lower limit matters when calculating
+    the width.
   nodes:
-  - node_id: nacl_delta_mid2_trait
+  - node_id: nacl_delta_mid2
     label: NaCl delta mid2
     node_type: TRAIT
+    description: A NaCl delta phenotype in which the difference between the highest
+      and lowest NaCl concentrations that support growth is approximately 3 to 8 percentage
+      points on a percent mass per volume scale.
     grounding: METPO:1000481
-    description: NaCl growth-supporting breadth approximately 3–8% w/v.
   - node_id: nacl_delta
     label: NaCl delta
     node_type: TRAIT
+    description: The difference in percentage points between two NaCl concentrations
+      at the limits of observed growth.
     grounding: METPO:1000335
-    description: Breadth of the growth-supporting NaCl range.
-  - node_id: robust_osmoadaptive_flexibility
-    label: robust osmoadaptive flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Strong osmolyte-remodeling capacity supporting growth across a broad
-      salinity span.
-  - node_id: cyclic_di_amp
-    label: cyclic di-AMP
+  - node_id: nacl_range
+    label: NaCl range
+    node_type: TRAIT
+    description: The lowest and highest NaCl concentrations with reported growth for
+      the same isolate.
+    grounding: METPO:1000334
+  - node_id: sodium_chloride
+    label: sodium chloride
     node_type: CHEMICAL
-    description: Second-messenger nucleotide acting as a master regulator of osmotic
-      balance.
-    grounding: CHEBI:71578
-  - node_id: potassium_uptake_systems
-    label: potassium uptake systems
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: K+ import transporters (KupA/KupB, KimA, Kdp).
-  - node_id: cell_volume_regulation
-    label: cell volume regulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Regulation of cellular volume during osmotic stress.
-  - node_id: osmolality
-    label: osmolality
-    node_type: ENVIRONMENTAL_FACTOR
-    description: External solute concentration / osmotic pressure.
-  - node_id: kdpfabc_expression
-    label: kdpFABC expression
-    node_type: BIOLOGICAL_PROCESS
-    description: Expression of the kdpFABC high-affinity K+ uptake operon via KdpD
-      under osmotic upshift.
-  - node_id: compatible_solute_accumulation_transport
-    label: compatible-solute accumulation and transport
-    node_type: BIOLOGICAL_PROCESS
-    description: Biosynthesis and uptake of compatible solutes/osmolytes.
-  - node_id: osmoprotection
-    label: osmoprotection
-    node_type: BIOLOGICAL_PROCESS
-    description: Response to osmotic stress conferring protection.
-  - node_id: eps_matrix
-    label: exopolysaccharide matrix
-    node_type: CHEMICAL
-    description: Extracellular polymeric substance matrix surrounding cells.
-  - node_id: sodium_ion
-    label: sodium ion
-    node_type: CHEMICAL
-    description: Na+ cation.
-    grounding: CHEBI:29101
-  - node_id: water_retention
-    label: water retention / reduced pericellular Na+ toxicity
-    node_type: BIOLOGICAL_PROCESS
-    description: Retention of water and lowering of effective pericellular Na+.
+    description: Sodium chloride is the salt whose concentration the authors report.
+    grounding: CHEBI:26710
   edges:
-  - subject: robust_osmoadaptive_flexibility
-    predicate: confers
-    object: nacl_delta_mid2_trait
-    description: Robust osmoadaptive flexibility yields a 3–8% NaCl-delta breadth.
+  - subject: sodium_chloride
+    predicate: associated with
+    object: nacl_range
+    description: The two endpoints for growth of strain 435 are 0.5 and 6.0% (w/v)
+      NaCl.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports robust osmoadaptive flexibility as the basis of a broad breadth.
-    predicate_id: METPO:2007700
-  - subject: nacl_delta_mid2_trait
+    - reference: DOI:10.1007/s10482-014-0366-2
+      snippet: in the presence of 0.5-6.0 % (w/v) NaCl
+      notes: The same report gives temperature and pH intervals separately.
+    predicate_id: biolink:associated_with
+  - subject: nacl_range
+    predicate: defines
+    object: nacl_delta
+    description: Subtracting 0.5 from 6.0 gives 5.5 percentage points.
+    evidence:
+    - reference: DOI:10.1007/s10482-014-0366-2
+      snippet: 0.5-6.0 % (w/v) NaCl
+      notes: The concentrations are reported in percent mass per volume. The difference
+        is calculated here.
+    predicate_id: METPO:2007500
+  - subject: nacl_delta_mid2
     predicate: is a
     object: nacl_delta
-    description: NaCl delta mid2 is a quantitative bin of the NaCl-delta phenotype.
+    description: The width of 5.5 percentage points lies inside the class from 3 to
+      8 percentage points.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports the 3–8% breadth as a value within the NaCl-delta distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: calculated from NaCl_Range trait
+      notes: Table 1 assigns one class to the width of each strain’s NaCl interval.
+        The limits and the optimum have their own entries.
     predicate_id: rdfs:subClassOf
-  - subject: cyclic_di_amp
-    predicate: inhibits
-    object: potassium_uptake_systems
-    description: c-di-AMP binding to transporters/riboswitches inhibits K+ import.
-    evidence:
-    - reference: DOI:10.1371/journal.pgen.1007574
-      snippet: A high level of c-di-AMP has been found to repress K+ and carnitine
-        uptake
-      notes: Verified against the open Pham et al. introduction; c-di-AMP is retained
-        as a broad regulator of bacterial K+ import rather than a direct determinant
-        of this NaCl-breadth bin.
-    predicate_id: RO:0002212
-  - subject: cyclic_di_amp
-    predicate: modulates
-    object: cell_volume_regulation
-    description: c-di-AMP signaling acts as a master regulator of cell volume.
-    evidence:
-    - reference: DOI:10.1128/mmbr.00181-23
-      snippet: cyclic di-AMP is a master regulator of cell volume
-      notes: Verified against public Foster et al. text; the edge is kept at the level
-        of broad second-messenger control over cell-volume regulation.
-    predicate_id: RO:0002211
-  - subject: osmolality
-    predicate: increases
-    object: kdpfabc_expression
-    description: Ionic-strength changes can increase kdpFABC expression via KdpD during
-      osmotic upshift.
-    evidence:
-    - reference: DOI:10.1046/j.1365-2958.2002.02894.x
-      snippet: increase the expression of kdpFABC under conditions of osmotic upshift
-      notes: Verified against the open Poolman et al. review; the edge is moved from
-        a protein-complex object to a kdpFABC-expression process.
-    predicate_id: RO:0002213
-  - subject: compatible_solute_accumulation_transport
-    predicate: causes
-    object: osmoprotection
-    description: Accumulation/transport of compatible solutes confers osmoprotection.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2018.00108
-      snippet: accumulated by microorganisms under high salinity growth conditions
-        as stress protectants
-      notes: Verified against the open Leon et al. text; compatible solute accumulation
-        and uptake are retained as a broad osmoprotective process.
-    predicate_id: biolink:causes
-  - subject: eps_matrix
-    predicate: interacts with
-    object: sodium_ion
-    description: The EPS matrix physically interacts with Na+ cations.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuaf020
-      snippet: the EPS matrix binds cations such as Na+ ions
-      notes: Verified against the open Goszcz et al. review; exopolysaccharide matrices
-        are typed with the existing CHEMICAL convention from the biofilm graph.
-    predicate_id: biolink:interacts_with
-  - subject: eps_matrix
-    predicate: promotes
-    object: water_retention
-    description: EPS matrix promotes water retention and reduces pericellular Na+
-      toxicity.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuaf020
-      snippet: It also retains water, which helps in reducing the osmotic gradient
-      notes: Verified against the open Goszcz et al. review; this EPS edge is kept
-        as a contextual pericellular salt-stress mitigation mechanism.
-    predicate_id: RO:0002213
 curation_history:
 - timestamp: '2026-05-05T01:35:46.842087+00:00'
   curator: seed_from_metpo
@@ -253,4 +172,11 @@ curation_history:
   changes: 'Reviewed the nacl_delta_mid2_broad_breadth graph for issue #183: added
     exact snippets to 6 causal-edge evidence items, grounded 2 residual predicates,
     and repaired 2 local node-type conflicts. No paid research service was called.'
+  llm_assisted: true
+- timestamp: '2026-12-19T06:54:29Z'
+  curator: codex
+  action: VERIFY_NACL_BREADTH_FROM_BOTH_LIMITS_IN_COLWELLIA_ARCTICA
+  changes: Use a directly reported NaCl interval for the 3 to 8 percentage point class.
+    Document the upper value in the previous source separately. Retire disconnected
+    mechanisms that do not explain either endpoint for this isolate.
   llm_assisted: true

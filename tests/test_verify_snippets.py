@@ -41,6 +41,47 @@ def test_markup_and_yaml_folding_do_not_cause_a_false_miss():
     assert vs.classify(snippet, FRIEDMAN, vs.DEFAULT_THRESHOLD)[0] == "VERIFIED"
 
 
+@pytest.mark.parametrize("text", [
+    "did not survive at pH < 4 and > 8",
+    "at pH<3 the activity was higher than at pH>=7",
+    "H2 <--> 2 H+ + 2 e-",
+    "x<y and z>w",
+])
+def test_comparisons_and_reaction_arrows_are_visible_text(text):
+    assert vs.normalise(text) == text
+
+
+def test_changed_lower_limit_is_not_verified():
+    snippet = "did not survive at pH < 4 and > 8"
+    abstract = "did not survive at pH < 6 and > 8"
+    assert vs.classify(snippet, abstract, vs.DEFAULT_THRESHOLD)[0] != "VERIFIED"
+
+
+def test_comparisons_do_not_swallow_later_results_or_inline_markup():
+    abstract = "At pH<3, algal growth slowed. At pH>7, <i>growth</i> stopped."
+    assert vs.classify("algal growth slowed.", abstract, vs.DEFAULT_THRESHOLD)[0] == "VERIFIED"
+
+
+def test_encoded_comparisons_and_formatted_values():
+    snippet = "at pH < 4 and > 8"
+    abstract = 'at pH &lt; <b class="value">4</b> and &#62; 8'
+    assert vs.classify(snippet, abstract, vs.DEFAULT_THRESHOLD)[0] == "VERIFIED"
+    assert vs.normalise("a &lt;x&gt; b") == "a <x> b"
+
+
+def test_report_preserves_inequalities(monkeypatch, tmp_path):
+    snippet = "did not survive at pH < 4 and > 8"
+    record = tmp_path / "example.yaml"
+    record.write_text(f"evidence:\n  - reference: PMID:1\n    snippet: {snippet}\n")
+    report = tmp_path / "evidence.tsv"
+    monkeypatch.setattr(vs, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(vs, "europepmc_abstract", lambda ref: snippet)
+    monkeypatch.setattr(sys, "argv", ["verify_snippets.py", "--record", str(record),
+                                      "--out", str(report), "--delay", "0"])
+    assert vs.main() == 0
+    assert report.read_text().splitlines()[1].split("\t")[5] == snippet
+
+
 def test_interior_elision_is_flagged_as_a_near_miss():
     """The #620 defect: words removed from mid-quote, with no ellipsis marker.
 

@@ -31,37 +31,138 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (indole-test-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T21:45:28Z'
+  curator: codex
+  action: DESCRIBE_INDOLE_DETECTION_CHEMISTRY
+  changes: Distinguish indole production from color formation, cite the PDF for the
+    substrate requirement and document responses to related compounds.
+  llm_assisted: true
 definition_source: https://asm.org/protocols/indole-test-protocol
 evidence:
 - reference: https://asm.org/protocols/indole-test-protocol
-  snippet: The indole test screens for the ability of an organism to degrade the amino
-    acid tryptophan and produce indole.
-  notes: The ASM protocol defines the indole test as an assay for organism-level tryptophan
-    degradation to indole.
-- reference: https://asm.org/protocols/indole-test-protocol
-  snippet: The chief requirement for culturing an organism prior to performing the
-    indole test is that the medium contains a sufficient quantity of tryptophan (5).
-  notes: The protocol explains that the indole-test medium needs tryptophan so production
-    of indole can report tryptophan degradation.
+  snippet: tryptophan and produce indole
+  notes: ASM overview. The test asks whether an organism can produce indole from tryptophan.
+    The readout concerns the indole available in the sample.
+- reference: https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf
+  snippet: sufficient quantity of tryptophan
+  notes: MacWilliams, page 1. The substrate requirement is explicit in the PDF linked
+    from the overview. The second passage originally attributed to the overview occurs
+    in that document.
 discussions:
 - discussion_id: indole-test-causal-graph-source-gap
   prompt: Keep causal mechanism curation on the positive phenotype record (indole_test_positive)
     or add primary literature evidence for tryptophanase (TnaA) catalysis alongside
     Kovac's/Ehrlich's reagent detection.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
+  - causal_graphs#indole_color_detection
   rationale: METPO:1005010 represents the diagnostic indole test assay protocol (ASM
     indole test protocol) rather than the organismal tryptophan-to-indole catabolic
     phenotype curated on indole_test_positive.yaml.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: https://asm.org/protocols/indole-test-protocol
+  - reference: https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf
     supports: PARTIAL
-    snippet: The indole test screens for the ability of an organism to degrade the
-      amino acid tryptophan and produce indole.
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: red reagent layer
+    explanation: The photograph and caption in Figure 1 distinguish the visible result
+      from its proposed microbial source.
+  resolved_date: '2026-12-16'
+  resolution_note: The graph explains the red signal in the Kovács assay. The positive
+    phenotype record covers the microbial enzyme. Color alone cannot identify the
+    enzyme or distinguish every responsive compound.
+causal_graphs:
+- graph_id: indole_color_detection
+  title: How the indole test produces a red signal
+  description: Indole from tryptophan reacts with an aromatic aldehyde. The red dye
+    in the reagent layer supplies the visible signal.
+  scope_status: NONMECHANISTIC
+  scope_notes: The class identifies a test. The graph explains the analytical response
+    in the Kovács format. The positive phenotype record addresses tryptophanase. A
+    signal can also arise from related compounds, and the absence of visible color
+    does not specify a genetic cause.
+  nodes:
+  - node_id: indread_precursor
+    label: L-tryptophan
+    node_type: CHEMICAL
+    description: The amino acid that supplies indole in the bacterial reaction assessed
+      here.
+    grounding: CHEBI:16828
+  - node_id: indread_analyte
+    label: 1H-indole
+    node_type: CHEMICAL
+    description: Indole available for reaction in the sample.
+    grounding: CHEBI:16881
+  - node_id: indread_aldehyde
+    label: 4-(dimethylamino)benzaldehyde
+    node_type: CHEMICAL
+    description: The aromatic aldehyde in the Kovács reagent.
+    grounding: CHEBI:91114
+  - node_id: indread_color
+    label: red dye in the indole reaction
+    node_type: CHEMICAL
+    description: The colored reaction product called rosindole in the assay description.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The test identifies the colored product by appearance and a common
+      name. A particular molecular or protonation state has not been established here.
+  - node_id: indread_assay
+    label: indole test
+    node_type: TRAIT
+    description: A test for the ability to produce indole from tryptophan.
+    grounding: METPO:1005010
+  edges:
+  - subject: indread_precursor
+    predicate: contributes to
+    object: indread_analyte
+    description: Microbial tryptophan breakdown can supply the analyte.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0093168
+      snippet: converts tryptophan into indole
+      notes: Introduction. The authors describe the tryptophanase reaction and its
+        additional products. This step identifies the intended source of the analyte.
+    predicate_id: RO:0002326
+  - subject: indread_analyte
+    predicate: contributes to
+    object: indread_color
+    description: Indole in the sample reacts with the aldehyde to produce a red dye.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf
+      snippet: red dye rosindole
+      notes: Page 1, reaction principle. The red product forms during testing.
+    predicate_id: RO:0002326
+  - subject: indread_aldehyde
+    predicate: contributes to
+    object: indread_color
+    description: The aromatic aldehyde is the reaction partner that develops the color.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf
+      snippet: p-dimethylaminobenzaldehyde (DMAB)
+      notes: Page 1. The manual names the aldehyde in the color reaction.
+    predicate_id: RO:0002326
+  - subject: indread_color
+    predicate: provides the signal for
+    object: indread_assay
+    description: A colored reagent layer supplies the visible signal.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf
+      snippet: pink to red color
+      notes: Page 2 and Figure 1 on page 3. The illustrated negative comparison lacks
+        the red layer.
+    - reference: DOI:10.1128/AEM.02787-15
+      snippet: The Kovács assay detected each of the three compounds
+      notes: Results on Figure 1. Three related compounds also elicited signals. A
+        response alone cannot identify indole uniquely.
+  - subject: indread_analyte
+    predicate: is detected by
+    object: indread_assay
+    description: The color test is used to report indole in microbial samples.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0093168
+      snippet: measured using the Kovacs assay
+      notes: Results, Figure 1. The authors measured indole in supernatant from E.
+        coli BW25113. The measurements concern extracellular product.
+    - reference: DOI:10.1128/AEM.02787-15
+      snippet: Indole, a bacterial product of tryptophan degradation
+      notes: Abstract. The analytical comparison concerns indole and the specificity
+        of its measurement.

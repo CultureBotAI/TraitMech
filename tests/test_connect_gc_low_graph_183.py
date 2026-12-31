@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests.graph_migration_snapshot import migration_record
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -33,7 +35,7 @@ def _current() -> dict:
 
 
 def _before() -> dict:
-    doc = _current()
+    doc = migration_record(f"data/traits/{SLUG}.yaml")
     graph = doc["causal_graphs"][0]
 
     addition_keys = {_edge_key(edge) for edge in ADDED_EDGES}
@@ -130,3 +132,18 @@ def test_refuses_partial_replay():
 
     with pytest.raises(ValueError, match="partial connector replay"):
         transform(SLUG, doc)
+
+
+def test_replay_leaves_live_record_unchanged():
+    doc = _current()
+    before = copy.deepcopy(doc)
+    original = migration_record(f"data/traits/{SLUG}.yaml")
+    graph = doc["causal_graphs"][0]
+    if graph["graph_id"] == original["causal_graphs"][0]["graph_id"]:
+        assert not transform(SLUG, doc)
+    else:
+        assert doc["causal_graphs"] != original["causal_graphs"]
+        assert any(event["action"] == ACTION for event in doc["curation_history"][:-1])
+        with pytest.raises(ValueError, match="expected graph_id"):
+            transform(SLUG, doc)
+    assert doc == before

@@ -32,14 +32,30 @@ evidence:
     The excerpt supports nonexclusive feeding modes, not an exact rate. URL evidence
     is not run by the native DOI/PMID abstract verifier.
 - reference: DOI:10.1371/journal.pbio.3002400
-  snippet: At mid to late time points, we observed hyphal growth inside nematodes
-    following penetration of the cuticle, corresponding to digestion.
-  notes: 'Lin et al. 2023, PMID:37988381; Results subsection on late-time protease
-    induction, publisher XML sec018. Native verifier: NOT_IN_ABSTRACT; exact full-text
-    match. Actual Figure 5, Table 1 and S7 inspected. GFP-labeled reference TWF3407
-    is engineered, not an unmodified natural exemplar. Protease inhibition delays
-    internal growth at 12 h without proving complete feeding loss or quantifying assimilation.
-    Remaining figures and raw S1 spreadsheet were not fully audited.'
+  snippet: we observed hyphal growth inside nematodes following penetration of the
+    cuticle, corresponding to digestion.
+  notes: Lin et al.2023, PMID:37988381, Results sec018. The full scientific narrative,
+    all five main figures, both main tables, selected source-data sheets, complete
+    primer table and original S4/S7 controls were freshly inspected. Internal hyphal
+    growth is a source-named digestion readout, without measured nutrient flux or
+    fungal reproductive yield. TWF154 and engineered ku70/GFP derivatives are distinguished.
+    PIC delays internal colonization most clearly at12h; single metallopeptidase mutants
+    have partial defects. Native NCBI records and primer/data labels identify the
+    experimental loci, while Results mep1 versus Table/Figure mcp1 remains a naming
+    discrepancy. Exact UniProt queries for these TWF154 loci/accessions returned no
+    entries; that is not global protein absence. S4 trap-count and other figure/workbook
+    disagreements remain explicit. The later Update Article is not a correction or
+    independent replication. Older source-notice checks remain historical.
+- reference: DOI:10.1128/aem.68.7.3408-3415.2002
+  snippet: fungal hyphae were growing inside the infected nematodes
+  notes: Ahman et al.2002, PMID:12089022, Results on infection-stage expression. Native
+    PMC complete scientific text, Tables1–2 and all seven original posted figure images
+    were inspected. The ATCC24927/Panagrellus redivivus model links internal colonization
+    and eventual prey degradation to the feeding context. Movement arrest, capture,
+    enzyme activity, transcript abundance and nutritional use are separate endpoints.
+    This excerpt does not quantify assimilation or establish PII as obligatory for
+    feeding. The institutional PDF was not acquired; native HTML and original PMC
+    JPEGs are the actual inspected representations.
 canonical_examples:
 - taxon_id: NCBITaxon:5322
   taxon_label: Pleurotus ostreatus
@@ -90,20 +106,45 @@ discussions:
     a causal graph.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: 'Marlin''s Table 2 conflicts with its Introduction on two host responses;
-    Table 3 and Results differ for P. artyukhovskii. Those disputed host ranges are
-    not imported. den Belder''s Figure 2 panel labels/caption, Table 3 direction and
-    significance notation disagree with prose; no numerical rates are adopted. Lin''s
-    Results uses mep1 where Table 1 and Figure 5 use mcp1; no protein identity is
-    silently reconciled. Its linked DOI:10.1371/journal.pbio.3003178 is a later Update
-    Article, not a correction or independent laboratory replication. Capture and digestion
-    have distinct assays; expression associations do not establish universal effectors.
-    No causal graph, protein example or chemical mechanism is asserted. Source-status
-    checks are bounded: MDPI''s notice page returned 403, and no comprehensive notice
-    clearance is claimed. Source hashes, inspected sections and actual native verdicts
-    are retained in the verification sidecar.'
+  rationale: Historical Marlin host-response and den Belder panel/table inconsistencies
+    remain as recorded in the October verification sidecar; no disputed host ranges
+    or rates are imported. The new graph represents PII-associated proteolysis and
+    immobilization in ATCC24927 plus a separately qualified class-level protease contribution
+    to TWF154 internal colonization. These are distinct strain and assay systems;
+    the graph does not demonstrate PII mediation of the TWF154 inhibitor or knockout
+    phenotypes. Native CAA63841.1 and UniProt G1X8P8 establish a mature-sequence match
+    with explicit precursor/processing differences. TWF154 EYR41_010712 and EYR41_005433
+    loci are identified, while the mcp1/mep1 naming conflict and eligible exact UniProt
+    mappings remain unresolved. TEP1 capture genetics and Sso2 secretion hypotheses
+    are not imported as protein nodes without suitable reference mapping and assay
+    reconciliation. No specific nutrient transporter, in-vivo cleavage target, complete
+    assimilation pathway or universal effector is asserted. The linked2025 Update
+    Article remains distinct from a correction or independent replication.
   posed_by: codex
   posed_date: '2026-10-13'
+  attaches_to:
+  - causal_graphs#fungal_nematophagy_pii_and_proteolysis
+- discussion_id: fungal-nematophagy-source-data-and-processing
+  prompt: Resolve source-data and protein-processing discrepancies before stronger
+    mechanistic claims.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Lin S1 Data and the original S4 plot contain materially different WT
+    trap values and mutant sample patterns; Fig4H names differ between workbook and
+    article, Fig3G escape values differ from the reported summary, and nominal6h Fig5
+    controls are separate experiments with different endpoint wording and values.
+    Missing workbook cells are not zeros, and biological-replicate allocation is not
+    resolved. The milk control uses a rich-broth mycelial extract and does not prove
+    isolated extracellular-protease action in vivo. In Ahman2002, insertion rearrangements
+    and unequal trap abundance limit the multicopy experiment; the plotted significance
+    tests are treatment-versus-control comparisons. Recombinant PII processing and
+    apparent mass differ from the earlier native preparation; the native HTML concentration-to-molarity
+    conversion is inconsistent with the stated mass. Preserve these limits without
+    inventing reconciled data or a precise potency.
+  posed_by: codex
+  posed_date: '2026-12-14'
+  attaches_to:
+  - causal_graphs#fungal_nematophagy_pii_and_proteolysis
 curation_history:
 - timestamp: '2026-10-13T15:34:51Z'
   curator: codex
@@ -115,3 +156,231 @@ curation_history:
     adjudicated. No exact active METPO counterpart identified. Other records unchanged.
     Timestamp is observed post-audit acceptance.
   llm_assisted: true
+- timestamp: '2026-12-14T14:23:51Z'
+  curator: codex
+  action: ADD_FUNGAL_NEMATOPHAGY_PII_AND_PROTEOLYSIS_CONTEXT
+  changes: Add a seven-node/six-edge representative graph with PII protein hydrolysis
+    and conditional nematode immobilization in the ATCC 24927/Panagrellus redivivus
+    system, plus a separately scoped protease-associated internal-colonization contribution
+    in TWF154/Caenorhabditis elegans. Distinct molecular-function and biological-process
+    nodes keep the recombinant PII assay separate from the TWF154 interventions; no
+    directed PII-to-colonization mediation is inferred. Two part-of links describe
+    feeding-stage membership without proving stage sufficiency or requiring immobilization
+    of previously dead prey. Add reviewed UniProt G1X8P8, entry 60/sequence 1, taxon
+    756982 and native proteome UP000008784. Its current mature chain matches historical
+    CAA63841.1 residues 123-408, while precursor and processing differences remain
+    explicit. Retain whole-PII reviewed label-only identity and use GO:0004252 for
+    PII molecular function and GO:0006508 for the TWF154 proteolysis process. Preserve
+    deletion residuals, multicopy insertion/trap confounds, recombinant preparation
+    limits, activity-unit comparisons, separate movement and viability endpoints,
+    partial PIC and metallopeptidase phenotypes, source-data discrepancies and unresolved
+    nutrient flux. Fifteen selected source objects include fourteen new acquisitions
+    and one verified reused ontology; one selected object is a local archive of seven
+    unchanged native figure JPEGs. Nine literal fresh evidence occurrences and three
+    unchanged historical excerpts retain their real inspection scopes. Historical
+    Marlin and den Belder evidence is not upgraded to fresh full-text verification.
+    Exact TWF154 query misses do not establish global protein absence. Preserve definition,
+    identifier, hierarchy, PROPOSED status, canonical example and earlier history.
+    Actual library receipts distinguish pending from shared. No universal mechanism,
+    complete assimilation pathway, exact assay-stock sequence, independent sign-off,
+    new paid research, PR or merge is claimed.
+  llm_assisted: true
+causal_graphs:
+- graph_id: fungal_nematophagy_pii_and_proteolysis
+  title: PII-associated prey damage and proteolysis in fungal nematophagy
+  description: A bounded protein-supported damage module with separately scoped protease/colonization
+    evidence and feeding-stage context.
+  scope_status: MECHANISTIC
+  scope_notes: The ATCC24927/P.redivivus study supports PII protein hydrolysis and
+    conditional immobilization; the TWF154/C.elegans study supports a broader protease-associated
+    internal-colonization contribution. These are distinct strain, construct and assay
+    systems. Their connected functional model does not demonstrate that PII mediates
+    the TWF154 perturbation or supplies every feeding step. Two part-of links state
+    representative stage membership, not causal mediation or stage sufficiency. Residual
+    activity, modest deletion effects, insertion rearrangements, source-data disagreements
+    and processing differences remain explicit. Nutrient transport, exact physiological
+    cleavage targets, assimilation stoichiometry, fungal yield and universal machinery
+    remain unresolved. The wider trait also includes consumption of previously dead
+    nematodes and strategies without adhesive nets. PII molecular function and the
+    TWF154 biological process are separate nodes; no directed edge connects them or
+    asserts PII-specific colonization mediation.
+  nodes:
+  - node_id: fnema_pii
+    label: nematotoxic subtilisin-like protease PII
+    node_type: GENE_OR_PROTEIN
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node denotes the whole source-named PII protein. Native S8-family,
+      I9-propeptide and catalytic-site annotations are broader than this protein identity;
+      GO serine-type endopeptidase activity denotes its function. Keep the organism-specific
+      UniProt accession in the example. This is a bounded review of the inspected
+      annotations, not an exhaustive absence claim.
+    gene_symbols:
+    - PII
+    description: PII protein represented by ATCC24927 and its recombinant preparation;
+      protein hydrolysis and movement arrest are experimentally distinct effects.
+    protein_examples:
+    - uniprot_id: UniProtKB:G1X8P8
+      protein_label: Cuticle-degrading serine protease PII
+      gene_symbol: PII
+      taxon_id: NCBITaxon:756982
+      taxon_label: Arthrobotrys oligospora (strain ATCC 24927 / CBS 115.81 / DSM 1491)
+      entry_status: REVIEWED
+      proteome_id: UP000008784
+      retrieved_on: '2026-12-14'
+      entry_version: 60
+      sequence_version: 1
+      role: ATCC24927 PII reference for the source-named subtilisin-like protein.
+        The current409-residue precursor differs from X94121.1/CAA63841.1 in the propeptide;
+        its286-residue mature chain124–409 exactly matches historical residues123–408.
+        The historical mature-peptide annotation also includes initial TY, which the
+        recombinant A.niger preparation lacks. The example identifies the protein
+        while retaining precursor, processing, glycosylation and laboratory-stock
+        limits; it does not identify a TWF154 protease or prove PII-specific nutrient
+        assimilation.
+      evidence:
+      - reference: DOI:10.1128/aem.68.7.3408-3415.2002
+        snippet: heterologous PII
+        notes: Methods map the expressed PII gene to X94121, with ATCC24927 as fungal
+          source and A.niger AB1.13pclA:3 as the selected expression host. Chromatographic
+          purification, N-terminal sequencing and Figures5–7 support protein hydrolysis
+          and immobilization by the recombinant preparation. Native UniProt and GenBank
+          corroborate the source protein and mature sequence; no full historical precursor
+          or stock resequencing is claimed.
+  - node_id: fnema_pii_activity
+    label: serine-type endopeptidase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0004252
+    description: The molecular function of the source-named serine protease PII, represented
+      by its recombinant preparation and protein-fraction hydrolysis assays. The 2002
+      study does not newly resolve every catalytic residue or a physiological cleavage
+      site. This activity branch is separate from the TWF154 biological process.
+  - node_id: fnema_proteolysis
+    label: proteolysis in the TWF154 feeding model
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0006508
+    description: Protease-associated peptide-bond hydrolysis implicated by the separately
+      tested TWF154 interventions. This process node is kept separate from the recombinant
+      PII assay; no identity of the responsible enzymes across strains or complete
+      amino-acid balance is inferred.
+  - node_id: fnema_immobilization
+    label: nematode immobilization
+    node_type: BIOLOGICAL_PROCESS
+    description: Movement arrest in the ATCC24927/P.redivivus experiments and recombinant-protein
+      assay. The source sometimes calls this killing; no separate recovery or viability
+      assay is inferred.
+  - node_id: fnema_colonization
+    label: internal colonization of nematodes by fungal hyphae
+    node_type: BIOLOGICAL_PROCESS
+    description: GFP-visible internal hyphal occupancy in the TWF154/C.elegans system
+      after capture or penetration. This is the reported digestion-associated endpoint,
+      without a separate assay of nutrient uptake, overall fungal yield or every penetration
+      step.
+  - node_id: fnema_feeding
+    label: consumption of nematodes by a fungus
+    node_type: BIOLOGICAL_PROCESS
+    description: Representative predatory feeding sequence with prey damage and internal
+      colonization/degradation. Stage-membership links do not make immobilization
+      obligatory for consumption of previously dead nematodes or establish a complete
+      chemical pathway.
+  - node_id: fnema_trait
+    label: fungal nematophagy
+    node_type: TRAIT
+    grounding: traitmech:000719
+    description: The nutritional capability to consume nematodes as food; trapping,
+      movement arrest and sequence annotation alone do not establish it.
+  edges:
+  - subject: fnema_pii
+    predicate: enables
+    predicate_id: RO:0002327
+    object: fnema_pii_activity
+    description: PII enables serine-type endopeptidase activity, represented by hydrolysis
+      of nematode-derived protein fractions in the recombinant assay.
+    evidence:
+    - reference: DOI:10.1128/aem.68.7.3408-3415.2002
+      snippet: hydrolytic activity
+      notes: Methods and Figure6 compare chromatographically purified recombinant
+        PII with proteinaseK and trypsin at matched Azocoll activity units. PII degrades
+        the intracellular fraction and has little activity against purified cuticle
+        fragments. Fraction protein concentrations differ; chromatographic area counts
+        do not identify a physiological cleavage target, peptide stoichiometry or
+        kinetic specificity. The preparation and its processing remain explicit. The
+        study identifies PII as a serine protease; this function assignment does not
+        claim a new active-site mutagenesis result.
+  - subject: fnema_pii
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: fnema_immobilization
+    description: PII-associated activity contributes to nematode immobilization in
+      the tested ATCC24927-derived and recombinant systems.
+    evidence:
+    - reference: DOI:10.1128/aem.68.7.3408-3415.2002
+      snippet: arrested movements
+      notes: Figure7 shows increased P.redivivus movement arrest with recombinant
+        PII; boiled preparation and low-dose comparator enzymes are nonsignificant
+        versus buffer. These tests do not prove equivalence or every pairwise potency
+        difference. Figure4 multicopy mutants immobilize captured prey more rapidly,
+        with altered trap abundance and insertion rearrangements. Deletion has limited
+        effects, and no catalytic-dead control or clean rescue isolates every intermediary.
+        No universal necessity or independently measured death is asserted.
+  - subject: fnema_proteolysis
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: fnema_colonization
+    description: Protease-associated activity contributes to efficient internal colonization
+      in the separately tested TWF154 system.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.3002400
+      snippet: protease activity
+      notes: Figure5C shows a PIC-associated delay, clearest at12h, with residual
+        colonization and nonsignificant6/18h comparisons. Figure5D provides partial
+        defects for EYR41_010712 and EYR41_005433 deletions, supporting a class-level
+        contribution without purified enzyme assays or complementation. S7 verifies
+        qualitative inhibition of a different mycelial extract. General growth, penetration
+        and internal expansion are not fully separated. This edge does not identify
+        PII as the mediator, transfer ATCC24927 constructs to TWF154, or establish
+        a single direct chemical step. Source-data sample/endpoint discrepancies remain
+        recorded.
+  - subject: fnema_colonization
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: fnema_feeding
+    description: Internal hyphal colonization is a component of the representative
+      fungal feeding sequence.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.3002400
+      snippet: hyphal growth
+      notes: Results sec018 and Figure5 place internal growth after cuticle penetration
+        and interpret it as digestion. This is component-stage context, not proof
+        that area occupancy equals nutrient flux or that colonization alone is sufficient
+        for the nutritional phenotype. Fig5C and5D are separate experiments with after-penetration
+        versus after-capture wording; they are not merged into one kinetic curve.
+  - subject: fnema_immobilization
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: fnema_feeding
+    description: Immobilization is a prey-damage stage of the observed living-prey
+      ATCC24927 feeding sequence.
+    evidence:
+    - reference: DOI:10.1128/aem.68.7.3408-3415.2002
+      snippet: captured nematodes
+      notes: Figure1 and the Results connect capture, movement loss, internal fungal
+        growth and later prey degradation in the representative infection sequence.
+        This membership link does not claim that immobilization independently proves
+        feeding, that every fungus requires PII, or that previously dead nematodes
+        must first be immobilized. Transcript timing does not prove direct regulatory
+        causality.
+  - subject: fnema_feeding
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: fnema_trait
+    description: The demonstrated consumption sequence realizes fungal nematophagy
+      in the studied predatory context.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.3002400
+      snippet: digestion of prey
+      notes: The full scientific narrative describes capture, penetration and internal
+        prey colonization/degradation as fungal carnivory. This integrated phenotype
+        is broader than a single activity readout. No exclusive nematode-carbon growth,
+        named transporter, complete assimilation chemistry or universal trapping mechanism
+        is asserted; the unchanged definition and historical feeding examples retain
+        their documented scopes.

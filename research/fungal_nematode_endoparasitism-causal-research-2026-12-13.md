@@ -1,0 +1,7 @@
+# Fungal nematode endoparasitism: corrected imaging and unresolved molecular path
+
+[Sun et al.](https://doi.org/10.1038/srep10477) visualize spore attachment, entry, internal hyphal growth, emergence and sporulation in an engineered Hirsutella minnesotensis reporter. Their [published correction](https://doi.org/10.1038/srep14889) identifies Figure5 as C. elegans L2 and Figure6 as H. glycines J2. The record adds a strain-qualified example and preserves the selected-host, agarose-pad and plate-score limits.
+
+The molecular graph remains open. [Dso and SapA experiments](https://doi.org/10.1371/journal.pgen.1006017), [host-expressed enterotoxins](https://doi.org/10.1371/journal.pgen.1009600), [HIM-SKN7 perturbations](https://doi.org/10.1038/srep30047) and the [Hasp primary abstract](https://doi.org/10.1016/j.micres.2009.01.003) support distinct observations. They do not establish a combined protein-to-entry/internal-growth mechanism with the required strain and assay boundaries.
+
+Eleven selected native source objects and five excerpt occurrences are verified. The manifest preserves the actual pending library-publication state, the bundled correction, abstract-only Hasp access and two unchanged historical evidence blocks. No placeholder graph or nonmechanistic reclassification closes the remaining biological gap. The definition, identifier, hierarchy and PROPOSED disposition remain unchanged.

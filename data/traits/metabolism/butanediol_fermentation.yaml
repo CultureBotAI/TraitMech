@@ -29,17 +29,28 @@ evidence:
   notes: The ASM methyl-red/Voges-Proskauer protocol distinguishes the butanediol
     fermentation pathway by acetoin formation with further reduction to 2,3-butanediol.
 - reference: DOI:10.1007/s00253-014-5526-9
-  snippet: Klebsiella pneumoniae is known to produce meso-2,3-butanediol and 2S,3S-butanediol,
-    whereas 2R,3R-butanediol was detected in the culture broth of K. pneumoniae CGMCC
-    1.6366.
-  notes: Chen et al. directly studied 2,3-butanediol stereoisomer formation by K.
-    pneumoniae, supporting this species as a canonical 2,3-butanediol fermenter.
+  snippet: stereospecific conversion
+  notes: CGMCC1.6366 deletion strains and purified recombinant BudC/DhaD support distinct
+    substrate-dependent products. Cultures received air; the evidence does not establish
+    strictly anaerobic growth, universal enzyme necessity or a single stereoisomer
+    for the trait.
 - reference: DOI:10.1038/sj.jim.7000179
-  snippet: Acetoin reductase catalyzes the production of 2,3-butanediol from acetoin.
-    The gene encoding the acetoin reductase of Klebsiella pneumoniae CG21 was cloned
-    and expressed in Escherichia coli and Clostridium acetobutylicum ATCC 824.
-  notes: Wardwell et al. cloned and expressed the Klebsiella pneumoniae CG21 acetoin
-    reductase (BudC) gene that catalyzes the production of 2,3-butanediol from acetoin.
+  snippet: commercial acetoin
+  notes: CG21 ard expression supports cell-extract activity and conditional culture
+    conversion. The chromatographic assay cannot resolve butanediol stereoisomers;
+    enzyme expression alone did not establish sugar-to-butanediol fermentation in
+    C.acetobutylicum.
+- reference: DOI:10.1128/jb.175.5.1392-1404.1993
+  snippet: complementation
+  notes: Cloned K.terrigena VTT-E-74023 and historical E.aerogenes VTT-E-87292 bud
+    genes support upstream pathway assignments through differential complementation,
+    extract assays and transcriptional organization. These are not three purified-enzyme
+    reactions.
+- reference: DOI:10.1128/AEM.00881-08
+  snippet: cell extracts
+  notes: B.subtilis WN1038 and ydjL::cat WN1075 support BdhA involvement through extract
+    activities and culture HPLC. Low late mutant product remains; neither purified
+    enzyme nor genetic rescue was demonstrated.
 canonical_examples:
 - taxon_id: NCBITaxon:573
   taxon_label: Klebsiella pneumoniae
@@ -119,6 +130,27 @@ discussions:
     by adding InterPro:IPR014007-grounded GENE_OR_PROTEIN node butanediol_fermentation_budc
     with reviewed Klebsiella pneumoniae (NCBITaxon:573) protein_examples UniProtKB:Q48436
     (BudC) backed by DOI:10.1038/sj.jim.7000179.
+- discussion_id: butanediol-stereochemistry-and-preparation-boundaries
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-11'
+  prompt: Resolve strain-specific stereochemistry, residual routes and exact upstream
+    protein examples.
+  rationale: The representative mechanism combines explicitly separate preparations;
+    it is not a universal single-strain reconstruction. Wardwell2001 GC coelutes the
+    three butanediol stereoisomers and its residual-acetoin text/table values differ.
+    Chen2014 Results assigns R-acetoin to diacetyl reduction, while Figure6A, Abstract
+    and Discussion assign S-acetoin; that diacetyl branch remains outside the graph.
+    Its Figures2H/4H acetoin-axis labels conflict with marker captions, so exact isomer
+    titres are not adopted. Residual mutant products and the unrescued B.subtilis
+    insertion preclude universal sole-enzyme necessity. The CG21 UniProt example does
+    not authenticate the CGMCC1.6366 proteins. Exact upstream accessions, native energy
+    coupling, acid protection and other lineages remain unassessed. The original generic
+    product grounding CHEBI:16982 is replaced because that identifier denotes the
+    R,R isomer; CHEBI:62064 represents the generic product.
+  attaches_to:
+  - causal_graphs#butanediol_fermentation_acetoin_sketch
 curation_history:
 - timestamp: '2026-09-14T03:36:23Z'
   curator: codex
@@ -149,45 +181,110 @@ curation_history:
     (NCBITaxon:573) protein_examples UniProtKB:Q48436 (BudC) backed by DOI:10.1038/sj.jim.7000179;
     resolved butanediol-fermentation-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-11T20:26:30Z'
+  curator: codex
+  action: CURATE_BUTANEDIOL_REACTION_BOUNDARIES
+  changes: Rebuilt the representative butanediol-fermentation graph as 16 nodes and
+    17 edges separating catabolic acetolactate formation, decarboxylation and NADH-dependent
+    acetoin reduction. Added bounded BudB/BudA cloning and extract evidence, purified
+    BudC/DhaD terminal evidence and B.subtilis BdhA genetic/extract support with explicit
+    preparation and stereochemical limits. Replaced the incorrect generic-product
+    grounding CHEBI:16982, which denotes the R,R isomer, with CHEBI:62064. Removed
+    chemical-presence and protein-marker sufficiency claims. Refreshed reviewed Q48436
+    to entry140/sequence2 as a cited reference without claiming exact ENA sequence
+    equality or CGMCC1.6366 stock equivalence. Replaced two broad primary snippets
+    with bounded evidence, added two primary sources, and retained source contradictions,
+    residual routes, exact upstream references and energetics in an OPEN discussion.
+    Preserved definition, hierarchy, canonical example, historical discussions, graph
+    ID and PROPOSED mapping status. No paid research or independent scientific sign-off
+    is claimed.
+  llm_assisted: true
 causal_graphs:
 - graph_id: butanediol_fermentation_acetoin_sketch
-  title: Acetoin intermediate formation and reduction to 2,3-butanediol
-  description: Evidence-backed metabolic pathway sketch linking acetoin (3-hydroxybutanone)
-    intermediate reduction and 2,3-butanediol production to the 2,3-butanediol fermentation
-    phenotype.
+  title: Catabolic acetolactate formation and context-dependent acetoin reduction
+  description: A representative microbial pathway separates chemical pools, source-defined
+    enzymes, measured activities and organismal fermentation.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by the ASM Methyl Red / Voges-Proskauer protocol,
-    DOI:10.1007/s00253-014-5526-9, and DOI:10.1038/sj.jim.7000179; exemplified on
-    butanediol_fermentation_budc with Klebsiella pneumoniae (NCBITaxon:573) diacetyl
-    reductase [(S)-acetoin forming] / acetoin reductase BudC (UniProtKB:Q48436).
+  scope_notes: Upstream cloning/complementation, purified terminal enzymes, cell-extract
+    assays and culture measurements retain their distinct evidence tiers and strains.
+    Generic acetoin and butanediol identities accommodate explicitly described stereochemistry
+    without asserting the same products for all enzymes. CHEBI:62064 corrects the
+    former R,R-specific generic-product grounding. The diacetyl branch, exact upstream
+    protein accessions, cellular redox balance, ATP yield and universal enzyme necessity
+    remain unresolved. Definition, hierarchy, canonical example, graph ID and PROPOSED
+    mapping status are preserved.
   nodes:
   - node_id: butanediol_fermentation_trait
     label: 2,3-butanediol fermentation
     node_type: TRAIT
+    description: A fermentation in which microorganisms convert sugars to acetoin
+      and 2,3-butanediol neutral end products through the butanediol pathway.
     grounding: traitmech:000181
-    description: Fermentation phenotype in which microorganisms convert sugars via
-      acetoin into 2,3-butanediol neutral end products.
+  - node_id: pyruvate
+    label: pyruvate
+    node_type: CHEMICAL
+    description: Reference anion at the represented pathway entry; chemical protonation
+      and net carbon stoichiometry are not measured by the complementation assay.
+    grounding: CHEBI:15361
+  - node_id: acetolactate
+    label: 2-acetyllactate
+    node_type: CHEMICAL
+    description: Generic acetolactate reference anion; no stereochemical identity
+      is imposed on the upstream extract assays.
+    grounding: CHEBI:57774
   - node_id: butanediol_fermentation_acetoin
     label: acetoin
     node_type: CHEMICAL
+    description: Generic acetoin identity; racemic and R-acetoin preparations are
+      distinguished in the source-specific reaction evidence.
     grounding: CHEBI:15688
-    description: Acetoin (3-hydroxybutanone), the four-carbon ketone intermediate
-      formed during sugar fermentation via the butanediol pathway.
   - node_id: butanediol_fermentation_2_3_butanediol
     label: butane-2,3-diol
     node_type: CHEMICAL
-    grounding: CHEBI:16982
-    description: Neutral four-carbon diol product (2,3-butanediol) formed by enzymatic
-      reduction of acetoin during butanediol fermentation.
-  - node_id: butanediol_fermentation_budc
-    label: acetoin reductase / meso-2,3-butanediol dehydrogenase BudC
+    description: Generic product class encompassing the meso,R,R and S,S forms. It
+      does not assign all enzymes the same stereospecificity.
+    grounding: CHEBI:62064
+  - node_id: nadh
+    label: NADH(2-)
+    node_type: CHEMICAL
+    description: Reduced nicotinamide cofactor reference form; the assays monitor
+      NADH absorbance rather than exact intracellular protonation.
+    grounding: CHEBI:57945
+  - node_id: nad
+    label: NAD(1-)
+    node_type: CHEMICAL
+    description: Oxidized nicotinamide cofactor reference form in acetoin reduction.
+      No cellular cofactor balance or ATP yield is inferred.
+    grounding: CHEBI:57540
+  - node_id: catabolic_acetolactate_synthase
+    label: catabolic alpha-acetolactate synthase BudB
     node_type: GENE_OR_PROTEIN
+    description: Source-defined catabolic enzyme; K.terrigena cloning/complementation
+      distinguishes the supported assignment from anabolic Ilv enzymes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: No independently authenticated exact assayed BudB accession is
+      assigned.
+    gene_symbols:
+    - budB
+  - node_id: acetolactate_decarboxylase
+    label: alpha-acetolactate decarboxylase BudA
+    node_type: GENE_OR_PROTEIN
+    description: Source-defined decarboxylase tested by cloned-gene cell extracts;
+      gene assignment is separate from a purified catalytic mechanism.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: No exact assayed BudA accession is asserted; activity and protein
+      identity remain separate.
+    gene_symbols:
+    - budA
+  - node_id: butanediol_fermentation_budc
+    label: acetoin reductase BudC
+    node_type: GENE_OR_PROTEIN
+    description: Acetoin-reductase family with the reviewed CG21-associated reference
+      example. Purified CGMCC1.6366 BudC evidence is a separate preparation.
     grounding: InterPro:IPR014007
     gene_symbols:
     - budC
-    description: Short-chain dehydrogenase/reductase (SDR) family acetoin reductase
-      / meso-2,3-butanediol dehydrogenase (BudC) that catalyzes the reduction of acetoin
-      to 2,3-butanediol.
+    - ard
     protein_examples:
     - uniprot_id: UniProtKB:Q48436
       protein_label: Diacetyl reductase [(S)-acetoin forming]
@@ -195,59 +292,237 @@ causal_graphs:
       taxon_id: NCBITaxon:573
       taxon_label: Klebsiella pneumoniae
       entry_status: REVIEWED
-      retrieved_on: '2026-10-25'
-      entry_version: 139
+      retrieved_on: '2026-12-11'
+      entry_version: 140
       sequence_version: 2
-      role: BudC is the Klebsiella pneumoniae acetoin reductase / meso-2,3-butanediol
-        dehydrogenase that catalyzes the production of 2,3-butanediol from acetoin.
+      role: Current reviewed 256-residue acetoin-reductase reference. Native UniProt
+        cites Wardwell2001 CG21 and cross-references AF098800/AAC78679.1; its separate
+        IAM1063 sequence-conflict annotation is retained. This is not an exact CGMCC1.6366
+        assay stock or proof of an organismal fermentation phenotype.
       evidence:
       - reference: DOI:10.1038/sj.jim.7000179
-        snippet: Acetoin reductase catalyzes the production of 2,3-butanediol from
-          acetoin. The gene encoding the acetoin reductase of Klebsiella pneumoniae
-          CG21 was cloned and expressed in Escherichia coli and Clostridium acetobutylicum
-          ATCC 824.
-        notes: Wardwell et al. cloned and expressed the Klebsiella pneumoniae CG21
-          acetoin reductase (budC, UniProtKB:Q48436) catalyzing 2,3-butanediol production
-          from acetoin.
+        snippet: acetoin reductase
+        notes: CG21 ard was sequenced and expressed in E.coli and C.acetobutylicum.
+          Crude-extract activity and substrate-dependent culture conversion support
+          this protein-family example; no purified CG21 turnover or stereospecific
+          product assignment is asserted.
+  - node_id: dhad
+    label: glycerol dehydrogenase DhaD
+    node_type: GENE_OR_PROTEIN
+    description: CGMCC1.6366 enzyme with demonstrated acetoin-reducing side activity;
+      this label does not transfer that activity to all glycerol dehydrogenases.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The selected study supports the named enzyme but does not authenticate
+      a current exact protein accession.
+    gene_symbols:
+    - dhaD
+  - node_id: bdha
+    label: acetoin reductase / butanediol dehydrogenase BdhA
+    node_type: GENE_OR_PROTEIN
+    description: B.subtilis gene product implicated through insertion-mutant and cell-lysate
+      evidence; not a purified-enzyme preparation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The ydjL/bdhA assignment is source-defined; no exact UniProt
+      stock or cross-family equivalence is assumed.
+    gene_symbols:
+    - bdhA
+    - ydjL
+  - node_id: acetolactate_formation
+    label: catabolic acetolactate formation
+    node_type: MOLECULAR_FUNCTION
+    description: Upstream assignment supported by cloned-gene complementation and
+      substrate-dependent VP behavior; no isolated-enzyme stoichiometric flux assay
+      is claimed.
+  - node_id: acetolactate_decarboxylation
+    label: acetolactate decarboxylation
+    node_type: MOLECULAR_FUNCTION
+    description: Conversion of supplied acetolactate to acetoin in recombinant cell
+      extracts, assessed by VP and reported gas chromatography.
+  - node_id: nadh_dependent_acetoin_reduction
+    label: NADH-dependent acetoin reduction
+    node_type: MOLECULAR_FUNCTION
+    description: Shared reaction class with enzyme- and substrate-specific stereochemical
+      outcomes. BudC,DhaD and BdhA evidence comes from separate preparations and different
+      assay tiers.
+  - node_id: pyruvate_to_butanediol_pathway
+    label: pyruvate diversion into acetoin and butanediol
+    node_type: PATHWAY
+    description: Representative composite of upstream bud-gene assignments and terminal
+      reductase/culture evidence. The pathway is not reconstituted end-to-end in one
+      purified preparation.
   edges:
-  - subject: butanediol_fermentation_acetoin
-    predicate: derives into
-    predicate_id: RO:0001001
-    object: butanediol_fermentation_2_3_butanediol
-    description: Bacteria fermenting sugars via the butanediol pathway produce acetoin
-      as an intermediate that is further reduced to 2,3-butanediol.
+  - subject: catabolic_acetolactate_synthase
+    predicate: enables
+    predicate_id: RO:0002327
+    object: acetolactate_formation
+    description: BudB supports catabolic acetolactate formation.
     evidence:
-    - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
-      snippet: Bacteria fermenting sugars via the butanediol pathway produce acetoin
-        (i.e., acetyl methyl carbinol or 3-hydroxybutanone) as an intermediate which
-        can be further reduced to 2,3-butanediol.
-      notes: The ASM Methyl Red / Voges-Proskauer protocol states that bacteria fermenting
-        sugars via the butanediol pathway produce acetoin (3-hydroxybutanone) as an
-        intermediate that can be further reduced to 2,3-butanediol.
-  - subject: butanediol_fermentation_2_3_butanediol
-    predicate: confers
-    predicate_id: METPO:2007700
-    object: butanediol_fermentation_trait
-    description: Production of meso-2,3-butanediol, (2S,3S)-butanediol, and (2R,3R)-butanediol
-      stereoisomers in culture broth confers the 2,3-butanediol fermentation phenotype.
+    - reference: DOI:10.1128/jb.175.5.1392-1404.1993
+      snippet: successful complementation
+      notes: 'Table1 and pp1397,1399: cloned K.terrigena gene restores valine-pathway
+        function in E.coli MI262 with differential supplementation; this is functional
+        inference, not purified catalysis.'
+  - subject: acetolactate_formation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: pyruvate
+    description: Pyruvate supplies the assigned acetolactate-forming reaction.
+    evidence:
+    - reference: DOI:10.1128/jb.175.5.1392-1404.1993
+      snippet: converts pyruvate
+      notes: Figure1 and Discussion place the inferred catabolic activity at pyruvate.
+        Carbon stoichiometry and decarboxylation gases were not independently measured.
+  - subject: acetolactate_formation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: acetolactate
+    description: The catabolic activity supplies acetolactate.
+    evidence:
+    - reference: DOI:10.1128/jb.175.5.1392-1404.1993
+      snippet: the substrate
+      notes: Complementation and the substrate dependence of BudA-only clones support
+        the assignment; VP color alone is not chemically specific for acetolactate.
+  - subject: acetolactate_decarboxylase
+    predicate: enables
+    predicate_id: RO:0002327
+    object: acetolactate_decarboxylation
+    description: BudA supports acetolactate decarboxylation.
+    evidence:
+    - reference: DOI:10.1128/jb.175.5.1392-1404.1993
+      snippet: enzyme activity
+      notes: Cloned-gene extract activity is distinguished from the initial plate
+        screen; no purified BudA preparation was tested.
+  - subject: acetolactate_decarboxylation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: acetolactate
+    description: The extract assay receives acetolactate substrate.
+    evidence:
+    - reference: DOI:10.1128/jb.175.5.1392-1404.1993
+      snippet: as the substrate
+      notes: Methods p1393 and Results p1397 use hydrolyzed acetolactate substrate.
+        Exact substrate stereochemistry is unassigned.
+  - subject: acetolactate_decarboxylation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: butanediol_fermentation_acetoin
+    description: The represented extract reaction forms acetoin.
+    evidence:
+    - reference: DOI:10.1128/jb.175.5.1392-1404.1993
+      snippet: converted directly
+      notes: Results p1397 reports GC product confirmation with raw data not shown,
+        alongside VP measurements; a single acetoin enantiomer is not assigned.
+  - subject: butanediol_fermentation_budc
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nadh_dependent_acetoin_reduction
+    description: BudC supports NADH-dependent acetoin reduction.
     evidence:
     - reference: DOI:10.1007/s00253-014-5526-9
-      snippet: Klebsiella pneumoniae is known to produce meso-2,3-butanediol and 2S,3S-butanediol,
-        whereas 2R,3R-butanediol was detected in the culture broth of K. pneumoniae
-        CGMCC 1.6366.
-      notes: Chen et al. show that Klebsiella pneumoniae produces meso-2,3-butanediol,
-        2S,3S-butanediol, and 2R,3R-butanediol in culture broth.
-  - subject: butanediol_fermentation_budc
-    predicate: produces
-    predicate_id: METPO:2007800
-    object: butanediol_fermentation_2_3_butanediol
-    description: Acetoin reductase (BudC) catalyzes the production of 2,3-butanediol
-      from acetoin in Klebsiella pneumoniae.
+      snippet: purified butanediol
+      notes: Recombinant CGMCC1.6366 BudC and chiral-product assays support R-acetoin
+        to meso product and racemic-acetoin conversion to meso/S,S products. This
+        is distinct from the CG21 example.
+  - subject: dhad
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nadh_dependent_acetoin_reduction
+    description: DhaD can catalyze acetoin reduction in the represented preparation.
+    evidence:
+    - reference: DOI:10.1007/s00253-014-5526-9
+      snippet: glycerol dehydrogenase
+      notes: Purified recombinant CGMCC1.6366 DhaD supports R-acetoin to R,R and S-acetoin
+        to meso product. Cellular effects depend on carbon source and residual routes.
+  - subject: bdha
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nadh_dependent_acetoin_reduction
+    description: BdhA is implicated in the represented cell-extract reduction activity.
+    evidence:
+    - reference: DOI:10.1128/AEM.00881-08
+      snippet: neither AR nor BDH activity
+      notes: Insertion mutant WN1075 loses detectable extract AR/BDH activities relative
+        to parent and yycR control. No purified BdhA or rescue experiment establishes
+        isolated sufficiency.
+  - subject: nadh_dependent_acetoin_reduction
+    predicate: has input
+    predicate_id: RO:0002233
+    object: butanediol_fermentation_acetoin
+    description: The reduction activity uses acetoin.
     evidence:
     - reference: DOI:10.1038/sj.jim.7000179
-      snippet: Acetoin reductase catalyzes the production of 2,3-butanediol from acetoin.
-        The gene encoding the acetoin reductase of Klebsiella pneumoniae CG21 was
-        cloned and expressed in Escherichia coli and Clostridium acetobutylicum ATCC
-        824.
-      notes: Wardwell et al. show that Klebsiella pneumoniae CG21 acetoin reductase
-        catalyzes the production of 2,3-butanediol from acetoin.
+      snippet: natural substrate
+      notes: The crude-extract assay includes a substrate-omission blank; supplied
+        culture acetoin and native intracellular availability are not equivalent measurements.
+  - subject: nadh_dependent_acetoin_reduction
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nadh
+    description: NADH supplies reducing equivalents in the represented assay.
+    evidence:
+    - reference: DOI:10.1038/sj.jim.7000179
+      snippet: NADH converted
+      notes: Absorbance loss at340nm measures cofactor consumption. It does not by
+        itself resolve product stereochemistry or demonstrate whole-cell redox balance.
+  - subject: nadh_dependent_acetoin_reduction
+    predicate: has output
+    predicate_id: RO:0002234
+    object: butanediol_fermentation_2_3_butanediol
+    description: Acetoin reduction yields the butanediol product class.
+    evidence:
+    - reference: DOI:10.1007/s00253-014-5526-9
+      snippet: meso-2,3-butanediol
+      notes: Chiral GC distinguishes products in the purified-protein reaction mixtures;
+        the generic class does not collapse the BudC and DhaD stereochemical differences.
+  - subject: nadh_dependent_acetoin_reduction
+    predicate: has output
+    predicate_id: RO:0002234
+    object: nad
+    description: Acetoin reduction oxidizes the nicotinamide cofactor.
+    evidence:
+    - reference: DOI:10.1038/sj.jim.7000179
+      snippet: NADH converted to
+      notes: The assay defines activity through NADH-to-NAD+ conversion. No independent
+        cellular NAD+ pool measurement or fixed ATP coupling is claimed.
+  - subject: acetolactate_formation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: pyruvate_to_butanediol_pathway
+    description: Catabolic acetolactate formation enters the represented pathway.
+    evidence:
+    - reference: DOI:10.1128/jb.175.5.1392-1404.1993
+      snippet: budA and budB
+      notes: Gene organization and functional assignments support pathway placement;
+        transcriptional co-occurrence is not alone catalytic proof.
+  - subject: acetolactate_decarboxylation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: pyruvate_to_butanediol_pathway
+    description: Acetolactate decarboxylation supplies the acetoin intermediate.
+    evidence:
+    - reference: DOI:10.1128/jb.175.5.1392-1404.1993
+      snippet: bacterial synthesis
+      notes: This placement combines extract product evidence with the defined bud
+        pathway; it is not an assertion that every organism uses identical genes.
+  - subject: nadh_dependent_acetoin_reduction
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: pyruvate_to_butanediol_pathway
+    description: Acetoin reduction forms the terminal product in the represented pathway.
+    evidence:
+    - reference: DOI:10.1128/AEM.00881-08
+      snippet: 2,3-butanediol production
+      notes: Limited-aeration cultures and mutant/extract comparisons support terminal
+        involvement. Small late mutant product precludes exclusive BdhA necessity.
+  - subject: pyruvate_to_butanediol_pathway
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: butanediol_fermentation_trait
+    description: The represented pathway supports the organismal butanediol-fermentation
+      phenotype.
+    evidence:
+    - reference: DOI:10.1007/s00253-014-5526-9
+      snippet: using glucose
+      notes: Wild-type CGMCC1.6366 culture products and mutants support the pathway-to-phenotype
+        link under the reported aerated conditions. Product presence, VP positivity
+        and a protein-family hit alone do not confer the complete phenotype.

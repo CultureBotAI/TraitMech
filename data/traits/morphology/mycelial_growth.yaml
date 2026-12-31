@@ -1,9 +1,8 @@
 identifier: traitmech:000074
 label: mycelial growth
-definition: A morphology trait in which a bacterium grows as branching, filamentous
-  hyphae that form a mycelium, often with subsequent differentiation into aerial hyphae
-  and spores, as in Streptomyces.
-definition_source: DOI:10.1038/nrmicro1968
+definition: A bacterial growth pattern in which filaments extend at their tips and
+  branch to form a network called a mycelium.
+definition_source: DOI:10.1371/journal.pcbi.1002423
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -17,194 +16,218 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: DOI:10.1038/nrmicro3178
 evidence:
+- reference: DOI:10.1371/journal.pcbi.1002423
+  snippet: a mycelial network
+  notes: The introduction connects tip extension and branching to the resulting network.
+    The experiments follow the local events.
 - reference: DOI:10.1038/nrmicro1968
-  snippet: Not only are the bacterial cytoskeleton and the machineries for cell-wall
-    assembly, cell division and chromosome segregation reorganized during sporulation,
-    but the developmental programme of these fascinating organisms also has many unusual
-    elements, including the formation of a sporulating aerial mycelium and the production
-    of a surfactant peptide and a hydrophobic sheath that allow cells to escape from
-    the surface tension of the growth medium.
-  notes: Flärdh & Buttner describe Streptomyces growth as a branching hyphal mycelium
-    with subsequent morphological differentiation.
+  snippet: sporulating aerial mycelium
+  notes: The earlier review describes a later stage of differentiation in Streptomyces.
+    Growth of a mycelium does not require this stage.
 - reference: DOI:10.1038/nrmicro3178
-  notes: Claessen et al. treat filamentous/mycelial growth as a bacterial solution
-    to multicellularity.
+  snippet: multicellular structures
+  notes: This review supplies the broader context for the organization of bacterial
+    cells. The more specific account of tip extension and branching supports the definition.
 canonical_examples:
-- taxon_id: NCBITaxon:1902
-  taxon_label: Streptomyces coelicolor
-  note: Model filamentous/mycelial actinomycete; antibiotic-producing developmental
-    model.
-  reference: DOI:10.1038/nrmicro1968
+- taxon_id: NCBITaxon:100226
+  taxon_label: Streptomyces coelicolor A3(2)
+  reference: DOI:10.1371/journal.pcbi.1002423
+  note: The authors describe mycelial growth in Streptomyces coelicolor A3(2) and
+    follow the growth of a branch and the original tip in the same filament.
 causal_graphs:
-- graph_id: mycelial_branching_hyphal_growth
-  title: Branching hyphal growth produces a bacterial mycelium
-  description: Evidence-backed causal sketch linking apical hyphal extension and branching
-    to a multicellular mycelium with subsequent aerial-hypha differentiation.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: mycelial_growth_tip_extension_and_branching
+  title: How growing tips build a bacterial mycelium
+  description: An extending tip adds length to the filament. In Streptomyces coelicolor,
+    a DivIVA focus left behind an existing tip can mark the site of a new branch.
+    The two growing ends can then continue to extend and add to the network.
+  scope_status: MECHANISTIC
+  scope_notes: The network interpretation combines observations at individual tips
+    with the published description of the growth pattern. The graph covers vegetative
+    growth. The later production of aerial structures in some lineages is a separate
+    developmental event.
   nodes:
   - node_id: mycelial_growth_trait
     label: mycelial growth
     node_type: TRAIT
+    description: A bacterial growth pattern in which filaments extend at their tips
+      and branch to form a network called a mycelium.
     grounding: traitmech:000074
-    description: Branching filamentous hyphal growth forming a mycelium.
-  - node_id: hyphal_extension
-    label: apical hyphal extension and branching
-    node_type: BIOLOGICAL_PROCESS
-    description: Polar tip growth and branch initiation generating a hyphal network.
-  - node_id: aerial_hyphae_differentiation
-    label: aerial hyphae and spore differentiation
-    node_type: BIOLOGICAL_PROCESS
-    description: Developmental transition to aerial hyphae bearing spores (as in Streptomyces).
-  - node_id: divIVA_polarisome
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: DivIVA polarisome
+  - node_id: actino_diviva
+    label: DivIVA
     node_type: GENE_OR_PROTEIN
-    description: DivIVA-organized polarisome complex marking and driving hyphal tip
-      growth.
-  - node_id: polarisome_splitting
-    label: polarisome splitting
+    description: A polarity protein that helps organize growth at the tips of actinobacterial
+      filaments.
+    gene_symbols:
+    - divIVA
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9S2X4
+      protein_label: Cell wall synthesis protein Wag31
+      gene_symbol: divIVA
+      taxon_id: NCBITaxon:100226
+      taxon_label: Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001973
+      entry_version: 111
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: DivIVA helps organize local wall growth at the extending end of a filament
+        and at emerging branches.
+      evidence:
+      - reference: DOI:10.1038/s41467-025-58093-x
+        snippet: divIVA (SCO2077)
+        notes: The article names the gene at SCO2077. The unreviewed UniProt entry
+          calls the product Wag31 and gives the ordered locus without a gene symbol.
+          The accession identifies the native reference protein.
+      - reference: DOI:10.1046/j.1365-2958.2003.03660.x
+        snippet: Streptomyces coelicolor homologue
+        notes: The functional study identifies the DivIVA homologue in this organism.
+          A fluorescent reporter located the protein near sites of wall assembly.
+    grounding: InterPro:IPR007793
+  - node_id: actino_polar_wall
+    label: peptidoglycan assembly at the growing tip
     node_type: BIOLOGICAL_PROCESS
-    description: Splitting of polarisomes at growing tips to seed daughter polarisomes
-      and new branches.
-  - node_id: branch_emergence
-    label: new branch emergence
-    node_type: BIOLOGICAL_PROCESS
-    description: Initiation of new lateral hyphal branches from daughter polarisomes.
-  - node_id: cglA_ligase
+    description: Cell wall material is assembled at the apex of a bacterial filament.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: CglA glycopolymer ligase
-    node_type: GENE_OR_PROTEIN
-    description: LCP-family ligase attaching wall teichoic acids/glycopolymers to
-      peptidoglycan.
-  - node_id: wta_attachment
-    label: wall teichoic acid attachment to peptidoglycan
+    grounding_notes: GO:0009252 covers peptidoglycan synthesis generally. The restriction
+      to an extending apex matters here. GO:0001411 names the tip of a fungal hypha.
+  - node_id: actino_tip_growth
+    label: cell tip growth
     node_type: BIOLOGICAL_PROCESS
-    description: Covalent attachment of wall teichoic acids/glycopolymers to the peptidoglycan
-      sacculus.
-  - node_id: hyphal_tip_growth_zones
-    label: hyphal tips and branching points
-    node_type: CELLULAR_LOCALIZATION
-    description: Zones of active cell-wall incorporation at hyphal tips and branch
-      sites.
-  - node_id: ftsz_ring_positioning
-    label: FtsZ-ring positioning and septum placement
+    description: The filament lengthens as the growing end advances.
+    grounding: GO:0009932
+  - node_id: actino_tip_focus_split
+    label: separation of a smaller DivIVA focus at the tip
     node_type: BIOLOGICAL_PROCESS
-    description: Formation and correct placement of FtsZ rings and division septa
-      in hyphae.
-  - node_id: ftsz_z_ladders
+    description: A cluster separates from the DivIVA assembly at an extending tip.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FtsZ Z-ladder arrays
-    node_type: GENE_OR_PROTEIN
-    description: Ladder-like arrays of multiple FtsZ rings along sporogenic aerial
-      hyphae.
-  - node_id: sporulation_septation
-    label: sporulation septation and spore-chain formation
-    node_type: BIOLOGICAL_PROCESS
-    description: Synchronous septation of sporogenic hyphae yielding regular spore
-      chains.
-  - node_id: sapB_chaplins_rodlins
+    grounding_notes: GO:0030010 concerns polarity establishment. This event concerns
+      the origin of a particular protein cluster before outgrowth.
+  - node_id: actino_side_focus
+    label: lateral concentration of DivIVA
+    node_type: STATE
+    description: DivIVA remains concentrated in a small region of the lateral membrane
+      as the original tip moves on.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: SapB / chaplins / rodlins
-    node_type: GENE_OR_PROTEIN
-    description: Surfactant SapB and hydrophobic chaplin/rodlin sheath proteins aiding
-      aerial escape.
+    grounding_notes: A prospective site with a DivIVA focus can precede visible growth.
+      GO:0030427 describes a site of polarized growth.
+  - node_id: actino_branch_site
+    label: establishment of cell polarity
+    node_type: BIOLOGICAL_PROCESS
+    description: A new region of the sidewall acquires a direction of growth distinct
+      from the original axis.
+    grounding: GO:0030010
+  - node_id: actino_side_extension
+    label: lateral branch extension
+    node_type: BIOLOGICAL_PROCESS
+    description: A new growing tip emerges from the side of the filament and extends
+      along a second axis.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0009932 covers tip growth at any cell end. Here the new tip
+      develops on the side of an existing hypha. GO:0030448 specifies growth of fungi.
+  - node_id: actino_vegetative_network
+    label: growth of a branching vegetative network
+    node_type: BIOLOGICAL_PROCESS
+    description: Repeated extension of new and established tips expands a connected
+      network of bacterial filaments.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0030447 includes unbranched filaments. GO:0030448 concerns
+      fungal growth. The bacterial network requires both extension and branching.
   edges:
-  - subject: hyphal_extension
+  - subject: actino_diviva
+    predicate: contributes to
+    object: actino_polar_wall
+    description: DivIVA helps organize wall assembly at the apex.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2003.03660.x
+      snippet: apical sites of peptidoglycan assembly
+      notes: DivIVA localized near new wall. Altered DivIVA abundance also affected
+        the positions of assembly sites and the form of the growing ends. The graph
+        assigns an organizational role.
+    predicate_id: RO:0002326
+  - subject: actino_polar_wall
+    predicate: contributes to
+    object: actino_tip_growth
+    description: Local wall extension advances the growing end.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2003.03660.x
+      snippet: cell wall extension at hyphal tips
+      notes: The article connects the position of new wall assembly with polar growth
+        in Streptomyces.
+    predicate_id: RO:0002326
+  - subject: actino_diviva
+    predicate: participates in
+    object: actino_tip_focus_split
+    description: The cluster that separates contains DivIVA.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1002423
+      snippet: new DivIVA foci break off
+      notes: The reporter study traced 42 of 52 nascent branches back to splitting
+        at an extending tip. Dim foci could escape detection.
+    predicate_id: biolink:participates_in
+  - subject: actino_tip_focus_split
+    predicate: has output
+    object: actino_side_focus
+    description: The smaller focus remains behind as the tip advances.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1002423
+      snippet: remains fixed in place
+      notes: The time series follows the position and increasing intensity of a focus
+        before visible outgrowth.
+    predicate_id: RO:0002234
+  - subject: actino_side_focus
+    predicate: contributes to
+    object: actino_branch_site
+    description: The focus can help establish a new region of wall growth.
+    evidence:
+    - reference: DOI:10.1128/JB.00839-08
+      snippet: new zones of cell wall assembly
+      notes: The authors combine the timing of DivIVA localization with evidence that
+        new assembly sites can form at DivIVA foci. They do not establish that all
+        foci become branches.
+    predicate_id: RO:0002326
+  - subject: actino_branch_site
+    predicate: contributes to
+    object: actino_side_extension
+    description: A branch extends from the new growth site.
+    evidence:
+    - reference: DOI:10.1128/JB.00839-08
+      snippet: where lateral branches will emerge
+      notes: The imaging report places DivIVA at prospective sites. The later time
+        series follows a new tip at one such site.
+    - reference: DOI:10.1371/journal.pcbi.1002423
+      snippet: a new branch is formed
+      notes: Figure 1 describes the branch emerging from the position of the focus.
+    predicate_id: RO:0002326
+  - subject: actino_tip_growth
+    predicate: contributes to
+    object: actino_vegetative_network
+    description: Extension adds length to the existing filaments.
+    evidence:
+    - reference: DOI:10.1016/j.mib.2012.10.012
+      snippet: grow by tip extension
+      notes: The review identifies extension and initiation of branches as the two
+        components of growth.
+    predicate_id: RO:0002326
+  - subject: actino_side_extension
+    predicate: contributes to
+    object: actino_vegetative_network
+    description: Each growing branch adds a new axis of extension.
+    evidence:
+    - reference: DOI:10.1016/j.mib.2012.10.012
+      snippet: initiation of new branches
+      notes: The review describes the addition of new branches in this group.
+    predicate_id: RO:0002326
+  - subject: actino_vegetative_network
     predicate: confers
     object: mycelial_growth_trait
-    description: Sustained apical extension and branching realize mycelial growth.
+    description: Growth of a branching filament network constitutes mycelial growth
+      in this bacterium.
     evidence:
-    - reference: DOI:10.1038/nrmicro1968
-      notes: Flärdh & Buttner describe Streptomyces growth as a branching hyphal mycelium.
+    - reference: DOI:10.1371/journal.pcbi.1002423
+      snippet: mycelial actinomycete bacterium
+      notes: The article describes this growth habit in Streptomyces coelicolor. The
+        observations at individual tips explain how a network can expand.
     predicate_id: METPO:2007700
-  - subject: mycelial_growth_trait
-    predicate: develops into
-    object: aerial_hyphae_differentiation
-    description: Mycelial colonies differentiate aerial hyphae and spores.
-    evidence:
-    - reference: DOI:10.1038/nrmicro3178
-      notes: Claessen et al. treat filamentous/mycelial growth as a bacterial solution
-        to multicellularity with developmental differentiation.
-    predicate_id: biolink:develops_into
-  - subject: divIVA_polarisome
-    predicate: directs
-    object: hyphal_extension
-    description: The DivIVA polarisome drives apical (tip) growth of vegetative and
-      aerial hyphae.
-    evidence:
-    - reference: DOI:10.1128/JB.00153-23
-      notes: The DivIVA-polarisome drives the growth of both branching vegetative
-        hyphae and non-branching aerial hyphae.
-    predicate_id: RO:0002211
-  - subject: polarisome_splitting
-    predicate: causes
-    object: branch_emergence
-    description: Splitting of polarisomes at growing tips gives rise to daughter polarisomes
-      that nucleate new branches.
-    evidence:
-    - reference: DOI:10.1093/femsml/uqad020
-      notes: Splitting of the polarisomes at growing tips gives rise to daughter polarisomes
-        coordinating branches.
-    predicate_id: biolink:causes
-  - subject: cglA_ligase
-    predicate: mediates
-    object: wta_attachment
-    description: CglA catalyzes attachment of wall teichoic acids/glycopolymers to
-      peptidoglycan during wall biogenesis.
-    evidence:
-    - reference: DOI:10.1128/mbio.01492-24
-      notes: CglA is an LCP-LytR_C glycopolymer ligase that catalyzes attachment of
-        WTAs to peptidoglycan.
-  - subject: cglA_ligase
-    predicate: localizes to
-    object: hyphal_tip_growth_zones
-    description: CglA localizes to regions of active cell-wall incorporation at hyphal
-      tips and branching points.
-    evidence:
-    - reference: DOI:10.1128/mbio.01492-24
-      notes: YPet-CglA localizes to regions of active cell-wall incorporation - hyphal
-        tips and branching points.
-    predicate_id: biolink:located_in
-  - subject: cglA_ligase
-    predicate: enables
-    object: ftsz_ring_positioning
-    description: Loss of CglA/glycopolymers disrupts FtsZ-ring formation/positioning
-      and causes misplaced septa.
-    evidence:
-    - reference: DOI:10.1128/mbio.01492-24
-      notes: Loss of CglA causes failures in FtsZ-ring formation and positioning and
-        misplaced division septa.
-    predicate_id: RO:0002327
-  - subject: ftsz_z_ladders
-    predicate: drives
-    object: sporulation_septation
-    description: Ladder-like arrays of FtsZ rings constrict and separate to yield
-      regular spore chains.
-    evidence:
-    - reference: DOI:10.1128/mbio.01492-24
-      notes: FtsZ forms ladder-like arrays whose constriction and separation yields
-        regularly shaped spores.
-  - subject: sapB_chaplins_rodlins
-    predicate: promotes
-    object: aerial_hyphae_differentiation
-    description: SapB surfactant and chaplin/rodlin sheaths overcome surface tension
-      to promote aerial hyphae emergence.
-    evidence:
-    - reference: DOI:10.1093/femsml/uqad020
-      notes: Aerial development involves chaplin/rodlin hydrophobic sheaths and surfactant
-        SapB to overcome surface tension.
-    predicate_id: RO:0002213
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -255,4 +278,12 @@ curation_history:
     Buttner 2009 Europe PMC abstract, ACT-C10S4-DEF-SRC-007) to record-level evidence[0]
     to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-007
     in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-18T12:53:40Z'
+  curator: codex
+  action: CONNECT_HYPHAL_EXTENSION_AND_BRANCHING_TO_MYCELIAL_GROWTH
+  changes: Keep the local bacterial phenotype and distinguish it from both a single
+    filament and differentiation of an aerial mycelium. Verify the origin of branches,
+    DivIVA identity and reference strain. Separate observations at individual tips
+    from the account of the expanding network.
   llm_assisted: true

@@ -41,24 +41,40 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (catalase-negative-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T21:45:32Z'
+  curator: codex
+  action: EXPLAIN_NEGATIVE_CATALASE_RESPONSE
+  changes: Separate the food-isolate observations from the active K-12 reference enzyme.
+    Distinguish the illustrated cofactor response from the text-only mutant observation
+    and document residual activity of other catalases.
+  llm_assisted: true
 definition_source: DOI:10.1038/srep03081
 evidence:
 - reference: DOI:10.1038/srep03081
   snippet: The enzyme-generated oxygen bubbles trapped by Triton X-100 were visualized
     as foam
-  notes: Iwase et al. tie the catalase assay signal to oxygen bubbles from hydrogen-peroxide
-    decomposition, supporting no visible bubbling as a negative test outcome.
+  notes: Iwase et al., abstract. This foam assay shows how oxygen becomes visible.
+    The qualitative negative criterion comes from the ASM slide test.
 - reference: DOI:10.1128/iai.72.8.4512-4520.2004
   snippet: E. faecium is catalase negative, and the major mechanism to scavenge hydrogen
     peroxide is NADH peroxidase
-  notes: Moy et al. identify E. faecium as catalase-negative and contrast its NADH-peroxidase
-    scavenging with catalase-bearing E. faecalis under heme-supplemented conditions.
+  notes: Moy et al., PMC article, paragraph following Figure 2. This source reports
+    a phenotype in its own context. The quotation was rechecked in a cached text extract.
+    It does not identify the cause of the negative result in the independent food
+    isolate study.
 canonical_examples:
 - taxon_id: NCBITaxon:1352
   taxon_label: Enterococcus faecium
   note: Moy et al. describe E. faecium as catalase-negative in the context of hydrogen-peroxide
     accumulation and scavenging.
   reference: DOI:10.1128/iai.72.8.4512-4520.2004
+- taxon_id: NCBITaxon:1590
+  taxon_label: Lactiplantibacillus plantarum
+  reference: DOI:10.1038/s41598-019-49688-8
+  note: The authors use the earlier name Lactobacillus plantarum. Figure 3 shows the
+    context-dependent response of SDMCC050204. In the Results for Figure 5 they also
+    report no detectable bubbles for its katA mutant. They did not present the bubble
+    data for the mutant. This example applies to those observations only.
 discussions:
 - discussion_id: catalase-negative-assay-parent-gap
   prompt: Resolve a non-assay parent for negative catalase-test phenotypes before
@@ -71,24 +87,164 @@ discussions:
   posed_by: codex
   posed_date: '2026-09-11'
 - discussion_id: catalase-negative-causal-graph-source-gap
-  prompt: Add primary literature evidence for the genetic or biochemical basis of
-    catalase absence and alternative H2O2 scavenging (e.g. NADH peroxidase Npx) before
-    constructing causal_graphs.
+  prompt: Which negative results reflect reduced catalase activity, and which reflect
+    the detection limit?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: This record represents a negative catalase-test outcome phenotype; its
-    evidence pairs an assay-foam snippet (DOI:10.1038/srep03081) with a single sentence
-    noting that Enterococcus faecium is catalase negative (DOI:10.1128/iai.72.8.4512-4520.2004),
-    which does not ground a multi-edge causal graph for the negative test state.
+  - causal_graphs#catalase_below_visual_detection
+  rationale: The katA comparison and the cofactor response support two routes to a
+    low signal in a particular food isolate. The study supplies no image of the mutant
+    bubble test. A negative observation does not establish gene loss. A remaining
+    isozyme can also preserve activity. The causes of other negative observations
+    and the contribution of other peroxide-consuming reactions remain open.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
   - reference: DOI:10.1038/srep03081
     supports: PARTIAL
-    snippet: The enzyme-generated oxygen bubbles trapped by Triton X-100 were visualized
-      as foam
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: Only HPI or HPII activity
+    explanation: Figure 2A shows that loss of one catalase can leave the other active.
+      Total activity and the detection limit matter when interpreting a test score.
+causal_graphs:
+- graph_id: catalase_below_visual_detection
+  title: Loss of catalase activity can leave too little oxygen to see bubbles
+  description: In a food isolate, loss of enzyme function or limited access to heme
+    can reduce catalase activity. When too little oxygen is released to form visible
+    bubbles, the test scores negative.
+  scope_status: MECHANISTIC
+  scope_notes: The L. plantarum study separates an effect of the cofactor from a genetic
+    effect. The mutant observation appears in the text only. The K12 protein illustrates
+    active catalase. The graph leaves other routes to negative scores open. A negative
+    test alone cannot establish gene absence or exclude other peroxide-consuming reactions.
+  nodes:
+  - node_id: catneg_enzyme
+    label: heme catalase
+    node_type: GENE_OR_PROTEIN
+    description: Heme-containing catalases can generate the oxygen detected in the
+      assay. Individual organisms can have more than one source of activity.
+    protein_examples:
+    - uniprot_id: UniProtKB:P21179
+      protein_label: Catalase HPII
+      taxon_id: NCBITaxon:83333
+      taxon_label: Escherichia coli (strain K12)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 213
+      sequence_version: 1
+      proteome_id: UP000000625
+      role: Active KatE illustrates catalase activity in Escherichia coli K12. This
+        reference does not assign KatE to the L. plantarum strain or classify K12
+        as catalase negative.
+      evidence:
+      - reference: DOI:10.1139/o86-088
+        snippet: Catalase (hydroperoxidase II or HPII) of Escherichia coli K12
+        notes: Loewen and Switala, abstract. The authors distinguished the active
+          HPII enzyme from the other K12 catalase. The reviewed entry identifies HPII
+          as the katE product.
+    grounding: InterPro:IPR018028
+  - node_id: catneg_activity
+    label: catalase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Catalase decomposes hydrogen peroxide to water and oxygen.
+    grounding: GO:0004096
+  - node_id: catneg_loss
+    label: loss of functional KatA in a food isolate
+    node_type: EXPERIMENTAL_FACTOR
+    description: The comparison concerns the katA mutant and its parent in the L.
+      plantarum study.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A perturbation in a particular comparison differs from the catalase
+      protein or activity it affects.
+  - node_id: catneg_cofactor
+    label: limited heme availability for catalase
+    node_type: EXPERIMENTAL_FACTOR
+    description: In some bacteria the availability of the cofactor limits activity
+      of the enzyme.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A chemical identifier for heme would not express whether enough
+      is available for catalase to function.
+  - node_id: catneg_signal
+    label: oxygen release below the visible bubble threshold
+    node_type: STATE
+    description: Net oxygen release attributable to catalase is too small to generate
+      a visible response under the conditions of observation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Dioxygen and oxygen production do not specify the visual detection
+      limit of this qualitative test.
+  - node_id: catneg_trait
+    label: catalase negative
+    node_type: TRAIT
+    description: The test yields a negative score because visible bubbles are absent.
+    grounding: METPO:1007084
+  edges:
+  - subject: catneg_enzyme
+    predicate: enables
+    object: catneg_activity
+    description: The heme enzyme can decompose peroxide and release oxygen.
+    evidence:
+    - reference: DOI:10.1139/o86-088
+      snippet: The heme cofactor associated with HPII
+      notes: Abstract. The authors measured activity in the purified enzyme and characterized
+        its cofactor.
+    - reference: DOI:10.1128/aem.70.1.603-606.2004
+      snippet: katL encodes a functional catalase
+      notes: Abstract. CNRZ 1228 provides an independent L. plantarum example. The
+        authors name the gene katL. AY375759.1 names it catL. This separate strain
+        is distinct from the katA comparison.
+    predicate_id: RO:0002327
+  - subject: catneg_loss
+    predicate: inhibits
+    object: catneg_activity
+    description: Loss of functional KatA reduced detectable peroxide decomposition
+      in the strain comparison.
+    evidence:
+    - reference: DOI:10.1038/s41598-019-49688-8
+      snippet: could not degrade H2O2 to yield detectable air bubbles
+      notes: Results on Figure 5. This is a textual observation. The plotted peroxide
+        and viability data do not themselves score the test.
+    predicate_id: RO:0002212
+  - subject: catneg_cofactor
+    predicate: inhibits
+    object: catneg_activity
+    description: In the represented L. plantarum systems, catalase activity depends
+      on heme availability.
+    evidence:
+    - reference: DOI:10.1128/aem.70.1.603-606.2004
+      snippet: CNRZ 1228 exhibited heme-dependent catalase activity
+      notes: The abstract describes a heme-dependent enzyme in a separate food isolate.
+    - reference: DOI:10.1038/s41598-019-49688-8
+      snippet: without supplementation
+      notes: Figure 3. The same parental strain gives different bubble responses across
+        conditions. This comparison cannot establish an absolute absence of enzyme.
+    predicate_id: RO:0002212
+  - subject: catneg_activity
+    predicate: inhibits
+    object: catneg_signal
+    description: Enough activity produces visible oxygen bubbles and prevents this
+      low-signal state. Residual activity from another isozyme can preserve the response.
+    evidence:
+    - reference: DOI:10.1038/srep03081
+      snippet: decomposition of hydrogen peroxide by catalase
+      notes: Reaction principle and Figure 2A. The qualitative signal depends on oxygen
+        release. In the quantitative assay, individual mutants retained the activity
+        of another isozyme.
+    - reference: DOI:10.1038/s41598-019-49688-8
+      snippet: bubble formation due to liberation of O2
+      notes: Figure 3 caption. The authors interpret the visible response as evidence
+        of catalase activity.
+    predicate_id: RO:0002212
+  - subject: catneg_signal
+    predicate: contributes to
+    object: catneg_trait
+    description: When no bubbles are visible in a valid comparison, the observer scores
+      the test as negative.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf
+      snippet: No bubble formation
+      notes: ASM protocol, page 3. The text defines the negative reaction and the
+        lower image in Figure 1 illustrates it.
+    - reference: https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf
+      snippet: a catalase-negative reaction
+      notes: ASM protocol, page 3. The score does not resolve the molecular cause.
+    predicate_id: RO:0002326

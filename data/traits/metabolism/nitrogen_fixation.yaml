@@ -3,7 +3,7 @@ label: nitrogen fixation
 definition: A metabolism in which an organism reduces atmospheric dinitrogen (N2)
   to ammonia using the nitrogenase enzyme complex, making fixed nitrogen biologically
   available (diazotrophy).
-definition_source: DOI:10.1038/nrmicro.2018.9
+definition_source: DOI:10.1021/bi201003a
 trait_category: METABOLISM
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -16,67 +16,76 @@ synonyms:
 xrefs:
 - GO:0009399
 evidence:
-- reference: DOI:10.1038/nrmicro.2018.9
-  notes: Kuypers, Marchant & Kartal place nitrogen fixation as the reductive entry
-    point of the microbial nitrogen-cycling network.
-- reference: DOI:10.1038/nrmicro954
-  notes: Dixon & Kahn review the genetic regulation of biological nitrogen fixation
-    and nitrogenase.
+- reference: DOI:10.1021/bi201003a
+  snippet: two ammonia molecules
+  notes: The primary introduction supports nitrogenase-mediated N2 reduction to ammonia
+    with H2 evolution. The graph uses the ammonium reference equation and distinguishes
+    its proton balance.
+- reference: DOI:10.1128/jb.172.10.6010-6019.1990
+  snippet: could fix nitrogen
+  notes: Native scanned paper supports the A.vinelandii growth/respiration context,
+    with bd-deficient mutants recovering nitrogen-free growth at low oxygen. This
+    growth readout is not a direct 15N2 flux measurement.
 canonical_examples:
 - taxon_id: NCBITaxon:354
   taxon_label: Azotobacter vinelandii
-  note: Preferred model free-living aerobic diazotroph; fixes N2 at high O2 via respiratory
-    protection.
-  reference: DOI:10.1128/mbio.02593-21
+  note: A.vinelandii UW136 and its derived mutants were tested at 30 °C on modified
+    Burks medium. The parent grew without fixed nitrogen in air; bd-deficient MK5/MK11/MK12
+    required low oxygen for that growth. The cited study measures growth, spectra
+    and respiration, not direct 15N2 incorporation or a universal high-oxygen limit.
+  reference: DOI:10.1128/jb.172.10.6010-6019.1990
 causal_graphs:
 - graph_id: nitrogen_fixation_nitrogenase
-  title: Nitrogenase-catalyzed dinitrogen reduction
-  description: Evidence-backed causal sketch linking the nitrogenase complex to reduction
-    of atmospheric dinitrogen to ammonia.
+  title: Mo-nitrogenase catalysis and conditional oxygen protection
+  description: The graph separates reaction chemistry, the measured electron-delivery
+    cycle, and A. vinelandii respiratory and FeSII protection branches.
   scope_status: MECHANISTIC
-  scope_notes: Represents the canonical molybdenum-nitrogenase electron-transfer and
-    catalytic sequence plus oxygen inhibition; alternative nitrogenases and lineage-specific
-    protection systems are outside this graph.
+  scope_notes: Mo-nitrogenase reaction and electron-delivery cycle, with experimentally
+    bounded Azotobacter vinelandii respiratory and FeSII protection branches. The
+    deficit-spending assignment is supported by variant/apo and osmotic-pressure experiments;
+    detailed atomic gating remains modeled. Kinetic ordering is bounded to purified-protein
+    assays and does not establish universal rates. The chemical projection uses ammonium
+    and explicit ATP4-/ADP3-/hydrogenphosphate reference species, omits donor redox
+    partners and Mg coordination, and is not a complete cellular balance. Native physiological
+    electron carriers, maturation/regulation and alternative nitrogenase cycles remain
+    outside this graph. Growth, extract catalytic activity and in-vivo protein degradation
+    are distinct readouts. Kelly et al. (1990) was read as complete native scans;
+    Pulakat et al. (1996) and Moshiri et al. (1994) were assessed from native complete
+    abstracts. No gene-presence sufficiency, universal oxygen sensitivity, universal
+    FeSII requirement or direct intracellular-oxygen measurement is asserted.
   nodes:
   - node_id: nitrogen_fixation_trait
     label: nitrogen fixation
     node_type: TRAIT
+    description: Organismal capacity to reduce dinitrogen through a functional nitrogenase
+      system.
     grounding: traitmech:000103
-    description: Capacity to reduce N2 to ammonia.
-  - node_id: nitrogenase
-    label: nitrogenase
-    node_type: GENE_OR_PROTEIN
-    description: Oxygen-sensitive enzyme complex that reduces dinitrogen.
-    grounding: GO:0016610
   - node_id: nitrogen_fixation_process
     label: nitrogen fixation
     node_type: BIOLOGICAL_PROCESS
+    description: Conversion of dinitrogen into biologically available fixed nitrogen.
     grounding: GO:0009399
-    description: Reduction of dinitrogen to ammonia.
-  - node_id: dinitrogen
-    label: dinitrogen
-    node_type: CHEMICAL
-    grounding: CHEBI:17997
-    description: Atmospheric N2 substrate.
-  - node_id: ammonia
-    label: ammonia
-    node_type: CHEMICAL
-    grounding: CHEBI:16134
-    description: Fixed-nitrogen product.
-  - node_id: ferredoxin_flavodoxin
-    label: ferredoxin/flavodoxin
+  - node_id: nfix_nitrogenase_activity
+    label: nitrogenase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Coupled N2 reduction, H2 evolution and ATP turnover. This graph projects
+      the GO/Rhea reference equation onto selected nitrogen, nucleotide, water and
+      proton participants; physiological donor regeneration and carrier identities
+      are not resolved.
+    grounding: GO:0016163
+  - node_id: nitrogenase
+    label: nitrogenase complex
     node_type: GENE_OR_PROTEIN
-    description: Low-potential electron carriers that donate electrons to the nitrogenase
-      Fe-protein (NifH).
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The combined label intentionally denotes alternative ferredoxin
-      and flavodoxin donors; no single exact family term covers both without overstating
-      a taxon-specific carrier.
+    description: The complete two-component enzyme; the realization modeled here is
+      Mo-dependent nitrogenase. The grounded class also includes other metal-dependent
+      nitrogenases, whose detailed cycles are not asserted here.
+    grounding: GO:0016610
   - node_id: nifh_fe_protein
     label: NifH (Fe-protein)
     node_type: GENE_OR_PROTEIN
-    description: Nitrogenase iron protein; ATP-dependent electron donor to the MoFe
-      protein.
+    description: Homodimeric nitrogenase Fe component carrying one [4Fe-4S] cluster
+      and two nucleotide-binding sites. ATP-bound association supports electron delivery;
+      isolated Fe protein is not asserted to be an autonomous nitrogen-fixing catalyst.
     grounding: InterPro:IPR005977
     protein_examples:
     - uniprot_id: UniProtKB:P00459
@@ -85,147 +94,617 @@ causal_graphs:
       taxon_id: NCBITaxon:354
       taxon_label: Azotobacter vinelandii
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 168
+      retrieved_on: '2026-12-12'
+      entry_version: 169
       sequence_version: 2
-      role: ATP-coupled Fe-protein component that transfers electrons to the catalytic
-        MoFe protein in the A. vinelandii nitrogenase system.
+      role: Reference wild-type A. vinelandii NifH1 component. Purified-protein studies
+        support its electron-delivery role; UW97 genetics separately support a requirement
+        for functional Fe protein and cannot isolate transfer from assembly defects.
       evidence:
       - reference: DOI:10.1074/jbc.271.4.1884
-        snippet: exclusively due to the substitution of the Fe protein residue serine
-          44
-        notes: The A. vinelandii nifH Fe-protein mutant causally links this exact
-          component to altered nitrogenase electron transfer; UniProtKB P00459 verifies
-          the reviewed protein and taxon.
+        snippet: Fe protein residue serine 44
+        notes: 'Complete primary abstract: UW97 Ser44Phe was causally tested by mutagenesis;
+          Ser44Ala retained the Nif phenotype. The report implicates assembly/structural
+          effects, not a directly measured electron-transfer rate. Paper numbering
+          is retained. Native P00459 has Ser45 in the full sequence and removal of
+          initiator residue 1, consistent with mature-chain Ser44; this is a numbering
+          inference, not a sequenced UW97 accession.'
+  - node_id: nfix_mofe_component
+    label: MoFe protein (NifDK)
+    node_type: GENE_OR_PROTEIN
+    description: The alpha2-beta2 catalytic component of Mo-nitrogenase, containing
+      a P-cluster and FeMo-cofactor in each alpha-beta unit; its catalytic cycle requires
+      the Fe component.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: No exact taxon-agnostic term was selected for this complete protein
+      role in this review; a subunit or organism-specific accession is not substituted
+      for it.
   - node_id: p_cluster
     label: P-cluster
     node_type: CHEMICAL
-    description: '[8Fe-7S] metallocluster in NifDK that relays electrons to the FeMo-cofactor.'
+    description: MoFe-protein [8Fe-7S] redox cluster. In the supported deficit-spending
+      model it donates to FeMo-cofactor before rapid backfill from reduced Fe protein.
   - node_id: femo_cofactor
     label: FeMo-cofactor (M-cluster)
     node_type: CHEMICAL
-    description: '[7Fe-9S-Mo-C-homocitrate] active-site cofactor that binds and reduces
-      N2.'
-  - node_id: atp
-    label: ATP
-    node_type: CHEMICAL
-    grounding: CHEBI:30616
-    description: Mg-ATP hydrolyzed by NifH to drive electron transfer to the MoFe
+    description: Mo-nitrogenase active-site metallocofactor, containing Fe, S, Mo,
+      interstitial carbon and R-homocitrate; it accepts electrons through the P-cluster.
+      No unsupported elementary N-N-bond-breaking sequence is encoded.
+  - node_id: nfix_fe_mofe_association
+    label: ATP-bound Fe/MoFe association
+    node_type: BIOLOGICAL_PROCESS
+    description: Transient association of reduced Fe protein with bound MgATP and
+      the MoFe component, preceding gated electron delivery.
+  - node_id: nfix_electron_transfer
+    label: gated nitrogenase electron delivery
+    node_type: BIOLOGICAL_PROCESS
+    description: The modeled P-to-FeMo transfer followed by rapid Fe-to-P backfill.
+      Fe-protein oxidation is the experimental reporter; individual assignments use
+      the variant/apo comparisons, not direct imaging of every intraprotein event.
+  - node_id: nfix_atp_hydrolysis
+    label: ATP hydrolysis activity
+    node_type: MOLECULAR_FUNCTION
+    description: ATP turnover by the associated nitrogenase system; two MgATP per
+      one-electron delivery in the canonical coupling scheme. The measured 2013 sequence
+      places hydrolysis after electron transfer.
+    grounding: GO:0016887
+  - node_id: nfix_phosphate_release
+    label: nitrogenase phosphate release
+    node_type: BIOLOGICAL_PROCESS
+    description: Release of inorganic phosphate after ATP hydrolysis in the measured
+      purified-protein cycle.
+  - node_id: nfix_complex_dissociation
+    label: Fe/MoFe complex dissociation
+    node_type: BIOLOGICAL_PROCESS
+    description: Separation of oxidized Fe protein from MoFe after phosphate release;
+      dissociation was monitored indirectly through subsequent dithionite reduction
+      of released Fe protein.
+  - node_id: nfix_reducing_equivalents
+    label: nitrogenase reducing equivalents
+    node_type: CAPACITY
+    description: A pool of reducing equivalents for the canonical eight-electron net
+      N2/H2 reaction. Physiological generation and carrier identity are outside this
+      graph; this node does not denote freely diffusing electrons or a universal ferredoxin/flavodoxin
       protein.
+  - node_id: dinitrogen
+    label: dinitrogen
+    node_type: CHEMICAL
+    description: N2 substrate.
+    grounding: CHEBI:17997
+  - node_id: nfix_ammonium
+    label: ammonium
+    node_type: CHEMICAL
+    description: NH4+ product in the selected reference equation; distinct from neutral
+      NH3 notation in the primary papers.
+    grounding: CHEBI:28938
+  - node_id: molecular_hydrogen
+    label: dihydrogen
+    node_type: CHEMICAL
+    description: H2 coproduct in the canonical minimum N2-reduction equation.
+    grounding: CHEBI:18276
+  - node_id: atp
+    label: ATP(4-)
+    node_type: CHEMICAL
+    description: Formal nucleotide reference species. Assays use MgATP; free ATP4-
+      is not asserted to be the bound enzyme substrate.
+    grounding: CHEBI:30616
+  - node_id: nfix_adp_3minus
+    label: ADP(3-)
+    node_type: CHEMICAL
+    description: Formal ADP product reference, without an assertion about intracellular
+      Mg coordination.
+    grounding: CHEBI:456216
+  - node_id: water
+    label: water
+    node_type: CHEMICAL
+    description: Water participant in the ATP-coupled reference reaction.
+    grounding: CHEBI:15377
+  - node_id: nfix_hydrogenphosphate
+    label: hydrogenphosphate
+    node_type: CHEMICAL
+    description: HPO4(2-) reference for inorganic phosphate; assay phosphate release
+      does not itself measure this protonation distribution.
+    grounding: CHEBI:43474
+  - node_id: nfix_hydron
+    label: hydron
+    node_type: CHEMICAL
+    description: H+ bookkeeping species in the selected reference equation, not a
+      measured intracellular proton flux.
+    grounding: CHEBI:15378
   - node_id: molecular_oxygen
     label: molecular oxygen
     node_type: CHEMICAL
+    description: O2 substrate for respiration and an inactivating exposure for unprotected
+      Mo-nitrogenase in the tested contexts.
     grounding: CHEBI:15379
-    description: O2, which irreversibly inactivates oxygen-sensitive nitrogenase.
+  - node_id: nfix_cytochrome_bd
+    label: cytochrome bd terminal oxidase complex
+    node_type: GENE_OR_PROTEIN
+    description: Respiratory complex tested through cydB-region insertion mutants
+      of A. vinelandii UW136. This is a conditional protection branch, not a universal
+      diazotroph requirement or a claim of intrinsic proton pumping.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: No exact taxon-agnostic term was selected for this complete protein
+      role in this review; a subunit or organism-specific accession is not substituted
+      for it.
+  - node_id: nfix_respiratory_oxygen_consumption
+    label: respiratory oxygen consumption
+    node_type: BIOLOGICAL_PROCESS
+    description: Oxygen uptake supported by the cytochrome bd branch in the tested
+      A. vinelandii membranes/cultures. The intracellular oxygen concentration was
+      not directly measured in the selected study.
+  - node_id: nfix_oxygen_inactivation
+    label: oxygen-mediated Mo-nitrogenase inactivation
+    node_type: BIOLOGICAL_PROCESS
+    description: Loss of nitrogenase activity after oxygen exposure in the assayed
+      cell-free extracts; susceptibility depends on protective association and assay
+      conditions. Irreversibility is restricted to the reported extract context.
+  - node_id: nfix_fesii_protein
+    label: FeSII protective protein
+    node_type: GENE_OR_PROTEIN
+    description: The A. vinelandii fesII gene product studied in conditional Mo-nitrogenase
+      protection. Its deletion did not abolish ordinary diazotrophic growth; the selected
+      abstract does not supply a conserved universal requirement or exact strain-accession
+      mapping.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: No exact taxon-agnostic term was selected for this complete protein
+      role in this review; a subunit or organism-specific accession is not substituted
+      for it.
+  - node_id: nfix_energy_starvation
+    label: energy starvation
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Energy-depleted culture condition used in the FeSII study; exact
+      protocol and duration were not available in the inspected abstract.
+  - node_id: nfix_nitrogenase_degradation
+    label: nitrogenase-component degradation
+    node_type: BIOLOGICAL_PROCESS
+    description: Loss of MoFe and Fe proteins reported during in-vivo energy starvation.
+      This protein-stability readout is kept separate from the in-vitro catalytic-activity
+      readout.
   edges:
   - subject: nitrogenase
-    predicate: enables
+    predicate: catalyzes
+    predicate_id: biolink:catalyzes
+    object: nfix_nitrogenase_activity
+    description: The assembled two-component system carries out coupled nitrogenase
+      chemistry.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016610
+      snippet: Both proteins are required
+      notes: Native complex definition and purified-system studies support the complete
+        machine; neither component alone is sufficient.
+  - subject: nfix_nitrogenase_activity
+    predicate: part of
+    predicate_id: biolink:part_of
     object: nitrogen_fixation_process
-    description: The nitrogenase complex carries out biological nitrogen fixation.
+    description: The catalytic function realizes the nitrogen-fixation process.
     evidence:
-    - reference: DOI:10.34133/bdr.0005
-      snippet: In the biological nitrogen fixation reaction, N2 is reduced to form
-        NH3 under ambient conditions by the nitrogenase enzyme
-      notes: The DOI-backed nitrogenase review identifies the enzyme as the catalyst
-        of biological nitrogen fixation.
-    predicate_id: RO:0002327
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0009399
+      snippet: nitrogen is taken
+      notes: The process definition concerns conversion of atmospheric N2 to available
+        fixed nitrogen, not uptake of pre-existing ammonium.
   - subject: nitrogen_fixation_process
-    predicate: consumes
-    object: dinitrogen
-    description: Nitrogen fixation consumes atmospheric dinitrogen.
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: nitrogen_fixation_trait
+    description: A functional nitrogen-fixation process realizes the organismal trait.
     evidence:
-    - reference: DOI:10.34133/bdr.0005
-      snippet: In the biological nitrogen fixation reaction, N2 is reduced to form
-        NH3 under ambient conditions by the nitrogenase enzyme
-      notes: The same review explicitly identifies N2 as the substrate reduced by
-        nitrogenase.
-    predicate_id: biolink:consumes
-  - subject: nitrogen_fixation_process
-    predicate: has output
-    object: ammonia
-    description: Nitrogen fixation produces ammonia.
-    evidence:
-    - reference: DOI:10.34133/bdr.0005
-      snippet: N2 is reduced to form NH3 under ambient conditions by the nitrogenase
-        enzyme
-      notes: Supports ammonia as the product of nitrogenase-catalyzed N2 reduction.
-    predicate_id: RO:0002234
-  - subject: nitrogen_fixation_trait
-    predicate: depends on
-    object: nitrogenase
-    description: The nitrogen-fixation trait depends on the nitrogenase complex.
-    evidence:
-    - reference: DOI:10.34133/bdr.0005
-      snippet: enzymes capable of converting atmospheric nitrogen N2 to NH3 in ambient
-        conditions
-      notes: Supports nitrogenase as required for the trait.
-    predicate_id: RO:0002502
-  - subject: ferredoxin_flavodoxin
-    predicate: transfers electron to
-    object: nifh_fe_protein
-    description: Reduced ferredoxin/flavodoxin donate electrons to the [4Fe-4S] cluster
-      of the NifH homodimer.
-    evidence:
-    - reference: DOI:10.34133/bdr.0005
-      snippet: Reduced electron carriers donate electrons to the [4Fe-4S] cluster
-        at the interface of the NifH homodimer.
-      notes: Reduced electron carriers donate electrons to the [4Fe-4S] cluster at
-        the interface of the NifH homodimer; core Mo-nitrogenase mechanism.
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0009399
+      snippet: biologically available
+      notes: Gene presence or a single assay proxy alone is not treated as sufficient
+        evidence of realized organismal fixation.
   - subject: nifh_fe_protein
-    predicate: transfers electron to
-    object: p_cluster
-    description: The Fe-protein accepts electrons from Fd/Fld and reduces the P-cluster
-      in the MoFe protein in an ATP-dependent step.
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: nitrogenase
+    description: The Fe component participates in the two-component enzyme.
     evidence:
-    - reference: DOI:10.1128/aem.00378-23
-      snippet: The Fe-protein contains 1 FeS cluster that accepts electrons from Fd
-        or Fld and reduces the P-cluster in the MoFe protein in an ATP-dependent electron
-        transfer.
-      notes: The Fe-protein FeS cluster accepts electrons from Fd or Fld and reduces
-        the P-cluster in the MoFe protein in an ATP-dependent electron transfer.
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016610
+      snippet: nitrogenase reductase
+      notes: The component identity is supported by native protein metadata and primary
+        biochemical context.
+  - subject: nfix_mofe_component
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: nitrogenase
+    description: The MoFe component participates in this Mo-nitrogenase realization.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016610
+      snippet: dinitrogenase is tetrameric
+      notes: The generic complex definition is instantiated with the MoFe component
+        in this graph; alternative metal components are not made mandatory.
   - subject: p_cluster
-    predicate: transfers electron to
-    object: femo_cofactor
-    description: The P-cluster relays electrons to the FeMo-cofactor for N2 reduction.
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: nfix_mofe_component
+    description: Each alpha-beta catalytic unit contains this metallocofactor.
     evidence:
-    - reference: DOI:10.1128/aem.00378-23
-      snippet: The P-cluster delivers electrons to the MoFe cofactor allowing electrons
-        to be loaded for the reduction of N2.
-      notes: The P-cluster delivers electrons to the MoFe cofactor allowing electrons
-        to be loaded for the reduction of N2; core electron relay.
+    - reference: DOI:10.1073/pnas.1311218110
+      snippet: Each αβ-unit contains
+      notes: Duval et al. (2013) introduction identifies both cofactors. Composition
+        is structural context; it does not establish all substrate-reduction intermediates.
   - subject: femo_cofactor
-    predicate: enables
-    object: nitrogen_fixation_process
-    description: The FeMo-cofactor binds and reduces N2 to ammonia.
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: nfix_mofe_component
+    description: Each alpha-beta catalytic unit contains this metallocofactor.
     evidence:
-    - reference: DOI:10.34133/bdr.0005
-      snippet: Electrons are sequentially donated to the [8Fe-7S] cluster in the NifDK
-        protein, then finally to FeMo-co, which binds and reduces N2 to form NH3 and
-        H2
-      notes: FeMo-co binds and reduces N2 to form NH3 and H2 in the canonical Mo-dependent
-        nitrogenase.
-    predicate_id: RO:0002327
+    - reference: DOI:10.1073/pnas.1311218110
+      snippet: Each αβ-unit contains
+      notes: Duval et al. (2013) introduction identifies both cofactors. Composition
+        is structural context; it does not establish all substrate-reduction intermediates.
+  - subject: p_cluster
+    predicate: transfers electrons to
+    predicate_id: METPO:2007403
+    object: femo_cofactor
+    description: Gated P-to-M transfer precedes backfill in the supported model.
+    evidence:
+    - reference: DOI:10.1021/bi201003a
+      snippet: P cluster to FeMo-cofactor
+      notes: 'Abstract and Results, blocks 33–56: variant/apo and osmotic-pressure
+        comparisons support this assignment. The conformational gate is inferred from
+        kinetics; transient atomic ligation is not directly observed.'
   - subject: nifh_fe_protein
-    predicate: requires
+    predicate: transfers electrons to
+    predicate_id: METPO:2007403
+    object: p_cluster
+    description: Reduced Fe protein rapidly backfills the oxidized P-cluster.
+    evidence:
+    - reference: DOI:10.1021/bi201003a
+      snippet: rapid oxidation
+      notes: The beta-188-Cys variant and apo comparison assign the burst to Fe-to-P
+        transfer. Its rate exceeds instrument resolution; the edge does not prescribe
+        Fe-to-P as the first event of the wild-type cycle.
+  - subject: nifh_fe_protein
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: nfix_fe_mofe_association
+    description: Reduced MgATP-bound Fe protein associates with MoFe.
+    evidence:
+    - reference: DOI:10.1073/pnas.1311218110
+      snippet: first associates with
+      notes: Duval et al. (2013) introduction describes the nucleotide-loaded association;
+        specific conformational details remain a mechanistic model.
+  - subject: nfix_mofe_component
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: nfix_fe_mofe_association
+    description: MoFe provides the association partner.
+    evidence:
+    - reference: DOI:10.1021/bi201003a
+      snippet: transiently associates
+      notes: The catalytic cycle uses a transient intercomponent complex, not an indefinitely
+        stable fused catalyst.
+  - subject: nfix_fe_mofe_association
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: nfix_electron_transfer
+    description: Association permits conformationally gated electron delivery.
+    evidence:
+    - reference: DOI:10.1073/pnas.1311218110
+      snippet: association triggers
+      notes: This assignment follows the supported deficit-spending model and the
+        Danyal et al. (2011) variant experiments; association alone is not claimed
+        to resolve every gating movement.
+  - subject: nifh_fe_protein
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nfix_electron_transfer
+    description: Reduced Fe protein supplies the intercomponent electron-delivery
+      function.
+    evidence:
+    - reference: DOI:10.1021/bi201003a
+      snippet: reduced Fe protein
+      notes: Stopped-flow Fe-protein oxidation was monitored with purified MoFe variants
+        under anaerobic assay conditions. Dithionite was the artificial reductant,
+        not proof of a physiological donor.
+  - subject: nfix_electron_transfer
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: nfix_atp_hydrolysis
+    description: Electron transfer precedes ATP hydrolysis in the measured sequence.
+    evidence:
+    - reference: DOI:10.1073/pnas.1311218110
+      snippet: electron transfer
+      notes: The 2013 ensemble kinetic comparison supports this order at 25 °C and
+        pH 7.4 with purified A.vinelandii proteins. Rates and complete assay compositions
+        are not universalized.
+  - subject: nfix_atp_hydrolysis
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: nfix_phosphate_release
+    description: ATP hydrolysis precedes free-phosphate release.
+    evidence:
+    - reference: DOI:10.1073/pnas.1311218110
+      snippet: ATP hydrolysis
+      notes: Rapid-quench ATP/ADP separation and the phosphate-binding-protein reporter
+        distinguish chemistry from release; model fits retain their stated assumptions.
+  - subject: nfix_phosphate_release
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: nfix_complex_dissociation
+    description: Phosphate release precedes dissociation in the measured cycle.
+    evidence:
+    - reference: DOI:10.1073/pnas.1311218110
+      snippet: phosphate release
+      notes: Dissociation was inferred using dithionite reduction of released Fe protein.
+        No direct single-molecule ordering or universal rate-limiting step is claimed.
+  - subject: nfix_electron_transfer
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: nfix_nitrogenase_activity
+    description: Repeated electron deliveries support substrate reduction.
+    evidence:
+    - reference: DOI:10.1021/bi201003a
+      snippet: substrates bind and are reduced
+      notes: The cluster relay is a component of the coupled catalytic function; it
+        is not itself the complete eight-electron reaction.
+  - subject: nfix_atp_hydrolysis
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: nfix_nitrogenase_activity
+    description: ATP turnover is coupled to each electron-delivery cycle.
+    evidence:
+    - reference: DOI:10.1073/pnas.1311218110
+      snippet: two ATP molecules
+      notes: The canonical coupling is two ATP per electron delivery and a minimum
+        16 ATP per N2/H2 net reaction; cellular costs can differ from this reference
+        bookkeeping.
+  - subject: nitrogenase
+    predicate: catalyzes
+    predicate_id: biolink:catalyzes
+    object: nfix_atp_hydrolysis
+    description: The associated nitrogenase system supports ATP hydrolysis.
+    evidence:
+    - reference: DOI:10.1073/pnas.1311218110
+      snippet: ATP hydrolysis
+      notes: Both components participate in the measured ATPase cycle. This does not
+        assert autonomous ATPase activity by isolated Fe protein or place hydrolysis
+        before electron transfer.
+  - subject: nfix_complex_dissociation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: nfix_nitrogenase_activity
+    description: Complex dissociation permits turnover of the electron-delivery cycle.
+    evidence:
+    - reference: DOI:10.1073/pnas.1311218110
+      snippet: complex dissociation
+      notes: The measured cycle includes dissociation after phosphate release. Physiological
+        Fe-protein re-reduction and nucleotide exchange are not independently resolved
+        here.
+  - subject: nfix_nitrogenase_activity
+    predicate: depends on
+    predicate_id: RO:0002502
+    object: nfix_reducing_equivalents
+    description: The canonical net reaction requires eight electron equivalents.
+    evidence:
+    - reference: DOI:10.1021/bi201003a
+      snippet: requires eight electrons
+      notes: Primary introduction supplies the electron/H2 stoichiometry. The graph
+        does not assign a physiological ferredoxin/flavodoxin variant from artificial-donor
+        assays.
+  - subject: nfix_nitrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: dinitrogen
+    description: 1 equivalent(s) in the selected coupled reference equation.
+    evidence:
+    - reference: https://www.uniprot.org/uniprotkb/P00459
+      snippet: N2 + 8 reduced
+      notes: GO/Rhea and native UniProt give the coupled reference chemistry. The
+        source uses a [2Fe-2S] ferredoxin pair; its identity is not transferred to
+        the physiological A.vinelandii donor. Reference protonation and Mg coordination
+        are not measured cellular speciation, and the graph omits the oxidized/reduced
+        donor pair.
+  - subject: nfix_nitrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
     object: atp
-    description: NifH hydrolyzes Mg-ATP during each electron transfer to the MoFe
-      protein.
+    description: 16 equivalent(s) in the selected coupled reference equation.
     evidence:
-    - reference: DOI:10.34133/bdr.0005
-      snippet: NifH transiently binds and then dissociates from the NifDK complex,
-        hydrolyzing 2 molecules of Mg-ATP per electron transfer.
-      notes: NifH transiently binds and dissociates from NifDK, hydrolyzing 2 Mg-ATP
-        per electron transfer; supports per-electron ATP cost.
-  - subject: molecular_oxygen
-    predicate: inhibits
-    object: nitrogenase
-    description: Molecular oxygen inactivates the oxygen-sensitive nitrogenase complex.
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016163
+      snippet: 16 ATP + 16 H2O
+      notes: GO/Rhea and native UniProt give the coupled reference chemistry. The
+        source uses a [2Fe-2S] ferredoxin pair; its identity is not transferred to
+        the physiological A.vinelandii donor. Reference protonation and Mg coordination
+        are not measured cellular speciation, and the graph omits the oxidized/reduced
+        donor pair.
+  - subject: nfix_nitrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: water
+    description: 16 equivalent(s) in the selected coupled reference equation.
     evidence:
-    - reference: DOI:10.1128/aem.00378-23
-      snippet: Each metal cofactor is very sensitive to oxygen damage.
-      notes: Nitrogenase is an O2-sensitive enzyme; broad, well-supported claim across
-        diazotrophs.
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016163
+      snippet: 16 ATP + 16 H2O
+      notes: GO/Rhea and native UniProt give the coupled reference chemistry. The
+        source uses a [2Fe-2S] ferredoxin pair; its identity is not transferred to
+        the physiological A.vinelandii donor. Reference protonation and Mg coordination
+        are not measured cellular speciation, and the graph omits the oxidized/reduced
+        donor pair.
+  - subject: nfix_nitrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: nfix_ammonium
+    description: 2 equivalent(s) in the selected coupled reference equation.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016163
+      snippet: 2 NH4+ + 8 oxidized
+      notes: GO/Rhea and native UniProt give the coupled reference chemistry. The
+        source uses a [2Fe-2S] ferredoxin pair; its identity is not transferred to
+        the physiological A.vinelandii donor. Reference protonation and Mg coordination
+        are not measured cellular speciation, and the graph omits the oxidized/reduced
+        donor pair.
+  - subject: nfix_nitrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: molecular_hydrogen
+    description: 1 equivalent(s) in the selected coupled reference equation.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016163
+      snippet: 6 H+ + H2 + 2
+      notes: GO/Rhea and native UniProt give the coupled reference chemistry. The
+        source uses a [2Fe-2S] ferredoxin pair; its identity is not transferred to
+        the physiological A.vinelandii donor. Reference protonation and Mg coordination
+        are not measured cellular speciation, and the graph omits the oxidized/reduced
+        donor pair.
+  - subject: nfix_nitrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: nfix_adp_3minus
+    description: 16 equivalent(s) in the selected coupled reference equation.
+    evidence:
+    - reference: https://www.uniprot.org/uniprotkb/P00459
+      snippet: 16 ADP + 16 phosphate
+      notes: GO/Rhea and native UniProt give the coupled reference chemistry. The
+        source uses a [2Fe-2S] ferredoxin pair; its identity is not transferred to
+        the physiological A.vinelandii donor. Reference protonation and Mg coordination
+        are not measured cellular speciation, and the graph omits the oxidized/reduced
+        donor pair.
+  - subject: nfix_nitrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: nfix_hydrogenphosphate
+    description: 16 equivalent(s) in the selected coupled reference equation.
+    evidence:
+    - reference: https://www.uniprot.org/uniprotkb/P00459
+      snippet: 16 ADP + 16 phosphate
+      notes: GO/Rhea and native UniProt give the coupled reference chemistry. The
+        source uses a [2Fe-2S] ferredoxin pair; its identity is not transferred to
+        the physiological A.vinelandii donor. Reference protonation and Mg coordination
+        are not measured cellular speciation, and the graph omits the oxidized/reduced
+        donor pair.
+  - subject: nfix_nitrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: nfix_hydron
+    description: 6 equivalent(s) in the selected coupled reference equation.
+    evidence:
+    - reference: https://www.uniprot.org/uniprotkb/P00459
+      snippet: phosphate + 6 H(+)
+      notes: GO/Rhea and native UniProt give the coupled reference chemistry. The
+        source uses a [2Fe-2S] ferredoxin pair; its identity is not transferred to
+        the physiological A.vinelandii donor. Reference protonation and Mg coordination
+        are not measured cellular speciation, and the graph omits the oxidized/reduced
+        donor pair.
+  - subject: nfix_cytochrome_bd
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nfix_respiratory_oxygen_consumption
+    description: The bd branch supports high respiratory capacity in the tested A.vinelandii
+      system.
+    evidence:
+    - reference: DOI:10.1128/jb.172.10.6010-6019.1990
+      snippet: cytochrome bd complex
+      notes: 'Native scans pp. 6014–6016: cydB-region mutants lost bd spectral features
+        and MK5 membranes had reduced uptake with physiological substrates; ascorbate/TMPD
+        uptake was similar. This is a complex-level role, not a measured proton-pumping
+        stoichiometry.'
+  - subject: nfix_respiratory_oxygen_consumption
+    predicate: has input
+    predicate_id: RO:0002233
+    object: molecular_oxygen
+    description: Respiration consumes oxygen in the membrane assays.
+    evidence:
+    - reference: DOI:10.1128/jb.172.10.6010-6019.1990
+      snippet: high respiration rates
+      notes: Figure 5 and Methods measured oxygen uptake with an electrode. The abstract
+        frames its physiological protection role; intracellular O2 was not directly
+        measured.
+  - subject: nfix_respiratory_oxygen_consumption
+    predicate: negatively regulates
     predicate_id: RO:0002212
+    object: nfix_oxygen_inactivation
+    description: High respiratory capacity can protect nitrogenase in the tested aerobic
+      culture context.
+    evidence:
+    - reference: DOI:10.1128/jb.172.10.6010-6019.1990
+      snippet: respiratory protection of nitrogenase
+      notes: 'Table 2 and Discussion: bd-deficient strains failed on nitrogen-free
+        medium in air but grew at nominal 1.5% oxygen. Protection through reduced
+        local oxygen is an interpretation; growth-density effects and additional oxygen-sensitive
+        targets limit a nitrogenase-only conclusion.'
+  - subject: molecular_oxygen
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: nfix_oxygen_inactivation
+    description: Oxygen exposure inactivates susceptible Mo-nitrogenase in the tested
+      extracts.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.1994.tb01270.x
+      snippet: oxygen inactivation
+      notes: The native primary abstract reports increased irreversible inactivation
+        in FeSII-deficient extracts. Irreversibility is not generalized to every exposure
+        or intact diazotroph.
+  - subject: nfix_oxygen_inactivation
+    predicate: negatively regulates
+    predicate_id: RO:0002212
+    object: nfix_nitrogenase_activity
+    description: The extract assay reports loss of catalytic nitrogenase activity.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.1994.tb01270.x
+      snippet: nitrogenase activity in cell-free extracts
+      notes: This is the in-vitro activity readout, distinct from in-vivo protein
+        loss during starvation. Full protocols and exact strain identifiers were not
+        available in the inspected abstract.
+  - subject: nfix_fesii_protein
+    predicate: negatively regulates
+    predicate_id: RO:0002212
+    object: nfix_oxygen_inactivation
+    description: FeSII association protects conventional Mo-nitrogenase under the
+      tested conditions.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.1994.tb01270.x
+      snippet: equally hypersensitive
+      notes: Wild-type protection disappeared at 250 mM NaCl, used to dissociate the
+        association. The deletion comparison supports conditional protection; ordinary
+        diazotrophic growth and vanadium-nitrogenase inactivation did not show the
+        same dependency.
+  - subject: nfix_energy_starvation
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: nfix_nitrogenase_degradation
+    description: Energy depletion exposed a conditional protein-stability phenotype.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.1994.tb01270.x
+      snippet: Upon energy starvation
+      notes: The primary abstract reports faster in-vivo MoFe/Fe-protein degradation
+        in FeSII-deficient mutants during energy starvation; it does not supply a
+        universal quantitative relationship or exact protocol.
+  - subject: nfix_fesii_protein
+    predicate: negatively regulates
+    predicate_id: RO:0002212
+    object: nfix_nitrogenase_degradation
+    description: FeSII slows loss of nitrogenase components during the reported starvation
+      context.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.1994.tb01270.x
+      snippet: degraded much more rapidly
+      notes: The mutant-versus-wild-type comparison supports this conditional protection;
+        it does not establish a protease identity or a conserved essential growth
+        function.
+  - subject: nfix_nitrogenase_degradation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nifh_fe_protein
+    description: The reported degradation concerns this nitrogenase component.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.1994.tb01270.x
+      snippet: MoFe and Fe proteins
+      notes: The abstract identifies both component proteins as affected in vivo.
+        No degradation of a permanently assembled intact complex, detailed pathway
+        or products were measured in the inspected representation.
+  - subject: nfix_nitrogenase_degradation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nfix_mofe_component
+    description: The reported degradation concerns this nitrogenase component.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.1994.tb01270.x
+      snippet: MoFe and Fe proteins
+      notes: The abstract identifies both component proteins as affected in vivo.
+        No degradation of a permanently assembled intact complex, detailed pathway
+        or products were measured in the inspected representation.
 curation_history:
 - timestamp: '2026-08-23T09:06:00Z'
   curator: codex
@@ -332,3 +811,45 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P00459 (167 -> 168 on nifh_fe_protein).'
   llm_assisted: true
+- timestamp: '2026-12-12T13:38:46Z'
+  curator: codex
+  action: CURATE_NITROGENASE_CATALYSIS_AND_PROTECTION
+  changes: Expanded nitrogen fixation to 29 nodes and 39 source-backed edges separating
+    the enzyme complex, catalytic functions, reference reaction participants, electron-delivery
+    sequence and two conditional A. vinelandii oxygen-protection branches. Corrected
+    ATP timing to the measured electron-transfer-before-hydrolysis sequence and qualified
+    P-to-M transfer followed by Fe-to-P backfill. Distinguished ammonium reference
+    chemistry from ammonia notation, balanced four formal reference equations and
+    kept physiological carriers, donor regeneration, Mg coordination and cellular
+    energy budgets outside scope. Refreshed NifH P00459 to native entry169/sequence2
+    and corrected the UW97 evidence from a direct-transfer claim to mutation/assembly
+    evidence, retaining the paper residue numbering with its explicit mature-chain
+    inference. Separated cytochrome bd growth/respiration evidence, FeSII extract
+    activity and energy-starvation protein degradation. Corrected the definition source
+    and canonical-example provenance; preserved identity, hierarchy, synonym, mapping
+    status, graph ID and prior history. Verified twenty selected source objects and
+    exact excerpts; publication remains pending after the retained Drive failure.
+    No paid research, delegation, PR or merge was performed.
+  llm_assisted: true
+discussions:
+- discussion_id: nitrogen-fixation-carriers-and-context-boundaries
+  status: OPEN
+  kind: KNOWLEDGE_GAP
+  posed_by: codex
+  posed_date: '2026-12-12'
+  prompt: Extend physiological reductant supply, maturation and alternative-nitrogenase
+    mechanisms with organism-matched primary evidence.
+  rationale: The present graph covers the Mo-nitrogenase reaction, a purified-protein
+    electron-delivery sequence, and two bounded A.vinelandii protection mechanisms.
+    Dithionite assays do not identify physiological carriers or their regeneration.
+    The GO/Rhea reference ferredoxin pair is not transferred to this organism. Atomic
+    conformational gating, full cellular energy/ion budgets, alternative nitrogenase
+    cycles and regulatory/maturation pathways remain outside scope. Cytochrome bd
+    protection is inferred from genetics, respiration and growth without direct intracellular
+    oxygen measurement. FeSII extract activity and starvation protein stability are
+    separate outcomes; ordinary growth does not require FeSII in the selected study.
+    Two older papers were inspected as complete native abstracts, without detailed
+    Methods or strain-accession resolution. The unchanged diazotrophy synonym source
+    was not newly reviewed.
+  attaches_to:
+  - causal_graphs#nitrogen_fixation_nitrogenase

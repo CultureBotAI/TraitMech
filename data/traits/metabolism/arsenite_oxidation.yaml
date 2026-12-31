@@ -22,11 +22,14 @@ evidence:
   notes: Shi et al. review biological As(III)-to-As(V) oxidation as a microbial detoxification
     and energy-generating metabolism.
 - reference: DOI:10.1128/AEM.66.1.92-97.2000
-  snippet: A facultatively chemolithoautotrophic arsenite oxidizer (strain NT-26)
-    was isolated from the arsenopyrite-containing gold mine at Pine Creek, Northern
-    Territory, Australia.
-  notes: Santini et al. isolated the aerobic chemolithoautotrophic arsenite-oxidizing
-    strain NT-26.
+  snippet: The organism, designated NT-26
+  notes: Primary publisher abstract and inspected Methods/Results establish the original
+    isolate NT-26, grown aerobically at 28 C in minimal medium with 5 mM arsenite
+    and inorganic carbon. The record excerpt is replaced by a verified contiguous
+    abstract fragment; the earlier wording was not located in the bounded inspected
+    text, which does not establish its absence from the whole article. Growth, arsenite
+    loss and arsenate accumulation were followed; this is a strain-qualified example,
+    not a species-wide phenotype.
 - reference: DOI:10.1186/s12866-024-03676-9
   snippet: Both BAW48 and BAS32 isolates demonstrated As(III) oxidation
   notes: Hoque et al. report As(III)-oxidizing Achromobacter aegrifaciens isolates
@@ -49,9 +52,9 @@ discussions:
     or ArxAB), electron transfer to c-type cytochrome/azurin, and a strain-matched
     canonical example before constructing causal_graphs.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
+  - causal_graphs#arsenite_oxidation_aio_cytochrome
   rationale: The current record carries general detoxification/energy and strain-isolation
     snippets (DOI:10.3389/fmicb.2020.569282, DOI:10.1128/AEM.66.1.92-97.2000, DOI:10.1186/s12866-024-03676-9)
     without enzyme-level catalytic quotes or a cited canonical example.
@@ -66,6 +69,30 @@ discussions:
       diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
       quotes and strain-matched UniProtKB protein accessions needed for a connected
       causal graph.
+  resolved_date: '2026-12-11'
+  resolution_note: Added a representative NT-26 AioAB/cytochrome mechanism with primary
+    kinetic and structural evidence, native protein metadata and one strain-qualified
+    canonical example. The original broad request is met for the AioAB branch; the
+    new scope discussion retains unreviewed alternative pathways and physiological
+    coupling limits.
+- discussion_id: arsenite-oxidation-aio-scope-limits
+  prompt: Extend the aerobic AioAB mechanism only after checking primary evidence
+    for alternative acceptors, downstream energy coupling or anaerobic Arx oxidation.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#arsenite_oxidation_aio_cytochrome
+  rationale: The represented branch is supported by purified-component kinetics, experimental
+    structure and NT-26 phenotype text. The older publisher extracts are bounded;
+    complete original downloads and actual older figures were unavailable. The 2004
+    aroA single-crossover mutant used a rifampin-resistant background; complementation
+    and polarity controls were not established in the inspected text. The 2004 reported
+    AroA length/N-terminal sequence differ from the current reference and the 2023
+    construct table; the graph uses the explicitly accession-matched 2023 material.
+    Other electron acceptors, terminal oxidases, ATP yields, Arx pathways and organism-wide
+    detoxification benefit require separate source review.
+  posed_by: codex
+  posed_date: '2026-12-11'
 curation_history:
 - timestamp: '2026-09-14T20:30:00Z'
   curator: codex
@@ -81,3 +108,269 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (arsenite-oxidation-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-11T01:48:34Z'
+  curator: codex
+  action: ADD_NT26_AIOAB_CYTOCHROME_GRAPH
+  changes: Added a seven-node, six-edge representative aerobic AioAB arsenite-oxidation
+    graph, three exact NT-26 protein references and one strain-qualified phenotype
+    example. Checked original 2023 main text, supplement, figures and complete construct
+    intervals; retained unreviewed protein status through the verified DOI-linked
+    experimental-structure route. Used bounded primary publisher text for native enzyme
+    and growth context; replaced the 2000 record excerpt with verified wording without
+    asserting whole-paper absence of the prior text. Rejected broader Aio/Idr and
+    cytochrome family candidates and mismatched protonation-state groundings. Retained
+    older figure/access limitations, mutation-control and sequence discrepancies,
+    and unreviewed physiological/Arx branches. Preserved definition, parent, PROPOSED
+    status, ontology gap and other record-level evidence.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:1125847
+  taxon_label: Pseudorhizobium banfieldiae
+  reference: DOI:10.1128/AEM.66.1.92-97.2000
+  note: The unmodified environmental isolate NT-26 in Santini et al. (2000), now named
+    Pseudorhizobium banfieldiae in the 2023 AioAB study and native protein records.
+    Aerobic minimal-medium growth used 5 mM arsenite, CO2/bicarbonate, 28 C and initial
+    pH about 8; cell counts and arsenic speciation accompanied the growth experiments.
+    The species taxon is a carrier for this explicitly strain-qualified example. The
+    rifampin-resistant background and insertion mutant in the 2004 study, and recombinant
+    E. coli expression hosts in 2023, are distinct experimental materials.
+causal_graphs:
+- graph_id: arsenite_oxidation_aio_cytochrome
+  title: AioAB oxidation coupled to cytochrome reduction
+  description: The NT-26 AioA/AioB enzyme couples As(III)-to-As(V) oxidation to reduction
+    of a c-type cytochrome electron acceptor. Protein roles, chemical input/output
+    and the strain-qualified organismal phenotype form one representative aerobic
+    mechanism.
+  scope_status: MECHANISTIC
+  scope_notes: Direct recombinant-enzyme kinetics and experimental structure support
+    the AioAB/cytochrome branch; native periplasmic enzyme and whole-cell observations
+    provide complementary context. AioA and AioB are components of the active enzyme,
+    not independently sufficient catalysts. The graph does not establish cytochrome
+    c552 as the sole possible physiological acceptor, a terminal oxidase, ATP yield,
+    anaerobic Arx oxidation, arsenate reduction by Arr/ArsC or a universal detoxification
+    benefit. Predicted residue-specific electron tunnelling and crystallographic chain
+    L are excluded from causal claims.
+  nodes:
+  - node_id: arsenite_oxidation_aioa
+    label: arsenite oxidase catalytic subunit AioA
+    node_type: GENE_OR_PROTEIN
+    description: Catalytic AioA component of AioAB, historically called AroA in NT-26;
+      contains the molybdenum site and a [3Fe-4S] cluster.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Native InterPro:IPR014066 is a broader family, not an exact arsenite-specific
+      protein identity. It includes both Aio and iodate-reductase Idr subunits. The
+      taxon-agnostic node remains label-only; the checked NT-26 reference belongs
+      only in protein_examples.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q6VAL8
+      protein_label: AroA
+      taxon_id: NCBITaxon:1125847
+      taxon_label: Pseudorhizobium banfieldiae
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 110
+      sequence_version: 1
+      experimental_structure: PDB:8ED4
+      role: The 2023 recombinant AioA construct expressed with AioB in E. coli DH5alpha
+        matches native reference residues 2–845; its 844 residues match supplementary
+        Table S4 exactly. The native 845-residue sequence and the experimentally expressed
+        interval are distinct from the residues resolved in the structure. NT-26 is
+        the source strain; the species-level native taxon does not identify an expression
+        host or certify sequencing of a particular experimental stock.
+      evidence:
+      - reference: DOI:10.1107/S2059798323002103
+        snippet: residues 2–845
+        notes: Methods identify this exact accession and construct interval; supplementary
+          Table S4 provides its sequence. Native UniProt reports protein-level evidence
+          and links the same DOI/PMID36995233 to experimental X-ray structure 8ED4.
+          The checked structure route is used because this exact unreviewed entry
+          has no declared proteome. Functional interpretation also uses the purified-component
+          kinetics and structural Results, not automated annotation alone.
+      gene_symbol: aroA
+    gene_symbols:
+    - aioA
+    - aroA
+  - node_id: arsenite_oxidation_aiob
+    label: arsenite oxidase Rieske subunit AioB
+    node_type: GENE_OR_PROTEIN
+    description: AioB electron-transfer component of AioAB, historically AroB in NT-26;
+      carries a Rieske [2Fe-2S] cluster.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Native InterPro:IPR014067 is a broader family, not an exact arsenite-specific
+      protein identity. It includes both Aio and iodate-reductase Idr subunits. The
+      taxon-agnostic node remains label-only; the checked NT-26 reference belongs
+      only in protein_examples.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q6VAL9
+      protein_label: AroB
+      taxon_id: NCBITaxon:1125847
+      taxon_label: Pseudorhizobium banfieldiae
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 92
+      sequence_version: 1
+      experimental_structure: PDB:8ED4
+      role: The recombinant AioB construct coexpressed with AioA in E. coli DH5alpha
+        contains native residues 41–175 and a 27-residue non-native N-terminal segment.
+        Both the full reference interval and tag segment match supplementary Table
+        S4. This construct does not demonstrate physiological Tat export. NT-26 is
+        the source strain; the species-level native taxon does not identify an expression
+        host or certify sequencing of a particular experimental stock.
+      evidence:
+      - reference: DOI:10.1107/S2059798323002103
+        snippet: residues 41–175
+        notes: Methods identify this exact accession and construct interval; supplementary
+          Table S4 provides its sequence. Native UniProt reports protein-level evidence
+          and links the same DOI/PMID36995233 to experimental X-ray structure 8ED4.
+          The checked structure route is used because this exact unreviewed entry
+          has no declared proteome. Functional interpretation also uses the purified-component
+          kinetics and structural Results, not automated annotation alone.
+      gene_symbol: aroB
+    gene_symbols:
+    - aioB
+    - aroB
+  - node_id: arsenite_oxidation_cytc552
+    label: AioAB electron acceptor cytochrome c552
+    node_type: GENE_OR_PROTEIN
+    description: Soluble heme-containing c-type cytochrome used as the electron acceptor
+      by NT-26 AioAB in the represented purified-component assay.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Native InterPro:IPR002327 is a broader family, not an exact arsenite-specific
+      protein identity. It includes class IA/IB cytochromes with diverse redox partners.
+      The taxon-agnostic node remains label-only; the checked NT-26 reference belongs
+      only in protein_examples.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q2TV05
+      protein_label: C-type cytochrome c552
+      taxon_id: NCBITaxon:1125847
+      taxon_label: Pseudorhizobium banfieldiae
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 64
+      sequence_version: 1
+      experimental_structure: PDB:8ED4
+      role: The recombinant cytochrome produced in E. coli BL21(DE3) with pEC86 contains
+        native residues 21–127, an MD prefix and an LEHHHHHH suffix; these match supplementary
+        Table S4. The protein is an electron acceptor, not the arsenite catalytic
+        subunit; the structure does not establish its exclusive physiological necessity.
+        NT-26 is the source strain; the species-level native taxon does not identify
+        an expression host or certify sequencing of a particular experimental stock.
+      evidence:
+      - reference: DOI:10.1107/S2059798323002103
+        snippet: residues 21–127
+        notes: Methods identify this exact accession and construct interval; supplementary
+          Table S4 provides its sequence. Native UniProt reports protein-level evidence
+          and links the same DOI/PMID36995233 to experimental X-ray structure 8ED4.
+          The checked structure route is used because this exact unreviewed entry
+          has no declared proteome. Functional interpretation also uses the purified-component
+          kinetics and structural Results, not automated annotation alone.
+  - node_id: arsenite_oxidation_aio_cytochrome_reaction
+    label: AioAB-catalyzed arsenite oxidation coupled to cytochrome reduction
+    node_type: BIOLOGICAL_PROCESS
+    description: As(III) oxidation to As(V) by assembled AioAB, coupled to reduction
+      of oxidized cytochrome c552. The 2023 pH 8 purified-component assay follows
+      cytochrome absorbance; older native-enzyme and whole-cell evidence establishes
+      complementary oxidation context. This coarse process does not assert measured
+      electron-transfer rates at individual residues.
+  - node_id: arsenite_oxidation_asiii_pool
+    label: dissolved As(III) assay pool
+    node_type: CHEMICAL
+    description: Arsenite supplied to the represented aqueous enzyme and culture assays,
+      with pH-dependent protonation. This pool is not equated to the isolated fully
+      deprotonated AsO3(3-) entity CHEBI:29866.
+  - node_id: arsenite_oxidation_asv_pool
+    label: dissolved As(V) assay pool
+    node_type: CHEMICAL
+    description: Arsenate formed during oxidation, with pH-dependent protonation.
+      This pool is not equated to neutral arsenic acid CHEBI:18231 or to a single
+      measured protonation state.
+  - node_id: arsenite_oxidation_trait
+    label: arsenite oxidation
+    node_type: TRAIT
+    grounding: traitmech:000189
+    description: Organismal arsenite oxidation, represented here by the aerobic NT-26
+      AioAB branch.
+  edges:
+  - subject: arsenite_oxidation_aioa
+    predicate: enables
+    predicate_id: RO:0002327
+    object: arsenite_oxidation_aio_cytochrome_reaction
+    description: The catalytic AioA component enables the coupled reaction as part
+      of assembled AioAB.
+    evidence:
+    - reference: DOI:10.1107/S2059798323002103
+      snippet: houses the Moco site
+      notes: Results locate the catalytic metal site in AioA; the pH 8 activity experiments
+        use the complete AioAB enzyme and oxidized cytochrome. This supports a component
+        role, not isolated AioA sufficiency. The 2004 aroA insertion phenotype is
+        complementary genetic evidence with unverified complementation/polarity controls,
+        not the sole basis of this edge.
+  - subject: arsenite_oxidation_aiob
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: arsenite_oxidation_aio_cytochrome_reaction
+    description: The Rieske AioB component participates in electron transfer during
+      AioAB turnover.
+    evidence:
+    - reference: DOI:10.1107/S2059798323002103
+      snippet: houses the [2Fe–2S] Rieske cluster
+      notes: Results and actual Figures 1–3 place the Rieske cofactor beside the cytochrome
+        interface; kinetic activity is measured for assembled AioAB. The 7.5 A cofactor
+        proximity supports the proposed transfer route but is not a measured transfer
+        rate. HARLEM predictions for Pro122 and nonfunctional crystallographic chain
+        L are not encoded as experimentally demonstrated steps.
+  - subject: arsenite_oxidation_cytc552
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: arsenite_oxidation_aio_cytochrome_reaction
+    description: Cytochrome c552 accepts reducing equivalents in the purified AioAB
+      reaction.
+    evidence:
+    - reference: DOI:10.1107/S2059798323002103
+      snippet: fully oxidized cytochrome
+      notes: Methods vary arsenite or cytochrome concentration and monitor cytochrome
+        reduction at 550 or 416 nm. Results and supplementary Table S3 support catalytic
+        turnover with this native-source acceptor, using recombinant proteins. Triplicate
+        measurements do not establish independent biological preparations, exclusive
+        in-vivo dependence or downstream oxygen reduction.
+  - subject: arsenite_oxidation_aio_cytochrome_reaction
+    predicate: has input
+    predicate_id: RO:0002233
+    object: arsenite_oxidation_asiii_pool
+    description: The oxidation process uses As(III) as its electron-donating substrate.
+    evidence:
+    - reference: DOI:10.1128/JB.186.6.1614-1619.2004
+      snippet: arsenite is the electron donor
+      notes: The primary publisher text describes native NT-26 arsenite oxidation
+        and assays purified enzyme with arsenite and the artificial acceptor DCIP.
+        The 2023 study independently varies arsenite with cytochrome as acceptor.
+        Substrate identity is an oxidation-state pool, not a claim that fully deprotonated
+        arsenite predominates.
+  - subject: arsenite_oxidation_aio_cytochrome_reaction
+    predicate: has output
+    predicate_id: RO:0002234
+    object: arsenite_oxidation_asv_pool
+    description: The oxidation process yields As(V).
+    evidence:
+    - reference: DOI:10.1128/JB.186.6.1614-1619.2004
+      snippet: oxidizes arsenite to arsenate
+      notes: The native-enzyme report identifies the reaction direction and reports
+        loss of arsenate formation in its selected aroA insertion mutant. This supports
+        the product direction alongside the 2000 whole-cell arsenate measurements;
+        it does not make the 2023 cytochrome absorbance assay a direct arsenic-speciation
+        measurement or establish all genetic necessity controls.
+  - subject: arsenite_oxidation_aio_cytochrome_reaction
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: arsenite_oxidation_trait
+    description: AioAB-mediated oxidation supplies a representative enzymatic basis
+      for the NT-26 arsenite-oxidation phenotype.
+    evidence:
+    - reference: DOI:10.1128/AEM.66.1.92-97.2000
+      snippet: Arsenite oxidation was found to be catalyzed by a periplasmic arsenite
+        oxidase
+      notes: The original isolate study combines whole-cell arsenite loss/arsenate
+        accumulation, growth in minimal arsenite medium and periplasmic enzyme activity.
+        This is the phenotype bridge for NT-26, with the enzyme components identified
+        by later primary studies. It does not transfer the trait to E. coli expression
+        hosts, every strain of the species, or all anaerobic arsenite oxidizers.

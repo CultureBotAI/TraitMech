@@ -10,7 +10,7 @@ parent_traits:
 - traitmech:000718
 evidence:
 - reference: DOI:10.1038/s41467-023-43235-w
-  snippet: The R3 cell fuses with the S2 and R1 cells to complete CR formation
+  snippet: complete CR formation
   notes: Chen et al. (2023), Results, Morphogenesis and development of CR; primary
     XML at https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10651832/fullTextXML
     and actual Figure 1 inspected. CR means constricting ring; R1-R3 are ring cells
@@ -20,7 +20,11 @@ evidence:
     water for inflation assays; a separate horse-serum protocol is also described.
     These are distinct assay conditions, not universal requirements. Figure 1 separates
     immature-ring escape from mature-ring capture. Neither formation alone nor a circular
-    outline proves immediate capture competence.
+    outline proves immediate capture competence. The 2026-12-10 curation additionally
+    inspected all six main figures, the full supplementary text and selected original
+    supplementary controls, plus the source-data sequence cells. The shortened exact
+    excerpt retains the same observed cell-fusion context. Formation and inflation
+    are represented as separate processes in the added graph.
 - reference: DOI:10.3897/BDJ.10.e96642
   snippet: Both of them produce constricting rings to capture nematodes.
   notes: Zhang et al. (2022; published 16 December), scientific abstract, New information;
@@ -82,19 +86,42 @@ discussions:
     is separately OPEN. Preserve the historical phenotype axiom and add METPO:1063000
     SubClassOf METPO:1067100 on upstream adoption.
 - discussion_id: constricting-ring-mechanism-and-taxonomy
-  prompt: Separate trap formation, inflation mechanism and nomenclatural validity.
+  prompt: Resolve remaining molecular and protein-identity gaps while retaining formation,
+    inflation and taxonomic boundaries.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Chen et al. investigate membrane reservoirs and SNARE-dependent inflation,
-    but a protein-resolved causal graph requires review of the remaining perturbation/complementation
-    figures, supplements and taxon-paired accessions. No universal SNARE requirement
-    is inferred from morphology; mechanism is deferred, not claimed absent. Native
-    provenance of laboratory strain 29 has not been established here, so it remains
-    qualified evidence rather than a natural canonical example. NCBI's nom. inval.
-    qualifier for D. daliensis concerns nomenclature, not absence of the observed
-    trap; retain it pending nomenclatural review.
+  rationale: The representative graph now includes primary perturbation/complementation
+    evidence for ring development and a separate membrane-reservoir/inflation branch.
+    It does not equate completed immature rings with mature capture competence. Exo70
+    has a complete published/reference sequence match; Ste2 has matching study locus
+    and GenBank identity. The published Snc1 sequence matches only a segment of the
+    longer native model, while Snc2 source cDNA and amino-acid entries disagree. Vam7/Crz1
+    native YMF1.00031 references are not silently substituted for strain 29 alleles.
+    Crz1, Vam7 and Exo70 retain growth/pleiotropy limitations; receptor ligand, direct
+    targets, cargo and fusion partners remain unresolved. The 2021 Ste12 source remains
+    abstract-only after the maintained access ladder, so no detailed Ste12 branch
+    was added. Zhao2022 Methods identifies strain 29/CGMCC3.20198 as a soil isolate
+    from Motuo, Tibet, resolving the earlier source-provenance question; no new natural
+    canonical example is added. The existing D. daliensis nomenclature qualifier remains
+    separate from the observed trapping phenotype.
   posed_by: codex
   posed_date: '2026-10-08'
+  attaches_to:
+  - causal_graphs#constricting_ring_development_and_maturation
+  evidence:
+  - reference: DOI:10.1038/s41467-023-43235-w
+    supports: PARTIAL
+    snippet: PMS formation
+    explanation: Perturbation, complementation, ultrastructure and source sequence
+      checks support the bounded graph. Source Data Supplementary Fig. 6 contains
+      a Snc2 cDNA/protein inconsistency; membrane chemistry and exact native Snc identities
+      remain unresolved.
+  - reference: DOI:10.3390/jof8070750
+    supports: PARTIAL
+    snippet: Motuo, Tibet
+    explanation: Methods supplies the soil origin and strain 29/CGMCC3.20198 identifier.
+      Figure 6 supports a ring phenotype, while Figure 3 and the Discussion retain
+      growth mediation as an unresolved explanation.
 curation_history:
 - timestamp: '2026-10-08T08:53:27Z'
   curator: codex
@@ -120,3 +147,361 @@ curation_history:
     and resolved its temporary parent discussion by definition-based inference. Preserved
     child identity, definition, evidence, examples, mechanism gaps and earlier history.
   llm_assisted: true
+- timestamp: '2026-12-10T21:49:03Z'
+  curator: codex
+  action: ADD_CONSTRICTING_RING_DEVELOPMENT_AND_MATURATION
+  changes: Added a representative ten-node/eleven-edge Drechslerella graph separating
+    ring production from later membrane-reservoir assembly and inflation. Reviewed
+    four primary full texts, selected original figures/supplements and native identities;
+    added sequence-matched Exo70 and locus-matched Ste2 references, two family groundings
+    and four reviewed label-only proteins. Retained growth, partial rescue, timing,
+    ligand and sequence-annotation limits, including the Snc1 model boundary and inconsistent
+    Snc2 source sequences. Shortened the same top-level source excerpt, expanded its
+    inspection note and updated the open mechanism/provenance discussion. Preserved
+    definition, hierarchy, nomenclature-qualified natural example, other evidence,
+    first discussion and PROPOSED status
+  llm_assisted: true
+causal_graphs:
+- graph_id: constricting_ring_development_and_maturation
+  title: Representative fungal ring development and maturation
+  description: A bounded Drechslerella mechanism separates production of completed
+    rings from later membrane-reservoir assembly and inflation.
+  scope_status: MECHANISTIC
+  scope_notes: Ten nodes and eleven edges combine strain 29/CGMCC3.20198 genetics
+    with a separate YMF1.00031 Ste2 experiment. Protein perturbations establish contributions
+    with explicit growth, rescue and timing limits. The PMS membrane-supply edge is
+    a structural/perturbation-supported model. Completed immature rings already satisfy
+    formation; inflation is a distinct functional branch. Exo70 and Ste2 reference
+    identities are checked, while Snc1/Snc2 sequence conflicts and Vam7/Crz1 strain
+    limits remain explicit. No universal fungal necessity, exact prey receptor ligand,
+    complete fusion machinery or direct transcriptional cascade is inferred.
+  nodes:
+  - node_id: ste2_protein
+    label: Ste2 pheromone receptor
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - DdSTE2
+    description: The Ste2-family receptor represented by the targeted Dda_7765 disruption
+      study. Its contribution to ring development does not establish the ligand or
+      direct nematode detection.
+    grounding_notes: Native InterPro IPR000366 is the whole Ste2 GPCR family; IPR027458
+      denotes only a transmembrane-region superfamily. Family assignment does not
+      validate a particular ligand, downstream MAPK cascade or mating function in
+      the represented assay.
+    grounding: InterPro:IPR000366
+    protein_examples:
+    - uniprot_id: UniProtKB:A0AAD6ISS3
+      protein_label: Ste2 pheromone receptor
+      gene_symbol: DdSTE2
+      taxon_id: NCBITaxon:74499
+      taxon_label: Drechslerella dactyloides
+      entry_status: REVIEWED
+      proteome_id: UP001221413
+      retrieved_on: '2026-12-10'
+      entry_version: 9
+      sequence_version: 1
+      role: Reviewed 416-residue reference from D. dactyloides YMF1.00031, entry 9/sequence
+        1; locus Dda_7765 and GenBank KAJ6257975.1 match the targeted locus in Wu2024.
+        The independently checked reference proteome UP001221413 links assembly GCA_028984885.1
+        and BioSample SAMN32411356. The study also resequences its WT stock and reports
+        genome differences, so this identifies the locus/reference rather than certifying
+        every stock allele.
+      evidence:
+      - reference: DOI:10.3390/microorganisms12112190
+        snippet: DdSTE2
+        notes: Methods 2.12 identifies Dda_7765/KAJ6257975.1 and DdSTE2 primers; Results
+          3.6 and Figure 6 compare three targeted deletion strains. The Methods opening
+          and supplementary caption contain DdSTE12 naming errors, but the locus,
+          GenBank reference, disruption diagram and primer labels identify STE2, a
+          receptor distinct from Ste12 transcription factor. No add-back experiment
+          was inspected. Native functional annotation is not independent proof of
+          a ligand or direct nematode sensing.
+  - node_id: snc1_protein
+    label: Snc1 vesicle SNARE protein
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - DdSnc1
+    description: The source-defined Snc1 protein whose disruption affects ring numbers
+      and later membrane-reservoir assembly.
+    grounding_notes: 'Reviewed label-only: a generic synaptobrevin family or shared
+      SNARE domain does not uniquely distinguish this experimentally named Snc1 from
+      Snc2. The published 119-residue sequence and translated cDNA agree, but match
+      only residues 168-286 of the 286-residue YMF1.00031 reference A0AAD6IZM6. This
+      unresolved gene-model/strain boundary prevents an exact whole-protein example;
+      it is not evidence that the experimental protein is absent.'
+    grounding_status: REVIEWED_LABEL_ONLY
+  - node_id: snc2_protein
+    label: Snc2 vesicle SNARE protein
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - DdSnc2
+    description: The separately perturbed source-defined Snc2 protein that contributes
+      to ring numbers without the severe Snc1 inflation phenotype.
+    grounding_notes: 'Reviewed label-only: no exact whole-protein Snc2 term or accession
+      is asserted from the bounded candidate inspection. Source Data Supplementary
+      Fig. 6 cell B11 translates to 237 residues, whereas cell B19 labels an incompatible
+      215-residue sequence as DdSnc2. The conflict remains explicit; neither sequence
+      is silently assigned to an unrelated reference.'
+    grounding_status: REVIEWED_LABEL_ONLY
+  - node_id: exo70_protein
+    label: Exocyst complex component Exo70
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - DdExo70
+    description: The Exo70 subunit, not the entire eight-subunit exocyst.
+    grounding_notes: Native InterPro IPR004140 is the Exo70 component family. The
+      generic family grounding remains separate from the sequence-matched reference
+      example; no direct Exo70-Snc1 interaction is asserted.
+    grounding: InterPro:IPR004140
+    protein_examples:
+    - uniprot_id: UniProtKB:A0AAD6IUF8
+      protein_label: Exocyst complex component Exo70
+      gene_symbol: DdExo70
+      taxon_id: NCBITaxon:74499
+      taxon_label: Drechslerella dactyloides
+      entry_status: UNREVIEWED
+      proteome_id: UP001221413
+      retrieved_on: '2026-12-10'
+      entry_version: 5
+      sequence_version: 1
+      role: Unreviewed 615-residue YMF1.00031 reference, entry 5/sequence 1; Dda_7148/KAJ6258229.1
+        in the independently verified reference proteome UP001221413. All 615 residues
+        in the strain 29 study Source Data, Supplementary Fig. 5 cell B15, exactly
+        match this native reference. The sequence match does not equate YMF1.00031
+        and strain 29 or their genome assemblies. One subunit is represented, not
+        the whole exocyst.
+      evidence:
+      - reference: DOI:10.1038/s41467-023-43235-w
+        snippet: DdExo70
+        notes: Supplementary Figures 7 and 8 document targeted deletion/complementation
+          and the growth, formation and inflation phenotypes. The complete published
+          source sequence provides the cross-strain identity bridge; the native entry
+          itself remains homology-annotated and does not independently prove the experimental
+          role. The formation add-back is partial in Figure 8d, while the inflation
+          endpoint is restored; severe growth pleiotropy remains a limitation.
+  - node_id: vam7_protein
+    label: Vam7 SNARE protein
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - DdVam7
+    description: The Vam7 protein studied through deletion, complementation and domain
+      truncation in the strain 29 background.
+    grounding_notes: 'Reviewed label-only: native IPR001683/PX and IPR000727/t-SNARE
+      annotations identify shared domains, not an exact whole-protein Vam7 identity.
+      Reviewed A0AAD6NH75 is a 361-residue YMF1.00031 reference; the paper studies
+      strain 29(CGMCC3.20198). A complete experimental/reference sequence equivalence
+      has not been established here, so no exact instance is added.'
+    grounding_status: REVIEWED_LABEL_ONLY
+  - node_id: crz1_protein
+    label: Crz1 transcriptional regulator
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - DdaCrz1
+    description: The Crz1 regulator whose perturbation affects growth and ring phenotypes.
+    grounding_notes: 'Reviewed label-only: the native C2H2-domain annotations are
+      not an exact whole-protein Crz1 term. A0AAD6IRE3 is a 663-residue YMF1.00031
+      reference, whereas the experiment uses strain 29/CGMCC3.20198. Equal length
+      and a linked publication do not establish allele identity; no exact instance
+      is added.'
+    grounding_status: REVIEWED_LABEL_ONLY
+  - node_id: ring_development
+    label: constricting-ring development
+    node_type: BIOLOGICAL_PROCESS
+    description: Development of the three ring cells and two stalk cells into a closed
+      trap through the observed cell fusions. Complete immature rings are included;
+      their later inflation competence is a separate endpoint.
+  - node_id: ring_trait
+    label: fungal constricting-ring trap formation
+    node_type: TRAIT
+    grounding: traitmech:000677
+    description: The organismal formation phenotype, including completed immature
+      rings. It does not mean that every observed ring is already inflation-competent.
+  - node_id: pms_assembly
+    label: palisade-shaped membrane reservoir assembly
+    node_type: BIOLOGICAL_PROCESS
+    description: Assembly of the palisade-shaped membrane-building structure at the
+      inner face of maturing ring cells. Ultrastructure and Snc1 perturbation support
+      this process; specific membrane cargo and the molecular fusion partners remain
+      unresolved.
+  - node_id: ring_inflation
+    label: mature constricting-ring cell inflation
+    node_type: BIOLOGICAL_PROCESS
+    description: Rapid inward expansion of mature ring cells under the tested stimuli.
+      This later functional endpoint is distinct from formation and is not required
+      to recognize a completed immature ring.
+  edges:
+  - subject: ste2_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ring_development
+    description: Ste2 contributes to normal ring production in the represented YMF1.00031
+      background.
+    evidence:
+    - reference: DOI:10.3390/microorganisms12112190
+      snippet: formation of intact constricting rings
+      notes: 'Figure 6 compares three targeted disruption strains C7-16,C7-17,C7-18
+        against WT: ring counts decrease strongly, but some intact rings remain. Colony
+        growth is not significantly different in the displayed comparisons, whereas
+        conidiation increases. Supplementary Figure S8 supplies locus verification.
+        No deletion add-back was inspected. The multi-mutation UV strains and their
+        transcriptomics are discovery context, not proof that each altered transcript
+        causes ring formation. No specific ligand, direct nematode-sensing step or
+        Ste2-to-Ste12/MAPK edge is inferred.'
+  - subject: snc1_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ring_development
+    description: Snc1 contributes to ring production in the strain 29 experiments.
+    evidence:
+    - reference: DOI:10.1038/s41467-023-43235-w
+      snippet: CR formation
+      notes: Figure 4d-e shows reduced ring counts after single DdSnc1 deletion, with
+        mild growth impairment and unchanged conidiation in Figure 4a-c. The formation
+        panel does not include the add-back series displayed for inflation. Figure
+        6 shows that rings which do form retain the usual cell arrangement and two
+        fusion sites. Supplementary Figures 7, 9 and 10 document constructs, partial
+        inflation exceptions and delayed rare ring formation in the double deletion.
+        This is a quantitative genetic contribution, not a universal requirement to
+        close every ring.
+  - subject: snc2_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ring_development
+    description: Snc2 contributes to ring production in the strain 29 experiments.
+    evidence:
+    - reference: DOI:10.1038/s41467-023-43235-w
+      snippet: formation was significantly reduced
+      notes: Figure 4d-e shows reduced ring counts after DdSnc2 deletion, but Figure
+        4g-h retains near-WT inflation among formed rings. Mild growth effects and
+        absent formation add-back panel constrain specificity. The double deletion
+        eventually forms rare rings after prolonged incubation in Supplementary Figure
+        10; early absence is not an absolute inability to form rings. Compensatory
+        RNA changes do not establish a direct Snc1-Snc2 physical interaction, and
+        no Snc2-to-inflation edge is asserted.
+  - subject: exo70_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ring_development
+    description: Exo70 contributes to normal ring development in the represented background.
+    evidence:
+    - reference: DOI:10.1038/s41467-023-43235-w
+      snippet: rarely formed CRs
+      notes: Supplementary Figure 8 shows rare, often abnormal rings after Exo70 deletion,
+        alongside severe growth and conidiation defects. Add-back restores growth
+        and improves ring counts, but Figure 8d retains a difference from WT; the
+        narrative statement of complementation does not imply complete formation rescue.
+        Figure 7 verifies the constructs. General growth and secretion effects may
+        mediate the phenotype; a specific vesicle cargo, Exo70-Snc1 binding reaction
+        or absolute necessity is not established.
+  - subject: vam7_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ring_development
+    description: Vam7 contributes to ring development in the strain 29 experiments.
+    evidence:
+    - reference: DOI:10.1128/spectrum.01872-22
+      snippet: CR formation
+      notes: 'Main Figure 2 compares three deletion and three complemented strains:
+        ring numbers fall sharply, and add-back mostly restores them. Rings are smaller
+        while ring/stalk cell numbers are retained. Main Figure 1 also shows severe
+        growth defects. Supplementary Figure S5 compares diameter-matched 25-day mutants
+        with 3-day WT and still finds fewer rings, but culture age differs. These
+        controls support a contribution without fully isolating a growth-independent
+        differentiation mechanism. The PX and SNARE truncations in Figure 5 both impair
+        formation; their inflation phenotypes differ.'
+  - subject: crz1_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ring_development
+    description: Crz1 contributes to the measured ring-production phenotype, with
+      unresolved growth mediation.
+    evidence:
+    - reference: DOI:10.3390/jof8070750
+      snippet: constricting rings
+      notes: Figure 6 compares two deletion strains and the complemented 27 derivative,
+        showing reduced ring counts and restoration by add-back. Figure 2 verifies
+        the constructs, while Figure 3 shows slower growth. The Discussion explicitly
+        cannot exclude reduced growth as the explanation for fewer traps. The edge
+        therefore records a pleiotropic genetic contribution, not a demonstrated differentiation-specific
+        transcriptional program. Direct targets, calcineurin-dependent dephosphorylation
+        and water-channel regulation were not established.
+  - subject: ring_development
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: ring_trait
+    description: Observed ring development realizes fungal constricting-ring trap
+      formation.
+    evidence:
+    - reference: DOI:10.1038/s41467-023-43235-w
+      snippet: complete CR formation
+      notes: Figure 1 follows the R3 cell through fusion with S2 and R1 to complete
+        the three-cell ring on its two stalk cells. Completed immature rings can permit
+        nematode escape before later maturation. This process-to-phenotype interpretation
+        does not require immediate inflation or extend the represented genetic mechanism
+        to every constricting-ring fungus.
+  - subject: snc1_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: pms_assembly
+    description: Snc1 contributes to assembly of the inner membrane reservoir during
+      maturation.
+    evidence:
+    - reference: DOI:10.1038/s41467-023-43235-w
+      snippet: PMS formation
+      notes: Figure 6d shows loss of the palisade-shaped membrane structure in DdSnc1-deleted
+        rings and its return with complementation, despite retained cell/fusion architecture
+        and inner-wall thickening. Figure 5 places the Snc1-RFP signal at the inner
+        ring edge. Snc1-RFP and Snc2-GFP use different promoters/tags, so their intensities
+        are not comparative abundance measurements. This supports a genetic assembly
+        contribution, not a reconstituted fusion reaction or proof of the exact SNARE
+        partners. A functional rescue assay for the tagged Snc1 construct was not
+        established in the inspected panels.
+  - subject: pms_assembly
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ring_inflation
+    description: Membrane-reservoir assembly contributes to later inflation in the
+      supported structural model.
+    evidence:
+    - reference: DOI:10.1038/s41467-023-43235-w
+      snippet: membrane-building materials
+      notes: Figures 2-3 show a reservoir appearing during maturation and absent after
+        partial or complete expansion; Figure 6 couples its loss/restoration to the
+        Snc1 phenotype. The data support the authors’ membrane-supply model, but do
+        not directly trace every membrane constituent or isolate reservoir assembly
+        from all other Snc1 effects. The BFA assay supports a maturation-stage trafficking
+        contribution; inconsistent dose units between caption and Methods are not
+        propagated. This edge is a qualified structural/perturbation-supported mechanism,
+        not biochemical proof of cargo transfer.
+  - subject: vam7_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ring_inflation
+    description: Vam7 contributes to later ring-cell inflation in the represented
+      assay.
+    evidence:
+    - reference: DOI:10.1128/spectrum.01872-22
+      snippet: ring cell inflation
+      notes: Main Figure 3 shows loss of detectable inflation at the principal endpoint
+        and restoration in complemented strains; Supplementary Figure S5 documents
+        rare inflation after one week. Main Figure 4 links Vam7 perturbation to fragmented
+        vacuoles and describes vacuole enlargement during/after inflation, not proof
+        that vacuole fusion initiates it. Figure 5 shows that removing the PX domain
+        retains inflation whereas removing the SNARE domain does not. Supplementary
+        Figure S6 tests the N-terminal RFP fusion, which retains formation/inflation
+        endpoints but has a residual growth difference. No universal all-time necessity,
+        water-channel cargo or direct Vam7-to-PMS edge is asserted.
+  - subject: exo70_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ring_inflation
+    description: Exo70 contributes to inflation competence of the rings produced in
+      the tested background.
+    evidence:
+    - reference: DOI:10.1038/s41467-023-43235-w
+      snippet: could not inflate
+      notes: Supplementary Figure 8f-g shows failed inflation of the rare, often deformed
+        deletion rings at the measured endpoint and restored inflation after add-back.
+        Severe growth and formation abnormalities prevent interpretation as a clean
+        inflation-specific lesion. The evidence does not place Exo70 directly upstream
+        of Snc1, prove PMS localization or identify the transported membrane constituents.

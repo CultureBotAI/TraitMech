@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
+
+from tests.graph_migration_snapshot import BEFORE_REVIEW, before_connector, historical_trait
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -23,28 +24,8 @@ from review_nacl_optimum_graph_183 import (  # noqa: E402
 )
 
 
-def _current() -> dict:
-    path = ROOT / "data" / "traits" / f"{SLUG}.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
-
-
 def _before() -> dict:
-    doc = _current()
-    graph = doc["causal_graphs"][0]
-    after_edge_by_key = {
-        _edge_key(replacement["after"]): replacement["before"] for replacement in EDGE_REPLACEMENTS
-    }
-    before_node_by_id = {
-        replacement["after"]["node_id"]: replacement["before"] for replacement in NODE_REPLACEMENTS
-    }
-
-    graph["nodes"] = [
-        copy.deepcopy(before_node_by_id.get(node["node_id"], node)) for node in graph["nodes"]
-    ]
-    graph["edges"] = [
-        copy.deepcopy(after_edge_by_key.get(_edge_key(edge), edge)) for edge in graph["edges"]
-    ]
-    return doc
+    return historical_trait(SLUG, BEFORE_REVIEW)
 
 
 def _transform_from_before() -> dict:
@@ -135,3 +116,7 @@ def test_refuses_partial_replay():
 
     with pytest.raises(ValueError, match="partial evidence replay"):
         transform(SLUG, doc)
+
+
+def test_review_reproduces_the_frozen_connector_input():
+    assert _transform_from_before() == before_connector(SLUG)

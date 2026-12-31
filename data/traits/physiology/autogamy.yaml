@@ -13,15 +13,12 @@ evidence:
 - reference: DOI:10.1017/S0016672300010740
   snippet: the synkaryon, or fertilization nucleus, is formed by the union of two
     pronuclei from the same individual.
-  notes: Nobili and Luporini (1967), Introduction p.35, contiguous clause after Thus,
-    checked against the typeset publisher PDF. Main text and Summary were read; pp.35-39
-    and Tables 1-2 were visually inspected. Results 3(i) use serially fixed cells,
-    not live fusion tracking. Genetic identity of fusing nuclei was inferred, not
-    resolved cytologically. Results 3(ii) and Summary support retention of mt-locus
-    heterozygosity in A-25; complete homozygosity therefore does not define autogamy.
-    This is marker evidence, not whole-genome heterozygosity measurement or an identified
-    molecular mechanism. Table 3 was not visually audited; no quantitative reanalysis
-    is claimed.
+  notes: Nobili and Luporini (1967), Introduction p.35, clause following Thus. Serially
+    fixed cells show nuclear stages. The authors inferred nuclear relatedness from
+    markers. Tables 1 and 2 support retention of mt heterozygosity in the twelve tested
+    A-25 clones. In Table 3 the three counts sum to 105 whereas the text reports 104.
+    Low hybrid survival and possible macronuclear regeneration limit interpretation.
+    The marker data do not establish genome-wide heterozygosity.
 - reference: DOI:10.1016/0014-4827(86)90492-1
   snippet: Autogamy is a process of meiosis and fertilization which takes place in
     unpaired Paramecium cells, and which is triggered by starvation.
@@ -67,6 +64,13 @@ canonical_examples:
     and EFetch taxonomy XML checked on 2026-10-05 resolve Moneuplotes minuta with
     Euplotes minuta as a synonym. This species-name mapping does not authenticate
     a modern strain accession or reference genome.
+- taxon_id: NCBITaxon:5888
+  taxon_label: Paramecium tetraurelia
+  reference: DOI:10.1007/s42995-026-00378-1
+  note: Zuo et al. (2026), strain 51, Figures 2A and 4. The life-cycle account describes
+    fusion of two nuclei within a single cell. Control cells illustrate progression
+    through the nuclear stages of autogamy. The taxon is at species rank and the example
+    describes laboratory material.
 discussions:
 - discussion_id: autogamy-scope-and-hierarchy
   prompt: Keep intracellular nuclear fusion distinct from broad self-fertility.
@@ -93,19 +97,14 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-05'
 - discussion_id: autogamy-mechanism-and-coverage
-  prompt: Resolve molecular mechanisms and broader taxon coverage before extension.
+  prompt: Resolve how the gametic nuclei are selected and fuse in different ciliates.
   kind: CURATION_TODO
   status: OPEN
-  rationale: 'This is an organismal reproductive phenotype, not the literal mt marker
-    locus or a heat-shock expression signature. Nuclear-selection inference, nutritional
-    commitment and survival associations do not supply a universal protein-resolved
-    mechanism. No causal graph bypasses missing accession-level and perturbation evidence.
-    Keep macronuclear-fragmentation scoring separate from directly observed fusion.
-    The earlier metadata-only lead DOI:10.1080/0269249X.2013.791344 is now resolved
-    by direct reading of sections 5.2.1-5.2.2: paedogamy traitmech:000624 is distinct
-    and automixis broader. Molecular mechanisms, wider taxon coverage and external
-    equivalences remain open; the terminology source alone does not establish them.
-    Preserve actual abstract-resolver verdicts separately from direct full-text checks.'
+  rationale: The strain 51 study supports Tfdp-dependent meiotic progression in Paramecium.
+    Separate the contributions of the two paralogs and seek direct tests of downstream
+    selection and fusion. The mt marker study in Moneuplotes suggests another route
+    to gametic nuclei. The mechanism of preferential union in A-25 remains unresolved.
+    Preserve the distinction from paired cytogamy and from fusion of separate gametes.
   posed_by: codex
   posed_date: '2026-10-05'
 curation_history:
@@ -149,3 +148,171 @@ curation_history:
     definition, evidence, examples and prior history. v501 carries the existing proposed
     METPO ID with this hierarchy; earlier standalone templates remain historical.
   llm_assisted: true
+- timestamp: '2026-12-16T14:54:15Z'
+  curator: codex
+  action: ADD_PARAMECIUM_AUTOGAMY_MECHANISM
+  changes: Distinguish the two Tfdp1 paralogs, the impaired progression through meiosis
+    and the subsequent division and union of resident nuclei. Check the evidence for
+    another nuclear route in Moneuplotes. Verify twelve excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: paramecium_autogamy_by_sister_nuclear_fusion
+  title: Self-fertilization by fusion of sister nuclei in Paramecium
+  description: Micronuclear meiosis supplies a single retained haploid product. Its
+    mitotic daughters fuse within the unpaired cell.
+  scope_status: MECHANISTIC
+  scope_notes: This route concerns Paramecium tetraurelia. The Tfdp1a and Tfdp1b perturbations
+    support a contribution to meiosis. They do not isolate each paralog completely.
+    The later steps come from the described life cycle. Neither old macronuclear fragmentation
+    nor a single visible micronucleus establishes successful fertilization. A role
+    in choosing or fusing the nuclei remains untested. The Moneuplotes example illustrates
+    that genetic identity of the fusing nuclei is not required for the broader trait.
+  nodes:
+  - node_id: autogamy_tfdp1a
+    label: transcription factor DP paralog Tfdp1a
+    node_type: GENE_OR_PROTEIN
+    description: A member of the DP family expressed during sexual development. The
+      study distinguishes this paralog from Tfdp1b.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR015648 covers the DP family and the shared winged-helix
+      domain occurs in multiple proteins. Neither specifies the Tfdp1a paralog tested
+      here. The example identifies its translation.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0EC67
+      protein_label: E2F/DP family winged-helix DNA-binding domain-containing protein
+      taxon_id: NCBITaxon:5888
+      taxon_label: Paramecium tetraurelia
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 87
+      sequence_version: 1
+      proteome_id: UP000000600
+      role: The strain 51 Tfdp1a translation matches all 229 residues of A0EC67. The
+        UniProt entry uses the locus GSPATT00025620001 and infers protein existence
+        by homology. The reference proteome lists stock d4-2. The strains remain distinct.
+      evidence:
+      - reference: DOI:10.1007/s42995-026-00378-1
+        snippet: Tfdp1a
+        notes: Zuo et al. (2026), Figure 1A. The Tfdp1a row identifies PTET.51.1.P0890123.
+          The corresponding ParameciumDB stock 51 translation matches A0EC67 exactly.
+          PTET.51.1.P1190091 encodes the other paralog, Tfdp1b.
+  - node_id: autogamy_tfdp1b
+    label: transcription factor DP paralog Tfdp1b
+    node_type: GENE_OR_PROTEIN
+    description: A second DP family member studied alongside Tfdp1a in developing
+      Paramecium.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR015648 covers both paralogs. The paper and the stock
+      51 gene model distinguish Tfdp1b. The related gene identifier and sequence support
+      the shorter reference example.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0BNU0
+      protein_label: E2F/DP family winged-helix DNA-binding domain-containing protein
+      taxon_id: NCBITaxon:5888
+      taxon_label: Paramecium tetraurelia
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 85
+      sequence_version: 1
+      proteome_id: UP000000600
+      role: This homology-based reference represents Tfdp1b. Its 231 residues match
+        positions 3 to 233 of the stock 51 translation. The reference proteome lists
+        stock d4-2. The two additional residues in the stock 51 model leave the exact
+        N terminus open.
+      evidence:
+      - reference: DOI:10.1007/s42995-026-00378-1
+        snippet: Tfdp1b
+        notes: Zuo et al. (2026), Figure 1A. The Tfdp1b row names PTET.51.1.P1190091.
+          ParameciumDB links its gene to GSPATG00030846001. The matching numeric stem
+          of GSPATT00030846001 and the unique full-length alignment of A0BNU0 support
+          this correspondence.
+  - node_id: autogamy_meiosis
+    label: meiotic cell cycle
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0051321
+    description: In Paramecium tetraurelia the two germline micronuclei undergo meiosis
+      to form eight haploid nuclei.
+  - node_id: autogamy_gametic_mitosis
+    label: mitotic nuclear division
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0140014
+    description: One retained haploid nucleus divides within the unpaired cell. The
+      other meiotic products degenerate.
+  - node_id: autogamy_fusion
+    label: karyogamy
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0000741
+    description: The two daughter nuclei fuse to form a diploid fertilization nucleus
+      while the cell remains undivided.
+  - node_id: autogamy_trait
+    label: autogamy
+    node_type: TRAIT
+    grounding: traitmech:000622
+    description: An unpaired cell produces and unites its own gametic nuclei.
+  edges:
+  - subject: autogamy_tfdp1a
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: autogamy_meiosis
+    description: Tfdp1a contributes to progression through micronuclear meiosis. Depletion
+      increases the fraction of cells with spindle-shaped micronuclei.
+    evidence:
+    - reference: DOI:10.1007/s42995-026-00378-1
+      snippet: depletion arrests MICs at metaphase
+      notes: Zuo et al. (2026), Results, Figure 4F and Supplementary Table S4. The
+        authors report 21.2% in controls and 65.74% after targeting Tfdp1a, with the
+        largest fraction after dual depletion. Single knockdowns leave uncertainty
+        about effects on the other transcript. The study does not establish a unique
+        direct transcriptional target.
+  - subject: autogamy_tfdp1b
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: autogamy_meiosis
+    description: Targeting Tfdp1b also impairs progression through micronuclear meiosis.
+      The effect is stronger when both paralogs are targeted.
+    evidence:
+    - reference: DOI:10.1007/s42995-026-00378-1
+      snippet: spindle-shaped phase
+      notes: Zuo et al. (2026), Results and Figure 4F. Spindle-shaped micronuclei
+        were reported in 54.75% of cells after targeting Tfdp1b and 88.51% after targeting
+        both paralogs. The control value was 21.2%. Supplementary Table S4 leaves
+        uncertainty about effects on the other transcript.
+  - subject: autogamy_meiosis
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: autogamy_gametic_mitosis
+    description: Completion of meiosis supplies the haploid nucleus that divides to
+      produce both gametic nuclei.
+    evidence:
+    - reference: DOI:10.1007/s42995-026-00378-1
+      snippet: One of the haploid nuclei divides mitotically
+      notes: Zuo et al. (2026), Figure 2A and caption. The life-cycle diagram shows
+        retention of one of eight meiotic products. The stage counts in Figure 4 do
+        not follow an individual nucleus through every division.
+  - subject: autogamy_gametic_mitosis
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: autogamy_fusion
+    description: The retained nucleus produces two sister nuclei that can fuse inside
+      the same cell.
+    evidence:
+    - reference: DOI:10.1007/s42995-026-00378-1
+      snippet: the products fuse to form the zygotic nucleus
+      notes: Zuo et al. (2026), Figure 2A. This is the normal postmeiotic sequence
+        in the illustrated route. The depletion data concern an earlier step.
+    - reference: DOI:10.1128/EC.00258-10
+      snippet: meiosis, karyogamy
+      notes: Nowak et al. (2011), scientific abstract. The authors place karyogamy
+        in the nuclear cycle before assembly of the new somatic genome.
+  - subject: autogamy_fusion
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: autogamy_trait
+    description: Fusion of the two resident gametic nuclei in the unpaired cell completes
+      self-fertilization without the union of separate gametes.
+    evidence:
+    - reference: DOI:10.1128/EC.00258-10
+      snippet: during autogamy, a self-fertilization process
+      notes: Nowak et al. (2011), scientific abstract. In Paramecium tetraurelia the
+        sexual cycle can proceed by self-fertilization. Thind et al. (2020), Introduction,
+        describe the unpaired state and the origin of both gametic nuclei.

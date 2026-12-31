@@ -15,15 +15,13 @@ synonyms:
   source: DOI:10.1016/j.csbj.2018.11.003
 evidence:
 - reference: DOI:10.1016/j.csbj.2018.11.003
-  snippet: In bacteria, the heterodimeric luciferase catalyzes the monooxygenation
-    of long-chain aliphatic aldehydes to the corresponding acids utilizing reduced
-    FMN and molecular oxygen. The energy released as a photon results from an excited
-    state flavin-4a-hydroxide, emitting light centered around 490 nm.
-  notes: Brodl, Winkler & Macheroux review the molecular mechanisms of bacterial bioluminescence
-    and the luciferase reaction.
-- reference: DOI:10.1146/annurev.cellbio.21.012704.131001
-  notes: Waters & Bassler support quorum-sensing regulation of light production in
-    luminous bacteria.
+  snippet: heterodimeric luciferase catalyzes the monooxygenation
+  notes: Brodl and colleagues describe bacterial light production. Scheme 1 places
+    the aldehyde, reduced FMN and oxygen on the input side of the reaction.
+- reference: DOI:10.1128/mbio.02446-24
+  snippet: a ∆luxI mutant produced more bioluminescence than the wild type in culture
+  notes: Figure 1 compares two changes at the luxI locus with opposite effects on
+    light output. The usual regulatory circuit alone cannot predict light intensity.
 canonical_examples:
 - taxon_id: NCBITaxon:668
   taxon_label: Aliivibrio fischeri
@@ -32,213 +30,427 @@ canonical_examples:
   reference: DOI:10.3390/ijms140816386
 causal_graphs:
 - graph_id: bioluminescence_luciferase
-  title: Luciferase-catalyzed light emission
-  description: Evidence-backed causal sketch linking luciferase to oxygen-dependent
-    light emission, often under quorum-sensing control.
+  title: Light production by bacterial luciferase
+  description: Luciferase uses oxygen and reduced flavin to oxidize a fatty aldehyde.
+    The reaction emits light and returns oxidized flavin. Separate enzymes supply
+    the substrates, and a signaling circuit can increase production of luciferase.
   scope_status: MECHANISTIC
-  scope_notes: The graph describes the A. fischeri Lux system. LuxAB is a heterodimer,
-    LuxCDE is a three-component fatty-acid reductase system, and LuxI/LuxR regulation
-    is not universal to all bioluminescent organisms. The taxon-paired example anchors
-    the LuxI quorum-sensing branch.
+  scope_notes: The subunits, aldehyde supply and regulatory examples concern Aliivibrio
+    fischeri, called Vibrio fischeri in the cited papers. The LuxG experiments used
+    Photobacterium leiognathi. Other reductases can supply reduced flavin. The reaction
+    uses conventional shorthand for the flavin redox pair. Signal-dependent activation
+    is one route to expression. The contrasting results for two changes at the luxI
+    locus show why the presence of LuxI alone cannot predict light output.
   nodes:
   - node_id: bioluminescence_trait
     label: bioluminescence
     node_type: TRAIT
+    description: The capacity to generate visible light by an enzymatic reaction.
     grounding: traitmech:000085
-    description: Capacity to emit visible light enzymatically.
-  - node_id: luciferase
-    label: luciferase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme catalyzing the light-emitting reaction.
-    grounding: GO:0047646
   - node_id: bioluminescence_process
     label: bioluminescence
     node_type: BIOLOGICAL_PROCESS
+    description: An enzyme-catalyzed reaction produces light in a cell.
     grounding: GO:0008218
-    description: Enzymatic emission of visible light.
+  - node_id: luciferase
+    label: bacterial luciferase heterodimer
+    node_type: GENE_OR_PROTEIN
+    description: The two chains form the light-producing enzyme.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The separate families identify the two chains. GO:0047646 describes
+      the activity of their assembly.
+  - node_id: luxab_activity
+    label: alkanal monooxygenase (FMN-linked) activity
+    node_type: MOLECULAR_FUNCTION
+    description: The bacterial enzyme oxidizes a long-chain fatty aldehyde and emits
+      light.
+    grounding: GO:0047646
+  - node_id: luciferase_alpha
+    label: bacterial luciferase alpha subunit
+    node_type: GENE_OR_PROTEIN
+    description: The alpha chain contains the active site.
+    gene_symbols:
+    - luxA
+    protein_examples:
+    - uniprot_id: UniProtKB:P19907
+      protein_label: Alkanal monooxygenase alpha chain
+      taxon_id: NCBITaxon:668
+      taxon_label: Aliivibrio fischeri
+      gene_symbol: luxA
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 100
+      sequence_version: 1
+      role: Alpha chain of bacterial luciferase. It functions together with the beta
+        chain. Both entries refer to nucleotide record X06758.
+      evidence:
+      - reference: DOI:10.1002/bio.1170040145
+        snippet: luxA and luxB genes encode respectively
+        notes: The authors assign the alpha chain to the first gene and the beta chain
+          to the second. The UniProt record links luxA to the shared sequence.
+    grounding: InterPro:IPR064477
+  - node_id: luciferase_beta
+    label: bacterial luciferase beta subunit
+    node_type: GENE_OR_PROTEIN
+    description: The beta chain is the other component of the heterodimer.
+    gene_symbols:
+    - luxB
+    protein_examples:
+    - uniprot_id: UniProtKB:P19908
+      protein_label: Alkanal monooxygenase beta chain
+      taxon_id: NCBITaxon:668
+      taxon_label: Aliivibrio fischeri
+      gene_symbol: luxB
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 105
+      sequence_version: 1
+      role: Beta chain of bacterial luciferase. The reaction belongs to the heterodimer.
+      evidence:
+      - reference: DOI:10.1002/bio.1170040145
+        snippet: alpha and beta subunits of luciferase
+        notes: The order of the products in the sequence paper assigns the beta chain
+          to luxB. The protein record links it to X06758.
+    grounding: InterPro:IPR064478
   - node_id: molecular_oxygen
-    label: molecular oxygen
+    label: dioxygen
     node_type: CHEMICAL
+    description: Molecular oxygen consumed in the reaction.
     grounding: CHEBI:15379
-    description: Co-substrate of the luciferase reaction.
   - node_id: long_chain_aldehyde
-    label: long-chain aldehyde
+    label: long-chain fatty aldehyde
     node_type: CHEMICAL
-    description: Aliphatic aldehyde substrate (C8-C16) of the luciferase reaction.
+    description: The substrate that luciferase oxidizes to the corresponding acid.
+    grounding: CHEBI:17176
   - node_id: fmnh2
-    label: reduced flavin mononucleotide (FMNH2)
+    label: FMNH2
     node_type: CHEMICAL
-    description: Reduced flavin substrate consumed by luciferase.
+    description: Reduced flavin mononucleotide in the notation of Scheme 1. This representation
+      does not resolve protonation in the active site.
+    grounding: CHEBI:16048
   - node_id: fmn
-    label: flavin mononucleotide (FMN)
+    label: FMN
     node_type: CHEMICAL
-    description: Oxidized flavin recycled in the luciferase cycle.
+    description: The oxidized flavin can be reduced again.
+    grounding: CHEBI:17621
+  - node_id: lux_fatty_acid
+    label: long-chain fatty acid
+    node_type: CHEMICAL
+    description: The oxidation product of the aldehyde.
+    grounding: CHEBI:15904
+  - node_id: lux_water
+    label: water
+    node_type: CHEMICAL
+    description: Water appears among the reaction products.
+    grounding: CHEBI:15377
   - node_id: lux_g
     label: LuxG flavin reductase
     node_type: GENE_OR_PROTEIN
-    description: NAD(P)H-dependent flavin reductase generating FMNH2.
+    description: One bacterial source of reduced FMN. The biochemical example is from
+      Photobacterium leiognathi.
+    gene_symbols:
+    - luxG
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: LuxG homologs differ in pyridine-nucleotide preference, and the
-      graph does not resolve a single exact reductase family or cofactor specificity.
+    grounding_notes: The enzyme name refers to a source of reducing activity in the
+      lux system. The activity has a separate GO term. A broader reductase family
+      would include enzymes outside this system.
+  - node_id: luxg_activity
+    label: FMN reductase (NADH) activity
+    node_type: MOLECULAR_FUNCTION
+    description: The NADH-dependent reaction tested with LuxG. The enzyme can also
+      use NADPH less efficiently.
+    grounding: GO:0052874
   - node_id: luxcde_complex
-    label: LuxCDE fatty acid reductase complex
+    label: LuxCDE fatty acid reductase system
     node_type: GENE_OR_PROTEIN
-    description: LuxC/LuxD/LuxE complex supplying long-chain aldehyde substrate.
+    description: The transferase, synthetase and reductase contribute successive steps.
+    gene_symbols:
+    - luxC
+    - luxD
+    - luxE
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This node denotes the three distinct LuxC, LuxD, and LuxE components;
-      no single protein-family grounding can represent the complete reductase system.
+    grounding_notes: The system comprises three different proteins. A family accession
+      for one component does not represent the assembly.
+  - node_id: lux_aldehyde_supply
+    label: aldehyde synthesis by the LuxCDE system
+    node_type: BIOLOGICAL_PROCESS
+    description: The system produces a long-chain aldehyde that can enter the light
+      reaction.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This sequence spans acyl transfer, activation and reduction.
+      No single catalytic step identifies the route.
   - node_id: lux_i
     label: LuxI autoinducer synthase
     node_type: GENE_OR_PROTEIN
-    description: Synthase producing the 3-oxo-C6-HSL acyl-homoserine lactone autoinducer.
-    grounding: GO:0061579
+    description: A signal synthase in the LuxI family.
+    gene_symbols:
+    - luxI
     protein_examples:
     - uniprot_id: UniProtKB:P12747
       protein_label: Acyl-homoserine-lactone synthase
-      gene_symbol: luxI
       taxon_id: NCBITaxon:668
       taxon_label: Aliivibrio fischeri
+      gene_symbol: luxI
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 98
+      retrieved_on: '2026-12-16'
+      entry_version: 99
       sequence_version: 1
-      role: LuxI synthesizes the 3-oxo-C6-HSL autoinducer that activates LuxR-dependent
-        lux-locus expression in A. fischeri; it is a regulatory component, not the
-        luciferase enzyme itself.
+      role: LuxI makes a signal that binds LuxR and can stimulate expression of the
+        light-producing machinery.
       evidence:
-      - reference: DOI:10.1128/JB.00035-24
+      - reference: DOI:10.1128/jb.00035-24
         snippet: LuxI as the autoinducer synthase
-        notes: The A. fischeri study identifies LuxI as the synthase for the LuxR-binding
-          3-oxo-C6-HSL signal; reviewed UniProtKB P12747 is the species-level LuxI
-          entry.
+        notes: The authors identify the role of LuxI in the regulatory circuit. The
+          reviewed entry retains the sequence of the earlier example.
+    grounding: InterPro:IPR001690
+  - node_id: luxi_activity
+    label: N-acyl homoserine lactone synthase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The activity that generates the signal from an acyl donor and S-adenosylmethionine.
+    grounding: GO:0061579
+  - node_id: autoinducer_hsl
+    label: N-(3-oxohexanoyl)-L-homoserine lactone
+    node_type: CHEMICAL
+    description: The signal also known as 3OC6-HSL in the Aliivibrio circuit.
+    grounding: CHEBI:63789
   - node_id: lux_r
     label: LuxR transcription factor
     node_type: GENE_OR_PROTEIN
-    description: Autoinducer-responsive activator of the lux locus.
+    description: The signal-responsive regulator of the Aliivibrio fischeri light
+      operon.
+    gene_symbols:
+    - luxR
+    protein_examples:
+    - uniprot_id: UniProtKB:P12746
+      protein_label: Transcriptional activator protein LuxR
+      taxon_id: NCBITaxon:668
+      taxon_label: Aliivibrio fischeri
+      gene_symbol: luxR
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 125
+      sequence_version: 3
+      role: Transcriptional activator that responds to the acyl homoserine lactone
+        in Aliivibrio fischeri.
+      evidence:
+      - reference: DOI:10.1128/jb.186.3.631-637.2004
+        snippet: association of 3OC6-HSL with LuxR
+        notes: The purified regulator was tested for signal-dependent activity. The
+          accession is a species example, without an assumption about the sequence
+          used in that assay.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: LuxR-family transcription factors include many signal specificities;
-      the graph names the A. fischeri regulator but no exact whole-protein ontology
-      term was verified beyond broad LuxR domains.
-  - node_id: autoinducer_hsl
-    label: 3-oxo-C6-HSL autoinducer
-    node_type: CHEMICAL
-    description: LuxI-produced acyl-homoserine lactone quorum-sensing signal.
+    grounding_notes: The annotated DNA-binding and ligand-binding domains do not denote
+      the complete signal-specific regulator. The species example identifies one such
+      protein.
   - node_id: lux_locus_expression
-    label: lux locus expression
+    label: expression of the lux operon
     node_type: BIOLOGICAL_PROCESS
-    description: Transcription of the lux operon producing light-production machinery.
+    description: Transcription and translation produce proteins that include the luciferase
+      chains.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: General gene expression would omit the particular operon under
+      study. Its regulation varies between luminous bacteria.
   edges:
+  - subject: luciferase_alpha
+    predicate: part of
+    object: luciferase
+    description: LuxA is the alpha chain of the heterodimer.
+    evidence:
+    - reference: DOI:10.1002/bio.1170040145
+      snippet: alpha and beta subunits
+      notes: The sequence comparison assigns the chains in order to luxA and luxB.
+    predicate_id: biolink:part_of
+  - subject: luciferase_beta
+    predicate: part of
+    object: luciferase
+    description: LuxB supplies the beta chain of the same enzyme.
+    evidence:
+    - reference: DOI:10.1002/bio.1170040145
+      snippet: beta subunits of luciferase
+      notes: The second gene in the pair encodes the beta chain.
+    predicate_id: biolink:part_of
   - subject: luciferase
     predicate: enables
-    object: bioluminescence_process
-    description: Luciferase carries out the light-emitting reaction.
+    object: luxab_activity
+    description: The assembled enzyme carries out the light-producing monooxygenase
+      reaction.
     evidence:
     - reference: DOI:10.1016/j.csbj.2018.11.003
-      notes: Brodl et al. review the bacterial luciferase mechanism.
+      snippet: enzyme luciferase (LuxAB)
+      notes: Scheme 1 identifies the enzyme above the reaction arrow.
     predicate_id: RO:0002327
-  - subject: bioluminescence_process
-    predicate: consumes
+  - subject: luxab_activity
+    predicate: has input
     object: molecular_oxygen
-    description: Light emission consumes molecular oxygen.
+    description: Oxygen reacts with reduced flavin during catalysis.
+    evidence:
+    - reference: DOI:10.1021/bi4006545
+      snippet: by molecular oxygen
+      notes: The kinetic study describes oxidation by oxygen in the luciferase reaction.
+    predicate_id: RO:0002233
+  - subject: luxab_activity
+    predicate: has input
+    object: long_chain_aldehyde
+    description: The aldehyde supplies the carbon chain that appears in the acid product.
+    evidence:
+    - reference: DOI:10.1021/bi4006545
+      snippet: a long-chain aliphatic aldehyde
+      notes: The authors identify the aldehyde as a substrate of LuxAB.
+    predicate_id: RO:0002233
+  - subject: luxab_activity
+    predicate: has input
+    object: fmnh2
+    description: The reaction consumes reduced flavin.
     evidence:
     - reference: DOI:10.1016/j.csbj.2018.11.003
-      notes: Supports O2 as a luciferase co-substrate.
-    predicate_id: biolink:consumes
+      snippet: reduced flavin mononucleotide (FMNH2)
+      notes: Scheme 1 places the reduced form on the input side.
+    predicate_id: RO:0002233
+  - subject: luxab_activity
+    predicate: has output
+    object: fmn
+    description: The reaction returns oxidized flavin.
+    evidence:
+    - reference: DOI:10.1016/j.csbj.2018.11.003
+      snippet: oxidized flavin mononucleotide (FMN)
+      notes: Scheme 1 names the product. It can reenter the reductase reaction.
+    predicate_id: RO:0002234
+  - subject: luxab_activity
+    predicate: has output
+    object: lux_fatty_acid
+    description: Oxidation converts the aldehyde to a carboxylic acid.
+    evidence:
+    - reference: DOI:10.1021/bi4006545
+      snippet: the corresponding aliphatic carboxylic acid
+      notes: The acid and aldehyde share their carbon skeleton.
+    predicate_id: RO:0002234
+  - subject: luxab_activity
+    predicate: has output
+    object: lux_water
+    description: Water is a product of the light reaction.
+    evidence:
+    - reference: DOI:10.1016/j.csbj.2018.11.003
+      snippet: water (H2O) and light emission
+      notes: Scheme 1 places water on the product side.
+    predicate_id: RO:0002234
+  - subject: luxab_activity
+    predicate: part of
+    object: bioluminescence_process
+    description: The enzyme reaction produces light.
+    evidence:
+    - reference: DOI:10.1021/bi4006545
+      snippet: concomitant emission of light
+      notes: The kinetic study describes light emission during the coupled oxidation.
+    predicate_id: biolink:part_of
   - subject: bioluminescence_process
     predicate: confers
     object: bioluminescence_trait
-    description: The luciferase reaction realizes the bioluminescence trait.
+    description: A cell that carries out this process can emit light.
     evidence:
-    - reference: DOI:10.1146/annurev.cellbio.21.012704.131001
-      notes: Waters & Bassler support quorum-sensing control of luminescence.
+    - reference: DOI:10.3390/ijms140816386
+      snippet: luminescence produced by V. fischeri
+      notes: This organism emits light in the squid symbiosis. The process realizes
+        the capacity described by the trait.
     predicate_id: METPO:2007700
-  - subject: luciferase
-    predicate: catalyzes
-    object: long_chain_aldehyde
-    description: Luciferase catalyzes the monooxygenation of long-chain aliphatic
-      aldehydes.
-    evidence:
-    - reference: DOI:10.1016/j.csbj.2018.11.003
-      notes: The heterodimeric enzyme luciferase (LuxAB) catalyzes the monooxygenation
-        of aliphatic aldehydes to the corresponding acids.
-    predicate_id: biolink:catalyzes
-  - subject: fmnh2
-    predicate: is substrate for
-    object: bioluminescence_process
-    description: FMNH2 is a required substrate consumed in the light-emitting luciferase
-      reaction.
-    evidence:
-    - reference: DOI:10.1016/j.csbj.2018.11.003
-      notes: Long chain aldehydes, reduced flavin mononucleotide (FMNH2) and molecular
-        oxygen (O2) are converted by the enzyme luciferase (LuxAB).
-  - subject: long_chain_aldehyde
-    predicate: is substrate for
-    object: bioluminescence_process
-    description: Long-chain aldehyde is a required substrate of the light-emitting
-      reaction.
-    evidence:
-    - reference: DOI:10.1016/j.csbj.2018.11.003
-      notes: Long chain aldehydes, reduced flavin mononucleotide (FMNH2) and molecular
-        oxygen (O2) are converted by the enzyme luciferase (LuxAB).
   - subject: lux_g
-    predicate: converts
+    predicate: enables
+    object: luxg_activity
+    description: LuxG can use NADH to reduce free FMN.
+    evidence:
+    - reference: DOI:10.1128/jb.01660-07
+      snippet: function as a flavin reductase
+      notes: The work on Photobacterium leiognathi TH1 distinguishes the preferred
+        donor NADH from the less efficient NADPH.
+    predicate_id: RO:0002327
+  - subject: luxg_activity
+    predicate: has input
     object: fmn
-    description: LuxG flavin reductase reduces free FMN to FMNH2 supplying the luciferase
-      reaction.
+    description: Oxidized FMN is a substrate of the reductase.
     evidence:
-    - reference: DOI:10.1016/j.csbj.2018.11.003
-      notes: LuxG converts free flavin (FMN) to reduced flavin (FMNH2); LuxG is a
-        NAD(P)H-dependent flavin reductase.
-  - subject: lux_g
-    predicate: produces
+    - reference: DOI:10.1128/jb.01660-07
+      snippet: With NADH and FMN as substrates
+      notes: The kinetic experiments tested these substrates together.
+    predicate_id: RO:0002233
+  - subject: luxg_activity
+    predicate: has output
     object: fmnh2
-    description: LuxG generates the reduced flavin substrate FMNH2.
+    description: The reduction supplies flavin that luciferase can use.
     evidence:
-    - reference: DOI:10.1016/j.csbj.2018.11.003
-      notes: LuxG converts free flavin (FMN) to reduced flavin (FMNH2).
-    predicate_id: METPO:2007800
+    - reference: DOI:10.1128/jb.01660-07
+      snippet: LuxG could supply FMNH-
+      notes: The coupled assay used Photobacterium and Vibrio luciferases. The graph
+        uses the notation of Scheme 1 for the reduced flavin pool and leaves the protonation
+        state open.
+    predicate_id: RO:0002234
   - subject: luxcde_complex
-    predicate: supplies
+    predicate: participates in
+    object: lux_aldehyde_supply
+    description: LuxD transfers acyl groups, LuxE activates the acid and LuxC reduces
+      the activated intermediate.
+    evidence:
+    - reference: DOI:10.1111/j.1751-1097.1989.tb08441.x
+      snippet: lux C, D, and E genes
+      notes: The acylation study distinguishes the roles of the three proteins in
+        Vibrio fischeri. Scheme 2 of the review shows their order.
+    predicate_id: biolink:participates_in
+  - subject: lux_aldehyde_supply
+    predicate: has output
     object: long_chain_aldehyde
-    description: The LuxCDE fatty acid reductase complex supplies the long-chain aldehyde
-      substrate.
+    description: The final reduction produces the aldehyde substrate of luciferase.
     evidence:
-    - reference: DOI:10.1016/j.csbj.2018.11.003
-      notes: To supply the long-chain aldehyde substrates to the luciferase, the proteins
-        LuxC, LuxD, and LuxE constitute a fatty acid reductase complex.
+    - reference: DOI:10.1111/j.1751-1097.1989.tb08441.x
+      snippet: synthesis of the aldehyde substrate
+      notes: The authors tie the three proteins to aldehyde synthesis.
+    predicate_id: RO:0002234
   - subject: lux_i
-    predicate: synthesizes
+    predicate: enables
+    object: luxi_activity
+    description: LuxI catalyzes the synthesis of an acyl homoserine lactone.
+    evidence:
+    - reference: DOI:10.1073/pnas.93.18.9505
+      snippet: an acyl homoserine lactone synthase
+      notes: Direct biochemical evidence identifies the activity of the luxI product.
+    predicate_id: RO:0002327
+  - subject: luxi_activity
+    predicate: has output
     object: autoinducer_hsl
-    description: LuxI autoinducer synthase produces the 3-oxo-C6-HSL signal.
+    description: In Aliivibrio fischeri, LuxI produces the signal 3OC6-HSL.
     evidence:
-    - reference: DOI:10.1128/jb.00035-24
-      notes: Identifying LuxI as the autoinducer synthase; the LuxI-produced 3-oxo-C6
-        HSL.
+    - reference: DOI:10.1371/journal.pone.0049590
+      snippet: which produces N-(3-oxohexanoyl)-L-homoserine lactone (3OC6)
+      notes: The introduction gives the full name of the LuxI product.
+    predicate_id: RO:0002234
   - subject: autoinducer_hsl
-    predicate: binds
+    predicate: interacts with
     object: lux_r
-    description: The 3-oxo-C6-HSL autoinducer binds the LuxR transcription factor.
+    description: The signal binds the transcription factor LuxR.
     evidence:
     - reference: DOI:10.1128/jb.00035-24
-      notes: The LuxI-produced 3-oxo-C6 was shown to bind the N-terminal domain of
-        the transcription factor LuxR.
+      snippet: bind the N-terminal domain of the transcription factor LuxR
+      notes: The review identifies the binding region. The reversible binding study
+        provides the experimental basis.
+    predicate_id: biolink:interacts_with
   - subject: lux_r
-    predicate: activates expression of
+    predicate: positively regulates
     object: lux_locus_expression
-    description: Autoinducer-bound LuxR activates expression of the lux locus.
+    description: The signal-bound regulator stimulates transcription of the light
+      operon.
     evidence:
-    - reference: DOI:10.1128/jb.00035-24
-      notes: Bind the N-terminal domain of the transcription factor LuxR to activate
-        the expression of the lux locus.
+    - reference: DOI:10.1371/journal.pone.0049590
+      snippet: stimulates transcription of the luxICDABEG operon
+      notes: Figure 1 places this interaction at the lux box. Other signals and environmental
+        regulators can also affect expression.
+    predicate_id: RO:0002213
   - subject: lux_locus_expression
     predicate: has output
     object: luciferase
-    description: Expression of the lux locus produces the luciferase light-production
-      machinery.
+    description: The operon encodes both subunits. The translated chains assemble
+      into luciferase.
     evidence:
-    - reference: DOI:10.1128/jb.00035-24
-      notes: Activation of the lux locus drives expression of the light-production
-        machinery including luciferase.
+    - reference: DOI:10.1002/bio.1170040145
+      snippet: luxICDABE (R operon)
+      notes: The sequence study places both structural genes in the same operon. This
+        edge summarizes expression and subsequent assembly.
     predicate_id: RO:0002234
 curation_history:
 - timestamp: '2026-06-04T00:00:00Z'
@@ -331,4 +543,11 @@ curation_history:
     Winkler & Macheroux 2018, PMID:30546856 / PMC6279958) to record-level evidence[0]
     to match definition_source (Cycle 9 Stage 5 remediation of F-C9S4-DEF-SRC-002
     in group G-C9S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-17T05:07:44Z'
+  curator: codex
+  action: DISTINGUISH_BACTERIAL_LIGHT_EMISSION_FROM_SUBSTRATE_SUPPLY
+  changes: Correct the direction of aldehyde use and distinguish the two luciferase
+    subunits, a flavin reductase and signal-dependent regulation. Bound the expression
+    model with the divergent results for two changes at the luxI locus.
   llm_assisted: true

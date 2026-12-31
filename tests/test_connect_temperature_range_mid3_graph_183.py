@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
+
+from tests.graph_migration_snapshot import before_connector
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -27,23 +28,12 @@ from connect_temperature_range_mid3_graph_183 import (  # noqa: E402
 )
 
 
-def _current() -> dict:
-    path = ROOT / "data" / "traits" / f"{SLUG}.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
-
-
 def _before() -> dict:
-    doc = _current()
+    doc = before_connector(SLUG)
     graph = doc["causal_graphs"][0]
-
-    addition_keys = {_edge_key(edge) for edge in ADDED_EDGES}
-
-    graph.update(GRAPH_METADATA_BEFORE)
-    graph["edges"] = [
-        copy.deepcopy(edge)
-        for edge in graph["edges"]
-        if _edge_key(edge) not in addition_keys
-    ]
+    assert {key: graph[key] for key in GRAPH_METADATA_BEFORE} == GRAPH_METADATA_BEFORE
+    assert not {_edge_key(e) for e in graph["edges"]} & {_edge_key(e) for e in ADDED_EDGES}
+    assert not _has_curation_event(doc, ACTION, TIMESTAMP)
     return doc
 
 

@@ -1,8 +1,8 @@
 identifier: METPO:1000692
 label: spindle shaped
-definition: A cell shape that is widest at the middle and tapers symmetrically toward
-  pointed poles.
-definition_source: DOI:10.1146/annurev-cellbio-101011-155745
+definition: A cell shape in which the cell resembles a long rod that narrows toward
+  its ends.
+definition_source: DOI:10.1017/s002531540001211x
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,99 +14,249 @@ synonyms:
   source: metpo.owl
 created_by: Anthea Guo
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: cell shape is genetically determined
-  notes: Cell-shape review supports symmetric tapered shapes as a genetically determined
-    outcome of polar wall patterning.
+- reference: DOI:10.1017/s002531540001211x
+  snippet: This is a spindle-shaped almost fusiform cell
+  notes: The historical description identifies an elongated cell with tapering ends.
+    It allows a slight bend and rounded tips.
+- reference: DOI:10.1371/journal.pone.0196744
+  snippet: the triradiate form and the oval form
+  notes: The taxonomic account distinguishes the spindle form from both other outlines
+    in the same diatom.
 canonical_examples:
-- taxon_id: NCBITaxon:1488
-  taxon_label: Clostridium acetobutylicum
-  note: spindle-shaped on sporulation
-  reference: PMID:16346038
+- taxon_id: NCBITaxon:556484
+  taxon_label: Phaeodactylum tricornutum (strain CCAP 1055/1)
+  reference: DOI:10.1016/j.isci.2020.101424
+  note: Figure 3B shows a whole spindle-like wild-type cell. Its ends are narrow and
+    rounded. The historical account uses spindle-shaped and fusiform for this diatom
+    form.
 causal_graphs:
-- graph_id: spindle_shaped_symmetric_taper
-  title: Spindle-shape symmetric polar taper
-  description: DOI-backed graph linking symmetric tapered polar wall growth and reduced
-    end-cap radius to spindle morphology.
-  scope_status: NONMECHANISTIC
-  scope_notes: This is a geometric shape classification; the cited evidence does not
-    establish a taxon-matched protein determinant for symmetric tapering.
+- graph_id: spindle_diatom_geometry_and_morphotype_frequency
+  title: The spindle outline in Phaeodactylum tricornutum
+  description: The long, tapered form of this diatom is also described as fusiform.
+    A comparison in Pt1 shows how GPCR4 shifts the population away from this form.
+    Images of Pt3 resolve the internal regions of the arms.
+  scope_status: MECHANISTIC
+  scope_notes: The experiment tests the balance between cell forms. It does not resolve
+    the physical cause of elongation, require mirror symmetry or show that the poles
+    are sharp. The name refers to the whole cell, and the result does not establish
+    how other microorganisms form spindles.
   nodes:
   - node_id: spindle_shaped_trait
     label: spindle shaped
     node_type: TRAIT
+    description: A cell shape in which the cell resembles a long rod that narrows
+      toward its ends.
     grounding: METPO:1000692
-    description: Cell widest at the middle and tapering symmetrically to pointed poles.
-  - node_id: symmetric_polar_pg
-    label: symmetric polar peptidoglycan growth
+  - node_id: diatom_gpcr4
+    label: diatom receptor GPCR4
+    node_type: GENE_OR_PROTEIN
+    description: A receptor implicated in a change in the predominant shape of diatom
+      cells.
+    gene_symbols:
+    - GPCR4
+    protein_examples:
+    - uniprot_id: UniProtKB:B5Y5G1
+      protein_label: G-protein coupled receptors family 3 profile domain-containing
+        protein
+      taxon_id: NCBITaxon:556484
+      taxon_label: Phaeodactylum tricornutum (strain CCAP 1055/1)
+      entry_status: UNREVIEWED
+      proteome_id: UP000000759
+      retrieved_on: '2026-12-17'
+      entry_version: 64
+      sequence_version: 1
+      role: The study calls the product of locus 44133 GPCR4. In this diatom it favors
+        a population dominated by oval cells.
+      evidence:
+      - reference: DOI:10.1016/j.isci.2020.101424
+        snippet: GPCR4 (Phatr3_J44133)
+        notes: The paper identifies GPCR4 by locus. Its supplement identifies the
+          strain as CCAP 1055/1. NCBI Gene 7203886 links PHATR_44133 to B5Y5G1 in
+          this same strain.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR017978 describes a domain shared by several family 3 receptors.
+      It does not uniquely identify GPCR4. The strain and locus resolve the example.
+  - node_id: regulation_of_cell_shape
+    label: regulation of cell shape
     node_type: BIOLOGICAL_PROCESS
-    description: Tapered PG growth at both poles producing pointed ends.
-  - node_id: reduced_end_cap_radius
-    label: reduced end-cap radius
+    description: Processes that change the surface shape of cells.
+    grounding: GO:0008360
+  - node_id: shift_from_fusiform_to_oval
+    label: shift from fusiform to oval predominance
     node_type: BIOLOGICAL_PROCESS
-    description: Narrowed cell-body radius near the poles.
-  - node_id: spindle_geometry
-    label: spindle geometry
-    node_type: BIOLOGICAL_PROCESS
-    description: Bilaterally symmetric tapered body geometry.
-  - node_id: localized_pg_insertion
-    label: localized peptidoglycan insertion
-    node_type: BIOLOGICAL_PROCESS
-    description: Spatially restricted incorporation of new peptidoglycan at distinct
-      rates in defined cell locations.
-  - node_id: non_spherical_morphology
-    label: non-spherical morphology
+    description: Oval cells replace fusiform cells as the most frequent form in a
+      population.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0008360 covers cell shape regulation in general. Here the
+      comparison specifies both the initial and final predominant forms.
+  - node_id: fusiform_cell_fraction
+    label: fraction of fusiform cells
     node_type: QUALITY
-    description: A differentiated, non-spherical cell shape produced by spatially
-      patterned wall growth.
+    description: The proportion of cells in a sample classified as fusiform.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0002400 applies to an individual outline. A fraction describes
+      a population of cells.
+  - node_id: response_to_stress
+    label: response to stress
+    node_type: BIOLOGICAL_PROCESS
+    description: The response of a diatom population to environmental stress.
+    grounding: GO:0006950
+  - node_id: tapered
+    label: tapered
+    node_type: QUALITY
+    description: Each extension becomes narrower toward its tip.
+    grounding: PATO:0001500
+  - node_id: fusiform
+    label: fusiform
+    node_type: QUALITY
+    description: The cell has a wider center and narrows toward both ends.
+    grounding: PATO:0002400
+  - node_id: distal_regions_of_diatom_arms
+    label: distal regions of diatom arms
+    node_type: CELLULAR_LOCALIZATION
+    description: The outer portions of the long extensions in a fusiform or triradiate
+      diatom.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: These are parts of the cell body. A projecting organelle or a
+      separate appendage would imply a different structure.
+  - node_id: vacuole
+    label: vacuole
+    node_type: CELLULAR_LOCALIZATION
+    description: An internal membrane compartment that extends into the arms in these
+      diatom cells.
+    grounding: GO:0005773
+  - node_id: elongated
+    label: elongated
+    node_type: QUALITY
+    description: The length of the diatom cell is substantially greater than its width.
+    grounding: PATO:0001154
+  - node_id: spindle_shaped
+    label: spindle-shaped
+    node_type: QUALITY
+    description: An elongated outline with narrowing toward its ends.
+    grounding: PATO:0001409
   edges:
-  - subject: symmetric_polar_pg
-    predicate: has output
-    object: reduced_end_cap_radius
-    description: Symmetric polar growth produces reduced end-cap radius at both poles.
+  - subject: diatom_gpcr4
+    predicate: contributes to
+    object: shift_from_fusiform_to_oval
+    description: GPCR4 favors a shift toward predominantly oval cells in Pt1.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: polar growth
-      notes: Supports polar PG growth as the producer of tapered ends.
-    predicate_id: RO:0002234
-  - subject: reduced_end_cap_radius
-    predicate: causes
-    object: spindle_geometry
-    description: Reduced end-cap radius at both poles yields spindle geometry.
+    - reference: DOI:10.1016/j.isci.2020.101424
+      snippet: either a GPCR1A or a GPCR4 construct
+      notes: The authors report the two receptors separately. Figure S6A confirms
+        the predominance of ovals in the GPCR4 comparison. Panel B counts attached
+        cells.
+    predicate_id: RO:0002326
+  - subject: diatom_gpcr4
+    predicate: participates in
+    object: regulation_of_cell_shape
+    description: GPCR4 contributes to regulation of cell form in this diatom.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: cell shape is genetically determined
-      notes: Supports tapered geometry as a genetically determined shape outcome.
-    predicate_id: biolink:causes
-  - subject: spindle_geometry
-    predicate: manifests as
+    - reference: DOI:10.1016/j.isci.2020.101424
+      snippet: shift the cell morphology
+      notes: The receptor comparison establishes an effect on the distribution of
+        forms. It does not identify a ligand or a direct effect on the cell tips.
+    predicate_id: biolink:participates_in
+  - subject: response_to_stress
+    predicate: associated with
+    object: shift_from_fusiform_to_oval
+    description: Several strains showed an increase in oval cells in response to stress.
+    evidence:
+    - reference: DOI:10.1016/j.protis.2011.02.002
+      snippet: increased oval cell abundance as a response to stress
+      notes: The extent of the response varied by strain. This association does not
+        assign every environmental response to GPCR4.
+    predicate_id: biolink:associated_with
+  - subject: shift_from_fusiform_to_oval
+    predicate: negatively regulates
+    object: fusiform_cell_fraction
+    description: As oval cells become predominant, fusiform cells make up a smaller
+      share of the Pt1 population.
+    evidence:
+    - reference: DOI:10.1016/j.isci.2020.101424
+      snippet: dominated by the oval cells
+      notes: The comparison starts with a population dominated by fusiform cells.
+        It does not trace the fate of every cell.
+    predicate_id: RO:0002212
+  - subject: fusiform_cell_fraction
+    predicate: associated with
+    object: fusiform
+    description: The fraction counts individual cells with the fusiform outline.
+    evidence:
+    - reference: DOI:10.1016/j.protis.2011.02.002
+      snippet: quantitative microscopy
+      notes: The studies classify individual cell forms before comparing their proportions.
+    - reference: DOI:10.1371/journal.pone.0196744
+      snippet: fusiform or spindle-shaped cells
+      notes: This shape class is distinct from oval cells and from the three-armed
+        form.
+    predicate_id: biolink:associated_with
+  - subject: vacuole
+    predicate: located in
+    object: distal_regions_of_diatom_arms
+    description: In Pt3, vacuoles occupy the outer parts of the arms.
+    evidence:
+    - reference: DOI:10.3389/fpls.2021.638181
+      snippet: They occupy the distal arms of the cells
+      notes: The preceding sentence identifies the vacuoles. The observation applies
+        to fusiform and triradiate cells.
+    predicate_id: biolink:located_in
+  - subject: distal_regions_of_diatom_arms
+    predicate: associated with
+    object: tapered
+    description: In the fusiform cell, the central body narrows into two arms.
+    evidence:
+    - reference: DOI:10.3389/fpls.2021.638181
+      snippet: fusiform and triradiate cells
+      notes: Figure 1A shows narrowing in the section but cuts off the tips. Figure
+        3B of the Pt1 study independently shows the whole elongated outline.
+    - reference: DOI:10.1017/s002531540001211x
+      snippet: each end tapering off to a rounded point
+      notes: Wilson describes rounded tips. The arm geometry is an observation, and
+        no causal role is assigned to the vacuoles.
+    predicate_id: biolink:associated_with
+  - subject: tapered
+    predicate: contributes to
+    object: spindle_shaped
+    description: The two narrow ends contribute to the spindle outline.
+    evidence:
+    - reference: DOI:10.1017/s002531540001211x
+      snippet: the middle third of the spindle is swollen
+      notes: The broad central region lies between the two narrowing ends. The account
+        describes rounded tips.
+    predicate_id: RO:0002326
+  - subject: fusiform
+    predicate: is a
+    object: spindle_shaped
+    description: The fusiform outline is a specific kind of spindle outline.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0196744
+      snippet: fusiform or spindle-shaped cells
+      notes: Both terms describe this form in the diatom. PATO places fusiform under
+        spindle-shaped. The two METPO records retain their separate identifiers and
+        parent assertions.
+    predicate_id: rdfs:subClassOf
+  - subject: elongated
+    predicate: contributes to
+    object: spindle_shaped
+    description: The span of the arms makes the spindle form long relative to its
+      width.
+    evidence:
+    - reference: DOI:10.1016/j.isci.2020.101424
+      snippet: different morphotypes
+      notes: Figure 3B shows the complete long axis of a wild-type cell beside the
+        shorter oval form. No numerical cutoff is inferred.
+    predicate_id: RO:0002326
+  - subject: spindle_shaped
+    predicate: confers
     object: spindle_shaped_trait
-    description: Spindle geometry manifests the spindle-shaped trait.
+    description: Cells with this long tapered outline meet the spindle description.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: cell shape is genetically determined
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: localized_pg_insertion
-    predicate: required for
-    object: non_spherical_morphology
-    description: Spatially localized (non-dispersed) peptidoglycan insertion is required
-      to generate any non-spherical, differentiated cell shape.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2017.01264
-      notes: To generate shapes other than a sphere, incorporation must occur at distinct
-        rates in different locations and for defined periods of time. Broad mechanistic
-        principle for non-spherical morphogenesis.
-  - subject: localized_pg_insertion
-    predicate: enables
-    object: symmetric_polar_pg
-    description: Generic localized PG insertion underlies the symmetric polar peptidoglycan
-      growth that taper the poles.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2017.01264
-      notes: Localized, temporally defined PG incorporation is the general prerequisite
-        for the symmetric polar growth that produces tapered spindle poles.
-    predicate_id: RO:0002327
+    - reference: DOI:10.1371/journal.pone.0196744
+      snippet: three distinct shapes
+      notes: The paper separates spindle-shaped cells from forms with a third arm
+        or an oval outline.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.899347+00:00'
   curator: seed_from_metpo
@@ -175,4 +325,12 @@ curation_history:
     tranche of 2026-08-24/25, which shipped without a per-record event. In this record
     the tranche: set graph scope spindle_shaped_symmetric_taper=NONMECHANISTIC with
     scope_notes.'
+  llm_assisted: true
+- timestamp: '2026-12-18T21:54:45Z'
+  curator: codex
+  action: REVIEW_SPINDLE_GEOMETRY_AND_DIATOM_FORM_FREQUENCY
+  changes: Use the long tapered profile from PATO and the diatom description to remove
+    the unsupported requirements for sharp poles and exact symmetry. Replace the inference
+    of symmetric bacterial polar growth with observations of the two arms and the
+    strain-specific shift away from spindle predominance.
   llm_assisted: true

@@ -18,39 +18,44 @@ synonyms:
   source: DOI:10.1126/science.aaf4507
 evidence:
 - reference: DOI:10.1128/mr.59.3.451-480.1995
-  snippet: Urease (urea amidohydrolase; EC 3.5.1.5) catalyzes the hydrolysis of urea
-    to yield ammonia and carbamate. The latter compound spontaneously decomposes to
-    yield another molecule of ammonia and carbonic acid.
-  notes: Mobley, Island & Hausinger review the molecular biology of microbial ureases
-    that hydrolyze urea to ammonia and carbon dioxide.
+  snippet: yield ammonia and carbamate
+  notes: The first two sentences distinguish the enzyme products from the subsequent
+    spontaneous reaction. The carbon dioxide in the trait definition describes the
+    overall conversion.
 - reference: DOI:10.1128/mr.53.1.85-108.1989
-  notes: Mobley & Hausinger review the significance and regulation of microbial ureases.
+  notes: This summary uses neutral forms for the overall products. Their distribution
+    in water depends on pH.
+  snippet: Microbial ureases hydrolyze urea to ammonia and carbon dioxide
 canonical_examples:
 - taxon_id: NCBITaxon:1474
   taxon_label: Sporosarcina pasteurii
-  note: Most-used organism for microbially induced calcite precipitation; copious
-    constitutive urease (formerly Bacillus pasteurii).
+  note: The authors measured ammonia released from urea in extracts of Sporosarcina
+    pasteurii BNCC 337394. The structural evidence for the subunits comes from a separate
+    study of the species.
   reference: DOI:10.1186/s12934-020-1281-z
 causal_graphs:
 - graph_id: urease_activity_urea_hydrolysis
-  title: Urease-catalyzed urea hydrolysis
-  description: Evidence-backed causal sketch linking urease to hydrolysis of urea
-    into ammonia, the basis of the urease test.
+  title: How urea hydrolysis can raise pH
+  description: Urease releases ammonia and carbamate. Carbamate decomposes spontaneously,
+    releasing more ammonia. Proton exchange with water can then raise the pH.
   scope_status: MECHANISTIC
-  scope_notes: The core urease reaction is general, whereas the carbonic-anhydrase
-    and calcium-carbonate branch is an application-specific extension. The S. pasteurii
-    example is explicitly the UreA/UreB/UreC heterotrimer and no one accession denotes
-    the complete enzyme.
+  scope_notes: The inputs and outputs of GO:0009039 describe the net aqueous reaction
+    in RHEA:20557. The chemical conversions describe intermediate steps in that same
+    reaction. Do not add them to the net products a second time. The three subunits
+    exemplify one bacterial assembly. Carbonic anhydrase catalyzes a separate reversible
+    reaction, shown here in the hydration direction. Effects on mineral formation
+    depend on the calcium and carbonate chemistry of the environment.
   nodes:
   - node_id: urease_activity_trait
     label: urease activity
     node_type: TRAIT
     grounding: traitmech:000077
-    description: Possession of urease.
+    description: A cell exhibits urease activity when its enzyme can hydrolyze urea.
   - node_id: urease
     label: urease
     node_type: GENE_OR_PROTEIN
-    description: Nickel metalloenzyme hydrolyzing urea.
+    description: The nickel-containing urease assembly. In Sporosarcina pasteurii,
+      UreA, UreB and UreC make up the repeating unit.
     grounding_status: REVIEWED_LABEL_ONLY
     grounding_notes: Bacterial urease is a multisubunit enzyme with taxon-dependent
       subunit fusions; the exact GO term denotes its activity rather than the protein
@@ -62,59 +67,55 @@ causal_graphs:
       taxon_id: NCBITaxon:1474
       taxon_label: Sporosarcina pasteurii
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 153
+      retrieved_on: '2026-12-16'
+      entry_version: 154
       sequence_version: 2
-      role: Catalytic alpha component of the S. pasteurii UreA/UreB/UreC urease; it
-        binds the binuclear nickel active site but does not alone denote the complete
-        enzyme.
+      role: UreC is the alpha subunit with the nickel center. Chain C of 2UBP maps
+        to P41020. Eight positions in the deposited canonical sequence differ from
+        the current sequence on direct comparison.
       evidence:
       - reference: DOI:10.1016/S0969-2126(99)80026-4
-        snippet: crystal structures of the native and inhibited enzyme from Bacillus
-          pasteurii
-        notes: The structural study resolves the heteropolymeric S. pasteurii urease
-          and its binuclear nickel catalytic center; P41020 is its reviewed UreC alpha
-          component.
+        snippet: a bimetallic nickel centre
+        notes: The structural paper uses the name Bacillus pasteurii. The 2UBP deposition
+          links chain C to P41020. The native enzyme contains all three subunit types.
     - uniprot_id: UniProtKB:P41021
       protein_label: Urease subunit beta
       gene_symbol: ureB
       taxon_id: NCBITaxon:1474
       taxon_label: Sporosarcina pasteurii
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 128
+      retrieved_on: '2026-12-16'
+      entry_version: 129
       sequence_version: 1
-      role: Beta structural component of the S. pasteurii UreA/UreB/UreC urease; it
-        is recorded explicitly so the accession is not mistaken for the complete enzyme.
+      role: UreB is the beta component of the assembly. The sequence of chain B in
+        the structure matches residues 5 to 126 of P41021.
       evidence:
       - reference: DOI:10.1016/S0969-2126(99)80026-4
-        snippet: crystal structures of the native and inhibited enzyme from Bacillus
-          pasteurii
-        notes: The structure contains the beta component mapped to reviewed UniProtKB
-          P41021 as part of the heteropolymeric urease assembly.
+        snippet: native and inhibited urease
+        notes: The structural paper uses the name Bacillus pasteurii. The 2UBP deposition
+          links chain B to P41021. The native enzyme contains all three subunit types.
     - uniprot_id: UniProtKB:P41022
       protein_label: Urease subunit gamma
       gene_symbol: ureA
       taxon_id: NCBITaxon:1474
       taxon_label: Sporosarcina pasteurii
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 130
+      retrieved_on: '2026-12-16'
+      entry_version: 131
       sequence_version: 1
-      role: Gamma structural component of the S. pasteurii UreA/UreB/UreC urease;
-        it is recorded explicitly so the accession is not mistaken for the complete
-        enzyme.
+      role: UreA is the gamma component. Chain A agrees with P41022 after allowance
+        for the acetyl group at the N terminus.
       evidence:
       - reference: DOI:10.1016/S0969-2126(99)80026-4
-        snippet: crystal structures of the native and inhibited enzyme from Bacillus
-          pasteurii
-        notes: The structure contains the gamma component mapped to reviewed UniProtKB
-          P41022 as part of the heteropolymeric urease assembly.
+        snippet: urease from Bacillus pasteurii
+        notes: The structural paper uses the name Bacillus pasteurii. The 2UBP deposition
+          links chain A to P41022. The native enzyme contains all three subunit types.
   - node_id: urease_function
     label: urease activity
     node_type: MOLECULAR_FUNCTION
     grounding: GO:0009039
-    description: Hydrolysis of urea to ammonia and carbon dioxide.
+    description: Urease initiates hydrolysis. GO:0009039 gives the net aqueous reaction
+      including carbamate breakdown and proton exchange.
   - node_id: urea
     label: urea
     node_type: CHEMICAL
@@ -124,16 +125,19 @@ causal_graphs:
     label: ammonia
     node_type: CHEMICAL
     grounding: CHEBI:16134
-    description: Product that raises local pH.
+    description: The first nitrogen product. Breakdown of carbamate releases a second
+      equivalent.
   - node_id: hydroxide
     label: hydroxide
     node_type: CHEMICAL
-    description: Hydroxide ion produced by urea hydrolysis, raising local pH.
+    description: Hydroxide can accumulate as ammonia accepts protons from water. This
+      is a consequence of acid-base chemistry in solution.
     grounding: CHEBI:16234
   - node_id: carbon_dioxide
     label: carbon dioxide
     node_type: CHEMICAL
-    description: CO2 product of urea hydrolysis; feeds carbonate chemistry.
+    description: Dissolved carbon dioxide interconverts with bicarbonate. Carbon dioxide
+      can also come from outside the cell.
     grounding: CHEBI:16526
   - node_id: ph_quality
     label: pH
@@ -142,101 +146,245 @@ causal_graphs:
   - node_id: carbonic_anhydrase_function
     label: carbonic anhydrase activity
     node_type: MOLECULAR_FUNCTION
-    description: Hydration of CO2 to bicarbonate.
+    description: Reversible interconversion of dissolved carbon dioxide and bicarbonate.
+      The graph shows the hydration direction.
     grounding: GO:0004089
   - node_id: bicarbonate
     label: bicarbonate
     node_type: CHEMICAL
-    description: Bicarbonate produced from CO2 hydration by carbonic anhydrase.
+    description: Hydrogencarbonate is a net product of ureolysis in water. A separate
+      hydration reaction can supply it as well.
     grounding: CHEBI:17544
   - node_id: calcium_carbonate_precipitation
     label: calcium carbonate precipitation
     node_type: BIOLOGICAL_PROCESS
-    description: Precipitation of CaCO3 mineral, influenced by buffering chemistry.
+    description: Formation of solid calcium carbonate where carbonate and calcium
+      concentrations allow precipitation.
+  - node_id: urease_water
+    label: water
+    node_type: CHEMICAL
+    description: Solvent and reactant in hydrolysis and carbon dioxide hydration.
+    grounding: CHEBI:15377
+  - node_id: urease_proton
+    label: proton
+    node_type: CHEMICAL
+    description: A hydron exchanged with the aqueous environment.
+    grounding: CHEBI:15378
+  - node_id: urease_ammonium
+    label: ammonium
+    node_type: CHEMICAL
+    description: The protonated form of ammonia.
+    grounding: CHEBI:28938
+  - node_id: urease_carbamate
+    label: carbamate
+    node_type: CHEMICAL
+    description: The conjugate base of carbamic acid. This intermediate decomposes
+      spontaneously.
+    grounding: CHEBI:13941
   edges:
   - subject: urease
     predicate: enables
     object: urease_function
-    description: Urease carries out urea hydrolysis.
+    description: A nickel-containing active site catalyzes the first hydrolysis step.
     evidence:
-    - reference: DOI:10.1128/mr.59.3.451-480.1995
-      notes: Mobley, Island & Hausinger review microbial ureases.
+    - reference: DOI:10.1016/S0969-2126(99)80026-4
+      snippet: Urease catalyzes the hydrolysis of urea
+      notes: The structure identifies two nickel ions in the active site. A bound
+        hydroxide there is distinct from hydroxide in the surrounding solution.
     predicate_id: RO:0002327
-  - subject: urease_function
-    predicate: consumes
-    object: urea
-    description: The urease reaction consumes urea.
-    evidence:
-    - reference: DOI:10.1128/mr.59.3.451-480.1995
-      notes: Supports urea as the hydrolysis substrate.
-    predicate_id: biolink:consumes
-  - subject: urease_function
-    predicate: has output
-    object: ammonia
-    description: Urea hydrolysis produces ammonia.
-    evidence:
-    - reference: DOI:10.1128/mr.53.1.85-108.1989
-      notes: Mobley & Hausinger support ammonia release from urea hydrolysis.
-    predicate_id: RO:0002234
   - subject: urease_function
     predicate: manifests as
     object: urease_activity_trait
-    description: Urease enzymatic activity manifests as the observable urease-activity
-      phenotype scored by the diagnostic urease test.
+    description: Release of ammonia from urea in cell extracts provides evidence of
+      activity.
     evidence:
-    - reference: DOI:10.1128/mr.59.3.451-480.1995
-      notes: Urease activity (urea-to-ammonia hydrolysis raising local pH) is the
-        assayable phenotype used to score urease-positive organisms.
+    - reference: DOI:10.1186/s12934-020-1281-z
+      snippet: ammonia released from urea
+      notes: The intracellular activity measurement used this product. The measurement
+        differs from inferring urease solely from a pH change.
     predicate_id: METPO:2007400
   - subject: urease_function
+    predicate: has input
+    object: urea
+    description: One urea supplies both nitrogen atoms and the carbon atom.
+    evidence:
+    - reference: DOI:10.1128/mr.59.3.451-480.1995
+      snippet: the hydrolysis of urea
+      notes: The review identifies the substrate. The stoichiometry follows GO:0009039.
+    predicate_id: RO:0002233
+  - subject: urease_function
+    predicate: has input
+    object: urease_water
+    description: The net reaction uses two water molecules, one in each stage of the
+      neutral representation.
+    evidence:
+    - reference: DOI:10.1074/jbc.r112.446526
+      snippet: H2N-C(O)-NH2 + H2O
+      notes: The two equations in the introduction both include water. The second
+        reaction occurs without further enzyme catalysis.
+    predicate_id: RO:0002233
+  - subject: urease_function
+    predicate: has input
+    object: urease_proton
+    description: The net equation for bicarbonate and ammonium consumes one proton.
+    evidence:
+    - reference: DOI:10.1128/aem.01794-22
+      snippet: Ammonia collects protons from the environment
+      notes: Figure 2C describes the acid-base process. The net coefficient follows
+        RHEA:20557 after accounting for the inorganic carbon species.
+    predicate_id: RO:0002233
+  - subject: urease_function
     predicate: has output
+    object: urease_ammonium
+    description: There are two ammonium ions per urea in the net reaction.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-1281-z
+      snippet: rapidly converted to ammonium
+      notes: The study reports ammonium accumulation. RHEA:20557 supplies the coefficient.
+    predicate_id: RO:0002234
+  - subject: urease_function
+    predicate: has output
+    object: bicarbonate
+    description: One bicarbonate accounts for the carbon in the net reaction.
+    evidence:
+    - reference: DOI:10.1074/jbc.r112.446526
+      snippet: another molecule of ammonia and bicarbonate
+      notes: The article describes the decomposition step. In solution the form of
+        inorganic carbon depends on pH.
+    predicate_id: RO:0002234
+  - subject: urea
+    predicate: derives into
+    object: ammonia
+    description: The catalytic step releases the first ammonia molecule.
+    evidence:
+    - reference: DOI:10.1074/jbc.r112.446526
+      snippet: urea to ammonia and carbamic acid
+      notes: The equations distinguish the immediate products from later decomposition.
+    predicate_id: RO:0001001
+  - subject: urea
+    predicate: derives into
+    object: urease_carbamate
+    description: The remaining carbon and nitrogen leave the catalytic step together
+      as carbamate.
+    evidence:
+    - reference: DOI:10.1128/mr.59.3.451-480.1995
+      snippet: ammonia and carbamate
+      notes: The review uses the ionized name for the intermediate.
+    predicate_id: RO:0001001
+  - subject: urease_carbamate
+    predicate: derives into
+    object: ammonia
+    description: Spontaneous breakdown releases the second ammonia molecule.
+    evidence:
+    - reference: DOI:10.1128/mr.59.3.451-480.1995
+      snippet: spontaneously decomposes to yield another molecule of ammonia
+      notes: The second nitrogen product arises after the enzyme reaction.
+    predicate_id: RO:0001001
+  - subject: urease_carbamate
+    predicate: derives into
+    object: bicarbonate
+    description: The carbon from carbamate enters the dissolved inorganic carbon pool.
+    evidence:
+    - reference: DOI:10.1074/jbc.r112.446526
+      snippet: subsequently decomposes
+      notes: The text describes bicarbonate and the adjacent equation shows carbonic
+        acid. They are related by proton exchange.
+    predicate_id: RO:0001001
+  - subject: ammonia
+    predicate: derives into
+    object: urease_ammonium
+    description: Ammonia accepts a proton to form ammonium.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0212990
+      snippet: formation of ammonium and hydroxide ions
+      notes: Section 3.3 gives an equivalent net equation with hydroxide on the product
+        side.
+    predicate_id: RO:0001001
+  - subject: urease_water
+    predicate: yields
     object: hydroxide
-    description: Urea hydrolysis produces hydroxide, mechanistically explaining alkalinization.
+    description: Water can donate a proton to ammonia, leaving hydroxide in solution.
     evidence:
-    - reference: DOI:10.24263/2304-974x-2024-13-2-10
-      notes: (NH2)2CO + 2H2O + urease -> 2 NH4+ + 2 OH- + CO2 + urease.
-    predicate_id: RO:0002234
-  - subject: urease_function
-    predicate: has output
-    object: carbon_dioxide
-    description: Urea hydrolysis produces carbon dioxide.
-    evidence:
-    - reference: DOI:10.24263/2304-974x-2024-13-2-10
-      notes: (NH2)2CO + 2H2O + urease -> 2 NH4+ + 2 OH- + CO2 + urease.
-    predicate_id: RO:0002234
-  - subject: urease_function
+    - reference: DOI:10.1128/aem.01794-22
+      snippet: generating a basic environment
+      notes: Figure 2C describes proton transfer from water to ammonia.
+    predicate_id: biolink:produces
+  - subject: hydroxide
     predicate: increases
     object: ph_quality
-    description: Urea hydrolysis (NH4+/OH- production) increases local pH, the basis
-      of the urease test color change.
+    description: The rise in alkalinity can increase local pH. Buffering affects the
+      size of the change.
     evidence:
-    - reference: DOI:10.1021/acs.est.3c06617
-      notes: Urea hydrolysis produces NH4+ and OH-, causing a pH increase.
+    - reference: DOI:10.1371/journal.pone.0212990
+      snippet: hydroxide ions increases pH
+      notes: The text following equation 7 identifies the chemical basis of the pH
+        change.
+    - reference: DOI:10.1186/s12934-020-1281-z
+      snippet: increasing pH of the culture medium
+      notes: The authors observed alkalinization during conversion of urea in this
+        strain.
     predicate_id: RO:0002213
-  - subject: carbon_dioxide
-    predicate: is substrate of
-    object: carbonic_anhydrase_function
-    description: CO2 from urea hydrolysis is hydrated by carbonic anhydrase.
+  - subject: carbonic_anhydrase_function
+    predicate: has input
+    object: carbon_dioxide
+    description: Carbonic anhydrase can hydrate dissolved carbon dioxide.
     evidence:
     - reference: DOI:10.1021/acs.est.3c06617
-      notes: Hydration of CO2 to HCO3- by carbonic anhydrase.
+      snippet: carbonic anhydrases (CAs) remarkably accelerate its equilibration
+      notes: The opening sentences name carbon dioxide as the species undergoing hydration.
+    predicate_id: RO:0002233
   - subject: carbonic_anhydrase_function
-    predicate: increases
+    predicate: has input
+    object: urease_water
+    description: In the hydration direction, carbon dioxide reacts with water.
+    evidence:
+    - reference: DOI:10.1021/acs.est.3c06617
+      snippet: following the hydration of CO2
+      notes: The reaction in GO:0004089 is written in the opposite direction.
+    predicate_id: RO:0002233
+  - subject: carbonic_anhydrase_function
+    predicate: has output
     object: bicarbonate
-    description: Carbonic anhydrase hydrates CO2, increasing bicarbonate.
+    description: Hydration can increase bicarbonate in the presence of dissolved carbon
+      dioxide.
     evidence:
     - reference: DOI:10.1021/acs.est.3c06617
-      notes: Increase in [HCO3-] following the hydration of CO2 to HCO3- by CA.
-    predicate_id: RO:0002213
+      snippet: CA physiologically promotes buffering
+      notes: The authors report an increase in bicarbonate associated with carbon
+        dioxide hydration.
+    predicate_id: RO:0002234
   - subject: carbonic_anhydrase_function
-    predicate: affects
+    predicate: has output
+    object: urease_proton
+    description: The hydration direction also releases a proton.
+    evidence:
+    - reference: DOI:10.1128/aem.01794-22
+      snippet: equilibrated to HCO3− at physiological pH
+      notes: Figure 2B describes the acid-base equilibrium. GO:0004089 and RHEA:10748
+        specify the proton in this reversible reaction.
+    predicate_id: RO:0002234
+  - subject: bicarbonate
+    predicate: contributes to
     object: calcium_carbonate_precipitation
-    description: CA-driven buffering enhances solubility trapping and affects the
-      CaCO3 phase formed.
+    description: In a calcium-containing system, deprotonation of bicarbonate can
+      provide carbonate for precipitation.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0212990
+      snippet: induces calcium carbonate precipitation
+      notes: Equation 8 gives the calcium and bicarbonate dependence in the limestone
+        system.
+    predicate_id: RO:0002326
+  - subject: carbonic_anhydrase_function
+    predicate: modulates
+    object: calcium_carbonate_precipitation
+    description: In the reported system, buffering influenced the mineral phase that
+      formed.
     evidence:
     - reference: DOI:10.1021/acs.est.3c06617
-      notes: CA physiologically promotes buffering, which enhances solubility trapping
-        and affects the phase of the CaCO3 mineral formed.
+      snippet: affects the phase of the CaCO3 mineral formed
+      notes: The study concerns the mineral phase under varying carbon dioxide exposure.
+        It does not make carbonic anhydrase a requirement for urease activity.
+    predicate_id: RO:0002211
 curation_history:
 - timestamp: '2026-06-04T00:00:00Z'
   curator: claude
@@ -350,4 +498,12 @@ curation_history:
     (Mobley, Island & Hausinger 1995, PMID:7565414 / PMC239369) to record-level evidence[0]
     to match definition_source (Cycle 9 Stage 5 remediation of F-C9S4-DEF-SRC-008
     in group G-C9S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-17T05:07:45Z'
+  curator: codex
+  action: SEPARATE_UREASE_CATALYSIS_FROM_SOLUTION_CHEMISTRY
+  changes: Separate immediate products from spontaneous breakdown and reconcile net
+    ureolysis with GO and Rhea. Place carbonic anhydrase on a separate branch and
+    document the sequence differences between the historical structure and the current
+    alpha subunit.
   llm_assisted: true

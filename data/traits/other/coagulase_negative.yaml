@@ -35,18 +35,26 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (coagulase-negative-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
-definition_source: DOI:10.3390/microorganisms9040830
+- timestamp: '2026-12-26T15:21:04Z'
+  curator: codex
+  action: DISTINGUISH_NEGATIVE_COAGULASE_RESULT_FROM_GENOTYPE
+  changes: Ground the definition in METPO. Link the reported outcome to the negative
+    class and distinguish overlapping observations from genus identification. Retain
+    the species example and leave the molecular basis open.
+  llm_assisted: true
+definition_source: https://w3id.org/metpo/1007091
 evidence:
 - reference: DOI:10.3390/microorganisms9040830
   snippet: Coagulase-negative staphylococci (CoNS) form a large group of Gram-positive
     cocci united by their mutual lack of the virulence factor coagulase
-  notes: Michels et al. define coagulase-negative staphylococci by absence of the
-    coagulase virulence factor, supporting the negative assay-outcome phenotype.
+  notes: Michels et al. use coagulase negativity to describe a group of staphylococci.
+    The group name alone gives no information about the genes in any particular isolate.
 - reference: https://www.ncbi.nlm.nih.gov/books/NBK563240/
   snippet: Staphylococcus epidermidis is a coagulase-negative, gram-positive cocci
     bacteria that form clusters
-  notes: Lee and Anjum identify S. epidermidis as coagulase-negative, providing a
-    stable species-level example of a negative coagulase test outcome.
+  notes: Lee and Anjum describe Staphylococcus epidermidis as coagulase negative at
+    the species level. The passage does not report a measurement in an individual
+    strain.
 canonical_examples:
 - taxon_id: NCBITaxon:1282
   taxon_label: Staphylococcus epidermidis
@@ -55,16 +63,17 @@ canonical_examples:
   reference: https://www.ncbi.nlm.nih.gov/books/NBK563240/
 discussions:
 - discussion_id: coagulase-negative-causal-graph-source-gap
-  prompt: Add primary literature evidence for the absence of coagulase genes (coa/vwb)
-    in coagulase-negative staphylococci before considering any mechanism representation.
+  prompt: What explains a negative coagulase result in an individual isolate?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: This record represents a negative diagnostic test-outcome phenotype uniting
-    coagulase-negative staphylococci (DOI:10.3390/microorganisms9040830; NBK563240)
-    by the absence of plasma clotting rather than an active multi-step biochemical
-    pathway.
+  - causal_graphs#coagulase_negative_result
+  rationale: METPO defines the class by the test result. A negative reading alone
+    cannot establish whether an isolate lacks a particular gene. A molecular explanation
+    would need evidence connecting the activity measurement to the proposed cause
+    in that isolate. The parent record describes production of active factors. Its
+    position in the hierarchy should not be read as evidence of activity in a negative
+    sample.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
@@ -72,6 +81,75 @@ discussions:
     supports: PARTIAL
     snippet: Coagulase-negative staphylococci (CoNS) form a large group of Gram-positive
       cocci united by their mutual lack of the virulence factor coagulase
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    explanation: The earlier quotation describes a group of staphylococci. It provides
+      no genetic comparison for an individual isolate.
+causal_graphs:
+- graph_id: coagulase_negative_test_interpretation
+  title: What a negative coagulase result tells us
+  description: A report of no detectable coagulase activity supports the negative
+    classification. Different genera can share the result and resemble each other
+    under the microscope.
+  scope_status: NONMECHANISTIC
+  scope_notes: METPO:1007091 records a test outcome. Kandi and colleagues describe
+    a typical result in Kocuria and explain why it can be mistaken for coagulase-negative
+    staphylococci. The associations describe that comparison. The result alone identifies
+    neither a genus nor a genetic cause.
+  nodes:
+  - node_id: coagulase_activity_undetected
+    label: no detectable bound or free coagulase activity
+    node_type: QUALITY
+    description: In the comparison reviewed here, the authors report negative results
+      for both forms of coagulase.
+  - node_id: coagulase_negative_result
+    label: coagulase negative
+    node_type: TRAIT
+    grounding: METPO:1007091
+    description: A negative result in the coagulase test. The classification applies
+      to the reported observation.
+  - node_id: similar_coccal_appearance
+    label: similar appearance of cocci
+    node_type: QUALITY
+    description: Cocci from different genera can resemble one another under the microscope.
+  - node_id: ambiguous_genus
+    label: uncertain genus assignment
+    node_type: STATE
+    description: More than one genus is compatible with the reported features.
+  edges:
+  - subject: coagulase_activity_undetected
+    predicate: defines
+    object: coagulase_negative_result
+    description: The negative findings for both forms of coagulase meet the definition
+      of a negative test result.
+    evidence:
+    - reference: DOI:10.7759/cureus.731
+      snippet: normally negative for mannitol fermentation and coagulase enzyme (both
+        bound and free coagulase)
+      notes: Kandi et al. describe a typical finding in Kocuria. Only the coagulase
+        result bears on this class. The accompanying mannitol result is a separate
+        observation.
+    predicate_id: METPO:2007500
+  - subject: coagulase_negative_result
+    predicate: associated with
+    object: ambiguous_genus
+    description: The negative result is one of several features shared by organisms
+      that can be confused.
+    evidence:
+    - reference: DOI:10.7759/cureus.731
+      snippet: as coagulase-negative Staphylococci (CoNS) based on its gram reaction,
+        catalase positive and coagulase negative properties
+      notes: The review describes misidentification of Kocuria. The authors discuss
+        the combination of features and also report variability in biochemical reactions.
+        They do not isolate the effect of one test.
+    predicate_id: biolink:associated_with
+  - subject: similar_coccal_appearance
+    predicate: associated with
+    object: ambiguous_genus
+    description: Similar cell appearance also limits identification by genus.
+    evidence:
+    - reference: DOI:10.7759/cureus.731
+      snippet: gram-positive cocci which are morphologically similar to both Staphylococci
+        and the Micrococci
+      notes: The review identifies the cocci under discussion as Kocuria. Their resemblance
+        to other cocci helps explain the ambiguity. Shape alone cannot predict the
+        coagulase result.
+    predicate_id: biolink:associated_with

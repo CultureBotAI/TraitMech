@@ -1,86 +1,50 @@
 identifier: METPO:1003021
 label: pigmentation
 definition: A phenotype characterized by the color of pigments produced by a microorganism.
-definition_source: DOI:10.1016/j.procbio.2013.06.006
+definition_source: https://w3id.org/metpo/1003021
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000059
 evidence:
-- reference: DOI:10.1016/j.procbio.2013.06.006
-  snippet: bacterial pigments in food, pharmaceuticals, dyeing and other aspects
-  notes: Supports bacterial pigments as chemically produced microbial color phenotypes.
+- reference: https://w3id.org/metpo/1003021
+  snippet: characterized by the color of pigments
+  notes: The complete definition matches the IAO definition of METPO:1003021 in the
+    June 2026 release. The subject is the microorganism that produces the pigments.
 canonical_examples:
-- taxon_id: NCBITaxon:615
-  taxon_label: Serratia marcescens
-  reference: DOI:10.3389/fmicb.2021.793202
-  note: Wild-type strain SCQ1 formed red colonies through prodigiosin production,
-    providing a direct instance of the parent pigmentation phenotype; the source contrasts
-    this state with stable nonpigmented derivatives.
+- taxon_id: NCBITaxon:485918
+  taxon_label: Chitinophaga pinensis (strain ATCC 43595 / DSM 2588 / LMG 13176 / NBRC
+    15968 / NCIMB 11800 / UQM 2034)
+  reference: DOI:10.4056/sigs.661199
+  note: The description of UQM 2034, also deposited as DSM 2588, records a yellowish
+    pigment. A biochemical study of this strain identified a flexirubin. The observations
+    concern pigment production, without a claim about a uniform hue in individual
+    cells.
 causal_graphs:
 - graph_id: pigmentation_biosynthetic_colorants
-  scope_status: NONMECHANISTIC
-  scope_notes: Pigmentation is an upper color phenotype spanning chemically and genetically
-    unrelated carotenoid, melanin, phenazine, and other pathways. The graph catalogs
-    alternatives rather than one shared mechanism.
-  title: Microbial pigmentation biosynthetic mechanism
-  description: Evidence-backed causal sketch linking microbial pigmentation to pigment
-    biosynthesis pathways, chromophore-containing metabolites, environmental regulation,
-    and visible colony color.
+  scope_status: MECHANISTIC
+  scope_notes: The examples describe pigment production. Neither route is universal.
+    The linked pathways in Escherichia coli and Saccharomyces cerevisiae end at precursors.
+    They provide no evidence for pigment production in those organisms. The assignment
+    of FlxA activity follows the biochemical study, which tested the predicted substrate
+    as well as tyrosine.
+  title: Two sources of microbial pigment
+  description: Chitinophaga pinensis uses a tyrosine derivative to make a flexirubin.
+    Xanthophyllomyces dendrorhous uses isoprenoid precursors to make a carotenoid.
+    The two routes illustrate the range of compounds behind microbial color.
   nodes:
   - node_id: pigmentation_trait
     label: pigmentation
     node_type: TRAIT
+    description: A phenotype characterized by the color of pigments produced by a
+      microorganism.
     grounding: METPO:1003021
-    description: Microbial phenotype defined by pigment-derived color.
-  - node_id: pigment_biosynthesis
-    label: pigment biosynthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Enzymatic production of colored microbial metabolites.
-    grounding: GO:0046148
-  - node_id: chromophore_metabolites
-    label: chromophore-containing metabolites
-    node_type: CHEMICAL
-    description: Colored molecules such as carotenoids, prodiginines, melanins, and
-      phenazines.
-  - node_id: environmental_regulation
-    label: environmental regulation
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Culture and environmental conditions that alter pigment production.
-  - node_id: visible_colony_color
-    label: visible colony color
-    node_type: MOLECULAR_FUNCTION
-    description: Absorption and reflection phenotype observed as microbial color.
-  - node_id: mva_pathway
-    label: mevalonate pathway
-    node_type: PATHWAY
-    description: Pathway producing C5 isoprenoid precursors (IPP and DMAPP) for terpenoid
-      biosynthesis.
-    related_records:
-    - corpus: PathwayMech
-      identifier: gomodel:YeastPathways_IPPSYN-PWY
-      relation: PATHWAY_CONTEXT
-      basis: 'PathwayMech context: mevalonate pathway in Saccharomyces cerevisiae
-        S288C (NCBITaxon:559292). The shared mevalonate route supplies isoprenoid
-        precursors; the yeast pathway is context for the route, not evidence for bacterial
-        pigmentation. No exact equivalence or transfer of organism scope is asserted.'
-      source_version: aa305727458c44ab05614901334540e2c87a9f3a
-  - node_id: mep_pathway
-    label: MEP pathway
-    node_type: PATHWAY
-    description: 2-C-methyl-D-erythritol 4-phosphate pathway producing C5 isoprenoid
-      precursors IPP and DMAPP.
-  - node_id: carotenoid_biosynthesis
-    label: carotenoid biosynthesis
-    node_type: PATHWAY
-    description: Biosynthetic pathway producing carotenoid pigments from isoprenoid
-      precursors.
-    grounding: GO:0016117
   - node_id: shikimate_pathway
     label: shikimate pathway
     node_type: PATHWAY
-    description: Pathway providing aromatic precursors used in phenazine biosynthesis.
+    description: The shikimate pathway supplies chorismate. The linked bacterial route
+      ends at this branch point.
     grounding: GO:0009423
     related_records:
     - corpus: PathwayMech
@@ -91,161 +55,234 @@ causal_graphs:
         context, not a complete phenazine or pigment pathway. No exact equivalence
         or transfer of organism scope is asserted.'
       source_version: aa305727458c44ab05614901334540e2c87a9f3a
-  - node_id: phenazine_biosynthesis
-    label: phenazine biosynthesis
-    node_type: PATHWAY
-    description: Biosynthetic pathway producing phenazine pigments such as pyocyanin.
-  - node_id: carotenoid_enzyme_module
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This node combines multiple distinct carotenoid-biosynthesis
-      enzyme families and therefore has no single exact protein-family grounding.
-    label: CrtE/CrtB/CrtI/CrtY carotenoid enzyme module
+  - node_id: pigment_aromatic_precursor
+    label: chorismate(2-)
+    node_type: CHEMICAL
+    description: A precursor of aromatic amino acids. The chemical term represents
+      the dianion.
+    grounding: CHEBI:29748
+  - node_id: pigment_tyrosine_path
+    label: L-tyrosine biosynthetic process
+    node_type: BIOLOGICAL_PROCESS
+    description: A branch of aromatic amino acid synthesis that can use chorismate
+      through prephenate.
+    grounding: GO:0006571
+  - node_id: pigment_tyrosine
+    label: L-tyrosine
+    node_type: CHEMICAL
+    description: The amino acid that provides the aromatic portion of the flexirubin
+      polyene.
+    grounding: CHEBI:17895
+  - node_id: pigment_tal_protein
+    label: tyrosine ammonia-lyase involved in flexirubin biosynthesis
     node_type: GENE_OR_PROTEIN
-    description: Core carotenogenic proteins catalyzing beta-carotene biosynthesis.
+    description: A protein that removes ammonia from tyrosine in the first part of
+      pigment synthesis.
     gene_symbols:
-    - crtE
-    - crtB
-    - crtI
-    - crtY
-  - node_id: beta_carotene_biosynthesis
-    label: beta-carotene biosynthesis
+    - flxA
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A979G242
+      protein_label: Histidine ammonia-lyase
+      gene_symbol: flxA
+      taxon_id: NCBITaxon:485918
+      taxon_label: Chitinophaga pinensis (strain ATCC 43595 / DSM 2588 / LMG 13176
+        / NBRC 15968 / NCIMB 11800 / UQM 2034)
+      entry_status: UNREVIEWED
+      proteome_id: UP000002215
+      retrieved_on: '2026-12-17'
+      entry_version: 14
+      sequence_version: 1
+      role: The measured tyrosine ammonia-lyase activity of FlxA initiates formation
+        of the aromatic part of a flexirubin pigment.
+      evidence:
+      - reference: DOI:10.1111/1751-7915.12110
+        snippet: Cpin_1853 (flxA)
+        notes: The paper identifies the locus in DSM 2588. The submitted protein name
+          predicts activity on histidine. Figure 4 and the accompanying assays establish
+          preference for tyrosine and report no detectable product from histidine.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The GO identifier describes catalytic activity. A broad ammonia-lyase
+      family includes proteins with other substrates.
+  - node_id: pigment_tal_activity
+    label: tyrosine ammonia-lyase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Elimination of ammonia from tyrosine forms a hydroxycinnamate.
+    grounding: GO:0052883
+  - node_id: pigment_coumarate
+    label: 4-coumarate
+    node_type: CHEMICAL
+    description: Conjugate base of the 4-coumaric acid reported as the reaction product.
+    grounding: CHEBI:32373
+  - node_id: pigment_flexirubins
+    label: flexirubins
+    node_type: CHEMICAL
+    description: Bacterial pigments with an aromatic polyene esterified to a dialkylresorcinol.
+      The study leaves the position of a ring substituent open.
+    grounding: CHEBI:87032
+  - node_id: mva_pathway
+    label: mevalonate pathway
     node_type: PATHWAY
-    description: Biosynthetic route producing the carotenoid pigment beta-carotene.
-    grounding: GO:1901812
-  - node_id: hppd_gene
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: HppD is retained as one pathway-specific contextual example;
-      an exact semantic family term was not verified for this upper pigmentation graph.
-    label: hppD 4-hydroxyphenylpyruvate dioxygenase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme converting 4-hydroxyphenylpyruvate to homogentisate.
-  - node_id: homogentisate
-    label: homogentisate
+    description: The mevalonate pathway supplies isopentenyl diphosphate. Its linked
+      yeast model stops at precursor supply.
+    related_records:
+    - corpus: PathwayMech
+      identifier: gomodel:YeastPathways_IPPSYN-PWY
+      relation: PATHWAY_CONTEXT
+      basis: 'PathwayMech context: mevalonate pathway in Saccharomyces cerevisiae
+        S288C (NCBITaxon:559292). The shared mevalonate route supplies isoprenoid
+        precursors; the yeast pathway is context for the route, not evidence for bacterial
+        pigmentation. No exact equivalence or transfer of organism scope is asserted.'
+      source_version: aa305727458c44ab05614901334540e2c87a9f3a
+    grounding: GO:0019287
+  - node_id: pigment_isopentenyl_diphosphate
+    label: isopentenyl diphosphate
     node_type: CHEMICAL
-    description: Aromatic metabolite that auto-oxidizes and polymerizes to pyomelanin.
-    grounding: CHEBI:16169
-  - node_id: pyomelanin
-    label: pyomelanin
+    description: A five-carbon isoprenoid precursor used in the yeast carotenoid pathway.
+    grounding: CHEBI:16584
+  - node_id: pigment_yeast_carotenogenesis
+    label: carotenoid biosynthetic process
+    node_type: BIOLOGICAL_PROCESS
+    description: The route that converts isoprenoid precursors into carotenoid pigments
+      in the yeast example.
+    grounding: GO:0016117
+  - node_id: pigment_yeast_carotenoid
+    label: carotenoid
     node_type: CHEMICAL
-    description: Brown-black pigment formed by polymerization of homogentisate.
-  - node_id: hmga_gene
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: HmgA is retained as one pathway-specific contextual example;
-      an exact semantic family term was not verified for this upper pigmentation graph.
-    label: hmgA homogentisate 1,2-dioxygenase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme converting homogentisate to maleylacetoacetate, preventing
-      pyomelanin accumulation.
+    description: The major carotenoid reported for Xanthophyllomyces dendrorhous UCD
+      67–385 is astaxanthin. This class leaves stereochemistry unspecified.
+    grounding: CHEBI:23044
   edges:
-  - subject: pigment_biosynthesis
-    predicate: has output
-    object: chromophore_metabolites
-    description: Pigment biosynthetic pathways produce colored metabolites.
-    evidence:
-    - reference: DOI:10.1016/j.procbio.2013.06.006
-      snippet: bacterial pigments and their applications
-      notes: Review supports bacterial pigment production as biosynthesis of colored
-        compounds.
-    predicate_id: RO:0002234
-  - subject: chromophore_metabolites
-    predicate: causes
-    object: visible_colony_color
-    description: Chromophore-containing metabolites cause visible microbial color.
-    evidence:
-    - reference: DOI:10.1177/1934578X1801301240
-      snippet: such as melanin, carotenoids, pyocyanin, bacteriochlorophylls, violacein,
-        prodigiosin
-      notes: Supports multiple chemically distinct bacterial pigments as colorants.
-    predicate_id: biolink:causes
-  - subject: environmental_regulation
-    predicate: modulates
-    object: pigment_biosynthesis
-    description: Growth and environmental conditions can modulate pigment biosynthesis.
-    evidence:
-    - reference: DOI:10.3389/fsufs.2020.00100
-      snippet: bacterial pigments ... production ... genetic engineering
-      notes: Supports pigment production as condition- and regulation-sensitive; retained
-        as a broad regulatory edge.
-    predicate_id: RO:0002211
-  - subject: visible_colony_color
-    predicate: manifests as
-    object: pigmentation_trait
-    description: Visible colony color manifests the pigmentation phenotype.
-    evidence:
-    - reference: DOI:10.1016/j.procbio.2013.06.006
-      snippet: focus on applications of bacterial pigments
-      notes: Supports pigmentation as a visible output of bacterial pigment chemistry.
-    predicate_id: METPO:2007400
-  - subject: mva_pathway
-    predicate: provides precursor for
-    object: carotenoid_biosynthesis
-    description: The mevalonate pathway supplies C5 isoprenoid precursors (IPP/DMAPP)
-      for carotenoid biosynthesis.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11122920
-      notes: GGPP originates from C5 precursors (IPP and DMAPP) via either the MVA
-        or MEP pathways.
-  - subject: mep_pathway
-    predicate: provides precursor for
-    object: carotenoid_biosynthesis
-    description: The MEP pathway supplies C5 isoprenoid precursors (IPP/DMAPP) for
-      carotenoid biosynthesis.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11122920
-      notes: GGPP originates from C5 precursors (IPP and DMAPP) via either the MVA
-        or MEP pathways.
-  - subject: carotenoid_enzyme_module
-    predicate: enables
-    object: beta_carotene_biosynthesis
-    description: The CrtE/CrtB/CrtI/CrtY enzyme module enables beta-carotene biosynthesis.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11030614
-      notes: 'beta-carotene: crtE, crtY, crtI, crtB; curate as generic carotenoid
-        module.'
-    predicate_id: RO:0002327
-  - subject: beta_carotene_biosynthesis
-    predicate: is a
-    object: carotenoid_biosynthesis
-    description: Beta-carotene biosynthesis is a specific carotenoid biosynthetic
-      route.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11030614
-      notes: Beta-carotene is a carotenoid pigment produced by carotenogenic crt genes.
-    predicate_id: rdfs:subClassOf
   - subject: shikimate_pathway
-    predicate: precursor of
-    object: phenazine_biosynthesis
-    description: The shikimate pathway provides aromatic precursors for phenazine
-      biosynthesis.
+    predicate: has output
+    object: pigment_aromatic_precursor
+    description: The shikimate pathway ends in chorismate.
     evidence:
-    - reference: DOI:10.3390/microorganisms11122920
-      notes: Phenazine pigments (including pyocyanin) derive from the shikimate pathway.
-  - subject: hppd_gene
-    predicate: produces
-    object: homogentisate
-    description: HppD converts 4-hydroxyphenylpyruvate to homogentisate in the pyomelanin
-      pathway.
+    - reference: DOI:10.1007/s11274-025-04264-3
+      snippet: chorismate, which is produced via the shikimate pathway
+      notes: The biochemical review describes the common route in bacteria. The PathwayMech
+        model provides context for the end of that route.
+    predicate_id: RO:0002234
+  - subject: pigment_tyrosine_path
+    predicate: has input
+    object: pigment_aromatic_precursor
+    description: In the route shown here, tyrosine synthesis uses chorismate.
     evidence:
-    - reference: DOI:10.1128/spectrum.00410-24
-      notes: Conversion of 4-hydroxyphenylpyruvate to HGA by HppD.
-    predicate_id: METPO:2007800
-  - subject: homogentisate
-    predicate: polymerizes to form
-    object: pyomelanin
-    description: Homogentisate auto-oxidizes and polymerizes to form the pigment pyomelanin.
+    - reference: DOI:10.1007/s11274-025-04264-3
+      snippet: chorismate is converted to prephenate
+      notes: Figure 2 shows the branch through prephenate. Different organisms can
+        use different steps downstream of this branch point.
+    predicate_id: RO:0002233
+  - subject: pigment_tyrosine_path
+    predicate: has output
+    object: pigment_tyrosine
+    description: The branch supplies tyrosine.
     evidence:
-    - reference: DOI:10.1128/spectrum.00410-24
-      notes: HGA, excretion of HGA, spontaneous auto-oxidation and polymerization
-        to pyomelanin.
-  - subject: hmga_gene
-    predicate: prevents accumulation of
-    object: pyomelanin
-    description: HmgA converts homogentisate to maleylacetoacetate, preventing pyomelanin
-      accumulation.
+    - reference: DOI:10.1007/s11274-025-04264-3
+      snippet: Phe and Tyr, respectively, via transamination
+      notes: This relationship describes one source of the amino acid. The pigment
+        study does not track carbon from chorismate in Chitinophaga.
+    predicate_id: RO:0002234
+  - subject: pigment_tal_protein
+    predicate: enables
+    object: pigment_tal_activity
+    description: FlxA catalyzes the tyrosine reaction.
     evidence:
-    - reference: DOI:10.1128/spectrum.00410-24
-      notes: HmgA normally converts HGA to maleylacetoacetate, preventing pigment
-        accumulation.
+    - reference: DOI:10.1111/1751-7915.12110
+      snippet: flxA encodes a TAL
+      notes: The paper compares substrates directly. The functional assignment rests
+        on that comparison and the product identity.
+    predicate_id: RO:0002327
+  - subject: pigment_tal_activity
+    predicate: has input
+    object: pigment_tyrosine
+    description: FlxA acts on tyrosine.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12110
+      snippet: FlxA and l-tyrosine
+      notes: The preference for this substrate over phenylalanine is consistent with
+        its role at the start of the aromatic branch.
+    predicate_id: RO:0002233
+  - subject: pigment_tal_activity
+    predicate: has output
+    object: pigment_coumarate
+    description: The reaction yields 4-coumarate.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12110
+      snippet: 4CA was detected
+      notes: Figure 4 compares the product with a 4-coumaric acid standard. The graph
+        represents the corresponding carboxylate.
+    predicate_id: RO:0002234
+  - subject: pigment_coumarate
+    predicate: contributes to
+    object: pigment_flexirubins
+    description: The proposed pathway incorporates a tyrosine-derived aromatic unit
+      into the polyene portion of the pigment.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12110
+      snippet: 4CA produced by FlxA
+      notes: The authors propose activation before chain extension. Figure 5 supports
+        incorporation of tyrosine into the pigment. The intervening reactions are
+        incompletely resolved.
+    predicate_id: RO:0002326
+  - subject: pigment_flexirubins
+    predicate: contributes to
+    object: pigmentation_trait
+    description: A flexirubin contributes to pigmentation in Chitinophaga pinensis
+      DSM 2588.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.12110
+      snippet: purification of the yellow compound
+      notes: Mass spectrometry supports a flexirubin in a yellow extract. The abstract
+        describes the broader pigment family as orange. The study leaves the exact
+        position of one substituent open.
+    - reference: DOI:10.4056/sigs.661199
+      snippet: a yellowish pigment is produced
+      notes: The type strain account records pigment production. The biochemical analysis
+        supplies the pigment family assignment.
+    predicate_id: RO:0002326
+  - subject: mva_pathway
+    predicate: has output
+    object: pigment_isopentenyl_diphosphate
+    description: The mevalonate route supplies the five-carbon precursor.
+    evidence:
+    - reference: DOI:10.1186/s12864-015-1484-6
+      snippet: via the mevalonate (MVA) pathway
+      notes: The article gives this relationship as biochemical background. The organism
+        studied is Xanthophyllomyces dendrorhous.
+    predicate_id: RO:0002234
+  - subject: pigment_yeast_carotenogenesis
+    predicate: has input
+    object: pigment_isopentenyl_diphosphate
+    description: The yeast uses isopentenyl diphosphate upstream of carotenoid formation.
+    evidence:
+    - reference: DOI:10.1186/s12864-015-1484-6
+      snippet: requires the precursor isopentenyl pyrophosphate
+      notes: The precursor enters through longer prenyl diphosphates before formation
+        of the carotenoid backbone.
+    predicate_id: RO:0002233
+  - subject: pigment_yeast_carotenogenesis
+    predicate: has output
+    object: pigment_yeast_carotenoid
+    description: The authors report astaxanthin as the predominant carotenoid of this
+      yeast.
+    evidence:
+    - reference: DOI:10.1186/s12864-015-1484-6
+      snippet: astaxanthin is the major carotenoid
+      notes: The study reports the pigment composition in the text. It does not show
+        the underlying composition data or determine the stereochemistry.
+    predicate_id: RO:0002234
+  - subject: pigment_yeast_carotenoid
+    predicate: contributes to
+    object: pigmentation_trait
+    description: A carotenoid provides a distinct chemical basis for pigmentation
+      in the yeast.
+    evidence:
+    - reference: DOI:10.1186/s12864-015-1484-6
+      snippet: a natural source of this pigment
+      notes: The study measures carotenoid production. This evidence concerns a pigment
+        in the yeast and establishes no particular color in the linked Saccharomyces
+        strain.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.942456+00:00'
   curator: seed_from_metpo
@@ -370,4 +407,11 @@ curation_history:
   action: ADD_PATHWAY_CONTEXT
   changes: Added pinned PathwayMech context on reviewed causal nodes with explicit
     route and organism limitations; retained existing groundings and exact xrefs.
+  llm_assisted: true
+- timestamp: '2026-12-18T11:22:21Z'
+  curator: codex
+  action: GROUND_MICROBIAL_PIGMENTATION_IN_TWO_DISTINCT_ROUTES
+  changes: Use the METPO definition and preserve both PathwayMech links at their original
+    nodes. Distinguish the tested substrate of FlxA from the submitted name. Limit
+    each chemical assignment to what the study resolves.
   llm_assisted: true

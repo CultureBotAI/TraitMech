@@ -2,7 +2,7 @@ identifier: METPO:1000612
 label: facultative oxygen preference
 definition: An oxygen preference that describes a microorganism that can grow with
   or without molecular oxygen.
-definition_source: DOI:10.1111/cmi.13338
+definition_source: DOI:10.1007/BF00871629
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,148 +13,358 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1111/cmi.13338
-  snippet: cope with changing oxygen levels
-  notes: Supports facultative oxygen preference as growth across oxygen regimes.
-- reference: DOI:10.1089/ars.2011.4051
-  snippet: adaptation of respiratory metabolism to changing environments
-  notes: Supports oxygen-responsive metabolic switching.
+- reference: DOI:10.1007/BF00871629
+  snippet: E. coli is able to grow aerobically by respiration and in the absence of
+    O2 by anaerobic respiration
+  notes: The same organism grows under both oxygen conditions. Fermentation is an
+    additional route without oxygen.
+- reference: DOI:10.1099/ijs.0.02643-0
+  snippet: capable of aerobic growth, but preferred to grow anaerobically
+  notes: Anoxybacillus pushchinoensis K1 illustrates why capacity for growth in both
+    conditions need not imply a preference for oxygen. The authors also use the term
+    aerotolerant anaerobe.
+- reference: DOI:10.3389/fmicb.2018.01137
+  snippet: early exponential phase (A600 ∼0.3) and stationary phase (A600 ∼0.9)
+  notes: The table note calls the later sample late exponential. The paired samples
+    at absorbances near 0.30 and 0.91 document growth of Pd1222 in the aerobic and
+    denitrifying cultures. The initial nitrate concentrations differed.
+- reference: DOI:10.1099/mic.0.054148-0
+  snippet: oxic and anoxic growth rate constants (μ, h−1) were estimated
+  notes: For wild-type DSM413 the estimates were 0.218 per hour with oxygen and 0.126
+    per hour without it. The authors inferred the rates from gas measurements. They
+    used a different strain background for the mutants.
 causal_graphs:
 - graph_id: facultative_oxygen_preference_switching
-  title: Facultative oxygen preference metabolic switching mechanism
+  title: Alternative routes to growth in Escherichia coli
   scope_status: NONMECHANISTIC
-  scope_notes: This record is an upper preference, broad tolerance, or central-range
-    classification spanning multiple unrelated adaptations; contextual protein nodes
-    are retained without assigning a misleading token UniProt example.
-  description: Evidence-backed causal sketch linking facultative oxygen preference
-    to oxygen-responsive switching between aerobic and oxygen-independent growth.
+  scope_notes: Growth in both conditions establishes the phenotype. The classification
+    leaves open which condition gives faster growth and how cells regulate the transition.
+  description: E. coli can grow with oxygen by respiration. Without oxygen it can
+    respire using other electron acceptors or grow by fermentation.
   nodes:
   - node_id: facultative_oxygen_trait
     label: facultative oxygen preference
     node_type: TRAIT
+    description: The same organism can grow with and without molecular oxygen.
     grounding: METPO:1000612
-    description: Growth can occur with or without molecular oxygen.
+  - node_id: aerobic_phenotype
+    label: aerobic
+    node_type: TRAIT
+    description: The organism grows in the presence of molecular oxygen.
+    grounding: METPO:1000602
+  - node_id: anaerobic_phenotype
+    label: anaerobic
+    node_type: TRAIT
+    description: The organism grows without molecular oxygen.
+    grounding: METPO:1000603
+  - node_id: fermentation
+    label: fermentation
+    node_type: BIOLOGICAL_PROCESS
+    description: Fermentation can supply energy for growth in the absence of an external
+      respiratory electron acceptor.
+    grounding: GO:0006113
+  edges:
+  - subject: fermentation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anaerobic_phenotype
+    description: Fermentation offers E. coli a route to growth without oxygen.
+    evidence:
+    - reference: DOI:10.1007/BF00871629
+      snippet: or by fermentation
+      notes: The review distinguishes fermentation from respiration with alternative
+        electron acceptors.
+  - subject: aerobic_phenotype
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: facultative_oxygen_trait
+    description: Aerobic growth supplies one part of the paired observation.
+    evidence:
+    - reference: DOI:10.1007/BF00871629
+      snippet: grow aerobically by respiration
+      notes: The statement describes E. coli.
+  - subject: anaerobic_phenotype
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: facultative_oxygen_trait
+    description: The same organism can grow when oxygen is absent.
+    evidence:
+    - reference: DOI:10.1007/BF00871629
+      snippet: in the absence of O2 by anaerobic respiration with nitrate
+      notes: Growth need not depend on the same energy pathway in both conditions.
+- graph_id: facultative_oxygen_paracoccus_respiration
+  title: Oxygen respiration and denitrification in Paracoccus denitrificans
+  description: When oxygen is available, cytochrome c oxidase can reduce it to water.
+    Without oxygen, cells can respire using nitrate and reduce nitrogen oxides to
+    dinitrogen. These routes support growth in different conditions.
+  scope_status: MECHANISTIC
+  scope_notes: The two terminal reactions illustrate a broader respiratory network.
+    More than one oxidase can reduce oxygen. NosZ completes denitrification, while
+    earlier reductions can support growth without that final step. Growth in Pd1222
+    and gas exchange in DSM413 provide separate comparisons.
+  nodes:
+  - node_id: oxidase_subunit_i
+    label: cytochrome c oxidase subunit I
+    node_type: GENE_OR_PROTEIN
+    description: The catalytic subunit of cytochrome c oxidase includes the oxygen
+      reduction site. The aa₃ complex can use either of two forms of subunit I.
+    gene_symbols:
+    - ctaDI
+    protein_examples:
+    - uniprot_id: UniProtKB:P08305
+      protein_label: Cytochrome c oxidase subunit 1-alpha
+      gene_symbol: ctaDI
+      taxon_id: NCBITaxon:266
+      taxon_label: Paracoccus denitrificans
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 134
+      sequence_version: 1
+      role: The ctaDI product represents one of two forms of subunit I in the aa₃
+        oxidase. The studies do not establish which form predominated in the growth
+        comparisons.
+      evidence:
+      - reference: DOI:10.1002/j.1460-2075.1987.tb02579.x
+        snippet: The other locus codes for the subunit I.
+        notes: The original study distinguished the subunit I locus from the one encoding
+          subunits II and III.
+      - reference: DOI:10.1111/j.1365-2958.1994.tb00414.x
+        snippet: namely ctaDI and ctaDII
+        notes: The isoform study identifies both genes. The reviewed P08305 entry
+          represents ctaDI.
+    grounding: InterPro:IPR000883
+  - node_id: cytochrome_c_oxidase
+    label: cytochrome c oxidase
+    node_type: GENE_OR_PROTEIN
+    description: The aa₃ form of respiratory complex IV accepts electrons from reduced
+      cytochrome c. Other terminal oxidases can also support respiration.
+    grounding: GO:0045277
+  - node_id: cytochrome_c_oxidase_function
+    label: cytochrome-c oxidase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The enzyme reduces oxygen to water and couples electron transfer
+      to proton movement across the membrane.
+    grounding: GO:0004129
   - node_id: molecular_oxygen
     label: molecular oxygen
     node_type: CHEMICAL
+    description: Oxygen accepts electrons at the end of an aerobic respiratory chain.
     grounding: CHEBI:15379
-    description: Environmental oxygen availability.
+  - node_id: oxidase_water
+    label: water
+    node_type: CHEMICAL
+    description: The reduction of molecular oxygen produces water.
+    grounding: CHEBI:15377
   - node_id: aerobic_respiration
     label: aerobic respiration
     node_type: BIOLOGICAL_PROCESS
+    description: Electron transport to oxygen can supply energy for growth in the
+      presence of oxygen.
     grounding: GO:0009060
-    description: Oxygen-dependent respiratory energy metabolism.
-  - node_id: anaerobic_respiration_or_fermentation
-    label: anaerobic respiration or fermentation
-    node_type: BIOLOGICAL_PROCESS
-    description: Oxygen-independent growth-supporting metabolism.
-  - node_id: oxygen_sensing_regulation
-    label: oxygen-sensing regulation
+  - node_id: nosz
+    label: nitrous oxide reductase NosZ
     node_type: GENE_OR_PROTEIN
+    description: NosZ catalyzes the final reduction in complete denitrification.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label in
-      a broad environmental classification; no single exact family term denotes this
-      aggregate use.
-    description: Regulatory systems such as FNR-type sensors that respond to oxygen.
-  - node_id: aerobic_energy_pathways
-    label: aerobic energy-generating pathways
-    node_type: PATHWAY
-    description: Aerobic respiratory energy-generation modules downregulated under
-      anaerobiosis.
-  - node_id: anaerobic_metabolism_genes
-    label: anaerobic metabolism genes
-    node_type: PATHWAY
-    description: Genes encoding anaerobic metabolic functions induced when oxygen
-      is low or absent.
-  - node_id: nitrate_electron_acceptor
+    grounding_notes: The molecular function belongs on the reaction node. The verified
+      sequence is a species-level example of the enzyme.
+    gene_symbols:
+    - nosZ
+    protein_examples:
+    - uniprot_id: UniProtKB:Q51705
+      protein_label: Nitrous-oxide reductase
+      gene_symbol: nosZ
+      taxon_id: NCBITaxon:266
+      taxon_label: Paracoccus denitrificans
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 136
+      sequence_version: 1
+      role: Q51705 represents nitrous oxide reductase in P. denitrificans. The gas
+        measurements support the role of NosZ without establishing sequence identity
+        between the reference and each experimental strain.
+      evidence:
+      - reference: DOI:10.1099/mic.0.054148-0
+        snippet: The NosZ-deficient strain lacked a functional N2OR
+        notes: The strain accumulated nitrous oxide. The study distinguishes the Pd1222
+          derivatives from the DSM413 comparison.
+  - node_id: denitrification_nitrous_oxide_reductase_activity
+    label: nitrous-oxide reductase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Reduction of nitrous oxide to dinitrogen is the terminal step of
+      this branch. The direction here follows the gas measurements.
+    grounding: GO:0050304
+  - node_id: denitrification_nitrous_oxide
+    label: dinitrogen oxide
+    node_type: CHEMICAL
+    description: Nitrous oxide is an intermediate of denitrification and the substrate
+      of NosZ.
+    grounding: CHEBI:17045
+  - node_id: dinitrogen
+    label: dinitrogen
+    node_type: CHEMICAL
+    description: Dinitrogen is the measured gaseous end product of complete denitrification.
+    grounding: CHEBI:17997
+  - node_id: nitrate
     label: nitrate
     node_type: CHEMICAL
-    description: Alternative terminal electron acceptor supporting anaerobic respiration.
+    description: Nitrate can accept electrons in anaerobic respiration. Cells may
+      also consume it as a nitrogen source.
     grounding: CHEBI:17632
-  - node_id: terminal_oxidase_cytochrome_bd
-    label: cytochrome bd terminal oxidase
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label in
-      a broad environmental classification; no single exact family term denotes this
-      aggregate use.
-    description: High-affinity terminal oxidase enabling oxygen respiration at low
-      O2 tensions.
+  - node_id: anaerobic_respiration
+    label: anaerobic respiration
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0009061
+    description: In this example, nitrate serves as an electron acceptor for growth
+      without oxygen. The final reductase consumes the nitrous oxide formed by upstream
+      reactions.
+  - node_id: facultative_oxygen_trait
+    label: facultative oxygen preference
+    node_type: TRAIT
+    description: The same organism can grow with and without molecular oxygen.
+    grounding: METPO:1000612
   edges:
-  - subject: facultative_oxygen_trait
-    predicate: responds to
-    object: molecular_oxygen
-    description: Facultative oxygen preference depends on coping with oxygen changes.
+  - subject: oxidase_subunit_i
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: cytochrome_c_oxidase
+    description: Either form of subunit I can function in the aa₃ oxidase.
     evidence:
-    - reference: DOI:10.1111/cmi.13338
-      snippet: cope with changing oxygen levels
-      notes: Supports oxygen flexibility as the trait-level mechanism.
-  - subject: molecular_oxygen
+    - reference: DOI:10.1111/j.1365-2958.1994.tb00414.x
+      snippet: they are isoforms of subunit I of the aa3-type oxidase
+      notes: Each gene supported the subunit function in the comparison. This result
+        leaves the relative contribution of each form open.
+  - subject: cytochrome_c_oxidase
     predicate: enables
-    object: aerobic_respiration
-    description: Oxygen availability permits aerobic respiratory growth.
-    evidence:
-    - reference: DOI:10.1016/j.celrep.2023.112444
-      snippet: transfer electrons from the ETC to O2
-      notes: Supports oxygen use by terminal oxidases during respiration.
     predicate_id: RO:0002327
-  - subject: facultative_oxygen_trait
-    predicate: has alternative process
-    object: anaerobic_respiration_or_fermentation
-    description: Growth without oxygen can use alternative electron acceptors or fermentation.
+    object: cytochrome_c_oxidase_function
+    description: The assembled cytochrome c oxidase couples electron transfer to proton
+      movement.
     evidence:
-    - reference: DOI:10.1089/ars.2011.4051
-      snippet: utilizing other substrates as final electron acceptors
-      notes: Supports oxygen-independent respiratory alternatives under oxygen shortage.
-  - subject: oxygen_sensing_regulation
-    predicate: controls adaptation to
+    - reference: DOI:10.1016/0005-2728(81)90111-0
+      snippet: P. denitrificans cytochrome c oxidase translocates protons
+      notes: The reported estimate is two protons per two electrons. It describes
+        proton translocation and does not quantify ATP production.
+    - reference: DOI:10.1073/pnas.1100950108
+      snippet: generation of an electrochemical proton gradient
+      notes: The article describes the coupling mechanism of cytochrome c oxidase.
+  - subject: cytochrome_c_oxidase_function
+    predicate: has input
+    predicate_id: RO:0002233
     object: molecular_oxygen
-    description: Oxygen-sensing regulators mediate metabolic adaptation across oxygen
-      regimes.
+    description: Molecular oxygen accepts electrons in the oxidase reaction.
     evidence:
-    - reference: DOI:10.1089/ars.2011.4051
-      snippet: Fnr-type transcriptional regulators that directly sense O2
-      notes: Supports regulatory oxygen sensing as a causal graph entity.
-  - subject: oxygen_sensing_regulation
-    predicate: represses
-    object: aerobic_energy_pathways
-    description: Oxygen-responsive regulators (FNR/ArcA) repress aerobic energy-generating
-      pathways under anaerobiosis.
+    - reference: DOI:10.1021/bi9910934
+      snippet: four electrons, four protons, and one molecule of oxygen are consumed
+      notes: These protons participate in water formation. Additional protons move
+        across the membrane.
+  - subject: cytochrome_c_oxidase_function
+    predicate: has output
+    predicate_id: RO:0002234
+    object: oxidase_water
+    description: The oxidase reduces oxygen to water.
     evidence:
-    - reference: DOI:10.1128/aem.01491-23
-      notes: FNR and ArcA "repress aerobic energy-generating pathways" under anaerobiosis.
-  - subject: oxygen_sensing_regulation
-    predicate: induces
-    object: anaerobic_metabolism_genes
-    description: Oxygen-responsive regulators induce anaerobic metabolism genes enabling
-      growth without O2.
-    evidence:
-    - reference: DOI:10.1128/aem.01491-23
-      notes: FNR and ArcA "induce genes for anaerobic metabolism"; general regulatory
-        edge for facultative bacteria.
-  - subject: nitrate_electron_acceptor
-    predicate: promotes
-    object: anaerobic_respiration_or_fermentation
-    description: Nitrate substitutes for O2 as terminal electron acceptor, supporting
-      non-fermentative anaerobic respiration.
-    evidence:
-    - reference: DOI:10.1128/msphere.00774-23
-      notes: '"addition of nitrate as a TEA promotes anaerobic respiration"; broadly
-        relevant across facultative species with nitrate reductases.'
-    predicate_id: RO:0002213
-  - subject: terminal_oxidase_cytochrome_bd
-    predicate: enables
+    - reference: DOI:10.1073/pnas.1100950108
+      snippet: four-electron reduction of molecular oxygen to water
+      notes: The observation concerns the enzyme reaction.
+  - subject: cytochrome_c_oxidase_function
+    predicate: contributes to
+    predicate_id: RO:0002326
     object: aerobic_respiration
-    description: Cytochrome bd is one of the terminal oxidases through which aerobic
-      respiration proceeds; which terminal enzyme is active depends on the final electron
-      acceptor available.
+    description: The aa₃ oxidase provides one route for respiratory electron flow
+      to oxygen.
     evidence:
-    - reference: DOI:10.1128/jb.00389-22
-      notes: '"which of these terminal enzymes is active in electron transfer depends
-        on the availability of the final electron acceptor: fumarate or oxygen"; supports
-        cytochrome bd being one of the acceptor-dependent terminal branches of aerobic
-        respiration.'
+    - reference: DOI:10.1111/j.1365-2958.1994.tb00414.x
+      snippet: Three distinct types of terminal oxidases participate in the aerobic
+        respiratory pathways
+      notes: Other oxidases provide alternatives. The growth comparison cannot assign
+        all oxygen consumption to aa₃.
+  - subject: aerobic_respiration
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: facultative_oxygen_trait
+    description: Respiration with oxygen supports the aerobic side of the growth phenotype.
+    evidence:
+    - reference: DOI:10.1099/mic.0.054148-0
+      snippet: O2 reduction rates against time
+      notes: The authors estimated an oxic growth rate from oxygen reduction. This
+        does not identify the terminal oxidase.
+    - reference: DOI:10.3389/fmicb.2018.01137
+      snippet: aerobically with both oxygen and nitrate as potential electron acceptors
+      notes: In the aerobic comparison the authors attributed nitrate consumption
+        to assimilation. Table 1 reports growth without significant dinitrogen production.
+  - subject: nosz
+    predicate: enables
     predicate_id: RO:0002327
+    object: denitrification_nitrous_oxide_reductase_activity
+    description: NosZ catalyzes reduction of nitrous oxide in the last step of denitrification.
+    evidence:
+    - reference: DOI:10.1099/mic.0.054148-0
+      snippet: accumulated N2O as the final product of denitrification
+      notes: Loss of functional nitrous oxide reductase changed the final gas product.
+        The strain retained measurable anoxic growth.
+  - subject: denitrification_nitrous_oxide_reductase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: denitrification_nitrous_oxide
+    description: Nitrous oxide accepts electrons in the terminal reduction.
+    evidence:
+    - reference: DOI:10.1099/mic.0.054148-0
+      snippet: the available N2O was rapidly reduced
+      notes: This assay followed supplied nitrous oxide in strains with changes in
+        regulatory proteins as oxygen approached depletion.
+  - subject: denitrification_nitrous_oxide_reductase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: dinitrogen
+    description: The final reduction yields dinitrogen.
+    evidence:
+    - reference: DOI:10.1099/mic.0.054148-0
+      snippet: The kinetics of N2O accumulation by the NosZ-deficient strain looked
+        similar to those of the wild-type for N2
+      notes: The wild type formed dinitrogen while the NosZ-deficient strain accumulated
+        nitrous oxide. The two profiles have different strain backgrounds.
+    - reference: DOI:10.3389/fmicb.2018.01137
+      snippet: dinitrogen gas as the end-product
+      notes: The independent Pd1222 comparison supports the direction of the overall
+        pathway.
+  - subject: denitrification_nitrous_oxide_reductase_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anaerobic_respiration
+    description: This step completes denitrification during anaerobic respiration.
+    evidence:
+    - reference: DOI:10.1099/mic.0.054148-0
+      snippet: complete reduction of nitrate to N2 under micro-oxic and anoxic conditions
+      notes: Earlier reductions can support anaerobic growth even when the last reaction
+        is absent.
+  - subject: anaerobic_respiration
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nitrate
+    description: Nitrate can serve as the initial respiratory electron acceptor during
+      growth without oxygen.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2018.01137
+      snippet: nitrate as electron acceptor and sole N-source
+      notes: Nitrite and nitric oxide intervene before the nitrous oxide reaction.
+        Nitrate consumption alone cannot distinguish respiration from assimilation.
+  - subject: anaerobic_respiration
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: facultative_oxygen_trait
+    description: Growth by denitrification gives the organism a route to growth without
+      oxygen.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2018.01137
+      snippet: nitrate was completely exhausted and mainly transformed to N2
+      notes: At an absorbance near 0.91 the Den-N culture had produced 14.2 ± 1.0
+        mM dinitrogen. The corresponding aerobic sample had no measurable dinitrogen
+        production.
+    - reference: DOI:10.1099/mic.0.054148-0
+      snippet: linear regression of log-transformed N2 production
+      notes: The gas-based estimate of anoxic growth in DSM413 complements the cell
+        density data from Pd1222.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.855860+00:00'
   curator: seed_from_metpo
@@ -222,14 +432,53 @@ curation_history:
     with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (oxygen_sensing_regulation, terminal_oxidase_cytochrome_bd).'
   llm_assisted: true
+- timestamp: '2026-12-28T01:08:37Z'
+  curator: codex
+  action: LINK_FACULTATIVE_GROWTH_TO_ALTERNATIVE_RESPIRATORY_ACCEPTORS
+  changes: Separate growth under both oxygen conditions from a preference for either
+    condition. Replace a mismatched Bacillus citation with direct Paracoccus evidence.
+    Distinguish oxidase isoforms, terminal nitrous oxide reduction and two ways of
+    measuring growth.
+  llm_assisted: true
 canonical_examples:
 - taxon_id: NCBITaxon:562
   taxon_label: Escherichia coli
-  reference: DOI:10.1111/1751-7915.70051
-  note: Respires oxygen when it is available and switches to nitrate respiration or
-    fermentation when it is not, which is the trait as defined.
-- taxon_id: NCBITaxon:1423
-  taxon_label: Bacillus subtilis
-  reference: DOI:10.3390/ijms25021277
-  note: Grows aerobically and, on oxygen limitation, by nitrate respiration or fermentation
-    under the regulation described in this record.
+  reference: DOI:10.1007/BF00871629
+  note: The review describes aerobic respiration in E. coli and growth without oxygen
+    through either anaerobic respiration or fermentation. The availability of other
+    electron acceptors helps determine which route the cells use.
+- taxon_id: NCBITaxon:266
+  taxon_label: Paracoccus denitrificans
+  reference: DOI:10.3389/fmicb.2018.01137
+  note: Table 1 records growth of Pd1222 in both aerobic and anaerobic cultures. During
+    anaerobic growth with nitrate the authors measured dinitrogen production. They
+    detected no significant dinitrogen production in the aerobic comparison.
+discussions:
+- discussion_id: facultative-growth-acceptors
+  prompt: How does the availability of other electron acceptors affect the comparison
+    of growth with and without oxygen?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The capacity to grow in both conditions leaves the preferred condition
+    open. An organism can use fermentation in one comparison and anaerobic respiration
+    in another. In the Pd1222 study the initial nitrate concentrations differed. The
+    cultures document growth in each condition but cannot isolate the effect of oxygen
+    on the growth rate.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#facultative_oxygen_preference_switching
+- discussion_id: facultative-growth-branches
+  prompt: How much respiratory flux passes through the aa₃ oxidase during the transition
+    to denitrification?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The oxygen reduction measurements cover several possible oxidases. The
+    two forms of subunit I provide a further source of variation. At the other end
+    of the transition, the gas used to estimate growth changes when nitrous oxide
+    replaces dinitrogen as the final product. The wild type and the strains deficient
+    in individual proteins also differ in genetic background.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#facultative_oxygen_paracoccus_respiration

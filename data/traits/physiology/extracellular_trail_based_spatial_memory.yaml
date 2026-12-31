@@ -81,25 +81,24 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-13'
 - discussion_id: trail-memory-source-and-mechanism-limits
-  prompt: Resolve source versions, assay discrepancies and culture provenance before
-    assigning taxa or mechanisms.
+  prompt: Which component of the trace affects route choice, and how does a plasmodium
+    sense it?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Coated-versus-blank substrates manipulate spatial trace information along
-    with the environment, not exclusively a memory molecule. The 2017 significance-statistic
-    discrepancy and 2024 group-size discrepancy remain visible source gaps. The 2024
-    arXiv v1 was posted after journal publication; its seven-per-group wording and
-    differing illumination details do not silently correct the publisher-formatted
-    PDF. Supplement illustrations do not establish crossing frequencies. Bounded Crossref/MED
-    and publisher checks do not establish exhaustive absence of notices or corrected-version
-    equivalence. The evidence concerns cultured Physarum, not species-wide possession
-    or all microbes. Natural culture provenance remains unverified. No canonical taxa,
-    exact external mappings, protein examples or molecular causal graph are asserted.
-    Unknown trail components, sensory mechanisms, unread supplements and raw-data
-    reanalysis remain research gaps. Source hashes, access limits and actual native
-    snippet-verifier outcomes are retained in the source-verification sidecar.
+  rationale: Coating changes the substrate as well as the contrast between a trail
+    and its surroundings. The network that generates movement is distinct from the
+    unresolved sensory step. The 2017 statistical discrepancy, conflicting 2024 group
+    sizes and culture provenance still need independent resolution. Earlier preprint
+    wording cannot correct the published article. The species example identifies the
+    organism in the choice test. The evidence does not identify its strain or show
+    that every isolate avoids trails. The sequence example concerns actin in the motile
+    stage. The earlier verification record documents checks of author-hosted copies.
+    The new readings also confirm the conflicting group sizes in the archived 2024
+    text. The new analysis does not reanalyse raw trajectories or supplementary recordings.
   posed_by: codex
   posed_date: '2026-10-13'
+  attaches_to:
+  - causal_graphs#plasmodial_path_marking_and_route_choice
 - discussion_id: trail-memory-historical-identity
   prompt: Retain unresolved historical adaptation and chemotaxis identity without
     reviving deprecated identifiers.
@@ -130,3 +129,168 @@ curation_history:
     unchanged. Timestamp is the observed UTC post-audit confirmation, not an estimated
     write time.
   llm_assisted: true
+- timestamp: '2026-12-16T23:56:02Z'
+  curator: codex
+  action: RELATE_PLASMODIAL_MOVEMENT_TO_TRAIL_GUIDED_EXPLORATION
+  changes: Separate cortical motility from trail recognition, identify the organism
+    in the maze study at species rank and preserve uncertainties about strain history,
+    sensory mechanism and conflicting numerical reports.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:5791
+  taxon_label: Badhamia polycephala
+  reference: DOI:10.1073/pnas.1215037109
+  note: Reported as Physarum polycephalum. In the Y maze, 39 of 40 cultured plasmodia
+    chose the unmarked arm when the other carried slime. The same study found that
+    uniform coating hindered navigation around an obstacle. This example concerns
+    the behaviour of the observed plasmodia. The original stocks came from Southern
+    Biological Supplies. Their strain identity and collection history remain unresolved.
+causal_graphs:
+- graph_id: plasmodial_path_marking_and_route_choice
+  title: A slime trail can redirect a foraging plasmodium
+  description: A crawling plasmodium leaves a trace of its route on the substrate.
+    When unmarked territory is available, a later encounter with the trace can divert
+    the advancing front. In this way a past movement changes a later decision.
+  scope_status: MECHANISTIC
+  scope_notes: The behavioural evidence comes from cultured Physarum polycephalum.
+    A choice test compares marked and unmarked arms, a coating experiment masks local
+    contrasts, and tracking reveals occasional crossings. The motor steps draw on
+    separate microplasmodium studies. They explain movement during marking. No experiment
+    links a particular actin sequence to recognition of a trail, and the active cue
+    and its sensor remain unresolved.
+  nodes:
+  - node_id: trailmem_actin
+    label: cytoplasmic actin
+    node_type: GENE_OR_PROTEIN
+    description: Actin is the filament subunit in the contractile network beneath
+      the cell surface.
+    protein_examples:
+    - uniprot_id: UniProtKB:P02576
+      protein_label: Actin, plasmodial isoform
+      taxon_id: NCBITaxon:5791
+      taxon_label: Badhamia polycephala
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 103
+      sequence_version: 2
+      role: Reference actin for the plasmodial stage of the organism reported as Physarum
+        polycephalum. The cortical studies concern the network. They do not resolve
+        molecules from individual loci or identify a receptor for slime.
+      evidence:
+      - reference: DOI:10.1089/dna.1.1988.7.317
+        snippet: cDNA clones corresponding to the ardB and ardC loci were isolated
+        notes: Hamelin et al., abstract. The two coding sequences encode the same
+          abundant actin. Both loci are transcribed in plasmodia. The authors did
+          not detect an ardA2-17 transcript. UniProt links this study to P02576.
+      - reference: DOI:10.1007/BF00214663
+        snippet: a cortical and fibrillar actin system in living specimens
+        notes: Abstract. Fluorescent probes revealed different actin systems in the
+          microplasmodia. The probes were muscle proteins and did not identify the
+          native isoform in a maze assay.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR004000 also includes actin-related proteins. IPR004001 and
+      IPR020902 denote conserved sites and IPR043129 denotes a domain. Neither the
+      broader family nor the sites isolate conventional actin.
+  - node_id: trailmem_force
+    label: contractile force transmission at the cell cortex
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell transfers force to its substrate at sites where the cortical
+      network is attached.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The cortical actin cytoskeleton is a structure. Here the step
+      is mechanical force transmission during crawling.
+  - node_id: trailmem_move
+    label: cell motility
+    node_type: BIOLOGICAL_PROCESS
+    description: An advancing plasmodium moves over a surface.
+    grounding: GO:0048870
+  - node_id: trailmem_mark
+    label: deposition of an extracellular slime trail
+    node_type: BIOLOGICAL_PROCESS
+    description: The advancing cell leaves material along its path. This gives a later
+      encounter information about a previous position.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: General secretion omits the spatial pattern left by a moving
+      cell. The individual chemical cue remains unknown.
+  - node_id: trailmem_choice
+    label: avoidance of a previously marked route
+    node_type: BIOLOGICAL_PROCESS
+    description: A plasmodium with a choice of routes preferentially advances onto
+      unmarked substrate. Re-entry can still occur.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The measured bias depends on an earlier route. It does not distinguish
+      a chemical gradient from detection near the substrate.
+  - node_id: trailmem_trait
+    label: extracellular-trail-based spatial memory
+    node_type: TRAIT
+    description: The position of an earlier trail affects which territory the cell
+      subsequently explores.
+    grounding: traitmech:000715
+  edges:
+  - subject: trailmem_actin
+    predicate: contributes to
+    object: trailmem_force
+    description: Cortical actin participates in the contraction that generates force
+      during movement. The experiments leave the contributions of individual isoforms
+      unresolved.
+    evidence:
+    - reference: DOI:10.1007/BF00214663
+      snippet: the cortical actin system is mainly involved in motive force generation
+      notes: Abstract, interpretation of fluorescent imaging. Contraction cycles correlated
+        with streaming and volume changes. The paper distinguishes the cortex from
+        fibrils deeper in the cell.
+    - reference: DOI:10.1098/rsif.2015.0099
+      snippet: where the actomyosin cortical layer anchors to the substratum
+      notes: Abstract. Force transmission varied with fragment geometry. The authors
+        describe a contribution of fibrils in some shapes.
+    predicate_id: RO:0002326
+  - subject: trailmem_force
+    predicate: contributes to
+    object: trailmem_move
+    description: Locomotion depends on how traction is distributed. Oscillation by
+      itself can accompany a shape change without net displacement.
+    evidence:
+    - reference: DOI:10.1098/rsif.2015.0099
+      snippet: an asymmetry in the shape and/or the force distribution
+      notes: Abstract. The authors observed motility only with asymmetry of shape
+        or force. This observation does not make either condition sufficient.
+    predicate_id: RO:0002326
+  - subject: trailmem_move
+    predicate: contributes to
+    object: trailmem_mark
+    description: Forward movement determines the location of the material left along
+      a previous path.
+    evidence:
+    - reference: DOI:10.1073/pnas.1215037109
+      snippet: leaves behind a thick mat of nonliving, translucent, extracellular
+        slime
+      notes: Introduction and Figure 1. The authors describe deposition by a moving
+        plasmodium. They did not resolve the active constituent.
+    predicate_id: RO:0002326
+  - subject: trailmem_mark
+    predicate: contributes to
+    object: trailmem_choice
+    description: A local trace can bias a subsequent route choice. Plasmodia preferentially
+      entered the blank arm when the other arm carried slime from the same stock.
+      Smaller individuals sometimes crossed a previous path.
+    evidence:
+    - reference: DOI:10.1073/pnas.2312611121
+      snippet: acts as an avoidance cue
+      notes: Discussion and Results on observed trajectories in Figure 2. The authors
+        report crossing by some smaller plasmodia and distinguish recorded paths from
+        simulations. The Y-maze result from Reid et al. is reported in the record
+        evidence.
+    predicate_id: RO:0002326
+  - subject: trailmem_choice
+    predicate: contributes to
+    object: trailmem_trait
+    description: Avoidance can redirect exploration because the trace persists after
+      the cell has moved on. Uniform coating obscures which paths are new. The benefit
+      of using this information varied with maze geometry.
+    evidence:
+    - reference: DOI:10.1088/1361-6463/aa87df
+      snippet: using extracellular slime as an external spatial memory
+      notes: Abstract and maze comparisons. The reported benefit was specific to open
+        and simpler settings. It does not establish improved fitness or a benefit
+        in every maze.
+    predicate_id: RO:0002326

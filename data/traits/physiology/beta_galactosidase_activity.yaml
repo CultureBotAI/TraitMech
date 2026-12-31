@@ -1,8 +1,10 @@
 identifier: traitmech:000148
 label: beta-galactosidase activity
 definition: A physiological enzyme-activity phenotype in which a cell produces active
-  beta-galactosidase enzymes that hydrolyze lactose into glucose and galactose.
-definition_source: DOI:10.3389/fmicb.2021.742300
+  beta-galactosidases that hydrolyze terminal non-reducing beta-D-galactosyl residues
+  from beta-D-galactosides, as exemplified by lactose hydrolysis to D-glucose and
+  D-galactose.
+definition_source: DOI:10.1021/bi011727i
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: PROPOSED
@@ -13,32 +15,51 @@ evidence:
   snippet: β-Galactosidase (EC 3.2.1.23), also referred to as lactase, is an important
     member of glycosyl hydrolase, which can hydrolyze O-glycosidic bonds of lactose
     by hydrolysis reaction, resulting in the production of glucose and galactose
-  notes: Zhou et al. define beta-galactosidase as EC 3.2.1.23, a lactose-hydrolyzing
-    glycosyl hydrolase that produces glucose and galactose, grounding the enzyme activity
-    named by the organism-level phenotype.
+  notes: Zhou et al. introduce the lactose-hydrolysis reaction class and experimentally
+    characterize Bacillus sp. BY02 Gal42. Their Gal42 assays are independent support
+    for this enzyme-activity phenotype, not measurements on E. coli LacZ. The original
+    definition was restricted to lactose; the broader beta-D-galactoside scope follows
+    Juers et al. and the native GO:0004565 definition.
 - reference: DOI:10.1128/jcm.22.3.333-335.1985
-  snippet: Selenomonas sputigena was positive for α-galactosidase, β-galactosidase,
-    and α-glucosidase (API ZYM strip) and for α-glucosidase, β-glucosidase, and α-galactosidase
-    (API An-Ident strip).
-  notes: Tanner et al. detected beta-galactosidase in Selenomonas sputigena with the
-    API ZYM enzyme activity panel.
+  snippet: Selenomonas sputigena was positive
+  notes: 'Tanner et al., Results p.334 and Table 1: S. sputigena strain 1304 from
+    a periodontal pocket was beta-galactosidase-positive in API ZYM. Cells were suspended
+    at McFarland 5; strips were incubated for 4 h at 37 C in air, with water controls
+    and tests at least twice. API An-Ident differed. This is a strain- and platform-specific
+    assay, not an identified LacZ enzyme, lactose growth or a species-wide property.
+    Publisher text extraction was inspected; native PDF downloads failed and original
+    image pixels were unavailable. The short ASCII excerpt avoids OCR-corrupted Greek
+    glyphs.'
 - reference: DOI:10.1002/j.1460-2075.1983.tb01468.x
   snippet: The nucleotide sequence of the lacZ gene coding for beta-galactosidase
     (EC 3.2.1.23) in Escherichia coli has been determined. Beta-Galactosidase is predicted
     to consist of 1023 residues, resulting in a protein with a mol. wt. of 116 353
     per subunit.
-  notes: Kalnins et al. determined the nucleotide sequence of the Escherichia coli
-    K-12 lacZ gene encoding beta-galactosidase (UniProtKB:P00722).
+  notes: Kalnins et al. determined an E. coli lacZ sequence and predicted 1023 residues.
+    The inspected native abstract does not specify K-12 or establish complete identity
+    with current 1024-residue UniProtKB:P00722. Native UniProt independently provides
+    the K-12 reference identity; historical constructs and numbering remain distinct.
+- reference: DOI:10.1021/bi011727i
+  snippet: with a wide variety of aglycons.
+  notes: Juers et al., Introduction p.14781, describe hydrolysis of beta-D-galactopyranosides
+    with varied aglycons. This supports the reaction-class scope beyond lactose. Cellular
+    production is the TraitRecord phenotype interpretation; GO:0004565 remains a molecular-function
+    node rather than an equivalent trait xref.
 canonical_examples:
 - taxon_id: NCBITaxon:69823
   taxon_label: Selenomonas sputigena
-  note: Tanner et al. reported Selenomonas sputigena as positive for beta-galactosidase
-    in the API ZYM enzyme activity panel.
+  note: Tanner et al. report API ZYM beta-galactosidase activity in Selenomonas sputigena
+    strain 1304, a Forsyth periodontal-pocket isolate. NCBITaxon:69823 identifies
+    the species; the source does not equate 1304 with the type strain. The result
+    does not identify the responsible protein or establish lactose growth.
   reference: DOI:10.1128/jcm.22.3.333-335.1985
 - taxon_id: NCBITaxon:83333
   taxon_label: Escherichia coli K-12
-  note: Kalnins et al. determined the nucleotide sequence of the Escherichia coli
-    K-12 lacZ gene encoding beta-galactosidase.
+  note: The current reviewed LacZ reference P00722 is assigned to E. coli K-12 by
+    UniProt. Kalnins et al. report the historical E. coli lacZ sequence, while Juers
+    et al. (DOI:10.1021/bi011727i) characterize the enzyme mechanism with distinct
+    native and engineered preparations. A complete experimental-construct-to-reference
+    sequence match is not asserted.
   reference: DOI:10.1002/j.1460-2075.1983.tb01468.x
 discussions:
 - discussion_id: beta-galactosidase-activity-xref-gap
@@ -59,9 +80,11 @@ discussions:
   status: RESOLVED
   attaches_to:
   - causal_graphs#beta_galactosidase_lacz_sketch
-  rationale: The current record pairs one EC 3.2.1.23 reaction snippet (DOI:10.3389/fmicb.2021.742300)
-    with a diagnostic assay-panel list (DOI:10.1128/jcm.22.3.333-335.1985), leaving
-    only one mechanistic quote.
+  rationale: Historical source/protein gap, now reassessed. The earlier sequence and
+    diagnostic citations support distinct evidence contexts and do not alone establish
+    every LacZ mechanism or an exact strain-matched assay allele. The current graph
+    uses the primary Juers structure study, verified family/reference identities and
+    explicit substrate/product chemistry, with bounded limitations.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
@@ -70,14 +93,19 @@ discussions:
     snippet: β-Galactosidase (EC 3.2.1.23), also referred to as lactase, is an important
       member of glycosyl hydrolase, which can hydrolyze O-glycosidic bonds of lactose
       by hydrolysis reaction, resulting in the production of glucose and galactose
-    explanation: Existing record-level evidence supports the trait definition and
-      diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
-      quotes and strain-matched UniProtKB protein accessions needed for a connected
-      causal graph.
+    explanation: 'Historical evidence limitation: the Zhou passage describes the reaction
+      class, while the separate diagnostic assay establishes an organismal observation.
+      Neither identifies the assayed LacZ construct. The current graph adds the primary
+      Juers structural study and native protein/family identity; this background passage
+      is not treated as a direct LacZ experiment.'
   resolved_date: '2026-10-26'
   resolution_note: Added connected NONMECHANISTIC causal_graphs entry (beta_galactosidase_lacz_sketch)
     anchored on existing verbatim record evidence snippets, and tracked the remaining
     strain-matched UniProtKB protein-example requirement in beta-galactosidase-activity-protein-example-gap.
+    On 2026-12-13, the graph was reassessed against Juers et al. (2001) and native
+    registry sources; the unrelated PNAS DOI was withdrawn, reaction inputs/products
+    made explicit, current P00722 identity refreshed and historical numbering qualified.
+    This does not endorse every earlier scientific statement in the original resolution.
 - discussion_id: beta-galactosidase-activity-protein-example-gap
   prompt: Add strain-matched UniProtKB protein_examples for Escherichia coli K-12
     beta-galactosidase LacZ (UniProtKB:P00722) so beta_galactosidase_lacz_sketch can
@@ -86,29 +114,46 @@ discussions:
   status: RESOLVED
   attaches_to:
   - causal_graphs#beta_galactosidase_lacz_sketch
-  rationale: The record's primary literature (EC 3.2.1.23, DOI:10.3389/fmicb.2021.742300,
-    DOI:10.1128/jcm.22.3.333-335.1985) establishes beta-galactosidase hydrolysis of
-    lactose O-glycosidic bonds to glucose and galactose and positive beta-galactosidase
-    activity in Selenomonas sputigena (NCBITaxon:69823), but a strain-matched canonical
-    example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated
-    before marking the graph MECHANISTIC.
+  rationale: Historical source/protein gap, now reassessed. The earlier sequence and
+    diagnostic citations support distinct evidence contexts and do not alone establish
+    every LacZ mechanism or an exact strain-matched assay allele. The current graph
+    uses the primary Juers structure study, verified family/reference identities and
+    explicit substrate/product chemistry, with bounded limitations.
   posed_by: claude
   posed_date: '2026-10-26'
   evidence:
   - reference: DOI:10.1128/jcm.22.3.333-335.1985
     supports: PARTIAL
-    snippet: Selenomonas sputigena was positive for α-galactosidase, β-galactosidase,
-      and α-glucosidase (API ZYM strip) and for α-glucosidase, β-glucosidase, and
-      α-galactosidase (API An-Ident strip).
-    explanation: Existing record-level evidence supports the connected NONMECHANISTIC
-      pathway/function graph but does not provide strain-matched UniProtKB protein
-      accessions for protein_examples.
+    snippet: Selenomonas sputigena was positive
+    explanation: The source supports a positive API ZYM observation for S. sputigena
+      strain 1304. It does not identify LacZ; original Greek glyphs were not independently
+      verified from native image pixels.
   resolved_date: '2026-10-26'
   resolution_note: Added canonical_examples entry Escherichia coli K-12 (NCBITaxon:83333;
     DOI:10.1002/j.1460-2075.1983.tb01468.x) and promoted beta_galactosidase_lacz_sketch
     to MECHANISTIC by adding InterPro:IPR023933-grounded GENE_OR_PROTEIN node beta_galactosidase_lacz
     with reviewed Escherichia coli K-12 (NCBITaxon:83333; UP000000625) protein_examples
-    UniProtKB:P00722 (LacZ) backed by DOI:10.1002/j.1460-2075.1983.tb01468.x.
+    UniProtKB:P00722 (LacZ) backed by DOI:10.1002/j.1460-2075.1983.tb01468.x. On 2026-12-13,
+    the graph was reassessed against Juers et al. (2001) and native registry sources;
+    the unrelated PNAS DOI was withdrawn, reaction inputs/products made explicit,
+    current P00722 identity refreshed and historical numbering qualified. This does
+    not endorse every earlier scientific statement in the original resolution.
+- discussion_id: beta-galactosidase-lacz-construct-and-atomic-scope
+  prompt: Resolve exact experimental construct sequences and obtain direct biochemical
+    support before adding residue-specific kinetic, proton-transfer or native transport/regulation
+    edges.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#beta_galactosidase_lacz_sketch
+  rationale: Juers et al. (2001) uses native and altered preparations, modified substrate
+    traps and mechanistic interpretation. Native P00722 links the traditional catalytic-residue
+    numbering to current positions, but a complete construct alignment was not performed.
+    The present graph captures the supported net hydrolysis reaction; assay-specific
+    quantitative kinetics, transgalactosylation regulation and transport require their
+    own source checks.
+  posed_by: codex
+  posed_date: '2026-12-13'
 curation_history:
 - timestamp: '2026-09-11T19:47:00Z'
   curator: codex
@@ -139,46 +184,61 @@ curation_history:
     reviewed Escherichia coli K-12 (NCBITaxon:83333) protein_examples UniProtKB:P00722
     (LacZ) backed by DOI:10.1002/j.1460-2075.1983.tb01468.x; resolved beta-galactosidase-activity-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-13T02:41:01Z'
+  curator: codex
+  action: CURATE_LACZ_LACTOSE_HYDROLYSIS_MECHANISM
+  changes: Replace the generic beta-galactosidase sketch with a representative LacZ
+    lactose-hydrolysis graph containing 7 nodes and 6 evidence-backed relationships.
+    Add lactose and chemically inferred water inputs plus D-glucose and D-galactose
+    outputs; replace generic glucose identity with the exact D-glucose class. Broaden
+    the lactose-only definition to the supported terminal beta-D-galactoside activity
+    class, using Juers2001 and native GO context. Retain the organism phenotype parent
+    and PROPOSED status. Primary structural evidence includes distinct native and
+    engineered enzyme preparations and modified-substrate covalent traps; proton transfer,
+    detailed reaction-coordinate geometry and net water stoichiometry remain interpretation.
+    Distinguish traditional E461/E537 from current P00722 E462/E538 without claiming
+    complete historical construct identity. Refresh reviewed K-12 P00722 to entry
+    231/sequence 2, 1024 residues and protein-existence level 1. Retain the exact
+    IPR023933 family identity. Withdraw the unrelated PNAS human lymphoma DOI from
+    mechanism support. Scope the Selenomonas example to strain 1304 and API ZYM, without
+    a LacZ assignment or type-strain equivalence. Distinguish Bacillus Gal42 experiments
+    and the abstract-only Kalnins sequence citation from the LacZ primary study. Preserve
+    curation events and qualify historical discussions. Fourteen selected source objects
+    and fourteen exact evidence occurrences verify locally; library publication is
+    pending. No paid research, independent sign-off or status promotion.
+  llm_assisted: true
 causal_graphs:
 - graph_id: beta_galactosidase_lacz_sketch
-  title: Beta-galactosidase hydrolysis of lactose O-glycosidic bonds to glucose and
-    galactose
-  description: Evidence-backed physiological mechanism sketch linking beta-galactosidase
-    catalytic activity and glucose release from lactose hydrolysis to the beta-galactosidase
-    activity phenotype.
+  title: LacZ lactose hydrolysis with explicit substrate, water and monosaccharide
+    products
+  description: A representative hydrolytic mechanism connects the LacZ family to beta-galactosidase
+    function, lactose and water inputs, D-glucose and D-galactose outputs, and the
+    organism-level enzyme-activity phenotype.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by EC 3.2.1.23, DOI:10.1073/pnas.91.11.4915,
-    and DOI:10.1002/j.1460-2075.1983.tb01468.x; exemplified on beta_galactosidase_lacz
-    with Escherichia coli K-12 (NCBITaxon:83333; UP000000625) beta-galactosidase LacZ
-    (UniProtKB:P00722).
+  scope_notes: 'Representative source: Juers et al. (2001) DOI:10.1021/bi011727i.
+    Primary structures distinguish native, N-terminally substituted and mutant enzyme
+    preparations. Covalent intermediates were trapped with modified substrates, not
+    unmodified lactose in turnover; Glu461 proton transfer, pKa cycling and the detailed
+    reaction coordinate are mechanistic interpretations. Traditional E461/E537 correspond
+    to P00722 E462/E538; a complete historical construct alignment was not performed.
+    The neutral net chemistry C12H22O11 + H2O = 2 C6H12O6 is balanced, without claiming
+    a measured 1:1 product ratio or initial product-anomer measurement. LacZ can also
+    catalyze transgalactosylation; its allolactose branch, lac-operon induction and
+    transport are outside this hydrolysis graph. Bacillus Gal42 and Selenomonas diagnostic
+    assays are separate evidence contexts. The old scope DOI:10.1073/pnas.91.11.4915
+    resolves to an unrelated human lymphoma paper and is withdrawn as mechanism support.
+    Current reviewed P00722 is entry 231/sequence 2; no status promotion is made.'
   nodes:
-  - node_id: beta_galactosidase_activity_trait
-    label: beta-galactosidase activity
-    node_type: TRAIT
-    grounding: traitmech:000148
-    description: Physiological enzyme-activity phenotype in which a cell produces
-      active beta-galactosidase enzymes that hydrolyze lactose into glucose and galactose.
-  - node_id: beta_galactosidase_catalytic_activity
-    label: beta-galactosidase activity
-    node_type: MOLECULAR_FUNCTION
-    grounding: GO:0004565
-    description: Glycosyl hydrolase catalytic activity hydrolyzing O-glycosidic bonds
-      of lactose to produce glucose and galactose (EC 3.2.1.23).
-  - node_id: beta_galactosidase_glucose
-    label: glucose
-    node_type: CHEMICAL
-    grounding: CHEBI:17234
-    description: Free D-glucose monomer released alongside galactose by beta-galactosidase
-      hydrolysis of lactose.
   - node_id: beta_galactosidase_lacz
-    label: beta-galactosidase LacZ
+    label: LacZ-family beta-galactosidase
     node_type: GENE_OR_PROTEIN
     grounding: InterPro:IPR023933
     gene_symbols:
     - lacZ
-    description: Glycoside hydrolase family 2 (GH2) homotetrameric beta-galactosidase
-      (LacZ) that hydrolyzes terminal non-reducing beta-D-galactose residues in lactose
-      and beta-D-galactosides.
+    description: GH2 beta-galactosidase family represented by E. coli LacZ. The studied
+      enzyme is homotetrameric; its substrate-binding and trapped covalent-intermediate
+      structures inform a retaining hydrolysis mechanism. Native family identity does
+      not establish identical substrate specificity in every homolog.
     protein_examples:
     - uniprot_id: UniProtKB:P00722
       protein_label: Beta-galactosidase
@@ -187,57 +247,164 @@ causal_graphs:
       taxon_label: Escherichia coli K-12
       entry_status: REVIEWED
       proteome_id: UP000000625
-      retrieved_on: '2026-10-26'
-      entry_version: 230
+      retrieved_on: '2026-12-13'
+      entry_version: 231
       sequence_version: 2
-      role: LacZ is the Escherichia coli K-12 beta-galactosidase that hydrolyzes terminal
-        non-reducing beta-D-galactose residues in beta-D-galactosides such as lactose
-        and ONPG.
+      role: Reviewed K-12 LacZ reference P00722, 1024 residues, gene lacZ, loci b0344/JW0335,
+        proteome UP000000625, with protein-level evidence. Historical papers number
+        the catalytic glutamates E461/E537; current UniProt maps them to E462/E538.
+        Juers et al. (2001) distinguishes native enzyme, an eight-residue N-terminal
+        substitution, E537Q and F601A preparations. This reference is not an independently
+        authenticated complete historical construct.
       evidence:
       - reference: DOI:10.1002/j.1460-2075.1983.tb01468.x
         snippet: The nucleotide sequence of the lacZ gene coding for beta-galactosidase
           (EC 3.2.1.23) in Escherichia coli has been determined. Beta-Galactosidase
           is predicted to consist of 1023 residues, resulting in a protein with a
           mol. wt. of 116 353 per subunit.
-        notes: Kalnins et al. sequenced the Escherichia coli K-12 lacZ gene encoding
-          beta-galactosidase (UniProtKB:P00722).
+        notes: Kalnins et al. determined an E. coli lacZ sequence and predicted 1023
+          residues. The inspected native abstract does not specify K-12 or establish
+          complete identity with current 1024-residue UniProtKB:P00722. Native UniProt
+          independently provides the K-12 reference identity; historical constructs
+          and numbering remain distinct.
+      - reference: DOI:10.1021/bi011727i
+        snippet: The nucleophile, Glu537, is seen to covalently bind to the galactosyl
+          moiety.
+        notes: 'Abstract and Results pp.14785-14787: crystallographic adducts were
+          trapped with modified substrates, not unmodified lactose in turnover. Paper
+          Glu537 corresponds to current P00722 Glu538 according to the native UniProt
+          reference scope and features. This supports the LacZ mechanism without asserting
+          full assay-allele identity or direct observation of proton transfer.'
+  - node_id: beta_galactosidase_catalytic_activity
+    label: beta-galactosidase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0004565
+    description: Hydrolysis of terminal non-reducing beta-D-galactosyl residues; this
+      graph represents LacZ lactose hydrolysis. The retaining, two-stage glycosyl-enzyme
+      mechanism is supported by structural analogues and earlier biochemical work
+      discussed by Juers et al., with atomic proton-transfer steps remaining interpretations.
+  - node_id: bgal_lactose
+    label: lactose
+    node_type: CHEMICAL
+    grounding: CHEBI:17716
+    description: Beta-D-galactosyl-(1-to4)-D-glucose substrate, C12H22O11. The glucose
+      reducing end is not fixed to one anomer. Lactose binding was imaged using E537Q
+      in traditional paper numbering.
+  - node_id: bgal_water
+    label: water
+    node_type: CHEMICAL
+    grounding: CHEBI:15377
+    description: Hydrolytic acceptor represented by the reaction chemistry. Consumption
+      of one water per lactose is chemical bookkeeping, not directly measured stoichiometry
+      in the inspected structural experiment.
+  - node_id: beta_galactosidase_glucose
+    label: D-glucose
+    node_type: CHEMICAL
+    grounding: CHEBI:17634
+    description: Glucosyl leaving-group product of lactose hydrolysis. The D-glucose
+      class does not fix the initial or equilibrium anomer and is more specific than
+      the former generic glucose grounding.
+  - node_id: bgal_galactose
+    label: D-galactose
+    node_type: CHEMICAL
+    grounding: CHEBI:12936
+    description: Galactosyl product of the hydrolytic branch. The class does not encode
+      a direct measurement of the released product anomer or imply that every LacZ
+      catalytic event produces free galactose rather than a transgalactosylation product.
+  - node_id: beta_galactosidase_activity_trait
+    label: beta-galactosidase activity
+    node_type: TRAIT
+    grounding: traitmech:000148
+    description: A physiological enzyme-activity phenotype in which a cell produces
+      active beta-galactosidases that hydrolyze terminal non-reducing beta-D-galactosyl
+      residues from beta-D-galactosides, as exemplified by lactose hydrolysis to D-glucose
+      and D-galactose.
   edges:
-  - subject: beta_galactosidase_catalytic_activity
-    predicate: confers
-    predicate_id: METPO:2007700
-    object: beta_galactosidase_activity_trait
-    description: Cellular production of active beta-galactosidase detected in chromogenic
-      substrate panels confers the beta-galactosidase activity phenotype.
+  - subject: beta_galactosidase_lacz
+    predicate: has function
+    predicate_id: RO:0000085
+    object: beta_galactosidase_catalytic_activity
+    description: The LacZ-family enzyme carries beta-galactosidase catalytic function.
     evidence:
-    - reference: DOI:10.1128/jcm.22.3.333-335.1985
-      snippet: Selenomonas sputigena was positive for α-galactosidase, β-galactosidase,
-        and α-glucosidase (API ZYM strip) and for α-glucosidase, β-glucosidase, and
-        α-galactosidase (API An-Ident strip).
-      notes: Tanner et al. report Selenomonas sputigena as positive for beta-galactosidase
-        in API ZYM enzyme activity strips.
+    - reference: DOI:10.1021/bi011727i
+      snippet: The nucleophile, Glu537, is seen to covalently bind to the galactosyl
+        moiety.
+      notes: Juers et al. present primary active-site structures supporting the catalytic
+        mechanism. Modified-substrate adducts support the glycosyl-enzyme intermediate;
+        the acid/base and transition-state model is interpretation. Paper E537 is
+        current P00722 E538; preparations and sequence references remain distinct.
+  - subject: beta_galactosidase_catalytic_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: bgal_lactose
+    description: Lactose supplies the beta-D-galactosyl bond hydrolyzed in the represented
+      reaction.
+    evidence:
+    - reference: DOI:10.1021/bi011727i
+      snippet: Stereoview showing lactose bound to the E537Q variant.
+      notes: 'Juers et al., Figure 4a and Table 2: a lactose-bound E537Q complex directly
+        demonstrates substrate recognition. This is a deliberately impaired mutant
+        in traditional paper numbering, not wild-type turnover imaged in real time.
+        The established lactose-hydrolysis reaction is described separately in the
+        Introduction; binding alone does not measure product formation.'
+  - subject: beta_galactosidase_catalytic_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: bgal_water
+    description: Water serves as the acceptor in the hydrolytic branch of the galactosyl-enzyme
+      reaction.
+    evidence:
+    - reference: DOI:10.1021/bi011727i
+      snippet: In the case of hydrolysis, the leaving group diffuses away
+      notes: Juers et al., Overall mechanism p.14792, describe water replacing the
+        leaving group and attacking the galactosyl intermediate. This is their mechanistic
+        interpretation of structures and prior biochemistry; water consumption or
+        isotope incorporation was not directly measured here.
   - subject: beta_galactosidase_catalytic_activity
     predicate: has output
     predicate_id: RO:0002234
     object: beta_galactosidase_glucose
-    description: Beta-galactosidase hydrolyzes the O-glycosidic bonds of lactose to
-      produce glucose and galactose.
+    description: Lactose hydrolysis releases D-glucose as the glucosyl leaving-group
+      product.
     evidence:
-    - reference: DOI:10.3389/fmicb.2021.742300
-      snippet: β-Galactosidase (EC 3.2.1.23), also referred to as lactase, is an important
-        member of glycosyl hydrolase, which can hydrolyze O-glycosidic bonds of lactose
-        by hydrolysis reaction, resulting in the production of glucose and galactose
-      notes: Zhou et al. state that beta-galactosidase (EC 3.2.1.23) hydrolyzes O-glycosidic
-        bonds of lactose resulting in the production of glucose and galactose.
-  - subject: beta_galactosidase_lacz
-    predicate: enables
-    predicate_id: RO:0002327
-    object: beta_galactosidase_catalytic_activity
-    description: Beta-galactosidase LacZ enables beta-galactosidase catalytic activity.
+    - reference: DOI:10.1021/bi011727i
+      snippet: hydrolyze the disaccharide lactose to galactose and glucose
+      notes: 'Juers et al., Introduction p.14781: the lactose reaction is established
+        biochemical context, not a new product-ratio assay. Their primary structures
+        include lactose bound to E537Q, modified covalent intermediates and galactose
+        complexes. D stereochemistry follows the verified lactose identity. No quantitative
+        glucose yield, initial anomer or retention within the active site is asserted.'
+  - subject: beta_galactosidase_catalytic_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: bgal_galactose
+    description: The hydrolytic branch releases D-galactose from the galactosyl-enzyme
+      intermediate.
     evidence:
-    - reference: DOI:10.1002/j.1460-2075.1983.tb01468.x
-      snippet: The nucleotide sequence of the lacZ gene coding for beta-galactosidase
-        (EC 3.2.1.23) in Escherichia coli has been determined. Beta-Galactosidase
-        is predicted to consist of 1023 residues, resulting in a protein with a mol.
-        wt. of 116 353 per subunit.
-      notes: Kalnins et al. determined the nucleotide sequence of Escherichia coli
-        K-12 lacZ encoding beta-galactosidase.
+    - reference: DOI:10.1021/bi011727i
+      snippet: hydrolyze the disaccharide lactose to galactose and glucose
+      notes: 'Juers et al., Introduction p.14781: the lactose reaction is established
+        biochemical context, not a new product-ratio assay. Their primary structures
+        include lactose bound to E537Q, modified covalent intermediates and galactose
+        complexes. Galactose-bound structures use supplied product and do not independently
+        quantify lactose-derived galactose. Transgalactosylation to allolactose is
+        a distinct branch excluded from this hydrolysis graph.'
+  - subject: beta_galactosidase_catalytic_activity
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: beta_galactosidase_activity_trait
+    description: Cellular production of active beta-galactosidase underlies the enzyme-activity
+      phenotype detected by a suitable substrate assay.
+    evidence:
+    - reference: DOI:10.1128/jcm.22.3.333-335.1985
+      snippet: Selenomonas sputigena was positive
+      notes: 'Tanner et al., Results p.334 and Table 1: S. sputigena strain 1304 from
+        a periodontal pocket was beta-galactosidase-positive in API ZYM. Cells were
+        suspended at McFarland 5; strips were incubated for 4 h at 37 C in air, with
+        water controls and tests at least twice. API An-Ident differed. This is a
+        strain- and platform-specific assay, not an identified LacZ enzyme, lactose
+        growth or a species-wide property. Publisher text extraction was inspected;
+        native PDF downloads failed and original image pixels were unavailable. The
+        short ASCII excerpt avoids OCR-corrupted Greek glyphs. The diagnostic organism
+        is independent of the LacZ structural preparation; no protein-family assignment
+        is transferred to S. sputigena.'

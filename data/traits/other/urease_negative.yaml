@@ -34,38 +34,216 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (urease-negative-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T21:45:32Z'
+  curator: codex
+  action: EXPLAIN_NEGATIVE_UREASE_RESPONSE
+  changes: Distinguish fission yeast activation defects from structural enzyme identity.
+    Link low activity to the pH-dependent readout as an inference across studies and
+    reconcile the reference gene aliases.
+  llm_assisted: true
 definition_source: http://purl.obolibrary.org/obo/OMP_0006090
 evidence:
 - reference: DOI:10.5812/chbs-160199
-  snippet: A positive reaction is indicated by the entire liquid medium and the surface
-    of the solid medium turning pink, whereas a negative reaction is characterized
-    by the medium remaining yellow
-  notes: Hafezi and Khamar review the urease-test polarity and interpret an unchanged
-    yellow medium as a negative assay result.
+  snippet: a negative reaction is characterized by the medium remaining yellow
+  notes: Hafezi and Khamar, section 2.3, page 5. The authors describe a colorimetric
+    test whose negative result lacks the alkaline color shift.
 - reference: DOI:10.5812/chbs-160199
-  snippet: Both types contain a phenol red reagent that changes color with pH variations
-  notes: The review describes the pH-indicator readout shared by liquid and solid
-    urease-test media.
+  snippet: phenol red reagent that changes color with pH variations
+  notes: Page 6, continuation of the paragraph across Figure 4. The indicator responds
+    to pH.
 discussions:
 - discussion_id: urease-negative-causal-graph-source-gap
-  prompt: Add primary literature evidence for the absence of urease structural/accessory
-    genes (ureABC/ureDEFG) in urease-negative taxa before considering a mechanism
-    representation.
+  prompt: Which negative scores reflect failed enzyme activation, and which reflect
+    other causes of a weak pH response?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: This record represents a negative diagnostic test-outcome phenotype supported
-    by phenol-red urease medium indicator snippets (DOI:10.5812/chbs-160199) without
-    a canonical example or active enzymatic pathway.
+  - causal_graphs#urease_activation_and_negative_indicator
+  rationale: The yeast studies support an accessory requirement and a dependence on
+    nickel supply. They do not directly compare mutant activity with the color threshold
+    of the phenol red test. Keep any organism-level absence claim separate from an
+    assay score.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.5812/chbs-160199
+  - reference: DOI:10.1007/s00438-002-0769-z
     supports: PARTIAL
-    snippet: A positive reaction is indicated by the entire liquid medium and the
-      surface of the solid medium turning pink, whereas a negative reaction is characterized
-      by the medium remaining yellow
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: the UreF cDNA from soybean
+    explanation: The complementation result supports accessory function in the yeast
+      comparison. It does not specify the test chemistry or establish absence of the
+      structural gene.
+canonical_examples:
+- taxon_id: NCBITaxon:4896
+  taxon_label: Schizosaccharomyces pombe
+  reference: DOI:10.1007/s00438-002-0769-z
+  note: Bacanamwo et al. describe urease-negative mutants of fission yeast. They report
+    complementation of ure3 by a UreF cDNA. The phenotype concerns the tested mutants
+    only. Their abstract does not specify a phenol red readout.
+causal_graphs:
+- graph_id: urease_activation_and_negative_indicator
+  title: Impaired urease activation can leave a pH indicator unchanged
+  description: In fission yeast, impaired accessory function or limited nickel uptake
+    can reduce urease activity. In a phenol red test, too little ammonia to raise
+    the pH can leave the indicator without a pink response.
+  scope_status: MECHANISTIC
+  scope_notes: The yeast studies establish biological routes to low activity. The
+    assay studies establish how the indicator responds. The connection is an inference
+    across studies. The yeast abstracts do not specify this indicator or document
+    a color for each strain. A negative test alone cannot establish gene absence or
+    distinguish an activation defect from low expression or a weak signal.
+  nodes:
+  - node_id: urneg_enzyme
+    label: urease
+    node_type: GENE_OR_PROTEIN
+    description: A nickel-dependent urease can hydrolyze urea after activation.
+    protein_examples:
+    - uniprot_id: UniProtKB:O00084
+      protein_label: Urease
+      taxon_id: NCBITaxon:284812
+      taxon_label: Schizosaccharomyces pombe (strain 972 / ATCC 24843)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 168
+      sequence_version: 1
+      proteome_id: UP000002485
+      role: The strain 972 urease is the reference for the structural enzyme. UniProt
+        calls the gene ure1. NCBI Gene 2542563 calls it ure2 and lists ure1 as an
+        alias. Both records identify SPAC1952.11c. The accession does not identify
+        the accessory mutant.
+      evidence:
+      - reference: DOI:10.1007/s002940050273
+        snippet: it encodes the urease
+        notes: Tange and Niwa, abstract. Their ure1+ designation agrees with the name
+          in O00084. The enzyme sequence matches RefSeq NP_594813.1.
+      - reference: DOI:10.1139/m96-021
+        snippet: The enzyme was intracellular
+        notes: Lubbers et al., abstract. The reviewed entry cites the biochemical
+          characterization of the native yeast enzyme.
+    grounding: InterPro:IPR008221
+  - node_id: urneg_activation
+    label: impaired urease activation
+    node_type: STATE
+    description: An accessory defect can leave too little mature enzyme to support
+      normal activity.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Neither the activation process nor the structural protein identifies
+      the specific failure of maturation in this comparison.
+  - node_id: urneg_nickel
+    label: limited nickel delivery to urease
+    node_type: STATE
+    description: The available nickel supply can constrain urease function in the
+      tested fission yeast background.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The chemical identity of nickel does not capture limited delivery
+      of the cofactor.
+  - node_id: urneg_activity
+    label: urease activity
+    node_type: MOLECULAR_FUNCTION
+    description: Hydrolysis of urea supplies ammonia.
+    grounding: GO:0009039
+  - node_id: urneg_shift
+    label: insufficient alkalinization of the indicator
+    node_type: STATE
+    description: Net ammonia production does not raise the indicator pH enough to
+      show the positive response.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The relevant state is defined relative to the indicator response
+      and the sample background. It does not specify an absolute pH.
+  - node_id: urneg_color
+    label: absence of a pink phenol red response
+    node_type: STATE
+    description: The indicator retains its negative color under the stated test conditions.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A chemical identifier for the indicator omits the observed acid–base
+      response.
+  - node_id: urneg_trait
+    label: urease negative
+    node_type: TRAIT
+    description: The observer records a negative result in an interpretable urease
+      test.
+    grounding: METPO:1007088
+  edges:
+  - subject: urneg_enzyme
+    predicate: enables
+    object: urneg_activity
+    description: The active enzyme catalyzes urea hydrolysis.
+    evidence:
+    - reference: DOI:10.1139/m96-021
+      snippet: The specific activity was 700-800 micromols urea.min-1.mg protein-1
+      notes: Abstract. The authors report a rate of urea turnover for the purified
+        yeast enzyme.
+    - reference: DOI:10.1007/s002940050273
+      snippet: gene product is actually involved in urea metabolism
+      notes: Abstract. The genetic comparison supports the biochemical assignment.
+    predicate_id: RO:0002327
+  - subject: urneg_activation
+    predicate: inhibits
+    object: urneg_activity
+    description: Impaired accessory function can leave cells urease negative despite
+      the distinct role of the structural enzyme.
+    evidence:
+    - reference: DOI:10.1007/s00438-002-0769-z
+      snippet: urease-negative mutants of Schizosaccharomyces pombe
+      notes: The abstract describes the starting phenotypes of the yeast comparisons.
+    - reference: DOI:10.1007/s00438-002-0769-z
+      snippet: an S. pombe ure3 mutation was complemented
+      notes: The reported rescue by UreF supports an activation defect. The ure4 comparison
+        had a different outcome.
+    predicate_id: RO:0002212
+  - subject: urneg_nickel
+    predicate: inhibits
+    object: urneg_activity
+    description: In a separate yeast comparison, reduced nickel uptake left only background
+      urease activity under the reported conditions.
+    evidence:
+    - reference: DOI:10.1074/jbc.M001978200
+      snippet: only background activities of the nickel-dependent cytoplasmic enzyme
+        urease
+      notes: Abstract. The authors report impaired nickel uptake and compare activity
+        under the same conditions.
+    - reference: DOI:10.1074/jbc.M001978200
+      snippet: could not catabolize urea
+      notes: The metabolic phenotype is distinct from a direct observation of indicator
+        color.
+    predicate_id: RO:0002212
+  - subject: urneg_activity
+    predicate: inhibits
+    object: urneg_shift
+    description: Enough activity can produce sufficient ammonia to raise pH. Little
+      activity can leave the response below the indicator threshold.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.13630
+      snippet: Urease generates ammonia and CO2 from urea
+      notes: Introduction, equation 1. This edge follows the alkaline response attributable
+        to ammonia.
+    - reference: DOI:10.1111/1751-7915.13630
+      snippet: ammonia‐mediated pH increase
+      notes: Results on Figure 1. The separate field detector illustrates the chemical
+        link. Its geometry differs from an indicator in the medium.
+    predicate_id: RO:0002212
+  - subject: urneg_shift
+    predicate: contributes to
+    object: urneg_color
+    description: Without sufficient alkalinization the indicator fails to develop
+      the positive pink response.
+    evidence:
+    - reference: DOI:10.5812/chbs-160199
+      snippet: medium turning pink
+      notes: Page 5 and Figure 4. The positive response requires a sufficient pH change.
+    - reference: DOI:10.1111/1751-7915.13630
+      snippet: phenol red indicator
+      notes: Figure 1. The independent method also uses a pH-sensitive detector.
+    predicate_id: RO:0002326
+  - subject: urneg_color
+    predicate: contributes to
+    object: urneg_trait
+    description: A valid comparison without the positive color change is scored negative.
+    evidence:
+    - reference: DOI:10.5812/chbs-160199
+      snippet: remaining yellow
+      notes: Page 5. This criterion applies to the test described in the review.
+    - reference: DOI:10.1111/1751-7915.13630
+      snippet: respective negative controls
+      notes: Figure 2B caption. Comparison with controls helps establish whether the
+        indicator changed above background.
+    predicate_id: RO:0002326

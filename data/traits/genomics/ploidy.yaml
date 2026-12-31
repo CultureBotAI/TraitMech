@@ -1,8 +1,7 @@
 identifier: traitmech:000100
 label: ploidy
-definition: A genomics trait describing the number of complete genome copies per cell;
-  many bacteria and archaea are polyploid, maintaining many chromosome copies that
-  support survival, repair, and large cell size.
+definition: The number of complete chromosome sets in a cell or in a specified chromosome-containing
+  compartment of that cell.
 definition_source: DOI:10.1159/000368855
 trait_category: GENOMICS
 term_kind: CLASS
@@ -17,136 +16,343 @@ xrefs:
 - PATO:0001374
 evidence:
 - reference: DOI:10.1159/000368855
-  notes: Soppa reviews polyploidy in archaea and bacteria and its links to desiccation
-    resistance, giant cell size, and long-term survival.
+  snippet: copies of their chromosome
+  notes: The review describes variation in ploidy across bacteria and archaea. A polyploid
+    cell carries multiple chromosome sets.
 - reference: DOI:10.1073/pnas.0707522105
-  notes: Mendell et al. document extreme polyploidy (tens of thousands of genome copies)
-    in the large bacterium Epulopiscium.
+  snippet: tens of thousands of copies of its genome
+  notes: Estimates in the giant bacterium Epulopiscium illustrate how widely chromosome
+    copy numbers can vary.
+- reference: DOI:10.1128/jb.176.13.3911-3919.1994
+  snippet: ploidy changes during the A. vinelandii growth cycle
+  notes: The authors estimated chromosome equivalents from cellular DNA content. They
+    caution against assuming the same range in nature.
 canonical_examples:
+- taxon_id: NCBITaxon:1140
+  taxon_label: Synechococcus elongatus PCC 7942
+  reference: DOI:10.1128/mBio.00510-19
+  note: Cells contain multiple chromosome copies. Usually only a small subset is undergoing
+    replication at a given time.
 - taxon_id: NCBITaxon:354
   taxon_label: Azotobacter vinelandii
-  note: Model of bacterial polyploidy (accumulates up to ~100 genome copies per cell
-    in stationary phase).
-  reference: PMID:8021173
+  reference: DOI:10.1128/jb.176.13.3911-3919.1994
+  note: In one laboratory growth cycle the estimated DNA content exceeded 100 chromosome
+    equivalents per cell late in stationary phase. The investigators also observed
+    cells with low ploidy.
 causal_graphs:
-- graph_id: ploidy_repair_survival
-  title: Polyploidy supports DNA repair and long-term survival
-  scope_status: NONMECHANISTIC
-  scope_notes: This genomics record is a measurement, genomic-element classification,
-    or population-level descriptor rather than one taxon-specific protein mechanism;
-    contextual protein nodes do not receive token UniProt examples.
-  description: Evidence-backed causal sketch linking multiple genome copies to homologous-recombination
-    repair templates and survival under desiccation and starvation.
+- graph_id: ploidy_replication_partition_and_phosphate_reserves
+  title: Replication and partition of multiple chromosome copies
+  scope_status: MECHANISTIC
+  scope_notes: The two routes come from different organisms. The DnaA mechanism applies
+    to Synechococcus elongatus. The evidence for phosphate storage comes from Haloferax
+    volcanii and comparative observations in other polyploid microbes. Counts of chromosomes
+    undergoing replication, estimates from DNA mass and counts of complete chromosome
+    sets answer different questions. Neither large size nor a particular growth rate
+    follows from ploidy alone.
+  description: In a polyploid cyanobacterium, DnaA helps restrict replication to a
+    few chromosome copies at a time. In a haloarchaeon, cells distribute existing
+    copies to their daughters and break down some of the DNA when phosphate is scarce.
+    Both processes change the number of copies per cell.
   nodes:
   - node_id: ploidy_trait
     label: ploidy
     node_type: TRAIT
+    description: The number of complete chromosome sets in a cell or in a specified
+      chromosome-containing compartment of that cell.
     grounding: traitmech:000100
-    description: Number of complete genome copies per cell.
-  - node_id: dna_recombinational_repair
-    label: recombinational repair of damaged DNA
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0000725
-    description: Homologous recombination using sister chromosome as repair template.
-  - node_id: long_term_survival
-    label: long-term survival
-    node_type: QUALITY
-    description: Persistence under desiccation, starvation, and damage.
-  - node_id: phosphate_starvation
-    label: phosphate starvation
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Absence or limitation of environmental phosphate.
-  - node_id: genome_copy_number
-    label: genome copy number per cell
-    node_type: QUALITY
-    description: Number of chromosomal genome copies maintained per cell.
-  - node_id: dna_phosphate_storage
-    label: genomic DNA as phosphate storage polymer
+  - node_id: dna_replication_initiator
+    label: chromosomal replication initiator DnaA
+    node_type: GENE_OR_PROTEIN
+    description: A bacterial initiator that binds DNA at the origin of replication.
+    gene_symbols:
+    - dnaA
+    protein_examples:
+    - uniprot_id: UniProtKB:Q31P89
+      protein_label: Chromosomal replication initiator protein DnaA
+      gene_symbol: dnaA
+      taxon_id: NCBITaxon:1140
+      taxon_label: Synechococcus elongatus (strain ATCC 33912 / PCC 7942 / FACHB-805)
+      entry_status: REVIEWED
+      proteome_id: UP000889800
+      entry_version: 134
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: Binds the origin of replication and helps control how many chromosome
+        copies replicate at the same time.
+      evidence:
+      - reference: DOI:10.1128/mBio.00510-19
+        snippet: Synechococcus elongatus PCC 7942
+        notes: The study concerns DnaA in the PCC 7942 lineage. The reference sequence
+          corresponds to Synpcc7942_1100.
+    grounding: InterPro:IPR001957
+  - node_id: replication_origin_binding
+    label: DNA replication origin binding
     node_type: MOLECULAR_FUNCTION
-    description: Use of genomic DNA copies as an intracellular phosphate reservoir.
-  - node_id: growth_without_phosphate
-    label: growth in absence of environmental phosphate
-    node_type: TRAIT
-    description: Ability to grow when external phosphate is unavailable.
-  - node_id: segregational_drift
-    label: segregational drift
+    description: Binding of DnaA to the chromosomal origin, oriC.
+    grounding: GO:0003688
+  - node_id: replication_initiation
+    label: DNA replication initiation
     node_type: BIOLOGICAL_PROCESS
-    description: Stochastic segregation of alleles on polyploid replicons during cell
-      division.
-  - node_id: beneficial_allele_loss
-    label: loss of beneficial resistance alleles
+    description: A new round of replication starts on one chromosome copy.
+    grounding: GO:0006270
+  - node_id: asynchronous_initiation
+    label: asynchronous initiation on chromosome copies
+    node_type: STATE
+    description: Different copies in a single cell begin replication at different
+      times.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A general initiation term leaves out the relative timing among
+      multiple chromosomes in one cell.
+  - node_id: chromosome_replication
+    label: DNA replication
     node_type: BIOLOGICAL_PROCESS
-    description: Stochastic loss of beneficial alleles carried on multicopy replicons.
+    description: Completion of replication produces another copy of the chromosome.
+    grounding: GO:0006260
+  - node_id: cell_division
+    label: cell division
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell divides and apportions its contents to daughter cells.
+    grounding: GO:0051301
+  - node_id: number_replicating
+    label: number of chromosomes undergoing replication
+    node_type: QUALITY
+    description: A count of the chromosome copies that a cell is actively replicating
+      at one time.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A replication fork is a structure. The count here refers to chromosomes,
+      each of which can carry more than one fork.
+  - node_id: cell_size
+    label: cell size
+    node_type: QUALITY
+    description: The physical magnitude of the cell. The cyanobacterial study measured
+      cell volume.
+    grounding: PATO:0000117
+  - node_id: phosphate_response
+    label: cellular response to phosphate starvation
+    node_type: BIOLOGICAL_PROCESS
+    description: Changes in chromosome use when cells lack an external source of phosphate.
+    grounding: GO:0016036
+  - node_id: chromosome_partition
+    label: chromosome segregation
+    node_type: BIOLOGICAL_PROCESS
+    description: Distribution of existing chromosome copies to daughter cells.
+    grounding: GO:0007059
+  - node_id: chromosome_breakdown
+    label: breakdown of some chromosome copies
+    node_type: BIOLOGICAL_PROCESS
+    description: Cells degrade part of their chromosomal DNA while retaining other
+      copies.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The substrate is a subset of the chromosome copies in a polyploid
+      cell. A general DNA degradation term would include extracellular DNA.
+  - node_id: phosphate_reserve
+    label: phosphate stored in genomic DNA
+    node_type: CAPACITY
+    description: Phosphate in the DNA backbone can serve as an internal reserve in
+      some polyploid cells.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The proposed reserve consists of phosphate bound in chromosomal
+      DNA. A free phosphate ion is a different chemical species.
+  - node_id: growth_phase
+    label: stage of the population growth cycle
+    node_type: EXPERIMENTAL_FACTOR
+    description: The stage at which investigators measured DNA content in a bacterial
+      population.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Population growth phase describes the sampling context. Cell
+      division refers to an individual event.
   edges:
-  - subject: ploidy_trait
+  - subject: dna_replication_initiator
     predicate: enables
-    object: dna_recombinational_repair
-    description: Extra genome copies provide templates for recombinational repair
-      of DNA damage.
+    object: replication_origin_binding
+    description: DnaA binds the origin in the cyanobacterial chromosome.
     evidence:
-    - reference: DOI:10.1159/000368855
-      notes: Soppa reviews polyploidy supporting damage tolerance via redundant chromosomes.
+    - reference: DOI:10.1128/mBio.00510-19
+      snippet: oriC-binding activity
+      notes: The investigators measured origin binding separately from the amount
+        of DnaA.
     predicate_id: RO:0002327
-  - subject: ploidy_trait
+  - subject: replication_origin_binding
     predicate: contributes to
-    object: long_term_survival
-    description: Polyploidy underpins desiccation resistance and large cell sizes
-      observed in extreme polyploid lineages.
+    object: replication_initiation
+    description: Recognition of the origin helps initiate replication in Synechococcus
+      elongatus.
+    evidence:
+    - reference: DOI:10.1128/mBio.00510-19
+      snippet: replication requires DnaA
+      notes: The authors identify oriC as the initiation site.
+    - reference: DOI:10.1111/j.1365-2958.2012.07971.x
+      snippet: replication starts bidirectionally from a single ori
+      notes: Mapping of newly synthesized DNA places the origin upstream of dnaN in
+        a PCC 7942 derivative.
+    predicate_id: RO:0002326
+  - subject: replication_initiation
+    predicate: part of
+    object: chromosome_replication
+    description: Initiation marks the start of DNA synthesis on a particular chromosome
+      copy.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2012.07971.x
+      snippet: replication is initiated asynchronously
+      notes: The analysis distinguished initiation on individual chromosome copies.
+    predicate_id: biolink:part_of
+  - subject: replication_initiation
+    predicate: associated with
+    object: asynchronous_initiation
+    description: Initiation times differ even among the chromosomes of one cell.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2012.07971.x
+      snippet: among the multi-copy chromosomes
+      notes: The authors distinguish variation within a single cell from variation
+        between cells.
+    predicate_id: biolink:associated_with
+  - subject: dna_replication_initiator
+    predicate: regulates
+    object: number_replicating
+    description: The activity of DnaA limits how many copies replicate at once in
+      this cyanobacterium.
+    evidence:
+    - reference: DOI:10.1128/mBio.00510-19
+      snippet: regulated by DnaA
+      notes: The study distinguishes the number of replicating chromosomes from the
+        number already present.
+    predicate_id: RO:0002211
+  - subject: asynchronous_initiation
+    predicate: associated with
+    object: number_replicating
+    description: A cell with several chromosome copies usually replicates only one
+      or a few of them at a time.
+    evidence:
+    - reference: DOI:10.1128/mBio.00510-19
+      snippet: only one or two chromosomes
+      notes: The observation concerns the subset undergoing replication.
+    predicate_id: biolink:associated_with
+  - subject: chromosome_replication
+    predicate: contributes to
+    object: ploidy_trait
+    description: Completed rounds of replication add copies. Ploidy also depends on
+      how many copies a daughter cell inherits.
+    evidence:
+    - reference: DOI:10.1128/mBio.00510-19
+      snippet: chromosomal copy number per cell
+      notes: The authors link an increase in the number of replicating chromosomes
+        to a subsequent increase in total copy number.
+    predicate_id: RO:0002326
+  - subject: chromosome_replication
+    predicate: associated with
+    object: cell_division
+    description: In the cyanobacterial population, the peak of DNA synthesis preceded
+      the peak of cell division.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2012.07971.x
+      snippet: precedes that of cell division
+      notes: The peaks describe the population. They do not imply synchronous replication
+        of the copies within a cell.
+    predicate_id: biolink:associated_with
+  - subject: ploidy_trait
+    predicate: associated with
+    object: cell_size
+    description: Larger cells often contain more chromosome copies. An increase in
+      copy number alone need not enlarge a cell.
     evidence:
     - reference: DOI:10.1073/pnas.0707522105
-      notes: Mendell et al. document extreme polyploidy in Epulopiscium supporting
-        giant cell size.
+      snippet: positively correlated with Epulopiscium cell size
+      notes: The single-cell measurements establish a correlation. The authors propose
+        that peripheral genomes might aid local responses.
+    - reference: DOI:10.1128/mBio.00510-19
+      snippet: similar growth rates
+      notes: The cyanobacterial comparison found similar cell volumes and growth rates
+        despite different chromosome counts.
+    predicate_id: biolink:associated_with
+  - subject: growth_phase
+    predicate: associated with
+    object: ploidy_trait
+    description: The estimated number of chromosome equivalents varied during the
+      growth cycle of Azotobacter vinelandii.
+    evidence:
+    - reference: DOI:10.1128/jb.176.13.3911-3919.1994
+      snippet: probably over 100 chromosome equivalents per cell
+      notes: This estimate concerns late stationary phase. A DNA content measurement
+        can include partially replicated chromosomes.
+    - reference: DOI:10.1128/jb.176.13.3911-3919.1994
+      snippet: may not exist outside the laboratory
+      notes: The extent of the change depended on the growth environment.
+    predicate_id: biolink:associated_with
+  - subject: chromosome_partition
+    predicate: part of
+    object: cell_division
+    description: Haloferax volcanii can apportion its existing chromosome copies among
+      daughter cells.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0094819
+      snippet: cells multiply by distributing
+      notes: The authors distinguish partition of chromosomes from their degradation.
+    predicate_id: biolink:part_of
+  - subject: chromosome_partition
+    predicate: contributes to
+    object: ploidy_trait
+    description: Partitioning existing copies during successive divisions reduces
+      the number per cell when replication does not keep pace.
+    evidence:
+    - reference: DOI:10.3390/microorganisms11092267
+      snippet: reducing the genome copy number per cell
+      notes: This interpretation concerns multiplication without an external phosphate
+        supply.
+    - reference: DOI:10.1371/journal.pone.0094819
+      snippet: distributing as well as by degrading
+      notes: Both processes contributed to chromosome depletion in the archaeon.
     predicate_id: RO:0002326
-  - subject: phosphate_starvation
-    predicate: decreases
-    object: genome_copy_number
-    description: Polyploid prokaryotes reduce chromosomal copy number under phosphate
+  - subject: chromosome_breakdown
+    predicate: part of
+    object: phosphate_response
+    description: Haloferax volcanii degrades some chromosomal DNA during phosphate
       starvation.
     evidence:
-    - reference: DOI:10.3390/microorganisms11092267
-      notes: All five characterized polyploid prokaryotic species grow without environmental
-        phosphate by reducing genome copy numbers.
-    predicate_id: RO:0002212
-  - subject: genome_copy_number
-    predicate: confers
-    object: growth_without_phosphate
-    description: Consuming extra genome copies as a phosphate source confers growth
-      in the absence of external phosphate; monoploid E. coli cannot.
+    - reference: DOI:10.1371/journal.pone.0094819
+      snippet: degrading their chromosomes
+      notes: Measurements distinguished loss of chromosomal material from redistribution
+        of existing ribosomes.
+    predicate_id: biolink:part_of
+  - subject: chromosome_breakdown
+    predicate: contributes to
+    object: ploidy_trait
+    description: Breakdown reduces the pool of chromosome copies available to the
+      cells.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0094819
+      snippet: chromosome depleted cells
+      notes: The authors observed a return to higher ploidy when phosphate was available
+        again.
+    predicate_id: RO:0002326
+  - subject: chromosome_breakdown
+    predicate: associated with
+    object: phosphate_reserve
+    description: The authors propose that DNA breakdown releases stored phosphate
+      for other uses.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0094819
+      snippet: stored in DNA
+      notes: The phosphate source is an inference from the measurements of DNA and
+        ribosomes.
+    - reference: DOI:10.1159/000368855
+      snippet: DNA as a phosphate storage polymer
+      notes: The review describes a possible use of genomic DNA beyond its genetic
+        function.
+    predicate_id: biolink:associated_with
+  - subject: phosphate_reserve
+    predicate: contributes to
+    object: cell_division
+    description: Phosphate from genomic DNA may help sustain a limited number of cell
+      divisions without an external supply.
     evidence:
     - reference: DOI:10.3390/microorganisms11092267
-      notes: Multiple polyploid prokaryotes grow without external phosphate by reducing
-        intracellular genome copy number; monoploid E. coli showed no growth without
-        phosphate.
-    predicate_id: METPO:2007700
-  - subject: genome_copy_number
-    predicate: has function
-    object: dna_phosphate_storage
-    description: Genomic DNA copies act as a phosphate storage polymer that can be
-      consumed under starvation.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11092267
-      notes: Genomic DNA acts as a phosphate storage polymer in polyploid prokaryotes.
-    predicate_id: RO:0000085
-  - subject: ploidy_trait
-    predicate: increases
-    object: segregational_drift
-    description: Higher ploidy increases stochastic segregation of alleles on polyploid
-      replicons during division.
-    evidence:
-    - reference: DOI:10.1371/journal.pgen.1010829
-      notes: Alleles on polyploid replicons segregate stochastically during cell division,
-        termed segregational drift; shown with experiments and modeling.
-    predicate_id: RO:0002213
-  - subject: segregational_drift
-    predicate: causes
-    object: beneficial_allele_loss
-    description: Segregational drift drives frequent loss of beneficial resistance
-      alleles on multicopy replicons.
-    evidence:
-    - reference: DOI:10.1371/journal.pgen.1010829
-      notes: Resistance alleles in polyploid elements are lost frequently versus monoploid
-        elements due to segregational drift.
-    predicate_id: biolink:causes
+      snippet: absence of an external phosphate source
+      notes: The comparative study links continued multiplication to a fall in copy
+        number.
+    - reference: DOI:10.1371/journal.pone.0094819
+      snippet: under phosphate starvation
+      notes: The archaeal measurements support the proposed role of DNA as a reserve.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-06-05T00:00:00Z'
   curator: claude
@@ -199,4 +405,12 @@ curation_history:
   changes: 'Ontology exact-match review (2026-08-25): approved exact xref(s): PATO:0001374.
     Evidence is predicate-scoped in the versioned ontology snapshots; OAK cross-checked
     direct data, and OLS4 spot-checked release deltas and disputed hits.'
+  llm_assisted: true
+- timestamp: '2026-12-18T20:21:01Z'
+  curator: codex
+  action: TRACE_PLOIDY_THROUGH_REPLICATION_PARTITION_AND_CHROMOSOME_LOSS
+  changes: Connect DnaA binding and asynchronous initiation to chromosome copy number
+    in a cyanobacterium. Use independent evidence for the contributions of partition
+    and DNA breakdown in a haloarchaeon. Correct the interpretation of cell size and
+    of DNA content estimates at different stages of growth.
   llm_assisted: true

@@ -1,8 +1,8 @@
 identifier: METPO:1000478
 label: pH delta high
-definition: A pH delta phenotype with a growth-supporting pH breadth of approximately
-  5–9 pH units, characteristic of euryphilic pH-tolerance physiology.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH delta phenotype in which the highest and lowest external pH values
+  that support growth differ by approximately 5 to 9 pH units.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,198 +13,93 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: pH homeostasis
-  notes: pH-homeostasis review supports very broad pH-homeostasis as a hallmark of
-    generalist pH-tolerance physiology.
-- reference: DOI:10.1016/j.tim.2007.02.005
-  snippet: proton motive force
-  notes: pH-homeostasis review supports robust proton extrusion and import machinery
-    as the basis of very broad pH-tolerance.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 6 categories (<1, ≥1-2, ≥2-3, ≥3-4, ≥4-5, ≥5-9)
+  notes: Table 1 lists six classes for the difference between growth limits. This
+    record uses the boundary conventions of the pinned METPO release.
+- reference: DOI:10.1007/s10482-015-0542-z
+  snippet: designated strain AFM 10111(T)
+  notes: The study identifies the isolate from Dead Sea sediment and places it in
+    Amycolatopsis flava.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of the pH range in which a strain can grow
+  notes: The later release uses different class limits. Both releases calculate the
+    width from the growth interval.
 canonical_examples:
 - taxon_id: NCBITaxon:486505
   taxon_label: Amycolatopsis flava
   reference: DOI:10.1007/s10482-015-0542-z
-  note: Amycolatopsis flava AFM 10111T grew from pH 5 to 12, a seven-unit breadth
-    wholly inside the approximately 5-9 pH-unit bin.
+  note: Amycolatopsis flava AFM 10111 grew from pH 5 to pH 12. The difference between
+    the limits is seven pH units.
 causal_graphs:
-- graph_id: ph_delta_high_euryphilic_breadth
-  title: pH-delta-high euryphilic breadth
+- graph_id: external_ph_breadth_in_amycolatopsis_flava_afm10111
+  title: Growth across seven pH units in Amycolatopsis flava AFM 10111
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking maximal pH-homeostasis flexibility to a pH
-    growth breadth of approximately 5–9 pH units.
+  scope_notes: The pH interval gives no single optimum and does not show that the
+    isolate grew at every combination of salinity and pH. The study does not assign
+    this width to a specific homeostasis mechanism.
+  description: The reported interval extends from pH 5 to pH 12. Its width is seven
+    pH units. The authors report an independent range of sodium chloride concentrations
+    for this isolate.
   nodes:
-  - node_id: ph_delta_high_trait
+  - node_id: ph_delta_high
     label: pH delta high
     node_type: TRAIT
+    description: A pH delta phenotype in which the highest and lowest external pH
+      values that support growth differ by approximately 5 to 9 pH units.
     grounding: METPO:1000478
-    description: pH growth-supporting breadth approximately 5–9 pH units.
   - node_id: ph_delta
     label: pH delta
     node_type: TRAIT
+    description: The highest external pH supporting growth minus the lowest, in pH
+      units.
     grounding: METPO:1000232
-    description: Breadth of the growth-supporting external pH range.
-  - node_id: maximal_ph_homeostasis
-    label: maximal pH-homeostasis flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Combined proton-extrusion and Na+/H+ antiport flexibility supporting
-      growth across an extreme pH span.
-  - node_id: na_h_antiporters
-    label: Na+/H+ antiporters
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Sodium:proton antiporters, core regulators of cytoplasmic pH across
-      changing external pH.
-  - node_id: cytoplasmic_ph_homeostasis
-    label: cytoplasmic pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of near-neutral internal pH despite external pH variation.
-    grounding: GO:0051453
-  - node_id: respiratory_proton_pumps
-    label: respiratory proton-pumping enzymes
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Electron-transport-chain proton pumps that control proton flux during
-      pH stress.
-  - node_id: f0f1_atpase
-    label: F0F1-ATPase
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Proton-translocating ATP synthase contributing to proton extrusion/uptake
-      in pH homeostasis.
-  - node_id: metabolite_decarboxylation
-    label: metabolite decarboxylation pathways
-    node_type: PATHWAY
-    description: Proton-consuming decarboxylation pathways that reduce intracellular
-      acidification.
-  - node_id: cytoplasmic_buffering_capacity
-    label: cytoplasmic buffering capacity
-    node_type: CAPACITY
-    description: Intracellular buffering that limits pH swings in the bacterial cytoplasm.
-  - node_id: near_neutral_cytoplasmic_ph
-    label: near-neutral cytoplasmic pH
-    node_type: QUALITY
-    description: Internal pH maintained near 7.5 while external pH varies.
-  - node_id: growth_external_ph_5_5_9
-    label: growth across external pH 5.5-9.0
+  - node_id: ph_range
+    label: pH range
     node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
     grounding: METPO:1000332
-    description: Growth supported across the neutralophile external pH range ~5.5-9.0.
-  - node_id: constant_pmf
-    label: constant proton motive force
-    node_type: BIOLOGICAL_PROCESS
-    description: Relatively constant PMF maintained across external pH changes.
-  - node_id: membrane_lipid_porin_changes
-    label: membrane lipid/porin composition changes
-    node_type: BIOLOGICAL_PROCESS
-    description: Structural changes in membrane lipids and porins during pH stress.
-  - node_id: inward_proton_leakage
-    label: inward proton leakage
-    node_type: BIOLOGICAL_PROCESS
-    description: Passive inward flux of protons that acidifies the cytoplasm.
+  - node_id: external_ph
+    label: external pH
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The pH of the medium in the reported growth study.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: maximal_ph_homeostasis
-    predicate: confers
-    object: ph_delta_high_trait
-    description: Maximal pH-homeostasis flexibility yields an extreme pH-delta breadth.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: The authors report growth at external pH values from 5 to 12.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: proton motive force
-      notes: Supports maximal pH-homeostasis flexibility as the basis of euryphilic
-        breadth.
-    predicate_id: METPO:2007700
-  - subject: ph_delta_high_trait
+    - reference: DOI:10.1007/s10482-015-0542-z
+      snippet: The isolate grew at 20-35 °C, pH 5-12
+      notes: The statement supplies two pH endpoints for the same isolate. The temperature
+        values are reported separately.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: Subtracting the lower limit of pH 5 from the upper limit of pH 12
+      gives seven pH units.
+    evidence:
+    - reference: DOI:10.1007/s10482-015-0542-z
+      snippet: pH 5-12 and with 1-30 % NaCl
+      notes: The calculation uses the pH limits. The adjacent percentage range concerns
+        sodium chloride.
+    predicate_id: METPO:2007500
+  - subject: ph_delta_high
     predicate: is a
     object: ph_delta
-    description: pH delta high is a quantitative bin of the pH-delta phenotype.
+    description: The observed width of seven units falls between five and nine pH
+      units.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH homeostasis
-      notes: Supports the 5–9 unit breadth as a value within the pH-delta distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: 'calculated from pH_Range trait: max–min value'
+      notes: The pH delta row of Table 1 defines the calculation. The optimum and
+        growth interval have separate rows.
     predicate_id: rdfs:subClassOf
-  - subject: na_h_antiporters
-    predicate: contributes to
-    object: ph_delta_high_trait
-    description: Na+/H+ antiport is a core regulator of cytoplasmic pH across changing
-      external pH.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Key regulators of bacterial pH homeostasis are Na+/H+ and K+/H+ antiporters.
-    predicate_id: RO:0002326
-  - subject: respiratory_proton_pumps
-    predicate: helps maintain
-    object: cytoplasmic_ph_homeostasis
-    description: Electron-transport proton pumps counteract pH stress by controlling
-      proton flux.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Proton-pumping enzymes (electron transport components) are major homeostasis
-        regulators.
-  - subject: f0f1_atpase
-    predicate: contributes to
-    object: ph_delta_high_trait
-    description: F0F1-ATPase participates in pH homeostasis via proton extrusion or
-      uptake.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: F0F1-ATPase is named among key regulators of bacterial pH homeostasis.
-    predicate_id: RO:0002326
-  - subject: metabolite_decarboxylation
-    predicate: contributes to
-    object: ph_delta_high_trait
-    description: Proton-consuming decarboxylation pathways support broad pH tolerance.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Metabolite decarboxylation pathways are key regulators of pH homeostasis.
-    predicate_id: RO:0002326
-  - subject: cytoplasmic_buffering_capacity
-    predicate: stabilizes
-    object: cytoplasmic_ph_homeostasis
-    description: High buffering capacity limits pH swings, enabling broader pH tolerance.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Internal pH kept ~7.0-7.5 as buffers absorb fluctuations.
-  - subject: near_neutral_cytoplasmic_ph
-    predicate: confers
-    object: growth_external_ph_5_5_9
-    description: Neutralophiles maintain narrow internal pH while growing over a broad
-      external range.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: Neutralophiles grow at external pH ~5.5-9.0 while maintaining cytoplasmic
-        pH ~7.5-7.7.
-    predicate_id: METPO:2007700
-  - subject: constant_pmf
-    predicate: supports
-    object: ph_delta_high_trait
-    description: A relatively constant PMF across external pH is a hallmark of broad
-      pH tolerance.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: PMF of neutralophilic bacteria kept relatively constant over pH 5 to
-        8.
-  - subject: membrane_lipid_porin_changes
-    predicate: decreases
-    object: inward_proton_leakage
-    description: Membrane/porin composition changes lower proton leak during acid
-      stress.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: Membrane lipid and porin composition changes minimize inward proton leakage
-        during acid stress.
-    predicate_id: RO:0002212
 curation_history:
 - timestamp: '2026-05-05T01:35:46.840309+00:00'
   curator: seed_from_metpo
@@ -333,4 +228,10 @@ curation_history:
     canonical example(s): Amycolatopsis flava (NCBITaxon:486505; DOI:10.1007/s10482-015-0542-z).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:24Z'
+  curator: codex
+  action: VERIFY_SEVEN_PH_UNITS_OF_GROWTH_IN_AMYCOLATOPSIS
+  changes: Use the two external pH limits for AFM 10111 and keep the salinity and
+    temperature measurements separate. Distinguish the breadth from a pH optimum.
   llm_assisted: true

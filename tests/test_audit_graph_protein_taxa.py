@@ -230,6 +230,20 @@ def test_unreviewed_example_requires_proteome_id():
     assert "UNREVIEWED_EXAMPLE_MISSING_PROTEOME" in row["unmet_requirements"]
 
 
+def test_unreviewed_structure_route_preserves_primary_evidence_and_version_requirements():
+    example = _example(entry_status="UNREVIEWED", experimental_structure="PDB:2YNK")
+    node = {"node_id": "p", "label": "Wzi", "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR026950", "protein_examples": [example]}
+    assert _row(_record(node=node))["status"] == "PASS"
+    example["sequence_version"] = None
+    assert "EXPERIMENTAL_STRUCTURE_MISSING_VERSIONS" in _row(_record(node=node))["unmet_requirements"]
+    example["sequence_version"] = 1
+    example["evidence"][0]["reference"] = "https://rest.uniprot.org/uniprotkb/Q8GNN6.json"
+    assert "EXPERIMENTAL_STRUCTURE_MISSING_PRIMARY_EVIDENCE" in _row(_record(node=node))["unmet_requirements"]
+    example["experimental_structure"] = "AlphaFold:Q8GNN6"
+    assert "EXPERIMENTAL_STRUCTURE_INVALID_ID" in _row(_record(node=node))["unmet_requirements"]
+
+
 def test_gene_or_operon_primary_node_does_not_satisfy_protein_coverage():
     node = {
         "node_id": "ars_operon",

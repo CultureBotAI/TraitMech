@@ -137,7 +137,7 @@ def _graph_for_template(graph: dict[str, Any]) -> dict[str, Any]:
                        + slug + ".html",
             })
 
-    return {
+    rendered = {
         "graph_id": graph.get("graph_id") or "causal-graph",
         "title": graph.get("title") or "Causal graph",
         "description": graph.get("description"),
@@ -150,6 +150,9 @@ def _graph_for_template(graph: dict[str, Any]) -> dict[str, Any]:
         "protein_example_rows": protein_example_rows,
         "pathway_context_rows": pathway_context_rows,
     }
+    if graph.get("physical_driver"):
+        rendered["physical_driver"] = _node_label(node_by_id, graph["physical_driver"])
+    return rendered
 
 
 def _node_label(node_by_id: dict[str, dict[str, Any]], node_id: str) -> str:

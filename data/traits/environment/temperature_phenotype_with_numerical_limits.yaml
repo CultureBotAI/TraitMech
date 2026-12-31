@@ -2,188 +2,147 @@ identifier: METPO:1000533
 label: temperature phenotype with numerical limits
 definition: A phenotype characterized by specific temperature values or ranges that
   define growth or activity limits.
-definition_source: DOI:10.1016/s0300-9629(97)00003-0
+definition_source: DOI:10.1264/jsme2.me20074
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000059
 evidence:
-- reference: DOI:10.1016/s0300-9629(97)00003-0
-  snippet: adapted to environments of high temperature
-  notes: Thermophile-adaptation review supports temperature as the quantitative axis
-    defining psychrophile, mesophile, and thermophile classification.
-- reference: DOI:10.1038/sj.embor.7400662
-  snippet: growing well at temperatures around the freezing point of water
-  notes: Psychrophile review supports the low end of the temperature axis as a distinct
-    quantitative phenotype.
+- reference: DOI:10.1264/jsme2.me20074
+  snippet: minimum, optimum, and maximum growth temperatures
+  notes: TEMPURA tracks the three values separately for prokaryotic strains.
+- reference: DOI:10.1099/ijsem.0.000883
+  snippet: higher than that at the depth of its isolation
+  notes: The optimum for the marine isolate differed from its environmental temperature.
 canonical_examples:
-- taxon_id: NCBITaxon:2325
-  taxon_label: Thermoanaerobacter kivui
-  reference: DOI:10.3389/fmicb.2023.1265216
-  note: The study reports a 39 degrees C lower growth boundary, ancestral 66 degrees
-    C optimum, and evolved 60 degrees C optimum for Thermoanaerobacter kivui, directly
-    separating cardinal temperature values.
+- taxon_id: NCBITaxon:1655491
+  taxon_label: Leeuwenhoekiella nanhaiensis
+  reference: DOI:10.1099/ijsem.0.000883
+  note: Strain G18 grew over 4–40 °C, with the best growth at 28–32 °C. Its optimum
+    exceeded the temperature at the collection depth. The field and growth temperatures
+    describe different observations.
 causal_graphs:
-- graph_id: temperature_phenotype_numerical_axis
-  title: Temperature phenotype numerical-limits axis
+- graph_id: growth_temperatures_and_their_meanings
+  title: Growth limits, optimum and thermal breadth
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking ambient temperature to the three numerical-limit
-    measurement types (optimum, range, delta) that together classify psychrophile,
-    mesophile, and thermophile physiology.
+  scope_notes: These examples concern microbial growth. The temperature of isolation,
+    survival after heat exposure and the activity optimum of a purified enzyme answer
+    different questions. A temperature record alone does not identify a cellular response
+    to heat or cold.
+  description: A strain can have a reported interval of growth temperatures, a best
+    temperature within that interval, and a breadth calculated from the endpoints.
+    The marine isolate G18 grew best above the temperature of its collection site.
   nodes:
-  - node_id: temperature_phenotype_trait
+  - node_id: thermal_growth_phenotype
     label: temperature phenotype with numerical limits
     node_type: TRAIT
+    description: A phenotype characterized by specific temperature values or ranges
+      that define growth or activity limits.
     grounding: METPO:1000533
-    description: Phenotype defined by a numerical ambient-temperature descriptor.
-  - node_id: ambient_temperature_axis
-    label: ambient temperature axis
+  - node_id: temperature
+    label: temperature
     node_type: ENVIRONMENTAL_FACTOR
-    description: Ambient temperature as a continuous environmental variable.
-  - node_id: temperature_optimum
-    label: temperature optimum
-    node_type: TRAIT
-    grounding: METPO:1000304
-    description: Temperature supporting the most efficient growth.
+    description: The temperature surrounding the organism during the growth observation.
+    grounding: PATO:0000146
   - node_id: temperature_range
     label: temperature range
     node_type: TRAIT
+    description: The interval between the reported lower and upper temperatures supporting
+      growth.
     grounding: METPO:1000306
-    description: Span of temperatures supporting growth.
+  - node_id: temperature_optimum
+    label: temperature optimum
+    node_type: TRAIT
+    description: The temperature or temperatures at which the organism grows best.
+    grounding: METPO:1000304
   - node_id: temperature_delta
     label: temperature delta
     node_type: TRAIT
+    description: The upper growth temperature minus the lower growth temperature,
+      measured for one strain.
     grounding: METPO:1000303
-    description: Breadth (max − min) of the growth-supporting temperature range.
-  - node_id: membrane_cooling_rigidification
-    label: membrane rigidification during cooling
-    node_type: BIOLOGICAL_PROCESS
-    description: Cooling-induced ordering of the membrane lipid bilayer toward a gel-like
-      state.
-  - node_id: desk_desr_signaling
-    label: DesK/DesR two-component signaling
-    node_type: BIOLOGICAL_PROCESS
-    description: Two-component signal transduction that senses membrane state and
-      triggers lipid remodeling.
-  - node_id: fatty_acid_desaturase_activity
-    label: fatty acid desaturase activity
-    node_type: MOLECULAR_FUNCTION
-    description: Enzymatic introduction of double bonds into membrane fatty acids.
-  - node_id: fatty_acid_unsaturation
-    label: fatty acid unsaturation
-    node_type: QUALITY
-    description: Degree of double-bond content in membrane fatty acyl chains.
-  - node_id: membrane_fluidity
-    label: membrane fluidity
-    node_type: QUALITY
-    description: Physical fluidity state of the lipid bilayer, maintained across temperatures
-      by homeoviscous adaptation.
-    grounding: METPO:1007505
-  - node_id: growth_at_low_temperature
-    label: growth at low temperature
-    node_type: TRAIT
-    description: Capacity to grow near the low-temperature boundary of the thermal
-      range.
-  - node_id: cold_adapted_enzymes
-    label: cold-adapted enzymes
-    node_type: GENE_OR_PROTEIN
+  - node_id: isolation_temperature
+    label: temperature at the site of isolation
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The temperature where an organism was collected.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Proteins with structural adaptations conferring activity at low temperature.
-  - node_id: high_catalytic_efficiency_low_temp
-    label: high catalytic efficiency at low temperature
-    node_type: MOLECULAR_FUNCTION
-    description: Elevated catalytic turnover of enzymes operating at low temperature.
+    grounding_notes: PATO:0000146 describes temperature without distinguishing a field
+      observation from the growth comparison.
+  - node_id: strain_in_the_comparison
+    label: strain examined for growth
+    node_type: EXPERIMENTAL_FACTOR
+    description: The identity that links the reported temperatures to a particular
+      organism.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A single taxon identifier would limit this node to one of the
+      strains. The measurement concerns the strain examined in each study.
   edges:
-  - subject: ambient_temperature_axis
+  - subject: temperature
     predicate: defines
-    object: temperature_phenotype_trait
-    description: Ambient temperature is the quantitative axis defining temperature
-      phenotypes.
+    object: thermal_growth_phenotype
+    description: Temperature is the physical variable whose values characterize growth
+      in these records.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports ambient temperature as the descriptor axis for microbial temperature
-        phenotypes.
+    - reference: DOI:10.1264/jsme2.me20074
+      snippet: diversity in their growth temperatures
+      notes: The database describes variation in microbial growth temperatures.
     predicate_id: METPO:2007500
-  - subject: temperature_optimum
-    predicate: is a
-    object: temperature_phenotype_trait
-    description: Temperature optimum is a numerical-limit temperature phenotype.
+  - subject: strain_in_the_comparison
+    predicate: associated with
+    object: thermal_growth_phenotype
+    description: The identity of the strain accompanies its growth temperatures.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports temperature optima as the set-point at which membrane and protein
-        adaptations maintain growth.
-    predicate_id: rdfs:subClassOf
+    - reference: DOI:10.1264/jsme2.me20074
+      snippet: 8,639 prokaryotic strains
+      notes: The catalog organizes growth data by strain.
+    predicate_id: biolink:associated_with
   - subject: temperature_range
     predicate: is a
-    object: temperature_phenotype_trait
-    description: Temperature range is a numerical-limit temperature phenotype.
+    object: thermal_growth_phenotype
+    description: A temperature interval records where growth was reported.
     evidence:
-    - reference: DOI:10.1038/sj.embor.7400662
-      snippet: growing well at temperatures around the freezing point of water
-      notes: Supports temperature ranges as the span of temperatures sustaining growth.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: temperatures ranging from 10 to 45 °C
+      notes: The lower and upper values for NTOU-MSR1 are both reported.
     predicate_id: rdfs:subClassOf
+  - subject: temperature_optimum
+    predicate: is a
+    object: thermal_growth_phenotype
+    description: A temperature optimum records where growth was best.
+    evidence:
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: optimally at 30 °C
+      notes: The optimum for the same bacterium lies within the interval.
+    predicate_id: rdfs:subClassOf
+  - subject: temperature_range
+    predicate: associated with
+    object: temperature_delta
+    description: The endpoints of a single strain’s interval determine its breadth.
+    evidence:
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: ranging from 10 to 45 °C
+      notes: Subtracting 10 from 45 gives a calculated width of 35 °C.
+    predicate_id: biolink:associated_with
   - subject: temperature_delta
     predicate: is a
-    object: temperature_phenotype_trait
-    description: Temperature delta is a numerical-limit temperature phenotype.
+    object: thermal_growth_phenotype
+    description: Thermal breadth is also expressed in temperature units.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports temperature delta as a derived breadth descriptor over the temperature
-        axis.
+    - reference: DOI:10.1099/ijsem.0.000883
+      snippet: G18T grew at 4-40 °C
+      notes: For G18 the endpoint difference is 36 °C. The authors report the endpoints.
     predicate_id: rdfs:subClassOf
-  - subject: membrane_cooling_rigidification
-    predicate: activates
-    object: desk_desr_signaling
-    description: Membrane rigidification during cooling activates two-component cold-sensing
-      signaling.
+  - subject: isolation_temperature
+    predicate: associated with
+    object: temperature_optimum
+    description: The site temperature and the optimum can differ even for the same
+      isolate.
     evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Membrane-based cold sensing occurs via modification of the liquid-crystalline
-        membrane state, activating two-component signalling.
-    predicate_id: RO:0002213
-  - subject: fatty_acid_desaturase_activity
-    predicate: increases
-    object: fatty_acid_unsaturation
-    description: Desaturase activity raises the unsaturation of membrane fatty acids.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: A two-component sensor triggers transcriptional activation of desaturases
-        that introduce double bonds into membrane fatty acids.
-    predicate_id: RO:0002213
-  - subject: fatty_acid_unsaturation
-    predicate: increases
-    object: membrane_fluidity
-    description: Increased fatty acid unsaturation raises membrane fluidity.
-    evidence:
-    - reference: DOI:10.37256/amtt.5220244537
-      notes: Decreasing lipid saturation maintains optimal membrane fluidity.
-    predicate_id: RO:0002213
-  - subject: membrane_fluidity
-    predicate: supports
-    object: growth_at_low_temperature
-    description: Maintained membrane fluidity supports growth near the low-temperature
-      boundary.
-    evidence:
-    - reference: DOI:10.1039/d4cc03114h
-      notes: Lipidome remodeling prevents a lethal fluid-to-gel phase transition at
-        low temperature; generic process to phenotype edge.
-  - subject: cold_adapted_enzymes
-    predicate: enable
-    object: high_catalytic_efficiency_low_temp
-    description: Cold-adapted enzymes enable high catalytic efficiency at low temperature.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Cold-adapted proteins yield high catalytic efficiency; broad, not gene-specific.
+    - reference: DOI:10.1099/ijsem.0.000883
+      snippet: optimal growth temperature was higher
+      notes: The optimum was above the temperature at the collection depth.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-05T01:35:46.846837+00:00'
   curator: seed_from_metpo
@@ -242,4 +201,11 @@ curation_history:
     canonical example(s): Thermoanaerobacter kivui (NCBITaxon:2325; DOI:10.3389/fmicb.2023.1265216).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:41Z'
+  curator: codex
+  action: REVIEW_STRAIN_LEVEL_GROWTH_TEMPERATURES
+  changes: Retain the METPO definition and trace the observed range, best growth and
+    calculated breadth to individual strains. Compare the temperature at the collection
+    site with the optimum for the same bacterium.
   llm_assisted: true

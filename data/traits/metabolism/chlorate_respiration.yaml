@@ -32,13 +32,15 @@ evidence:
 - reference: DOI:10.1128/AEM.69.9.5585-5592.2003
   snippet: The genes (clr) encoding chlorate reductase are arranged as clrABDC, where
     clrA, clrB, and clrC encode the subunits and clrD encodes a specific chaperone.
-  notes: Danielsson Thorell et al. characterize the Ideonella dechloratans clrABDC
-    operon encoding the ClrA, ClrB, and ClrC subunits of chlorate reductase.
+  notes: The study characterizes the clrABDC gene arrangement and assigns ClrA/B/C
+    components using sequence and purified-enzyme evidence. ClrD chaperoning is proposed
+    by homology, without a direct assembly or necessity test.
 canonical_examples:
 - taxon_id: NCBITaxon:36863
   taxon_label: Ideonella dechloratans
-  note: Chlorate-respiring bacterium assayed anaerobically with acetate as electron
-    donor and sodium chlorate as electron acceptor.
+  note: CCUG30977 was studied under aerobic and anaerobic acetate/chlorate conditions.
+    Extract activity and expression comparisons support the physiological context,
+    without native gene-deletion tests or direct ATP measurements.
   reference: DOI:10.1128/AEM.07303-11
 discussions:
 - discussion_id: chlorate-respiration-xref-gap
@@ -76,10 +78,28 @@ discussions:
       pathway/function graph but does not provide strain-matched UniProtKB protein
       accessions for protein_examples.
   resolved_date: '2026-10-23'
-  resolution_note: Promoted chlorate_respiration_pathway_sketch to MECHANISTIC by
+  resolution_note: 'Promoted chlorate_respiration_pathway_sketch to MECHANISTIC by
     adding InterPro:IPR017840-grounded GENE_OR_PROTEIN node chlorate_respiration_clr_complex
     with reviewed Ideonella dechloratans (NCBITaxon:36863) protein_examples UniProtKB:P60068
     (ClrA) and UniProtKB:P60069 (ClrB) backed by DOI:10.1128/AEM.69.9.5585-5592.2003.
+    Follow-up on2026-12-11: ClrA/B were refreshed and sequence-linked ClrC and Cld
+    references added. IPR017840 was retracted as a whole-module identity. Incorrect
+    chlorate/chlorite groundings were corrected, activities separated, and a bounded
+    c-Id1 donor-capability step added. The prior resolution did not certify every
+    protein or energy-coupling step.'
+- discussion_id: chlorate-native-donor-and-coupling-gap
+  prompt: Resolve c-Id1 complete gene identity, native necessity and membrane electron
+    supply, plus direct energetic and regulatory coupling.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The selected terminal-enzyme experiments support chemistry and an in-vitro
+    donor capability. They do not establish native deletion/complementation dependence,
+    donor exclusivity, complete ATP/ion balance, direct regulatory interactions or
+    ClrD assembly. No neighboring cytochrome accession is assigned by proximity.
+  posed_by: codex
+  posed_date: '2026-12-11'
+  attaches_to:
+  - causal_graphs#chlorate_respiration_pathway_sketch
 curation_history:
 - timestamp: '2026-09-15T01:28:00Z'
   curator: codex
@@ -104,51 +124,61 @@ curation_history:
     dechloratans (NCBITaxon:36863) protein_examples UniProtKB:P60068 (ClrA) and UniProtKB:P60069
     (ClrB) backed by DOI:10.1128/AEM.69.9.5585-5592.2003; resolved chlorate-respiration-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-11T13:41:22Z'
+  curator: codex
+  action: CURATE_PRIMARY_CHLORATE_MECHANISM
+  changes: Expanded the five-node/four-edge chlorate sketch to ten nodes/nine edges
+    separating ClrABC activity, Cld decomposition and purified cytochrome donor capability.
+    Corrected chlorate from the donor-role term to CHEBI49709 and chlorite from a
+    galactarate alternate identifier to CHEBI17441. Native OLS and QuickGO confirm
+    active GO0047143. Rejected the broad InterPro subunit family as a whole-module
+    grounding and generic gradient-generating respiration as the bounded terminal
+    branch. Refreshed ClrA/B and added sequence-linked ClrC/Cld examples, with native
+    precursors, mature proteins and recombinant preparations distinguished. Qualified
+    the inherited ClrD note, appended historical resolution clarification and an OPEN
+    gap for native donor identity/necessity, membrane electron delivery, energy coupling
+    and regulation. Preserved inherited definition, hierarchy, other overview evidence
+    and PROPOSED status.
+  llm_assisted: true
 causal_graphs:
 - graph_id: chlorate_respiration_pathway_sketch
-  title: Two-step dissimilatory chlorate reduction pathway via chlorite
-  description: Evidence-backed metabolic pathway sketch linking chlorate terminal
-    electron acceptance and two-step dissimilatory chlorate reduction via chlorite
-    to chlorate respiration.
+  title: Clr terminal reduction, Cld decomposition and an assayed cytochrome donor
+  description: A bounded Ideonella mechanism separates enzyme entities, activities
+    and chemical inputs/outputs, with a purified donor-capability experiment.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by DOI:10.1128/AEM.69.9.5585-5592.2003 and
-    DOI:10.1128/AEM.07303-11; exemplified on chlorate_respiration_clr_complex with
-    Ideonella dechloratans (NCBITaxon:36863) chlorate reductase subunits ClrA (UniProtKB:P60068)
-    and ClrB (UniProtKB:P60069).
+  scope_notes: Purified native Clr and c-Id1 experiments, native extract activity
+    and sequence-linked ClrABC/Cld references support the terminal branch. Culture
+    and expression comparisons are distinguished from genetic necessity. Native and
+    heterologous Cld forms remain separate. Assigned products are not presented as
+    newly complete mass balances. Direct physiological donor coupling, ATP/ion stoichiometry,
+    regulatory signaling and ClrD assembly are unresolved.
   nodes:
   - node_id: chlorate_respiration_trait
     label: chlorate respiration
     node_type: TRAIT
+    description: Organismal chlorate respiration, with the assessed terminal chemistry
+      exemplified in Ideonella dechloratans.
     grounding: traitmech:000198
-    description: Anaerobic respiration using chlorate as a terminal electron acceptor.
   - node_id: chlorate_respiration_chlorate
     label: chlorate
     node_type: CHEMICAL
-    grounding: CHEBI:17891
-    description: Chlorate oxyanion serving as the terminal electron acceptor.
-  - node_id: chlorate_respiration_dissimilatory_pathway
-    label: anaerobic respiration
-    node_type: PATHWAY
-    grounding: GO:0019645
-    description: Two-step dissimilatory chlorate reduction respiratory pathway consisting
-      of chlorate reduction followed by chlorite decomposition.
-  - node_id: chlorate_respiration_chlorite
-    label: chlorite
-    node_type: CHEMICAL
-    grounding: CHEBI:17444
-    description: Chlorite intermediate produced by chlorate reduction and decomposed
-      in the second step of the chlorate respiration pathway.
+    description: Chlorate anion, the supplied terminal electron acceptor.
+    grounding: CHEBI:49709
   - node_id: chlorate_respiration_clr_complex
-    label: chlorate reductase ClrABC
+    label: ClrABC chlorate reductase module
     node_type: GENE_OR_PROTEIN
-    grounding: InterPro:IPR017840
+    description: Three-component terminal reductase, with catalytic ClrA, iron-sulfur
+      ClrB and heme-associated ClrC references. The clrABDC gene arrangement does
+      not establish every assembly or transcriptional step; putative ClrD chaperoning
+      is excluded.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR017840 describes a broad molybdopterin subunit family, not
+      this complete module. GO0047143 identifies the separate activity. No exact whole-module
+      identity is established by the checked candidates.
     gene_symbols:
     - clrA
     - clrB
     - clrC
-    operon: clrABDC
-    description: Periplasmic heterotrimeric chlorate reductase complex (ClrABC) catalyzing
-      the reduction of chlorate to chlorite.
     protein_examples:
     - uniprot_id: UniProtKB:P60068
       protein_label: Chlorate reductase subunit alpha
@@ -156,86 +186,225 @@ causal_graphs:
       taxon_id: NCBITaxon:36863
       taxon_label: Ideonella dechloratans
       entry_status: REVIEWED
-      retrieved_on: '2026-10-23'
+      retrieved_on: '2026-12-11'
       entry_version: 85
       sequence_version: 1
-      role: ClrA is the catalytic molybdopterin-containing alpha subunit of the heterotrimeric
-        ClrABC chlorate reductase complex in Ideonella dechloratans; this accession
-        represents the alpha subunit rather than the full heterotrimer.
+      role: Catalytic alpha component; full914-residue precursor matches deposited
+        CAD97447.1. The species-level deposit has no strain qualifier; the component
+        is not the whole enzyme.
       evidence:
       - reference: DOI:10.1128/AEM.69.9.5585-5592.2003
-        snippet: The genes (clr) encoding chlorate reductase are arranged as clrABDC,
-          where clrA, clrB, and clrC encode the subunits and clrD encodes a specific
-          chaperone.
-        notes: Danielsson Thorell et al. clone and sequence the Ideonella dechloratans
-          clrABDC operon encoding chlorate reductase subunits ClrA, ClrB, and ClrC.
+        snippet: clrA
+        notes: Primary purification and gene-cluster characterization, paired with
+          the directly cited native entry and complete AJ566363 CDS translation. Neither
+          a proteome cross-reference nor a strain is invented.
     - uniprot_id: UniProtKB:P60069
       protein_label: Chlorate reductase subunit beta
       gene_symbol: clrB
       taxon_id: NCBITaxon:36863
       taxon_label: Ideonella dechloratans
       entry_status: REVIEWED
-      retrieved_on: '2026-10-23'
+      retrieved_on: '2026-12-11'
       entry_version: 77
       sequence_version: 1
-      role: ClrB is the iron-sulfur beta subunit of the heterotrimeric ClrABC chlorate
-        reductase complex in Ideonella dechloratans; this accession represents the
-        beta subunit rather than the full heterotrimer.
+      role: Iron-sulfur beta component; full328-residue sequence matches deposited
+        CAD97448.1. The species-level deposit has no strain qualifier; the component
+        is not the whole enzyme.
       evidence:
       - reference: DOI:10.1128/AEM.69.9.5585-5592.2003
-        snippet: The genes (clr) encoding chlorate reductase are arranged as clrABDC,
-          where clrA, clrB, and clrC encode the subunits and clrD encodes a specific
-          chaperone.
-        notes: Danielsson Thorell et al. clone and sequence the Ideonella dechloratans
-          clrABDC operon encoding chlorate reductase subunits ClrA, ClrB, and ClrC.
+        snippet: clrB
+        notes: Primary purification and gene-cluster characterization, paired with
+          the directly cited native entry and complete AJ566363 CDS translation. Neither
+          a proteome cross-reference nor a strain is invented.
+    - uniprot_id: UniProtKB:P60000
+      protein_label: Chlorate reductase subunit gamma
+      gene_symbol: clrC
+      taxon_id: NCBITaxon:36863
+      taxon_label: Ideonella dechloratans
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 62
+      sequence_version: 1
+      role: Heme-associated gamma component assignment from the gene cluster and purified
+        three-band enzyme; full239-residue precursor matches deposited CAD97450.1.
+        This is not an isolated subunit-necessity test. The species-level deposit
+        has no strain qualifier; the component is not the whole enzyme.
+      evidence:
+      - reference: DOI:10.1128/AEM.69.9.5585-5592.2003
+        snippet: clrC
+        notes: Primary purification and gene-cluster characterization, paired with
+          the directly cited native entry and complete AJ566363 CDS translation. Neither
+          a proteome cross-reference nor a strain is invented.
+  - node_id: chlorate_respiration_clr_activity
+    label: chlorate reductase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Terminal chlorate-to-chlorite reduction, measured through artificial-donor
+      oxidation and a separate purified cytochrome donor assay. No ATP or ion-coupling
+      measurement is encoded.
+    grounding: GO:0047143
+  - node_id: chlorate_respiration_chlorite
+    label: chlorite
+    node_type: CHEMICAL
+    description: Assigned chlorate-reduction intermediate and substrate of chlorite
+      dismutase.
+    grounding: CHEBI:17441
+  - node_id: chlorate_respiration_cld
+    label: Heme-dependent chlorite dismutase protein
+    node_type: GENE_OR_PROTEIN
+    description: Characterized chlorite dismutase, with native precursor, mature enzyme
+      and heterologous preparation kept distinct. A proposed covalent cross-link is
+      not asserted as a mechanism step.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO0050587 is the molecular function, represented separately.
+      The checked identities do not establish an exact protein-family grounding; a
+      taxon-specific accession is retained only as an example.
+    gene_symbols:
+    - cld
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9F437
+      protein_label: Chlorite dismutase
+      gene_symbol: cld
+      taxon_id: NCBITaxon:36863
+      taxon_label: Ideonella dechloratans
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 50
+      sequence_version: 1
+      role: 285-residue native precursor matching AJ296077/CAC14884.1. Residues39-285
+        match the printed mature sequence; incomplete peptide coverage does not certify
+        every experimentally observed residue or a complete E.coli construct. Native
+        ATCCC51718 deposit spelling differs from paper ATCC51718. Historical F59/P
+        sequencing conflict remains explicit.
+      evidence:
+      - reference: DOI:10.1111/j.0014-2956.2004.04290.x
+        snippet: Native chlorite dismutase
+        notes: Methods and Figure2A support native versus recombinant identity. The
+          native entry directly cites PMID15317589. PubMed/Wiley request DOI uses0014-2956;
+          PDF prints1432-1033, with matching title/authors/year/volume/pages.
+  - node_id: chlorate_respiration_cld_activity
+    label: chlorite O2-lyase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Chlorite decomposition with measured oxygen evolution; chloride is
+      the assigned coproduct. The GO definition displays chloride + O2 = chlorite,
+      while this graph follows the experimentally assayed decomposition direction.
+    grounding: GO:0050587
+  - node_id: chlorate_respiration_chloride
+    label: chloride
+    node_type: CHEMICAL
+    description: Assigned chloride coproduct; no new complete product mass balance
+      is claimed.
+    grounding: CHEBI:17996
+  - node_id: chlorate_respiration_oxygen
+    label: dioxygen
+    node_type: CHEMICAL
+    description: Oxygen detected in the chlorite-dependent assay. Downstream cellular
+      oxygen reduction and its energy yield are outside this graph.
+    grounding: CHEBI:15379
+  - node_id: chlorate_respiration_cytochrome
+    label: Soluble c-type cytochrome electron donor
+    node_type: GENE_OR_PROTEIN
+    description: The characterized example is native cytochrome c-Id1, capable of
+      donating electrons to purified Clr in vitro. Reported mass9434.7Da and peptide
+      evidence link the earlier apparent6kDa fraction; this does not assign a complete
+      gene or accession.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Retained as a reviewed contextual protein label. A verified complete
+      gene/accession assignment was not established from the assessed primary study.
+      The neighboring cytochrome gene is not substituted on genomic proximity.
   edges:
   - subject: chlorate_respiration_trait
     predicate: has electron acceptor
     predicate_id: METPO:2007702
     object: chlorate_respiration_chlorate
-    description: Chlorate ion serves as the sole electron acceptor for oxidation of
-      organic matter in chlorate respiration.
-    evidence:
-    - reference: DOI:10.1128/AEM.69.9.5585-5592.2003
-      snippet: chlorate ion as the sole electron acceptor for oxidation of organic
-        matter in a previously unknown mode of respiration
-      notes: Danielsson Thorell et al. show that chlorate ion serves as the sole electron
-        acceptor for oxidation of organic matter in anaerobic respiration.
-  - subject: chlorate_respiration_dissimilatory_pathway
-    predicate: confers
-    predicate_id: METPO:2007700
-    object: chlorate_respiration_trait
-    description: Chlorate-respiring bacteria use dissimilatory chlorate reduction
-      as an anaerobic respiratory pathway.
+    description: Chlorate serves as the terminal electron acceptor in the represented
+      respiratory phenotype.
     evidence:
     - reference: DOI:10.1128/AEM.07303-11
-      snippet: Perchlorate-respiring bacteria (PRB) can use both perchlorate and chlorate
-        as terminal electron acceptors, whereas chlorate-respiring bacteria (CRB)
-        use only chlorate
-      notes: Hellberg Lindqvist et al. characterize chlorate-respiring bacteria (CRB)
-        that use chlorate as a terminal electron acceptor.
-  - subject: chlorate_respiration_dissimilatory_pathway
-    predicate: has output
-    predicate_id: RO:0002234
-    object: chlorate_respiration_chlorite
-    description: Reduction of chlorate occurs in a two-step reaction producing chlorite
-      followed by chlorite decomposition.
-    evidence:
-    - reference: DOI:10.1128/AEM.69.9.5585-5592.2003
-      snippet: 'reduction of chlorate occurs in a two-step reaction: chlorate reduction
-        followed by chlorite decomposition'
-      notes: 'Danielsson Thorell et al. report that reduction of chlorate occurs in
-        a two-step reaction: chlorate reduction followed by chlorite decomposition.'
+      snippet: anaerobic growth
+      notes: Culture conditions establish the organismal context; they do not alone
+        prove individual gene necessity.
   - subject: chlorate_respiration_clr_complex
     predicate: enables
     predicate_id: RO:0002327
-    object: chlorate_respiration_dissimilatory_pathway
-    description: The clrABDC-encoded ClrABC chlorate reductase complex enables the
-      dissimilatory chlorate reduction pathway in Ideonella dechloratans.
+    object: chlorate_respiration_clr_activity
+    description: Purified native Clr enables chlorate reduction.
     evidence:
     - reference: DOI:10.1128/AEM.69.9.5585-5592.2003
-      snippet: The genes (clr) encoding chlorate reductase are arranged as clrABDC,
-        where clrA, clrB, and clrC encode the subunits and clrD encodes a specific
-        chaperone.
-      notes: Danielsson Thorell et al. identify the Ideonella dechloratans clrABDC
-        gene cluster encoding the ClrABC chlorate reductase subunits.
+      snippet: chlorate reductase
+      notes: Purification, cofactor analysis and three polypeptides support the module.
+        Artificial methyl-viologen oxidation is distinct from native donor flux; other
+        oxyanions also turn over.
+  - subject: chlorate_respiration_clr_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: chlorate_respiration_chlorate
+    description: Chlorate is a substrate of the terminal reductase assay.
+    evidence:
+    - reference: DOI:10.1128/AEM.69.9.5585-5592.2003
+      snippet: rate observed with chlorate
+      notes: The substrate-dependent donor assay does not establish universal specificity
+        or ATP synthesis.
+  - subject: chlorate_respiration_clr_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: chlorate_respiration_chlorite
+    description: Chlorite is the assigned reduction product.
+    evidence:
+    - reference: DOI:10.1128/AEM.69.9.5585-5592.2003
+      snippet: decomposition of the resulting chlorite
+      notes: The two-step pathway assigns this intermediate. Chlorite itself oxidizes
+        methyl viologen nonenzymatically under the tested conditions; no new direct
+        chlorite mass balance is inferred.
+  - subject: chlorate_respiration_cytochrome
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: chlorate_respiration_clr_activity
+    description: Purified c-Id1 can supply electrons to purified Clr in vitro.
+    evidence:
+    - reference: DOI:10.1111/j.1574-6968.2011.02321.x
+      snippet: electron donor
+      notes: Native purified reactants show chlorate-triggered cytochrome oxidation.
+        No explicit no-Clr/no-chlorate traces or independent replicate counts are
+        supplied in the main paper. This establishes donor capability under the assay,
+        without proving exclusivity, native necessity or an upstream membrane connection.
+  - subject: chlorate_respiration_cld
+    predicate: enables
+    predicate_id: RO:0002327
+    object: chlorate_respiration_cld_activity
+    description: Cld enables chlorite-dependent oxygen evolution.
+    evidence:
+    - reference: DOI:10.1128/AEM.07303-11
+      snippet: Chlorite dismutase activity
+      notes: The activity assay is distinct from transcriptional induction and direct
+        regulatory causality.
+  - subject: chlorate_respiration_cld_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: chlorate_respiration_chlorite
+    description: Chlorite is supplied to initiate the Cld activity assay.
+    evidence:
+    - reference: DOI:10.1128/AEM.07303-11
+      snippet: sodium chlorite
+      notes: 'Methods: substrate addition starts the extract assay; no native deletion/complementation
+        claim is attached.'
+  - subject: chlorate_respiration_cld_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: chlorate_respiration_chloride
+    description: Chloride is the assigned coproduct of Cld-mediated chlorite decomposition.
+    evidence:
+    - reference: DOI:10.1128/AEM.07303-11
+      snippet: molecular oxygen and chloride
+      notes: This assignment follows the stated biochemical reaction; the selected
+        experiment measures oxygen, without a new chloride balance.
+  - subject: chlorate_respiration_cld_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: chlorate_respiration_oxygen
+    description: Chlorite-dependent turnover produces oxygen.
+    evidence:
+    - reference: DOI:10.1128/AEM.07303-11
+      snippet: oxygen evolution
+      notes: Clark-electrode assay; replication and protein normalization are described
+        in the source assessment. Downstream oxygen use and energy coupling remain
+        open.

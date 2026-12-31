@@ -67,38 +67,28 @@ canonical_examples:
   reference: DOI:10.1126/science.aar4120
 discussions:
 - discussion_id: druantia-subtype-mechanism-gap
-  prompt: Resolve Druantia subtype mechanisms separately from architecture-based possession
-    classes.
+  prompt: Which findings about individual Druantia types apply to the whole family?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: 'Doron et al. separated Type I DruABCDE, Type II DruMFGE, and Type III
-    DruHE architectures and validated one Type I locus, while Wu et al. define a Type
-    III mechanism in which DruH likely senses infection and DruE engages ssDNA-containing
-    intermediates. Druantia III system now captures the DruE/DruH Type III branch
-    from the pinned Druantia_III DefenseFinder row, but the parent record remains
-    at the DruE-core family level until separate review resolves Type I and Type II
-    partner functions, Type IV partner functions represented by the pinned Druantia_IV
-    HMM rows, exact phage triggers, native host breadth, and Zorya-coupled versus
-    standalone outputs across Druantia loci. Druantia type IV system (traitmech:000577)
-    now captures the DruE/F/L architecture described by Payne et al. (DOI:10.1093/nar/gkab883),
-    without the type-II DruM/G components. This resolves the architectural child,
-    not type-IV experimental defense or partner chemistry. The family definition no
-    longer requires universal helicase-nuclease DNA processing. Wu et al.''s family-wide
-    conservation claim is a hypothesis in a type-III preprint. The overgeneralized
-    parent graph is removed; the characterized III branch remains at traitmech:000560.
-    New proposal v454 replaces the unminted v111 family row without changing the local
-    family identifier or historical TSV. Type I architecture is now represented by
-    traitmech:000578 Druantia type I system: DruB/C/D/E with optional DruA. Doron''s
-    optional DUF4338 component and the Ralstonia study''s mapping of that domain to
-    DruA qualify the earlier five-gene shorthand. The five-profile PADLOC rule and
-    three-match DefenseFinder threshold are detection criteria, not identical biological
-    definitions. This resolves the type-I architecture lead, not its partner functions
-    or native-host mechanism. Type II architecture is now represented by traitmech:000579
-    Druantia type II system, defined by DruM/F/G/E possession using DOI:10.1093/nar/gkab883.
-    Hou et al. version 2 (DOI:10.65215/LTSpreprints.2026.06.18.000273, 2026-07-08
-    preprint) adds Pf-5 DruE biochemistry and a limited heterologous assay, not full-system
-    or native-host phage-defense validation. The architectural lead is resolved; accessory
-    roles and the transition from DNA unwinding to phage restriction remain open.'
+  rationale: 'The four records describe what an organism carries. They share a DruE-family
+    component. Whether it has the same role in each type is an open question. The
+    earlier family graph extended an interpretation of type III to the other types.
+    The Wu et al. preprint presents that extension as a hypothesis.
+
+
+    The example on this record comes from a type I study. It cannot establish activity
+    in every host or subtype. For type II, the second version of the Hou et al. preprint
+    (DOI:10.65215/LTSpreprints.2026.06.18.000273) examines one component. That evidence
+    leaves the contribution of its partners and the behavior of the complete system
+    in its native host unresolved. The type III record discusses the evidence for
+    that branch, including the open question of activity with and without Zorya. Payne
+    et al. distinguish type IV by comparative analysis. The functional tests they
+    report for other families cannot establish type IV activity.
+
+
+    Keep the roles of the partners, the events that initiate each response and the
+    range of native hosts open for each type. A database match alone answers none
+    of these questions.'
   posed_by: codex
   posed_date: '2026-09-15'
   evidence:
@@ -113,6 +103,8 @@ discussions:
       Druantia_IV            | Custom                  | 100    |'
     notes: The pinned DefenseFinder HMM inventory records Druantia_IV__DruE4, Druantia_IV__DruF4,
       and Druantia_IV__DruL under the Druantia_IV model namespace.
+  attaches_to:
+  - causal_graphs#druantia_family
 curation_history:
 - timestamp: '2026-09-16T00:36:00Z'
   curator: codex
@@ -155,3 +147,105 @@ curation_history:
     the architecture lead while preserving full-system mechanism uncertainty. Family
     identity, evidence and example are unchanged.
   llm_assisted: true
+- timestamp: '2026-12-26T17:14:55Z'
+  curator: codex
+  action: DOCUMENT_DRUANTIA_CLASSIFICATION
+  changes: Trace all four direct parent links and qualify the shorthand for type I.
+    Connect the open family question to the graph and distinguish the evidence available
+    for each type. Preserve the earlier correction of the family scope, its example,
+    and all child records.
+  llm_assisted: true
+causal_graphs:
+- graph_id: druantia_subtype_classification
+  title: Which records belong to the Druantia family?
+  description: Doron and colleagues listed three types. Payne and colleagues later
+    described a fourth in a comparison with type II. All four records have the same
+    direct parent.
+  scope_status: NONMECHANISTIC
+  scope_notes: These links classify organisms by the kind of Druantia locus they carry.
+    Membership depends on the locus, independent of any assay result. A result for
+    one type cannot explain the others. The four classes reflect the current records
+    and need not exhaust the family or exclude one another in a genome.
+  nodes:
+  - node_id: druantia_family
+    label: Druantia system
+    node_type: TRAIT
+    grounding: traitmech:000234
+    description: The four types share a DruE-family component and differ in the partners
+      encoded at the locus.
+  - node_id: druantia_i
+    label: Druantia type I system
+    node_type: TRAIT
+    grounding: traitmech:000578
+    description: The original table lists DruA. The definition also covers type I
+      systems without it.
+  - node_id: druantia_ii
+    label: Druantia type II system
+    node_type: TRAIT
+    grounding: traitmech:000579
+    description: This is the second of the three types in the original table. The
+      later comparison with type IV uses it as a reference.
+  - node_id: druantia_iii
+    label: Druantia III system
+    node_type: TRAIT
+    grounding: traitmech:000560
+    description: The label Druantia III refers to the third type in the original table.
+      Its shorter name does not place it at a different rank.
+  - node_id: druantia_iv
+    label: Druantia type IV system
+    node_type: TRAIT
+    grounding: traitmech:000577
+    description: The later comparison distinguishes a fourth type. Its resemblance
+      to type II does not make it a subclass of type II.
+  edges:
+  - subject: druantia_i
+    predicate: is a
+    object: druantia_family
+    description: Type I belongs to Druantia whether or not the optional component
+      is present.
+    evidence:
+    - reference: DOI:10.1126/science.aar4120
+      snippet: In some cases Type I systems are preceded by a gene annotated as DUF4338
+      notes: In their account of Druantia, Doron and colleagues qualify the shorthand
+        in Table 1. The additional gene occurs in some cases.
+    - reference: DOI:10.3389/fmicb.2020.00961
+      snippet: druA, encodes a large protein with a domain with unknown function (DUF4338)
+      notes: The comparative study identifies the domain mentioned by Doron and colleagues
+        with DruA. Together the two passages explain why the type I definition allows
+        either form.
+    predicate_id: rdfs:subClassOf
+  - subject: druantia_ii
+    predicate: is a
+    object: druantia_family
+    description: Type II is a direct member of the original Druantia classification.
+    evidence:
+    - reference: DOI:10.1126/science.aar4120
+      snippet: Druantia DruABCDE (type I) DruMFGE (type II) DruHE (III)
+      notes: The opening of the Druantia row in Table 1 names all three early types.
+        The second entry fixes the name used for the later comparison with type IV.
+    predicate_id: rdfs:subClassOf
+  - subject: druantia_iii
+    predicate: is a
+    object: druantia_family
+    description: Druantia III is the third branch of the same family.
+    evidence:
+    - reference: DOI:10.64898/2026.05.12.724681
+      snippet: we identified 6,885 bacterial genomes encoding complete Druantia III
+        systems, defined by the presence of both DruE and DruH
+      notes: The Wu et al. preprint uses the name Druantia III for the third type
+        in the table. Its count depends on the survey definition. This link uses only
+        the classification.
+    predicate_id: rdfs:subClassOf
+  - subject: druantia_iv
+    predicate: is a
+    object: druantia_family
+    description: Type IV belongs directly to Druantia alongside type II.
+    evidence:
+    - reference: DOI:10.1093/nar/gkab883
+      snippet: the Druantia-like system lacks the type II requisite DruM and DruG
+        proteins, instead encoding a hypothetical protein
+      notes: Payne and colleagues contrast the variant with type II. The retained
+        passage describes the difference. The original review identifies the proposed
+        type IV in the Results and Figure 2C. This is evidence for the classification
+        alone.
+    predicate_id: rdfs:subClassOf

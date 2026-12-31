@@ -30,6 +30,18 @@ evidence:
     from cell division in this system; no obligatory growth dependence is inferred.
     Crossref print date is August 1996; its June 2008 online date is not a second
     study. Full Methods and figures were not inspected.
+- reference: DOI:10.1038/ncomms10543
+  snippet: Strain TMR5 was used for all physiological analyses and for RT–PCR.
+  notes: Durak et al. (2016), Methods and Results. The authors link TMR5 to RCC3432.
+    They used a dye that labels new silica to examine the intracellular site of mineralization.
+    The study separates this strain from the transcriptome source.
+- reference: DOI:10.1038/s41598-017-15562-8
+  snippet: We found that the intracellular scales are secreted with the concave side
+    facing initially outwards.
+  notes: Durak et al. (2017), Results on scale orientation. The authors report that
+    individual scales already have a concave face inside TMR5 cells. Time-lapse observations
+    place inversion outside the cell after secretion. The movie itself was outside
+    this review.
 discussions:
 - discussion_id: siliceous-scale-production-scope-and-parent
   prompt: Resolve broader biomineralization placement without conflating endpoints.
@@ -55,21 +67,18 @@ discussions:
     remains OPEN. The v566 proposal requests the additional child axiom without rewriting
     the historical proposal cohort.
 - discussion_id: siliceous-scale-production-exemplars-and-mechanism
-  prompt: Verify assay-strain identity and production-specific molecular evidence.
+  prompt: Which molecular components control mineral deposition inside a developing
+    scale?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: No canonical examples are assigned until primary assay Methods, strain
-    provenance and current taxonomy are jointly reconciled. NIES-4060 is currently
-    catalogued as Paulinella micropora (MYN1) at https://mcc.next.nbrp.jp/strainList.do?strainNumber=NIES-4060;
-    its reference list links the 2016 historical chromatophora paper, but this collection
-    association is not an independent production experiment or authority to rename
-    every historical observation. The two primary abstracts support a reusable phenotype
-    through different methods, not one conserved molecular pathway. Ultrastructure
-    and cytoskeletal association alone cannot establish causal protein requirements.
-    Separate deposition, vesicle transport, extrusion and assembly before adding causal
-    edges. A protein mechanism needs functional evidence and taxon-paired accessions;
-    sequence features alone cannot supply that support. Mechanism is deferred, not
-    claimed absent.
+  rationale: Prymnesium neolepis TMR5 forms scales inside the cell before secretion.
+    The SIT1 and LPCL1 sequence records come from PZ241. An assigned sequence or a
+    protein recovered from mature scales does not establish a requirement for scale
+    formation. The effects of cytoskeletal disruption on cell division, deposition
+    and release need separate interpretation. The NIES collection and a later study
+    link MYN1 to Paulinella micropora NIES-4060. The 2016 article uses the historical
+    name P. chromatophora. Its full Methods and figures remain unchecked. Keep the
+    other isolates and their mechanisms separate.
   posed_by: codex
   posed_date: '2026-10-10'
 curation_history:
@@ -90,3 +99,87 @@ curation_history:
     evidence, historical rationale, independent mechanism gap and prior curation history.
     No organism or molecular mechanism was added.
   llm_assisted: true
+- timestamp: '2026-12-26T07:16:03Z'
+  curator: codex
+  action: CURATE_PHYSICAL_MECHANISM
+  changes: Add the Prymnesium neolepis TMR5 example and a physical graph for silica
+    precipitation inside vesicles. Record the reported inhibition of scale formation
+    without assigning a molecular target. Keep PZ241 sequence records separate from
+    the TMR5 observations and preserve the open protein question.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:284051
+  taxon_label: Prymnesium neolepis
+  reference: DOI:10.1038/ncomms10543
+  note: Durak et al. (2016) used Prymnesium neolepis TMR5 (RCC3432) for the physiological
+    observations. The 2017 study also identifies TMR5. UniProt Taxonomy lists Hyalolithus
+    neolepis as another name for this species. The reference transcriptome came from
+    PZ241 (RCC1453).
+causal_graphs:
+- graph_id: prymnesium_scale_mineralization
+  title: How a haptophyte forms a silica scale before release
+  description: In Prymnesium neolepis TMR5, silica precipitates inside an acidic vesicle.
+    A mineralized scale can form inside the cell even when the cell fails to release
+    it.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: The graph covers formation of the mineral part of an individual scale.
+    A dye that labels new silica revealed intracellular scales in TMR5. These scales
+    accumulated when secretion was impaired. The observations support precipitation
+    inside a vesicle. They do not show that low pH alone drives the reaction or explain
+    how the cell sets scale shape. The reported germanium effect leaves the molecular
+    target unknown.
+  physical_driver: prymnesium_vesicular_silica_precipitation
+  nodes:
+  - node_id: prymnesium_vesicular_silica_precipitation
+    label: Silica precipitation in an acidic deposition vesicle
+    node_type: BIOLOGICAL_PROCESS
+    description: Silica condenses into a solid mineral within a membrane-bounded compartment
+      inside the cell.
+  - node_id: prymnesium_scale_germanium_exposure
+    label: Germanium exposure during scale formation
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The cell encounters the silicon analogue germanium while making new
+      scales.
+  - node_id: siliceous_scale_production_trait
+    label: siliceous scale production
+    node_type: TRAIT
+    description: A cell produces an individual siliceous scale. Subsequent release
+      and arrangement at the surface are separate events.
+    grounding: traitmech:000688
+  edges:
+  - subject: prymnesium_vesicular_silica_precipitation
+    predicate: causes
+    predicate_id: biolink:causes
+    object: siliceous_scale_production_trait
+    description: Precipitation inside the vesicle builds the mineral part of the scale
+      before the scale reaches the surface.
+    evidence:
+    - reference: DOI:10.1038/ncomms10543
+      snippet: silica precipitation in acidic non-Golgi-derived vesicles
+      notes: Durak et al. (2016), Results and Figure 1b caption. The authors identify
+        the site of mineral formation using HCK-123, which partitions into acidic
+        compartments and labels nascent silica.
+    - reference: DOI:10.1038/s41598-017-15562-8
+      snippet: the fluorescent dye HCK-123 is only incorporated into newly produced
+        silica scales in P. neolepis
+      notes: Durak et al. (2017), Results and Figure 3 caption. Labeling distinguishes
+        the product of current mineralization from pre-existing scales.
+    - reference: DOI:10.1038/s41598-017-15562-8
+      snippet: no extracellular fluorescent scales after 24 h, but do accumulate fluorescent
+        scales inside the cell
+      notes: Figure 3D and accompanying Results. When release was impaired, the authors
+        still recovered newly labeled scales inside cells. This separates mineral
+        formation from secretion. It does not show that the production rate was unchanged.
+  - subject: prymnesium_scale_germanium_exposure
+    predicate: limits
+    predicate_id: RO:0002212
+    object: siliceous_scale_production_trait
+    description: The authors report that germanium prevented new silica scales from
+      forming in the tested culture.
+    evidence:
+    - reference: DOI:10.1038/ncomms10543
+      snippet: also prevents Si scale production in P. neolepis
+      notes: Durak et al. (2016), Results on germanium sensitivity. This statement
+        concerns the scale endpoint. The authors refer to Supplementary Figure 7,
+        which was unavailable for this review. The uptake mechanism described for
+        diatoms cannot be assigned to TMR5 from this result.
