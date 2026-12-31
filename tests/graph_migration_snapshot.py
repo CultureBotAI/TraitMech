@@ -1,17 +1,16 @@
 """Historical inputs for one-time migrations, with separate checks on their successors.
 
-Use the last mainline snapshot before the microbiology graph revisions. The
-original tests reconstruct missing edges or replay a fixed set of edits. A
-later graph may legitimately replace every node, including its focal node.
-Read the pinned tree once from the local Git history already required for
-structured reviews. Never load code from the historical revision.
+The manifest pins data from the pre-migration trees, intermediate reviews,
+and the last mainline snapshot before the microbiology graph revisions.
+The archive contains only data, so a shallow checkout or a squash does not
+need the original commits. Never extract files to the working tree.
 """
 
 from __future__ import annotations
 
-import io
-import subprocess
-import zipfile
+import csv
+import hashlib
+import tarfile
 from collections.abc import Iterable
 from functools import cache
 from pathlib import Path
@@ -22,6 +21,7 @@ from scripts.audit_causal_graphs import _components, _topology
 from traitmech.validation.write_validated import validate_trait
 
 ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / "tests/fixtures/migrations"
 REVISION = "664f5de69dcfc2125e84653a9ca1ebd835436b36"
 
 
@@ -32,9 +32,32 @@ AFTER_PHYSIOLOGY = "134967a364f7a38693a6f9407db6863975a9861a"
 
 
 @cache
+def _inputs() -> dict[str, dict[str, bytes]]:
+    """Verify every archive entry against the adjacent manifest before use."""
+    snapshots: dict[str, dict[str, bytes]] = {}
+    with (
+        (FIXTURES / "manifest.tsv").open(encoding="utf-8", newline="") as manifest,
+        tarfile.open(FIXTURES / "inputs.tar.xz", "r|xz") as bundle,
+    ):
+        rows = csv.DictReader(manifest, delimiter="\t")
+        for row, member in zip(rows, bundle, strict=True):
+            revision, path = row["commit"], row["path"]
+            assert member.isfile() and member.name == f"{revision}/{path}", member.name
+            assert path.startswith(("data/traits/", "research/", "history/records/"))
+            assert ".." not in Path(path).parts
+            snapshot = snapshots.setdefault(revision, {})
+            assert path not in snapshot, member.name
+            stream = bundle.extractfile(member)
+            assert stream is not None
+            data = stream.read()
+            assert hashlib.sha256(data).hexdigest() == row["sha256"], member.name
+            snapshot[path] = data
+    return snapshots
+
+
 def historical_bytes(revision: str, path: str) -> bytes:
-    """Pin inputs by full commit ID. Cache bytes, never mutable documents."""
-    return subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
+    """Return immutable bytes. Each YAML parse creates an independent document."""
+    return _inputs()[revision][path]
 
 
 def historical_trait(slug: str, revision: str) -> dict:
@@ -50,15 +73,10 @@ def before_connector(slug: str) -> dict:
 
 @cache
 def trait_snapshot(revision: str = REVISION) -> dict[str, bytes]:
-    repo = subprocess.check_output(
-        ["git", "rev-parse", "--show-toplevel"], cwd=ROOT, text=True
-    ).strip()
-    archive = subprocess.check_output(
-        ["git", "archive", "--format=zip", revision, "data/traits"],
-        cwd=repo,
-    )
-    with zipfile.ZipFile(io.BytesIO(archive)) as records:
-        return {p: records.read(p) for p in records.namelist() if p.endswith(".yaml")}
+    return {
+        path: data for path, data in _inputs()[revision].items()
+        if path.startswith("data/traits/") and path.endswith(".yaml")
+    }
 
 
 def check_successor(path: str, before: dict, current: dict) -> None:
