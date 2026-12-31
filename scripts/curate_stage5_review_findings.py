@@ -93,6 +93,8 @@ CYCLE9_TIMESTAMP = "2026-11-04T11:10:00Z"
 CYCLE10_TIMESTAMP = "2026-11-04T23:20:00Z"
 CYCLE11_TIMESTAMP = "2026-11-15T04:10:30Z"
 ACTION = "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE"
+NOTE_TIMESTAMP = "2026-12-31T04:04:18Z"
+NOTE_ACTION = "QUALIFY_EVIDENCE_NOTE"
 
 # Each predecessor lists the fields that differed from evidence_entry before
 # remediation. All other fields must match exactly. None for a field means
@@ -3571,8 +3573,19 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
                 "are characterized by extremely large populations."
             ),
             "notes": (
+                "Batut et al. discuss hypotheses for bacterial genome reduction, "
+                "contrasting endocellular symbionts with free-living marine "
+                "cyanobacteria."
+            ),
+        },
+        "note_correction": {
+            "previous_notes": (
                 "Batut et al. review the evolutionary processes that drive large "
                 "bacterial genome-size variation and genome reduction."
+            ),
+            "changes": (
+                "Describe genome reduction hypotheses without attributing a cause to "
+                "the observed variation in genome size."
             ),
         },
         "changes": (
@@ -3608,9 +3621,18 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
                 "and transposons."
             ),
             "notes": (
-                "Frost et al. identify plasmids, bacteriophages, and transposons "
-                "as the principal agents of horizontal DNA movement in "
-                "prokaryotes."
+                "Frost et al. identify plasmids, bacteriophages, and transposons as "
+                "agents of horizontal DNA movement in prokaryotes."
+            ),
+        },
+        "note_correction": {
+            "previous_notes": (
+                "Frost et al. identify plasmids, bacteriophages, and transposons as the "
+                "principal agents of horizontal DNA movement in prokaryotes."
+            ),
+            "changes": (
+                "List the three agents of DNA movement named in the excerpt without "
+                "ranking them."
             ),
         },
         "changes": (
@@ -3650,9 +3672,20 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
                 "genomes."
             ),
             "notes": (
-                "Tettelin et al. introduce an open Streptococcus agalactiae "
-                "pan-genome whose accessory gene reservoir remains unsaturated "
-                "as genomes are sampled."
+                "Tettelin et al. project that additional Streptococcus agalactiae "
+                "genomes will continue to reveal unique genes, consistent with an open "
+                "pan-genome."
+            ),
+        },
+        "note_correction": {
+            "previous_notes": (
+                "Tettelin et al. introduce an open Streptococcus agalactiae pan-genome "
+                "whose accessory gene reservoir remains unsaturated as genomes are "
+                "sampled."
+            ),
+            "changes": (
+                "Identify continued discovery of unique genes as a projection from the "
+                "sampled S. agalactiae genomes."
             ),
         },
         "changes": (
@@ -3916,6 +3949,23 @@ def apply_remediation_to_doc(doc: dict[str, Any], spec: dict[str, Any]) -> bool:
         if predecessor is None or matches[0] == index:
             return False
 
+    # The three follow-up edits also accept the exact submitted quotation,
+    # original note and original final event. A later review blocks this route.
+    original_event = {
+        "curator": CURATOR,
+        "action": ACTION,
+        "changes": spec["changes"],
+        "llm_assisted": True,
+        "timestamp": spec["timestamp"],
+    }
+    correction = spec.get("note_correction")
+    submitted = (
+        correction is not None
+        and matches == [index]
+        and evidence[index] == {**desired, "notes": correction["previous_notes"]}
+        and (doc.get("curation_history") or [])[-1:] == [original_event]
+    )
+
     # Several historical records have multiple entries at the old reference.
     # Only the reviewed slot may change, and the new reference must be unique.
     if predecessor is None:
@@ -3930,7 +3980,7 @@ def apply_remediation_to_doc(doc: dict[str, Any], spec: dict[str, Any]) -> bool:
             and index < len(evidence)
             and evidence[index] == expected
         )
-    if not ready:
+    if not ready and not submitted:
         raise ValueError(
             f"Evidence drift on {spec['identifier']} ({spec['finding_id']}): "
             f"expected the reviewed predecessor or result for {desired['reference']}"
@@ -3938,7 +3988,7 @@ def apply_remediation_to_doc(doc: dict[str, Any], spec: dict[str, Any]) -> bool:
 
     # A later edit can also restore the exact old wording or remove an insertion.
     # Do not reapply a historical change or overwrite its event in that case.
-    timestamp = spec["timestamp"]
+    timestamp = NOTE_TIMESTAMP if submitted else spec["timestamp"]
     cutoff = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
     for event in doc.get("curation_history") or []:
         stamp = datetime.fromisoformat(str(event["timestamp"]).replace("Z", "+00:00"))
@@ -3953,14 +4003,17 @@ def apply_remediation_to_doc(doc: dict[str, Any], spec: dict[str, Any]) -> bool:
     else:
         evidence[index] = copy.deepcopy(desired)
     doc["evidence"] = evidence
-    record_curation_event(
-        doc,
-        curator=CURATOR,
-        action=ACTION,
-        changes=spec["changes"],
-        llm_assisted=True,
-        timestamp=timestamp,
-    )
+    if not submitted:
+        record_curation_event(doc, **original_event)
+    if correction:
+        record_curation_event(
+            doc,
+            curator="codex",
+            action=NOTE_ACTION,
+            changes=correction["changes"],
+            llm_assisted=True,
+            timestamp=NOTE_TIMESTAMP,
+        )
     return True
 
 
@@ -4044,6 +4097,7 @@ def process_all(
     repo_root: Path = REPO_ROOT,
     *,
     apply: bool = False,
+    require_baseline: bool = False,
 ) -> tuple[int, int]:
     """Process all 127 Stage 5 remediation targets. Returns (findings_resolved, files_updated)."""
     excluded = load_do_not_work(repo_root / "DO_NOT_WORK.md")
@@ -4065,7 +4119,7 @@ def process_all(
 
     # Check both the records and the proposed pruning before the first write.
     # The CLI removes resolved rows only after all record writes succeed.
-    if (repo_root / EVIDENCE_SNIPPET_BASELINE_REL).is_file() or (apply and pending):
+    if require_baseline or (repo_root / EVIDENCE_SNIPPET_BASELINE_REL).is_file():
         prune_evidence_snippet_baseline(repo_root=repo_root, apply=False)
     if apply:
         for path, doc in pending:
@@ -4082,7 +4136,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Write changes to data/traits/ via write_validated_trait (default: dry-run).",
     )
     args = parser.parse_args(argv)
-    resolved, updated = process_all(apply=args.apply)
+    resolved, updated = process_all(apply=args.apply, require_baseline=True)
     baseline_pruned = prune_evidence_snippet_baseline(apply=args.apply)
     mode = "APPLIED" if args.apply else "DRY-RUN"
     print(

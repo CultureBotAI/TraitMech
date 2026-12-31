@@ -184,7 +184,17 @@ def test_stage5_remediations_committed_and_schema_valid() -> None:
         refs = {ev.get("reference"): ev for ev in doc.get("evidence", [])}
         assert spec["definition_source"] in refs
         assert refs[spec["definition_source"]] == spec["evidence_entry"]
-        last_event = doc["curation_history"][-1]
+        history = doc["curation_history"]
+        if correction := spec.get("note_correction"):
+            assert history[-1] == {
+                "curator": "codex",
+                "action": stage5.NOTE_ACTION,
+                "changes": correction["changes"],
+                "timestamp": stage5.NOTE_TIMESTAMP,
+                "llm_assisted": True,
+            }
+            history = history[:-1]
+        last_event = history[-1]
         assert last_event["curator"] == CURATOR
         assert last_event["action"] == ACTION
         assert last_event["timestamp"] == spec.get("timestamp", TIMESTAMP)
@@ -483,3 +493,84 @@ def test_repeated_unresolved_citations_keep_their_full_count(codon_replay):
     rows = [line for line in baseline.read_text().splitlines() if "\tevidence[" in line]
     assert len(rows) == 2
     assert all("reference=DOI:10.1146/annurev.genet.42.110807.091442 has no snippet" in r for r in rows)
+
+
+# The first reviewed state on PR 2089 is a second, exact predecessor for
+# these notes. Keep the historical wording independent of the writer.
+NOTE_REVISIONS = {
+    "genome_size": (
+        "Batut et al. review the evolutionary processes that drive large bacterial "
+        "genome-size variation and genome reduction.",
+        "Batut et al. discuss hypotheses for bacterial genome reduction, contrasting "
+        "endocellular symbionts with free-living marine cyanobacteria.",
+    ),
+    "mobile_genetic_element": (
+        "Frost et al. identify plasmids, bacteriophages, and transposons as the principal "
+        "agents of horizontal DNA movement in prokaryotes.",
+        "Frost et al. identify plasmids, bacteriophages, and transposons as agents of "
+        "horizontal DNA movement in prokaryotes.",
+    ),
+    "pangenome_openness": (
+        "Tettelin et al. introduce an open Streptococcus agalactiae pan-genome whose "
+        "accessory gene reservoir remains unsaturated as genomes are sampled.",
+        "Tettelin et al. project that additional Streptococcus agalactiae genomes will "
+        "continue to reveal unique genes, consistent with an open pan-genome.",
+    ),
+}
+
+
+@pytest.mark.parametrize("slug", NOTE_REVISIONS)
+def test_note_revision_preserves_quote_and_history_from_both_predecessors(slug):
+    rel_path = f"data/traits/genomics/{slug}.yaml"
+    spec = REMEDIATION_SPECS[rel_path]
+    old, new = NOTE_REVISIONS[slug]
+    doc = yaml.safe_load((REPO_ROOT / rel_path).read_bytes())
+    if doc["evidence"][0]["notes"] == new:
+        doc["curation_history"].pop()
+        doc["evidence"][0]["notes"] = old
+    assert doc["evidence"][0]["notes"] == old
+    original = copy.deepcopy(doc)
+    assert stage5.apply_remediation_to_doc(doc, spec)
+    assert doc["evidence"][0]["notes"] == new
+    event = doc["curation_history"][-1]
+    assert event["action"] == "QUALIFY_EVIDENCE_NOTE"
+    assert event["timestamp"] > CYCLE11_TIMESTAMP
+    assert event["llm_assisted"] is True
+    expected = copy.deepcopy(original)
+    expected["evidence"][0]["notes"] = new
+    expected["curation_history"].append(event)
+    assert doc == expected
+    assert not stage5.apply_remediation_to_doc(doc, spec)
+    assert doc == expected
+
+    # A fresh run from the original unquoted entry must produce the same
+    # evidence and BOTH events without needing a second invocation.
+    fresh = copy.deepcopy(original)
+    fresh["curation_history"].pop()
+    fresh["evidence"][0].pop("snippet")
+    fresh["evidence"][0]["notes"] = spec["predecessor"]["notes"]
+    assert stage5.apply_remediation_to_doc(fresh, spec)
+    assert fresh == expected
+
+    # The same old text after a different edit is not an approved predecessor.
+    record_curation_event(
+        original, curator="reviewer", action="REVIEW", timestamp="2026-12-02T00:00:00Z"
+    )
+    before = copy.deepcopy(original)
+    with pytest.raises(ValueError, match="drift"):
+        stage5.apply_remediation_to_doc(original, spec)
+    assert original == before
+
+
+def test_record_only_replay_does_not_require_a_baseline(codon_replay, tmp_path):
+    path, baseline = codon_replay
+    baseline.unlink()
+    # The CLI owns both outputs and must reject a missing table before writing.
+    before = path.read_bytes()
+    with pytest.raises(FileNotFoundError):
+        stage5.main(["--apply"])
+    assert path.read_bytes() == before
+    # A library caller can work on a record-only fixture.
+    assert process_all(repo_root=tmp_path, apply=True) == (1, 1)
+    assert process_all(repo_root=tmp_path, apply=True) == (1, 0)
+    assert path.read_bytes() == (REPO_ROOT / CODON).read_bytes()
