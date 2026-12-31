@@ -1,0 +1,35 @@
+history_version: 1
+target:
+  kind: infrastructure
+  path: scripts/add_evades_traits.py
+session:
+  id: 2026-12-10T120252Z-antigravity-195442
+  timestamp: '2026-12-10T12:02:52Z'
+  actors:
+  - type: ai_agent
+    name: antigravity
+    model: gemini-4-neon
+    agent_tool: antigravity
+links:
+  issues:
+  - https://github.com/CultureBotAI/TraitMech/issues/2109
+  prs:
+  - https://github.com/CultureBotAI/TraitMech/pull/2110
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - canonical_examples
+  - discussions
+  summary: 'Added NCBI-resolved canonical phage examples to nad_reconstitution_anti_defense_system
+    and anti_gabija_system so all 32 EVADES traits satisfy the #444 live canonical-example
+    queue test.'
+  details: Full local pytest surfaced test_backfill_canonical_examples_444 failures because
+    traitmech:000748 (nad_reconstitution_anti_defense_system) and traitmech:000757 (anti_gabija_system)
+    carried causal graphs without canonical_examples. Resolved GenBank accessions KY030782.1
+    (Bacillus phage phi3T, NCBITaxon:10736, verified in PMC10781630 for Gad1), MZ501086.1
+    (Escherichia phage JohannRWettstein, NCBITaxon:2852035, NARP1), and NC_005083.2 (Vibrio
+    phage KVP40, NCBITaxon:75320, NARP2) via NCBI E-utilities; updated scripts/add_evades_traits.py
+    and tests/test_add_evades_traits.py; regenerated YAMLs, pages, priority/discussions/QC
+    dashboards; re-verified audit_canonical_examples.py --ncbi-api (833/833 resolved, 0 errors,
+    0 new warnings) and test_backfill_canonical_examples_444.py (9/9 passed).

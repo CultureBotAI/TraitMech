@@ -1,0 +1,152 @@
+identifier: traitmech:000767
+label: anti-OLD exonuclease system
+definition: An anti-defense system in which a bacteriophage encodes either a direct
+  OLD-nuclease inhibitor (such as vibriophage ICP1 Oad1 inhibiting Class 1 Vc OLD
+  DNA nickase) or phage-encoded tRNAs (such as threonyl-tRNAs rescuing P2-OLD anticodon-arm
+  tRNA cleavage) to counteract bacterial overcoming lysogenization defect (OLD) family
+  antiviral nucleases.
+definition_source: DOI:10.1093/nar/gkaf728
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: anti-OLD system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1093/nar/gkaf728
+evidence:
+- reference: DOI:10.1093/nar/gkaf728
+  snippet: Finally, we identify the first direct inhibitor of a Class 1 OLD family
+    nuclease, the ICP1-encoded Oad1.
+  notes: Discovers vibriophage ICP1 Oad1 as a direct inhibitor of Vibrio cholerae
+    Class 1 OLD DNA nickase (published journal version of EVADES preprint DOI:10.1101/2025.01.06.631583).
+- reference: DOI:10.1093/nar/gkaf874
+  snippet: We discovered P2-OLD causes cell death by degrading host threonyl-tRNA
+    with the UGU anticodon (tRNAThrU). Phage-encoded threonyl-tRNAs with the same
+    anticodon rescued P2-OLD-induced cell death by replacing the degraded host version.
+  notes: Independent 2025 NAR paper establishing phage-encoded tRNA-Thr replenishment
+    countering P2-OLD antiviral immunity.
+canonical_examples:
+- taxon_id: NCBITaxon:979525
+  taxon_label: Vibrio phage ICP1
+  reference: DOI:10.1093/nar/gkaf728
+  note: Vibrio phage ICP1 encodes Oad1, a direct protein inhibitor of Vibrio cholerae
+    Class 1 OLD family nuclease (Vc OLD).
+causal_graphs:
+- graph_id: anti_old_exonuclease_system_activity
+  title: Anti-OLD systems directly inhibit OLD nucleases or replenish cleaved tRNAs
+  description: System-level sketch linking phage anti-OLD loci (oad1, phage tRNA-Thr)
+    to inhibition or bypass of bacterial OLD-family nuclease immunity.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers EVADES 'Old exonuclease' entry (oad1, upgraded from preprint
+    to NAR 2025 DOI:10.1093/nar/gkaf728) together with independent tRNA-based anti-P2-OLD
+    counter-defense (NAR 2025 DOI:10.1093/nar/gkaf874).
+  nodes:
+  - node_id: anti_old_exonuclease_system_locus
+    label: anti-OLD locus
+    node_type: GENETIC_ELEMENT
+    description: Phage gene (e.g., ICP1 oad1) or phage tRNA locus counteracting OLD-family
+      antiviral nucleases.
+  - node_id: anti_old_nuclease_neutralization
+    label: neutralization or bypass of OLD-family antiviral nucleases
+    node_type: BIOLOGICAL_PROCESS
+    description: Direct inhibition of Class 1 OLD DNA nickase (Oad1) or replacement
+      of P2-OLD-cleaved host threonyl-tRNA.
+  - node_id: anti_old_exonuclease_system_trait
+    label: anti-OLD exonuclease system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-OLD exonuclease system.
+    grounding: traitmech:000767
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: old_exonuclease_system_trait
+    label: Old exonuclease system
+    node_type: TRAIT
+    description: Possession of a genome-encoded bacterial OLD-family antiviral nuclease
+      defense system.
+    grounding: traitmech:000399
+  edges:
+  - subject: anti_old_exonuclease_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_old_nuclease_neutralization
+    description: An anti-OLD locus encodes components executing neutralization or
+      bypass of OLD-family antiviral nucleases.
+    evidence:
+    - reference: DOI:10.1093/nar/gkaf728
+      snippet: Finally, we identify the first direct inhibitor of a Class 1 OLD family
+        nuclease, the ICP1-encoded Oad1.
+      notes: Patel and Seed link ICP1 oad1 directly to inhibition of V. cholerae Class
+        1 OLD nuclease.
+  - subject: anti_old_nuclease_neutralization
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: old_exonuclease_system_trait
+    description: Neutralization or bypass of OLD-family antiviral nucleases counteracts
+      Old exonuclease system.
+    evidence:
+    - reference: DOI:10.1093/nar/gkaf874
+      snippet: Phage-encoded threonyl-tRNAs with the same anticodon rescued P2-OLD-induced
+        cell death by replacing the degraded host version.
+      notes: Govande et al. demonstrate phage counteraction of P2-OLD-mediated abortive
+        cell death.
+  - subject: anti_old_nuclease_neutralization
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_old_exonuclease_system_trait
+    description: Neutralization or bypass of OLD-family antiviral nucleases realizes
+      the anti-OLD exonuclease system trait.
+    evidence:
+    - reference: DOI:10.1093/nar/gkaf728
+      snippet: Our research sheds new light on the role of Class 1 OLD family nucleases
+        in phage defense and highlights the dynamic arms race between V. cholerae
+        and its predatory phage ICP1.
+      notes: Patel and Seed connect Oad1 inhibition of Vc OLD to phage counter-defense
+        in the V. cholerae-ICP1 arms race.
+  - subject: anti_old_exonuclease_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-OLD exonuclease system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1093/nar/gkaf728
+      snippet: Finally, we identify the first direct inhibitor of a Class 1 OLD family
+        nuclease, the ICP1-encoded Oad1.
+      notes: Patel and Seed establish ICP1 Oad1 as a phage anti-defense inhibitor
+        of bacterial OLD-family nuclease immunity.
+discussions:
+- discussion_id: anti-old-classes-1-to-4
+  prompt: Distinguish anti-OLD mechanisms across Class 1 standalone OLD vs Class 2
+    (Gabija) and Class 3 (Retron) OLD nucleases.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: OLD-family ATPase-Toprim nucleases occur as standalone Class 1 systems
+    (e.g., Vc OLD countered by Oad1; P2-OLD countered by phage tRNA-Thr) and inside
+    multi-gene systems such as Gabija (Class 2, countered by Gad1/Gad2, traitmech:000757)
+    and Retron-Eco8 (Class 3, traitmech:000758).
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-OLD exonuclease system (traitmech:000767) from EVADES (#2109,
+    DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent peer-reviewed
+    literature sources, verbatim abstract snippets, and a NONMECHANISTIC system-level
+    causal graph; reserved METPO:1068931 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
+  llm_assisted: true

@@ -44,7 +44,15 @@ REQUIRED = ("url", "name", "source", "license", "status")
 # `candidate` and `rejected` carry real weight here: both external sources were
 # characterised in full and deliberately not seeded, and the reason belongs in
 # the catalogue rather than in a commit message nobody will find.
-STATUSES = {"seeded", "candidate", "deferred", "rejected", "superseded", "enrichment"}
+STATUSES = {
+    "seeded",
+    "curated",
+    "candidate",
+    "deferred",
+    "rejected",
+    "superseded",
+    "enrichment",
+}
 
 RESTRICTIVE = ("noncommercial", "non-commercial", "-nc", "byncnd", "by-nc",
                "noderiv", "-nd", "login", "registration", "flagged")
@@ -137,7 +145,7 @@ def main() -> int:
             warnings.append(f"[{tag}] restrictive licence: {block.get('license')}")
         elif any(token in licence for token in UNRESOLVED):
             warnings.append(f"[{tag}] licence unresolved: {block.get('license')}")
-        if block.get("upstream_licenses") and status in {"seeded", "enrichment"}:
+        if block.get("upstream_licenses") and status in {"seeded", "curated", "enrichment"}:
             warnings.append(
                 f"[{tag}] is in use and carries upstream_licenses; anything "
                 "published from it must carry those terms forward"
