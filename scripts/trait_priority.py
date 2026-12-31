@@ -13,41 +13,15 @@ What is taken is the DESIGN:
   * a static dashboard generated from the same scoring code as the CLI, so the
     page and the terminal can never disagree.
 
-ONE RULE IS DELIBERATELY INVERTED, and it is the reason this is a port rather
-than a copy. DisMech penalises a subtype series hard (`subtype_series_penalty:
--18`) and recommends `LUMP_INTO_PARENT`, because in MONDO an over-split series is
-usually redundant term proliferation. TraitMech's binned families --
-`temperature_range_{low,mid1..4,high,very_low}`, `ph_delta_*`, `nacl_*` -- look
-identical in shape but are not redundant. The live sibling, child/parent, and
-structural-edge overlap measurements are emitted in the CLI and dashboard
-rather than frozen in this docstring (#481). They show that the bins carry
-distinct mechanism content, and lumping them would discard real curation.
-Series membership is therefore reported as INFORMATION, and
-`LUMP_INTO_PARENT` fires only when measured sibling overlap exceeds
-`series_lump_min_sibling_overlap`. Nothing in the corpus currently reaches that
-threshold, which is the correct outcome and not a bug.
+The merge decision compares siblings within a measurement series. A distinct
+numeric interval in the definition is a class distinction even when the same
+graph labels describe how to measure it. The dashboard shows both the raw
+label overlap across all sibling pairs and the overlap used for merging.
 
 This also replaces the retired completeness-audit prioritizer. That tool mixed
 live graph topology with a paid point-in-time `missing_modules` snapshot that
 has no local regeneration path (#443, #480); this queue reads live corpus state
 only.
-
-THREE RULES IN THE LADDER CURRENTLY NEVER FIRE, and that is the corpus rather
-than a bug. Checked, not assumed:
-
-  BUILD_CAUSAL_GRAPH        0 mechanism records have zero edges.
-  CURATE_ROOT_WITH_SUBTYPES 9 records have >=4 children and a thin graph, and
-                            all 9 are predicates or upper-ontology classes
-                            (`has_ph_observation`, `upper/quality`), so an
-                            earlier DROP rule claims them first.
-  DROP_GROUPING_TERM        46 labels match a grouping pattern and all 46 are
-                            already dropped as non-mechanism or deprecated, so
-                            the pattern list is inert as configured.
-
-They are kept because each becomes reachable the moment the corpus changes -- a
-newly seeded trait with no graph, or a thin non-`upper` grouping label -- and a
-ladder that silently lacks a rung is worse than one with an unused rung. The
-counts are printed so an unreachable rule cannot masquerade as a passing check.
 """
 
 from __future__ import annotations
@@ -59,7 +33,9 @@ import re
 import sys
 from collections import defaultdict
 from dataclasses import dataclass, field
+from decimal import Decimal
 from pathlib import Path
+from statistics import mean
 from typing import Any
 
 import yaml
@@ -95,6 +71,11 @@ ACTIONS = (
 )
 
 
+# A two-ended interval or a one-sided comparison. Decimal normalizes 1 and
+# 1.0 without rounding endpoints. Keep strict and inclusive cutoffs distinct.
+Bounds = tuple[str, Decimal, Decimal | None]
+
+
 @dataclass
 class Record:
     identifier: str
@@ -118,6 +99,7 @@ class Record:
     has_evidence: bool = False
     canonical_examples_reviewed_empty: bool = False
     researched: bool = False
+    definition: str = ""
 
 
 def researched_slugs(research_dir: Path = DEFAULT_RESEARCH) -> set[tuple[str, str]]:
@@ -178,6 +160,7 @@ def read_records(
             },
             edges_with_evidence=sum(1 for e in edges if e.get("evidence")),
             has_definition=bool(doc.get("definition")),
+            definition=doc.get("definition") or "",
             has_definition_source=bool(doc.get("definition_source")),
             has_synonyms=bool(doc.get("synonyms")),
             has_evidence=bool(doc.get("evidence")),
@@ -252,20 +235,64 @@ def jaccard(a: set[str], b: set[str]) -> float:
     return len(a & b) / len(a | b)
 
 
-def sibling_overlap(members: list[Record]) -> float:
-    """Mean pairwise node-label Jaccard across a series.
+_NUMBER = r"[+-]?(?:\d+(?:\.\d+)?|\.\d+)"
+_INTERVAL = re.compile(
+    rf"(?<![\w.])(?:(?P<between>between)\s+)?({_NUMBER})\s*%?\s*"
+    rf"(?(between)and|(?:to|through|[–-]))\s*({_NUMBER})(?!\d)"
+)
+_COMPARISONS = {
+    "at most": "<=", "at or below": "<=", "or less": "<=",
+    "at least": ">=", "at or above": ">=", "or more": ">=",
+    "above": ">", "more than": ">", "below": "<", "less than": "<",
+}
+_LIMIT = re.compile(
+    rf"\b(at most|at least|at or below|at or above|above|below|more than|less than)\s+({_NUMBER})"
+    rf"|(?<![\w.])({_NUMBER})\s*%?\s+(or less|or more)\b"
+)
 
-    This is the measurement that decides whether lumping is defensible, rather
-    than the assumption that a shared label prefix implies shared content. The
-    current value is emitted in the generated metadata, so corpus drift cannot
-    make this explanation disagree with the measurement (#481).
-    """
+
+def definition_bounds(definition: str) -> Bounds | None:
+    """Read one explicit interval in the class definition, never example measurements."""
+    text = " ".join(definition.casefold().replace("−", "-").split())
+    text = re.sub(r"\b(?:approximately|ph)\s+", "", text)
+    intervals = _INTERVAL.findall(text)
+    limits = _LIMIT.findall(text)
+    if len(intervals) + len(limits) != 1:
+        return None
+    if intervals:
+        _, start, end = intervals[0]
+        lower, upper = Decimal(start), Decimal(end)
+        return ("interval", lower, upper) if lower <= upper else None
+    prefix, value, other, suffix = limits[0]
+    return (_COMPARISONS[prefix or suffix], Decimal(value or other), None)
+
+
+def sibling_overlap(members: list[Record]) -> float:
+    """Mean pairwise node-label Jaccard for the supplied records."""
     pairs = [
         jaccard(members[i].node_labels, members[j].node_labels)
         for i in range(len(members))
         for j in range(i + 1, len(members))
     ]
     return sum(pairs) / len(pairs) if pairs else 0.0
+
+
+def _merge_overlaps(family: list[Record]) -> dict[str, float]:
+    """Compare like intervals within one measurement series.
+
+    Keep the configured minimum size on the original family. A unique
+    interval has no duplicate candidate. Same-bound siblings and siblings
+    without parsed bounds retain their own measured graph overlap.
+    """
+    groups: dict[Bounds | None, list[Record]] = defaultdict(list)
+    for record in family:
+        groups[definition_bounds(record.definition)].append(record)
+    result = {}
+    for group in groups.values():
+        overlap = sibling_overlap(group)
+        for record in group:
+            result[record.identifier] = overlap
+    return result
 
 
 def overlap_measurements(
@@ -396,7 +423,7 @@ def recommend(
         return "DROP_DEPRECATED"
     if is_grouping_term(rec.label, heur.get("grouping_term_patterns") or []):
         return "DROP_GROUPING_TERM"
-    # The inverted rule: only lump when the siblings measurably duplicate.
+    # Series size is measured across the family, overlap within like bounds.
     if (
         series
         and series_size >= th["series_min_family_size"]
@@ -436,13 +463,13 @@ def build_queue(
         stems[r.identifier] = stem
         if stem:
             families[stem.lower()].append(r)
-    overlaps = {k: sibling_overlap(v) for k, v in families.items()}
+    overlaps = {k: _merge_overlaps(v) for k, v in families.items()}
 
     rows = []
     for r in recs.values():
         stem = stems[r.identifier]
         fam = families.get((stem or "").lower(), [])
-        ov = overlaps.get((stem or "").lower(), 0.0)
+        ov = overlaps[stem.lower()][r.identifier] if stem else 0.0
         s, why = score(r, cfg)
         rows.append(
             {
@@ -484,7 +511,8 @@ def build_queue(
         # explicitly named pair-weighted measurements below are the review
         # statistics introduced in #481.
         "mean_series_overlap": (
-            round(sum(overlaps.values()) / len(overlaps), 3) if overlaps else None
+            round(mean(mean(group.values()) for group in overlaps.values()), 3)
+            if overlaps else None
         ),
         **measured_overlap,
         "lump_threshold": cfg["thresholds"]["series_lump_min_sibling_overlap"],
@@ -524,7 +552,7 @@ def render_html(rows: list[dict[str, Any]], meta: dict[str, Any], top: int) -> s
     )
     lumped = meta["actions"].get("LUMP_INTO_PARENT", 0)
     lumping_outcome = (
-        "Nothing lumps, because the bins carry distinct mechanism content"
+        "Nothing lumps under the current criteria."
         if lumped == 0
         else f"{lumped} record(s) cross the configured redundancy threshold"
     )
@@ -537,10 +565,10 @@ def render_html(rows: list[dict[str, Any]], meta: dict[str, Any], top: int) -> s
         f"(max {meta['max_child_parent_overlap']}). "
         f"Only {meta['shared_structural_edges']} of {meta['child_edges_compared']} child "
         f"edges share the same subject/predicate/object structure with a parent. "
-        f"The unweighted mean of family means is {meta['mean_series_overlap']} "
-        f"against a lump threshold of {meta['lump_threshold']}. {lumping_outcome} &mdash; "
-        f"the rule DisMech applies to MONDO "
-        f"subtype series does not transfer unretuned.</p>"
+        "Within a series, the merge rule compares siblings with matching bounds. "
+        "It compares siblings without recognized bounds separately. "
+        f"The mean across series after grouping by bounds is {meta['mean_series_overlap']}. "
+        f"The merge threshold is {meta['lump_threshold']}. {lumping_outcome}</p>"
     )
     body = [
         head,
@@ -568,7 +596,7 @@ def render_html(rows: list[dict[str, Any]], meta: dict[str, Any], top: int) -> s
     ]
     for r in rows[:top]:
         series = (
-            f"{html.escape(r['series'])} ({r['series_size']}, ov {r['series_overlap']})"
+            f"{html.escape(r['series'])} ({r['series_size']}, merge overlap {r['series_overlap']})"
             if r["series"]
             else ""
         )
@@ -652,6 +680,7 @@ def main() -> int:
             f"(max {meta['max_sibling_overlap']}); child/parent mean "
             f"{meta['mean_child_parent_overlap']}; structural parent-edge overlap "
             f"{meta['shared_structural_edges']}/{meta['child_edges_compared']}; "
+            f"mean series overlap after grouping by bounds {meta['mean_series_overlap']}, "
             f"threshold {meta['lump_threshold']} "
             f"-> {meta['actions'].get('LUMP_INTO_PARENT', 0)} lumped"
         )

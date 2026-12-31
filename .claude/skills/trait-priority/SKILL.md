@@ -49,8 +49,11 @@ applying it.
 - `BUILD_CAUSAL_GRAPH` identifies a mechanism record with no graph.
 - `DROP_NON_MECHANISM` and `DROP_DEPRECATED` are set aside; they are not
   research targets.
-- `LUMP_INTO_PARENT` fires only when measured sibling overlap crosses the
-  configured threshold. Series names alone are not evidence of duplication.
+- `LUMP_INTO_PARENT` requires a qualifying series and enough graph overlap
+  among siblings with the same numeric bounds in their definitions. Siblings
+  with no recognized interval are compared together. Raw node-label overlap
+  across all sibling pairs remains visible separately. Check the definition
+  when an interval is ambiguous or expressed in different units.
 
 Always report the command's live totals and exclusions rather than copying
 counts from this guidance.
