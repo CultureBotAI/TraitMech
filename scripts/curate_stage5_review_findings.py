@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Curate Stage 5 grouped review remediation (Cycle 1 #1981, Cycle 2 #1995, Cycle 3–10 #2002).
+"""Curate Stage 5 grouped review remediation (Cycle 1 #1981, Cycle 2 #1995, Cycle 3–11 #2002).
 
 Resolves the 4 actionable open findings from the Cycle 1 Stage 4 corpus-wide
 record and cohort review (`reviews/workflow/mech-goal-sequence-20261019/cycle-000001/stage-04/revision-0001/evidence.yaml`,
@@ -27,9 +27,12 @@ Cycle 8 Stage 4 corpus-wide record and cohort review
 tracked in GitHub issue #2002), the 9 actionable open findings from the
 Cycle 9 Stage 4 corpus-wide record and cohort review
 (`reviews/workflow/mech-goal-sequence-20261019/cycle-000009/stage-04/revision-0001/evidence.yaml`,
-tracked in GitHub issue #2002), and the 14 actionable open findings from the
+tracked in GitHub issue #2002), the 14 actionable open findings from the
 Cycle 10 Stage 4 corpus-wide record and cohort review
 (`reviews/workflow/mech-goal-sequence-20261019/cycle-000010/stage-04/revision-0001/evidence.yaml`,
+tracked in GitHub issue #2002), and the 12 actionable open findings from the
+Cycle 11 Stage 4 corpus-wide record and cohort review
+(`reviews/workflow/mech-goal-sequence-20261019/cycle-000011/stage-04/revision-0001/evidence.yaml`,
 tracked in GitHub issue #2002):
 - `F-DEF-SRC-CYANOPHYCIN-001`..`004` (Cycle 1 #1981, 4 records)
 - `F-DEF-SRC-CARBON-FIXATION-010`..`015` (Cycle 2 #1995, 6 records)
@@ -41,6 +44,7 @@ tracked in GitHub issue #2002):
 - `F-C8S4-DEF-SRC-001`..`012` (Cycle 8 #2002, 12 records)
 - `F-C9S4-DEF-SRC-001`..`009` (Cycle 9 #2002, 9 records)
 - `F-C10S4-DEF-SRC-001`..`014` (Cycle 10 #2002, 14 records)
+- `F-C11S4-DEF-SRC-001`..`012` (Cycle 11 #2002, 12 records)
 
 Default is dry-run; pass `--apply` to write changes via `write_validated_trait`
 and `record_curation_event`.
@@ -54,11 +58,19 @@ from __future__ import annotations
 
 import argparse
 import copy
+import csv
+import re
 import sys
+import tempfile
+from collections import Counter
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import audit_evidence_snippets as aes
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
@@ -66,11 +78,13 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from traitmech.curate.curation_event import record_curation_event  # noqa: E402
 from traitmech.validation.write_validated import (  # noqa: E402
     ValidationFailedError,
+    emit_trait_yaml,
     validate_trait,
     write_validated_trait,
 )
 
 DO_NOT_WORK_PATH = REPO_ROOT / "DO_NOT_WORK.md"
+EVIDENCE_SNIPPET_BASELINE_REL = Path("conf/evidence_snippet_baseline.tsv")
 CURATOR = "claude"
 TIMESTAMP = "2026-10-22T05:20:00Z"
 CYCLE2_TIMESTAMP = "2026-10-23T16:05:00Z"
@@ -82,7 +96,36 @@ CYCLE7_TIMESTAMP = "2026-10-30T22:10:00Z"
 CYCLE8_TIMESTAMP = "2026-10-31T10:45:00Z"
 CYCLE9_TIMESTAMP = "2026-11-04T11:10:00Z"
 CYCLE10_TIMESTAMP = "2026-11-04T23:20:00Z"
+CYCLE11_TIMESTAMP = "2026-11-15T04:10:30Z"
 ACTION = "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE"
+NOTE_TIMESTAMP = "2026-12-31T04:04:18Z"
+NOTE_ACTION = "QUALIFY_EVIDENCE_NOTE"
+
+# Each predecessor lists the fields that differed from evidence_entry before
+# remediation. All other fields must match exactly. None for a field means
+# it was absent. A None predecessor requires the entire reference to be absent.
+# Replacements target evidence[0] unless an explicit evidence_index is given.
+GAO_PREDECESSOR = {
+    "reference": "PMID:32855333",
+    "notes": (
+        "Gao et al. support a systematic defense-gene prediction and heterologous "
+        "reconstitution campaign that discovered widespread antiviral gene cassettes."
+    ),
+}
+FILLOL_SALOM_PREDECESSOR = {
+    "reference": "PMID:35985290",
+    "notes": (
+        "Fillol-Salom et al. support phage-inducible chromosomal islands as carriers of "
+        "mobile-element defense mechanisms."
+    ),
+}
+WEIN_PREDECESSOR = {
+    "reference": "https://europepmc.org/article/PPR/PPR668921",
+    "notes": (
+        "Wein et al. support bacterial CARD-like domains as parts of anti-phage defense "
+        "systems."
+    ),
+}
 
 REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
     "data/traits/morphology/cyanophycin_granule.yaml": {
@@ -90,6 +133,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-DEF-SRC-CYANOPHYCIN-001",
         "timestamp": TIMESTAMP,
         "definition_source": "DOI:10.1128/AEM.01298-18",
+        "predecessor": None,
         "evidence_entry": {
             "reference": "DOI:10.1128/AEM.01298-18",
             "snippet": (
@@ -117,6 +161,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-DEF-SRC-CADMIUM-002",
         "timestamp": TIMESTAMP,
         "definition_source": "PMID:12829273",
+        "predecessor": None,
         "evidence_entry": {
             "reference": "PMID:12829273",
             "snippet": (
@@ -143,6 +188,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-DEF-SRC-COBALT-003",
         "timestamp": TIMESTAMP,
         "definition_source": "PMID:12829273",
+        "predecessor": None,
         "evidence_entry": {
             "reference": "PMID:12829273",
             "snippet": (
@@ -169,6 +215,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-DEF-SRC-ZINC-004",
         "timestamp": TIMESTAMP,
         "definition_source": "PMID:12829273",
+        "predecessor": None,
         "evidence_entry": {
             "reference": "PMID:12829273",
             "snippet": (
@@ -196,6 +243,15 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-DEF-SRC-CARBON-FIXATION-010",
         "timestamp": CYCLE2_TIMESTAMP,
         "definition_source": "DOI:10.1128/AEM.02473-10",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Berg review of the distribution of autotrophic CO2-fixation pathways "
+                "establishes that, besides the Calvin-Benson-Bassham cycle, five further "
+                "autotrophic carbon-fixation pathways are known, parent of the six pathway "
+                "sub-variants proposed here."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1128/AEM.02473-10",
             "snippet": (
@@ -221,6 +277,14 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-DEF-SRC-WOOD-LJUNGDAHL-011",
         "timestamp": CYCLE2_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.bbapap.2008.08.012",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Ragsdale & Pierce, \"Acetogenesis and the Wood-Ljungdahl pathway of CO2 "
+                "fixation\", is the reference treatment of this reductive acetyl-CoA "
+                "pathway."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1016/j.bbapap.2008.08.012",
             "snippet": (
@@ -246,6 +310,14 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-DEF-SRC-PROPIONIC-FERM-012",
         "timestamp": CYCLE2_TIMESTAMP,
         "definition_source": "DOI:10.3390/molecules31020333",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Review of classical fermentations describes propionic acid fermentation "
+                "(acetic acid, propionic acid, CO2) and propionibacteria as its agents, "
+                "including the Wood-Werkman route."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.3390/molecules31020333",
             "snippet": (
@@ -271,6 +343,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-DEF-SRC-MANGANESE-OX-013",
         "timestamp": CYCLE2_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.tim.2005.07.009",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1016/j.tim.2005.07.009",
             "snippet": (
@@ -296,6 +369,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-DEF-SRC-CELLULOLYSIS-014",
         "timestamp": CYCLE2_TIMESTAMP,
         "definition_source": "DOI:10.1128/MMBR.66.3.506-577.2002",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
             "snippet": "complexed cellulase systems",
@@ -317,6 +391,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-DEF-SRC-CHITINOLYSIS-015",
         "timestamp": CYCLE2_TIMESTAMP,
         "definition_source": "DOI:10.3389/fmicb.2013.00149",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.3389/fmicb.2013.00149",
             "snippet": (
@@ -341,6 +416,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-001",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1016/B978-012373944-5.00083-3",
+        "predecessor": None,
         "evidence_entry": {
             "reference": "DOI:10.1016/B978-012373944-5.00083-3",
             "snippet": "use of light",
@@ -362,6 +438,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-002",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.3390/microorganisms10050926",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.3390/microorganisms10050926",
             "snippet": (
@@ -385,6 +462,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-003",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1093/femsre/fuv034",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1093/femsre/fuv034",
             "snippet": "five to six flagellar filaments distributed over the cell body",
@@ -406,6 +484,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-004",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.289.5486.1902",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1126/science.289.5486.1902",
             "snippet": "bound retinal to form an active, light-driven proton pump",
@@ -428,6 +507,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-005",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1016/S0168-1656(01)00407-2",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1016/S0168-1656(01)00407-2",
             "snippet": (
@@ -453,6 +533,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-006",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1128/AEM.02473-10",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1128/AEM.02473-10",
             "snippet": (
@@ -477,6 +558,8 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-007",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.3389/fmicb.2021.703525",
+        "evidence_index": 1,
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.3389/fmicb.2021.703525",
             "snippet": (
@@ -501,6 +584,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-008",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.3389/fmicb.2021.703525",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.3389/fmicb.2021.703525",
             "snippet": (
@@ -526,6 +610,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-009",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.3389/fmicb.2021.703525",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.3389/fmicb.2021.703525",
             "snippet": (
@@ -552,6 +637,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-010",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.3389/fmicb.2021.703525",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.3389/fmicb.2021.703525",
             "snippet": (
@@ -577,6 +663,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-011",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1128/AEM.02473-10",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1128/AEM.02473-10",
             "snippet": (
@@ -602,6 +689,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-012",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1128/mr.55.2.259-287.1991",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1128/mr.55.2.259-287.1991",
             "snippet": (
@@ -627,6 +715,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-013",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.1254070",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1126/science.1254070",
             "snippet": (
@@ -652,6 +741,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-014",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro1341",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro1341",
             "snippet": "free-living microbial taxa",
@@ -673,6 +763,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-015",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1093/femsre/fuv034",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1093/femsre/fuv034",
             "snippet": (
@@ -698,6 +789,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-016",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1093/femsre/fuv034",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1093/femsre/fuv034",
             "snippet": (
@@ -723,6 +815,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C3S4-DEF-SRC-017",
         "timestamp": CYCLE3_TIMESTAMP,
         "definition_source": "DOI:10.1093/femsre/fuv034",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1093/femsre/fuv034",
             "snippet": (
@@ -748,6 +841,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-001",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro1341",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro1341",
             "snippet": "free-living microbial taxa",
@@ -770,6 +864,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-002",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro2549",
+        "predecessor": {"snippet": "cytoplasmic pH ... must maintain for growth"},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro2549",
             "snippet": "external pH values outside the cytoplasmic pH",
@@ -790,6 +885,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-003",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1128/AEM.02473-10",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1128/AEM.02473-10",
             "snippet": (
@@ -815,6 +911,9 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-004",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro1205",
+        "predecessor": {
+            "snippet": "bacterial cell wall ... primary role in maintaining cell shape",
+        },
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro1205",
             "snippet": "primary role in maintaining cell shape",
@@ -836,6 +935,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-005",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1093/femsre/fuv034",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1093/femsre/fuv034",
             "snippet": (
@@ -863,6 +963,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-006",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1080/1040841X.2025.2526423",
+        "predecessor": {"snippet": "orange ... pigmentation in bacteria"},
         "evidence_entry": {
             "reference": "DOI:10.1080/1040841X.2025.2526423",
             "snippet": "red, pink, orange, and yellow pigmentation in bacteria",
@@ -885,6 +986,9 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-007",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1073/pnas.200221797",
+        "predecessor": {
+            "snippet": "periplasmic flagella ... confer in part its flat-wave morphology",
+        },
         "evidence_entry": {
             "reference": "DOI:10.1073/pnas.200221797",
             "snippet": (
@@ -909,6 +1013,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-008",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1146/annurev.micro.52.1.191",
+        "predecessor": {"snippet": "physiology ... of chemoautotrophic bacteria"},
         "evidence_entry": {
             "reference": "DOI:10.1146/annurev.micro.52.1.191",
             "snippet": "Carbon Dioxide Fixation in Chemoautotrophs",
@@ -928,7 +1033,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-009",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -958,7 +1063,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-010",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -988,7 +1093,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-011",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -1018,7 +1123,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-012",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -1048,7 +1153,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-013",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -1078,7 +1183,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-014",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -1108,7 +1213,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-015",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -1138,7 +1243,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-016",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -1168,7 +1273,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-017",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -1198,7 +1303,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C4S4-DEF-SRC-018",
         "timestamp": CYCLE4_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -1229,7 +1334,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C5S4-DEF-SRC-001",
         "timestamp": CYCLE5_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -1259,7 +1364,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C5S4-DEF-SRC-002",
         "timestamp": CYCLE5_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.aba0372",
-        "replace_reference": "PMID:32855333",
+        "predecessor": GAO_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1126/science.aba0372",
             "snippet": (
@@ -1289,6 +1394,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C5S4-DEF-SRC-003",
         "timestamp": CYCLE5_TIMESTAMP,
         "definition_source": "DOI:10.1038/ismej.2014.60",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/ismej.2014.60",
             "snippet": "minimizes resources required for replication",
@@ -1311,6 +1417,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C5S4-DEF-SRC-004",
         "timestamp": CYCLE5_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.cbpa.2015.10.018",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1016/j.cbpa.2015.10.018",
             "snippet": (
@@ -1338,6 +1445,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C5S4-DEF-SRC-005",
         "timestamp": CYCLE5_TIMESTAMP,
         "definition_source": "DOI:10.1128/mmbr.61.4.533-616.1997",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1128/mmbr.61.4.533-616.1997",
             "snippet": "N oxides as terminal electron acceptors",
@@ -1361,6 +1469,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C5S4-DEF-SRC-006",
         "timestamp": CYCLE5_TIMESTAMP,
         "definition_source": "DOI:10.1111/j.1574-6976.2009.00187.x",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1111/j.1574-6976.2009.00187.x",
             "snippet": "lithotrophic sulfur oxidation",
@@ -1383,6 +1492,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C5S4-DEF-SRC-007",
         "timestamp": CYCLE5_TIMESTAMP,
         "definition_source": "DOI:10.1007/s00018-003-3206-5",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1007/s00018-003-3206-5",
             "snippet": (
@@ -1407,7 +1517,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-001",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.cell.2022.07.014",
-        "replace_reference": "PMID:35985290",
+        "predecessor": FILLOL_SALOM_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1016/j.cell.2022.07.014",
             "snippet": (
@@ -1434,7 +1544,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-002",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.cell.2022.07.014",
-        "replace_reference": "PMID:35985290",
+        "predecessor": FILLOL_SALOM_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1016/j.cell.2022.07.014",
             "snippet": (
@@ -1461,7 +1571,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-003",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.cell.2022.07.014",
-        "replace_reference": "PMID:35985290",
+        "predecessor": FILLOL_SALOM_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1016/j.cell.2022.07.014",
             "snippet": (
@@ -1488,7 +1598,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-004",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.cell.2022.07.014",
-        "replace_reference": "PMID:35985290",
+        "predecessor": FILLOL_SALOM_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1016/j.cell.2022.07.014",
             "snippet": (
@@ -1515,7 +1625,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-005",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.cell.2022.07.014",
-        "replace_reference": "PMID:35985290",
+        "predecessor": FILLOL_SALOM_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1016/j.cell.2022.07.014",
             "snippet": (
@@ -1542,7 +1652,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-006",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.cell.2022.07.014",
-        "replace_reference": "PMID:35985290",
+        "predecessor": FILLOL_SALOM_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1016/j.cell.2022.07.014",
             "snippet": (
@@ -1569,7 +1679,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-007",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1098/rsbl.2025.0080",
-        "replace_reference": "PMID:40494395",
+        "predecessor": {
+            "reference": "PMID:40494395",
+            "notes": (
+                "Nikolic et al. directly tested MazEF as an Escherichia coli "
+                "toxin-antitoxin module protecting against RNA phages."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1098/rsbl.2025.0080",
             "snippet": (
@@ -1597,7 +1713,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-008",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1128/jb.178.7.2044-2050.1996",
-        "replace_reference": "PMID:8606182",
+        "predecessor": {
+            "reference": "PMID:8606182",
+            "notes": (
+                "Pecota and Wood tested whether a plasmid-carried hok/sok locus can act as "
+                "a phage-exclusion mechanism."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1128/jb.178.7.2044-2050.1996",
             "snippet": (
@@ -1626,7 +1748,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-009",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1111/1751-7915.13570",
-        "replace_reference": "PMID:32246813",
+        "predecessor": {
+            "reference": "PMID:32246813",
+            "notes": (
+                "Li et al. experimentally identify PA0729 and Rorf0727 in the Pf4 prophage "
+                "as a PfiT/PfiA type II toxin-antitoxin pair."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1111/1751-7915.13570",
             "snippet": (
@@ -1654,7 +1782,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-010",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1186/1743-422X-7-360",
-        "replace_reference": "PMID:21129205",
+        "predecessor": {
+            "reference": "PMID:21129205",
+            "notes": (
+                "Uzan et al. name PrrC as a T4-mediated phage-exclusion system that "
+                "activates a latent endoribonuclease."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1186/1743-422X-7-360",
             "snippet": (
@@ -1682,7 +1816,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-011",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1111/j.1365-2958.2008.06387.x",
-        "replace_reference": "PMID:18681940",
+        "predecessor": {
+            "reference": "PMID:18681940",
+            "notes": (
+                "Davidov and Kaufmann identify RloC as a conserved bacterial wobble "
+                "nucleotide-excising, zinc-responsive tRNase related to PrrC."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1111/j.1365-2958.2008.06387.x",
             "snippet": (
@@ -1711,7 +1851,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-012",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1534/genetics.110.121798",
-        "replace_reference": "PMID:20980243",
+        "predecessor": {
+            "reference": "PMID:20980243",
+            "notes": (
+                "Koga et al. frame RnlA-dependent RNase LS activity as a potential "
+                "antagonist of bacteriophage T4 dmd mutants."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1534/genetics.110.121798",
             "snippet": (
@@ -1740,7 +1886,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C6S4-DEF-SRC-013",
         "timestamp": CYCLE6_TIMESTAMP,
         "definition_source": "DOI:10.1093/nar/gky781",
-        "replace_reference": "PMID:30202937",
+        "predecessor": {
+            "reference": "PMID:30202937",
+            "notes": (
+                "Kisiala et al. support TagI as a member of an SRA-HNH "
+                "modification-dependent restriction endonuclease family."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1093/nar/gky781",
             "snippet": (
@@ -1768,7 +1920,14 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-001",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1128/aem.60.4.1129-1136.1994",
-        "replace_reference": "PMID:16349225",
+        "predecessor": {
+            "reference": "PMID:16349225",
+            "notes": (
+                "Dinsmore and Klaenhammer describe abiA as the former hsp "
+                "abortive-infection determinant and connect AbiA activity to inhibition of "
+                "phage DNA replication."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1128/aem.60.4.1129-1136.1994",
             "snippet": (
@@ -1796,7 +1955,14 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-002",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1046/j.1365-2958.1996.371896.x",
-        "replace_reference": "PMID:8825768",
+        "predecessor": {
+            "reference": "PMID:8825768",
+            "notes": (
+                "Parreira et al. place AbiB in the abortive-infection class and show that "
+                "it blocks the sensitive lactococcal phage bIL170 on Lactococcus lactis "
+                "IL1403."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1046/j.1365-2958.1996.371896.x",
             "snippet": (
@@ -1825,7 +1991,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-003",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1128/jb.174.22.7463-7469.1992",
-        "replace_reference": "PMID:1429469",
+        "predecessor": {
+            "reference": "PMID:1429469",
+            "notes": (
+                "Durmaz et al. subcloned the Prf determinant from the Lactococcus lactis "
+                "ME2 conjugative plasmid pTN20."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1128/jb.174.22.7463-7469.1992",
             "snippet": (
@@ -1852,7 +2024,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-004",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1128/aem.61.5.2023-2026.1995",
-        "replace_reference": "PMID:7646042",
+        "predecessor": {
+            "reference": "PMID:7646042",
+            "notes": (
+                "McLandsborough et al. cloned the pBF61-derived fragment from Lactococcus "
+                "lactis subsp. lactis KR5 and showed that it conferred an Abi phenotype."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1128/aem.61.5.2023-2026.1995",
             "snippet": (
@@ -1881,7 +2059,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-005",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1016/S0168-1656(97)01692-1",
-        "replace_reference": "PMID:9195753",
+        "predecessor": {
+            "reference": "PMID:9195753",
+            "notes": (
+                "Su et al. identified plasmid pND852 from Lactococcus lactis M138 as the "
+                "source of the abiI-associated phage resistance locus."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1016/S0168-1656(97)01692-1",
             "snippet": (
@@ -1909,7 +2093,14 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-006",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1128/AEM.66.6.2647-2651.2000",
-        "replace_reference": "PMID:10831451",
+        "predecessor": {
+            "reference": "PMID:10831451",
+            "notes": (
+                "Twomey et al. identify native Lactococcus lactis plasmid pKR223 as the "
+                "source of a restriction-modification system and a separate "
+                "abortive-infection determinant."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1128/AEM.66.6.2647-2651.2000",
             "snippet": (
@@ -1939,7 +2130,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-007",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1128/AEM.67.11.5225-5232.2001",
-        "replace_reference": "PMID:11679349",
+        "predecessor": {
+            "reference": "PMID:11679349",
+            "notes": (
+                "Dai et al. identify AbiU as a novel Lactococcus lactis abortive-infection "
+                "system."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1128/AEM.67.11.5225-5232.2001",
             "snippet": (
@@ -1967,7 +2164,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-008",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1021/bi0495026",
-        "replace_reference": "PMID:15196039",
+        "predecessor": {
+            "reference": "PMID:15196039",
+            "notes": (
+                "Copeland et al. support host Lit as a T4-activated bacteriophage-exclusion "
+                "peptidase that cleaves EF-Tu and leads to cell death."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1021/bi0495026",
             "snippet": (
@@ -2000,7 +2203,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-009",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1101/2023.05.28.542683",
-        "replace_reference": "https://europepmc.org/article/PPR/PPR668921",
+        "predecessor": WEIN_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1101/2023.05.28.542683",
             "snippet": (
@@ -2029,7 +2232,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-010",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1101/2023.05.28.542683",
-        "replace_reference": "https://europepmc.org/article/PPR/PPR668921",
+        "predecessor": WEIN_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1101/2023.05.28.542683",
             "snippet": (
@@ -2058,7 +2261,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-011",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1101/2023.05.28.542683",
-        "replace_reference": "https://europepmc.org/article/PPR/PPR668921",
+        "predecessor": WEIN_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1101/2023.05.28.542683",
             "snippet": (
@@ -2087,7 +2290,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-012",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1101/2023.05.28.542683",
-        "replace_reference": "https://europepmc.org/article/PPR/PPR668921",
+        "predecessor": WEIN_PREDECESSOR,
         "evidence_entry": {
             "reference": "DOI:10.1101/2023.05.28.542683",
             "snippet": (
@@ -2116,7 +2319,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-013",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1101/2023.05.28.542683",
-        "replace_reference": "https://europepmc.org/article/PPR/PPR668921",
+        "predecessor": {
+            "reference": "https://europepmc.org/article/PPR/PPR668921",
+            "notes": (
+                "The Wein et al. abstract supports CARD-like-domain systems as bacterial "
+                "phage-defense systems."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1101/2023.05.28.542683",
             "snippet": (
@@ -2145,7 +2354,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-014",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.cell.2023.04.015",
-        "replace_reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10294775/",
+        "predecessor": {
+            "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10294775/",
+            "notes": (
+                "Kibby et al. support NACHT-module proteins as bacterial NLR-related "
+                "proteins that defend against phages."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1016/j.cell.2023.04.015",
             "snippet": (
@@ -2176,7 +2391,13 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C7S4-DEF-SRC-015",
         "timestamp": CYCLE7_TIMESTAMP,
         "definition_source": "DOI:10.1038/s41564-025-02239-6",
-        "replace_reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875140/",
+        "predecessor": {
+            "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875140/",
+            "notes": (
+                "Goedecke et al. report that T7 gp17 and additional tail fiber proteins "
+                "activated the previously undescribed PD-T2-1 antiphage system."
+            ),
+        },
         "evidence_entry": {
             "reference": "DOI:10.1038/s41564-025-02239-6",
             "snippet": (
@@ -2210,6 +2431,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-001",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro.2016.94",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro.2016.94",
             "snippet": (
@@ -2235,6 +2457,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-002",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1038/s41579-021-00550-7",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/s41579-021-00550-7",
             "snippet": (
@@ -2262,6 +2485,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-003",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro2670",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro2670",
             "snippet": (
@@ -2292,6 +2516,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-004",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1126/science.1104816",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1126/science.1104816",
             "snippet": (
@@ -2323,6 +2548,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-005",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1073/pnas.1218525110",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1073/pnas.1218525110",
             "snippet": (
@@ -2350,6 +2576,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-006",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1073/pnas.1218525110",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1073/pnas.1218525110",
             "snippet": (
@@ -2377,6 +2604,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-007",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro.2017.171",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro.2017.171",
             "snippet": (
@@ -2403,6 +2631,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-008",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.tim.2012.04.005",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1016/j.tim.2012.04.005",
             "snippet": (
@@ -2431,6 +2660,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-009",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1038/s41579-021-00550-7",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/s41579-021-00550-7",
             "snippet": (
@@ -2459,6 +2689,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-010",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1146/annurev.micro.091208.073346",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1146/annurev.micro.091208.073346",
             "snippet": (
@@ -2486,6 +2717,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-011",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro3109",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro3109",
             "snippet": (
@@ -2513,6 +2745,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C8S4-DEF-SRC-012",
         "timestamp": CYCLE8_TIMESTAMP,
         "definition_source": "DOI:10.1073/pnas.1218525110",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1073/pnas.1218525110",
             "snippet": (
@@ -2543,6 +2776,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C9S4-DEF-SRC-001",
         "timestamp": CYCLE9_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro3380",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro3380",
             "snippet": (
@@ -2572,6 +2806,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C9S4-DEF-SRC-002",
         "timestamp": CYCLE9_TIMESTAMP,
         "definition_source": "DOI:10.1016/j.csbj.2018.11.003",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1016/j.csbj.2018.11.003",
             "snippet": (
@@ -2599,6 +2834,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C9S4-DEF-SRC-003",
         "timestamp": CYCLE9_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrm1524",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrm1524",
             "snippet": (
@@ -2626,6 +2862,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C9S4-DEF-SRC-004",
         "timestamp": CYCLE9_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro2504",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro2504",
             "snippet": (
@@ -2653,6 +2890,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C9S4-DEF-SRC-005",
         "timestamp": CYCLE9_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro3199",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro3199",
             "snippet": (
@@ -2682,6 +2920,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C9S4-DEF-SRC-006",
         "timestamp": CYCLE9_TIMESTAMP,
         "definition_source": "DOI:10.1146/annurev.micro.112408.134306",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1146/annurev.micro.112408.134306",
             "snippet": (
@@ -2707,6 +2946,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C9S4-DEF-SRC-007",
         "timestamp": CYCLE9_TIMESTAMP,
         "definition_source": "DOI:10.1146/annurev-micro-090110-102946",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1146/annurev-micro-090110-102946",
             "snippet": (
@@ -2736,6 +2976,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C9S4-DEF-SRC-008",
         "timestamp": CYCLE9_TIMESTAMP,
         "definition_source": "DOI:10.1128/mr.59.3.451-480.1995",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1128/mr.59.3.451-480.1995",
             "snippet": (
@@ -2763,6 +3004,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C9S4-DEF-SRC-009",
         "timestamp": CYCLE9_TIMESTAMP,
         "definition_source": "DOI:10.1111/j.1574-6976.2009.00200.x",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1111/j.1574-6976.2009.00200.x",
             "snippet": (
@@ -2793,6 +3035,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-001",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1146/annurev.micro.50.1.285",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1146/annurev.micro.50.1.285",
             "snippet": (
@@ -2819,6 +3062,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-002",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro.2018.10",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro.2018.10",
             "snippet": (
@@ -2847,6 +3091,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-003",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro2834",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro2834",
             "snippet": (
@@ -2872,6 +3117,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-004",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1101/cshperspect.a000315",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1101/cshperspect.a000315",
             "snippet": (
@@ -2903,6 +3149,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-005",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1038/s41579-020-0413-0",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/s41579-020-0413-0",
             "snippet": (
@@ -2935,6 +3182,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-006",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro.2016.99",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro.2016.99",
             "snippet": (
@@ -2961,6 +3209,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-007",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro1968",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro1968",
             "snippet": (
@@ -2991,6 +3240,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-008",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1128/mr.54.4.450-472.1990",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1128/mr.54.4.450-472.1990",
             "snippet": (
@@ -3018,6 +3268,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-009",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1146/annurev.biochem.77.083007.093039",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1146/annurev.biochem.77.083007.093039",
             "snippet": (
@@ -3046,6 +3297,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-010",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1111/j.1365-2958.2007.05633.x",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1111/j.1365-2958.2007.05633.x",
             "snippet": (
@@ -3075,6 +3327,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-011",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro3213",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro3213",
             "snippet": (
@@ -3102,6 +3355,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-012",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1016/S0065-2911(08)00002-7",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1016/S0065-2911(08)00002-7",
             "snippet": (
@@ -3132,6 +3386,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-013",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro2405",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1038/nrmicro2405",
             "snippet": (
@@ -3160,6 +3415,7 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C10S4-DEF-SRC-014",
         "timestamp": CYCLE10_TIMESTAMP,
         "definition_source": "DOI:10.1146/annurev.micro.56.012302.160938",
+        "predecessor": {"snippet": None},
         "evidence_entry": {
             "reference": "DOI:10.1146/annurev.micro.56.012302.160938",
             "snippet": (
@@ -3180,6 +3436,485 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
             "abstract, ACT-C10S4-DEF-SRC-014) to record-level evidence[0] to match "
             "definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-014 in "
             "group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/codon_usage_bias.yaml": {
+        "identifier": "traitmech:000096",
+        "finding_id": "F-C11S4-DEF-SRC-001",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1038/nrg2899",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Plotkin & Kudla review the causes and consequences of synonymous codon "
+                "bias."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1038/nrg2899",
+            "snippet": (
+                "Despite their name, synonymous mutations have significant "
+                "consequences for cellular processes in all taxa. As a result, an "
+                "understanding of codon bias is central to fields as diverse as "
+                "molecular evolution and biotechnology."
+            ),
+            "notes": (
+                "Plotkin & Kudla review synonymous codon bias and its causes and "
+                "cellular consequences."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from DOI:10.1038/nrg2899 "
+            "(Plotkin & Kudla 2011 Europe PMC abstract, ACT-C11S4-DEF-SRC-001) "
+            "to record-level evidence[0] to match definition_source (Cycle 11 "
+            "Stage 5 remediation of F-C11S4-DEF-SRC-001 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/crispr_cas_system.yaml": {
+        "identifier": "traitmech:000094",
+        "finding_id": "F-C11S4-DEF-SRC-002",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1038/s41579-019-0299-x",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Makarova et al. present an evolutionary classification of CRISPR-Cas "
+                "systems into two classes, six types, and many subtypes."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1038/s41579-019-0299-x",
+            "snippet": (
+                "The number and diversity of known CRISPR-Cas systems have "
+                "substantially increased in recent years. Here, we provide an "
+                "updated evolutionary classification of CRISPR-Cas systems and "
+                "cas genes, with an emphasis on the major developments that have "
+                "occurred since the publication of the latest classification, in "
+                "2015. The new classification includes 2 classes, 6 types and 33 "
+                "subtypes, compared with 5 types and 16 subtypes in 2015."
+            ),
+            "notes": (
+                "Makarova et al. present an updated evolutionary classification "
+                "of CRISPR-Cas systems into two classes, six types, and 33 "
+                "subtypes."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from "
+            "DOI:10.1038/s41579-019-0299-x (Makarova et al. 2020 Europe PMC "
+            "abstract, ACT-C11S4-DEF-SRC-002) to record-level evidence[0] to "
+            "match definition_source (Cycle 11 Stage 5 remediation of "
+            "F-C11S4-DEF-SRC-002 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/gc_skew.yaml": {
+        "identifier": "traitmech:000097",
+        "finding_id": "F-C11S4-DEF-SRC-003",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1093/oxfordjournals.molbev.a025626",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Lobry first described asymmetric substitution patterns between the two DNA "
+                "strands of bacteria, the basis of GC skew that marks replication "
+                "boundaries."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1093/oxfordjournals.molbev.a025626",
+            "snippet": (
+                "There was a departure from intrastrand equifrequency between A "
+                "and T or between C and G, showing that the substitution patterns "
+                "of the two strands of DNA were asymmetric. The positions of the "
+                "boundaries between these compartments were found to coincide "
+                "with the origin and terminus of chromosome replication, and "
+                "there were more A-T and C-G deviations in intergenic regions and "
+                "third codon positions, suggesting that a mutational bias was "
+                "responsible for this asymmetry."
+            ),
+            "notes": (
+                "Lobry shows that prokaryotic chromosome strands can depart from "
+                "A/T and C/G equifrequency around the replication origin and "
+                "terminus."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from "
+            "DOI:10.1093/oxfordjournals.molbev.a025626 (Lobry 1996 Europe PMC "
+            "abstract, ACT-C11S4-DEF-SRC-003) to record-level evidence[0] to "
+            "match definition_source (Cycle 11 Stage 5 remediation of "
+            "F-C11S4-DEF-SRC-003 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/genome_size.yaml": {
+        "identifier": "traitmech:000098",
+        "finding_id": "F-C11S4-DEF-SRC-004",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1038/nrmicro3331",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Batut et al. review reductive genome evolution, linking genome size to "
+                "population size and lifestyle across prokaryotes."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1038/nrmicro3331",
+            "snippet": (
+                "Bacterial genomes show substantial variations in size. The "
+                "smallest bacterial genomes are those of endocellular symbionts "
+                "of eukaryotic hosts, which have undergone massive genome "
+                "reduction and show patterns that are consistent with the "
+                "degenerative processes that are predicted to occur in species "
+                "with small effective population sizes. However, similar genome "
+                "reduction is found in some free-living marine cyanobacteria that "
+                "are characterized by extremely large populations."
+            ),
+            "notes": (
+                "Batut et al. discuss hypotheses for bacterial genome reduction, "
+                "contrasting endocellular symbionts with free-living marine "
+                "cyanobacteria."
+            ),
+        },
+        "note_correction": {
+            "previous_notes": (
+                "Batut et al. review the evolutionary processes that drive large "
+                "bacterial genome-size variation and genome reduction."
+            ),
+            "changes": (
+                "Describe genome reduction hypotheses without attributing a cause to "
+                "the observed variation in genome size."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from DOI:10.1038/nrmicro3331 "
+            "(Batut et al. 2014 Europe PMC abstract, ACT-C11S4-DEF-SRC-004) "
+            "to record-level evidence[0] to match definition_source (Cycle 11 "
+            "Stage 5 remediation of F-C11S4-DEF-SRC-004 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/mobile_genetic_element.yaml": {
+        "identifier": "traitmech:000089",
+        "finding_id": "F-C11S4-DEF-SRC-005",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1038/nrmicro1235",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Frost et al. review mobile genetic elements as the agents of horizontal "
+                "gene transfer and genome plasticity; parent of the plasmid, prophage, "
+                "transposable- element, and genomic-island sub-variants."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1038/nrmicro1235",
+            "snippet": (
+                "Horizontal genomics is a new field in prokaryotic biology that "
+                "is focused on the analysis of DNA sequences in prokaryotic "
+                "chromosomes that seem to have originated from other prokaryotes "
+                "or eukaryotes. However, it is equally important to understand "
+                "the agents that effect DNA movement: plasmids, bacteriophages "
+                "and transposons."
+            ),
+            "notes": (
+                "Frost et al. identify plasmids, bacteriophages, and transposons as "
+                "agents of horizontal DNA movement in prokaryotes."
+            ),
+        },
+        "note_correction": {
+            "previous_notes": (
+                "Frost et al. identify plasmids, bacteriophages, and transposons as the "
+                "principal agents of horizontal DNA movement in prokaryotes."
+            ),
+            "changes": (
+                "List the three agents of DNA movement named in the excerpt without "
+                "ranking them."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from DOI:10.1038/nrmicro1235 "
+            "(Frost et al. 2005 Europe PMC abstract, ACT-C11S4-DEF-SRC-005) "
+            "to record-level evidence[0] to match definition_source (Cycle 11 "
+            "Stage 5 remediation of F-C11S4-DEF-SRC-005 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/pangenome_openness.yaml": {
+        "identifier": "traitmech:000102",
+        "finding_id": "F-C11S4-DEF-SRC-006",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1073/pnas.0506758102",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Tettelin et al. introduced the microbial pan-genome concept, "
+                "distinguishing core and dispensable genes and open versus closed "
+                "pangenomes."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1073/pnas.0506758102",
+            "snippet": (
+                "Analysis of these genomes and those available in databases "
+                "showed that the S. agalactiae species can be described by a "
+                "pan-genome consisting of a core genome shared by all isolates, "
+                "accounting for approximately 80% of any single genome, plus a "
+                "dispensable genome consisting of partially shared and "
+                "strain-specific genes. Mathematical extrapolation of the data "
+                "suggests that the gene reservoir available for inclusion in the "
+                "S. agalactiae pan-genome is vast and that unique genes will "
+                "continue to be identified even after sequencing hundreds of "
+                "genomes."
+            ),
+            "notes": (
+                "Tettelin et al. project that additional Streptococcus agalactiae "
+                "genomes will continue to reveal unique genes, consistent with an open "
+                "pan-genome."
+            ),
+        },
+        "note_correction": {
+            "previous_notes": (
+                "Tettelin et al. introduce an open Streptococcus agalactiae pan-genome "
+                "whose accessory gene reservoir remains unsaturated as genomes are "
+                "sampled."
+            ),
+            "changes": (
+                "Identify continued discovery of unique genes as a projection from the "
+                "sampled S. agalactiae genomes."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from "
+            "DOI:10.1073/pnas.0506758102 (Tettelin et al. 2005 Europe PMC "
+            "abstract, ACT-C11S4-DEF-SRC-006) to record-level evidence[0] to "
+            "match definition_source (Cycle 11 Stage 5 remediation of "
+            "F-C11S4-DEF-SRC-006 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/plasmid_carriage.yaml": {
+        "identifier": "traitmech:000090",
+        "finding_id": "F-C11S4-DEF-SRC-007",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1128/MMBR.00020-10",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Smillie et al. review plasmid mobility, classifying conjugative and "
+                "mobilizable plasmids as key vectors of horizontal gene transfer."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1128/MMBR.00020-10",
+            "snippet": (
+                "Plasmids are key vectors of horizontal gene transfer and "
+                "essential genetic engineering tools. They code for genes "
+                "involved in many aspects of microbial biology, including "
+                "detoxication, virulence, ecological interactions, and antibiotic "
+                "resistance."
+            ),
+            "notes": (
+                "Smillie et al. review plasmids as vectors of horizontal gene "
+                "transfer that carry ecologically important accessory genes."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from DOI:10.1128/MMBR.00020-10 "
+            "(Smillie et al. 2010 Europe PMC abstract, ACT-C11S4-DEF-SRC-007) "
+            "to record-level evidence[0] to match definition_source (Cycle 11 "
+            "Stage 5 remediation of F-C11S4-DEF-SRC-007 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/ploidy.yaml": {
+        "identifier": "traitmech:000100",
+        "finding_id": "F-C11S4-DEF-SRC-008",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1159/000368855",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Soppa reviews polyploidy in archaea and bacteria and its links to "
+                "desiccation resistance, giant cell size, and long-term survival."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1159/000368855",
+            "snippet": (
+                "During recent years, it has become clear that many species of "
+                "archaea and bacteria are polyploid and contain more than 10 "
+                "copies of their chromosome."
+            ),
+            "notes": (
+                "Soppa reviews archaeal and bacterial polyploidy, including "
+                "species with more than 10 chromosome copies."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from DOI:10.1159/000368855 "
+            "(Soppa 2014 Europe PMC abstract, ACT-C11S4-DEF-SRC-008) "
+            "to record-level evidence[0] to match definition_source (Cycle 11 "
+            "Stage 5 remediation of F-C11S4-DEF-SRC-008 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/prophage.yaml": {
+        "identifier": "traitmech:000091",
+        "finding_id": "F-C11S4-DEF-SRC-009",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1128/MMBR.67.2.238-276.2003",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Canchaya et al. review prophage genomics, showing most sequenced bacterial "
+                "genomes carry prophage sequences."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1128/MMBR.67.2.238-276.2003",
+            "snippet": (
+                "The majority of the bacterial genome sequences deposited in the "
+                "National Center for Biotechnology Information database contain "
+                "prophage sequences. Analysis of the prophages suggested that "
+                "after being integrated into bacterial genomes, they undergo a "
+                "complex decay process consisting of inactivating point "
+                "mutations, genome rearrangements, modular exchanges, invasion "
+                "by further mobile DNA elements, and massive DNA deletion."
+            ),
+            "notes": (
+                "Canchaya et al. review prophage integration into bacterial "
+                "genomes and subsequent mutational decay and rearrangement."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from "
+            "DOI:10.1128/MMBR.67.2.238-276.2003 (Canchaya et al. 2003 Europe "
+            "PMC abstract, ACT-C11S4-DEF-SRC-009) to record-level evidence[0] "
+            "to match definition_source (Cycle 11 Stage 5 remediation of "
+            "F-C11S4-DEF-SRC-009 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/restriction_modification_system.yaml": {
+        "identifier": "traitmech:000095",
+        "finding_id": "F-C11S4-DEF-SRC-010",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1128/MMBR.00044-12",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Vasu & Nagaraja review restriction-modification systems and their defense "
+                "and additional cellular functions."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1128/MMBR.00044-12",
+            "snippet": (
+                "Restriction-modification (R-M) systems are ubiquitous and are "
+                "often considered primitive immune systems in bacteria. Their "
+                "diversity and prevalence across the prokaryotic kingdom are an "
+                "indication of their success as a defense mechanism against "
+                "invading genomes."
+            ),
+            "notes": (
+                "Vasu & Nagaraja review the prevalence, diversity, and defensive "
+                "role of bacterial restriction-modification systems."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from DOI:10.1128/MMBR.00044-12 "
+            "(Vasu & Nagaraja 2013 Europe PMC abstract, ACT-C11S4-DEF-SRC-010) "
+            "to record-level evidence[0] to match definition_source (Cycle 11 "
+            "Stage 5 remediation of F-C11S4-DEF-SRC-010 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/rrna_operon_copy_number.yaml": {
+        "identifier": "traitmech:000101",
+        "finding_id": "F-C11S4-DEF-SRC-011",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1128/AEM.66.4.1328-1333.2000",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Klappenbach, Dunbar & Schmidt show rRNA operon copy number reflects "
+                "ecological strategies, with fast responders carrying more copies."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1128/AEM.66.4.1328-1333.2000",
+            "snippet": (
+                "Although natural selection appears to favor the elimination of "
+                "gene redundancy in prokaryotes, multiple copies of each "
+                "rRNA-encoding gene are common on bacterial chromosomes. Despite "
+                "this conspicuous deviation from single-copy genes, no phenotype "
+                "has been consistently associated with rRNA gene copy number. We "
+                "found that the number of rRNA genes correlates with the rate at "
+                "which phylogenetically diverse bacteria respond to resource "
+                "availability."
+            ),
+            "notes": (
+                "Klappenbach, Dunbar & Schmidt link bacterial rRNA operon copy "
+                "number with ecological response to resource availability."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from "
+            "DOI:10.1128/AEM.66.4.1328-1333.2000 (Klappenbach, Dunbar & Schmidt "
+            "2000 Europe PMC abstract, ACT-C11S4-DEF-SRC-011) to record-level "
+            "evidence[0] to match definition_source (Cycle 11 Stage 5 "
+            "remediation of F-C11S4-DEF-SRC-011 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
+        ),
+    },
+    "data/traits/genomics/transposable_element.yaml": {
+        "identifier": "traitmech:000092",
+        "finding_id": "F-C11S4-DEF-SRC-012",
+        "timestamp": CYCLE11_TIMESTAMP,
+        "definition_source": "DOI:10.1111/1574-6976.12067",
+        "baseline_defect": "MISSING_SNIPPET",
+        "predecessor": {
+            "snippet": None,
+            "notes": (
+                "Siguier, Gourbeyre & Chandler review bacterial insertion sequences and "
+                "their genomic impact and diversity."
+            ),
+        },
+        "evidence_entry": {
+            "reference": "DOI:10.1111/1574-6976.12067",
+            "snippet": (
+                "Insertion sequences (ISs), arguably the smallest and most "
+                "numerous autonomous transposable elements (TEs), are important "
+                "players in shaping their host genomes."
+            ),
+            "notes": (
+                "Siguier, Gourbeyre & Chandler review insertion sequences as "
+                "small autonomous transposable elements that shape prokaryotic "
+                "genomes."
+            ),
+        },
+        "changes": (
+            "Added verified verbatim snippet from DOI:10.1111/1574-6976.12067 "
+            "(Siguier, Gourbeyre & Chandler 2014 Europe PMC abstract, "
+            "ACT-C11S4-DEF-SRC-012) to record-level evidence[0] to match "
+            "definition_source (Cycle 11 Stage 5 remediation of "
+            "F-C11S4-DEF-SRC-012 in group "
+            "G-C11S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002)."
         ),
     },
 }
@@ -3208,63 +3943,191 @@ def apply_remediation_to_doc(doc: dict[str, Any], spec: dict[str, Any]) -> bool:
             f"{doc.get('definition_source')} != {spec['definition_source']}"
         )
 
-    evidence_list = list(doc.get("evidence") or [])
-    target_ref = spec["evidence_entry"]["reference"]
-    desired_entry = copy.deepcopy(spec["evidence_entry"])
-    event_timestamp = str(spec.get("timestamp", TIMESTAMP))
-
-    changed = False
-    existing_idx = next(
-        (i for i, item in enumerate(evidence_list) if item.get("reference") == target_ref),
-        None,
-    )
-    if existing_idx is None and spec.get("replace_reference"):
-        replace_ref = spec["replace_reference"]
-        existing_idx = next(
-            (i for i, item in enumerate(evidence_list) if item.get("reference") == replace_ref),
-            None,
-        )
-    if existing_idx is None:
-        evidence_list.append(desired_entry)
-        doc["evidence"] = evidence_list
-        changed = True
-    elif evidence_list[existing_idx] != desired_entry:
-        evidence_list[existing_idx] = desired_entry
-        doc["evidence"] = evidence_list
-        changed = True
-
-    existing_events = [
-        ev
-        for ev in (doc.get("curation_history") or [])
-        if ev.get("timestamp") == event_timestamp and ev.get("curator") == CURATOR
+    evidence = list(doc.get("evidence") or [])
+    desired = spec["evidence_entry"]
+    predecessor = spec["predecessor"]
+    index = spec.get("evidence_index", 0)
+    matches = [
+        i for i, entry in enumerate(evidence) if entry.get("reference") == desired["reference"]
     ]
-    if not existing_events or existing_events[-1].get("changes") != spec["changes"]:
-        changed = True
+    if len(matches) == 1 and evidence[matches[0]] == desired:
+        if predecessor is None or matches[0] == index:
+            return False
 
-    if changed:
+    # The three follow-up edits also accept the exact submitted quotation,
+    # original note and original final event. A later review blocks this route.
+    original_event = {
+        "curator": CURATOR,
+        "action": ACTION,
+        "changes": spec["changes"],
+        "llm_assisted": True,
+        "timestamp": spec["timestamp"],
+    }
+    correction = spec.get("note_correction")
+    submitted = (
+        correction is not None
+        and matches == [index]
+        and evidence[index] == {**desired, "notes": correction["previous_notes"]}
+        and (doc.get("curation_history") or [])[-1:] == [original_event]
+    )
+
+    # Several historical records have multiple entries at the old reference.
+    # Only the reviewed slot may change, and the new reference must be unique.
+    if predecessor is None:
+        ready = not matches
+    else:
+        expected = {
+            k: v for k, v in (desired | predecessor).items() if v is not None
+        }
+        same_ref = expected["reference"] == desired["reference"]
+        ready = (
+            matches == ([index] if same_ref else [])
+            and index < len(evidence)
+            and evidence[index] == expected
+        )
+    if not ready and not submitted:
+        raise ValueError(
+            f"Evidence drift on {spec['identifier']} ({spec['finding_id']}): "
+            f"expected the reviewed predecessor or result for {desired['reference']}"
+        )
+
+    # A later edit can also restore the exact old wording or remove an insertion.
+    # Do not reapply a historical change or overwrite its event in that case.
+    timestamp = NOTE_TIMESTAMP if submitted else spec["timestamp"]
+    cutoff = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    for event in doc.get("curation_history") or []:
+        stamp = datetime.fromisoformat(str(event["timestamp"]).replace("Z", "+00:00"))
+        if stamp.tzinfo is None or stamp >= cutoff:
+            raise ValueError(
+                f"History drift on {spec['identifier']} ({spec['finding_id']}): "
+                f"cannot establish that event {event['timestamp']} predates {timestamp}"
+            )
+
+    if predecessor is None:
+        evidence.append(copy.deepcopy(desired))
+    else:
+        evidence[index] = copy.deepcopy(desired)
+    doc["evidence"] = evidence
+    if not submitted:
+        record_curation_event(doc, **original_event)
+    if correction:
         record_curation_event(
             doc,
-            curator=CURATOR,
-            action=ACTION,
-            changes=spec["changes"],
+            curator="codex",
+            action=NOTE_ACTION,
+            changes=correction["changes"],
             llm_assisted=True,
-            timestamp=event_timestamp,
-            upsert=True,
+            timestamp=NOTE_TIMESTAMP,
         )
+    return True
 
-    return changed
+
+def _read_baseline(path: Path) -> tuple[list[str], list[tuple[dict[str, str], list[str]]]]:
+    """Validate every row and retain its original text, including line endings."""
+    with path.open(encoding="utf-8", newline="") as stream:
+        lines = stream.readlines()
+    reader = csv.reader(lines, delimiter="\t", strict=True)
+    try:
+        if next(reader, None) != aes.FIELDNAMES:
+            raise ValueError("Invalid evidence baseline header")
+        # Save physical spans too. A quoted field may occupy several lines.
+        start = reader.line_num
+        header = lines[:start]
+        rows = []
+        for fields in reader:
+            if len(fields) != len(aes.FIELDNAMES):
+                raise ValueError(f"Wrong column count in baseline at line {start + 1}")
+            row = dict(zip(aes.FIELDNAMES, fields, strict=True))
+            rows.append((row, lines[start:reader.line_num]))
+            start = reader.line_num
+    except csv.Error as exc:
+        raise ValueError(f"Invalid baseline at line {reader.line_num}: {exc}") from exc
+
+    return header, rows
+
+
+def _baseline_plan(repo_root: Path, documents: dict[Path, dict]) -> tuple[int, bytes]:
+    """Subtract only resolved Cycle 11 findings, preserving the frozen rows verbatim."""
+    output, rows = _read_baseline(repo_root / EVIDENCE_SNIPPET_BASELINE_REL)
+    findings = aes.audit(repo_root=repo_root, overrides=documents)
+    # The reviewed specifications bound what may be deleted. Only the audit
+    # determines which occurrences are still needed, including repeat citations.
+    targets = {
+        (name, "evidence[]", spec["baseline_defect"]): aes.missing_snippet_detail(
+            spec["evidence_entry"]["reference"]
+        )
+        for name, spec in REMEDIATION_SPECS.items()
+        if "baseline_defect" in spec
+    }
+    # Ignore positions that may have moved, but match severity and detail exactly.
+    needed = Counter(
+        (aes._key(row), row["severity"], row["detail"])
+        for row in findings if aes._key(row) in targets
+    )
+    kept = []
+    removed = set()
+    for row, original in rows:
+        key = aes._key(row)
+        if key in targets:
+            identity = (key, row["severity"], row["detail"])
+            if needed[identity]:
+                needed[identity] -= 1
+            elif row["detail"] == targets[key]:
+                if key in removed:
+                    raise ValueError(f"Duplicate baseline finding for {key[0]}")
+                removed.add(key)
+                continue
+            elif not re.fullmatch(r"reference=\S+ has no snippet", row["detail"]):
+                raise ValueError(f"Ambiguous baseline finding for {key[0]}")
+        kept.append(row)
+        output.extend(original)
+
+    for (key, _, detail), count in needed.items():
+        if count:
+            raise ValueError(f"Evidence baseline needs {count} more row(s) for {key[0]}: {detail}")
+    uncovered = aes.compare(findings, aes.baseline_from_rows(kept))
+    if uncovered:
+        raise ValueError(f"Evidence baseline does not cover {uncovered[0]}")
+    return len(removed), "".join(output).encode("utf-8")
+
+
+def _replace_baseline(path: Path, content: bytes) -> None:
+    """Publish the prepared bytes by same-directory atomic replacement."""
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+            temp = Path(stream.name)
+            stream.write(content)
+        temp.chmod(path.stat().st_mode)
+        temp.replace(path)
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
+
+
+def prune_evidence_snippet_baseline(
+    repo_root: Path = REPO_ROOT,
+    *,
+    apply: bool = False,
+) -> int:
+    """Check or prune the baseline against the current records alone."""
+    pruned, content = _baseline_plan(repo_root, {})
+    if apply and pruned:
+        _replace_baseline(repo_root / EVIDENCE_SNIPPET_BASELINE_REL, content)
+    return pruned
 
 
 def process_all(
     repo_root: Path = REPO_ROOT,
     *,
     apply: bool = False,
+    require_baseline: bool = False,
+    verbose: bool = False,
 ) -> tuple[int, int]:
-    """Process all 115 Stage 5 remediation targets. Returns (findings_resolved, files_updated)."""
+    """Process all Stage 5 remediation targets. Returns (findings_resolved, files_updated)."""
     excluded = load_do_not_work(repo_root / "DO_NOT_WORK.md")
-    findings_resolved = 0
-    files_updated = 0
-
+    documents = {}
+    pending = []
     for rel_path, spec in sorted(REMEDIATION_SPECS.items()):
         if rel_path in excluded:
             raise ValueError(f"Refusing to touch DO_NOT_WORK.md excluded file: {rel_path}")
@@ -3272,17 +4135,32 @@ def process_all(
         if not path.is_file():
             raise FileNotFoundError(f"Missing target file: {path}")
         doc = yaml.safe_load(path.read_text(encoding="utf-8"))
-        changed = apply_remediation_to_doc(doc, spec)
-        findings_resolved += 1
-        if changed:
+        if apply_remediation_to_doc(doc, spec):
             errors = validate_trait(doc)
             if errors:
                 raise ValidationFailedError(path, errors)
-            if apply:
-                write_validated_trait(doc, path)
-            files_updated += 1
+            # Audit exactly what the canonical writer will emit.
+            doc = yaml.safe_load(emit_trait_yaml(doc))
+            pending.append(path)
+        documents[path] = doc
 
-    return findings_resolved, files_updated
+    baseline = repo_root / EVIDENCE_SNIPPET_BASELINE_REL
+    pruned = 0
+    if require_baseline or baseline.is_file():
+        pruned, content = _baseline_plan(repo_root, documents)
+    if apply:
+        for path in pending:
+            write_validated_trait(documents[path], path)
+        if pruned:
+            _replace_baseline(baseline, content)
+
+    if verbose:
+        mode = "APPLIED" if apply else "DRY-RUN"
+        print(
+            f"[{mode}] Stage 4 open findings resolved: {len(documents)}; "
+            f"files updated: {len(pending)}; baseline rows pruned: {pruned}"
+        )
+    return len(documents), len(pending)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -3293,9 +4171,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Write changes to data/traits/ via write_validated_trait (default: dry-run).",
     )
     args = parser.parse_args(argv)
-    resolved, updated = process_all(apply=args.apply)
-    mode = "APPLIED" if args.apply else "DRY-RUN"
-    print(f"[{mode}] Stage 4 open findings resolved: {resolved}; files updated: {updated}")
+    process_all(apply=args.apply, require_baseline=True, verbose=True)
     return 0
 
 

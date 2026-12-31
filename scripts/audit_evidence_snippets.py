@@ -58,6 +58,7 @@ import argparse
 import csv
 import re
 import sys
+from collections.abc import Iterable
 from pathlib import Path
 from typing import NamedTuple
 
@@ -69,9 +70,8 @@ from render_trait_pages import research_answer  # noqa: E402
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TRAITS_DIR = REPO_ROOT / "data" / "traits"
 RESEARCH_DIR = REPO_ROOT / "research" / "traits"
-DEFENSE_FINDER_ARTICLES_MD = (
-    REPO_ROOT / "data" / "raw" / "defense_finder" / "wiki" / "List_system_article.md"
-)
+_ARTICLES_REL = Path("data/raw/defense_finder/wiki/List_system_article.md")
+DEFENSE_FINDER_ARTICLES_MD = REPO_ROOT / _ARTICLES_REL
 DEFAULT_BASELINE = REPO_ROOT / "conf" / "evidence_snippet_baseline.tsv"
 DEFAULT_REPORT = REPO_ROOT / "reports" / "evidence_snippet_audit.tsv"
 
@@ -266,7 +266,9 @@ def _fold(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", "", _norm(text).lower())).strip()
 
 
-def research_text(category: str, slug: str) -> tuple[str, str]:
+def research_text(
+    category: str, slug: str, *, research_dir: Path | None = None,
+) -> tuple[str, str]:
     """Return (folded answer text, folded text the provider was GIVEN).
 
     Direction is the whole difficulty. A curated snippet turning up in a report
@@ -288,7 +290,8 @@ def research_text(category: str, slug: str) -> tuple[str, str]:
     which is the signal worth a curator's attention.
     """
     answers, given = [], []
-    for path in sorted(aes_research_dir().glob(f"{category}/{slug}-deep-research-*.md")):
+    directory = aes_research_dir() if research_dir is None else research_dir
+    for path in sorted(directory.glob(f"{category}/{slug}-deep-research-*.md")):
         if re.search(r"[-.]citations\.md$", path.name):
             continue
         raw = path.read_text()
@@ -341,18 +344,32 @@ def iter_evidence(doc: dict):
                     yield f"{graph_id}:{subject}->{obj}[{j}]", item, graph_id
 
 
+def missing_snippet_detail(reference: str) -> str:
+    return f"reference={reference} has no snippet"
+
+
 def audit(
     check_reports: bool = True,
     check_definition_sources: bool = False,
+    *,
+    repo_root: Path | None = None,
+    overrides: dict[Path, dict] | None = None,
 ) -> list[dict[str, str]]:
+    """Audit the corpus, substituting proposed documents at their on-disk paths."""
+    traits = aes_traits_dir() if repo_root is None else repo_root / "data/traits"
+    research = None if repo_root is None else repo_root / "research/traits"
+    articles = None if repo_root is None else repo_root / _ARTICLES_REL
     findings: list[dict[str, str]] = []
     docs: list[tuple[Path, dict]] = []
     refs_by_record_id: dict[str, set[str]] = {}
     refs_by_parent_id: dict[str, set[str]] = {}
     corpus_quoted_refs_16: set[str] = set()
-    ref_aliases = _load_defense_finder_ref_aliases() if check_definition_sources else {}
-    for path in sorted(aes_traits_dir().rglob("*.yaml")):
-        doc = yaml.safe_load(path.read_text())
+    ref_aliases = _load_defense_finder_ref_aliases(articles) if check_definition_sources else {}
+    for path in sorted(traits.rglob("*.yaml")):
+        if overrides is not None and path in overrides:
+            doc = overrides[path]
+        else:
+            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
         if not isinstance(doc, dict):
             continue
         docs.append((path, doc))
@@ -389,9 +406,9 @@ def audit(
                 refs_by_parent_id.setdefault(parent_id, set()).update(quoted)
 
     for path, doc in docs:
-        rel = _safe_rel(path)
+        rel = _safe_rel(path) if repo_root is None else path.relative_to(repo_root).as_posix()
         report_text, prompt_text = (
-            research_text(path.parent.name, path.stem)
+            research_text(path.parent.name, path.stem, research_dir=research)
             if check_reports else ("", ""))
         # Reuse is counted per graph, not per file: two graphs in one trait are
         # separate arguments and may legitimately lean on the same key phrase.
@@ -477,7 +494,7 @@ def audit(
                         "file": rel, "locator": locator,
                         "defect": "MISSING_SNIPPET",
                         "severity": SEVERITY["MISSING_SNIPPET"],
-                        "detail": f"reference={reference} has no snippet",
+                        "detail": missing_snippet_detail(reference),
                     })
                 continue
 
@@ -624,6 +641,13 @@ class Baseline(NamedTuple):
 
 
 def load_baseline(path: Path) -> Baseline:
+    if not path.exists():
+        return Baseline({}, {})
+    with path.open(encoding="utf-8", newline="") as fh:
+        return baseline_from_rows(csv.DictReader(fh, delimiter="\t"))
+
+
+def baseline_from_rows(rows: Iterable[dict[str, str]]) -> Baseline:
     """Baselined occurrences per key.
 
     A count, not a set. Keying without the index means `evidence[0]` and
@@ -634,15 +658,12 @@ def load_baseline(path: Path) -> Baseline:
     """
     counts: dict[tuple[str, str, str], int] = {}
     magnitudes: dict[tuple[str, str, str, str], int] = {}
-    if not path.exists():
-        return Baseline(counts, magnitudes)
-    with path.open() as fh:
-        for row in csv.DictReader(fh, delimiter="\t"):
-            key = _key(row)
-            counts[key] = counts.get(key, 0) + 1
-            mkey = _magnitude_key(row)
-            if mkey is not None:
-                magnitudes[mkey] = max(magnitudes.get(mkey, 0), _magnitude(row))
+    for row in rows:
+        key = _key(row)
+        counts[key] = counts.get(key, 0) + 1
+        mkey = _magnitude_key(row)
+        if mkey is not None:
+            magnitudes[mkey] = max(magnitudes.get(mkey, 0), _magnitude(row))
     return Baseline(counts, magnitudes)
 
 
