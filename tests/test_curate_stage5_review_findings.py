@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import copy
+import csv
 import shutil
 import sys
+from collections import Counter
 from functools import partial
 from pathlib import Path
 
@@ -574,3 +576,88 @@ def test_record_only_replay_does_not_require_a_baseline(codon_replay, tmp_path):
     assert process_all(repo_root=tmp_path, apply=True) == (1, 1)
     assert process_all(repo_root=tmp_path, apply=True) == (1, 0)
     assert path.read_bytes() == (REPO_ROOT / CODON).read_bytes()
+
+
+def test_unquoted_case_variant_keeps_its_allowance(codon_replay):
+    path, baseline = codon_replay
+    doc = yaml.safe_load((REPO_ROOT / CODON).read_bytes())
+    doc["evidence"].append({"reference": "DOI:10.1038/NRG2899"})
+    assert not validate_trait(doc)
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+    aes.write_tsv(baseline, aes.audit())
+    before = path.read_bytes(), baseline.read_bytes()
+    assert stage5.main(["--apply"]) == 0
+    assert not aes.compare(aes.audit(), aes.load_baseline(baseline))
+    assert before == (path.read_bytes(), baseline.read_bytes())
+
+
+@pytest.mark.parametrize("apply", [False, True])
+@pytest.mark.parametrize("width", ["extra", "short"])
+def test_wrong_baseline_width_prevents_writes(codon_replay, monkeypatch, apply, width):
+    path, baseline = codon_replay
+    lines = baseline.read_text(encoding="utf-8").splitlines()
+    index = next(i for i, line in enumerate(lines) if "\tevidence[0]\t" in line)
+    row = lines[index]
+    lines[index] = row + "\t" if width == "extra" else row.rsplit("\t", 1)[0]
+    baseline.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    before = path.read_bytes(), baseline.read_bytes()
+    monkeypatch.setattr(stage5, "write_validated_trait", lambda *_: pytest.fail("record write"))
+    with pytest.raises(ValueError, match="(?i)baseline"):
+        stage5.main(["--apply"] if apply else [])
+    assert before == (path.read_bytes(), baseline.read_bytes())
+
+
+def test_replay_matches_full_audit_and_replaces_baseline_last(codon_replay, tmp_path, monkeypatch):
+    path, baseline = codon_replay
+    original_inode = baseline.stat().st_ino
+    original = baseline.read_bytes()
+    write_record = stage5.write_validated_trait
+
+    def check_order(doc, dest):
+        write_record(doc, dest)
+        assert baseline.read_bytes() == original
+
+    monkeypatch.setattr(stage5, "write_validated_trait", check_order)
+    assert process_all(repo_root=tmp_path, apply=True) == (1, 1)
+    assert path.read_bytes() == (REPO_ROOT / CODON).read_bytes()
+    assert baseline.stat().st_ino != original_inode
+    frozen = list(csv.DictReader(baseline.read_text(encoding="utf-8").splitlines(), delimiter="\t"))
+
+    # Positions in the frozen table predate reordering. All other fields and
+    # the number of occurrences must agree with a fresh audit from disk.
+    def identities(rows):
+        return Counter((aes._key(r), r["severity"], r["detail"]) for r in rows)
+
+    fresh = aes.audit()
+    assert identities(frozen) == identities(fresh)
+    assert not aes.compare(fresh, aes.load_baseline(baseline))
+
+    def snapshot():
+        return [(p.read_bytes(), p.stat().st_mtime_ns, p.stat().st_ino) for p in (path, baseline)]
+
+    before = snapshot()
+    assert process_all(repo_root=tmp_path, apply=True) == (1, 0)
+    assert before == snapshot()
+
+
+def test_new_finding_outside_targets_prevents_writes(codon_replay):
+    path, baseline = codon_replay
+    other = path.with_name("other.yaml")
+    other.write_text("evidence:\n  - reference: PMID:12345678\n", encoding="utf-8")
+    before = path.read_bytes(), baseline.read_bytes()
+    with pytest.raises(ValueError, match="(?i)baseline"):
+        stage5.main(["--apply"])
+    assert before == (path.read_bytes(), baseline.read_bytes())
+
+
+def test_new_finding_in_proposed_record_prevents_writes(codon_replay, monkeypatch):
+    path, baseline = codon_replay
+    # The on-disk audit is clean. Only auditing the proposed quote reveals the defect.
+    assert not aes.compare(aes.audit(), aes.load_baseline(baseline))
+    spec = copy.deepcopy(REMEDIATION_SPECS[CODON])
+    spec["evidence_entry"]["snippet"] += " ..."
+    monkeypatch.setattr(stage5, "REMEDIATION_SPECS", {CODON: spec})
+    before = path.read_bytes(), baseline.read_bytes()
+    with pytest.raises(ValueError, match="ELLIPTICAL_SNIPPET"):
+        stage5.main(["--apply"])
+    assert before == (path.read_bytes(), baseline.read_bytes())

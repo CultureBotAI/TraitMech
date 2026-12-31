@@ -61,6 +61,7 @@ import copy
 import csv
 import re
 import sys
+import tempfile
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -68,12 +69,16 @@ from typing import Any
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import audit_evidence_snippets as aes
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from traitmech.curate.curation_event import record_curation_event  # noqa: E402
 from traitmech.validation.write_validated import (  # noqa: E402
     ValidationFailedError,
+    emit_trait_yaml,
     validate_trait,
     write_validated_trait,
 )
@@ -4017,80 +4022,99 @@ def apply_remediation_to_doc(doc: dict[str, Any], spec: dict[str, Any]) -> bool:
     return True
 
 
+def _read_baseline(path: Path) -> tuple[list[str], list[tuple[dict[str, str], list[str]]]]:
+    """Validate every row and retain its original text, including line endings."""
+    with path.open(encoding="utf-8", newline="") as stream:
+        lines = stream.readlines()
+    reader = csv.reader(lines, delimiter="\t", strict=True)
+    try:
+        if next(reader, None) != aes.FIELDNAMES:
+            raise ValueError("Invalid evidence baseline header")
+        # Save physical spans too. A quoted field may occupy several lines.
+        start = reader.line_num
+        header = lines[:start]
+        rows = []
+        for fields in reader:
+            if len(fields) != len(aes.FIELDNAMES):
+                raise ValueError(f"Wrong column count in baseline at line {start + 1}")
+            row = dict(zip(aes.FIELDNAMES, fields, strict=True))
+            rows.append((row, lines[start:reader.line_num]))
+            start = reader.line_num
+    except csv.Error as exc:
+        raise ValueError(f"Invalid baseline at line {reader.line_num}: {exc}") from exc
+
+    return header, rows
+
+
+def _baseline_plan(repo_root: Path, documents: dict[Path, dict]) -> tuple[int, bytes]:
+    """Subtract only resolved Cycle 11 findings, preserving the frozen rows verbatim."""
+    output, rows = _read_baseline(repo_root / EVIDENCE_SNIPPET_BASELINE_REL)
+    findings = aes.audit(repo_root=repo_root, overrides=documents)
+    # The reviewed specifications bound what may be deleted. Only the audit
+    # determines which occurrences are still needed, including repeat citations.
+    targets = {
+        (name, "evidence[]", spec["baseline_defect"]): aes.missing_snippet_detail(
+            spec["evidence_entry"]["reference"]
+        )
+        for name, spec in REMEDIATION_SPECS.items()
+        if "baseline_defect" in spec
+    }
+    # Ignore positions that may have moved, but match severity and detail exactly.
+    needed = Counter(
+        (aes._key(row), row["severity"], row["detail"])
+        for row in findings if aes._key(row) in targets
+    )
+    kept = []
+    removed = set()
+    for row, original in rows:
+        key = aes._key(row)
+        if key in targets:
+            identity = (key, row["severity"], row["detail"])
+            if needed[identity]:
+                needed[identity] -= 1
+            elif row["detail"] == targets[key]:
+                if key in removed:
+                    raise ValueError(f"Duplicate baseline finding for {key[0]}")
+                removed.add(key)
+                continue
+            elif not re.fullmatch(r"reference=\S+ has no snippet", row["detail"]):
+                raise ValueError(f"Ambiguous baseline finding for {key[0]}")
+        kept.append(row)
+        output.extend(original)
+
+    for (key, _, detail), count in needed.items():
+        if count:
+            raise ValueError(f"Evidence baseline needs {count} more row(s) for {key[0]}: {detail}")
+    uncovered = aes.compare(findings, aes.baseline_from_rows(kept))
+    if uncovered:
+        raise ValueError(f"Evidence baseline does not cover {uncovered[0]}")
+    return len(removed), "".join(output).encode("utf-8")
+
+
+def _replace_baseline(path: Path, content: bytes) -> None:
+    """Publish the prepared bytes by same-directory atomic replacement."""
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+            temp = Path(stream.name)
+            stream.write(content)
+        temp.chmod(path.stat().st_mode)
+        temp.replace(path)
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
+
+
 def prune_evidence_snippet_baseline(
     repo_root: Path = REPO_ROOT,
     *,
     apply: bool = False,
 ) -> int:
-    """Remove Cycle 11 resolved record-level rows from the evidence snippet baseline."""
-    targets = {
-        (path, spec["baseline_defect"]): spec["evidence_entry"]["reference"]
-        for path, spec in REMEDIATION_SPECS.items()
-        if "baseline_defect" in spec
-    }
-    if not targets:
-        return 0
-
-    baseline_path = repo_root / EVIDENCE_SNIPPET_BASELINE_REL
-    with baseline_path.open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter="\t")
-        fieldnames = reader.fieldnames
-        if fieldnames is None:
-            raise ValueError(f"Missing TSV header in {baseline_path}")
-        required_fields = {"file", "locator", "defect", "detail"}
-        missing_fields = required_fields.difference(fieldnames)
-        if missing_fields:
-            raise ValueError(
-                f"Missing required TSV columns in {baseline_path}: "
-                f"{sorted(missing_fields)}"
-            )
-        rows = list(reader)
-
-    # Audit indices describe the order when the baseline was frozen. Only
-    # record-level MISSING_SNIPPET details identify the citation to retire.
-    kept_rows = []
-    removed = set()
-    retained = Counter()
-    for row in rows:
-        key = (row["file"], row["defect"])
-        if key in targets and re.fullmatch(r"evidence\[\d+\]", row["locator"]):
-            match = re.fullmatch(r"reference=(\S+) has no snippet", row["detail"] or "")
-            if not match:
-                raise ValueError(f"Ambiguous baseline citation for {key[0]}")
-            reference = match[1].casefold()
-            if reference == targets[key].casefold():
-                if key in removed:
-                    raise ValueError(f"Duplicate baseline citation for {key[0]}: {targets[key]}")
-                removed.add(key)
-                continue
-            retained[key, reference] += 1
-        kept_rows.append(row)
-
-    # Never consume the budget for another, still-unquoted occurrence. The
-    # target may already be resolved or about to receive its verified quote.
-    for key in sorted(removed):
-        doc = yaml.safe_load((repo_root / key[0]).read_text(encoding="utf-8"))
-        unresolved = Counter()
-        for item in doc.get("evidence") or []:
-            ref = (item.get("reference") or "").strip().casefold()
-            if ref and ref != targets[key].casefold() and not (item.get("snippet") or "").strip():
-                unresolved[ref] += 1
-        for ref, count in unresolved.items():
-            if retained[key, ref] < count:
-                raise ValueError(f"Insufficient baseline rows for {key[0]}: {ref} needs {count}")
-
-    if apply and removed:
-        with baseline_path.open("w", encoding="utf-8", newline="") as stream:
-            writer = csv.DictWriter(
-                stream,
-                fieldnames=fieldnames,
-                delimiter="\t",
-                lineterminator="\n",
-            )
-            writer.writeheader()
-            writer.writerows(kept_rows)
-
-    return len(removed)
+    """Check or prune the baseline against the current records alone."""
+    pruned, content = _baseline_plan(repo_root, {})
+    if apply and pruned:
+        _replace_baseline(repo_root / EVIDENCE_SNIPPET_BASELINE_REL, content)
+    return pruned
 
 
 def process_all(
@@ -4098,11 +4122,12 @@ def process_all(
     *,
     apply: bool = False,
     require_baseline: bool = False,
+    verbose: bool = False,
 ) -> tuple[int, int]:
-    """Process all 127 Stage 5 remediation targets. Returns (findings_resolved, files_updated)."""
+    """Process all Stage 5 remediation targets. Returns (findings_resolved, files_updated)."""
     excluded = load_do_not_work(repo_root / "DO_NOT_WORK.md")
-    pending: list[tuple[Path, dict[str, Any]]] = []
-
+    documents = {}
+    pending = []
     for rel_path, spec in sorted(REMEDIATION_SPECS.items()):
         if rel_path in excluded:
             raise ValueError(f"Refusing to touch DO_NOT_WORK.md excluded file: {rel_path}")
@@ -4110,22 +4135,32 @@ def process_all(
         if not path.is_file():
             raise FileNotFoundError(f"Missing target file: {path}")
         doc = yaml.safe_load(path.read_text(encoding="utf-8"))
-        changed = apply_remediation_to_doc(doc, spec)
-        if changed:
+        if apply_remediation_to_doc(doc, spec):
             errors = validate_trait(doc)
             if errors:
                 raise ValidationFailedError(path, errors)
-            pending.append((path, doc))
+            # Audit exactly what the canonical writer will emit.
+            doc = yaml.safe_load(emit_trait_yaml(doc))
+            pending.append(path)
+        documents[path] = doc
 
-    # Check both the records and the proposed pruning before the first write.
-    # The CLI removes resolved rows only after all record writes succeed.
-    if require_baseline or (repo_root / EVIDENCE_SNIPPET_BASELINE_REL).is_file():
-        prune_evidence_snippet_baseline(repo_root=repo_root, apply=False)
+    baseline = repo_root / EVIDENCE_SNIPPET_BASELINE_REL
+    pruned = 0
+    if require_baseline or baseline.is_file():
+        pruned, content = _baseline_plan(repo_root, documents)
     if apply:
-        for path, doc in pending:
-            write_validated_trait(doc, path)
+        for path in pending:
+            write_validated_trait(documents[path], path)
+        if pruned:
+            _replace_baseline(baseline, content)
 
-    return len(REMEDIATION_SPECS), len(pending)
+    if verbose:
+        mode = "APPLIED" if apply else "DRY-RUN"
+        print(
+            f"[{mode}] Stage 4 open findings resolved: {len(documents)}; "
+            f"files updated: {len(pending)}; baseline rows pruned: {pruned}"
+        )
+    return len(documents), len(pending)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -4136,13 +4171,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Write changes to data/traits/ via write_validated_trait (default: dry-run).",
     )
     args = parser.parse_args(argv)
-    resolved, updated = process_all(apply=args.apply, require_baseline=True)
-    baseline_pruned = prune_evidence_snippet_baseline(apply=args.apply)
-    mode = "APPLIED" if args.apply else "DRY-RUN"
-    print(
-        f"[{mode}] Stage 4 open findings resolved: {resolved}; "
-        f"files updated: {updated}; baseline rows pruned: {baseline_pruned}"
-    )
+    process_all(apply=args.apply, require_baseline=True, verbose=True)
     return 0
 
 
