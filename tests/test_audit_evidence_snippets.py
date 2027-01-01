@@ -117,6 +117,45 @@ def test_two_uses_are_not_yet_reuse(tmp_path, monkeypatch):
     assert "REUSED_SNIPPET" not in _defects(audit(check_reports=False))
 
 
+def test_node_protein_snippets_have_stable_locators_and_share_graph_counts(tmp_path, monkeypatch):
+    _write_trait(tmp_path, monkeypatch, """
+        causal_graphs:
+          - graph_id: g1
+            edges:
+              - subject: a
+                object: b
+                evidence:
+                  - snippet: A shared snippet with enough words
+            nodes:
+              - node_id: a
+                protein_examples:
+                  - uniprot_id: UniProtKB:P12345
+                    evidence:
+                      - snippet: short
+                      - snippet: This is ... truncated
+                      - snippet: A shared snippet with enough words
+                  - uniprot_id: UniProtKB:P23456
+                    evidence:
+                      - snippet: A shared snippet with enough words
+                      - reference: PMID:123
+          - graph_id: g2
+            nodes:
+              - node_id: b
+                protein_examples:
+                  - uniprot_id: UniProtKB:P12345
+                    evidence:
+                      - snippet: A shared snippet with enough words
+        """)
+    findings = audit(check_reports=False)
+    assert [(f["locator"], f["defect"]) for f in findings] == [
+        ("g1:a:UniProtKB:P12345[0]", "UNSUPPORTIVE_SNIPPET"),
+        ("g1:a:UniProtKB:P12345[1]", "ELLIPTICAL_SNIPPET"),
+        ("g1:a:UniProtKB:P23456[1]", "MISSING_SNIPPET"),
+        ("g1:*", "REUSED_SNIPPET"),
+    ]
+    assert findings[-1]["detail"].startswith("3 evidence items")
+
+
 def test_record_and_edge_evidence_are_both_walked():
     doc = {
         "evidence": [{"reference": "DOI:10.1/x"}],
