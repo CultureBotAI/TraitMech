@@ -15,9 +15,11 @@ MAX_BYTES = 950_000_000
 # The README also advertises the priority and QC dashboards.
 REQUIRED = {
     "app/dashboard/priority.html",
+    "app/dashboard/priority.json",
     "app/discussions/data.js",
     "app/discussions/index.html",
     "app/discussions/style.css",
+    "app/discussions/theme-toggle.js",
     "dashboard/coverage.png",
     "dashboard/index.html",
     "index.html",
