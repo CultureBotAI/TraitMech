@@ -317,9 +317,8 @@ jobs:
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ env.PR_NUMBER }}
 
-            Review this pull request. Read README.md and anything relevant under
-            docs/ for the repository's conventions. (This repo has no CLAUDE.md;
-            do not go looking for one.)
+            Review this pull request. Read CLAUDE.md (linked to AGENTS.md),
+            README.md and the relevant guidance under docs/.
 
             ## What matters here
 
@@ -336,9 +335,11 @@ jobs:
             - **Causal-graph structure.** Edges must reference declared nodes.
               Watch for nodes that are connected to something but unreachable from
               the trait node — the audit ratchets on that (`just audit-graphs`).
-            - **Curation history.** A change to `data/traits/**` should come with a
-              record under `history/`. Its absence is advisory, not blocking, so
-              mention it without treating it as a defect.
+            - **Curation history.** For changes to trait YAML under `data/traits/`,
+              require a new record under `history/` as enforced by
+              `scripts/audit_history_records.py`. Check that it describes the change.
+              One record can cover a coherent bulk edit. Check each edited trait's
+              `curation_history` event too. Missing required history is blocking.
             - **Schema conformance**, and the conventions in README.md / docs/.
 
             ## Severity, and be honest about it
