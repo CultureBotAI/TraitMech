@@ -367,6 +367,15 @@ def provider_status(
     return UNAVAILABLE, f"set {' or '.join(keys)}"
 
 
+# The shared profile accepts only providers in CLAW's registry. Keep these
+# preferences local to the built-in TraitMech profile, including on CLI runs.
+TRAITMECH_PROFILE = Path(__file__).resolve().parents[1] / "conf" / "deep_research_provider.yaml"
+LOCAL_PROVIDER_ADJUSTMENTS = {
+    "causal_mechanism": {"rosalind": 4, "codex": 2},
+    "definition_grounding": {"rosalind": 2, "codex": 4},
+}
+
+
 def load_config(path: Path) -> dict[str, Any]:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
@@ -379,6 +388,7 @@ def load_config(path: Path) -> dict[str, Any]:
         raise ValueError(
             f"default_focus {default_focus!r} is not defined under focuses"
         )
+    local = LOCAL_PROVIDER_ADJUSTMENTS if path.resolve() == TRAITMECH_PROFILE else {}
     for focus_name, focus in focuses.items():
         if not isinstance(focus, dict) or not isinstance(focus.get("stages"), dict):
             raise ValueError(f"Focus {focus_name!r} requires a 'stages' mapping")
@@ -414,7 +424,7 @@ def load_config(path: Path) -> dict[str, Any]:
             raise ValueError(
                 f"Focus {focus_name!r}.provider_adjustments must be a mapping"
             )
-        canonical: dict[str, Any] = {}
+        canonical: dict[str, Any] = dict(local.get(focus_name, {}))
         for raw_name, value in adjustments.items():
             name = canonical_provider(str(raw_name))
             if name not in PROVIDERS:
