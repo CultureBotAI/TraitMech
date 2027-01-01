@@ -36,8 +36,9 @@ from __future__ import annotations
 import re
 import sys
 from datetime import date, datetime
+from ipaddress import IPv4Address, IPv6Address
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import yaml
 
@@ -68,13 +69,27 @@ UNRESOLVED = ("unknown", "unclear", "tbd", "see upstream_licenses")
 def valid_url(value: object) -> bool:
     if value == "unpublished — obtain from the maintainer":
         return True
-    if not isinstance(value, str) or re.search(r"[\s\\\x00-\x1f]", value):
+    if not isinstance(value, str) or re.search(r"[\s\\\x00-\x1f\x7f]|%(?![0-9A-Fa-f]{2})", value):
         return False
     try:
         url = urlsplit(value)
-        # Accessing port also checks its syntax and range.
-        return (url.scheme in {"http", "https"} and bool(url.hostname)
-                and url.username is None and url.port != 0)
+        if url.scheme not in {"http", "https"} or not url.hostname or url.username is not None:
+            return False
+        # Accessing port checks its syntax and range, except for an empty port.
+        if url.port == 0 or url.netloc.endswith(":"):
+            return False
+        if url.netloc.startswith("["):
+            IPv6Address(url.hostname)
+            return bool(re.fullmatch(r"\[[0-9a-fA-F:.]+\](?::[0-9]+)?", url.netloc))
+
+        host = unquote(url.hostname, errors="strict").encode("idna").decode("ascii").removesuffix(".")
+        if re.fullmatch(r"[0-9.]+", host):
+            IPv4Address(host)
+            return True
+        return len(host) <= 253 and all(
+            re.fullmatch(r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?", label)
+            for label in host.split(".")
+        )
     except ValueError:
         return False
 

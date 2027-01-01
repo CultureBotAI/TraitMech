@@ -15,6 +15,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -242,3 +243,23 @@ def test_seeded_local_name_must_resolve_to_a_raw_file(tmp_path):
     path.unlink()
     path.touch()
     assert _run([block], tmp_path).returncode == 0
+
+
+@pytest.mark.parametrize("url", [
+    "https://bad<host>/", "http://bad%ZZ.host/a", "https://a..example/",
+    "https://-bad.example/", "https://bad-.example/", "https://example.org:/",
+    "https://[::1]extra/", "https://300.0.0.1/", "https://bad%2Fhost/",
+    "https://example.org/%", "https://example.org/?x=%2", "https://example.org/#%GG",
+])
+def test_rejects_bad_hosts_and_percent_escapes(url, tmp_path):
+    result = _run([dict(VALID[0], url=url)], tmp_path)
+    assert result.returncode == 1 and "invalid url" in result.stdout
+
+
+@pytest.mark.parametrize("url", [
+    "https://example.org:443/a%20b?x=%2F#%AF", "https://[2001:db8::1]:8443/",
+    "http://192.0.2.1/", "https://bücher.example/", "unpublished — obtain from the maintainer",
+])
+def test_valid_hosts_escapes_and_unpublished_notice(url, tmp_path):
+    result = _run([dict(VALID[0], url=url)], tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
