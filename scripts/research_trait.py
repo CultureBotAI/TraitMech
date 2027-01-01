@@ -298,7 +298,11 @@ def is_pipeline_report(path: Path) -> bool:
     orphan gate, the renderer, and the overwrite guard all consult it, so it
     lives here with the provider table rather than in any one of them.
     """
-    return front_matter(path).get("pipeline_run") is not False
+    flag = front_matter(path).get("pipeline_run")
+    if isinstance(flag, str):
+        # Quoting a YAML false spelling must not put a manual report in the sweep.
+        return flag.casefold() not in ("false", "no", "off")
+    return flag is not False
 
 
 def passthrough_model_override(passthrough_args: list[str]) -> bool:

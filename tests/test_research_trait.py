@@ -319,6 +319,9 @@ def test_front_matter_is_parsed_as_yaml_not_matched_as_text(tmp_path):
         "lower": "---\npipeline_run: false\n---\nbody\n",
         "title": "---\npipeline_run: False\n---\nbody\n",
         "no": "---\npipeline_run: no\n---\nbody\n",
+        "quoted": "---\npipeline_run: 'false'\n---\n",
+        "double_quoted": '---\npipeline_run: "False"\n---\n',
+        "quoted_no": "---\npipeline_run: 'no'\n---\n",
         "late": "---\n" + long_block + "pipeline_run: false\n---\nbody\n",
         "bom": "\ufeff---\npipeline_run: false\n---\nbody\n",
     }
@@ -330,7 +333,8 @@ def test_front_matter_is_parsed_as_yaml_not_matched_as_text(tmp_path):
     for name, text in {
         "body_only": "---\nprovider: openai\n---\n\nThe file says pipeline_run: false\n",
         "no_front": "pipeline_run: false\n",
-        "quoted": "---\npipeline_run: 'false'\n---\n",  # a string, not the flag
+        "quoted_true": "---\npipeline_run: 'true'\n---\n",
+        "zero": "---\npipeline_run: 0\n---\n",
         "absent": "---\nprovider: openai\n---\n",
     }.items():
         path = tmp_path / f"{name}.md"
