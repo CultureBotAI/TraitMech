@@ -49,6 +49,7 @@ EMBED_DIR = REPO_ROOT / "data" / "embeddings"
 TEMPLATES_DIR = REPO_ROOT / "src" / "traitmech" / "templates"
 FACET_ASSETS = TEMPLATES_DIR.parent / "claw_facets"
 PAGES_DIR = REPO_ROOT / "pages"
+TAXONMECH_IDS = REPO_ROOT / "conf" / "taxonmech_published_ids.txt"
 RAW_OWL = REPO_ROOT / "data" / "raw" / "metpo.owl"
 UMAP_JSON = EMBED_DIR / "trait_umap.json"
 GRAPH_JSON = EMBED_DIR / "trait_graph.json"
@@ -196,6 +197,13 @@ def template_environment() -> Environment:
     env.globals.update(template_context())
     env.globals["matched_vector_source"] = matched_vector_source(EMBED_DIR / "deepwalk_traits.tsv.gz")
     env.filters["curie_url"] = curie_url
+    env.tests["ncbi_taxon"] = lambda value: isinstance(value, str) and bool(
+        re.fullmatch(r"NCBITaxon:[0-9]+", value)
+    )
+    env.globals["taxonmech_ids"] = frozenset(
+        line for line in TAXONMECH_IDS.read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith("#")
+    )
     return env
 
 

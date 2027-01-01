@@ -46,6 +46,36 @@ def render(trait, graphs=None):
     )
 
 
+def test_every_published_taxon_uses_the_matching_record_route():
+    ids = sorted(template_environment().globals["taxonmech_ids"])
+    assert "NCBITaxon:562" in ids
+    page = Page(render({"canonical_examples": [{"taxon_id": tid} for tid in ids]}))
+    links = [attrs.get("href", "") for tag, attrs in page.tags if tag == "a"]
+    assert [url for url in links if "/TaxonMech/" in url] == [
+        f"https://culturebotai.github.io/TaxonMech/pages/taxon.html?id={tid}" for tid in ids
+    ]
+
+
+def test_canonical_examples_link_only_published_taxonmech_records_and_keep_ncbi():
+    examples = [
+        {"taxon_id": "NCBITaxon:562", "taxon_label": "A & B"},
+        {"taxon_id": "NCBITaxon:1021"},  # absent from the pinned route index
+        {"taxon_id": 'NCBITaxon:562&extra="bad"'},
+        {"taxon_id": "other:562"},
+        {"taxon_label": "No ID"},
+    ]
+    page = Page(render({"canonical_examples": examples}))
+    links = [attrs["href"] for tag, attrs in page.tags if tag == "a" and "href" in attrs]
+    assert [url for url in links if "/TaxonMech/" in url] == [
+        "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:562"
+    ]
+    assert [url for url in links if "/Taxonomy/Browser/" in url] == [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=562",
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1021",
+    ]
+    assert all(text in "".join(page.text) for text in ("A & B", "No ID", "other:562"))
+
+
 VALID = [
     ("DOI:10.1073/pnas.2519643122", "https://doi.org/10.1073/pnas.2519643122"),
     ("doi:10.1002/(SICI)X;1#2?3%4", "https://doi.org/10.1002/(SICI)X;1%232%3F3%254"),

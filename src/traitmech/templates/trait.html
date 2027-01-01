@@ -319,9 +319,10 @@
           {% if ex.taxon_label %}<em>{{ ex.taxon_label }}</em>{% endif %}
           {% if ex.taxon_id %}
           {% set tid = ex.taxon_id %}
-          {% if tid.startswith('NCBITaxon:') %}
+          {% if tid is ncbi_taxon %}
           <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={{ tid|replace('NCBITaxon:','') }}"
-             rel="nofollow noreferrer"><code>{{ tid }}</code></a>
+             rel="nofollow noreferrer"><code>{{ tid }}</code></a>{% if tid in taxonmech_ids %}
+          · <a href="https://culturebotai.github.io/TaxonMech/pages/taxon.html?id={{ tid }}">TaxonMech</a>{% endif %}
           {% else %}<code>{{ tid }}</code>{% endif %}
           {% endif %}
           {% if ex.reference %}
