@@ -18,6 +18,8 @@ def test_agents_md_points_to_claude_md_and_skills() -> None:
     text = AGENTS_MD.read_text(encoding="utf-8")
     assert "CLAUDE.md" in text
     assert ".agents/skills" in text
+    assert "[download.yaml](download.yaml)" in text
+    assert "just sources-check" in text
     for target in MARKDOWN_LINK_RE.findall(text):
         if target.startswith(("http://", "https://", "mailto:", "#")):
             continue
