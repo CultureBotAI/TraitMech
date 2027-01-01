@@ -349,7 +349,24 @@ def test_nonmechanistic_scope_does_not_claim_one_connected_mechanism(tmp_path):
     defects = {f["defect"] for f in audit(d)}
     assert "UNREACHABLE_FROM_TRAIT" not in defects
     assert "FRAGMENTED_GRAPH" not in defects
-    assert connectivity_rows(d) == []
+    row, = connectivity_rows(d)
+    assert row["scope_status"] == "NONMECHANISTIC"
+    assert row["components"] == "2"
+
+
+def test_scope_flip_keeps_component_measurements_visible(tmp_path):
+    out = tmp_path / "audit.tsv"
+    for scope in ("MECHANISTIC", "NONMECHANISTIC"):
+        body = TWO_TRAIT_BEARING_COMPONENTS.replace(
+            "- graph_id: g\n", f"- graph_id: g\n  scope_status: {scope}\n"
+        )
+        root = _write(tmp_path, "context.yaml", body)
+        result = _run_cli(root, out, tmp_path / "unused", "--fail-on", "any", "--no-baseline")
+        assert result.returncode == (1 if scope == "MECHANISTIC" else 0), result.stderr
+        assert ("FRAGMENTED_GRAPH" in out.read_text()) == (scope == "MECHANISTIC")
+        assert f"{scope}: 1 graph(s), 2 component(s), 1 fragmented" in result.stderr
+        assert "2 node(s) outside the largest" in result.stderr
+        assert f"3,2\t{scope}" in (tmp_path / "causal_graph_connectivity.tsv").read_text()
 
 
 def test_orphan_node_is_not_also_reported_as_fragmented(tmp_path):

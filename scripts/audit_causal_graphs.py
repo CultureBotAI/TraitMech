@@ -84,7 +84,8 @@ Reachability is deliberately **undirected**. Curated predicates mix directions
 directed walk would flag correctly-modelled graphs. The question here is
 "is this one graph or several?", not "does causality flow one way?".
 
-Connectivity is enforced only for ``scope_status: MECHANISTIC`` graphs. A
+Connectivity is measured for every wired graph and summarized by scope.
+Only an explicit NONMECHANISTIC scope exempts a graph from enforcement. A
 ``NONMECHANISTIC`` graph explicitly collects several context or classification
 branches that need not form one causal mechanism; treating its declared scope
 as a connectivity defect contradicts the distinction. Dangling edges, orphan
@@ -135,7 +136,7 @@ DEFAULT_OUT = REPO_ROOT / "reports" / "causal_graph_audit.tsv"
 DEFAULT_CONNECTIVITY = REPO_ROOT / "reports" / "causal_graph_connectivity.tsv"
 DEFAULT_BASELINE = REPO_ROOT / "conf" / "causal_graph_audit_baseline.tsv"
 CONNECTIVITY_FIELDS = ("file", "graph_id", "wired_nodes", "components",
-                       "largest_component", "component_sizes")
+                       "largest_component", "component_sizes", "scope_status")
 
 ERROR = "ERROR"
 WARN = "WARN"
@@ -299,8 +300,6 @@ def connectivity_rows(source: Path | Corpus) -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
     for rel, doc in _as_corpus(source):
         for graph in (doc.get("causal_graphs") or []):
-            if graph.get("scope_status") == "NONMECHANISTIC":
-                continue
             node_set, referenced, adjacency = _topology(graph)
             wired = node_set & referenced
             if not wired:
@@ -314,6 +313,7 @@ def connectivity_rows(source: Path | Corpus) -> list[dict[str, str]]:
                 "components": str(len(components)),
                 "largest_component": str(largest),
                 "component_sizes": ",".join(str(len(c)) for c in components),
+                "scope_status": graph.get("scope_status") or "UNSPECIFIED",
             })
     return rows
 
@@ -688,6 +688,13 @@ def main() -> int:
               f"{total_largest}/{total_wired} ({pct:.1f}%)", file=sys.stderr)
     else:
         print("  connectivity: no wired nodes", file=sys.stderr)
+    for scope in sorted({row["scope_status"] for row in conn}):
+        rows = [row for row in conn if row["scope_status"] == scope]
+        counts = [int(row["components"]) for row in rows]
+        outside = sum(int(row["wired_nodes"]) - int(row["largest_component"]) for row in rows)
+        print(f"    {scope}: {len(rows)} graph(s), {sum(counts)} component(s), "
+              f"{sum(n > 1 for n in counts)} fragmented, "
+              f"{outside} node(s) outside the largest component", file=sys.stderr)
     print(f"  connectivity TSV: {args.connectivity_out}", file=sys.stderr)
 
     for r in (blocking or new)[:20]:
