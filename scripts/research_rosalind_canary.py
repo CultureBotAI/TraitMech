@@ -99,7 +99,7 @@ def canary(
 
     client = shlex.split(client_command)
     try:
-        run_env = research_env(ROSALIND_PROVIDER, environ, recipient="canary", options=client)
+        run_env = research_env(ROSALIND_PROVIDER, environ, options=client)
     except ValueError as exc:
         checks.append({"check": "configuration", "ok": False, "detail": str(exc)})
         return report

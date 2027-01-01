@@ -247,9 +247,12 @@ def research_env(
     key_env: str | None = None, options: Sequence[str] = (),
 ) -> dict[str, str]:
     """Build one recipient's environment without mutating the parent or inheriting other keys."""
-    if recipient not in {"wrapper", "client", "canary"}:
+    if recipient not in {"wrapper", "client"}:
         raise ValueError(f"unknown research recipient: {recipient}")
     name = resolve_provider(provider)
+    # The client routes OpenAI through CBORG without changing the report namespace.
+    if name == "openai" and "--use-cborg" in options:
+        name = "cborg"
     source = os.environ if environ is None else environ
     is_rosalind = name == ROSALIND_PROVIDER
     settings = _RUNTIME_ENV + _PROVIDER_ENV.get(name, ()) + (() if is_rosalind else _PROXY_ENV)
@@ -275,7 +278,7 @@ def research_env(
                        "OPENAI_CUSTOM_HEADERS", "OPENAI_ADMIN_KEY", "OPENAI_PROXY",
                        "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"}:
                 raise ValueError(f"Unset {setting} before using Rosalind")
-        if recipient != "wrapper":
+        if recipient == "client":
             destination = PROVIDER_CREDENTIALS[ROSALIND_CLIENT_PROVIDER][0]
             child.update(OPENAI_BASE_URL=ROSALIND_BASE_URL, NO_PROXY="*")
     elif key_env is not None:

@@ -174,7 +174,7 @@ def test_client_failure_is_scrubbed_in_json_and_console(capsys):
 
 def test_rosalind_conflicts_stop_before_checks_or_research(monkeypatch, tmp_path):
     import research_trait as rt
-    from run_trait_graph_audit import preflight_error
+    import pytest
 
     calls = []
     monkeypatch.setattr(rt.subprocess, "run", lambda *a, **kw: calls.append("research"))
@@ -187,7 +187,8 @@ def test_rosalind_conflicts_stop_before_checks_or_research(monkeypatch, tmp_path
             report = rc.canary(env, list_models=lambda key: calls.append("sdk") or [],
                                run_client=_ok_client)
             assert not calls and not report["ok"] and setting in json.dumps(report)
-            assert setting in preflight_error("rosalind", env)
+            with pytest.raises(ValueError, match=setting):
+                rt.research_env("rosalind", env, recipient="wrapper")
             assert rt.main(["--provider", "rosalind", "--category", "ecology",
                             "--slug", "gut_associated", "--research-dir", str(tmp_path)]) == 2
             assert not calls and not (tmp_path / "traits").exists()

@@ -37,7 +37,6 @@ import subprocess
 import sys
 import threading
 import time
-from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -164,15 +163,6 @@ def report_done(path: Path) -> bool:
 def hand_supplied(path: Path) -> bool:
     """A report exists at the resume name but was not the pipeline's."""
     return path.exists() and not is_pipeline_report(path)
-
-
-def preflight_error(provider: str, environ: Mapping[str, str]) -> str | None:
-    """Return the message to print when ``provider`` cannot be called, else None."""
-    try:
-        research_env(provider, environ, recipient="wrapper")
-    except ValueError as exc:
-        return f"ERROR: {exc}"
-    return None
 
 
 def ok_outputs(manifest: Path) -> dict[str, str]:

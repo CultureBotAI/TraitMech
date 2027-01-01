@@ -401,6 +401,43 @@ def test_research_captures_and_scrubs_both_streams(status, monkeypatch, tmp_path
     assert "fake-" not in captured.out + captured.err
 
 
+@pytest.mark.parametrize("explicit", [False, True])
+def test_openai_cborg_passthrough_selects_only_the_proxy_key(explicit, monkeypatch, tmp_path):
+    import os
+
+    import research_trait as rt
+    cli = pytest.importorskip("deep_research_client.cli")
+    from typer.testing import CliRunner
+
+    monkeypatch.setenv("OPENAI_API_KEY", "ordinary-test-key")
+    monkeypatch.setenv("CBORG_API_KEY", "proxy-test-key")
+    monkeypatch.setenv("LAB_PROXY_KEY", "custom-test-key")
+    option = ["--api-key-env", "LAB_PROXY_KEY"] if explicit else []
+    key = "LAB_PROXY_KEY" if explicit else "CBORG_API_KEY"
+    expected = os.environ[key]
+    configs = []
+
+    def capture(*, cache_config, provider_configs):
+        configs.append(provider_configs["openai"])
+        raise cli.typer.Exit(0)  # Stop before constructing any provider.
+
+    def run(command, *, env, **kwargs):
+        assert {k: v for k, v in env.items() if k.endswith("_KEY")} == {key: expected}
+        assert command[command.index("--output") + 1].endswith("-deep-research-openai.md")
+        with monkeypatch.context() as child:
+            child.setattr(os, "environ", env)
+            child.setattr(cli, "DeepResearchClient", capture)
+            result = CliRunner().invoke(cli.app, command[1:], catch_exceptions=False)
+        return rt.subprocess.CompletedProcess(command, result.exit_code, result.output, "")
+
+    monkeypatch.setattr(rt.subprocess, "run", run)
+    assert rt.main(["--provider", "openai", "--use-cborg", "--category", "ecology",
+                    "--slug", "gut_associated", "--research-dir", str(tmp_path), *option]) == 0
+    config, = configs
+    assert config.base_url == "https://api.cborg.lbl.gov"
+    assert config.api_key == expected
+
+
 @pytest.mark.parametrize("attached", [False, True])
 def test_openai_explicit_key_reaches_only_its_client(attached, monkeypatch, tmp_path, capsys):
     import research_trait as rt

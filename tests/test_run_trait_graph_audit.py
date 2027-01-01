@@ -35,7 +35,6 @@ from run_trait_graph_audit import (  # noqa: E402
     ok_outputs,
     orphan_reports,
     output_path,
-    preflight_error,
     report_done,
     scan_malformed_curies,
     undersized_artifacts,
@@ -370,14 +369,20 @@ def test_rosalind_setup_instructions_name_its_dedicated_key(surface):
     ("openai", {}, "OPENAI_API_KEY"),
     ("perplexity", {}, None),  # not preflighted: the client reports it
 ])
-def test_preflight_is_provider_aware(provider, env, expected):
-    """Before this, `--provider rosalind` demanded EDISON_API_KEY and then ran
-    without checking the key it actually needed."""
-    error = preflight_error(provider, env)
+def test_preflight_is_provider_aware(provider, env, expected, monkeypatch, tmp_path, capsys):
+    import run_trait_graph_audit as audit
+
+    monkeypatch.setattr(sys, "argv", ["audit", "--provider", provider])
+    monkeypatch.setattr(audit, "MANIFEST", tmp_path / "manifest.tsv")
+    monkeypatch.setattr(audit, "target_traits", lambda: [])
+    for name, value in env.items():
+        monkeypatch.setenv(name, value)
     if expected is None:
-        assert error is None
+        assert audit.main() == 0
     else:
-        assert error is not None and expected in error
+        assert audit.main() == 2
+        assert expected in capsys.readouterr().err
+        assert not audit.MANIFEST.exists()
 
 
 @pytest.mark.parametrize("alias", ["edison", "futurehouse", "Falcon"])
@@ -386,7 +391,8 @@ def test_preflight_status_and_child_use_the_same_provider_keys(alias, monkeypatc
     from research_trait import research_env
 
     supplied = {"FUTUREHOUSE_API_KEY": "fixture"}
-    assert preflight_error(alias, {}) is not None
+    with pytest.raises(ValueError, match="EDISON_API_KEY"):
+        research_env(alias, {}, recipient="wrapper")
     assert triage.provider_status(alias, supplied)[0] == triage.CONFIGURED
     assert research_env(alias, supplied)["EDISON_API_KEY"] == "fixture"
 
@@ -394,7 +400,7 @@ def test_preflight_status_and_child_use_the_same_provider_keys(alias, monkeypatc
     keys = triage.PROVIDER_CREDENTIALS
     monkeypatch.setitem(keys, "falcon", (*keys["falcon"], "EXAMPLE_KEY"))
     env = {"EXAMPLE_KEY": "local"}
-    assert preflight_error(alias, env) is None
+    assert research_env(alias, env, recipient="wrapper")["EDISON_API_KEY"] == "local"
     assert triage.provider_status(alias, env)[0] == triage.CONFIGURED
     assert research_env(alias, env)["EDISON_API_KEY"] == "local"
     assert env == {"EXAMPLE_KEY": "local"}
@@ -404,7 +410,8 @@ def test_provider_alias_keeps_rosalind_separate_from_general_credentials():
     from research_trait import research_env
 
     general = {"OPENAI_API_KEY": "general"}
-    assert preflight_error("gpt_rosalind", general)
+    with pytest.raises(ValueError, match="ROSALIND_API_KEY"):
+        research_env("gpt_rosalind", general, recipient="wrapper")
     assert "OPENAI_API_KEY" not in research_env("gpt_rosalind", general)
 
 
@@ -420,7 +427,8 @@ def test_extra_alias_reaches_every_consumer(provider, native, monkeypatch):
     monkeypatch.setitem(keys, provider, (*keys[provider], "EXAMPLE_KEY"))
     source = {"EXAMPLE_KEY": "alias-fixture"}
     assert triage.provider_status(provider, source)[0] == triage.CONFIGURED
-    assert preflight_error(provider, source) is None
+    wrapper = research_env(provider, source, recipient="wrapper")
+    assert wrapper == {keys[provider][0]: "alias-fixture"}
     if provider == "rosalind":
         report = canary.canary(source, list_models=lambda key: ["gpt-rosalind"],
                                run_client=lambda cmd, env: (0, "available"))
