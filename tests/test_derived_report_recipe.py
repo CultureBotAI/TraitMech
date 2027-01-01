@@ -21,3 +21,15 @@ def test_graph_protein_generator_failure_reaches_missing_report_diagnostic():
     assert invocation in justfile
     assert 'if [ ! -s "$tmp/$gpt" ]; then' in justfile
     assert 'cat "$tmp/gen.log" >&2' in justfile
+
+
+def test_qc_checks_proposal_citations_without_refreshing_the_tracked_report():
+    justfile = (ROOT / "justfile").read_text()
+    dependencies = next(line.split()[1:] for line in justfile.splitlines() if line.startswith("qc:"))
+    assert "audit-proposals" not in dependencies
+    assert "audit-derived-reports" in dependencies
+
+    recipe = justfile.split("\naudit-derived-reports:\n", 1)[1].split("\n#", 1)[0]
+    assert 'generate scripts/audit_proposals.py "$tmp/proposal_citation_audit.tsv"' in recipe
+    assert 'if ! diff -q reports/proposal_citation_audit.tsv "$tmp/proposal_citation_audit.tsv"' in recipe
+    assert "just audit-proposals" in recipe
