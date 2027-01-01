@@ -478,6 +478,16 @@ def text_map_coverage(points: list[dict], current_ids: Collection[str]) -> str:
     return f"{len(covered):,} of {len(catalogue):,}"
 
 
+def tree_parent_relation(parent: str, parent_labels: dict[str, str]) -> dict:
+    """Local parents link within the tree, even when their prefix also resolves externally."""
+    return {
+        "predicate": "parent_traits",
+        "target": parent,
+        "label": parent_labels.get(parent, parent),
+        "url": None if parent in parent_labels else curie_url(parent),
+    }
+
+
 def render_pages(args: argparse.Namespace) -> int:
     # Output root is a parameter, not the module constant, so the staleness gate
     # can render into a temp dir and diff (#230). Checking must never dirty the
@@ -762,22 +772,20 @@ def render_pages(args: argparse.Namespace) -> int:
     )
     write_html(pages_dir / "index.html", landing)
 
-    # Render the searchable catalogue and retain category navigation.
     tree_rows = [
         {"id": curie, "label": doc["label"],
          "group": doc.get("term_kind") or "Unassigned term kind",
          "categories": [doc["trait_category"]],
          "url": page_path[curie],
          "relations": [
-             {"predicate": "parent_traits", "target": parent,
-              "label": parent_labels.get(parent, parent),
-              "url": None if parent in page_path else curie_url(parent)}
+             tree_parent_relation(parent, parent_labels)
              for parent in doc.get("parent_traits") or []
          ]}
         for curie, doc in by_curie.items()
     ]
     write_html(pages_dir / "tree.html", env.get_template("tree.html").render(tree_rows=tree_rows))
 
+    # Render the searchable catalogue and retain category navigation.
     browse = env.get_template("browse.html").render(
         title="Record browser",
         root="",

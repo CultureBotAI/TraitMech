@@ -2,11 +2,26 @@
 
 import json
 import re
+import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import render_trait_pages as renderer  # noqa: E402
+
+
+def test_tree_parent_links():
+    local = {"METPO:1234567": "Local parent"}
+    parents = ["GO:0000001", "UNSUPPORTED:1", "METPO:1234567"]
+    edges = [renderer.tree_parent_relation(parent, local) for parent in parents]
+    assert [(edge["label"], edge["url"]) for edge in edges] == [
+        ("GO:0000001", "https://amigo.geneontology.org/amigo/term/GO:0000001"),
+        ("UNSUPPORTED:1", None),
+        ("Local parent", None),
+    ]
 
 
 def test_tree_agrees_with_the_catalogue():
@@ -42,6 +57,6 @@ def test_tree_agrees_with_the_catalogue():
                 assert edge["url"] is None
             else:
                 assert edge["label"] == target
-                assert edge["url"] is None or edge["url"].startswith(("https://", "http://"))
+                assert edge["url"] == renderer.curie_url(target)
         assert row["group"] == (record.get("term_kind") or "Unassigned term kind")
     assert sources == indexed.keys()
