@@ -648,7 +648,7 @@ deep-research-canary provider="all" *args="":
 # and deep-research-client discovers `openai` under the env a real run gets.
 # Lives here rather than in deep_research_contract.py because that file is
 # vendored byte-for-byte from claw and must not evolve locally.
-# ROSALIND_API_KEY (or OPENAI_API_KEY) comes from .env or the shell; set
+# Set the dedicated ROSALIND_API_KEY in .env or the shell. Set
 # ROSALIND_MODEL if the canary reports a different Rosalind id than the default.
 #   just rosalind-canary
 #   just rosalind-canary --json

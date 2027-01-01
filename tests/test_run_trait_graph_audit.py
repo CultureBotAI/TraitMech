@@ -345,6 +345,20 @@ def test_the_rosalind_namespace_has_no_unaccounted_pipeline_report():
     assert orphan_reports(RESEARCH_DIR, REPO_ROOT, recorded, "rosalind") == []
 
 
+@pytest.mark.parametrize("surface", ["audit", "canary"])
+def test_rosalind_setup_instructions_name_its_dedicated_key(surface):
+    if surface == "audit":
+        import run_trait_graph_audit as audit
+
+        instructions = audit.__doc__.split("``--provider rosalind``", 1)[1].split("\n\n", 1)[0]
+    else:
+        justfile = (REPO_ROOT / "justfile").read_text()
+        instructions = justfile.split("\nrosalind-canary ", 1)[0].rsplit("\n\n", 1)[1]
+
+    assert "ROSALIND_API_KEY" in instructions
+    assert "OPENAI_API_KEY" not in instructions
+
+
 @pytest.mark.parametrize("provider,env,expected", [
     ("edison", {}, "EDISON_API_KEY"),
     ("edison", {"FUTUREHOUSE_API_KEY": "x"}, None),

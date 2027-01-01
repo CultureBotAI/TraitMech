@@ -16,8 +16,8 @@ Designed for a long, paid run:
 
 Requires ``EDISON_API_KEY`` (or ``FUTUREHOUSE_API_KEY``) in the environment for
 a real run; ``--dry-run`` needs no key and just lists the planned calls.
-``--provider rosalind`` (OpenAI's GPT-Rosalind) needs ``ROSALIND_API_KEY`` or
-``OPENAI_API_KEY`` instead and writes ``-deep-research-rosalind.md``.
+``--provider rosalind`` (OpenAI's GPT-Rosalind) requires ``ROSALIND_API_KEY``
+and writes ``-deep-research-rosalind.md``.
 
 Usage:
     python scripts/run_trait_graph_audit.py --dry-run
