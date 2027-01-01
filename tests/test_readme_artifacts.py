@@ -7,6 +7,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+import pytest
 import yaml
 
 
@@ -67,6 +68,10 @@ def test_readme_links_every_committed_report() -> None:
 
 
 def test_readme_corpus_table_matches_the_trait_artifacts() -> None:
+    _check_corpus_counts(README.read_text(encoding="utf-8"))
+
+
+def _check_corpus_counts(readme: str) -> None:
     actual: Counter[tuple[str, str]] = Counter()
     for path in (ROOT / "data" / "traits").glob("*/*.yaml"):
         text = path.read_text(encoding="utf-8")
@@ -80,7 +85,7 @@ def test_readme_corpus_table_matches_the_trait_artifacts() -> None:
 
     rows = re.findall(
         r"^\| ([A-Z_]+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$",
-        README.read_text(encoding="utf-8"),
+        readme,
         re.MULTILINE,
     )
     documented = {
@@ -105,17 +110,25 @@ def test_readme_corpus_table_matches_the_trait_artifacts() -> None:
         r"^\| \*\*TOTAL\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* "
         r"\| \*\*(\d+)\*\* "
         r"\| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \|$",
-        README.read_text(encoding="utf-8"),
+        readme,
         re.MULTILINE,
     )
     assert total_match, "README corpus table has no TOTAL row"
+    count = sum(value for (_, key), value in actual.items() if key == "total")
     assert tuple(map(int, total_match.groups())) == (
         sum(value for (category, key), value in actual.items() if key == "REVIEWED"),
         sum(value for (category, key), value in actual.items() if key == "PROPOSED"),
         sum(value for (category, key), value in actual.items() if key == "DEPRECATED"),
         sum(value for (category, key), value in actual.items() if key == "causal_graphs"),
-        sum(value for (category, key), value in actual.items() if key == "total"),
+        count,
     )
+
+    totals = re.findall(r"\b(\d[\d,]*)\s+curated TraitRecords\b", readme.replace("**", ""))
+    assert totals, "README has no curated TraitRecords count"
+    for total in totals:
+        assert total in {str(count), f"{count:,}"}, (
+            f"README says {total} curated TraitRecords, corpus has {count}"
+        )
 
 
 def test_readme_proposed_prose_matches_the_trait_artifacts() -> None:
@@ -134,3 +147,11 @@ def test_readme_proposed_prose_matches_the_trait_artifacts() -> None:
     assert len(counts) == len(actual), "Use one numeric prose count per proposed category"
     documented = {category: int(count) for count, category in counts}
     assert documented == dict(actual), "README PROPOSED prose differs from the live corpus"
+
+
+def test_stale_tree_total_fails_even_with_a_correct_table():
+    text = README.read_text(encoding="utf-8")
+    stale = re.sub(r"[\d,]+ curated TraitRecords", "9,999 curated TraitRecords", text)
+    assert stale != text
+    with pytest.raises(AssertionError, match="9,999 curated TraitRecords"):
+        _check_corpus_counts(stale)
