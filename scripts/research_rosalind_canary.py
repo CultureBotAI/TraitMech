@@ -34,43 +34,37 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import shlex
 import subprocess
 import sys
 from collections.abc import Callable, Mapping
 from typing import Any
 
+from deep_research_provider import PROVIDER_CREDENTIALS, credential_name
 from research_trait import (
     ROSALIND_CLIENT_PROVIDER,
-    ROSALIND_CREDENTIALS,
     ROSALIND_MODEL_ENV,
     ROSALIND_PROVIDER,
     research_env,
     rosalind_model,
+    scrub_message,
 )
 
 ListModels = Callable[[str], list[str]]
 RunClient = Callable[[list[str], Mapping[str, str]], tuple[int, str]]
 
 
-def credential_name(environ: Mapping[str, str]) -> str | None:
-    """The first Rosalind credential variable that is set, by name only."""
-    for name in ROSALIND_CREDENTIALS:
-        if environ.get(name):
-            return name
-    return None
-
-
-def _list_models_openai(api_key: str) -> list[str]:
+def _list_models_openai(env: Mapping[str, str]) -> list[str]:
     """Authenticated, unbilled: the ids this key may call."""
-    from openai import OpenAI  # deep-research-client dependency; dev extra only
+    from openai import DefaultHttpxClient, OpenAI  # dev extra only
 
-    client = OpenAI(api_key=api_key)
-    try:
+    with OpenAI(api_key=env["OPENAI_API_KEY"], base_url=env["OPENAI_BASE_URL"],
+                http_client=DefaultHttpxClient(trust_env=False)) as client:
+        # Passing None to the constructor reads the parent's account settings.
+        # Set the same explicit context the research subprocess receives before any request.
+        client.organization = env.get("OPENAI_ORG_ID")
+        client.project = env.get("OPENAI_PROJECT_ID")
         return sorted(model.id for model in client.models.list())
-    finally:
-        client.close()
 
 
 def _run_client(command: list[str], env: Mapping[str, str]) -> tuple[int, str]:
@@ -83,17 +77,18 @@ def _run_client(command: list[str], env: Mapping[str, str]) -> tuple[int, str]:
 def canary(
     environ: Mapping[str, str],
     *,
-    list_models: ListModels = _list_models_openai,
+    list_models: ListModels | None = None,
     run_client: RunClient = _run_client,
     client_command: str = "deep-research-client",
     allow_unlisted: bool = False,
 ) -> dict[str, Any]:
     """Run every check and return a report; ``ok`` is the overall verdict."""
     model = rosalind_model(environ)
+    display_model = scrub_message(model, environ)
     report: dict[str, Any] = {
         "provider": ROSALIND_PROVIDER,
         "client_provider": ROSALIND_CLIENT_PROVIDER,
-        "model": model,
+        "model": display_model,
         "model_source": ROSALIND_MODEL_ENV if environ.get(ROSALIND_MODEL_ENV) else "default",
         "credential": None,
         "checks": [],
@@ -102,34 +97,37 @@ def canary(
     }
     checks = report["checks"]
 
-    name = credential_name(environ)
+    client = shlex.split(client_command)
+    try:
+        run_env = research_env(ROSALIND_PROVIDER, environ, recipient="canary", options=client)
+    except ValueError as exc:
+        checks.append({"check": "configuration", "ok": False, "detail": str(exc)})
+        return report
+
+    name = credential_name(ROSALIND_PROVIDER, environ)
     report["credential"] = name
     if name is None:
         checks.append(
             {"check": "credential", "ok": False,
-             "detail": f"set {' or '.join(ROSALIND_CREDENTIALS)}"}
+             "detail": f"set {' or '.join(PROVIDER_CREDENTIALS[ROSALIND_PROVIDER])}"}
         )
         return report
     checks.append({"check": "credential", "ok": True, "detail": f"{name} is set"})
 
-    # research_env() is the path a real run takes; probing with anything else
-    # would repeat the falcon lesson (preflight green, run unauthenticated).
-    run_env = research_env(ROSALIND_PROVIDER, environ)
-    api_key = run_env.get("OPENAI_API_KEY", "")
-
     try:
-        ids = list_models(api_key)
+        ids = (_list_models_openai(run_env) if list_models is None
+               else list_models(run_env["OPENAI_API_KEY"]))
     except Exception as exc:  # noqa: BLE001 - any SDK/network failure is the finding
         checks.append({"check": "authenticate", "ok": False,
-                       "detail": f"{type(exc).__name__}: {_scrub(str(exc), api_key)}"})
+                       "detail": f"{type(exc).__name__}: {scrub_message(str(exc), environ)}"})
         return report
     checks.append({"check": "authenticate", "ok": True,
                    "detail": f"{len(ids)} model ids visible (unbilled call)"})
 
-    visible = [i for i in ids if "rosalind" in i.lower()]
+    visible = [scrub_message(i, environ) for i in ids if "rosalind" in i.lower()]
     report["rosalind_models_visible"] = visible
     if model in ids:
-        checks.append({"check": "model", "ok": True, "detail": f"{model} is listed"})
+        checks.append({"check": "model", "ok": True, "detail": f"{display_model} is listed"})
     else:
         hint = (
             f"credential sees {', '.join(visible)}; set {ROSALIND_MODEL_ENV} to one of them"
@@ -137,48 +135,30 @@ def canary(
             else "no Rosalind id is visible: this credential's organisation has no "
                  "trusted access, or the key is not the Rosalind key"
         )
-        detail = f"{model} is not listed for this credential; {hint}"
+        detail = f"{display_model} is not listed for this credential; {hint}"
         if not allow_unlisted:
             checks.append({"check": "model", "ok": False, "detail": detail})
             return report
         checks.append({"check": "model", "ok": True,
                        "detail": f"WARNING (--allow-unlisted): {detail}"})
 
-    command = [*shlex.split(client_command), "providers", "--provider",
-               ROSALIND_CLIENT_PROVIDER]
+    command = [*client, "providers", "--provider", ROSALIND_CLIENT_PROVIDER]
+    executable = scrub_message(command[0], environ)
     try:
         code, output = run_client(command, run_env)
     except Exception as exc:  # noqa: BLE001
         checks.append({"check": "client", "ok": False,
-                       "detail": f"could not run {command[0]}: {exc}"})
+                       "detail": f"could not run {executable}: {scrub_message(str(exc), environ)}"})
         return report
     if code or "not available" in output.casefold():
         checks.append({"check": "client", "ok": False,
-                       "detail": f"{command[0]} does not report {ROSALIND_CLIENT_PROVIDER} "
+                       "detail": f"{executable} does not report {ROSALIND_CLIENT_PROVIDER} "
                                  "as available under research_env()"})
         return report
     checks.append({"check": "client", "ok": True,
-                   "detail": f"{command[0]} discovers {ROSALIND_CLIENT_PROVIDER} under research_env()"})
+                   "detail": f"{executable} discovers {ROSALIND_CLIENT_PROVIDER} under research_env()"})
     report["ok"] = True
     return report
-
-
-# OpenAI's 401 body echoes the key MASKED -- `at-Jk6S****zMaI` -- which still
-# leaks its prefix and suffix. Seen live on the first real canary (#647).
-_MASKED_KEY_RE = re.compile(r"\S*\*{3,}\S*")
-_KEY_ECHO_RE = re.compile(r"(Incorrect API key provided:)\s*\S+")
-
-
-def _scrub(text: str, secret: str) -> str:
-    """Belt and braces: an SDK message must never carry the key into a log.
-
-    Removes the full key, any masked rendering of it, and the fragment OpenAI
-    places after "Incorrect API key provided:".
-    """
-    if secret:
-        text = text.replace(secret, "<redacted>")
-    text = _KEY_ECHO_RE.sub(r"\1 <redacted>", text)
-    return _MASKED_KEY_RE.sub("<redacted>", text)
 
 
 def print_report(report: Mapping[str, Any]) -> None:

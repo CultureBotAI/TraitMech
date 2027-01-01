@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import importlib.util
+import importlib
 import sys
 from pathlib import Path
 
@@ -8,13 +8,9 @@ import pytest
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-MODULE_PATH = REPO_ROOT / "scripts" / "deep_research_provider.py"
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
 CONFIG_PATH = REPO_ROOT / "conf" / "deep_research_provider.yaml"
-SPEC = importlib.util.spec_from_file_location("deep_research_provider", MODULE_PATH)
-assert SPEC and SPEC.loader
-drp = importlib.util.module_from_spec(SPEC)
-sys.modules[SPEC.name] = drp
-SPEC.loader.exec_module(drp)
+drp = importlib.import_module("deep_research_provider")
 
 
 def test_profile_has_domain_specific_default_and_three_stage_triage():

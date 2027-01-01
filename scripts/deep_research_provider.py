@@ -270,7 +270,7 @@ ALIASES = {
     "edison": "falcon",
     "futurehouse": "falcon",
     "claude-code": "claude_code",
-    # Same rule as research_trait.PROVIDER_ALIASES: `rosalind` is a TraitMech
+    # `rosalind` is a TraitMech
     # provider name (served through the client's `openai` provider with an
     # explicit model), so it is triaged and credentialed on its own.
     "gpt-rosalind": "rosalind",
@@ -305,6 +305,29 @@ ROUTABLE = (AVAILABLE, CONFIGURED)
 PAID_COSTS = frozenset({"high", "very_high"})
 
 
+# Accepted variables in preference order. The first is the native key.
+PROVIDER_CREDENTIALS = {
+    "asta": ("ASTA_API_KEY",),
+    "falcon": ("EDISON_API_KEY", "EDISON_PLATFORM_API_KEY", "FUTUREHOUSE_API_KEY"),
+    "openscientist": ("OPENSCIENTIST_API_KEY",),
+    "openai": ("OPENAI_API_KEY",),
+    # An ordinary OPENAI_API_KEY proves nothing about org-level trusted
+    # access to the model, and accepting it routed causal-mechanism work
+    # to rosalind for anyone holding one (#641). `just rosalind-canary` is
+    # still the check that matters even once the dedicated key is set.
+    "rosalind": ("ROSALIND_API_KEY",),
+    "perplexity": ("PERPLEXITY_API_KEY",),
+    "consensus": ("CONSENSUS_API_KEY",),
+    "cborg": ("CBORG_API_KEY",),
+}
+
+
+def credential_name(provider: str, environ: Mapping[str, str]) -> str | None:
+    """Resolve the first configured name from the current provider table."""
+    keys = PROVIDER_CREDENTIALS.get(canonical_provider(provider), ())
+    return next((key for key in keys if environ.get(key)), None)
+
+
 def provider_status(
     provider: str, environ: Mapping[str, str] | None = None
 ) -> tuple[str, str]:
@@ -315,6 +338,7 @@ def provider_status(
     usability is unverified), `unavailable`, or `stub`.
     """
     env = os.environ if environ is None else environ
+    provider = canonical_provider(provider)
     if provider == "deeper_med":
         return STUB, "no public API"
     if provider == "mock":
@@ -345,23 +369,8 @@ def provider_status(
             else (UNAVAILABLE, "codex CLI not found")
         )
 
-    credentials = {
-        "asta": ("ASTA_API_KEY",),
-        "falcon": ("EDISON_API_KEY", "EDISON_PLATFORM_API_KEY", "FUTUREHOUSE_API_KEY"),
-        "openscientist": ("OPENSCIENTIST_API_KEY",),
-        "openai": ("OPENAI_API_KEY",),
-        # Mirrors research_trait.ROSALIND_CREDENTIALS: the dedicated name only.
-        # An ordinary OPENAI_API_KEY proves nothing about org-level trusted
-        # access to the model, and accepting it routed causal-mechanism work
-        # to rosalind for anyone holding one (#641). `just rosalind-canary` is
-        # still the check that matters even once the dedicated key is set.
-        "rosalind": ("ROSALIND_API_KEY",),
-        "perplexity": ("PERPLEXITY_API_KEY",),
-        "consensus": ("CONSENSUS_API_KEY",),
-        "cborg": ("CBORG_API_KEY",),
-    }
-    keys = credentials.get(provider, ())
-    if any(env.get(key) for key in keys):
+    keys = PROVIDER_CREDENTIALS.get(provider, ())
+    if credential_name(provider, env):
         # Not `available`: see the note above CONFIGURED.
         return CONFIGURED, "credential set; usability unverified"
     return UNAVAILABLE, f"set {' or '.join(keys)}"

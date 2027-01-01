@@ -378,3 +378,79 @@ def test_preflight_is_provider_aware(provider, env, expected):
         assert error is None
     else:
         assert error is not None and expected in error
+
+
+@pytest.mark.parametrize("alias", ["edison", "futurehouse", "Falcon"])
+def test_preflight_status_and_child_use_the_same_provider_keys(alias, monkeypatch):
+    import deep_research_provider as triage
+    from research_trait import research_env
+
+    supplied = {"FUTUREHOUSE_API_KEY": "fixture"}
+    assert preflight_error(alias, {}) is not None
+    assert triage.provider_status(alias, supplied)[0] == triage.CONFIGURED
+    assert research_env(alias, supplied)["EDISON_API_KEY"] == "fixture"
+
+    # A new accepted name in just one table must reach all three consumers.
+    keys = triage.PROVIDER_CREDENTIALS
+    monkeypatch.setitem(keys, "falcon", (*keys["falcon"], "EXAMPLE_KEY"))
+    env = {"EXAMPLE_KEY": "local"}
+    assert preflight_error(alias, env) is None
+    assert triage.provider_status(alias, env)[0] == triage.CONFIGURED
+    assert research_env(alias, env)["EDISON_API_KEY"] == "local"
+    assert env == {"EXAMPLE_KEY": "local"}
+
+
+def test_provider_alias_keeps_rosalind_separate_from_general_credentials():
+    from research_trait import research_env
+
+    general = {"OPENAI_API_KEY": "general"}
+    assert preflight_error("gpt_rosalind", general)
+    assert "OPENAI_API_KEY" not in research_env("gpt_rosalind", general)
+
+
+@pytest.mark.parametrize("provider, native", [
+    ("openai", "OPENAI_API_KEY"), ("rosalind", "OPENAI_API_KEY"),
+])
+def test_extra_alias_reaches_every_consumer(provider, native, monkeypatch):
+    import deep_research_provider as triage
+    import research_rosalind_canary as canary
+    from research_trait import research_env
+
+    keys = triage.PROVIDER_CREDENTIALS
+    monkeypatch.setitem(keys, provider, (*keys[provider], "EXAMPLE_KEY"))
+    source = {"EXAMPLE_KEY": "alias-fixture"}
+    assert triage.provider_status(provider, source)[0] == triage.CONFIGURED
+    assert preflight_error(provider, source) is None
+    if provider == "rosalind":
+        report = canary.canary(source, list_models=lambda key: ["gpt-rosalind"],
+                               run_client=lambda cmd, env: (0, "available"))
+        assert report["ok"] and report["credential"] == "EXAMPLE_KEY"
+    child = research_env(provider, source)
+    assert child[native] == "alias-fixture" and "EXAMPLE_KEY" not in child
+
+
+def test_sweep_limits_wrapper_keys_and_scrubs_failure(monkeypatch, tmp_path, capsys):
+    import run_trait_graph_audit as audit
+
+    monkeypatch.setenv("OPENAI_API_KEY", "ordinary-fixture")
+    monkeypatch.setenv("ROSALIND_API_KEY", "private-fixture")
+    monkeypatch.setenv("EDISON_API_KEY", "other-fixture")
+    monkeypatch.setattr(audit, "target_traits", lambda: [("example", "made_up", "Example")])
+    monkeypatch.setattr(audit, "MANIFEST", tmp_path / "manifest.tsv")
+    monkeypatch.setattr(sys, "argv", ["audit", "--provider", "rosalind", "--sleep", "0"])
+    seen = []
+
+    def fail(cmd, **kwargs):
+        seen.append(kwargs.get("env", {}))
+        raise audit.subprocess.CalledProcessError(
+            7, cmd, stderr="failure: private-fixture priv****ture\n"
+        )
+
+    monkeypatch.setattr(audit.subprocess, "run", fail)
+    audit.main()
+    output = capsys.readouterr().err + audit.MANIFEST.read_text()
+    assert "fail:7" in output and "failure:" in output
+    assert "priv" not in output and "ture" not in output
+    assert {k: v for k, v in seen[0].items() if v.endswith("-fixture")} == {
+        "ROSALIND_API_KEY": "private-fixture"
+    }

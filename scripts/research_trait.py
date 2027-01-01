@@ -4,15 +4,18 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shlex
 import subprocess
 import sys
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from functools import partial
 from pathlib import Path
 from typing import Any
 
 import yaml
 
+from deep_research_provider import PROVIDER_CREDENTIALS, canonical_provider, credential_name
 from deep_research_contract import (
     ContractError,
     render_prompt_template,
@@ -162,11 +165,6 @@ DEFAULT_PROVIDER = "edison"
 # a separate concern and belongs in its own entry point; do not grow those
 # features here, because they do not exist in deep-research-client to pass
 # through.
-PROVIDER_ALIASES = {
-    "edison": "falcon",
-    "gpt-rosalind": "rosalind",
-    "gpt_rosalind": "rosalind",
-}
 
 # GPT-Rosalind is OpenAI's life-sciences reasoning model (research preview,
 # trusted-access program). It is not a deep-research-client provider of its own:
@@ -190,12 +188,7 @@ ROSALIND_PROVIDER = "rosalind"
 ROSALIND_CLIENT_PROVIDER = "openai"
 ROSALIND_MODEL_ENV = "ROSALIND_MODEL"
 DEFAULT_ROSALIND_MODEL = "gpt-rosalind"
-# The ONLY credential for this lane, even when it is the same string as
-# OPENAI_API_KEY. The model is gated per organisation, so an ordinary OpenAI
-# key proves nothing about access; accepting it made the triage route
-# causal-mechanism work to a model most keys cannot call (#641). Setting the
-# dedicated name is the operator's statement that this key is entitled.
-ROSALIND_CREDENTIALS = ("ROSALIND_API_KEY",)
+ROSALIND_BASE_URL = "https://api.openai.com/v1"
 
 
 def resolve_provider(provider: str) -> str:
@@ -211,8 +204,7 @@ def resolve_provider(provider: str) -> str:
     this result — would look for `-deep-research-Falcon.md`, re-queueing (and
     re-paying for) every trait on a case-sensitive filesystem.
     """
-    key = provider.lower()
-    return PROVIDER_ALIASES.get(key, key)
+    return canonical_provider(provider)
 
 
 def rosalind_model(environ: Mapping[str, str] | None = None) -> str:
@@ -235,35 +227,84 @@ def provider_args(provider: str, environ: Mapping[str, str] | None = None) -> li
     return ["--provider", provider]
 
 
-def research_env(provider: str, environ: Mapping[str, str] | None = None) -> dict[str, str]:
-    """Build subprocess environment, aliasing Edison / Falcon keys to EDISON_API_KEY.
+_RUNTIME_ENV = (
+    "PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "VIRTUAL_ENV", "UV_CACHE_DIR",
+    "UV_OFFLINE", "UV_NO_SYNC", "SSL_CERT_FILE", "SSL_CERT_DIR",
+)
+_PROXY_ENV = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+              "http_proxy", "https_proxy", "all_proxy", "no_proxy")
+_PROVIDER_ENV = {
+    "openai": ("OPENAI_BASE_URL", "OPENAI_ORG_ID", "OPENAI_PROJECT_ID"),
+    "openscientist": ("OPENSCIENTIST_URL",),
+    "mock": ("ENABLE_MOCK_PROVIDER",),
+    "codex": ("CODEX_HOME",),
+    "rosalind": (ROSALIND_MODEL_ENV,),
+}
 
-    This script and the deep-research-client read ``EDISON_API_KEY``, but the
-    Edison platform credential is provisioned in the environment under
-    ``EDISON_PLATFORM_API_KEY`` (the name the ``edison_client`` SDK reads by
-    default) — and this script has no ``load_dotenv``, so a run outside ``just``
-    (whose ``dotenv-load`` injects the per-repo ``.env``) would otherwise see no
-    ``EDISON_API_KEY`` at all. Alias the platform key so research works on every
-    invocation path. FutureHouse Falcon uses its own key.
 
-    For ``rosalind`` the client reads ``OPENAI_API_KEY``, so the dedicated
-    ``ROSALIND_API_KEY`` is copied over it -- and when the dedicated key is
-    absent, any ``OPENAI_API_KEY`` in the shell is REMOVED rather than used, so
-    a general-purpose key cannot silently take the call to an org without
-    trusted access (#641). The client then reports a missing credential,
-    which is the accurate message.
-    """
-    env = dict(os.environ if environ is None else environ)
-    if not env.get("EDISON_API_KEY") and env.get("EDISON_PLATFORM_API_KEY"):
-        env["EDISON_API_KEY"] = env["EDISON_PLATFORM_API_KEY"]
-    if provider == "falcon" and not env.get("EDISON_API_KEY") and env.get("FUTUREHOUSE_API_KEY"):
-        env["EDISON_API_KEY"] = env["FUTUREHOUSE_API_KEY"]
-    if provider == ROSALIND_PROVIDER:
-        if env.get("ROSALIND_API_KEY"):
-            env["OPENAI_API_KEY"] = env["ROSALIND_API_KEY"]
-        else:
-            env.pop("OPENAI_API_KEY", None)
-    return env
+def research_env(
+    provider: str, environ: Mapping[str, str] | None = None, *, recipient: str = "client",
+    key_env: str | None = None, options: Sequence[str] = (),
+) -> dict[str, str]:
+    """Build one recipient's environment without mutating the parent or inheriting other keys."""
+    if recipient not in {"wrapper", "client", "canary"}:
+        raise ValueError(f"unknown research recipient: {recipient}")
+    name = resolve_provider(provider)
+    source = os.environ if environ is None else environ
+    is_rosalind = name == ROSALIND_PROVIDER
+    settings = _RUNTIME_ENV + _PROVIDER_ENV.get(name, ()) + (() if is_rosalind else _PROXY_ENV)
+    child = {key: source[key] for key in settings if key in source}
+    names = PROVIDER_CREDENTIALS.get(name, ())
+    selected = credential_name(name, source)
+    destination = names[0] if names else None
+
+    if is_rosalind:
+        for option in options:
+            flag = option.partition("=")[0]
+            if flag in {"--base-url", "--use-cborg", "--api-key-env"}:
+                raise ValueError(f"Rosalind cannot use {flag}")
+        if key_env is not None:
+            raise ValueError("Rosalind cannot use --api-key-env")
+        for setting, value in source.items():
+            if not value:
+                continue
+            key = setting.upper()
+            if key == "OPENAI_BASE_URL" and value.rstrip("/") == ROSALIND_BASE_URL:
+                continue
+            if key in {"OPENAI_BASE_URL", "OPENAI_API_BASE", "OPENAI_API_KEY_ENV",
+                       "OPENAI_CUSTOM_HEADERS", "OPENAI_ADMIN_KEY", "OPENAI_PROXY",
+                       "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"}:
+                raise ValueError(f"Unset {setting} before using Rosalind")
+        if recipient != "wrapper":
+            destination = PROVIDER_CREDENTIALS[ROSALIND_CLIENT_PROVIDER][0]
+            child.update(OPENAI_BASE_URL=ROSALIND_BASE_URL, NO_PROXY="*")
+    elif key_env is not None:
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", key_env):
+            raise ValueError("--api-key-env requires an environment variable name")
+        if any(key_env in keys for other, keys in PROVIDER_CREDENTIALS.items() if other != name):
+            raise ValueError(f"{key_env} belongs to a different provider")
+        if not source.get(key_env):
+            raise ValueError(f"Set {key_env} before using --api-key-env")
+        selected = destination = key_env
+    if selected and destination:
+        child[destination] = source[selected]
+    elif recipient == "wrapper" and name in {"falcon", "openai", ROSALIND_PROVIDER}:
+        # The sweep preflights these three providers. Others report their own availability.
+        raise ValueError(f"{' / '.join(names)} unset — set it or use --dry-run.")
+    return child
+
+
+def scrub_message(text: str, environ: Mapping[str, str], key_env: str | None = None) -> str:
+    """Remove full keys, SDK masked echoes and the client's debug previews."""
+    secrets = {environ[k] for keys in PROVIDER_CREDENTIALS.values() for k in keys if environ.get(k)}
+    if key_env and environ.get(key_env):
+        secrets.add(environ[key_env])
+    for secret in sorted(secrets, key=len, reverse=True):
+        text = text.replace(secret, "<redacted>")
+        if len(secret) > 8:
+            text = text.replace(secret[:8] + "...", "<redacted>")
+    text = re.sub(r"(Incorrect API key provided:)\s*\S+", r"\1 <redacted>", text)
+    return re.sub(r"(?<!\S)\S*\*{3,}\S*", "<redacted>", text)
 
 
 def front_matter(path: Path) -> dict[str, Any]:
@@ -386,6 +427,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--slug", required=True, help="Trait YAML slug without .yaml")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE)
     parser.add_argument("--research-dir", type=Path, default=DEFAULT_RESEARCH_DIR)
+    parser.add_argument("--api-key-env", help="use this environment variable as the sole client key")
     parser.add_argument("--client-command", default="deep-research-client")
     parser.add_argument("--timeout", type=int, default=1800)
     parser.add_argument("--min-chars", type=int, default=1000)
@@ -403,6 +445,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
              "is never replaced (#638).",
     )
     args, passthrough_args = parser.parse_known_args(argv)
+    if args.api_key_env is not None:
+        passthrough_args.extend(["--api-key-env", args.api_key_env])
     args.passthrough_args = passthrough_args
     return args
 
@@ -412,6 +456,13 @@ def main(argv: list[str] | None = None) -> int:
     # Resolve "edison" -> "falcon" up front so the client call, the credential
     # lookup, and the output filename all agree on one name.
     provider = resolve_provider(args.provider)
+    try:
+        env = research_env(provider, recipient="client", options=args.passthrough_args,
+                           key_env=args.api_key_env)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 2
+    scrub = partial(scrub_message, environ=os.environ, key_env=args.api_key_env)
     category_slug = args.category.lower()
     trait_file = resolve_trait_file(category_slug, args.slug)
     doc = load_trait(trait_file)
@@ -458,12 +509,13 @@ def main(argv: list[str] | None = None) -> int:
                 prompt,
                 output_file,
                 repo_root=REPO_ROOT,
+                runner=partial(subprocess.run, env=env),
                 timeout=args.timeout,
                 min_chars=args.min_chars,
                 min_sources=args.min_sources,
             )
         except ContractError as exc:
-            print(f"Codex research rejected: {exc}", file=sys.stderr)
+            print(f"Codex research rejected: {scrub(str(exc))}", file=sys.stderr)
             return 1
         print(f"Validated {summary.characters} characters and {summary.sources} sources")
         return 0
@@ -478,14 +530,23 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if args.dry_run:
-        print(shlex.join(command))
+        print(scrub(shlex.join(command)))
         return 0
 
     output_dir.mkdir(parents=True, exist_ok=True)
     # cwd is pinned so the repo-relative --template above resolves no matter
     # where the script was invoked from.
-    subprocess.run(command, check=True, env=research_env(provider), cwd=REPO_ROOT)
-    return 0
+    try:
+        result = subprocess.run(
+            command, env=env, cwd=REPO_ROOT, capture_output=True, text=True,
+        )
+    except OSError as exc:
+        print(scrub(str(exc)), file=sys.stderr)
+        return 1
+    for message, stream in ((result.stdout, sys.stdout), (result.stderr, sys.stderr)):
+        if message:
+            print(scrub(message), file=stream, end="")
+    return result.returncode
 
 
 if __name__ == "__main__":

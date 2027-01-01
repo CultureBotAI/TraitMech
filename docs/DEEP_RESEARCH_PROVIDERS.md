@@ -49,6 +49,14 @@ dedicated key is absent, removes any `OPENAI_API_KEY` from the child's
 environment rather than let it take the call (#641). The key is never written
 by TraitMech tooling.
 
+The sweep gives its wrapper the selected provider key. The Rosalind wrapper
+receives the dedicated name above and passes its value to the client as
+`OPENAI_API_KEY`. Its model-list check and research client both use the
+dedicated key's account defaults, including when the shell sets an organization
+or project for ordinary OpenAI. For ordinary OpenAI, `--api-key-env NAME`
+selects the single credential passed to the client. An unset variable or one
+registered to another provider produces a configuration error before launch.
+
 ## GPT-Rosalind lane
 
 `rosalind` is a TraitMech provider name, not a `deep-research-client` provider.

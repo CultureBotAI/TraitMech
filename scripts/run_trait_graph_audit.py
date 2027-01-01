@@ -43,10 +43,10 @@ from pathlib import Path
 
 import yaml
 from research_trait import (
-    ROSALIND_CREDENTIALS,
-    ROSALIND_PROVIDER,
     is_pipeline_report,
+    research_env,
     resolve_provider,
+    scrub_message,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -166,25 +166,13 @@ def hand_supplied(path: Path) -> bool:
     return path.exists() and not is_pipeline_report(path)
 
 
-# What a real (non-dry-run, non-verify) run needs in the environment, per
-# provider. Only the providers this harness documents are preflighted;
-# anything else is left to deep-research-client, which reports a missing
-# credential on the first call and fails that trait fail-soft. Kept in step
-# with research_trait.research_env() and deep_research_provider.provider_status()
-# by hand (#646 asks for one table).
-PREFLIGHT_CREDENTIALS: dict[str, tuple[str, ...]] = {
-    "falcon": ("EDISON_API_KEY", "EDISON_PLATFORM_API_KEY", "FUTUREHOUSE_API_KEY"),
-    "openai": ("OPENAI_API_KEY",),
-    ROSALIND_PROVIDER: ROSALIND_CREDENTIALS,
-}
-
-
 def preflight_error(provider: str, environ: Mapping[str, str]) -> str | None:
     """Return the message to print when ``provider`` cannot be called, else None."""
-    keys = PREFLIGHT_CREDENTIALS.get(resolve_provider(provider), ())
-    if not keys or any(environ.get(key) for key in keys):
-        return None
-    return f"ERROR: {' / '.join(keys)} unset — set it or use --dry-run."
+    try:
+        research_env(provider, environ, recipient="wrapper")
+    except ValueError as exc:
+        return f"ERROR: {exc}"
+    return None
 
 
 def ok_outputs(manifest: Path) -> dict[str, str]:
@@ -397,22 +385,15 @@ def main() -> int:
           "scientific reviews. Adjudicate and save final reviews with "
           "scripts/record_review.py (docs/record-reviews.md).", file=sys.stderr)
 
-    # The Edison platform credential is provisioned as EDISON_PLATFORM_API_KEY
-    # (the name the edison_client SDK reads), but this harness's preflight and the
-    # research_trait.py subprocess it spawns (which inherits this env) read
-    # EDISON_API_KEY. Alias it so a run works regardless of which name is set —
-    # mirrors research_trait.py:research_env().
-    if not os.environ.get("EDISON_API_KEY") and os.environ.get("EDISON_PLATFORM_API_KEY"):
-        os.environ["EDISON_API_KEY"] = os.environ["EDISON_PLATFORM_API_KEY"]
-
     # --verify and --dry-run make no calls, so neither should need a credential.
     # Gating the integrity check behind the key would make it unrunnable on a
     # fresh clone and in CI — the two places most likely to notice that an `ok`
     # row has no artifact.
     if not (args.dry_run or args.verify):
-        error = preflight_error(provider, os.environ)
-        if error:
-            print(error, file=sys.stderr)
+        try:
+            child_env = research_env(provider, recipient="wrapper")
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
             return 2
 
     targets = target_traits()
@@ -553,11 +534,11 @@ def main() -> int:
         try:
             # Capture rather than discard: a swallowed stderr turns every
             # failure into an undiagnosable `fail:1` in the manifest.
-            subprocess.run(cmd, check=True, cwd=REPO_ROOT,
+            subprocess.run(cmd, check=True, cwd=REPO_ROOT, env=child_env,
                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
             status, ok = "ok", True
         except subprocess.CalledProcessError as e:
-            tail = (e.stderr or "").strip().splitlines()
+            tail = scrub_message(e.stderr or "", os.environ).strip().splitlines()
             status, ok = f"fail:{e.returncode}", False
             if tail:
                 print(f"       {cat}/{slug}: {tail[-1][:200]}", file=sys.stderr)
