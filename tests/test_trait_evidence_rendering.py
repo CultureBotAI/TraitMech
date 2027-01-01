@@ -1,5 +1,6 @@
 """Citation visibility and escaping on the real detail-page template (#1623)."""
 
+import hashlib
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -38,8 +39,8 @@ class Page(HTMLParser):
             self.text.append(data)
 
 
-def render(trait, graphs=None):
-    return template_environment().get_template("trait.html").render(
+def render(trait, graphs=None, *, env=None):
+    return (env or template_environment()).get_template("trait.html").render(
         trait={"label": "Test trait", "trait_category": "GENOMICS", **trait},
         causal_graphs=graphs or [], kgm_match={"n_kgm_nodes": 0},
         parent_pages={}, parent_labels={},
@@ -47,13 +48,22 @@ def render(trait, graphs=None):
 
 
 def test_every_published_taxon_uses_the_matching_record_route():
-    ids = sorted(template_environment().globals["taxonmech_ids"])
-    assert "NCBITaxon:562" in ids
-    page = Page(render({"canonical_examples": [{"taxon_id": tid} for tid in ids]}))
+    # Independently computed from the published route index. See the pin header.
+    pin = ROOT / "conf/taxonmech_published_ids.txt"
+    ids = [
+        line for line in pin.read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith("#")
+    ]
+    rows = "".join(tid + "\n" for tid in ids).encode("ascii")
+    assert hashlib.sha256(rows).hexdigest() == (
+        "e982bac589a4bc29b508fe358b7888565c365ca172ca5fe2f63260a6e4f41731"
+    )
+    examples = [{"taxon_id": tid, "taxon_label": "Example"} for tid in ids]
+    page = Page(render({"canonical_examples": examples}, [{"protein_example_rows": examples}]))
     links = [attrs.get("href", "") for tag, attrs in page.tags if tag == "a"]
     assert [url for url in links if "/TaxonMech/" in url] == [
         f"https://culturebotai.github.io/TaxonMech/pages/taxon.html?id={tid}" for tid in ids
-    ]
+    ] * 2
 
 
 def test_canonical_examples_link_only_published_taxonmech_records_and_keep_ncbi():
@@ -74,6 +84,53 @@ def test_canonical_examples_link_only_published_taxonmech_records_and_keep_ncbi(
         "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1021",
     ]
     assert all(text in "".join(page.text) for text in ("A & B", "No ID", "other:562"))
+
+
+def example_links(tid, *, inject_pin=True):
+    env = template_environment()
+    if inject_pin and isinstance(tid, str):
+        # A malformed pin must never bypass the viewer's input checks.
+        env.globals["taxonmech_ids"] = frozenset({tid})
+    example = {"taxon_id": tid, "taxon_label": "A & B"}
+    page = Page(render(
+        {"canonical_examples": [example]}, [{"protein_example_rows": [example]}], env=env,
+    ))
+    assert "".join(page.text).count("A & B") == 2
+    return [
+        attrs["href"] for tag, attrs in page.tags
+        if tag == "a" and "href" in attrs
+        and ("/TaxonMech/" in attrs["href"] or "/Taxonomy/Browser/" in attrs["href"])
+    ]
+
+
+@pytest.mark.parametrize("tid", [
+    "NCBITaxon:0", "NCBITaxon:000562", "other:2&fake=1", "NCBITaxon:５６２",
+    "NCBITaxon:562&x=1", "NCBITaxon:562#x", "NCBITaxon:1\n", "NCBITaxon:-1",
+    "NCBITaxon: 1", "NCBITaxon:1?x", "other:2", 4, True, False, None, {}, [],
+    'NCBITaxon:1"><img src=x>',
+])
+def test_invalid_taxon_never_links_in_either_table(tid):
+    assert example_links(tid) == []
+
+
+@pytest.mark.parametrize("digits", ["9007199254740992", "1" * 26])
+def test_above_viewer_limit_keeps_only_ncbi_in_both_tables(digits):
+    assert example_links("NCBITaxon:" + digits) == [
+        f"https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={digits}"
+    ] * 2
+
+
+def test_viewer_limit_is_inclusive_in_both_tables():
+    assert example_links("NCBITaxon:9007199254740991") == [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=9007199254740991",
+        "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:9007199254740991",
+    ] * 2
+
+
+def test_unpublished_protein_taxon_keeps_only_ncbi():
+    assert example_links("NCBITaxon:559292", inject_pin=False) == [
+        "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=559292"
+    ] * 2
 
 
 VALID = [

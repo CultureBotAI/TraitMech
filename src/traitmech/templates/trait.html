@@ -3,6 +3,10 @@
 {% set identifier = trait.identifier | default('', true) %}
 {% set is_metpo = identifier.startswith('METPO:') %}
 {% set is_traitmech = identifier.startswith('traitmech:') %}
+{% macro taxonmech_link(tid) -%}
+  {% if tid is ncbi_taxon(viewer=true) and tid in taxonmech_ids %}
+          · <a href="https://culturebotai.github.io/TaxonMech/pages/taxon.html?id={{ tid }}">TaxonMech</a>{% endif %}
+{%- endmacro %}
 {% block content %}
 <div class="layout-2col">
 <article class="trait">
@@ -131,9 +135,13 @@
                   <br>{{ ex.protein_label }}{% if ex.gene_symbol %} <span class="meta">({{ ex.gene_symbol }})</span>{% endif %}
                 </td>
                 <td>
-                  {% set tid = ex.taxon_id|replace('NCBITaxon:','') %}
-                  <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={{ tid }}" rel="nofollow noreferrer">{{ ex.taxon_label }}</a>
-                  <br><code>{{ ex.taxon_id }}</code>
+                  {% set tid = ex.taxon_id %}
+                  {% if tid is ncbi_taxon -%}
+                    <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={{ tid|replace('NCBITaxon:','') }}" rel="nofollow noreferrer">{{ ex.taxon_label }}</a>{{ taxonmech_link(tid)|indent(8) }}
+                  {%- else -%}
+                    {{ ex.taxon_label }}
+                  {%- endif %}
+                  <br><code>{{ tid }}</code>
                 </td>
                 <td>
                   <code>{{ ex.entry_status }}</code><br>
@@ -321,8 +329,7 @@
           {% set tid = ex.taxon_id %}
           {% if tid is ncbi_taxon %}
           <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={{ tid|replace('NCBITaxon:','') }}"
-             rel="nofollow noreferrer"><code>{{ tid }}</code></a>{% if tid in taxonmech_ids %}
-          · <a href="https://culturebotai.github.io/TaxonMech/pages/taxon.html?id={{ tid }}">TaxonMech</a>{% endif %}
+             rel="nofollow noreferrer"><code>{{ tid }}</code></a>{{ taxonmech_link(tid) }}
           {% else %}<code>{{ tid }}</code>{% endif %}
           {% endif %}
           {% if ex.reference %}
