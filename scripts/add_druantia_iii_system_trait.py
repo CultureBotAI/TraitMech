@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import sys
 import tempfile
 from pathlib import Path
@@ -444,6 +445,14 @@ TYPE_IV_GROUNDED_DRUANTIA_DISCUSSION_RATIONALE = (
     "loci."
 )
 
+# Later subtype reviews superseded this writer's discussion on the parent.
+REVIEWED_DRUANTIA_DISCUSSION_PROMPT = (
+    "Resolve Druantia subtype mechanisms separately from architecture-based possession classes."
+)
+REVIEWED_DRUANTIA_RATIONALE_SHA256 = (
+    "f5b71c27b36c93e23c8ad7bee677d6e3b8ddc8276b51f440c82353eeb2c37e29"
+)
+
 PARENT_EVENT_CHANGES = (
     "Documented Druantia III as split out in the open Druantia subtype "
     "discussion after minting traitmech:000560 for the DefenseFinder-backed "
@@ -505,6 +514,12 @@ def build_parent() -> dict[str, Any]:
     )
     assert discussion["kind"] == "KNOWLEDGE_GAP"
     assert discussion["status"] == "OPEN"
+    if discussion["prompt"] == REVIEWED_DRUANTIA_DISCUSSION_PROMPT:
+        digest = hashlib.sha256(discussion["rationale"].encode()).hexdigest()
+        if digest != REVIEWED_DRUANTIA_RATIONALE_SHA256:
+            raise SystemExit("unexpected Druantia subtype discussion rationale")
+        return record
+
     if discussion["prompt"] == OLD_DRUANTIA_DISCUSSION_PROMPT:
         discussion["prompt"] = UPDATED_DRUANTIA_DISCUSSION_PROMPT
     elif discussion["prompt"] != UPDATED_DRUANTIA_DISCUSSION_PROMPT:
