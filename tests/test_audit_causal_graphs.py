@@ -19,6 +19,8 @@ import sys
 import textwrap
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
@@ -367,6 +369,31 @@ def test_scope_flip_keeps_component_measurements_visible(tmp_path):
         assert f"{scope}: 1 graph(s), 2 component(s), 1 fragmented" in result.stderr
         assert "2 node(s) outside the largest" in result.stderr
         assert f"3,2\t{scope}" in (tmp_path / "causal_graph_connectivity.tsv").read_text()
+
+
+def test_omitted_scope_uses_schema_default_and_still_checks_connectivity(tmp_path):
+    root = _write(tmp_path, "omitted.yaml", TWO_TRAIT_BEARING_COMPONENTS)
+    row, = connectivity_rows(root)
+    assert row["scope_status"] == "REVIEW_NEEDED"
+    assert any(f["defect"] == "FRAGMENTED_GRAPH" for f in audit(root))
+
+
+@pytest.mark.parametrize("bad", ["[MECHANISTIC]", "true", "null", "''", "UNKNOWN"])
+def test_invalid_scope_is_reported_before_writing_either_tsv(tmp_path, bad):
+    _write(tmp_path, "ordinary.yaml", TWO_TRAIT_BEARING_COMPONENTS)
+    body = TWO_TRAIT_BEARING_COMPONENTS.replace(
+        "- graph_id: g\n", f"- graph_id: bad_graph\n  scope_status: {bad}\n"
+    )
+    root = _write(tmp_path, "bad.yaml", body)
+    out = tmp_path / "audit.tsv"
+    result = _run_cli(root, out, tmp_path / "unused", "--no-baseline")
+    assert result.returncode == 2, result.stderr
+    assert "Traceback" not in result.stderr
+    assert all(part in result.stderr for part in ("bad.yaml", "bad_graph", "scope_status"))
+    assert not out.exists() and not (tmp_path / "causal_graph_connectivity.tsv").exists()
+    for project in (audit, connectivity_rows):
+        with pytest.raises(ValueError, match="scope_status"):
+            project(root)
 
 
 def test_orphan_node_is_not_also_reported_as_fragmented(tmp_path):
