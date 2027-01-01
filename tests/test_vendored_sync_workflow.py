@@ -10,6 +10,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from scripts.workflow_yaml import workflow_triggers
+
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WORKFLOW = REPO_ROOT / ".github/workflows/vendored-sync.yaml"
@@ -77,7 +79,7 @@ echo $((count + 1)) > "$SLEEP_LOG"
 def test_workflow_names_claw_as_the_only_authority() -> None:
     text = WORKFLOW.read_text()
     workflow = yaml.safe_load(text)
-    triggers = workflow.get("on", workflow.get(True))
+    triggers = workflow_triggers(workflow)
     concurrency = workflow["concurrency"]
 
     assert "CultureBotAI/culturebotai-claw" in text

@@ -59,6 +59,11 @@ from pathlib import Path
 
 import yaml
 
+if __package__:
+    from .workflow_yaml import workflow_triggers
+else:
+    from workflow_yaml import workflow_triggers
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_WORKFLOWS = REPO_ROOT / ".github" / "workflows"
 
@@ -146,11 +151,7 @@ def parse_workflow(filename: str, text: str) -> dict | None:
         return {**entry, "unsupported": [f"unparseable YAML: {str(exc)[:60]}"]}
     if not isinstance(doc, dict):
         return None
-    # PyYAML parses the unquoted key `on:` as the BOOLEAN True (YAML 1.1), so
-    # doc["on"] is absent in every workflow here. Reading only "on" would make
-    # this audit find zero required workflows and pass, loudly and wrongly,
-    # which is the same shape of vacuous green it exists to catch.
-    on = doc.get("on", doc.get(True))
+    on = workflow_triggers(doc)
     if isinstance(on, str):
         on = {on: None}
     elif isinstance(on, list):

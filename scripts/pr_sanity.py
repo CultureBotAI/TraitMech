@@ -100,6 +100,11 @@ from pathlib import Path
 
 import yaml
 
+if __package__:
+    from .workflow_yaml import workflow_triggers
+else:
+    from workflow_yaml import workflow_triggers
+
 WORKFLOW_DIR = Path(".github/workflows")
 # Every workflow's first line points at the conventions page. #275: the page was
 # unlinked from anywhere, which made it strictly less discoverable than the
@@ -547,9 +552,7 @@ def check_workflows(root: Path) -> list[dict[str, str]]:
                 "detail": "top level is not a mapping",
             })
             continue
-        # PyYAML resolves the bare key `on` to boolean True (YAML 1.1), so a
-        # plain doc["on"] misses it on most real workflows.
-        triggers = doc.get("on", doc.get(True))
+        triggers = workflow_triggers(doc)
         if triggers is None:
             findings.append({
                 "check": "WORKFLOW_INVALID", "file": rel, "detail": "no `on:` triggers",
