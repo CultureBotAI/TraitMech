@@ -203,3 +203,42 @@ def test_curated_status_passes_without_seeder_and_warns_on_upstream_licenses(tmp
     assert result.returncode == 0, result.stdout + result.stderr
     assert "carries upstream_licenses" in result.stdout
     assert "1 curated" in result.stdout
+
+
+def test_rejects_invalid_source_fields(tmp_path):
+    for field, value in [
+        ("url", "file:///private/input.tsv"),
+        ("url", "https:///no-host"),
+        ("url", "https://bad host/"),
+        ("url", "https://example.org:bad/"),
+        ("url", ["https://example.org"]),
+        ("local_name", "/outside.tsv"),
+        ("local_name", "folder/../outside.tsv"),
+        ("local_name", r"C:\outside.tsv"),
+        ("local_name", "file:example"),
+        ("local_name", " "),
+        ("release", "sometime"),
+        ("release", "2026-02-30"),
+        ("release", "file mtime 2026-00-10, untracked"),
+        ("release", "build 2026-02-12T32:00:00"),
+        ("release", "retrieved tomorrow"),
+    ]:
+        result = _run([dict(VALID[0], **{field: value})], tmp_path)
+        assert result.returncode == 1 and field in result.stdout, (field, value, result)
+
+
+def test_seeded_local_name_must_resolve_to_a_raw_file(tmp_path):
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    (scripts / "seed_example.py").touch()
+    block = dict(VALID[0], status="seeded", seeder="seed_example.py",
+                 local_name="example/data.tsv", release="2026-02-28")
+    missing = _run([block], tmp_path)
+    assert missing.returncode == 1 and "local_name" in missing.stdout
+    path = tmp_path / "data/raw/example/data.tsv"
+    path.parent.mkdir(parents=True)
+    path.symlink_to(tmp_path / "download.yaml")
+    assert _run([block], tmp_path).returncode == 1
+    path.unlink()
+    path.touch()
+    assert _run([block], tmp_path).returncode == 0

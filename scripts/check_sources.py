@@ -17,6 +17,10 @@ recipe nobody runs. This one is a `just qc` dependency.
 
 Checks:
   - every block carries url, name, source, license, status;
+  - URLs use HTTP(S) or the explicit unpublished-source notice;
+  - optional local names are relative paths. Seeded files must exist under
+    data/raw. External catalogue entries need not be present on a runner;
+  - optional releases use a calendar date or a dated mtime, build or retrieval;
   - `status` is in the allowed set;
   - `source` values are unique — two blocks claiming one id would make the
     seeded/seeder cross-check ambiguous;
@@ -31,7 +35,9 @@ from __future__ import annotations
 
 import re
 import sys
+from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -59,13 +65,65 @@ RESTRICTIVE = ("noncommercial", "non-commercial", "-nc", "byncnd", "by-nc",
 UNRESOLVED = ("unknown", "unclear", "tbd", "see upstream_licenses")
 
 
+def valid_url(value: object) -> bool:
+    if value == "unpublished — obtain from the maintainer":
+        return True
+    if not isinstance(value, str) or re.search(r"[\s\\\x00-\x1f]", value):
+        return False
+    try:
+        url = urlsplit(value)
+        # Accessing port also checks its syntax and range.
+        return (url.scheme in {"http", "https"} and bool(url.hostname)
+                and url.username is None and url.port != 0)
+    except ValueError:
+        return False
+
+
+def valid_local_name(value: object, *, seeded: bool) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"[\w.-]+(?:/[\w.-]+)*", value):
+        return False
+    if any(part in {".", ".."} for part in value.split("/")):
+        return False
+    if not seeded:
+        return True
+    raw = REPO_ROOT / "data" / "raw"
+    try:
+        path = (raw / value).resolve()
+        return path.is_relative_to(raw) and path.is_file()
+    except (OSError, RuntimeError):
+        return False
+
+
+def valid_release(value: object) -> bool:
+    # PyYAML already parses unquoted ISO dates.
+    if isinstance(value, date):
+        return True
+    if not isinstance(value, str):
+        return False
+    day = r"\d{4}-\d{2}-\d{2}"
+    try:
+        if match := re.fullmatch(rf"build ({day}T\d\d:\d\d:\d\d)(?:, .+)?", value):
+            datetime.fromisoformat(match[1])
+        elif match := re.fullmatch(rf"file mtime ({day})(?:, .+)?", value):
+            date.fromisoformat(match[1])
+        elif match := re.fullmatch(rf"retrieved ({day})(?: \(.+\))?", value):
+            date.fromisoformat(match[1])
+        elif re.fullmatch(day, value):
+            date.fromisoformat(value)
+        else:
+            return False
+    except ValueError:
+        return False
+    return True
+
+
 def main() -> int:
     if not MANIFEST.exists():
         print(f"ERROR: {MANIFEST.name} not found", file=sys.stderr)
         return 2
     try:
         blocks = yaml.safe_load(MANIFEST.read_text(encoding="utf-8")) or []
-    except yaml.YAMLError as exc:
+    except (yaml.YAMLError, ValueError) as exc:
         # A syntax error must read as a diagnostic, not a raw parser traceback:
         # the operator needs to know which file failed and roughly where.
         print(f"ERROR: {MANIFEST.name} is not valid YAML: {exc}", file=sys.stderr)
@@ -109,6 +167,14 @@ def main() -> int:
                 f"[{tag}] invalid status {status!r}; expected one of "
                 f"{', '.join(sorted(STATUSES))}"
             )
+
+        if block.get("url") and not valid_url(block["url"]):
+            errors.append(f"[{tag}] invalid url: expected HTTP(S) or the unpublished-source notice")
+        if "local_name" in block and not valid_local_name(block["local_name"], seeded=status == "seeded"):
+            errors.append(f"[{tag}] invalid local_name: use a relative path under data/raw"
+                          + (" to an existing file" if status == "seeded" else ""))
+        if "release" in block and not valid_release(block["release"]):
+            errors.append(f"[{tag}] invalid release: expected ISO date, file mtime, build or retrieved date")
 
         source = block.get("source")
         if source:
