@@ -36,7 +36,7 @@ from urllib.parse import quote, urlsplit
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
-from markupsafe import Markup
+from markupsafe import Markup, escape
 
 from research_trait import is_pipeline_report
 from trait_causal_graph import causal_graphs_for_template
@@ -209,12 +209,102 @@ def wrap_urls(value: object) -> Markup:
     return Markup("").join(parts)
 
 
+# Reference tokens inside free text. URLs come first so a DOI or PMCID inside a
+# URL stays part of that URL. Matching runs on the raw string and every piece is
+# escaped on the way out, so record text can never become markup.
+#
+# Research previews are Markdown, so a token also ends at "]": in
+# "[10.1038/x](https://doi.org/10.1038/x)" the parentheses balance, and without
+# the stop the DOI swallowed "](https://...)" into its href (#2022). No DOI or
+# URL in the corpus contains a bracket.
+AUTOLINK_TOKEN = re.compile(
+    r"(?P<url>\b(?i:https?)://[^\s<>\"\\\]]+)"
+    r"|(?P<doi>(?:\b(?i:doi)(?::\s?|=|\s))?(?<![\w./])10\.[0-9]{4,9}/[^\s<>\"\\\]]+)"
+    r"|(?P<pmid>\b(?i:pmid)(?::\s?|\s)(?P<pmid_number>[0-9]{1,9})\b)"
+    r"|(?P<pmcid>\bPMC[0-9]{4,9}\b)"
+)
+CLOSING = {")": "(", "]": "[", "}": "{"}
+# Sentence punctuation, plus the Markdown emphasis and code marks that close a
+# token written as **10.x/y** or `10.x/y`.
+TRAILING = ".,;:!?'\"*`"
+
+
+def _trim_token(token: str) -> str:
+    """Cut a token at a closing parenthesis it never opened, then drop the
+    punctuation, Markdown marks and unbalanced closers that end it.
+
+    "(10.1016/0005-2744(70)90044-4)" keeps the DOI's own parentheses, while in
+    "(https://a.org/x)-(https://b.org/y)" the first ")" closes the sentence's
+    parenthesis, so the token ends there and the second URL is its own (#2033).
+    """
+    depth = 0
+    for index, char in enumerate(token):
+        depth += {"(": 1, ")": -1}.get(char, 0)
+        if depth < 0:
+            token = token[:index]
+            break
+    while token:
+        last = token[-1]
+        if last in TRAILING or (last in CLOSING and token.count(last) > token.count(CLOSING[last])):
+            token = token[:-1]
+            continue
+        break
+    return token
+
+
+def _token_url(kind: str, token: str, match: re.Match[str]) -> str | None:
+    if kind == "url":
+        return reference_url(token)
+    if kind == "doi":
+        return reference_url("DOI:" + token[token.index("10."):])
+    if kind == "pmid":
+        return f"https://pubmed.ncbi.nlm.nih.gov/{match.group('pmid_number')}/"
+    return f"https://pmc.ncbi.nlm.nih.gov/articles/{token}/"
+
+
+def autolink(value: object) -> Markup:
+    """Escape free text and link the PMID, PMCID, DOI and http(s) URL tokens in it.
+
+    Applied wherever record prose can carry a reference -- notes, snippets,
+    rationale, change summaries, graph descriptions -- so a citation is
+    followable wherever it appears, not only in the structured ``reference``
+    slots the citation() macro handles. Surrounding text, including directive
+    debris such as ``:ref{doi=...}``, is kept verbatim; only the token itself
+    becomes the anchor, and only after reference_url() accepts its target.
+    """
+    if value is None:
+        return Markup("")
+    if isinstance(value, Markup):
+        return value
+    text = str(value)
+    out: list[str] = []
+    position = scan = 0
+    while match := AUTOLINK_TOKEN.search(text, scan):
+        kind = match.lastgroup if match.lastgroup != "pmid_number" else "pmid"
+        token = match.group(0)
+        if kind in {"url", "doi"}:
+            token = _trim_token(token)
+        url = _token_url(kind, token, match) if token else None
+        if not url:
+            scan = match.end()
+            continue
+        out.append(escape(text[position:match.start()]))
+        label = wrap_urls(token) if kind == "url" else token
+        out.append(Markup('<a href="{}" rel="nofollow noreferrer">{}</a>').format(url, label))
+        # Resume after the token, not the match: what trimming cut off may hold
+        # the next citation, as in "(https://a.org/x)-(https://b.org/y)".
+        position = scan = match.start() + len(token)
+    out.append(escape(text[position:]))
+    return Markup("").join(out)
+
+
 def template_environment() -> Environment:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=select_autoescape(["html"]),
     )
     env.filters["reference_url"] = reference_url
+    env.filters["autolink"] = autolink
     env.filters["wrap_urls"] = wrap_urls
     env.globals.update(template_context())
     env.globals["matched_vector_source"] = matched_vector_source(EMBED_DIR / "deepwalk_traits.tsv.gz")

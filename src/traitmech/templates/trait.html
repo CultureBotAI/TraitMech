@@ -36,8 +36,8 @@
       {% for ev in trait.evidence %}
       <li>
         {{ citation(ev.reference) }}
-        {% if ev.snippet %}<blockquote>{{ ev.snippet }}</blockquote>{% endif %}
-        {% if ev.notes %}<p class="meta">{{ ev.notes | wrap_urls }}</p>{% endif %}
+        {% if ev.snippet %}<blockquote>{{ ev.snippet | autolink }}</blockquote>{% endif %}
+        {% if ev.notes %}<p class="meta">{{ ev.notes | autolink }}</p>{% endif %}
       </li>
       {% endfor %}
     </ul>
@@ -50,9 +50,9 @@
     {% set graph_dom_id = "pathograph-" ~ loop.index %}
     <div class="card causal-graph-card">
       <h2>{{ graph.title }}</h2>
-      {% if graph.description %}<p class="meta">{{ graph.description }}</p>{% endif %}
+      {% if graph.description %}<p class="meta">{{ graph.description | autolink }}</p>{% endif %}
 {% if graph.scope_status %}
-      <p class="graph-scope"><code>{{ graph.scope_status }}</code>{% if graph.scope_notes %} · {{ graph.scope_notes }}{% endif %}</p>
+      <p class="graph-scope"><code>{{ graph.scope_status }}</code>{% if graph.scope_notes %} · {{ graph.scope_notes | autolink }}{% endif %}</p>
 {% endif %}
       {% if graph.issues %}
       <div class="graph-warning">
@@ -86,13 +86,13 @@
             <strong>{{ edge.target }}</strong>
             {% if edge.target_grounding %}{% set tg_url = edge.target_grounding | curie_url %}{% if tg_url %}<a href="{{ tg_url }}" rel="nofollow noreferrer"><code>{{ edge.target_grounding }}</code></a>{% else %}<code>{{ edge.target_grounding }}</code>{% endif %}{% endif %}
             {% if edge.predicate_id %}{% set pid_url = edge.predicate_id | curie_url %}{% if pid_url %}<a href="{{ pid_url }}" rel="nofollow noreferrer"><code>{{ edge.predicate_id }}</code></a>{% else %}<code>{{ edge.predicate_id }}</code>{% endif %}{% endif %}
-            {% if edge.description %}<p>{{ edge.description }}</p>{% endif %}
+            {% if edge.description %}<p>{{ edge.description | autolink }}</p>{% endif %}
             <ul>
               {% for ev in edge.evidence %}
               <li>
                 {{ citation(ev.reference) }}
-                {% if ev.snippet %}<span class="evidence-snippet">{{ ev.snippet }}</span>{% endif %}
-                {% if ev.notes %}<span class="meta">{{ ev.notes }}</span>{% endif %}
+                {% if ev.snippet %}<span class="evidence-snippet">{{ ev.snippet | autolink }}</span>{% endif %}
+                {% if ev.notes %}<span class="meta">{{ ev.notes | autolink }}</span>{% endif %}
               </li>
               {% endfor %}
             </ul>
@@ -110,7 +110,7 @@
           <li><strong>{{ link.node_label }}</strong>:
             <a href="{{ link.url }}" rel="nofollow noreferrer"><code>{{ link.identifier }}</code></a>
             <span class="meta">{{ link.relation }}</span>
-            <p>{{ link.basis }}</p>
+            <p>{{ link.basis | autolink }}</p>
             <small>PathwayMech source version <code>{{ link.source_version }}</code></small>
           </li>
           {% endfor %}
@@ -148,13 +148,13 @@
                   <span class="meta">retrieved {{ ex.retrieved_on }}{% if ex.entry_version %} · entry v{{ ex.entry_version }}{% endif %}{% if ex.sequence_version %} · sequence v{{ ex.sequence_version }}{% endif %}</span>
                 </td>
                 <td>
-                  {% if ex.role %}<p>{{ ex.role }}</p>{% endif %}
+                  {% if ex.role %}<p>{{ ex.role | autolink }}</p>{% endif %}
                   <ul>
                     {% for ev in ex.evidence %}
                     <li>
                       {{ citation(ev.reference) }}
-                      {% if ev.snippet %}<span class="evidence-snippet">{{ ev.snippet }}</span>{% endif %}
-                      {% if ev.notes %}<span class="meta">{{ ev.notes }}</span>{% endif %}
+                      {% if ev.snippet %}<span class="evidence-snippet">{{ ev.snippet | autolink }}</span>{% endif %}
+                      {% if ev.notes %}<span class="meta">{{ ev.notes | autolink }}</span>{% endif %}
                     </li>
                     {% endfor %}
                   </ul>
@@ -181,7 +181,7 @@
         <tbody>
         {% for ds in trait.datasets %}
           <tr>
-            <td>{{ ds.title or ds.accession }}{% if ds.description %}<br><span class="meta">{{ ds.description }}</span>{% endif %}</td>
+            <td>{{ ds.title or ds.accession }}{% if ds.description %}<br><span class="meta">{{ ds.description | autolink }}</span>{% endif %}</td>
             <td>{% if ds.dataset_type %}<code>{{ ds.dataset_type }}</code>{% endif %}</td>
             <td>{{ ds.repository or '' }}</td>
             <td>{% if ds.url %}<a href="{{ ds.url }}" rel="nofollow noreferrer">{{ ds.accession or ds.url }}</a>{% else %}{{ ds.accession or '' }}{% endif %}</td>
@@ -241,7 +241,7 @@
       <h2>Synonyms ({{ trait.synonyms|length }})</h2>
       <ul class="synonyms">
         {% for s in trait.synonyms %}
-        <li>{{ s.synonym_text }} <span class="meta">{{ s.synonym_type }}{% if s.source %} · {{ s.source | wrap_urls }}{% endif %}</span></li>
+        <li>{{ s.synonym_text }} <span class="meta">{{ s.synonym_type }}{% if s.source %} · {{ citation(s.source) }}{% endif %}</span></li>
         {% endfor %}
       </ul>
     </div>
@@ -300,7 +300,7 @@
         ontologies, and some are known to be wrong. Check any CURIE against the source
         before using it.
       </div>
-      <pre class="research-md">{{ research_md }}</pre>
+      <pre class="research-md">{{ research_md | autolink }}</pre>
       {% if research_total_lines > research_shown_lines %}
       <p class="meta">Showing the first {{ research_shown_lines }} of
         {{ research_total_lines }} lines of findings; the linked file also carries the
@@ -335,7 +335,7 @@
           {% if ex.reference %}
           {{ citation(ex.reference) }}
           {% endif %}
-          {% if ex.note %}<span class="meta">{{ ex.note | wrap_urls }}</span>{% endif %}
+          {% if ex.note %}<span class="meta">{{ ex.note | autolink }}</span>{% endif %}
         </li>
         {% endfor %}
       </ul>
@@ -373,7 +373,7 @@
           mechanism it concerns.</p>
         {% endif %}
 
-        {% if d.rationale %}<p>{{ d.rationale }}</p>{% endif %}
+        {% if d.rationale %}<p>{{ d.rationale | autolink }}</p>{% endif %}
 
         {% if d.proposed_experiments %}
         <h3>Proposed experiments</h3>
@@ -382,7 +382,7 @@
           <li>
             {% if x.name %}<strong>{{ x.name }}</strong>{% endif %}
             {% if x.approach %}<span class="badge">{{ x.approach }}</span>{% endif %}
-            {% if x.description %}<span class="meta">{{ x.description }}</span>{% endif %}
+            {% if x.description %}<span class="meta">{{ x.description | autolink }}</span>{% endif %}
             {% if x.model_systems %}<span class="meta">Model systems:
               {{ x.model_systems|join(', ') }}</span>{% endif %}
             {% if x.perturbations %}<span class="meta">Perturbations:
@@ -409,15 +409,15 @@
           <li>
             {{ citation(e.reference) }}
             {% if e.supports %}<span class="badge">{{ e.supports|replace('_', ' ') }}</span>{% endif %}
-            {% if e.snippet %}<blockquote>{{ e.snippet }}</blockquote>{% endif %}
-            {% if e.explanation %}<span class="meta">{{ e.explanation }}</span>{% endif %}
+            {% if e.snippet %}<blockquote>{{ e.snippet | autolink }}</blockquote>{% endif %}
+            {% if e.explanation %}<span class="meta">{{ e.explanation | autolink }}</span>{% endif %}
           </li>
           {% endfor %}
         </ul>
         {% endif %}
 
         {% if d.resolution_note %}
-        <p class="meta"><em>Resolution:</em> {{ d.resolution_note }}</p>
+        <p class="meta"><em>Resolution:</em> {{ d.resolution_note | autolink }}</p>
         {% endif %}
 
         {# Provenance for a discussion that was raised one way and curated
@@ -427,7 +427,7 @@
         {% if d.notes %}
         <details class="discussion-notes">
           <summary class="meta">Provenance</summary>
-          <p class="meta">{{ d.notes }}</p>
+          <p class="meta">{{ d.notes | autolink }}</p>
         </details>
         {% endif %}
       </div>
@@ -442,7 +442,7 @@
         <li>
           <time>{{ ev.timestamp }}</time> ·
           <strong>{{ ev.action | e | replace('_', '_<wbr>' | safe) }}</strong>{% if ev.curator %} · {{ ev.curator }}{% endif %}
-          {% if ev.changes %}<p class="changes">{{ ev.changes }}</p>{% endif %}
+          {% if ev.changes %}<p class="changes">{{ ev.changes | autolink }}</p>{% endif %}
         </li>
         {% endfor %}
       </ol>{% endif %}
@@ -451,8 +451,8 @@
       <ul>{% for item in curation_sessions %}
         <li><time>{{ item.session.timestamp }}</time>
           {% for actor in item.session.actors %} · {{ actor.name }}{% endfor %}
-          <ul>{% for ev in item.events %}<li><strong>{{ ev.type | e | replace('_', '_<wbr>' | safe) }}</strong> — {{ ev.summary }}
-            {% if ev.details %}<p>{{ ev.details }}</p>{% endif %}</li>{% endfor %}</ul>
+          <ul>{% for ev in item.events %}<li><strong>{{ ev.type | e | replace('_', '_<wbr>' | safe) }}</strong> — {{ ev.summary | autolink }}
+            {% if ev.details %}<p>{{ ev.details | autolink }}</p>{% endif %}</li>{% endfor %}</ul>
           <a href="{{ item.source_url }}">Read this curation session</a>
         </li>{% endfor %}</ul>
       {% endif %}
