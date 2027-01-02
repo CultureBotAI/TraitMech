@@ -13,6 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from render_discussions_shell import render_shell  # noqa: E402
 from render_trait_pages import (  # noqa: E402
     RESEARCH_PREVIEW_LINES,
     TRAITS_DIR,
@@ -504,6 +505,8 @@ def page_context(template: str, root: str) -> dict:
     if template == "trait.html":
         context.update(trait={"label": "Example", "trait_category": "ECOLOGY"}, causal_graphs=[],
                        kgm_match={"n_kgm_nodes": 0}, parent_pages={}, parent_labels={})
+    if template == "tree.html":
+        context.update(tree_rows=[])
     if template == "schema.html":
         context.update(schema=schema_reference(), gh_blob_base=GH)
     return context
@@ -511,9 +514,57 @@ def page_context(template: str, root: str) -> dict:
 
 PAGE_TYPES = [("index.html", ""), ("browse.html", ""), ("category.html", "../"),
               ("trait.html", "../../"), ("map.html", ""), ("sequence-map.html", ""),
-              ("umap.html", ""), ("graph.html", ""), ("schema.html", "")]
+              ("umap.html", ""), ("graph.html", ""), ("schema.html", ""), ("tree.html", "")]
 
 
 def test_tree_navigation_reaches_the_reference():
     page = template_environment().get_template("tree.html").render(tree_rows=[])
     assert Page(page).anchor("schema.html")[1] == "Schema"
+
+
+@pytest.mark.parametrize("template,root", PAGE_TYPES)
+def test_every_page_type_footer_states_the_repository_licences(template, root):
+    page = Page(template_environment().get_template(template).render(**page_context(template, root)))
+    assert LICENSE_LINKS <= set(page.footer_links)
+    footer = page.footer()
+    assert "Project data: CC BY 4.0." in footer
+    assert "Code: BSD-3-Clause." in footer
+    assert "Third-party source material keeps its own terms (licence scope)." in footer
+
+
+def licence_terms() -> dict[str, str]:
+    """The data and code licences as LICENSE names them, in the form a footer prints."""
+    scope = (ROOT / "LICENSE").read_text()
+    data = re.search(r"Project-authored data,.*?licensed under .*?\((CC-BY-(\d+\.\d+))\)\.\s+"
+                     r"See LICENSE-DATA", scope, re.S)
+    code = re.search(r"Project-authored code,.*?licensed under (\S+)\.\s+See LICENSE-CODE",
+                     scope, re.S)
+    assert data and code and "retain their own licenses" in scope
+    # The scope file and the legal texts it points to must name the same licences.
+    assert (ROOT / "LICENSE-DATA").read_text().startswith(f"Attribution {data.group(2)} International")
+    assert (ROOT / "LICENSE-CODE").read_text().startswith(
+        code.group(1).replace("-", " ", 1) + " License")
+    return {"data": data.group(1).replace("-", " "), "code": code.group(1)}
+
+
+@pytest.mark.parametrize("footer_source", ["base.html", "index.html", "tree.html", "discussions shell"])
+def test_footer_licences_match_the_licence_files(footer_source):
+    """The footer words are derived from the licence files, then read from a rendered footer."""
+    terms = licence_terms()
+    if footer_source == "discussions shell":
+        # Keep the discussions shell's external licence deeds.
+        html = (ROOT / "app/discussions/index.html").read_text()
+        assert render_shell(html) == html
+        page = Page(html)
+        assert page.anchor("https://creativecommons.org/licenses/by/4.0/")[1] == terms["data"]
+        assert page.anchor("https://opensource.org/licenses/BSD-3-Clause")[1] == terms["code"]
+        assert "third-party source terms apply" in page.footer()
+        return
+    else:
+        template, root = ("category.html", "../") if footer_source == "base.html" else (footer_source, "")
+        html = template_environment().get_template(template).render(**page_context(template, root))
+    page = Page(html)
+    assert page.anchor(f"{GH}/LICENSE-DATA")[1] == terms["data"]
+    assert page.anchor(f"{GH}/LICENSE-CODE")[1] == terms["code"]
+    assert f"Project data: {terms['data']}." in page.footer()
+    assert f"Code: {terms['code']}." in page.footer()
