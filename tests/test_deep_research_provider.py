@@ -1,19 +1,16 @@
 from __future__ import annotations
 
-import importlib.util
+import importlib
 import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-MODULE_PATH = REPO_ROOT / "scripts" / "deep_research_provider.py"
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
 CONFIG_PATH = REPO_ROOT / "conf" / "deep_research_provider.yaml"
-SPEC = importlib.util.spec_from_file_location("deep_research_provider", MODULE_PATH)
-assert SPEC and SPEC.loader
-drp = importlib.util.module_from_spec(SPEC)
-sys.modules[SPEC.name] = drp
-SPEC.loader.exec_module(drp)
+drp = importlib.import_module("deep_research_provider")
 
 
 def test_profile_has_domain_specific_default_and_three_stage_triage():
@@ -327,3 +324,26 @@ def test_rosalind_routes_for_synthesis_when_it_is_the_only_configured_provider()
     )
     synthesis = next(s for s in report["stages"] if s["name"] == "synthesis")
     assert synthesis["recommended_available"]["provider"] == "rosalind"
+
+
+def test_local_rankings_are_separate_from_the_shared_profile(tmp_path):
+    shared = yaml.safe_load(CONFIG_PATH.read_text())
+    local = drp.load_config(CONFIG_PATH)
+    custom = tmp_path / CONFIG_PATH.name
+    custom.write_text(CONFIG_PATH.read_text())
+    external = drp.load_config(custom)
+    for name, extra in {
+        "causal_mechanism": {"rosalind": 4, "codex": 2},
+        "definition_grounding": {"rosalind": 2, "codex": 4},
+    }.items():
+        adjustments = shared["focuses"][name]["provider_adjustments"]
+        assert extra.keys().isdisjoint(adjustments)
+        assert local["focuses"][name]["provider_adjustments"] == adjustments | extra
+        assert external["focuses"][name]["provider_adjustments"] == adjustments
+
+
+def test_shared_loader_accepts_the_committed_profile():
+    profile = pytest.importorskip("kg_microbe_research.profile", reason="optional CLAW loader")
+    shared = profile.load_profile(CONFIG_PATH)
+    assert shared.default_focus == "causal_mechanism"
+    assert set(shared.focuses) == {"causal_mechanism", "definition_grounding"}

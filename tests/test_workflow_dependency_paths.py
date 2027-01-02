@@ -31,6 +31,8 @@ from fnmatch import fnmatchcase
 
 import yaml
 
+from scripts.workflow_yaml import workflow_triggers
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 WORKFLOWS = REPO_ROOT / ".github" / "workflows"
 
@@ -59,7 +61,7 @@ def _pull_request_paths(document: dict) -> list[str] | None:
     checked. A bare `pull_request:` key parses to None and means "every PR",
     which is not a filter and needs nothing added.
     """
-    on = document.get(True) or document.get("on") or {}
+    on = workflow_triggers(document) or {}
     if not isinstance(on, dict) or "pull_request" not in on:
         return None
     trigger = on["pull_request"]
@@ -124,7 +126,7 @@ def _path_is_included(filename: str, patterns: list[str]) -> bool:
 def test_post_merge_pytest_covers_declared_review_inputs():
     profile = yaml.safe_load((REPO_ROOT / "conf/record_review.yaml").read_text())
     workflow = yaml.safe_load((WORKFLOWS / "pytest.yaml").read_text())
-    patterns = (workflow.get(True) or workflow["on"])["push"]["paths"]
+    patterns = workflow_triggers(workflow)["push"]["paths"]
     inputs = set(profile["skills"]) | set(profile["rubrics"]) | {
         "conf/record_review.yaml", "schema/record_review.yaml",
         "docs/record-reviews.md", "docs/record-review-profile.md", "justfile",
@@ -170,7 +172,7 @@ def test_push_and_pull_request_filters_agree_on_dependency_inputs():
         document = yaml.safe_load(path.read_text(encoding="utf-8"))
         if not _workflow_installs_project_dependencies(document):
             continue
-        on = document.get(True) or document.get("on") or {}
+        on = workflow_triggers(document) or {}
         if "pull_request" not in on:
             continue
         pr_paths = _pull_request_paths(document)
@@ -225,3 +227,12 @@ def test_dependency_install_detection_uses_commands_not_action_text():
     )
     assert not _workflow_installs_project_dependencies(comment_only)
     assert _workflow_installs_project_dependencies(pip_install)
+
+
+def test_trigger_reader_respects_quoted_on_even_with_a_boolean_key():
+    for key in ("on", "'on'"):
+        doc = yaml.safe_load(f"{key}: {{pull_request: {{paths: [wanted]}}}}")
+        assert _pull_request_paths(doc) == ["wanted"]
+    # Match the audits' precedence, including an explicit null.
+    mixed = yaml.safe_load("true: {pull_request: {paths: [other]}}\n'on': null")
+    assert _pull_request_paths(mixed) is None

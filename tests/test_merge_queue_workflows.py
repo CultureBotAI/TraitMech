@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from scripts.workflow_yaml import workflow_triggers
+
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_WORKFLOWS = {
     "canonical-example-taxonomy.yaml": ["canonical-example-taxonomy"],
@@ -25,7 +27,7 @@ REQUIRED_WORKFLOWS = {
 @pytest.mark.parametrize("filename", REQUIRED_WORKFLOWS)
 def test_required_workflow_reports_for_every_pr_and_merge_group(filename):
     document = yaml.safe_load((ROOT / ".github/workflows" / filename).read_text())
-    events = document.get("on", document.get(True))
+    events = workflow_triggers(document)
     assert "pull_request" in events
     assert not events["pull_request"], "workflow filters can leave a required PR check pending"
     assert events["merge_group"] == {"types": ["checks_requested"]}

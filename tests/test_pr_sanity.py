@@ -16,6 +16,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from scripts.workflow_yaml import workflow_triggers
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
@@ -593,12 +595,12 @@ def test_cli_exit_codes(tmp_path):
 
 def _conc(doc_text):
     doc = yaml.safe_load(textwrap.dedent(doc_text))
-    return check_workflow_concurrency("wf.yaml", doc, doc.get("on", doc.get(True)))
+    return check_workflow_concurrency("wf.yaml", doc, workflow_triggers(doc))
 
 
 def _main_conc(doc_text):
     doc = yaml.safe_load(textwrap.dedent(doc_text))
-    return check_main_cancellation("wf.yaml", doc, doc.get("on", doc.get(True)))
+    return check_main_cancellation("wf.yaml", doc, workflow_triggers(doc))
 
 
 JOBS = "jobs: {a: {runs-on: ubuntu-latest}}"
@@ -828,7 +830,7 @@ def test_job_level_concurrency_is_checked_too():
               group: shared-${{ github.event.issue.number }}
               cancel-in-progress: true
     """))
-    found = check_workflow_concurrency("wf.yaml", doc, doc.get("on", doc.get(True)))
+    found = check_workflow_concurrency("wf.yaml", doc, workflow_triggers(doc))
     assert len(found) == 1
     assert "job `a`" in found[0]["detail"]
 
