@@ -677,3 +677,48 @@ def test_first_tab_skips_navigation(template, root):
 ])
 def test_standalone_navigation_can_be_skipped(name):
     assert_keyboard_skip((ROOT / name).read_text())
+
+
+def _schema_statuses():
+    from linkml_runtime.utils.schemaview import SchemaView
+
+    view = SchemaView(str(ROOT / "src/traitmech/schema/traitmech.yaml"))
+    return {key: " ".join(value.description.split())
+            for key, value in view.get_enum("MappingStatusEnum").permissible_values.items()}
+
+
+def test_landing_explains_all_statuses_including_zero_counts():
+    meanings = _schema_statuses()
+    counts = {"PROPOSED": 7, "REVIEWED": 1}
+    html = template_environment().get_template("index.html").render(
+        **page_context("index.html", ""), status_meanings=meanings, status_counts=counts)
+    page = Page(html)
+    assert "Curation status" in page.plain_text()
+    assert "schema.html#enum-MappingStatusEnum" in page.hrefs()
+    for name, definition in meanings.items():
+        n = counts.get(name, 0)
+        unit = "record" if n == 1 else "records"
+        assert f"{name} {n} {unit} {definition}" in page.plain_text()
+
+
+@pytest.mark.parametrize("status", list(_schema_statuses()))
+def test_status_disclosure_quotes_only_the_current_definition(status):
+    meanings = _schema_statuses()
+    page = render_trait({"mapping_status": status}, status_meanings=meanings)
+    assert "summary" in page.tags
+    assert "What this status means" in page.plain_text()
+    assert "../../schema.html#enum-MappingStatusEnum" in page.hrefs()
+    assert [key for key, text in meanings.items() if text in page.plain_text()] == [status]
+
+
+def test_published_status_counts_match_current_records():
+    from collections import Counter
+
+    counts = Counter(yaml.safe_load(path.read_text())["mapping_status"]
+                     for path in TRAITS_DIR.rglob("*.yaml"))
+    meanings = _schema_statuses()
+    assert counts and counts.keys() <= meanings.keys()
+    landing = Page((ROOT / "pages/index.html").read_text()).plain_text()
+    for name, definition in meanings.items():
+        unit = "record" if counts[name] == 1 else "records"
+        assert f"{name} {counts[name]} {unit} {definition}" in landing

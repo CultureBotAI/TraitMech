@@ -30,7 +30,7 @@ import hashlib
 import re
 import shutil
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Collection
 from datetime import datetime, timezone
 from pathlib import Path
@@ -775,6 +775,10 @@ def render_pages(args: argparse.Namespace) -> int:
         print(f"[dry-run] {len(traits)} traits; {sum(1 for v in match_table.values() if v['n_kgm_nodes'] > 0)} matched")
         return 0
 
+    schema = schema_reference()
+    statuses = next(e for e in schema["enums"] if e["name"] == "MappingStatusEnum")
+    status_meanings = {v["text"]: v["description"] for v in statuses["permissible"]}
+
     # Wipe output dir for a clean build.
     if pages_dir.exists() and args.clean:
         shutil.rmtree(pages_dir)
@@ -872,6 +876,7 @@ def render_pages(args: argparse.Namespace) -> int:
             title=f"{doc.get('label', curie)} — {doc.get('trait_category', '')}",
             root="../../",
             trait=doc,
+            status_meanings=status_meanings,
             causal_graphs=causal_graphs_for_template(doc),
             kgm_match=match,
             node_dim_preview=node_dim_preview,
@@ -1029,6 +1034,8 @@ def render_pages(args: argparse.Namespace) -> int:
     embedded_count = sum(1 for v in match_table.values() if v["n_kgm_nodes"] > 0)
     landing = env.get_template("index.html").render(
         title="Microbial trait knowledge base",
+        status_meanings=status_meanings,
+        status_counts=Counter(doc.get("mapping_status") for _, doc in traits),
         root="",
         total_traits=len(traits),
         embedded_count=embedded_count,
@@ -1072,7 +1079,7 @@ def render_pages(args: argparse.Namespace) -> int:
     schema_html = env.get_template("schema.html").render(
         title="LinkML schema",
         root="",
-        schema=schema_reference(),
+        schema=schema,
         gh_blob_base=GH_BLOB_BASE,
         metpo_version=metpo_version,
         generated_at=corpus_stamp,
