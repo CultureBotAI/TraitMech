@@ -3,6 +3,7 @@
 
 Outputs
 -------
+  pages/schema.html                                — generated LinkML reference
   pages/index.html                                 — landing page + per-category tiles
   pages/category/<category>.html                   — tabular trait list per category
   pages/traits/<category>/<slug>.html              — one page per TraitRecord
@@ -51,6 +52,7 @@ TEMPLATES_DIR = REPO_ROOT / "src" / "traitmech" / "templates"
 FACET_ASSETS = TEMPLATES_DIR.parent / "claw_facets"
 PAGES_DIR = REPO_ROOT / "pages"
 TAXONMECH_IDS = REPO_ROOT / "conf" / "taxonmech_published_ids.txt"
+SCHEMA_PATH = REPO_ROOT / "src" / "traitmech" / "schema" / "traitmech.yaml"
 RAW_OWL = REPO_ROOT / "data" / "raw" / "metpo.owl"
 UMAP_JSON = EMBED_DIR / "trait_umap.json"
 GRAPH_JSON = EMBED_DIR / "trait_graph.json"
@@ -649,6 +651,77 @@ def tree_parent_relation(parent: str, parent_labels: dict[str, str]) -> dict:
     }
 
 
+def schema_reference(schema_path: Path = SCHEMA_PATH) -> dict:
+    """Readable documentation of the record schema, read from the schema itself.
+
+    docs/SCHEMA.md is a hand-written quick reference that has already fallen
+    behind the schema it describes, so the site documents what LinkML resolves
+    instead: every class with its induced slots (imports and slot_usage
+    applied), and every enum with its permissible values. The output follows
+    the schema's own declaration order and carries no clock, so an unchanged
+    schema renders byte-identically under the pages/ staleness gate.
+    """
+    from linkml_runtime.utils.schemaview import SchemaView
+
+    view = SchemaView(str(schema_path))
+    view.imports_closure()
+    module_file = {}
+    for name, schema in view.schema_map.items():
+        source = schema_path.parent / f"{name}.yaml"
+        if source.exists():
+            module_file[schema.id] = source.relative_to(REPO_ROOT).as_posix()
+    classes = view.all_classes()
+    enums = view.all_enums()
+    local = list(view.all_classes(imports=False))
+    ordered = local + [name for name in classes if name not in local]
+
+    def range_kind(name: str | None) -> str:
+        if name in classes:
+            return "class"
+        if name in enums:
+            return "enum"
+        return "type"
+
+    def slot_row(slot) -> dict:
+        names = [alt.range for alt in (slot.any_of or slot.exactly_one_of or []) if alt.range]
+        ranges = names or [slot.range or view.schema.default_range or "string"]
+        return {
+            "name": slot.name,
+            "ranges": [{"name": name, "kind": range_kind(name)} for name in ranges],
+            "required": bool(slot.required or slot.identifier),
+            "multivalued": bool(slot.multivalued),
+            "identifier": bool(slot.identifier),
+            "pattern": slot.pattern or "",
+            "description": slot.description or "",
+        }
+
+    def source_of(element) -> str:
+        return module_file.get(element.from_schema, "")
+
+    return {
+        "title": view.schema.title or view.schema.name,
+        "description": view.schema.description or "",
+        "license": view.schema.license or "",
+        "source": schema_path.relative_to(REPO_ROOT).as_posix(),
+        "modules": sorted(set(module_file.values())),
+        "classes": [{
+            "name": name,
+            "description": classes[name].description or "",
+            "is_a": classes[name].is_a or "",
+            "source": source_of(classes[name]),
+            "slots": [slot_row(slot) for slot in view.class_induced_slots(name)],
+        } for name in ordered],
+        "enums": [{
+            "name": name,
+            "description": enum.description or "",
+            "source": source_of(enum),
+            "permissible": [{"text": text, "description": value.description or "",
+                        "meaning": value.meaning or ""}
+                       for text, value in (enum.permissible_values or {}).items()],
+        } for name, enum in enums.items()],
+    }
+
+
 def render_pages(args: argparse.Namespace) -> int:
     # Output root is a parameter, not the module constant, so the staleness gate
     # can render into a temp dir and diff (#230). Checking must never dirty the
@@ -961,6 +1034,19 @@ def render_pages(args: argparse.Namespace) -> int:
         generated_at=corpus_stamp,
     )
     write_html(pages_dir / "browse.html", browse)
+
+    # Readable schema documentation, generated from the LinkML schema.
+    schema_html = env.get_template("schema.html").render(
+        title="LinkML schema",
+        root="",
+        schema=schema_reference(),
+        gh_blob_base=GH_BLOB_BASE,
+        metpo_version=metpo_version,
+        generated_at=corpus_stamp,
+        total_traits=len(traits),
+        embedding_coverage_pct=_coverage_pct(match_table, len(traits)),
+    )
+    write_html(pages_dir / "schema.html", schema_html)
 
     # Write bulk corpus JSON export for downstream consumers.
     import json as _json

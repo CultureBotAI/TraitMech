@@ -20,7 +20,9 @@ from render_trait_pages import (  # noqa: E402
     curie_url,
     research_answer,
     research_report,
+    schema_reference,
     template_environment,
+    write_html,
 )
 
 TEMPLATES = ROOT / "src" / "traitmech" / "templates"
@@ -420,3 +422,98 @@ def test_every_sibling_link_in_the_built_site_uses_a_verified_route():
     assert any("/TaxonMech/pages/taxon.html?id=NCBITaxon:" in url for url in emitted)
     assert any(url.startswith("https://culturebotai.github.io/PathwayMech/pages/records/")
                for url in emitted)
+
+
+# ------------------------------------------------------------- schema_docs --
+
+def test_schema_reference_documents_every_class_slot_and_enum():
+    from linkml_runtime.utils.schemaview import SchemaView
+
+    view = SchemaView(str(ROOT / "src/traitmech/schema/traitmech.yaml"))
+    reference = schema_reference()
+    assert [c["name"] for c in reference["classes"]][0] == "TraitRecord"
+    assert {c["name"] for c in reference["classes"]} == set(view.all_classes())
+    assert {e["name"] for e in reference["enums"]} == set(view.all_enums())
+    record = next(c for c in reference["classes"] if c["name"] == "TraitRecord")
+    induced = [slot.name for slot in view.class_induced_slots("TraitRecord")]
+    assert [slot["name"] for slot in record["slots"]] == induced
+    # Slots docs/SCHEMA.md never listed, so a hand-written page would be stale.
+    for name in ("causal_graphs", "canonical_examples", "discussions", "datasets"):
+        assert name in induced
+    slots = {slot["name"]: slot for slot in record["slots"]}
+    assert slots["identifier"]["required"] and slots["identifier"]["identifier"]
+    assert slots["causal_graphs"]["multivalued"]
+    assert slots["causal_graphs"]["ranges"] == [{"name": "CausalGraph", "kind": "class"}]
+    status = next(e for e in reference["enums"] if e["name"] == "MappingStatusEnum")
+    assert {"SEEDED", "PROPOSED", "REVIEWED", "DEPRECATED"} <= {v["text"] for v in status["permissible"]}
+
+
+def render_schema_page() -> str:
+    return template_environment().get_template("schema.html").render(
+        title="LinkML schema", root="", schema=schema_reference(), gh_blob_base=GH,
+        metpo_version="2026-06-12", generated_at="2026-10-25 00:00 UTC", total_traits=1,
+        embedding_coverage_pct="100.0")
+
+
+def test_schema_wraps_a_migration_pair_at_the_arrow():
+    schema = {"classes": [], "enums": [{
+        "name": "Example", "description": "OLD_VALUE→NEW_VALUE <note>",
+        "source": "src/traitmech/schema/shared.yaml", "permissible": [],
+    }]}
+    html = template_environment().get_template("schema.html").render(
+        schema=schema, root="", title="Schema", gh_blob_base=GH)
+    assert "OLD_VALUE→<wbr>NEW_VALUE &lt;note&gt;" in html
+    assert "src/<wbr>traitmech/<wbr>schema/<wbr>shared.yaml" in html
+
+
+def test_schema_page_matches_the_committed_render_and_anchors_resolve(tmp_path):
+    """pages/schema.html was written by a separate `just gen-pages` process, so equality
+    above the footer (which carries the corpus stamp) is a cross-process check."""
+    write_html(tmp_path / "schema.html", render_schema_page())
+    html = (tmp_path / "schema.html").read_text()
+    committed = (ROOT / "pages" / "schema.html").read_text()
+    assert html.split("<footer")[0] == committed.split("<footer")[0]
+    page = Page(html)
+    assert {"class-TraitRecord", "class-CausalGraph", "enum-MappingStatusEnum"} <= page.ids
+    internal = [href[1:] for href in page.hrefs() if href.startswith("#")]
+    assert internal and set(internal) <= page.ids
+    assert f"{GH}/src/traitmech/schema/traitmech.yaml" in page.hrefs()
+    assert "BSD-3-Clause" in page.anchor(f"{GH}/LICENSE-CODE")[1]
+    # Schema prose cites format examples ("e.g. PMID:12345678"); they are not references.
+    assert "PMID:12345678" in page.plain_text()
+    assert not any("pubmed.ncbi.nlm.nih.gov" in href for href in page.hrefs())
+
+
+@pytest.mark.parametrize("template,root", [
+    ("index.html", ""), ("browse.html", ""), ("schema.html", ""), ("map.html", ""),
+    ("trait.html", "../../"), ("category.html", "../"),
+])
+def test_schema_link_is_visible_from_every_page_type(template, root):
+    html = template_environment().get_template(template).render(**page_context(template, root))
+    nav = Page(re.search(r"<nav.*?</nav>", html, re.S).group(0))
+    assert nav.anchor(f"{root}schema.html")[1] == "Schema"
+    assert f"{root}schema.html" in Page(html).footer_links
+
+
+def page_context(template: str, root: str) -> dict:
+    context = {"root": root, "title": "T", "total_traits": 1, "metpo_version": "2026-06-12",
+               "generated_at": "2026-10-25 00:00 UTC", "embedding_coverage_pct": "100.0",
+               "category_counts": {"ECOLOGY": 1}, "embedding_per_category": {}, "traits": [],
+               "category": "ECOLOGY", "n_points": 0, "data_url": "data/x.json",
+               "href_by_id": "{}", "graph_edges": "[]", "n_edges": 0}
+    if template == "trait.html":
+        context.update(trait={"label": "Example", "trait_category": "ECOLOGY"}, causal_graphs=[],
+                       kgm_match={"n_kgm_nodes": 0}, parent_pages={}, parent_labels={})
+    if template == "schema.html":
+        context.update(schema=schema_reference(), gh_blob_base=GH)
+    return context
+
+
+PAGE_TYPES = [("index.html", ""), ("browse.html", ""), ("category.html", "../"),
+              ("trait.html", "../../"), ("map.html", ""), ("sequence-map.html", ""),
+              ("umap.html", ""), ("graph.html", ""), ("schema.html", "")]
+
+
+def test_tree_navigation_reaches_the_reference():
+    page = template_environment().get_template("tree.html").render(tree_rows=[])
+    assert Page(page).anchor("schema.html")[1] == "Schema"
