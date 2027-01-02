@@ -35,7 +35,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 import yaml
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2 import Environment, FileSystemLoader, pass_context, select_autoescape
 from markupsafe import Markup, escape
 
 from research_trait import is_pipeline_report
@@ -158,8 +158,18 @@ PREFIX_URL = {
     "NCBITaxon": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={local}",
     "biolink": "https://w3id.org/biolink/vocab/{local}",
     "Reactome": "https://reactome.org/content/detail/{local}",
+    "MICRO": "https://purl.obolibrary.org/obo/MICRO_{local}",
+    "rdfs": "https://www.w3.org/2000/01/rdf-schema#{local}",
+    "NCIT": "https://bioregistry.io/NCIT:{local}",
     "MetaCyc": "https://metacyc.org/META/NEW-IMAGE?object={local}",
 }
+
+
+# This repository's own namespace. No registry resolves it, so a traitmech:
+# CURIE is linkable only through the record page it names; one with no page is
+# a dangling reference, and a registry fallback would just invent a 404.
+LOCAL_PREFIX = "traitmech"
+CURIE_SHAPE = re.compile(r"[A-Za-z][A-Za-z0-9_.-]*:[^\s<>\"'\\]+")
 
 
 def curie_url(curie: object) -> str | None:
@@ -169,11 +179,43 @@ def curie_url(curie: object) -> str | None:
     ref = reference_url(curie)
     if ref:
         return ref
+    if not CURIE_SHAPE.fullmatch(curie.strip()):
+        return None
     prefix, local = curie.strip().split(":", 1)
     tmpl = PREFIX_URL.get(prefix)
     if not tmpl or not local:
         return None
     return tmpl.format(curie=curie.strip(), local=local.strip())
+
+
+@pass_context
+def term_link(context, curie: object, label: object = None) -> Markup:
+    """Render a displayed CURIE as a readable link.
+
+    A CURIE that names one of this corpus's records links to that record's
+    page, which is where a reader learns what it means. The page's own
+    identifier is the exception: a link back to the same page goes nowhere, so
+    it resolves the way the Identifier card does (METPO to w3id, a local id to
+    its YAML). Everything else goes through curie_url().
+    """
+    if not isinstance(curie, str) or not curie.strip():
+        return Markup("")
+    value = curie.strip()
+    code = Markup("<code>{}</code>").format(value)
+    text = Markup("{} {}").format(label, code) if label else code
+    trait = context.get("trait")
+    own = trait.get("identifier") if isinstance(trait, dict) else None
+    page_path = context.get("page_path") or {}
+    if value != own and value in page_path:
+        return Markup('<a href="{}{}">{}</a>').format(
+            context.get("root") or "", page_path[value], text)
+    if value == own and value.startswith(LOCAL_PREFIX + ":"):
+        url = context.get("yaml_blob_url")
+    else:
+        url = curie_url(value)
+    if url:
+        return Markup('<a href="{}" rel="nofollow noreferrer">{}</a>').format(url, text)
+    return text
 
 
 def matched_vector_source(path: Path) -> str:
@@ -308,6 +350,7 @@ def template_environment() -> Environment:
     env.filters["wrap_urls"] = wrap_urls
     env.globals.update(template_context())
     env.globals["matched_vector_source"] = matched_vector_source(EMBED_DIR / "deepwalk_traits.tsv.gz")
+    env.filters["term_link"] = term_link
     env.filters["curie_url"] = curie_url
     env.tests["ncbi_taxon"] = ncbi_taxon
     env.globals["taxonmech_ids"] = frozenset(
@@ -730,6 +773,7 @@ def render_pages(args: argparse.Namespace) -> int:
             node_dim_preview=node_dim_preview,
             parent_pages=parent_pages,
             parent_labels=parent_labels,
+            page_path=page_path,
             children=children,
             nearest_neighbors=nn_rows,
             research_md=research_md,

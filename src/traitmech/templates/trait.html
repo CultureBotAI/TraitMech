@@ -81,11 +81,11 @@
           {% for edge in graph.evidence_rows %}
           <li id="{{ graph_dom_id }}-{{ edge.edge_id }}">
             <strong>{{ edge.source }}</strong>
-            {% if edge.source_grounding %}{% set sg_url = edge.source_grounding | curie_url %}{% if sg_url %}<a href="{{ sg_url }}" rel="nofollow noreferrer"><code>{{ edge.source_grounding }}</code></a>{% else %}<code>{{ edge.source_grounding }}</code>{% endif %}{% endif %}
+            {% if edge.source_grounding %}{{ edge.source_grounding | term_link }}{% endif %}
             <span class="edge-predicate">{{ edge.predicate }}</span>
             <strong>{{ edge.target }}</strong>
-            {% if edge.target_grounding %}{% set tg_url = edge.target_grounding | curie_url %}{% if tg_url %}<a href="{{ tg_url }}" rel="nofollow noreferrer"><code>{{ edge.target_grounding }}</code></a>{% else %}<code>{{ edge.target_grounding }}</code>{% endif %}{% endif %}
-            {% if edge.predicate_id %}{% set pid_url = edge.predicate_id | curie_url %}{% if pid_url %}<a href="{{ pid_url }}" rel="nofollow noreferrer"><code>{{ edge.predicate_id }}</code></a>{% else %}<code>{{ edge.predicate_id }}</code>{% endif %}{% endif %}
+            {% if edge.target_grounding %}{{ edge.target_grounding | term_link }}{% endif %}
+            {% if edge.predicate_id %}{{ edge.predicate_id | term_link }}{% endif %}
             {% if edge.description %}<p>{{ edge.description | autolink }}</p>{% endif %}
             <ul>
               {% for ev in edge.evidence %}
@@ -137,11 +137,10 @@
                 <td>
                   {% set tid = ex.taxon_id %}
                   {% if tid is ncbi_taxon -%}
-                    <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={{ tid|replace('NCBITaxon:','') }}" rel="nofollow noreferrer">{{ ex.taxon_label }}</a>{{ taxonmech_link(tid)|indent(8) }}
+                    <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={{ tid|replace('NCBITaxon:','') }}" rel="nofollow noreferrer">{{ ex.taxon_label }}<br><code>{{ tid }}</code></a>{{ taxonmech_link(tid)|indent(8) }}
                   {%- else -%}
-                    {{ ex.taxon_label }}
+                    {{ ex.taxon_label }}<br><code>{{ tid }}</code>
                   {%- endif %}
-                  <br><code>{{ tid }}</code>
                 </td>
                 <td>
                   <code>{{ ex.entry_status }}</code><br>
@@ -251,7 +250,7 @@
     <div class="card">
       <h2>Cross-references</h2>
       <ul class="xrefs">
-        {% for x in trait.xrefs %}{% set x_url = x | curie_url %}<li>{% if x_url %}<a href="{{ x_url }}" rel="nofollow noreferrer"><code>{{ x }}</code></a>{% else %}<code>{{ x }}</code>{% endif %}</li>{% endfor %}
+        {% for x in trait.xrefs %}<li>{{ x | term_link }}</li>{% endfor %}
       </ul>
     </div>
     {% endif %}
@@ -264,7 +263,7 @@
         via <em>{{ kgm_match.match_method }}</em>.</p>
       <ul class="kgm-nodes">
         {% for node in kgm_match.kgm_nodes %}
-        <li><code>{{ node }}</code>{% if node in node_dim_preview %} <span class="dim-preview">{{ node_dim_preview[node] }}</span>{% endif %}</li>
+        <li>{{ node | term_link((parent_labels | default({})).get(node)) }}{% if node in node_dim_preview %} <span class="dim-preview">{{ node_dim_preview[node] }}</span>{% endif %}</li>
         {% endfor %}
       </ul>
       <p class="meta">{{ vector_file_description }}</p>

@@ -17,6 +17,7 @@ from render_trait_pages import (  # noqa: E402
     RESEARCH_PREVIEW_LINES,
     TRAITS_DIR,
     autolink,
+    curie_url,
     research_answer,
     research_report,
     template_environment,
@@ -273,3 +274,149 @@ def test_autolink_keeps_the_breaks_in_a_long_address_out_of_its_target():
     html = str(autolink("See " + url))
     assert "<wbr>" in html
     assert Page(html).anchor(url)[1] == url
+
+
+# -------------------------------------------------------------- term_links --
+
+@pytest.mark.parametrize("curie,expected", [
+    ("MICRO:0000001", "https://purl.obolibrary.org/obo/MICRO_0000001"),
+    ("rdfs:subClassOf", "https://www.w3.org/2000/01/rdf-schema#subClassOf"),
+    ("GO:0008150", "https://amigo.geneontology.org/amigo/term/GO:0008150"),
+    ("NCIT:C12345", "https://bioregistry.io/NCIT:C12345"),
+    ("traitmech:000123", None),
+    ("not a curie", None),
+    ("UNSUPPORTED:1", None),
+    ("X:<y>", None),
+    ("", None),
+])
+def test_curie_resolver_map(curie, expected):
+    assert curie_url(curie) == expected
+
+
+def graph_with_groundings(*groundings):
+    rows = [{"edge_id": f"edge-{i}", "source": f"node {i}", "source_grounding": grounding,
+             "target": "trait", "target_grounding": None, "predicate": "affects",
+             "predicate_id": "rdfs:subClassOf", "evidence": []}
+            for i, grounding in enumerate(groundings, start=1)]
+    return [{"title": "Mechanism", "evidence_rows": rows}]
+
+
+def test_own_record_groundings_open_their_record_page():
+    page_path = {"traitmech:000700": "traits/metabolism/other.html",
+                 "METPO:1000059": "traits/upper/phenotype.html",
+                 "traitmech:000001": "traits/ecology/example.html"}
+    page = render_trait(
+        {"identifier": "traitmech:000001"},
+        graph_with_groundings("traitmech:000700", "METPO:1000059", "traitmech:000001",
+                              "CHEBI:15377", "traitmech:999999", "NCIT:C1"),
+        page_path=page_path)
+    hrefs = page.hrefs()
+    assert "../../traits/metabolism/other.html" in hrefs
+    assert "../../traits/upper/phenotype.html" in hrefs
+    # The page's own identifier resolves like its Identifier card, not to itself.
+    assert "../../traits/ecology/example.html" not in hrefs
+    assert YAML_URL in hrefs
+    assert "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15377" in hrefs
+    assert "https://bioregistry.io/NCIT:C1" in hrefs
+    assert "https://www.w3.org/2000/01/rdf-schema#subClassOf" in hrefs
+    # A local id with no record page stays visible but is not linked anywhere.
+    assert "traitmech:999999" in page.plain_text()
+    assert not any("999999" in href for href in hrefs)
+    assert "#" not in hrefs
+
+
+def test_kg_microbe_nodes_show_the_label_and_link_the_record():
+    page = render_trait(
+        {"identifier": "traitmech:000626"},
+        kgm_match={"n_kgm_nodes": 1, "kgm_nodes": ["METPO:1000059"], "match_method": "parent_proxy"},
+        parent_labels={"METPO:1000059": "phenotype"},
+        page_path={"METPO:1000059": "traits/upper/phenotype.html"},
+        node_dim_preview={})
+    assert page.anchor("../../traits/upper/phenotype.html")[1] == "phenotype METPO:1000059"
+
+
+def test_direct_metpo_node_resolves_to_the_authority_not_a_self_link():
+    page = render_trait(
+        {"identifier": "METPO:1004002"},
+        kgm_match={"n_kgm_nodes": 1, "kgm_nodes": ["METPO:1004002"], "match_method": "direct_metpo"},
+        parent_labels={"METPO:1004002": "animal pathogen"},
+        page_path={"METPO:1004002": "traits/ecology/example.html"}, node_dim_preview={})
+    assert page.anchor("https://w3id.org/metpo/1004002")[1] == "animal pathogen METPO:1004002"
+    assert "../../traits/ecology/example.html" not in page.hrefs()
+
+
+def test_cross_references_use_the_resolver_map():
+    page = render_trait({"xrefs": ["MICRO:0000123", "GO:0009060"]})
+    assert "https://purl.obolibrary.org/obo/MICRO_0000123" in page.hrefs()
+    assert "https://amigo.geneontology.org/amigo/term/GO:0009060" in page.hrefs()
+
+
+# ------------------------------------------------------- sibling Mech links --
+
+VERIFIED_SIBLING_ROUTES = (
+    "https://culturebotai.github.io/CultureMech/app/browser.html?q=",
+    "https://culturebotai.github.io/MediaIngredientMech/browser.html?q=",
+    "https://culturebotai.github.io/CommunityMech/browser.html?q=",
+    "https://culturebotai.github.io/proteintraitsmech/browse.html?q=",
+    "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=",
+    "https://culturebotai.github.io/CellStructureMech/pages/browse.html?q=",
+    "https://culturebotai.github.io/HabitatMech/pages/browse.html?q=",
+    "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?q=",
+    "https://culturebotai.github.io/TaxonMech/pages/browse.html?q=",
+    "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:",
+    "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=",
+    "https://culturebotai.github.io/PathwayMech/pages/records/",
+    "https://culturebotai.github.io/DUFMech/index.html?q=",
+    "https://culturebotai.github.io/CMMMech/pages/browse.html?q=",
+    "https://culturebotai.github.io/AIMech/pages/browse.html?q=",
+)
+# The footer's sibling-site links carry no query: each must be exactly a site
+# root (all four answered HTTP 200 on 2026-10-25), as must the suite directory.
+SIBLING_SITE_ROOTS = {
+    "https://culturebotai.github.io/CultureMech/",
+    "https://culturebotai.github.io/MediaIngredientMech/",
+    "https://culturebotai.github.io/CommunityMech/",
+    "https://culturebotai.github.io/proteintraitsmech/",
+    "https://culturebotai.github.io/mechs/",
+}
+FLEET_URL = re.compile(r"https?://culturebotai\.github\.io/[^\s\"'<>)]*")
+
+
+def unverified_sibling_urls(text: str) -> set[str]:
+    return {url for url in FLEET_URL.findall(text)
+            if not url.startswith("https://culturebotai.github.io/TraitMech/")
+            and url not in SIBLING_SITE_ROOTS and not url.startswith(VERIFIED_SIBLING_ROUTES)}
+
+
+def test_sibling_links_in_renderer_sources_use_verified_routes():
+    sources = [*sorted(TEMPLATES.glob("*.html")),
+               *(ROOT / "scripts" / name for name in (
+                   "render_trait_pages.py", "trait_causal_graph.py", "render_discussions_shell.py"))]
+    # The TaxonMech macro substitutes the entire CURIE, including the prefix.
+    found = {str(path.relative_to(ROOT)): unverified_sibling_urls(
+        path.read_text().replace("{{ tid }}", "NCBITaxon:562")) for path in sources}
+    assert {path: urls for path, urls in found.items() if urls} == {}
+
+
+def test_every_sibling_link_in_the_built_site_uses_a_verified_route():
+    built = [*ROOT.glob("*.html"), *(ROOT / "pages").rglob("*.html"),
+             *(ROOT / "app").rglob("*.html"), *(ROOT / "dashboard").rglob("*.html")]
+    assert {"index.html", "app/dashboard/priority.html", "dashboard/index.html",
+            "app/discussions/index.html"} <= {p.relative_to(ROOT).as_posix() for p in built}
+    assert len(built) > 1100
+    emitted: set[str] = set()
+    bad: dict[str, set[str]] = {}
+    for path in built:
+        text = path.read_text()
+        emitted |= set(FLEET_URL.findall(text))
+        if urls := unverified_sibling_urls(text):
+            bad[str(path.relative_to(ROOT))] = urls
+    assert bad == {}
+    published = set((ROOT / "conf/taxonmech_published_ids.txt").read_text().splitlines())
+    for url in emitted:
+        if "/TaxonMech/pages/taxon.html?id=" in url:
+            assert url.split("?id=")[1] in published
+    # Not vacuous: the corpus does link sibling records, not only site roots.
+    assert any("/TaxonMech/pages/taxon.html?id=NCBITaxon:" in url for url in emitted)
+    assert any(url.startswith("https://culturebotai.github.io/PathwayMech/pages/records/")
+               for url in emitted)
