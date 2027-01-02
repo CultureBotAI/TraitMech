@@ -36,15 +36,17 @@ DEFENSEFINDER_HMMS = (
 CURATOR = "codex"
 TIMESTAMP = "2026-09-18T23:49:00Z"
 
-PROFILES = ("RmrA_2585209417", "RmrT_2585209417")
+HMM_SNIPPETS = {
+    "RmrA_2585209417": "RosmerTA__RmrA_2585209417                        | RosmerTA__RmrA_2585209417                        | RosmerTA",
+    "RmrT_2585209417": "RosmerTA__RmrT_2585209417                        | RosmerTA__RmrT_2585209417                        | RosmerTA",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"RosmerTA__{profile}"
     short = profile.split("_", maxsplit=1)[0]
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<49} | {hmm:<49} | RosmerTA",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{short} as a RosmerTA profile."
@@ -112,7 +114,7 @@ RECORD: dict[str, Any] = {
                 "and RmrT profiles."
             ),
         },
-        *(hmm_inventory_evidence(profile) for profile in PROFILES),
+        *(hmm_inventory_evidence(profile) for profile in HMM_SNIPPETS),
     ],
     "causal_graphs": [
         {

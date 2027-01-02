@@ -37,14 +37,17 @@ DEFENSEFINDER_HMMS = (
 CURATOR = "codex"
 TIMESTAMP = "2026-09-18T22:20:11Z"
 
-PROFILES = ("NsnA", "NsnB", "NsnC_2507451963")
+HMM_SNIPPETS = {
+    "NsnA": "Menshen__NsnA                                    | Menshen__NsnA                                    | Menshen",
+    "NsnB": "Menshen__NsnB                                    | Menshen__NsnB                                    | Menshen",
+    "NsnC_2507451963": "Menshen__NsnC_2507451963                         | Menshen__NsnC_2507451963                         | Menshen",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"Menshen__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<49} | {hmm:<49} | Menshen",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile.split('_', maxsplit=1)[0]} as a Menshen profile."
@@ -123,7 +126,7 @@ RECORD: dict[str, Any] = {
                 "NsnB, and NsnC profile choices."
             ),
         },
-        *(hmm_inventory_evidence(profile) for profile in PROFILES),
+        *(hmm_inventory_evidence(profile) for profile in HMM_SNIPPETS),
     ],
     "causal_graphs": [
         {

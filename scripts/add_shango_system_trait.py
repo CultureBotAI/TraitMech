@@ -37,14 +37,17 @@ DEFENSEFINDER_HMMS = (
 CURATOR = "codex"
 TIMESTAMP = "2026-09-18T23:31:00Z"
 
-PROFILES = ("SngA", "SngB", "SngC")
+HMM_SNIPPETS = {
+    "SngA": "Shango__SngA                                     | Shango__SngA                                     | Shango",
+    "SngB": "Shango__SngB                                     | Shango__SngB                                     | Shango",
+    "SngC": "Shango__SngC                                     | Shango__SngC                                     | Shango",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"Shango__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<49} | {hmm:<49} | Shango",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} as a Shango profile."
@@ -123,7 +126,7 @@ RECORD: dict[str, Any] = {
                 "SngA plus SngB or SngC accessory profiles."
             ),
         },
-        *(hmm_inventory_evidence(profile) for profile in PROFILES),
+        *(hmm_inventory_evidence(profile) for profile in HMM_SNIPPETS),
     ],
     "causal_graphs": [
         {
