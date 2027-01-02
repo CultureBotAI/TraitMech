@@ -63,15 +63,10 @@ RULES_SNIPPET = (
     "Rst_gop_beta_cll__beta, Rst_gop_beta_cll__cll, "
     "Rst_gop_beta_cll__gop\t\t\t"
 )
-HMM_PROFILES = (
-    "Rst_gop_beta_cll__beta",
-    "Rst_gop_beta_cll__cll",
-    "Rst_gop_beta_cll__gop",
-)
-HMM_SNIPPET = "\n".join(
-    f"| {profile:<49}| {profile:<49}| {'Rst_gop_beta_cll':<23}| "
-    f"{'Custom':<24}| {'20':<7}|"
-    for profile in HMM_PROFILES
+HMM_SNIPPET = (
+    "| Rst_gop_beta_cll__beta                           | Rst_gop_beta_cll__beta                           | Rst_gop_beta_cll       | Custom                  | 20     |\n"
+    "| Rst_gop_beta_cll__cll                            | Rst_gop_beta_cll__cll                            | Rst_gop_beta_cll       | Custom                  | 20     |\n"
+    "| Rst_gop_beta_cll__gop                            | Rst_gop_beta_cll__gop                            | Rst_gop_beta_cll       | Custom                  | 20     |"
 )
 
 

@@ -4,49 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TraitMech — QC Dashboard</title>
+<script data-mech-theme="init">
+(function () {
+  try {
+    var saved = localStorage.getItem("mech-theme");
+    if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+  } catch (error) {}
+})();
+</script>
+
 <style>
+:root {
+  color-scheme: light;
+  --page: #fff;
+  --card: #f6f8fa;
+  --fg: #222;
+  --muted: #666;
+  --line: #e5e7eb;
+  --accent: #00e;
+  --focus: #0969da;
+  --card-line: #d0d7de;
+  --rule: #ddd;
+  --pass: #2c8a3a;
+  --warn: #d68f00;
+  --fail: #b8302c;
+  --pass-bg: #dafbe1;
+  --pass-fg: #1a7f37;
+  --warn-bg: #fff8c5;
+  --warn-fg: #9a6700;
+  --fail-bg: #ffebe9;
+  --fail-fg: #cf222e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d1117;
+    --card: #161b22;
+    --fg: #e6edf3;
+    --muted: #9da7b3;
+    --line: #30363d;
+    --accent: #79c0ff;
+    --focus: #58a6ff;
+    --card-line: #3d444d;
+    --rule: #3d444d;
+    --pass: #3fb950;
+    --warn: #d29922;
+    --fail: #ff7b72;
+    --pass-bg: #0f2a1a;
+    --pass-fg: #56d364;
+    --warn-bg: #33270a;
+    --warn-fg: #e3b341;
+    --fail-bg: #3d1416;
+    --fail-fg: #ff9a92;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d1117;
+  --card: #161b22;
+  --fg: #e6edf3;
+  --muted: #9da7b3;
+  --line: #30363d;
+  --accent: #79c0ff;
+  --focus: #58a6ff;
+  --card-line: #3d444d;
+  --rule: #3d444d;
+  --pass: #3fb950;
+  --warn: #d29922;
+  --fail: #ff7b72;
+  --pass-bg: #0f2a1a;
+  --pass-fg: #56d364;
+  --warn-bg: #33270a;
+  --warn-fg: #e3b341;
+  --fail-bg: #3d1416;
+  --fail-fg: #ff9a92;
+}
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.theme-toggle { font: inherit; font-size: .85rem; padding: .3rem .7rem; cursor: pointer;
+  color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+.theme-toggle[aria-pressed="true"] { border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.site-footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.site-footer p { margin: .35rem 0; }
+
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-         margin: 2em; color: #222; max-width: 1100px; }
-  h1 { border-bottom: 2px solid #ddd; padding-bottom: 0.3em; }
-  .meta { color: #666; font-size: 0.9em; margin-bottom: 1.5em; }
+         margin: 2em; color: var(--fg); background: var(--page); max-width: 1100px; }
+  h1 { border-bottom: 2px solid var(--rule); padding-bottom: 0.3em; }
+  .meta { color: var(--muted); font-size: 0.9em; margin-bottom: 1.5em; }
   * { box-sizing: border-box; }
   body { overflow-wrap: anywhere; }
+  a { color: var(--accent); }
   .stat-grid { display: flex; flex-wrap: wrap; gap: 1.5em; margin: 1em 0 2em 0; }
-  .stat { flex: 1 1 12em; min-width: 0; padding: 1em; border-radius: 6px; background: #f6f8fa;
-          border: 1px solid #d0d7de; }
-  .stat .label { color: #666; font-size: 0.85em; text-transform: uppercase;
+  .stat { flex: 1 1 12em; min-width: 0; padding: 1em; border-radius: 6px; background: var(--card);
+          border: 1px solid var(--card-line); }
+  .stat .label { color: var(--muted); font-size: 0.85em; text-transform: uppercase;
                  letter-spacing: 0.05em; }
   .stat .value { font-size: 2em; font-weight: 600; margin-top: 0.2em; }
-  .pass { color: #2c8a3a; }
-  .warn { color: #d68f00; }
-  .fail { color: #b8302c; }
+  .pass { color: var(--pass); }
+  .warn { color: var(--warn); }
+  .fail { color: var(--fail); }
   table { border-collapse: collapse; width: 100%; margin-top: 1em;
           font-size: 0.9em; }
   th, td { padding: 0.5em 0.8em; text-align: left;
-           border-bottom: 1px solid #e5e7eb; }
-  th { background: #f6f8fa; font-weight: 600; }
+           border-bottom: 1px solid var(--line); }
+  th { background: var(--card); font-weight: 600; }
   td.right { text-align: right; font-variant-numeric: tabular-nums; }
   .badge { display: inline-block; padding: 0.15em 0.55em; border-radius: 3px;
            font-size: 0.8em; font-weight: 600; }
-  .badge.pass { background: #dafbe1; color: #1a7f37; }
-  .badge.warn { background: #fff8c5; color: #9a6700; }
-  .badge.fail { background: #ffebe9; color: #cf222e; }
-  img { max-width: 100%; margin-top: 1em; border: 1px solid #e5e7eb;
+  .badge.pass { background: var(--pass-bg); color: var(--pass-fg); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .badge.fail { background: var(--fail-bg); color: var(--fail-fg); }
+  .required { color: var(--muted); }
+  img { max-width: 100%; margin-top: 1em; border: 1px solid var(--line);
         border-radius: 4px; }
   .table-scroll { max-width: 100%; overflow-x: auto; }
   .table-scroll table { min-width: 36em; }
-  a:focus-visible, .table-scroll:focus-visible { outline: 3px solid #0969da; outline-offset: 3px; }
-  .skip-link { position: absolute; top: -5em; left: 1em; background: white; padding: .6em; }
+  a:focus-visible, .table-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .skip-link { position: absolute; top: -5em; left: 1em; background: var(--page); padding: .6em; }
   .skip-link:focus { top: .5em; }
+  .site-footer { margin-top: 2em; padding-top: 1em; }
   @media (max-width: 40em) { body { margin: 1em; } }
+  .table-scroll { overflow-wrap: normal; }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to dashboard</a>
+<div class="topbar">
 <nav aria-label="Project navigation"><a href="https://culturebotai.github.io/mechs/">All Mech projects</a></nav>
+<button type="button" class="theme-toggle" aria-pressed="false" hidden>Dark theme</button>
+<script data-mech-theme="toggle">
+(function () {
+  var button = document.currentScript && document.currentScript.previousElementSibling;
+  if (!button) return;
+  var root = document.documentElement;
+  var os = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function current() {
+    var chosen = root.getAttribute("data-theme");
+    if (chosen === "dark" || chosen === "light") return chosen;
+    return os && os.matches ? "dark" : "light";
+  }
+  function show() { button.setAttribute("aria-pressed", current() === "dark" ? "true" : "false"); }
+  button.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("mech-theme", next); } catch (error) {}
+    show();
+  });
+  if (os && os.addEventListener) os.addEventListener("change", show);
+  show();
+  button.hidden = false;
+})();
+</script>
+
+</div>
 <main id="main-content" tabindex="-1">
 <h1>TraitMech — QC Dashboard</h1>
-<div class="meta">Latest curation 2026-12-11T01:46:37+00:00
+<div class="meta">Latest curation 2027-01-02T09:44:47+00:00
   (from 1,161 of
   1,162 records)</div>
 
@@ -94,7 +207,7 @@
       <td class="right">100%</td>
       <td>
         <span class="badge pass">PASS</span>
-<small style="color:#666"> required</small>      </td>
+<small class="required"> required</small>      </td>
     </tr>
     <tr>
       <td><code>label</code></td>
@@ -103,7 +216,7 @@
       <td class="right">100%</td>
       <td>
         <span class="badge pass">PASS</span>
-<small style="color:#666"> required</small>      </td>
+<small class="required"> required</small>      </td>
     </tr>
     <tr>
       <td><code>term_kind</code></td>
@@ -112,7 +225,7 @@
       <td class="right">100%</td>
       <td>
         <span class="badge pass">PASS</span>
-<small style="color:#666"> required</small>      </td>
+<small class="required"> required</small>      </td>
     </tr>
     <tr>
       <td><code>mapping_status</code></td>
@@ -121,7 +234,7 @@
       <td class="right">100%</td>
       <td>
         <span class="badge pass">PASS</span>
-<small style="color:#666"> required</small>      </td>
+<small class="required"> required</small>      </td>
     </tr>
     <tr>
       <td><code>definition</code></td>
@@ -179,8 +292,8 @@
     </tr>
     <tr>
       <td><code>synonyms</code></td>
-      <td class="right">820 / 1,162</td>
-      <td class="right">70.6%</td>
+      <td class="right">821 / 1,162</td>
+      <td class="right">70.7%</td>
       <td class="right">40%</td>
       <td>
         <span class="badge pass">PASS</span>
@@ -208,5 +321,6 @@
 </table>
 </div>
 </main>
+
 </body>
 </html>

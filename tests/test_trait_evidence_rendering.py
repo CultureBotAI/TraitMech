@@ -197,7 +197,8 @@ def test_long_url_breaks_leave_link_text_and_escaped_prose_intact():
     notes = f"<img> See {url} and the citation key."
     page = Page(render({"evidence": [{"reference": url, "notes": notes}]}), evidence_only=True)
     assert notes in "".join(page.text)
-    assert [attrs["href"] for tag, attrs in page.tags if tag == "a"] == [url]
+    # Both the citation and its repetition in the note are linked.
+    assert [attrs["href"] for tag, attrs in page.tags if tag == "a"] == [url, url]
     assert not any(tag == "img" for tag, _ in page.tags)
     assert sum(tag == "wbr" for tag, _ in page.tags) >= 2
 

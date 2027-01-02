@@ -106,6 +106,13 @@ RECORD: dict[str, Any] = {
     "term_kind": "CLASS",
     "mapping_status": "PROPOSED",
     "parent_traits": ["traitmech:000214"],
+    "synonyms": [
+        {
+            "synonym_text": "AbiV",
+            "synonym_type": "RELATED_SYNONYM",
+            "source": HAABER,
+        }
+    ],
     "evidence": [
         {
             "reference": HAABER,

@@ -7,6 +7,14 @@
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<script>
+  // Keep the current bookmark and Back history when skipping a filtered view.
+  document.querySelector(".skip-link").addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("main-content").focus();
+  });
+</script>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../../index.html">TraitMech</a>
@@ -18,13 +26,13 @@
       <a href="../../umap.html">Embedding space</a>
       <a href="../../graph.html">Graph layout</a>
       <a href="../../data/traits.json">Data JSON</a>
-      <a href="https://github.com/CultureBotAI/TraitMech/blob/main/src/traitmech/schema/traitmech.yaml">Schema</a>
+      <a href="../../schema.html">Schema</a>
       <a href="https://github.com/CultureBotAI/TraitMech">GitHub</a>
       <a href="https://w3id.org/metpo">METPO</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
 
 <div class="layout-2col">
 <article class="trait">
@@ -118,7 +126,7 @@
 
             <span class="edge-predicate">confers</span>
             <strong>S-layer</strong>
-            <code>traitmech:000064</code>
+            <a href="https://github.com/CultureBotAI/TraitMech/blob/main/data/traits/morphology/s_layer.yaml" rel="nofollow noreferrer"><code>traitmech:000064</code></a>
             <a href="https://w3id.org/metpo/2007700" rel="nofollow noreferrer"><code>METPO:2007700</code></a>
             <p>Completed 2D assembly realizes the S-layer surface coating.</p>
             <ul>
@@ -197,7 +205,7 @@
       <h2>Synonyms (1)</h2>
       <ul class="synonyms">
 
-        <li>surface layer <span class="meta">RELATED_SYNONYM · DOI:10.1038/nrmicro3213</span></li>
+        <li>surface layer <span class="meta">RELATED_SYNONYM · <a href="https://doi.org/10.1038/nrmicro3213" rel="nofollow noreferrer"><code>DOI:10.1038/nrmicro3213</code></a></span></li>
 
       </ul>
     </div>
@@ -213,7 +221,7 @@
         via <em>parent_proxy</em>.</p>
       <ul class="kgm-nodes">
 
-        <li><code>METPO:1000059</code> <span class="dim-preview">[-2.682, -2.070, -3.656, -0.652, …]</span></li>
+        <li><a href="../../traits/upper/phenotype.html">phenotype <code>METPO:1000059</code></a> <span class="dim-preview">[-2.682, -2.070, -3.656, -0.652, …]</span></li>
 
       </ul>
       <p class="meta">The file deepwalk_traits.tsv.gz contains kg-microbe DeepWalk v3 vectors (512-D, 2026-06-26).</p>
@@ -426,7 +434,7 @@ The following table organizes all candidate nodes by type, with ontology groundi
         <li>
           <time>2026-11-04T23:20:00Z</time> ·
           <strong>ADD_<wbr>RECORD_<wbr>LEVEL_<wbr>DEFINITION_<wbr>SOURCE_<wbr>EVIDENCE</strong> · claude
-          <p class="changes">Added verified verbatim snippet from DOI:10.1038/nrmicro3213 (Fagan &amp; Fairweather 2014 Europe PMC abstract, ACT-C10S4-DEF-SRC-011) to record-level evidence[0] to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-011 in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).</p>
+          <p class="changes">Added verified verbatim snippet from <a href="https://doi.org/10.1038/nrmicro3213" rel="nofollow noreferrer">DOI:10.1038/nrmicro3213</a> (Fagan &amp; Fairweather 2014 Europe PMC abstract, ACT-C10S4-DEF-SRC-011) to record-level evidence[0] to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-011 in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).</p>
         </li>
 
       </ol>
@@ -459,7 +467,17 @@ The following table organizes all candidate nodes by type, with ontology groundi
       <dt>Term kind</dt>
       <dd>CLASS</dd>
       <dt>Status</dt>
-      <dd>REVIEWED</dd>
+      <dd>REVIEWED
+
+
+        <details class="status-meaning">
+          <summary>What this status means</summary>
+          <p>Curator has signed off on label / definition / parents.</p>
+          <a href="../../schema.html#enum-MappingStatusEnum">Schema definitions</a> ·
+          <a href="../../index.html#curation-status">Counts by status</a>
+        </details>
+
+      </dd>
     </dl>
   </div>
 
@@ -474,7 +492,7 @@ The following table organizes all candidate nodes by type, with ontology groundi
 
 
 <script src="../../d3.v7.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dagre@0.8.5/dist/dagre.min.js"></script>
+<script src="../../dagre-0.8.5.min.js"></script>
 <script>
 var NODE_SHAPES = {
   TRAIT: "roundrect",
@@ -823,13 +841,15 @@ function renderPathograph(containerId, data) {
       <a href="https://github.com/Knowledge-Graph-Hub/kg-microbe">kg-microbe</a> ·
       <a href="https://bioportal.bioontology.org/ontologies/METPO">METPO</a> ·
       <a href="../../data/traits.json">traits.json</a> ·
-      <a href="https://github.com/CultureBotAI/TraitMech/blob/main/src/traitmech/schema/traitmech.yaml">LinkML schema</a>
+      <a href="../../schema.html">LinkML schema</a>
+      (<a href="https://github.com/CultureBotAI/TraitMech/blob/main/src/traitmech/schema/traitmech.yaml">YAML</a>)
     </div>
-    <div class="fam">
-      Project data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
-      code: <a href="https://opensource.org/licenses/BSD-3-Clause">BSD-3-Clause</a> ·
-      third-party source terms apply
-    </div>
+    <div class="fam license">
+  Project data: <a href="https://github.com/CultureBotAI/TraitMech/blob/main/LICENSE-DATA">CC BY 4.0</a>.
+  Code: <a href="https://github.com/CultureBotAI/TraitMech/blob/main/LICENSE-CODE">BSD-3-Clause</a>.
+  Third-party source material keeps its own terms
+  (<a href="https://github.com/CultureBotAI/TraitMech/blob/main/LICENSE">licence scope</a>).
+</div>
     <div>
       Record as of 2026-11-04 23:20 UTC
       · Ontology baseline: <a href="https://w3id.org/metpo">METPO 2026-06-12</a>

@@ -149,14 +149,22 @@ def defensefinder_rules_evidence() -> dict[str, str]:
     }
 
 
+HMM_SNIPPETS = {
+    "MADS__mad1": "| MADS__mad1                                       | MADS__mad1                                       | MADS                   | Custom                  | 20     |",
+    "MADS__mad2": "| MADS__mad2                                       | MADS__mad2                                       | MADS                   | Custom                  | 150    |",
+    "MADS__mad3": "| MADS__mad3                                       | MADS__mad3                                       | MADS                   | Custom                  | 200    |",
+    "MADS__mad4": "| MADS__mad4                                       | MADS__mad4                                       | MADS                   | Custom                  | 50     |",
+    "MADS__mad5": "| MADS__mad5                                       | MADS__mad5                                       | MADS                   | Custom                  | 50     |",
+    "MADS__mad6": "| MADS__mad6                                       | MADS__mad6                                       | MADS                   | Custom                  | 150    |",
+    "MADS__mad7": "| MADS__mad7                                       | MADS__mad7                                       | MADS                   | Custom                  | 100    |",
+    "MADS__mad8": "| MADS__mad8                                       | MADS__mad8                                       | MADS                   | Custom                  | 100    |",
+}
+
+
 def hmm_evidence(profile: str) -> dict[str, str]:
-    ga_cut = HMM_GA_CUTS[profile]
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": (
-            f"| {profile:<49}| {profile:<49}| "
-            f"{'MADS':<23}| {'Custom':<24}| {ga_cut:<7}|"
-        ),
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             f"The DefenseFinder HMM inventory records {profile} under the "
             "MADS model namespace."

@@ -962,3 +962,11 @@ def test_as_corpus_rejects_a_str_path_by_name(tmp_path):
     import pytest
     with pytest.raises(TypeError, match="got str"):
         audit("data/traits")
+
+
+def test_accepted_warnings_still_occur_in_the_corpus():
+    """A resolved warning must not silently return under an old exemption (#1984)."""
+    from audit_causal_graphs import DEFAULT_BASELINE, TRAITS_DIR, WARN, load_baseline
+
+    current = {_key(row) for row in audit(TRAITS_DIR) if row["severity"] == WARN}
+    assert not (load_baseline(DEFAULT_BASELINE) - current)

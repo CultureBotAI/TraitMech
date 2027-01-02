@@ -44,14 +44,18 @@ SYSTEM = "Geb"
 SLUG = "geb"
 PROFILES = ("GebA1", "GebA2")
 PROPOSAL = "proposals/metpo_traitmech_v164"
-EMPTY_HMM_NAME = ""
+
+
+HMM_SNIPPETS = {
+    "GebA1": "Geb__GebA1                                       |                                                  | Geb",
+    "GebA2": "Geb__GebA2                                       |                                                  | Geb",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"{SYSTEM}__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | {SYSTEM}",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the {SYSTEM} model namespace."

@@ -59,16 +59,13 @@ RULES_SNIPPET = (
     "RM__Type_I_S\t\t"
 )
 HMM_MTASE_SNIPPET = (
-    f"| {'RM__Type_I_MTases_FAM_0':<49}| {'':<49}| {'RM':<23}| "
-    f"{'Custom':<24}| 150    |"
+    "| RM__Type_I_MTases_FAM_0                          |                                                  | RM                     | Custom                  | 150    |"
 )
 HMM_REASE_SNIPPET = (
-    f"| {'RM__Type_I_REases_FAM_0.einsi_trimmed':<49}| {'':<49}| "
-    f"{'RM':<23}| {'Custom':<24}| 34     |"
+    "| RM__Type_I_REases_FAM_0.einsi_trimmed            |                                                  | RM                     | Custom                  | 34     |"
 )
 HMM_SPECIFICITY_SNIPPET = (
-    f"| {'RM__Type_I_S_01':<49}| {'':<49}| {'RM':<23}| "
-    f"{'Custom':<24}| 75     |"
+    "| RM__Type_I_S_01                                  |                                                  | RM                     | Custom                  | 75     |"
 )
 
 

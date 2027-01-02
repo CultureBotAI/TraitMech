@@ -43,24 +43,14 @@ ARTICLE_ROW = (
 RULE_ROW = "DRT\tDRT_3\t2\t2\tDRT_3__drt3a, DRT_3__drt3b\t\t\t"
 
 
-def hmm_table_row(profile: str, hmm_name: str, score: int) -> str:
-    return (
-        f"| {profile:<48} | {hmm_name:<48} | "
-        f"DRT_3                  | Custom                  | {score:<6} |"
-    )
-
-
-REQUIRED_HMM_ROWS = "\n".join(
-    [
-        hmm_table_row("DRT_3__drt3a", "DRT_3__drt3a", 150),
-        hmm_table_row("DRT_3__drt3b", "DRT_3__drt3b", 250),
-    ]
+REQUIRED_HMM_ROWS = (
+    "| DRT_3__drt3a                                     | DRT_3__drt3a                                     | DRT_3                  | Custom                  | 150    |\n"
+    "| DRT_3__drt3b                                     | DRT_3__drt3b                                     | DRT_3                  | Custom                  | 250    |"
 )
-HMM_ROWS = "\n".join(
-    [
-        REQUIRED_HMM_ROWS,
-        hmm_table_row("DRT_3__SLATT", "", 20),
-    ]
+HMM_ROWS = (
+    "| DRT_3__drt3a                                     | DRT_3__drt3a                                     | DRT_3                  | Custom                  | 150    |\n"
+    "| DRT_3__drt3b                                     | DRT_3__drt3b                                     | DRT_3                  | Custom                  | 250    |\n"
+    "| DRT_3__SLATT                                     |                                                  | DRT_3                  | Custom                  | 20     |"
 )
 
 

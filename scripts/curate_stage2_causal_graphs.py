@@ -5471,7 +5471,8 @@ def process_all(apply: bool = False) -> tuple[int, int]:
             d for d in existing_disc if isinstance(d, dict) and d.get("discussion_id") == disc_id
         ]
         if matched:
-            if matched[0] == disc:
+            # A later review can classify this source request and document its resolution.
+            if matched[0] == disc or matched[0].get("kind") == "CURATION_TODO":
                 continue
             for idx, d in enumerate(existing_disc):
                 if isinstance(d, dict) and d.get("discussion_id") == disc_id:
@@ -5571,7 +5572,8 @@ def process_all(apply: bool = False) -> tuple[int, int]:
             d for d in existing_disc if isinstance(d, dict) and d.get("discussion_id") == disc_id
         ]
         if matched:
-            if matched[0] == disc:
+            # A later review can classify this source request and document its resolution.
+            if matched[0] == disc or matched[0].get("kind") == "CURATION_TODO":
                 continue
             for idx, d in enumerate(existing_disc):
                 if isinstance(d, dict) and d.get("discussion_id") == disc_id:
@@ -5691,7 +5693,8 @@ def process_all(apply: bool = False) -> tuple[int, int]:
             d for d in existing_disc if isinstance(d, dict) and d.get("discussion_id") == disc_id
         ]
         if matched:
-            if matched[0] == disc:
+            # A later review can classify this source request and document its resolution.
+            if matched[0] == disc or matched[0].get("kind") == "CURATION_TODO":
                 continue
             for idx, d in enumerate(existing_disc):
                 if isinstance(d, dict) and d.get("discussion_id") == disc_id:

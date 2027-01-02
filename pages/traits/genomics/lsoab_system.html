@@ -7,6 +7,14 @@
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<script>
+  // Keep the current bookmark and Back history when skipping a filtered view.
+  document.querySelector(".skip-link").addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("main-content").focus();
+  });
+</script>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../../index.html">TraitMech</a>
@@ -18,13 +26,13 @@
       <a href="../../umap.html">Embedding space</a>
       <a href="../../graph.html">Graph layout</a>
       <a href="../../data/traits.json">Data JSON</a>
-      <a href="https://github.com/CultureBotAI/TraitMech/blob/main/src/traitmech/schema/traitmech.yaml">Schema</a>
+      <a href="../../schema.html">Schema</a>
       <a href="https://github.com/CultureBotAI/TraitMech">GitHub</a>
       <a href="https://w3id.org/metpo">METPO</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
 
 <div class="layout-2col">
 <article class="trait">
@@ -124,7 +132,7 @@
 
             <span class="edge-predicate">confers</span>
             <strong>LsoAB system</strong>
-            <code>traitmech:000738</code>
+            <a href="https://github.com/CultureBotAI/TraitMech/blob/main/data/traits/genomics/lsoab_system.yaml" rel="nofollow noreferrer"><code>traitmech:000738</code></a>
             <a href="https://w3id.org/metpo/2007700" rel="nofollow noreferrer"><code>METPO:2007700</code></a>
             <p>LsoA-mediated antiphage toxin activity realizes the LsoAB system trait.</p>
             <ul>
@@ -140,11 +148,11 @@
 
           <li id="pathograph-1-edge-3">
             <strong>LsoAB system</strong>
-            <code>traitmech:000738</code>
+            <a href="https://github.com/CultureBotAI/TraitMech/blob/main/data/traits/genomics/lsoab_system.yaml" rel="nofollow noreferrer"><code>traitmech:000738</code></a>
             <span class="edge-predicate">is a</span>
             <strong>toxin-antitoxin system</strong>
-            <code>traitmech:000736</code>
-            <code>rdfs:subClassOf</code>
+            <a href="../../traits/genomics/toxin_antitoxin_system.html"><code>traitmech:000736</code></a>
+            <a href="https://www.w3.org/2000/01/rdf-schema#subClassOf" rel="nofollow noreferrer"><code>rdfs:subClassOf</code></a>
             <p>LsoAB system possession is a toxin-antitoxin system trait.</p>
             <ul>
 
@@ -203,7 +211,7 @@
       <h2>Synonyms (1)</h2>
       <ul class="synonyms">
 
-        <li>lsoAB <span class="meta">RELATED_SYNONYM · DOI:10.1111/j.1365-2958.2012.07974.x</span></li>
+        <li>lsoAB <span class="meta">RELATED_SYNONYM · <a href="https://doi.org/10.1111/j.1365-2958.2012.07974.x" rel="nofollow noreferrer"><code>DOI:10.1111/j.1365-2958.2012.07974.x</code></a></span></li>
 
       </ul>
     </div>
@@ -262,7 +270,7 @@
       <div class="discussion" id="lsoab-rnlab-orthology-and-uniprot">
         <p class="discussion-prompt">Curate taxon-paired UniProt examples for LsoA/LsoB and distinguish from chromosomal RnlAB.</p>
         <p class="meta">
-          <span class="badge">KNOWLEDGE GAP</span>
+          <span class="badge">CURATION TODO</span>
           <span class="badge">OPEN</span>
           <code>lsoab-rnlab-orthology-and-uniprot</code>
           · raised by antigravity
@@ -298,13 +306,19 @@
         <li>
           <time>2026-12-10T08:16:52Z</time> ·
           <strong>MINTED_<wbr>TRAITMECH_<wbr>ID</strong> · antigravity
-          <p class="changes">Minted LsoAB system (traitmech:000738) from EVADES (#2109, DOI:10.1002/pro.70888) microbiology reconciliation with &gt;=2 independent peer-reviewed literature sources, verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved METPO:1068902 in proposals/metpo_traitmech_v612.</p>
+          <p class="changes">Minted LsoAB system (traitmech:000738) from EVADES (#2109, <a href="https://doi.org/10.1002/pro.70888" rel="nofollow noreferrer">DOI:10.1002/pro.70888</a>) microbiology reconciliation with &gt;=2 independent peer-reviewed literature sources, verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved METPO:1068902 in proposals/metpo_traitmech_v612.</p>
         </li>
 
         <li>
           <time>2026-12-11T01:46:37Z</time> ·
           <strong>REVIEW_<wbr>REMEDIATION</strong> · antigravity
           <p class="changes">Applied PR #2110 adversarial review remediations (#2114-#2121): verified canonical taxa and native examples, corrected author attributions, restricted EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences, documented published erratum checks, and fixed edge grammar.</p>
+        </li>
+
+        <li>
+          <time>2027-01-02T09:44:47Z</time> ·
+          <strong>CLASSIFY_<wbr>DISCUSSION</strong> · codex
+          <p class="changes">lsoab-rnlab-orthology-and-uniprot — curation. <a href="https://doi.org/10.1111/j.1365-2958.2012.07975.x" rel="nofollow noreferrer">DOI:10.1111/j.1365-2958.2012.07975.x</a> supports the LsoAB label and distinguishes it from RnlAB. The requested taxon-paired UniProt annotations remain unresolved.</p>
         </li>
 
       </ol>
@@ -337,7 +351,17 @@
       <dt>Term kind</dt>
       <dd>CLASS</dd>
       <dt>Status</dt>
-      <dd>PROPOSED</dd>
+      <dd>PROPOSED
+
+
+        <details class="status-meaning">
+          <summary>What this status means</summary>
+          <p>Candidate trait proposed from literature research to fill a coverage gap; not yet curator-reviewed. Must carry at least two distinct literature citations (across definition_source and evidence) — this is enforced by scripts/audit_proposals.py in the `qc` target.</p>
+          <a href="../../schema.html#enum-MappingStatusEnum">Schema definitions</a> ·
+          <a href="../../index.html#curation-status">Counts by status</a>
+        </details>
+
+      </dd>
     </dl>
   </div>
 
@@ -347,7 +371,7 @@
 
 
 <script src="../../d3.v7.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dagre@0.8.5/dist/dagre.min.js"></script>
+<script src="../../dagre-0.8.5.min.js"></script>
 <script>
 var NODE_SHAPES = {
   TRAIT: "roundrect",
@@ -696,15 +720,17 @@ function renderPathograph(containerId, data) {
       <a href="https://github.com/Knowledge-Graph-Hub/kg-microbe">kg-microbe</a> ·
       <a href="https://bioportal.bioontology.org/ontologies/METPO">METPO</a> ·
       <a href="../../data/traits.json">traits.json</a> ·
-      <a href="https://github.com/CultureBotAI/TraitMech/blob/main/src/traitmech/schema/traitmech.yaml">LinkML schema</a>
+      <a href="../../schema.html">LinkML schema</a>
+      (<a href="https://github.com/CultureBotAI/TraitMech/blob/main/src/traitmech/schema/traitmech.yaml">YAML</a>)
     </div>
-    <div class="fam">
-      Project data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
-      code: <a href="https://opensource.org/licenses/BSD-3-Clause">BSD-3-Clause</a> ·
-      third-party source terms apply
-    </div>
+    <div class="fam license">
+  Project data: <a href="https://github.com/CultureBotAI/TraitMech/blob/main/LICENSE-DATA">CC BY 4.0</a>.
+  Code: <a href="https://github.com/CultureBotAI/TraitMech/blob/main/LICENSE-CODE">BSD-3-Clause</a>.
+  Third-party source material keeps its own terms
+  (<a href="https://github.com/CultureBotAI/TraitMech/blob/main/LICENSE">licence scope</a>).
+</div>
     <div>
-      Record as of 2026-12-11 01:46 UTC
+      Record as of 2027-01-02 09:44 UTC
       · Ontology baseline: <a href="https://w3id.org/metpo">METPO 2026-06-12</a>
       · 1162 TraitRecords
       · embedding coverage 97.2%

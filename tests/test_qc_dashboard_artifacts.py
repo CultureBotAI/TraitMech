@@ -1,5 +1,6 @@
-"""Keep the published QC dashboard counts aligned with the live corpus."""
+"""Keep the published QC dashboard counts and timestamp aligned with the live corpus."""
 
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -7,6 +8,9 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from render_trait_pages import _as_utc  # noqa: E402
 
 
 class Dashboard(HTMLParser):
@@ -52,7 +56,13 @@ def test_published_dashboard_counts_match_corpus():
         for path in (config_path.parent / config["yaml_dir"]).rglob(config["pattern"])
     ]
     page = Dashboard()
-    page.feed((ROOT / "dashboard" / "index.html").read_text(encoding="utf-8"))
+    html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
+    page.feed(html)
+    latest = max(
+        stamp for record in records for event in record.get("curation_history") or []
+        if (stamp := _as_utc(event.get("timestamp")))
+    )
+    assert f"Latest curation {latest.isoformat(timespec='seconds')}" in html, "Run just gen-qc-dashboard"
     assert page.values[0] == f"{len(records):,}", "Run just gen-qc-dashboard"
     assert [row[0] for row in page.rows] == [slot["path"] for slot in config["slots"]]
     for row in page.rows:

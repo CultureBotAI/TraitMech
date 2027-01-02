@@ -7,6 +7,14 @@
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<script>
+  // Keep the current bookmark and Back history when skipping a filtered view.
+  document.querySelector(".skip-link").addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("main-content").focus();
+  });
+</script>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../../index.html">TraitMech</a>
@@ -18,13 +26,13 @@
       <a href="../../umap.html">Embedding space</a>
       <a href="../../graph.html">Graph layout</a>
       <a href="../../data/traits.json">Data JSON</a>
-      <a href="https://github.com/CultureBotAI/TraitMech/blob/main/src/traitmech/schema/traitmech.yaml">Schema</a>
+      <a href="../../schema.html">Schema</a>
       <a href="https://github.com/CultureBotAI/TraitMech">GitHub</a>
       <a href="https://w3id.org/metpo">METPO</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
 
 <div class="layout-2col">
 <article class="trait">
@@ -383,9 +391,8 @@
                 </td>
                 <td>
 
-                  <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=266" rel="nofollow noreferrer">Paracoccus denitrificans</a>
+                  <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=266" rel="nofollow noreferrer">Paracoccus denitrificans<br><code>NCBITaxon:266</code></a>
                   · <a href="https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:266">TaxonMech</a>
-                  <br><code>NCBITaxon:266</code>
                 </td>
                 <td>
                   <code>REVIEWED</code><br>
@@ -451,7 +458,7 @@
       <h2>Synonyms (1)</h2>
       <ul class="synonyms">
 
-        <li>respiratory-chain phosphorylation <span class="meta">EXACT_SYNONYM · http://purl.obolibrary.o<wbr>rg/obo/go/releases/2026-<wbr>07-26/go-basic.obo</span></li>
+        <li>respiratory-chain phosphorylation <span class="meta">EXACT_SYNONYM · <a href="http://purl.obolibrary.org/obo/go/releases/2026-07-26/go-basic.obo" rel="nofollow noreferrer"><code>http://purl.obolibrary.o<wbr>rg/obo/go/releases/2026-<wbr>07-26/go-basic.obo</code></a></span></li>
 
       </ul>
     </div>
@@ -474,7 +481,7 @@
         via <em>direct_metpo</em>.</p>
       <ul class="kgm-nodes">
 
-        <li><code>METPO:1000803</code> <span class="dim-preview">[-1.060, -0.950, -1.248, -0.351, …]</span></li>
+        <li><a href="https://w3id.org/metpo/1000803" rel="nofollow noreferrer">Oxidative phosphorylation <code>METPO:1000803</code></a> <span class="dim-preview">[-1.060, -0.950, -1.248, -0.351, …]</span></li>
 
       </ul>
       <p class="meta">The file deepwalk_traits.tsv.gz contains kg-microbe DeepWalk v3 vectors (512-D, 2026-06-26).</p>
@@ -759,7 +766,7 @@ Identifiers below are conservative. Where exact cross-ontology grounding is unce
         <li>
           <time>2026-08-26T03:24:00Z</time> ·
           <strong>RESTORE_<wbr>CANONICAL_<wbr>CITATION</strong> · claude
-          <p class="changes">Restored the canonical-example citation for NCBITaxon:266 from DOI:10.1016/S0005-2728(98)00092-9 back to PMID:30428155 (review issue 519). The tranche event described the change as a PMID-to-DOI upgrade, but the DOI resolves to a different paper than the PMID, so this was a replacement rather than an identifier normalisation. The pre-tranche citation is restored; a deliberate replacement can be made in a new event that says so.</p>
+          <p class="changes">Restored the canonical-example citation for NCBITaxon:266 from <a href="https://doi.org/10.1016/S0005-2728(98)00092-9" rel="nofollow noreferrer">DOI:10.1016/S0005-2728(98)00092-9</a> back to <a href="https://pubmed.ncbi.nlm.nih.gov/30428155/" rel="nofollow noreferrer">PMID:30428155</a> (review issue 519). The tranche event described the change as a PMID-to-DOI upgrade, but the DOI resolves to a different paper than the PMID, so this was a replacement rather than an identifier normalisation. The pre-tranche citation is restored; a deliberate replacement can be made in a new event that says so.</p>
         </li>
 
         <li>
@@ -804,7 +811,17 @@ Identifiers below are conservative. Where exact cross-ontology grounding is unce
       <dt>Term kind</dt>
       <dd>CLASS</dd>
       <dt>Status</dt>
-      <dd>REVIEWED</dd>
+      <dd>REVIEWED
+
+
+        <details class="status-meaning">
+          <summary>What this status means</summary>
+          <p>Curator has signed off on label / definition / parents.</p>
+          <a href="../../schema.html#enum-MappingStatusEnum">Schema definitions</a> ·
+          <a href="../../index.html#curation-status">Counts by status</a>
+        </details>
+
+      </dd>
     </dl>
   </div>
 
@@ -819,7 +836,7 @@ Identifiers below are conservative. Where exact cross-ontology grounding is unce
 
 
 <script src="../../d3.v7.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dagre@0.8.5/dist/dagre.min.js"></script>
+<script src="../../dagre-0.8.5.min.js"></script>
 <script>
 var NODE_SHAPES = {
   TRAIT: "roundrect",
@@ -1168,13 +1185,15 @@ function renderPathograph(containerId, data) {
       <a href="https://github.com/Knowledge-Graph-Hub/kg-microbe">kg-microbe</a> ·
       <a href="https://bioportal.bioontology.org/ontologies/METPO">METPO</a> ·
       <a href="../../data/traits.json">traits.json</a> ·
-      <a href="https://github.com/CultureBotAI/TraitMech/blob/main/src/traitmech/schema/traitmech.yaml">LinkML schema</a>
+      <a href="../../schema.html">LinkML schema</a>
+      (<a href="https://github.com/CultureBotAI/TraitMech/blob/main/src/traitmech/schema/traitmech.yaml">YAML</a>)
     </div>
-    <div class="fam">
-      Project data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
-      code: <a href="https://opensource.org/licenses/BSD-3-Clause">BSD-3-Clause</a> ·
-      third-party source terms apply
-    </div>
+    <div class="fam license">
+  Project data: <a href="https://github.com/CultureBotAI/TraitMech/blob/main/LICENSE-DATA">CC BY 4.0</a>.
+  Code: <a href="https://github.com/CultureBotAI/TraitMech/blob/main/LICENSE-CODE">BSD-3-Clause</a>.
+  Third-party source material keeps its own terms
+  (<a href="https://github.com/CultureBotAI/TraitMech/blob/main/LICENSE">licence scope</a>).
+</div>
     <div>
       Record as of 2026-10-22 01:35 UTC
       · Ontology baseline: <a href="https://w3id.org/metpo">METPO 2026-06-12</a>

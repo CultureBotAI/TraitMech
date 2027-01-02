@@ -43,7 +43,7 @@ PROPOSAL = "proposals/metpo_traitmech_v176"
 def hmm_inventory_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{PROFILE:<48} | {PROFILE:<48} | {DEFENSEFINDER_SYSTEM}",
+        "snippet": "Butters_gp57r__gp57r                             | Butters_gp57r__gp57r                             | Butters_gp57r",
         "notes": (
             "The DefenseFinder HMM inventory records a Butters gp57r "
             f"profile for {PROFILE} in the Butters_gp57r model namespace."

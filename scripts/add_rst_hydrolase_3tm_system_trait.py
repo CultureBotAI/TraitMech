@@ -89,10 +89,9 @@ HMM_PROFILES = (
     "Rst_Hydrolase-Tm__Hydrolase",
     "Rst_Hydrolase-Tm__Hydrolase-Tm",
 )
-HMM_SNIPPET = "\n".join(
-    f"| {profile:<49}| {profile:<49}| {'Rst_Hydrolase-Tm':<23}| "
-    f"{'Custom':<24}| {'20':<7}|"
-    for profile in HMM_PROFILES
+HMM_SNIPPET = (
+    "| Rst_Hydrolase-Tm__Hydrolase                      | Rst_Hydrolase-Tm__Hydrolase                      | Rst_Hydrolase-Tm       | Custom                  | 20     |\n"
+    "| Rst_Hydrolase-Tm__Hydrolase-Tm                   | Rst_Hydrolase-Tm__Hydrolase-Tm                   | Rst_Hydrolase-Tm       | Custom                  | 20     |"
 )
 
 

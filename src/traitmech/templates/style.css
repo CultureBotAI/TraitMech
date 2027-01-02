@@ -10,6 +10,12 @@
   --code-bg: #f4f6f8;
 }
 * { box-sizing: border-box; }
+.skip-link {
+  position: fixed; left: 1rem; top: -5rem; z-index: 2100;
+  background: var(--card-bg); color: var(--fg); border: 2px solid currentColor;
+  padding: .5rem .75rem;
+}
+.skip-link:focus { top: .5rem; }
 html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
        color: var(--fg); background: var(--bg); line-height: 1.5; }
 body { margin: 0; }
@@ -159,6 +165,9 @@ table.trait-list tr:hover { background: var(--accent-soft); }
 .rail-meta { font-size: 0.85rem; }
 .rail-meta dt { margin-top: 0.4rem; }
 .rail-meta dd { margin-left: 0; }
+.status-meaning summary { cursor: pointer; color: var(--accent); }
+.status-meaning summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.status-meaning p { margin: 0.5rem 0; }
 .source-card { border-color: var(--accent); }
 
 /* Deep-research output card: scrolling preformatted markdown so the
@@ -361,7 +370,8 @@ table.trait-list tr:hover { background: var(--accent-soft); }
 .protein-example-table-wrap,
 .detail-table-scroll { max-width: 100%; overflow-x: auto; overflow-wrap: normal; }
 .protein-example-table-wrap:focus-visible,
-.detail-table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.detail-table-scroll:focus-visible,
+.data-table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .protein-example-table {
   border-collapse: collapse;
   font-size: 0.8rem;
@@ -586,6 +596,8 @@ label.facet-opt .cnt {
 .page-search input[type="search"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .page-search button { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.42rem 0.9rem; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
 .page-search button:hover { filter: brightness(0.93); }
+.not-found-search { flex-wrap: wrap; max-width: 36rem; }
+.not-found-search label { flex-basis: 100%; font-weight: 600; }
 
 /* Unified two-column browse & embedding layout with sticky left-hand facet sidebar */
 .browse-layout {
@@ -609,6 +621,11 @@ label.facet-opt .cnt {
   border-radius: 8px;
   padding: 1rem;
   margin: 0;
+}
+/* Stacked above the content on a narrow screen, a sticky sidebar stayed pinned
+   over the catalogue table or map plot it filters while the reader scrolled. */
+@media (max-width: 860px) {
+  .facet-sidebar { position: static; max-height: none; }
 }
 .facet-sidebar h2, .facet-sidebar h3 {
   font-size: 0.78rem;
@@ -683,3 +700,26 @@ label.facet-opt .cnt {
 .umap-controls .umap-search-label input[type="search"] { flex: 1; width: 100%; padding: 0.48rem 0.75rem; }
 
 .pathograph-status { padding: .75rem; color: var(--muted); }
+
+/* Generated schema reference (pages/schema.html). Built from existing tokens so
+   both themes are inherited; the slot tables keep their columns and scroll
+   inside their own region on a narrow screen. */
+.schema-contents, .schema-class, .schema-enum { margin: 1rem 0; }
+.schema-class h3, .schema-enum h3 { margin: 0 0 0.4rem; }
+.schema-table { min-width: 720px; }
+.schema-table td:last-child { min-width: 20rem; }
+.schema-table caption { text-align: left; padding: 0 0 0.4rem; }
+/* Slot names are case-sensitive identifiers: undo the uppercase column-header
+   treatment table.trait-list gives every th. */
+.schema-table th[scope="row"] { font-weight: 400; white-space: nowrap; text-transform: none;
+  letter-spacing: normal; background: none; color: var(--fg); font-size: inherit; }
+.schema-table th[scope="row"], .schema-table td { vertical-align: top; }
+.schema-values dt { margin-top: 0.5rem; }
+.schema-values dd { margin-left: 1rem; color: var(--muted); }
+.graph-tooltip {
+  position: fixed;
+  width: max-content;
+  max-width: min(24rem, 100% - 1rem);
+  box-sizing: border-box;
+  white-space: pre-line;
+}

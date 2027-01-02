@@ -1,8 +1,7 @@
 """The GPT-Rosalind canary: every check is exercised with injected seams.
 
-No network, no credential. The canary's whole job is to distinguish "a key is
-set" from "this key may call this model", so each way that distinction can
-fail gets a test.
+Model visibility and client discovery are checked without a network call.
+Neither check proves the model will accept a research request.
 """
 from __future__ import annotations
 
@@ -60,7 +59,7 @@ def test_a_bare_openai_key_is_not_a_rosalind_credential():
     assert calls == []
 
 
-def test_allow_unlisted_turns_the_model_check_into_a_warning():
+def test_allow_unlisted_turns_the_model_check_into_a_warning(capsys):
     """#645: for a key known to be entitled, when the listing may not
     enumerate the gated preview at all."""
     report = rc.canary({"ROSALIND_API_KEY": "k"}, list_models=lambda key: ["gpt-5"],
@@ -68,6 +67,11 @@ def test_allow_unlisted_turns_the_model_check_into_a_warning():
     assert report["ok"] is True
     assert _checks(report)["model"] is True
     assert "WARNING" in next(c for c in report["checks"] if c["check"] == "model")["detail"]
+    rc.print_report(report)
+    text = capsys.readouterr().out
+    assert "all agree" not in text
+    assert "no research request" in text.lower()
+    assert "no research request" in json.dumps(report).lower()
 
 
 def test_authentication_failure_is_reported_without_the_key():
@@ -98,12 +102,14 @@ def test_a_masked_key_echo_from_the_provider_is_scrubbed():
     assert "401" in detail and "<redacted>" in detail
 
 
-def test_model_absent_is_the_trusted_access_finding():
+def test_unlisted_model_does_not_imply_access_denied():
     report = rc.canary({"ROSALIND_API_KEY": "k"},
                        list_models=lambda key: ["gpt-5", "o3-deep-research-2025-06-26"],
                        run_client=_ok_client)
     assert _checks(report) == {"credential": True, "authenticate": True, "model": False}
-    assert "trusted access" in report["checks"][-1]["detail"]
+    detail = report["checks"][-1]["detail"]
+    assert "has no trusted access" not in detail
+    assert "--allow-unlisted" in detail
     assert report["rosalind_models_visible"] == []
 
 

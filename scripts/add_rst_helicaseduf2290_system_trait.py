@@ -114,10 +114,10 @@ HMM_PROFILES = (
         "20",
     ),
 )
-HMM_SNIPPET = "\n".join(
-    f"| {gene_name:<49}| {hmm_name:<49}| "
-    f"{'Rst_HelicaseDUF2290':<23}| {accession:<24}| {ga_cut:<7}|"
-    for gene_name, hmm_name, accession, ga_cut in HMM_PROFILES
+HMM_SNIPPET = (
+    "| Rst_HelicaseDUF2290__DUF2290                     | Rst_HelicaseDUF2290__DUF2290___DUF2290           | Rst_HelicaseDUF2290    | PF10053.11              | 25     |\n"
+    "| Rst_HelicaseDUF2290__DUF2290_Pers                | Rst_HelicaseDUF2290__DUF2290_Pers___DUF2290_Pers | Rst_HelicaseDUF2290    | Custom                  | 20     |\n"
+    "| Rst_HelicaseDUF2290__Helicase                    | Rst_HelicaseDUF2290__Helicase___Helicase         | Rst_HelicaseDUF2290    | Custom                  | 20     |"
 )
 
 

@@ -31,13 +31,11 @@ DEFENSEFINDER_RULES = f"{DEFENSEFINDER_PREFIX}DefenseFinder_rules.tsv"
 CURATOR = "codex"
 TIMESTAMP = "2026-09-19T10:46:26Z"
 
-PROFILE = "dGTPase__Sp_dGTPase"
-
 
 def hmm_inventory_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{PROFILE:<48} | {PROFILE:<48} | dGTPase",
+        "snippet": "dGTPase__Sp_dGTPase                              | dGTPase__Sp_dGTPase                              | dGTPase",
         "notes": (
             "The DefenseFinder HMM inventory records the custom Sp_dGTPase "
             "profile."

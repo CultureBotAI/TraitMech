@@ -40,11 +40,15 @@ TIMESTAMP = "2026-09-19T01:51:02Z"
 PROFILES = ("bSEFIR",)
 
 
+HMM_SNIPPETS = {
+    "bSEFIR": "SEFIR__bSEFIR                                    | SEFIR__bSEFIR                                    | SEFIR",
+}
+
+
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"SEFIR__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {hmm:<48} | SEFIR",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} as a SEFIR profile."

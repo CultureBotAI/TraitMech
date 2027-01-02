@@ -40,11 +40,16 @@ TIMESTAMP = "2026-09-19T00:47:28Z"
 PROFILES = ("PsyrA", "PsyrT")
 
 
+HMM_SNIPPETS = {
+    "PsyrA": "PsyrTA__PsyrA                                    | PsyrTA__PsyrA                                    | PsyrTA",
+    "PsyrT": "PsyrTA__PsyrT                                    | PsyrTA__PsyrT                                    | PsyrTA",
+}
+
+
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"PsyrTA__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {hmm:<48} | PsyrTA",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} as a PsyrTA profile."

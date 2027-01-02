@@ -661,3 +661,52 @@ def test_new_finding_in_proposed_record_prevents_writes(codon_replay, monkeypatc
     with pytest.raises(ValueError, match="ELLIPTICAL_SNIPPET"):
         stage5.main(["--apply"])
     assert before == (path.read_bytes(), baseline.read_bytes())
+
+
+def test_replay_preserves_newer_baseline_during_record_write(codon_replay, monkeypatch, tmp_path):
+    path, baseline = codon_replay
+    other = tmp_path / "data/traits/ecology/animal_pathogen.yaml"
+    other.parent.mkdir()
+    doc = yaml.safe_load((REPO_ROOT / other.relative_to(tmp_path)).read_bytes())
+    doc["evidence"][0].pop("snippet")
+    assert not validate_trait(doc)
+    write_record = stage5.write_validated_trait
+    published = None
+
+    def interleave(record, dest):
+        nonlocal published
+        assert dest == path
+        write_record(doc, other)
+        newer = tmp_path / "newer.tsv"
+        aes.write_tsv(newer, aes.audit())
+        published = newer.read_bytes()
+        newer.replace(baseline)
+        write_record(record, dest)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(stage5, "write_validated_trait", interleave)
+        with pytest.raises(ValueError, match="baseline changed"):
+            process_all(repo_root=tmp_path, apply=True, require_baseline=True)
+
+    assert baseline.read_bytes() == published
+    assert not aes.compare(aes.audit(), aes.load_baseline(baseline))
+    assert process_all(repo_root=tmp_path, apply=True, require_baseline=True) == (1, 0)
+    assert not aes.compare(aes.audit(), aes.load_baseline(baseline))
+
+
+def test_prune_rechecks_the_baseline_read_before_audit(codon_replay, monkeypatch, tmp_path):
+    path, baseline = codon_replay
+    shutil.copyfile(REPO_ROOT / CODON, path)
+    audit = aes.audit
+    # Dropping the final newline changes the bytes without invalidating a row.
+    updated = baseline.read_bytes().rstrip(b"\r\n")
+
+    def interleave(**kwargs):
+        findings = audit(**kwargs)
+        baseline.write_bytes(updated)
+        return findings
+
+    monkeypatch.setattr(aes, "audit", interleave)
+    with pytest.raises(ValueError, match="baseline changed"):
+        prune_evidence_snippet_baseline(repo_root=tmp_path, apply=True)
+    assert baseline.read_bytes() == updated

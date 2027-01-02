@@ -33,14 +33,12 @@ CURATOR = "codex"
 TIMESTAMP = "2026-09-19T14:03:55Z"
 
 PROFILE = "VCA0366"
-EMPTY_HMM_NAME = ""
 
 
 def hmm_inventory_evidence() -> dict[str, str]:
-    hmm = f"Epona__{PROFILE}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | Epona",
+        "snippet": "Epona__VCA0366                                   |                                                  | Epona",
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{PROFILE} in the Epona model namespace."

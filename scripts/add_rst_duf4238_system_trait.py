@@ -68,8 +68,6 @@ RULES_SNIPPET = (
     "Rst_DUF4238__DUF4238_Pers\t\t\t"
 )
 HMM_PROFILE = "Rst_DUF4238__DUF4238_Pers"
-HMM_SYSTEM = "Rst_DUF4238"
-HMM_GA_CUT = "100"
 
 
 def rousset_validation_evidence() -> dict[str, str]:
@@ -153,10 +151,7 @@ def rules_evidence() -> dict[str, str]:
 def hmm_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": (
-            f"| {HMM_PROFILE:<49}| {HMM_PROFILE:<49}| "
-            f"{HMM_SYSTEM:<23}| {'Custom':<24}| {HMM_GA_CUT:<7}|"
-        ),
+        "snippet": "| Rst_DUF4238__DUF4238_Pers                        | Rst_DUF4238__DUF4238_Pers                        | Rst_DUF4238            | Custom                  | 100    |",
         "notes": (
             "The DefenseFinder HMM inventory records "
             "Rst_DUF4238__DUF4238_Pers under Rst_DUF4238."

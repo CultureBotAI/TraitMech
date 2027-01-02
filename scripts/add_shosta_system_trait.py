@@ -40,11 +40,16 @@ TIMESTAMP = "2026-09-19T01:24:12Z"
 PROFILES = ("ShosA", "ShosT")
 
 
+HMM_SNIPPETS = {
+    "ShosA": "ShosTA__ShosA                                    | ShosTA__ShosA                                    | ShosTA",
+    "ShosT": "ShosTA__ShosT                                    | ShosTA__ShosT                                    | ShosTA",
+}
+
+
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"ShosTA__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {hmm:<48} | ShosTA",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} as a ShosTA profile."

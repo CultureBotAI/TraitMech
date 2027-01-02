@@ -33,10 +33,9 @@ TIMESTAMP = "2026-09-19T18:31:00Z"
 
 
 def hmm_inventory_evidence() -> dict[str, str]:
-    hmm = "Dpd__DpdA"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {hmm:<48} | Dpd",
+        "snippet": "Dpd__DpdA                                        | Dpd__DpdA                                        | Dpd",
         "notes": (
             "The DefenseFinder HMM inventory records DpdA in the Dpd "
             "model namespace."

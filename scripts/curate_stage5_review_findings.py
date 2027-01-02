@@ -4022,7 +4022,7 @@ def apply_remediation_to_doc(doc: dict[str, Any], spec: dict[str, Any]) -> bool:
     return True
 
 
-def _read_baseline(path: Path) -> tuple[list[str], list[tuple[dict[str, str], list[str]]]]:
+def _read_baseline(path: Path) -> tuple[bytes, list[str], list[tuple[dict[str, str], list[str]]]]:
     """Validate every row and retain its original text, including line endings."""
     with path.open(encoding="utf-8", newline="") as stream:
         lines = stream.readlines()
@@ -4043,12 +4043,12 @@ def _read_baseline(path: Path) -> tuple[list[str], list[tuple[dict[str, str], li
     except csv.Error as exc:
         raise ValueError(f"Invalid baseline at line {reader.line_num}: {exc}") from exc
 
-    return header, rows
+    return "".join(lines).encode("utf-8"), header, rows
 
 
-def _baseline_plan(repo_root: Path, documents: dict[Path, dict]) -> tuple[int, bytes]:
+def _baseline_plan(repo_root: Path, documents: dict[Path, dict]) -> tuple[int, bytes, bytes]:
     """Subtract only resolved Cycle 11 findings, preserving the frozen rows verbatim."""
-    output, rows = _read_baseline(repo_root / EVIDENCE_SNIPPET_BASELINE_REL)
+    expected, output, rows = _read_baseline(repo_root / EVIDENCE_SNIPPET_BASELINE_REL)
     findings = aes.audit(repo_root=repo_root, overrides=documents)
     # The reviewed specifications bound what may be deleted. Only the audit
     # determines which occurrences are still needed, including repeat citations.
@@ -4088,10 +4088,15 @@ def _baseline_plan(repo_root: Path, documents: dict[Path, dict]) -> tuple[int, b
     uncovered = aes.compare(findings, aes.baseline_from_rows(kept))
     if uncovered:
         raise ValueError(f"Evidence baseline does not cover {uncovered[0]}")
-    return len(removed), "".join(output).encode("utf-8")
+    return len(removed), expected, "".join(output).encode("utf-8")
 
 
-def _replace_baseline(path: Path, content: bytes) -> None:
+def _check_baseline(path: Path, expected: bytes) -> None:
+    if not path.is_file() or path.read_bytes() != expected:
+        raise ValueError("Evidence baseline changed during replay. Run a fresh audit and retry.")
+
+
+def _replace_baseline(path: Path, expected: bytes, content: bytes) -> None:
     """Publish the prepared bytes by same-directory atomic replacement."""
     temp = None
     try:
@@ -4099,6 +4104,7 @@ def _replace_baseline(path: Path, content: bytes) -> None:
             temp = Path(stream.name)
             stream.write(content)
         temp.chmod(path.stat().st_mode)
+        _check_baseline(path, expected)
         temp.replace(path)
     finally:
         if temp is not None:
@@ -4111,9 +4117,9 @@ def prune_evidence_snippet_baseline(
     apply: bool = False,
 ) -> int:
     """Check or prune the baseline against the current records alone."""
-    pruned, content = _baseline_plan(repo_root, {})
+    pruned, expected, content = _baseline_plan(repo_root, {})
     if apply and pruned:
-        _replace_baseline(repo_root / EVIDENCE_SNIPPET_BASELINE_REL, content)
+        _replace_baseline(repo_root / EVIDENCE_SNIPPET_BASELINE_REL, expected, content)
     return pruned
 
 
@@ -4146,13 +4152,18 @@ def process_all(
 
     baseline = repo_root / EVIDENCE_SNIPPET_BASELINE_REL
     pruned = 0
+    expected = None
     if require_baseline or baseline.is_file():
-        pruned, content = _baseline_plan(repo_root, documents)
+        pruned, expected, content = _baseline_plan(repo_root, documents)
     if apply:
+        if expected is not None:
+            _check_baseline(baseline, expected)
         for path in pending:
             write_validated_trait(documents[path], path)
         if pruned:
-            _replace_baseline(baseline, content)
+            _replace_baseline(baseline, expected, content)
+        elif pending and expected is not None:
+            _check_baseline(baseline, expected)
 
     if verbose:
         mode = "APPLIED" if apply else "DRY-RUN"

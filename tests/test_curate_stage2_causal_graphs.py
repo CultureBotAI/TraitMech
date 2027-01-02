@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import csv
 import sys
 from pathlib import Path
 
@@ -124,21 +125,31 @@ def test_cohort_a_committed_records_have_valid_connected_causal_graphs() -> None
     assert polar_nodes["polar_flagellation_flhg"]["grounding"] == "InterPro:IPR033875"
 
 
-def test_cohort_b_committed_records_have_open_knowledge_gap_discussions() -> None:
-    for rel_path in sorted(COHORT_B_GAPS):
-        path = REPO_ROOT / rel_path
+def test_committed_graph_source_requests_match_reviewed_dispositions() -> None:
+    table = REPO_ROOT / "scripts/adhoc/classify_discussions_20270102.tsv"
+    with table.open(encoding="utf-8", newline="") as stream:
+        rows = {row["discussion"]: row for row in csv.DictReader(stream, delimiter="\t")}
+    for path_str in sorted(set(COHORT_B_GAPS) | set(COHORT_D_GAPS) | set(COHORT_F_GAPS)):
+        path = REPO_ROOT / path_str
         doc = yaml.safe_load(path.read_text(encoding="utf-8"))
         disc_id = f"{path.stem.replace('_', '-')}-causal-graph-source-gap"
-        discussions = doc.get("discussions") or []
-        matching = [d for d in discussions if d.get("discussion_id") == disc_id]
-        assert len(matching) == 1, f"{rel_path}: missing {disc_id}"
-        disc = matching[0]
-        assert disc["kind"] == "KNOWLEDGE_GAP"
-        assert disc["status"] == "OPEN"
-        assert "attaches_to" not in disc
+        (disc,) = (d for d in doc["discussions"] if d["discussion_id"] == disc_id)
+        row = rows[disc_id]
+        assert row["ID"] == doc["identifier"]
+        assert disc["kind"] == "CURATION_TODO"
+        if row["disposition"] == "resolved":
+            assert disc["status"] == "RESOLVED"
+            assert disc["resolution_note"] == row["reason"]
+        else:
+            assert row["disposition"] == "curation"
+            assert disc["status"] == "OPEN"
+        if path_str in COHORT_B_GAPS or path_str in COHORT_E_PATHS:
+            assert "attaches_to" not in disc
+        else:
+            assert disc["attaches_to"] == ["causal_graphs"]
         assert disc.get("prompt", "").strip()
         assert disc.get("rationale", "").strip()
-        assert disc.get("evidence"), f"{rel_path}: missing discussion evidence"
+        assert disc.get("evidence"), f"{path_str}: missing discussion evidence"
 
 
 def test_cohort_c_committed_records_have_valid_connected_causal_graphs_and_todo() -> None:
@@ -163,27 +174,6 @@ def test_cohort_c_committed_records_have_valid_connected_causal_graphs_and_todo(
         assert disc["attaches_to"] == [f"causal_graphs#{graph_id}"]
 
 
-def test_cohort_d_committed_records_have_open_knowledge_gap_discussions() -> None:
-    for rel_path in sorted(COHORT_D_GAPS):
-        path = REPO_ROOT / rel_path
-        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
-        disc_id = f"{path.stem.replace('_', '-')}-causal-graph-source-gap"
-        discussions = doc.get("discussions") or []
-        matching = [d for d in discussions if d.get("discussion_id") == disc_id]
-        assert len(matching) == 1, f"{rel_path}: missing {disc_id}"
-        disc = matching[0]
-        assert disc["kind"] == "KNOWLEDGE_GAP"
-        if rel_path in COHORT_E_PATHS:
-            assert disc["status"] == "RESOLVED"
-            assert "attaches_to" not in disc
-        else:
-            assert disc["status"] == "OPEN"
-            assert disc["attaches_to"] == ["causal_graphs"]
-        assert disc.get("prompt", "").strip()
-        assert disc.get("rationale", "").strip()
-        assert disc.get("evidence"), f"{rel_path}: missing discussion evidence"
-
-
 def test_cohort_e_committed_records_have_valid_connected_causal_graphs_and_todo() -> None:
     for rel_path in COHORT_E_PATHS:
         path = REPO_ROOT / rel_path
@@ -204,23 +194,6 @@ def test_cohort_e_committed_records_have_valid_connected_causal_graphs_and_todo(
         else:
             assert disc["status"] == "OPEN"
         assert disc["attaches_to"] == [f"causal_graphs#{graph_id}"]
-
-
-def test_cohort_f_committed_records_have_open_knowledge_gap_discussions() -> None:
-    for rel_path in sorted(COHORT_F_GAPS):
-        path = REPO_ROOT / rel_path
-        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
-        disc_id = f"{path.stem.replace('_', '-')}-causal-graph-source-gap"
-        discussions = doc.get("discussions") or []
-        matching = [d for d in discussions if d.get("discussion_id") == disc_id]
-        assert len(matching) == 1, f"{rel_path}: missing {disc_id}"
-        disc = matching[0]
-        assert disc["kind"] == "KNOWLEDGE_GAP"
-        assert disc["status"] == "OPEN"
-        assert disc["attaches_to"] == ["causal_graphs"]
-        assert disc.get("prompt", "").strip()
-        assert disc.get("rationale", "").strip()
-        assert disc.get("evidence"), f"{rel_path}: missing discussion evidence"
 
 
 def test_cohort_g_committed_records_have_valid_connected_causal_graphs_and_todo() -> None:

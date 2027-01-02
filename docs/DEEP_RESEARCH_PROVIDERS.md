@@ -106,21 +106,14 @@ output schema, and last-message capture. The OpenScientist canary validates the
 credential shape and confirms that `deep-research-client providers` discovers
 the provider. It does not submit a hosted job.
 
-The Rosalind canary makes one authenticated but unbilled call, listing the
-models the credential may use, and fails unless the requested model id is among
-them. That is the check that matters for this lane: the model is gated by
-org-level trusted access, so a key can authenticate and still be refused the
-model. It prints any Rosalind ids the credential does see, which is how a
-renamed or snapshotted preview id is corrected (set `ROSALIND_MODEL`). It then
-confirms `deep-research-client` discovers `openai` under the same environment
-`research_env()` gives a real run. It cannot see quota, rate limits, or
-whether the model accepts the request shape the lane sends (a `developer`
-message plus the `web_search_preview` tool); only the first real trait can.
-It is also not yet confirmed that the gated preview id appears in the model
-listing at all (#645). If a key known to be entitled fails only the `model`
-check, `just rosalind-canary --allow-unlisted` downgrades that check to a
-warning so the single real trait can settle it; do not use the flag to skip
-past an unknown key.
+The Rosalind canary lists the models visible to the credential. By default,
+an unlisted model stops the check. If you see a different Rosalind ID, check
+`ROSALIND_MODEL`. An absent ID alone cannot establish whether you have access.
+Only if access is independently confirmed, use `just rosalind-canary --allow-unlisted`
+to continue with a warning and check whether the client discovers the provider.
+
+The canary sends no research request. Only a real run can confirm that the
+model accepts the developer message and `web_search_preview` tool (#645).
 
 Before any batch or paid run, execute one real target, inspect the report and
 its cited sources, and only then authorize a bounded batch. Research artifacts

@@ -45,14 +45,22 @@ SLUG = "veles"
 PROFILES = ("VlsA1", "VlsA2", "VlsB1", "VlsB2", "VlsC1", "VlsC2")
 PROFILE_LIST = "VlsA1, VlsA2, VlsB1, VlsB2, VlsC1, and VlsC2"
 PROPOSAL = "proposals/metpo_traitmech_v166"
-EMPTY_HMM_NAME = ""
+
+
+HMM_SNIPPETS = {
+    "VlsA1": "Veles__VlsA1                                     |                                                  | Veles",
+    "VlsA2": "Veles__VlsA2                                     |                                                  | Veles",
+    "VlsB1": "Veles__VlsB1                                     |                                                  | Veles",
+    "VlsB2": "Veles__VlsB2                                     |                                                  | Veles",
+    "VlsC1": "Veles__VlsC1                                     |                                                  | Veles",
+    "VlsC2": "Veles__VlsC2                                     |                                                  | Veles",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"{SYSTEM}__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | {SYSTEM}",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the {SYSTEM} model namespace."

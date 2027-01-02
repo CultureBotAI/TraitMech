@@ -54,7 +54,6 @@ ARTICLE_REGISTRY_SNIPPET = (
 )
 RULES_SNIPPET = "GAPS1\tGAPS1\t1\t1\tGAPS1__GAPS1\t\t\t"
 GAPS1_HMM_PROFILE = "GAPS1__GAPS1"
-GAPS1_HMM_GA_CUT = "100"
 
 
 def mahata_gmt_cargo_evidence() -> dict[str, str]:
@@ -116,10 +115,7 @@ def defensefinder_rules_evidence() -> dict[str, str]:
 def hmm_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": (
-            f"| {GAPS1_HMM_PROFILE:<49}| {GAPS1_HMM_PROFILE:<49}| "
-            f"{'GAPS1':<23}| {'Custom':<24}| {GAPS1_HMM_GA_CUT:<7}|"
-        ),
+        "snippet": "| GAPS1__GAPS1                                     | GAPS1__GAPS1                                     | GAPS1                  | Custom                  | 100    |",
         "notes": (
             "The DefenseFinder HMM inventory records GAPS1__GAPS1 under the "
             "GAPS1 model namespace."
