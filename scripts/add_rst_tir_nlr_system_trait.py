@@ -61,10 +61,8 @@ ARTICLE_REGISTRY_SNIPPET = (
 RULES_SNIPPET = (
     "Rst_TIR-NLR\tRst_TIR-NLR\t1\t1\tRst_TIR-NLR__TIR\t\t\t"
 )
-HMM_PROFILE = "Rst_TIR-NLR__TIR"
 HMM_SNIPPET = (
-    f"| {HMM_PROFILE:<49}| {HMM_PROFILE:<49}| {'Rst_TIR-NLR':<23}| "
-    f"{'Custom':<24}| {'70':<7}|"
+    "| Rst_TIR-NLR__TIR                                 | Rst_TIR-NLR__TIR                                 | Rst_TIR-NLR            | Custom                  | 70     |"
 )
 
 

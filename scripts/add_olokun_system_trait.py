@@ -37,14 +37,16 @@ DEFENSEFINDER_HMMS = (
 CURATOR = "codex"
 TIMESTAMP = "2026-09-18T22:52:00Z"
 
-PROFILES = ("OloA", "OloB")
+HMM_SNIPPETS = {
+    "OloA": "Olokun__OloA                                     | Olokun__OloA                                     | Olokun",
+    "OloB": "Olokun__OloB                                     | Olokun__OloB                                     | Olokun",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"Olokun__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<49} | {hmm:<49} | Olokun",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} as an Olokun profile."
@@ -120,7 +122,7 @@ RECORD: dict[str, Any] = {
                 "OloB profiles."
             ),
         },
-        *(hmm_inventory_evidence(profile) for profile in PROFILES),
+        *(hmm_inventory_evidence(profile) for profile in HMM_SNIPPETS),
     ],
     "causal_graphs": [
         {

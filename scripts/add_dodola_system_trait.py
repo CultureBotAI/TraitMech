@@ -38,13 +38,16 @@ CURATOR = "codex"
 TIMESTAMP = "2026-09-18T21:38:00Z"
 
 
+HMM_SNIPPETS = {
+    "DolA": "Dodola__DolA                                     | Dodola__DolA                                     | Dodola",
+    "DolB": "Dodola__DolB                                     | Dodola__DolB                                     | Dodola",
+}
+
+
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": (
-            f"Dodola__{profile}                                     | "
-            f"Dodola__{profile}                                     | Dodola"
-        ),
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             f"The DefenseFinder HMM inventory records {profile} as a "
             "Dodola profile."

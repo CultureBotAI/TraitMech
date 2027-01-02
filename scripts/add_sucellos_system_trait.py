@@ -33,14 +33,18 @@ CURATOR = "codex"
 TIMESTAMP = "2026-09-19T05:32:39Z"
 
 PROFILES = ("SclA_VCA0367", "SclB_VCA0368")
-EMPTY_HMM_NAME = ""
+
+
+HMM_SNIPPETS = {
+    "SclA_VCA0367": "Sucellos__SclA_VCA0367                           |                                                  | Sucellos",
+    "SclB_VCA0368": "Sucellos__SclB_VCA0368                           |                                                  | Sucellos",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"Sucellos__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | Sucellos",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the Sucellos model namespace."

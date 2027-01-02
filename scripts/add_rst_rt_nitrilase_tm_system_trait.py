@@ -89,10 +89,10 @@ HMM_PROFILES = (
     ("Rst_RT-Tm__RT2", "", "100"),
     ("Rst_RT-Tm__RT-Tm", "Rst_RT-Tm__RT-Tm", "100"),
 )
-HMM_SNIPPET = "\n".join(
-    f"| {gene_name:<49}| {hmm_name:<49}| {'Rst_RT-Tm':<23}| "
-    f"{'Custom':<24}| {ga_cut:<7}|"
-    for gene_name, hmm_name, ga_cut in HMM_PROFILES
+HMM_SNIPPET = (
+    "| Rst_RT-Tm__RT                                    | Rst_RT-Tm__RT                                    | Rst_RT-Tm              | Custom                  | 500    |\n"
+    "| Rst_RT-Tm__RT2                                   |                                                  | Rst_RT-Tm              | Custom                  | 100    |\n"
+    "| Rst_RT-Tm__RT-Tm                                 | Rst_RT-Tm__RT-Tm                                 | Rst_RT-Tm              | Custom                  | 100    |"
 )
 
 

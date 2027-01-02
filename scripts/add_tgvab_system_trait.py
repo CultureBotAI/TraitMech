@@ -39,16 +39,8 @@ ARTICLE_ROW = (
     "island 2 encodes two distinct types of restriction systems |"
 )
 HMM_ROWS = {
-    "TgvAB__TgvA": (
-        "| TgvAB__TgvA                                      | "
-        "                                                  | TgvAB                  | "
-        "Custom                  | 200    |"
-    ),
-    "TgvAB__TgvB": (
-        "| TgvAB__TgvB                                      | "
-        "                                                  | TgvAB                  | "
-        "Custom                  | 400    |"
-    ),
+    "TgvAB__TgvA": "| TgvAB__TgvA                                      |                                                  | TgvAB                  | Custom                  | 200    |",
+    "TgvAB__TgvB": "| TgvAB__TgvB                                      |                                                  | TgvAB                  | Custom                  | 400    |",
 }
 TGVAB_EMBEDDED_SNIPPET = (
     "the two genes embedded within the T1RM system encode a novel two-protein "

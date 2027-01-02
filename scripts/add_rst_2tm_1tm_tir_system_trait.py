@@ -115,10 +115,10 @@ HMM_PROFILES = (
     "Rst_2TM_1TM_TIR__Rst_2TM_TIR",
     "Rst_2TM_1TM_TIR__Rst_TIR_tm",
 )
-HMM_SNIPPET = "\n".join(
-    f"| {profile:<49}| {profile:<49}| {'Rst_2TM_1TM_TIR':<23}| "
-    f"{'Custom':<24}| {'20':<7}|"
-    for profile in HMM_PROFILES
+HMM_SNIPPET = (
+    "| Rst_2TM_1TM_TIR__Rst_1TM_TIR                     | Rst_2TM_1TM_TIR__Rst_1TM_TIR                     | Rst_2TM_1TM_TIR        | Custom                  | 20     |\n"
+    "| Rst_2TM_1TM_TIR__Rst_2TM_TIR                     | Rst_2TM_1TM_TIR__Rst_2TM_TIR                     | Rst_2TM_1TM_TIR        | Custom                  | 20     |\n"
+    "| Rst_2TM_1TM_TIR__Rst_TIR_tm                      | Rst_2TM_1TM_TIR__Rst_TIR_tm                      | Rst_2TM_1TM_TIR        | Custom                  | 20     |"
 )
 
 

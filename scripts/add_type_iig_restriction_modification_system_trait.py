@@ -73,20 +73,15 @@ RULES_SNIPPET = (
     "RM\tRM_Type_IIG\t1\t1\tRM_Type_IIG__Type_IIG\t\t"
     "BREX__pglZB, DISARM__drmB\t"
 )
-HMM_PROFILES = (
-    "RM_Type_IIG__Type_IIG_1",
-    "RM_Type_IIG__Type_IIG_2",
-    "RM_Type_IIG__Type_IIG_3",
-    "RM_Type_IIG__Type_IIG_4",
-    "RM_Type_IIG__Type_IIG_5",
-    "RM_Type_IIG__Type_IIG_FAM_0.einsi_trimmed",
-    "RM_Type_IIG__Type_IIG_FAM_1.einsi_trimmed",
-    "RM_Type_IIG__Type_IIG_FAM_2.einsi_trimmed",
-)
-HMM_SNIPPET = "\n".join(
-    f"| {profile:<49}| {'':<49}| {'RM_Type_IIG':<23}| "
-    f"{'Custom':<24}| {'300':<7}|"
-    for profile in HMM_PROFILES
+HMM_SNIPPET = (
+    "| RM_Type_IIG__Type_IIG_1                          |                                                  | RM_Type_IIG            | Custom                  | 300    |\n"
+    "| RM_Type_IIG__Type_IIG_2                          |                                                  | RM_Type_IIG            | Custom                  | 300    |\n"
+    "| RM_Type_IIG__Type_IIG_3                          |                                                  | RM_Type_IIG            | Custom                  | 300    |\n"
+    "| RM_Type_IIG__Type_IIG_4                          |                                                  | RM_Type_IIG            | Custom                  | 300    |\n"
+    "| RM_Type_IIG__Type_IIG_5                          |                                                  | RM_Type_IIG            | Custom                  | 300    |\n"
+    "| RM_Type_IIG__Type_IIG_FAM_0.einsi_trimmed        |                                                  | RM_Type_IIG            | Custom                  | 300    |\n"
+    "| RM_Type_IIG__Type_IIG_FAM_1.einsi_trimmed        |                                                  | RM_Type_IIG            | Custom                  | 300    |\n"
+    "| RM_Type_IIG__Type_IIG_FAM_2.einsi_trimmed        |                                                  | RM_Type_IIG            | Custom                  | 300    |"
 )
 
 

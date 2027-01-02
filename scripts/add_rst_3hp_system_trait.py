@@ -87,15 +87,10 @@ RULES_SNIPPET = (
     "Rst_3HP\tRst_3HP\t3\t3\tRst_3HP__Hp1, Rst_3HP__Hp2, "
     "Rst_3HP__Hp3\t\t\t"
 )
-HMM_PROFILES = (
-    ("Rst_3HP__Hp1", "67"),
-    ("Rst_3HP__Hp2", "26"),
-    ("Rst_3HP__Hp3", "20"),
-)
-HMM_SNIPPET = "\n".join(
-    f"| {profile:<49}| {profile:<49}| {'Rst_3HP':<23}| "
-    f"{'Custom':<24}| {ga_cut:<7}|"
-    for profile, ga_cut in HMM_PROFILES
+HMM_SNIPPET = (
+    "| Rst_3HP__Hp1                                     | Rst_3HP__Hp1                                     | Rst_3HP                | Custom                  | 67     |\n"
+    "| Rst_3HP__Hp2                                     | Rst_3HP__Hp2                                     | Rst_3HP                | Custom                  | 26     |\n"
+    "| Rst_3HP__Hp3                                     | Rst_3HP__Hp3                                     | Rst_3HP                | Custom                  | 20     |"
 )
 
 

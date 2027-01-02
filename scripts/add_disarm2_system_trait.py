@@ -45,7 +45,7 @@ RULE_ROW = (
     "DISARM\tDISARM_2\t4\t4\tDISARM_2__drmE, DISARM_2__drmMII, "
     "DISARM__drmA, DISARM__drmB, DISARM__drmC\t\t\t"
 )
-HMM_ROWS = (
+HMM_SHARED_ROWS = (
     "| DISARM__drmA                                     |"
     " DISARM__drmA                                     |"
     " DISARM                 | Custom                  | 90     |\n"
@@ -54,7 +54,9 @@ HMM_ROWS = (
     " DISARM                 | Custom                  | 90     |\n"
     "| DISARM__drmC                                     |"
     " DISARM__drmC                                     |"
-    " DISARM                 | Custom                  | 40     |\n"
+    " DISARM                 | Custom                  | 40     |"
+)
+HMM_TYPE_2_ROWS = (
     "| DISARM_2__drmE                                   |"
     " DISARM_2__drmE                                   |"
     " DISARM_2               | Custom                  | 90     |\n"
@@ -89,16 +91,20 @@ def article_registry_evidence() -> dict[str, str]:
     }
 
 
-def hmm_evidence() -> dict[str, str]:
-    return {
-        "reference": DEFENSEFINDER_HMMS,
-        "snippet": HMM_ROWS,
-        "notes": (
-            "The pinned DefenseFinder HMM inventory records the shared "
-            "DISARM drmA, drmB, and drmC profiles and the DISARM_2 "
-            "drmE and drmMII profiles."
-        ),
-    }
+def hmm_evidence() -> list[dict[str, str]]:
+    # The two blocks are separated by other rows in the inventory.
+    return [
+        {
+            "reference": DEFENSEFINDER_HMMS,
+            "snippet": HMM_SHARED_ROWS,
+            "notes": "The inventory lists the three shared DISARM profiles.",
+        },
+        {
+            "reference": DEFENSEFINDER_HMMS,
+            "snippet": HMM_TYPE_2_ROWS,
+            "notes": "The inventory lists the two DISARM_2 profiles.",
+        },
+    ]
 
 
 def rules_evidence() -> dict[str, str]:
@@ -163,7 +169,7 @@ RECORD: dict[str, Any] = {
     "evidence": [
         disarm_defense_evidence(),
         article_registry_evidence(),
-        hmm_evidence(),
+        *hmm_evidence(),
         rules_evidence(),
     ],
     "causal_graphs": [
@@ -239,7 +245,7 @@ RECORD: dict[str, Any] = {
                         "DISARM_2-specific drmE and drmMII profiles."
                     ),
                     "evidence": [
-                        hmm_evidence(),
+                        *hmm_evidence(),
                         rules_evidence(),
                     ],
                 },
@@ -255,7 +261,7 @@ RECORD: dict[str, Any] = {
                     ),
                     "evidence": [
                         disarm_defense_evidence(),
-                        hmm_evidence(),
+                        *hmm_evidence(),
                     ],
                 },
                 {
@@ -297,7 +303,7 @@ RECORD: dict[str, Any] = {
             ),
             "evidence": [
                 disarm_defense_evidence(),
-                hmm_evidence(),
+                *hmm_evidence(),
                 rules_evidence(),
             ],
             "attaches_to": [

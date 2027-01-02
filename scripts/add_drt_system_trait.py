@@ -31,7 +31,6 @@ DEFENSEFINDER_RULES = f"{DEFENSEFINDER_PREFIX}DefenseFinder_rules.tsv"
 CURATOR = "codex"
 TIMESTAMP = "2026-09-19T12:30:14Z"
 
-PROFILE = "DRT_1__drt1a"
 
 DRT_RULES_SNIPPET = "DRT\tDRT_1\t2\t2\tDRT_1__drt1a, DRT_1__drt1b"
 
@@ -39,7 +38,7 @@ DRT_RULES_SNIPPET = "DRT\tDRT_1\t2\t2\tDRT_1__drt1a, DRT_1__drt1b"
 def hmm_inventory_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{PROFILE:<48} | {PROFILE:<48} | DRT_1",
+        "snippet": "DRT_1__drt1a                                     | DRT_1__drt1a                                     | DRT_1",
         "notes": (
             "The DefenseFinder HMM inventory records the drt1a profile in "
             "the DRT_1 model namespace."

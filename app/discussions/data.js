@@ -2782,9 +2782,10 @@ window.searchData = [
   ],
   "rationale": "Ofir et al. support DISARM as a broad antiphage-system family, and the pinned DefenseFinder HMM inventory and rules table support DISARM_2 as a subtype with drmE, drmMII, drmA, drmB, and drmC profiles. This first-pass record leaves exact DISARM2 effector chemistry, native host breadth, sensitive-phage breadth, shared-core component roles, and profile-to-activity requirements unresolved.",
   "num_experiments": 0,
-  "num_evidence": 3,
+  "num_evidence": 4,
   "evidence_refs": [
    "DOI:10.1038/s41564-017-0051-0",
+   "https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/Liste_hmm_system.md",
    "https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/Liste_hmm_system.md",
    "https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/DefenseFinder_rules.tsv"
   ],

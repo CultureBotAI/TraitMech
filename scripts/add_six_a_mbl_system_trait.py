@@ -51,7 +51,6 @@ DEFENSEFINDER_SYSTEM = "6A_MBL"
 SLUG = "six_a_mbl"
 CAP23_HMM = "6A_MBL__cap2_3"
 MBLB_HMM = "6A_MBL__MblB"
-EMPTY_HMM_NAME = ""
 
 
 def article_registry_evidence() -> dict[str, str]:
@@ -69,10 +68,16 @@ def article_registry_evidence() -> dict[str, str]:
     }
 
 
+HMM_SNIPPETS = {
+    "6A_MBL__cap2_3": "6A_MBL__cap2_3                                   |                                                  | 6A_MBL",
+    "6A_MBL__MblB": "6A_MBL__MblB                                     |                                                  | 6A_MBL",
+}
+
+
 def hmm_inventory_evidence(gene_name: str, profile: str) -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{gene_name:<48} | {EMPTY_HMM_NAME:<48} | {DEFENSEFINDER_SYSTEM}",
+        "snippet": HMM_SNIPPETS[gene_name],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{gene_name} as a {profile} profile in the 6A_MBL model namespace."

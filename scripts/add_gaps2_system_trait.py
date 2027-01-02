@@ -90,7 +90,6 @@ ARTICLE_REGISTRY_SNIPPET = (
 )
 RULES_SNIPPET = "GAPS2\tGAPS2\t1\t1\tGAPS2__GAPS2\t\t\t"
 GAPS2_HMM_PROFILE = "GAPS2__GAPS2"
-GAPS2_HMM_GA_CUT = "100"
 
 
 def mahata_gmt_systems_evidence() -> dict[str, str]:
@@ -193,10 +192,7 @@ def rules_evidence() -> dict[str, str]:
 def hmm_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": (
-            f"| {GAPS2_HMM_PROFILE:<49}| {GAPS2_HMM_PROFILE:<49}| "
-            f"{'GAPS2':<23}| {'Custom':<24}| {GAPS2_HMM_GA_CUT:<7}|"
-        ),
+        "snippet": "| GAPS2__GAPS2                                     | GAPS2__GAPS2                                     | GAPS2                  | Custom                  | 100    |",
         "notes": (
             "The DefenseFinder HMM inventory records GAPS2__GAPS2 under the "
             "GAPS2 system namespace."

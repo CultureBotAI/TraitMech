@@ -44,14 +44,18 @@ SYSTEM = "Ceres"
 SLUG = "ceres"
 PROFILES = ("CrsA1", "CrsA2")
 PROPOSAL = "proposals/metpo_traitmech_v165"
-EMPTY_HMM_NAME = ""
+
+
+HMM_SNIPPETS = {
+    "CrsA1": "Ceres__CrsA1                                     |                                                  | Ceres",
+    "CrsA2": "Ceres__CrsA2                                     |                                                  | Ceres",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"{SYSTEM}__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | {SYSTEM}",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the {SYSTEM} model namespace."

@@ -64,16 +64,12 @@ RULES_SNIPPET = (
     "RM_Type_III__Type_III_REases\t\t\t"
 )
 HMM_MTASE_SNIPPET = (
-    f"| {'RM_Type_III__Type_III_MTases_FAM_0':<49}| {'':<49}| "
-    f"{'RM_Type_III':<23}| {'Custom':<24}| 100    |\n"
-    f"| {'RM_Type_III__Type_III_MTases_FAM_1':<49}| {'':<49}| "
-    f"{'RM_Type_III':<23}| {'Custom':<24}| 100    |"
+    "| RM_Type_III__Type_III_MTases_FAM_0               |                                                  | RM_Type_III            | Custom                  | 100    |\n"
+    "| RM_Type_III__Type_III_MTases_FAM_1               |                                                  | RM_Type_III            | Custom                  | 100    |"
 )
 HMM_REASE_SNIPPET = (
-    f"| {'RM_Type_III__Type_III_REases_FAM_0.einsi_trimmed':<49}| "
-    f"{'':<49}| {'RM_Type_III':<23}| {'Custom':<24}| 22     |\n"
-    f"| {'RM_Type_III__Type_III_REases_FAM_1.einsi_trimmed':<49}| "
-    f"{'':<49}| {'RM_Type_III':<23}| {'Custom':<24}| 22     |"
+    "| RM_Type_III__Type_III_REases_FAM_0.einsi_trimmed |                                                  | RM_Type_III            | Custom                  | 22     |\n"
+    "| RM_Type_III__Type_III_REases_FAM_1.einsi_trimmed |                                                  | RM_Type_III            | Custom                  | 22     |"
 )
 
 

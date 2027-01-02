@@ -40,11 +40,15 @@ TIMESTAMP = "2026-09-19T02:18:00Z"
 PROFILES = ("SoFic",)
 
 
+HMM_SNIPPETS = {
+    "SoFic": "SoFic__SoFic                                     | SoFic__SoFic                                     | SoFic",
+}
+
+
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"SoFic__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {hmm:<48} | SoFic",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the SoFic model namespace for the SoFIC system."

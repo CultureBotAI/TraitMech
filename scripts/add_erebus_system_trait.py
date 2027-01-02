@@ -40,10 +40,7 @@ REVIEW_TIMESTAMP = "2026-09-20T12:25:08Z"
 
 IDENTIFIER = "traitmech:000308"
 PROPOSAL = "proposals/metpo_traitmech_v185"
-SYSTEM = "Erebus"
 SLUG = "erebus"
-HMM = "Erebus__EruA"
-EMPTY_HMM_NAME = ""
 
 
 def article_registry_evidence() -> dict[str, str]:
@@ -64,7 +61,7 @@ def article_registry_evidence() -> dict[str, str]:
 def hmm_inventory_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{HMM:<48} | {EMPTY_HMM_NAME:<48} | {SYSTEM}",
+        "snippet": "Erebus__EruA                                     |                                                  | Erebus",
         "notes": (
             "The DefenseFinder HMM inventory records Erebus__EruA in the "
             "Erebus model namespace."

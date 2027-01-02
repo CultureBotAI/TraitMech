@@ -101,9 +101,9 @@ def normalise(text: str) -> str:
     """Strip markup and collapse whitespace so YAML folding cannot cause a miss.
 
     Abstracts arrive with `<i>`/`<sub>` markup; snippets arrive folded across
-    lines by the YAML writer. Neither difference is a real one.
+    lines by the YAML writer. Treat ⁺ and XML <sup>+</sup> alike.
     """
-    return WS_RE.sub(" ", TAG_RE.sub("", text)).strip()
+    return WS_RE.sub(" ", TAG_RE.sub("", text)).strip().replace("⁺", "+")
 
 
 class LookupFailed(Exception):

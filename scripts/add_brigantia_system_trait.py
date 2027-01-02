@@ -33,14 +33,12 @@ CURATOR = "codex"
 TIMESTAMP = "2026-09-19T07:32:10Z"
 
 PROFILE = "VCA0419"
-EMPTY_HMM_NAME = ""
 
 
 def hmm_inventory_evidence() -> dict[str, str]:
-    hmm = f"Brigantia__{PROFILE}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | Brigantia",
+        "snippet": "Brigantia__VCA0419                               |                                                  | Brigantia",
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{PROFILE} in the Brigantia model namespace."

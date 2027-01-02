@@ -40,11 +40,15 @@ TIMESTAMP = "2026-09-19T03:14:32Z"
 PROFILES = ("UzuA",)
 
 
+HMM_SNIPPETS = {
+    "UzuA": "Uzume__UzuA                                      | Uzume__UzuA                                      | Uzume",
+}
+
+
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"Uzume__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {hmm:<48} | Uzume",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the Uzume model namespace."

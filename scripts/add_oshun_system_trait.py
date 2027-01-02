@@ -46,14 +46,17 @@ PROFILES = ("OsnA2",)
 PROFILE_LIST = "OsnA2"
 PROFILE_DESCRIPTION = "an OsnA2 HMM profile entry"
 PROPOSAL = "proposals/metpo_traitmech_v170"
-EMPTY_HMM_NAME = ""
+
+
+HMM_SNIPPETS = {
+    "OsnA2": "Oshun__OsnA2                                     |                                                  | Oshun",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"{SYSTEM}__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | {SYSTEM}",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the {SYSTEM} model namespace."

@@ -45,14 +45,24 @@ SLUG = "ukko"
 PROFILES = ("UkkA1", "UkkA2", "UkkB1", "UkkB2", "UkkC1", "UkkC2", "UkkD1", "UkkD2")
 PROFILE_LIST = "UkkA1, UkkA2, UkkB1, UkkB2, UkkC1, UkkC2, UkkD1, and UkkD2"
 PROPOSAL = "proposals/metpo_traitmech_v169"
-EMPTY_HMM_NAME = ""
+
+
+HMM_SNIPPETS = {
+    "UkkA1": "Ukko__UkkA1                                      |                                                  | Ukko",
+    "UkkA2": "Ukko__UkkA2                                      |                                                  | Ukko",
+    "UkkB1": "Ukko__UkkB1                                      |                                                  | Ukko",
+    "UkkB2": "Ukko__UkkB2                                      |                                                  | Ukko",
+    "UkkC1": "Ukko__UkkC1                                      |                                                  | Ukko",
+    "UkkC2": "Ukko__UkkC2                                      |                                                  | Ukko",
+    "UkkD1": "Ukko__UkkD1                                      |                                                  | Ukko",
+    "UkkD2": "Ukko__UkkD2                                      |                                                  | Ukko",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"{SYSTEM}__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | {SYSTEM}",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the {SYSTEM} model namespace."

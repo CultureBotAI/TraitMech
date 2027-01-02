@@ -41,9 +41,7 @@ REVIEW_FINAL_TIMESTAMP = "2026-09-20T05:42:00Z"
 
 IDENTIFIER = "traitmech:000301"
 PROPOSAL = "proposals/metpo_traitmech_v178"
-SYSTEM = "BstA"
 SLUG = "bsta"
-PROFILE = "BstA__BstA"
 RULES_SNIPPET = "BstA\tBstA\t1\t1\tBstA__BstA"
 
 OLD_PARENT_RATIONALE = (
@@ -95,7 +93,7 @@ def article_registry_evidence() -> dict[str, str]:
 def hmm_inventory_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{PROFILE:<48} | {PROFILE:<48} | {SYSTEM}",
+        "snippet": "BstA__BstA                                       | BstA__BstA                                       | BstA",
         "notes": (
             "The DefenseFinder HMM inventory records a BstA profile for "
             "BstA__BstA in the BstA model namespace."

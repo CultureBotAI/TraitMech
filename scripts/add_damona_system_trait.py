@@ -33,14 +33,12 @@ CURATOR = "codex"
 TIMESTAMP = "2026-09-19T08:24:30Z"
 
 PROFILE = "VCA0399"
-EMPTY_HMM_NAME = ""
 
 
 def hmm_inventory_evidence() -> dict[str, str]:
-    hmm = f"Damona__{PROFILE}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | Damona",
+        "snippet": "Damona__VCA0399                                  |                                                  | Damona",
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{PROFILE} in the Damona model namespace."
