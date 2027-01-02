@@ -49,6 +49,7 @@ EMBED_DIR = REPO_ROOT / "data" / "embeddings"
 TEMPLATES_DIR = REPO_ROOT / "src" / "traitmech" / "templates"
 FACET_ASSETS = TEMPLATES_DIR.parent / "claw_facets"
 PAGES_DIR = REPO_ROOT / "pages"
+TAXONMECH_IDS = REPO_ROOT / "conf" / "taxonmech_published_ids.txt"
 RAW_OWL = REPO_ROOT / "data" / "raw" / "metpo.owl"
 UMAP_JSON = EMBED_DIR / "trait_umap.json"
 GRAPH_JSON = EMBED_DIR / "trait_graph.json"
@@ -187,6 +188,17 @@ def matched_vector_source(path: Path) -> str:
     return "The source release of deepwalk_traits.tsv.gz is unverified."
 
 
+def ncbi_taxon(value: object, *, viewer: bool = False) -> bool:
+    """Only TaxonMech converts the decimal identifier to a JavaScript Number."""
+    if not isinstance(value, str) or not re.fullmatch(r"NCBITaxon:[1-9][0-9]*", value):
+        return False
+    if not viewer:
+        return True
+    # Number.MAX_SAFE_INTEGER. Bound the length before converting untrusted digits.
+    digits = value.removeprefix("NCBITaxon:")
+    return len(digits) <= 16 and int(digits) <= 2**53 - 1
+
+
 def template_environment() -> Environment:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
@@ -196,6 +208,11 @@ def template_environment() -> Environment:
     env.globals.update(template_context())
     env.globals["matched_vector_source"] = matched_vector_source(EMBED_DIR / "deepwalk_traits.tsv.gz")
     env.filters["curie_url"] = curie_url
+    env.tests["ncbi_taxon"] = ncbi_taxon
+    env.globals["taxonmech_ids"] = frozenset(
+        line for line in TAXONMECH_IDS.read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith("#")
+    )
     return env
 
 
