@@ -10,6 +10,7 @@ Usage
 from __future__ import annotations
 
 import argparse
+import csv
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -17,9 +18,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from traitmech.curate.curation_event import record_curation_event
 from traitmech.validation.write_validated import (
     ValidationFailedError,
+    emit_trait_yaml,
     validate_trait,
     write_validated_trait,
 )
@@ -138,9 +142,19 @@ def _xref_curie_or_none(text: str) -> str | None:
     return t if re.match(r"^[A-Za-z][A-Za-z0-9._-]*:[A-Za-z0-9._-]+$", t) else None
 
 
+def _definition_sources(element: ET.Element) -> set[str]:
+    """Read only IAO:0000119 and shorten OBO resource IRIs to CURIEs."""
+    sources = set()
+    for ref in element.findall("obo:IAO_0000119", NS):
+        value = (ref.get(RDF_RES) or ref.text or "").strip()
+        if value:
+            sources.add(re.sub(r"^https?://purl\.obolibrary\.org/obo/([A-Za-z0-9]+)_", r"\1:", value))
+    return sources
+
+
 def parse_owl(path: Path) -> dict[str, dict[str, Any]]:
     """Return {curie: {label, definition, parents, synonyms, xrefs,
-    created_by, term_kind, definition_source, range_, domain, deprecated}}.
+    created_by, term_kind, definition_source, metpo_definition_sources, range_, domain, deprecated}}.
 
     Walks owl:Class, owl:DatatypeProperty, owl:ObjectProperty entries.
     """
@@ -157,6 +171,7 @@ def parse_owl(path: Path) -> dict[str, dict[str, Any]]:
             "label": None,
             "definition": None,
             "definition_source": None,
+            "metpo_definition_sources": _definition_sources(el),
             "parents": [],
             "synonyms": [],
             "xrefs": [],
@@ -191,8 +206,8 @@ def parse_owl(path: Path) -> dict[str, dict[str, Any]]:
                 rec["deprecated"] = text.casefold() == "true"
             elif tag == "IAO_0000115":
                 rec["definition"] = text or None
-            elif tag == "IAO_0000119":
-                rec["definition_source"] = text or None
+            elif tag == "IAO_0000119" and text:
+                rec["definition_source"] = text
             elif tag == "IAO_0000117":
                 rec["created_by"] = text or None
             elif tag == "hasExactSynonym":
@@ -221,6 +236,20 @@ def parse_owl(path: Path) -> dict[str, dict[str, Any]]:
         _ingest(op, "OBJECT_PROPERTY")
     for ap in root.findall("owl:AnnotationProperty", NS):
         _ingest(ap, "ANNOTATION_PROPERTY")
+
+    # Axiom annotations follow the statement they cite, even when the same
+    # term has a synonym with identical text and its own source annotations.
+    for axiom in root.findall("owl:Axiom", NS):
+        prop = axiom.find("owl:annotatedProperty", NS)
+        if prop is None or prop.get(RDF_RES) != NS["obo"] + "IAO_0000115":
+            continue
+        subject = axiom.find("owl:annotatedSource", NS)
+        curie = _curie(subject.get(RDF_RES, "")) if subject is not None else None
+        target = axiom.findtext("owl:annotatedTarget", "", NS).strip()
+        if curie in out and target and target == out[curie]["definition"]:
+            out[curie]["metpo_definition_sources"].update(_definition_sources(axiom))
+    for term in out.values():
+        term["metpo_definition_sources"] = sorted(term["metpo_definition_sources"])
     return out
 
 
@@ -324,6 +353,7 @@ def to_record(curie: str, rec: dict[str, Any], category: str) -> dict[str, Any]:
         "label": rec["label"],
         "definition": rec["definition"],
         "definition_source": rec["definition_source"],
+        "metpo_definition_sources": rec.get("metpo_definition_sources"),
         "trait_category": category,
         "term_kind": rec["term_kind"],
         "mapping_status": "SEEDED",
@@ -369,6 +399,33 @@ def to_record(curie: str, rec: dict[str, Any], category: str) -> dict[str, Any]:
 # Driver
 # -----------------------------------------------------------------
 
+def preview_sources(parsed: dict[str, dict[str, Any]], directory: Path) -> None:
+    """Compare by identifier. The source field belongs to the upstream definition."""
+    writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
+    writer.writerow(["file", "identifier", "definition", "definition_source", "missing_metpo_sources"])
+    records = total = size = reviews = 0
+    for path in sorted(directory.rglob("*.yaml")):
+        doc = yaml.load(path.read_bytes(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        term = parsed.get(doc["identifier"])
+        if term is None:
+            continue
+        current = doc.get("metpo_definition_sources") or []
+        missing = sorted(set(term["metpo_definition_sources"]) - set(current))
+        if not missing:
+            continue
+        same = doc.get("definition") == term["definition"]
+        writer.writerow([path.relative_to(directory), doc["identifier"], "same" if same else "review",
+                         doc.get("definition_source"), " | ".join(missing)])
+        records += 1
+        reviews += not same
+        total += len(missing)
+        block = emit_trait_yaml({"metpo_definition_sources": current + missing})
+        previous = emit_trait_yaml({"metpo_definition_sources": current}) if current else ""
+        size += len(block.encode()) - len(previous.encode())
+    print(f"{records} records, {total} missing sources, {reviews} different definitions, "
+          f"+{size} YAML bytes before history. No files written.", file=sys.stderr)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true",
@@ -377,13 +434,20 @@ def main() -> int:
                     help="overwrite existing files (default: skip existing)")
     ap.add_argument("--owl", type=Path, default=OWL_PATH)
     ap.add_argument("--out", type=Path, default=TRAITS_DIR)
+    ap.add_argument("--preview-definition-sources", action="store_true",
+                    help="List missing METPO definition citations in existing records as TSV")
     args = ap.parse_args()
+    if args.preview_definition_sources and (args.apply or args.force):
+        ap.error("--preview-definition-sources cannot be combined with --apply or --force")
 
     if not args.owl.exists():
         print(f"OWL not found: {args.owl}", file=sys.stderr)
         return 2
 
     parsed = parse_owl(args.owl)
+    if args.preview_definition_sources:
+        preview_sources(parsed, args.out)
+        return 0
     parents = {c: r["parents"] for c, r in parsed.items()}
 
     by_cat: Counter = Counter()
