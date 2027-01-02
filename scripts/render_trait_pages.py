@@ -36,6 +36,7 @@ from urllib.parse import quote, urlsplit
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 
 from research_trait import is_pipeline_report
 from trait_causal_graph import causal_graphs_for_template
@@ -199,12 +200,22 @@ def ncbi_taxon(value: object, *, viewer: bool = False) -> bool:
     return len(digits) <= 16 and int(digits) <= 2**53 - 1
 
 
+def wrap_urls(value: object) -> Markup:
+    """Offer breaks in visible web addresses only. Both joins escape plain text."""
+    parts = re.split(r"(https?://\S+)", str(value), flags=re.IGNORECASE)
+    for index in range(1, len(parts), 2):
+        # Even one path component (e.g. a revision) can exceed a phone card.
+        parts[index] = Markup("<wbr>").join(re.findall(r".{1,24}", parts[index]))
+    return Markup("").join(parts)
+
+
 def template_environment() -> Environment:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=select_autoescape(["html"]),
     )
     env.filters["reference_url"] = reference_url
+    env.filters["wrap_urls"] = wrap_urls
     env.globals.update(template_context())
     env.globals["matched_vector_source"] = matched_vector_source(EMBED_DIR / "deepwalk_traits.tsv.gz")
     env.filters["curie_url"] = curie_url

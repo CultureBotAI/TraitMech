@@ -70,3 +70,29 @@ def test_category_title_is_readable_words():
         category="QUANTITATIVE_PROPERTY", traits=[], root="../",
     )
     assert '<h1>Quantitative Property ' in result
+
+
+def test_history_breaks_at_separators_and_keeps_citation_keys_intact():
+    """#2217: narrow screens need natural breaks without changing copied text."""
+    html = template_environment().get_template("trait.html").render(
+        trait={"label": "Example", "trait_category": "TEST",
+               "curation_history": [{"action": "DEPRECATED_PROPERTY_RECORD"}]},
+        curation_sessions=[{"session": {}, "events": [{"type": "EDIT_RECORD"}]}],
+        kgm_match={"n_kgm_nodes": 0}, root="../../",
+        yaml_path="data/traits/test/long_name.yaml",
+        research_md="caballeroflores2023microbiotamediatedcolonizationresistance",
+        research_shown_lines=1, research_total_lines=1,
+    )
+    assert "<strong>DEPRECATED_<wbr>PROPERTY_<wbr>RECORD</strong>" in html
+    assert "<strong>EDIT_<wbr>RECORD</strong>" in html
+    assert "long_<wbr>name.yaml" in html
+    assert "caballeroflores2023microbiotamediatedcolonizationresistance" in html
+
+
+def test_record_styles_keep_long_words_in_local_scroll_frames():
+    css = (ROOT / "src/traitmech/templates/style.css").read_text()
+    assert css == (ROOT / "pages/assets/style.css").read_text()
+    assert ".trait { overflow-wrap: anywhere;" not in css
+    report = css.split(".research-card pre.research-md {", 1)[1].split("}", 1)[0]
+    assert "overflow: auto" in report and "break-word" not in report
+    assert ".detail-table-scroll { max-width: 100%; overflow-x: auto;" in css
