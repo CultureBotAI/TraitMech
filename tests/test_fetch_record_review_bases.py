@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from scripts.workflow_yaml import workflow_triggers
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import fetch_record_review_bases as recovery  # noqa: E402
 from tests.test_record_review_contract import sample as sample  # noqa: E402
@@ -242,13 +244,16 @@ def test_historical_hash_mismatch_is_not_accepted(squashed, reviews, present):
         assert not any(call[0] in {"fetch", "update-ref"} for call in calls)
 
 
-def test_cli_and_ci_explicit_preparation(squashed, capsys):
+def test_cli_explicit_preparation(squashed, capsys):
     root, _, _, calls = squashed
     assert recovery.main(["--repo-root", str(root)]) == 0
     assert '"status": "dry_run"' in capsys.readouterr().out
     assert not any(call[0] in {"fetch", "update-ref"} for call in calls)
     assert recovery.main(["--repo-root", str(root), "--apply"]) == 0
     assert '"status": "validated"' in capsys.readouterr().out
+
+
+def test_ci_explicit_preparation():
     repo = Path(__file__).resolve().parents[1]
     workflow = yaml.safe_load((repo / ".github/workflows/pytest.yaml").read_text())
     steps = workflow["jobs"]["pytest"]["steps"]
@@ -258,7 +263,7 @@ def test_cli_and_ci_explicit_preparation(squashed, capsys):
     assert "uv run python scripts/fetch_record_review_bases.py --apply" in commands[preparation]
     assert preparation < commands.index("uv run pytest tests/ -v --tb=short")
     assert "github.event.pull_request.base.sha" in workflow["env"]["RECORD_REVIEW_BASE"]
-    assert "reviews/structured/**" in workflow[True]["push"]["paths"]
+    assert "reviews/structured/**" in workflow_triggers(workflow)["push"]["paths"]
     assert "fetch-record-review-bases *args:" in (repo / "justfile").read_text()
 
 

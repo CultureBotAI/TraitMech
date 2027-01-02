@@ -23,6 +23,11 @@ CREDENTIAL_ENV_VARS = (
     # Not a credential, but it selects the GPT-Rosalind model id and a
     # developer's override must not leak into command-shape assertions.
     "ROSALIND_MODEL",
+    # Ambient routing overrides would cause the Rosalind guard to stop
+    # otherwise unrelated offline tests before reaching their assertions.
+    "OPENAI_BASE_URL", "OPENAI_API_BASE", "OPENAI_API_KEY_ENV", "OPENAI_ADMIN_KEY",
+    "OPENAI_CUSTOM_HEADERS", "OPENAI_PROXY", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY",
+    "http_proxy", "https_proxy", "all_proxy",
 )
 
 

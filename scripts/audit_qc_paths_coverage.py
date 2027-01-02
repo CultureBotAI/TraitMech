@@ -44,6 +44,11 @@ from pathlib import Path
 
 import yaml
 
+if __package__:
+    from .workflow_yaml import workflow_triggers
+else:
+    from workflow_yaml import workflow_triggers
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 # DO NOT DELETE AS UNUSED. audit() recomputes both from its `root` argument, so
 # these have no callers — but they are the only path constants this script owns,
@@ -205,8 +210,7 @@ def paths_read(script: Path, root: Path) -> set[str]:
 def filter_tops(workflow_text: str) -> set[str] | None:
     """Covered entries, or None for an unconditional PR path trigger."""
     doc = yaml.safe_load(workflow_text)
-    # PyYAML resolves the bare key `on` to boolean True under YAML 1.1.
-    triggers = doc.get("on", doc.get(True)) or {}
+    triggers = workflow_triggers(doc) or {}
     if "pull_request" not in triggers:
         raise BlindGate("qc.yaml has no pull_request trigger")
     pull_request = triggers.get("pull_request") or {}

@@ -95,7 +95,8 @@ audit-writers *args:
 
 # Enforce the citation bar on PROPOSED candidate traits: each must carry
 # >= 2 distinct literature citations (across definition_source + evidence).
-# Emits reports/proposal_citation_audit.tsv; exits 1 on any short record.
+# Explicit refresh of reports/proposal_citation_audit.tsv. QC runs the same
+# audit in scratch via audit-derived-reports and fails on short records or drift.
 audit-proposals *args:
     uv run python scripts/audit_proposals.py {{args}}
 
@@ -465,11 +466,11 @@ finalize-metpo-2026-06-12-review *args:
 # 3. Full-corpus BGE text embeddings + PaCMAP 2D projection (corpus_map.json)
 # 4. ESM-2 pLM sequence embedding map (sequence_map.json)
 build-embeddings:
-    uv run --with pacmap --with scikit-learn python scripts/build_embedding_index.py
+    uv run --extra embeddings --with scikit-learn python scripts/build_embedding_index.py
     uv run --with scikit-learn python scripts/build_embedding_index.py --method sfdp --umap-out data/embeddings/trait_graph.json --skip-vendor
     uv run --with sentence-transformers --with torch python scripts/embed_records.py
-    uv run --with pacmap --with numpy python scripts/embed_map.py
-    uv run --with pacmap --with torch --with transformers --with numpy python scripts/build_sequence_map.py
+    uv run --extra embeddings --with numpy python scripts/embed_map.py
+    uv run --extra embeddings --with torch --with transformers --with numpy python scripts/build_sequence_map.py
 
 # Render per-trait HTML pages + category indexes + landing into pages/.
 gen-pages *args:
@@ -795,6 +796,15 @@ audit-derived-reports:
         fail=1
       fi
     done
+    # Run the citation gate once, without refreshing the file being checked (#2028).
+    generate scripts/audit_proposals.py "$tmp/proposal_citation_audit.tsv"
+    if ! diff -q reports/proposal_citation_audit.tsv "$tmp/proposal_citation_audit.tsv" >/dev/null; then
+      echo "  STALE or missing reports/proposal_citation_audit.tsv" >&2
+      stale_proposals=1
+      fail=1
+    else
+      echo "  OK    reports/proposal_citation_audit.tsv"
+    fi
     # --- causal_graph_audit.tsv, compared against git (#223) -----------------
     # This generator's exit code is its RATCHET VERDICT (--fail-on new), not a
     # generation error, and `audit-graphs` already owns that verdict earlier in
@@ -1130,6 +1140,9 @@ audit-derived-reports:
         echo '  # (already run if you got here via `just qc`), then committed.' >&2
         echo '  just audit-graphs' >&2
       fi
+      if [ "${stale_proposals:-0}" -eq 1 ]; then
+        echo '  just audit-proposals' >&2
+      fi
       if [ "${stale_gpt:-0}" -eq 1 ]; then
         echo '  just audit-graph-protein-taxa' >&2
       fi
@@ -1163,6 +1176,7 @@ audit-derived-reports:
       paths=""
       [ "${stale_grounding:-0}" -eq 1 ] && paths="reports/"
       [ "${stale_cga:-0}" -eq 1 ] && paths="reports/"
+      [ "${stale_proposals:-0}" -eq 1 ] && paths="reports/"
       [ "${stale_gpt:-0}" -eq 1 ] && paths="reports/"
       [ "${stale_pda:-0}" -eq 1 ] && paths="reports/"
       [ "${stale_bcv:-0}" -eq 1 ] && paths="reports/"
@@ -1200,7 +1214,7 @@ sources-check:
 # Composite QC: strict closed-schema validation + schema-quality probes +
 # writers audit + proposal citation bar. Mirrors the qc target in
 # MediaIngredientMech / CultureMech.
-qc: lint pr-sanity validate-strict check-pathway-links audit-schema audit-writers audit-proposals audit-proposal-coverage audit-biolink-curies audit-graphs audit-graph-protein-taxa audit-predicate-domains audit-discussion-anchors audit-discussions-data audit-snippets audit-justfile-paths audit-qc-paths audit-exact-synonym-collisions audit-derived-reports audit-unapplied-groundings audit-research-artifacts sources-check
+qc: lint pr-sanity validate-strict check-pathway-links audit-schema audit-writers audit-proposal-coverage audit-biolink-curies audit-graphs audit-graph-protein-taxa audit-predicate-domains audit-discussion-anchors audit-discussions-data audit-snippets audit-justfile-paths audit-qc-paths audit-exact-synonym-collisions audit-derived-reports audit-unapplied-groundings audit-research-artifacts sources-check
 
 # --- id↔label correspondence gate (vendored byte-identical across the Mech repos) ---
 

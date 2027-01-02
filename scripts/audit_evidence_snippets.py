@@ -324,8 +324,8 @@ def _prompt_evidence(raw: str) -> str:
 def iter_evidence(doc: dict):
     """Yield (locator, evidence_item, graph_id) over a trait document.
 
-    Record-level evidence and per-edge evidence are both checked: the schema
-    describes the same field the same way in both places.
+    Check record, edge and node protein example evidence. Match the protein
+    locators in verify_snippets and count reuse within the enclosing graph.
     """
     for i, item in enumerate(doc.get("evidence") or []):
         if isinstance(item, dict):
@@ -342,6 +342,16 @@ def iter_evidence(doc: dict):
             for j, item in enumerate(edge.get("evidence") or []):
                 if isinstance(item, dict):
                     yield f"{graph_id}:{subject}->{obj}[{j}]", item, graph_id
+        for node in graph.get("nodes") or []:
+            if not isinstance(node, dict):
+                continue
+            for example in node.get("protein_examples") or []:
+                if not isinstance(example, dict):
+                    continue
+                tag = f"{graph_id}:{node.get('node_id', '?')}:{example.get('uniprot_id', '?')}"
+                for j, item in enumerate(example.get("evidence") or []):
+                    if isinstance(item, dict):
+                        yield f"{tag}[{j}]", item, graph_id
 
 
 def missing_snippet_detail(reference: str) -> str:

@@ -36,6 +36,7 @@ from urllib.parse import quote, urlsplit
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 
 from research_trait import is_pipeline_report
 from trait_causal_graph import causal_graphs_for_template
@@ -49,6 +50,7 @@ EMBED_DIR = REPO_ROOT / "data" / "embeddings"
 TEMPLATES_DIR = REPO_ROOT / "src" / "traitmech" / "templates"
 FACET_ASSETS = TEMPLATES_DIR.parent / "claw_facets"
 PAGES_DIR = REPO_ROOT / "pages"
+TAXONMECH_IDS = REPO_ROOT / "conf" / "taxonmech_published_ids.txt"
 RAW_OWL = REPO_ROOT / "data" / "raw" / "metpo.owl"
 UMAP_JSON = EMBED_DIR / "trait_umap.json"
 GRAPH_JSON = EMBED_DIR / "trait_graph.json"
@@ -187,15 +189,41 @@ def matched_vector_source(path: Path) -> str:
     return "The source release of deepwalk_traits.tsv.gz is unverified."
 
 
+def ncbi_taxon(value: object, *, viewer: bool = False) -> bool:
+    """Only TaxonMech converts the decimal identifier to a JavaScript Number."""
+    if not isinstance(value, str) or not re.fullmatch(r"NCBITaxon:[1-9][0-9]*", value):
+        return False
+    if not viewer:
+        return True
+    # Number.MAX_SAFE_INTEGER. Bound the length before converting untrusted digits.
+    digits = value.removeprefix("NCBITaxon:")
+    return len(digits) <= 16 and int(digits) <= 2**53 - 1
+
+
+def wrap_urls(value: object) -> Markup:
+    """Offer breaks in visible web addresses only. Both joins escape plain text."""
+    parts = re.split(r"(https?://\S+)", str(value), flags=re.IGNORECASE)
+    for index in range(1, len(parts), 2):
+        # Even one path component (e.g. a revision) can exceed a phone card.
+        parts[index] = Markup("<wbr>").join(re.findall(r".{1,24}", parts[index]))
+    return Markup("").join(parts)
+
+
 def template_environment() -> Environment:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=select_autoescape(["html"]),
     )
     env.filters["reference_url"] = reference_url
+    env.filters["wrap_urls"] = wrap_urls
     env.globals.update(template_context())
     env.globals["matched_vector_source"] = matched_vector_source(EMBED_DIR / "deepwalk_traits.tsv.gz")
     env.filters["curie_url"] = curie_url
+    env.tests["ncbi_taxon"] = ncbi_taxon
+    env.globals["taxonmech_ids"] = frozenset(
+        line for line in TAXONMECH_IDS.read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith("#")
+    )
     return env
 
 
@@ -476,6 +504,16 @@ def text_map_coverage(points: list[dict], current_ids: Collection[str]) -> str:
     catalogue = set(current_ids)
     covered = catalogue.intersection(point.get("id") for point in points)
     return f"{len(covered):,} of {len(catalogue):,}"
+
+
+def tree_parent_relation(parent: str, parent_labels: dict[str, str]) -> dict:
+    """Local parents link within the tree, even when their prefix also resolves externally."""
+    return {
+        "predicate": "parent_traits",
+        "target": parent,
+        "label": parent_labels.get(parent, parent),
+        "url": None if parent in parent_labels else curie_url(parent),
+    }
 
 
 def render_pages(args: argparse.Namespace) -> int:
@@ -762,22 +800,20 @@ def render_pages(args: argparse.Namespace) -> int:
     )
     write_html(pages_dir / "index.html", landing)
 
-    # Render the searchable catalogue and retain category navigation.
     tree_rows = [
         {"id": curie, "label": doc["label"],
          "group": doc.get("term_kind") or "Unassigned term kind",
          "categories": [doc["trait_category"]],
          "url": page_path[curie],
          "relations": [
-             {"predicate": "parent_traits", "target": parent,
-              "label": parent_labels.get(parent, parent),
-              "url": None if parent in page_path else curie_url(parent)}
+             tree_parent_relation(parent, parent_labels)
              for parent in doc.get("parent_traits") or []
          ]}
         for curie, doc in by_curie.items()
     ]
     write_html(pages_dir / "tree.html", env.get_template("tree.html").render(tree_rows=tree_rows))
 
+    # Render the searchable catalogue and retain category navigation.
     browse = env.get_template("browse.html").render(
         title="Record browser",
         root="",

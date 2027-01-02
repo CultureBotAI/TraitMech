@@ -15,6 +15,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -203,3 +204,62 @@ def test_curated_status_passes_without_seeder_and_warns_on_upstream_licenses(tmp
     assert result.returncode == 0, result.stdout + result.stderr
     assert "carries upstream_licenses" in result.stdout
     assert "1 curated" in result.stdout
+
+
+def test_rejects_invalid_source_fields(tmp_path):
+    for field, value in [
+        ("url", "file:///private/input.tsv"),
+        ("url", "https:///no-host"),
+        ("url", "https://bad host/"),
+        ("url", "https://example.org:bad/"),
+        ("url", ["https://example.org"]),
+        ("local_name", "/outside.tsv"),
+        ("local_name", "folder/../outside.tsv"),
+        ("local_name", r"C:\outside.tsv"),
+        ("local_name", "file:example"),
+        ("local_name", " "),
+        ("release", "sometime"),
+        ("release", "2026-02-30"),
+        ("release", "file mtime 2026-00-10, untracked"),
+        ("release", "build 2026-02-12T32:00:00"),
+        ("release", "retrieved tomorrow"),
+    ]:
+        result = _run([dict(VALID[0], **{field: value})], tmp_path)
+        assert result.returncode == 1 and field in result.stdout, (field, value, result)
+
+
+def test_seeded_local_name_must_resolve_to_a_raw_file(tmp_path):
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    (scripts / "seed_example.py").touch()
+    block = dict(VALID[0], status="seeded", seeder="seed_example.py",
+                 local_name="example/data.tsv", release="2026-02-28")
+    missing = _run([block], tmp_path)
+    assert missing.returncode == 1 and "local_name" in missing.stdout
+    path = tmp_path / "data/raw/example/data.tsv"
+    path.parent.mkdir(parents=True)
+    path.symlink_to(tmp_path / "download.yaml")
+    assert _run([block], tmp_path).returncode == 1
+    path.unlink()
+    path.touch()
+    assert _run([block], tmp_path).returncode == 0
+
+
+@pytest.mark.parametrize("url", [
+    "https://bad<host>/", "http://bad%ZZ.host/a", "https://a..example/",
+    "https://-bad.example/", "https://bad-.example/", "https://example.org:/",
+    "https://[::1]extra/", "https://300.0.0.1/", "https://bad%2Fhost/",
+    "https://example.org/%", "https://example.org/?x=%2", "https://example.org/#%GG",
+])
+def test_rejects_bad_hosts_and_percent_escapes(url, tmp_path):
+    result = _run([dict(VALID[0], url=url)], tmp_path)
+    assert result.returncode == 1 and "invalid url" in result.stdout
+
+
+@pytest.mark.parametrize("url", [
+    "https://example.org:443/a%20b?x=%2F#%AF", "https://[2001:db8::1]:8443/",
+    "http://192.0.2.1/", "https://bücher.example/", "unpublished — obtain from the maintainer",
+])
+def test_valid_hosts_escapes_and_unpublished_notice(url, tmp_path):
+    result = _run([dict(VALID[0], url=url)], tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr

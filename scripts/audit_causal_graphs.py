@@ -84,7 +84,8 @@ Reachability is deliberately **undirected**. Curated predicates mix directions
 directed walk would flag correctly-modelled graphs. The question here is
 "is this one graph or several?", not "does causality flow one way?".
 
-Connectivity is enforced only for ``scope_status: MECHANISTIC`` graphs. A
+Connectivity is measured for every wired graph and summarized by scope.
+Only an explicit NONMECHANISTIC scope exempts a graph from enforcement. A
 ``NONMECHANISTIC`` graph explicitly collects several context or classification
 branches that need not form one causal mechanism; treating its declared scope
 as a connectivity defect contradicts the distinction. Dangling edges, orphan
@@ -135,7 +136,7 @@ DEFAULT_OUT = REPO_ROOT / "reports" / "causal_graph_audit.tsv"
 DEFAULT_CONNECTIVITY = REPO_ROOT / "reports" / "causal_graph_connectivity.tsv"
 DEFAULT_BASELINE = REPO_ROOT / "conf" / "causal_graph_audit_baseline.tsv"
 CONNECTIVITY_FIELDS = ("file", "graph_id", "wired_nodes", "components",
-                       "largest_component", "component_sizes")
+                       "largest_component", "component_sizes", "scope_status")
 
 ERROR = "ERROR"
 WARN = "WARN"
@@ -271,6 +272,18 @@ def _as_corpus(source: Path | Corpus) -> Corpus:
     )
 
 
+def _scope_status(rel: str, graph: dict) -> str:
+    """Only omission defaults to REVIEW_NEEDED (CausalGraph.scope_status)."""
+    scope = graph.get("scope_status", "REVIEW_NEEDED")
+    allowed = ("MECHANISTIC", "NONMECHANISTIC", "REVIEW_NEEDED")
+    if not isinstance(scope, str) or scope not in allowed:
+        raise ValueError(
+            f"{rel} [{graph.get('graph_id', '')}] invalid scope_status {scope!r}, "
+            f"expected one of {', '.join(allowed)}"
+        )
+    return scope
+
+
 def connectivity_rows(source: Path | Corpus) -> list[dict[str, str]]:
     """Per-graph connectivity, the metric #359 asked for.
 
@@ -299,8 +312,7 @@ def connectivity_rows(source: Path | Corpus) -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
     for rel, doc in _as_corpus(source):
         for graph in (doc.get("causal_graphs") or []):
-            if graph.get("scope_status") == "NONMECHANISTIC":
-                continue
+            scope = _scope_status(rel, graph)
             node_set, referenced, adjacency = _topology(graph)
             wired = node_set & referenced
             if not wired:
@@ -314,6 +326,7 @@ def connectivity_rows(source: Path | Corpus) -> list[dict[str, str]]:
                 "components": str(len(components)),
                 "largest_component": str(largest),
                 "component_sizes": ",".join(str(len(c)) for c in components),
+                "scope_status": scope,
             })
     return rows
 
@@ -378,6 +391,7 @@ def audit(source: Path | Corpus) -> list[dict[str, str]]:
     for rel, doc in corpus:
         for graph in (doc.get("causal_graphs") or []):
             gid = graph.get("graph_id", "")
+            scope = _scope_status(rel, graph)
             nodes = graph.get("nodes") or []
             # Topology comes from the shared helper so this ratchet and
             # connectivity_rows() cannot drift apart on what "connected" means;
@@ -416,7 +430,7 @@ def audit(source: Path | Corpus) -> list[dict[str, str]]:
                 })
                 continue
 
-            enforce_connectivity = graph.get("scope_status") != "NONMECHANISTIC"
+            enforce_connectivity = scope != "NONMECHANISTIC"
             if enforce_connectivity:
                 reached = _reachable(trait_nodes, adjacency)
                 for n in nodes:
@@ -610,7 +624,11 @@ def main() -> int:
     # Parsed once and shared by all three passes (#373). Every projection then
     # sees the same file set by construction, not by three guards agreeing.
     corpus = load_corpus(args.traits_dir)
-    findings = audit(corpus)
+    try:
+        findings = audit(corpus)
+        conn = connectivity_rows(corpus)
+    except ValueError as exc:
+        ap.error(str(exc))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDNAMES, delimiter="\t",
@@ -627,7 +645,6 @@ def main() -> int:
     if args.connectivity_out is None:
         args.connectivity_out = args.out.parent / DEFAULT_CONNECTIVITY.name
 
-    conn = connectivity_rows(corpus)
     args.connectivity_out.parent.mkdir(parents=True, exist_ok=True)
     with args.connectivity_out.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=CONNECTIVITY_FIELDS, delimiter="\t",
@@ -688,6 +705,13 @@ def main() -> int:
               f"{total_largest}/{total_wired} ({pct:.1f}%)", file=sys.stderr)
     else:
         print("  connectivity: no wired nodes", file=sys.stderr)
+    for scope in sorted({row["scope_status"] for row in conn}):
+        rows = [row for row in conn if row["scope_status"] == scope]
+        counts = [int(row["components"]) for row in rows]
+        outside = sum(int(row["wired_nodes"]) - int(row["largest_component"]) for row in rows)
+        print(f"    {scope}: {len(rows)} graph(s), {sum(counts)} component(s), "
+              f"{sum(n > 1 for n in counts)} fragmented, "
+              f"{outside} node(s) outside the largest component", file=sys.stderr)
     print(f"  connectivity TSV: {args.connectivity_out}", file=sys.stderr)
 
     for r in (blocking or new)[:20]:

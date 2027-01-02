@@ -301,6 +301,19 @@ jobs:
           echo "model=$model" >> "$GITHUB_OUTPUT"
           echo "Using model: $model"
 
+      # A previous verdict on the same commit cannot prove this run posted one.
+      - name: Record the PR head and existing reviews
+        id: review-target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(git rev-parse HEAD)
+          prior=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews?per_page=100" --paginate --slurp |
+            jq -ce '[.[][] | select(.submitted_at) | .id]')
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          echo "prior=$prior" >> "$GITHUB_OUTPUT"
+
       - name: Review
         id: claude-review
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
@@ -317,9 +330,8 @@ jobs:
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ env.PR_NUMBER }}
 
-            Review this pull request. Read README.md and anything relevant under
-            docs/ for the repository's conventions. (This repo has no CLAUDE.md;
-            do not go looking for one.)
+            Review this pull request. Read CLAUDE.md (linked to AGENTS.md),
+            README.md and the relevant guidance under docs/.
 
             ## What matters here
 
@@ -336,9 +348,11 @@ jobs:
             - **Causal-graph structure.** Edges must reference declared nodes.
               Watch for nodes that are connected to something but unreachable from
               the trait node — the audit ratchets on that (`just audit-graphs`).
-            - **Curation history.** A change to `data/traits/**` should come with a
-              record under `history/`. Its absence is advisory, not blocking, so
-              mention it without treating it as a defect.
+            - **Curation history.** For changes to trait YAML under `data/traits/`,
+              require a new record under `history/` as enforced by
+              `scripts/audit_history_records.py`. Check that it describes the change.
+              One record can cover a coherent bulk edit. Check each edited trait's
+              `curation_history` event too. Missing required history is blocking.
             - **Schema conformance**, and the conventions in README.md / docs/.
 
             ## Severity, and be honest about it
@@ -383,6 +397,10 @@ jobs:
         if: always()
         env:
           EXECUTION_FILE: ${{ steps.claude-review.outputs.execution_file }}
+          GH_TOKEN: ${{ github.token }}
+          REVIEWER: ${{ steps.reviewer-token.outputs.app-slug }}[bot]
+          REVIEW_HEAD: ${{ steps.review-target.outputs.head }}
+          PRIOR_REVIEWS: ${{ steps.review-target.outputs.prior }}
         run: |
           set -euo pipefail
           file="${EXECUTION_FILE:-}"
@@ -393,8 +411,8 @@ jobs:
             echo "::error title=Claude review failed::No execution log found; the review agent did not run."
             exit 1
           fi
-          uv run --no-project python - "$file" <<'PY'
-          import json, os, sys
+          uv run --no-project python -I - "$file" <<'PY'
+          import json, os, subprocess, sys
 
           def summary(md):
               path = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -422,7 +440,25 @@ jobs:
                    f"subtype={r.get('subtype')}")
 
           if not r.get("is_error"):
-              print(f"Claude review completed cleanly: {stats}")
+              pr = f"repos/{os.environ['GITHUB_REPOSITORY']}/pulls/{os.environ['PR_NUMBER']}"
+              head = os.environ["REVIEW_HEAD"]
+              reviewer = os.environ["REVIEWER"]
+              prior = set(json.loads(os.environ["PRIOR_REVIEWS"]))
+              pages = json.loads(subprocess.check_output(
+                  ["gh", "api", f"{pr}/reviews?per_page=100", "--paginate", "--slurp"]))
+              current = subprocess.check_output(["gh", "api", pr, "--jq", ".head.sha"], text=True).strip()
+              if current != head or not any(
+                  review["id"] not in prior and review["user"]["login"] == reviewer
+                  and review["commit_id"] == head
+                  and review["state"] in {"APPROVED", "CHANGES_REQUESTED"}
+                  for page in pages for review in page
+              ):
+                  msg = (f"PR head changed from {head} to {current}." if current != head else
+                         f"No new approval or change request from {reviewer} on {head}.")
+                  print(f"::error title=Claude review failed::{msg}")
+                  summary("### Claude review failed\n" + msg)
+                  sys.exit(1)
+              print(f"Claude review posted by {reviewer} on {head}: {stats}")
               sys.exit(0)
 
           # The log entries carry subtype / is_error / errors — there is no

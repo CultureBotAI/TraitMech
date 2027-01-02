@@ -159,3 +159,77 @@ def test_main_exit_code_follows_the_verdict(monkeypatch, capsys):
         "rosalind_models_visible": ["m"], "ok": True})
     assert rc.main(["--json"]) == 0
     assert json.loads(capsys.readouterr().out)["ok"] is True
+
+
+def test_client_failure_is_scrubbed_in_json_and_console(capsys):
+    def fail(command, env):
+        raise RuntimeError("client error fake-prefix-secret-suffix fake-pre****uffix")
+
+    report = rc.canary({"ROSALIND_API_KEY": "fake-prefix-secret-suffix"},
+                       list_models=lambda key: [DEFAULT_ROSALIND_MODEL], run_client=fail)
+    rc.print_report(report)
+    for text in (capsys.readouterr().out, json.dumps(report)):
+        assert "client error" in text and "fake-pre" not in text and "uffix" not in text
+
+
+def test_rosalind_conflicts_stop_before_checks_or_research(monkeypatch, tmp_path):
+    import research_trait as rt
+    import pytest
+
+    calls = []
+    monkeypatch.setattr(rt.subprocess, "run", lambda *a, **kw: calls.append("research"))
+    for setting in ("OPENAI_BASE_URL", "HTTPS_PROXY", "http_proxy", "ALL_PROXY",
+                    "OPENAI_CUSTOM_HEADERS", "OPENAI_API_KEY_ENV"):
+        env = {"ROSALIND_API_KEY": "fake-secret", setting: "https://other.invalid"}
+        with monkeypatch.context() as patch:
+            for key, value in env.items():
+                patch.setenv(key, value)
+            report = rc.canary(env, list_models=lambda key: calls.append("sdk") or [],
+                               run_client=_ok_client)
+            assert not calls and not report["ok"] and setting in json.dumps(report)
+            with pytest.raises(ValueError, match=setting):
+                rt.research_env("rosalind", env, recipient="wrapper")
+            assert rt.main(["--provider", "rosalind", "--category", "ecology",
+                            "--slug", "gut_associated", "--research-dir", str(tmp_path)]) == 2
+            assert not calls and not (tmp_path / "traits").exists()
+
+
+def test_model_probe_and_research_use_the_same_dedicated_account(monkeypatch):
+    import pytest
+
+    openai = pytest.importorskip("openai")
+    httpx = pytest.importorskip("httpx")
+
+    source = {"ROSALIND_API_KEY": "dedicated-test-key", "OPENAI_API_KEY": "general-test-key",
+              "OPENAI_ORG_ID": "org-general-test", "OPENAI_PROJECT_ID": "proj-general-test"}
+    for key, value in source.items():
+        monkeypatch.setenv(key, value)
+    requests = []
+
+    def reply(request):
+        requests.append(request)
+        return httpx.Response(200, request=request, json={
+            "object": "list", "data": [{"id": DEFAULT_ROSALIND_MODEL, "object": "model",
+                                       "created": 0, "owned_by": "fixture"}],
+        })
+
+    def fake_transport(**kwargs):
+        assert kwargs == {"trust_env": False}
+        return httpx.Client(transport=httpx.MockTransport(reply), **kwargs)
+
+    monkeypatch.setattr(openai, "DefaultHttpxClient", fake_transport)
+    received = []
+
+    def client(command, env):
+        received.append(env)
+        return 0, "openai available"
+
+    result = rc.canary(source, run_client=client)
+    assert result["ok"]
+    request, = requests
+    env, = received
+    assert str(request.url) == env["OPENAI_BASE_URL"] + "/models"
+    assert request.headers["Authorization"] == "Bearer " + env["OPENAI_API_KEY"]
+    assert env["OPENAI_API_KEY"] == source["ROSALIND_API_KEY"]
+    assert "openai-organization" not in request.headers and "openai-project" not in request.headers
+    assert "OPENAI_ORG_ID" not in env and "OPENAI_PROJECT_ID" not in env
