@@ -481,6 +481,7 @@ gen-pages *args:
 gen-qc-dashboard: (_require-claw "kg_microbe_qc")
     PYTHONPATH={{claw_src}} uv run python \
       -m kg_microbe_qc --config conf/qc_config.yaml --output dashboard
+    uv run python scripts/render_qc_shell.py
 
 # Knowledge-gap scan (Europe PMC, free) via shared kg_microbe_kgscan in claw.
 # Dry-run by default → reports/knowledge_gap_scan.{json,md}. Pass `--apply` (and

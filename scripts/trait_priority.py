@@ -508,7 +508,7 @@ def render_html(rows: list[dict[str, Any]], meta: dict[str, Any], top: int) -> s
         "overflow-wrap:anywhere}.skip-link{position:absolute;left:-10000px}"
         ".skip-link:focus{position:static}a:focus-visible,.table-scroll:focus-visible{"
         "outline:3px solid #315a83;outline-offset:3px}"
-        ".table-scroll{max-width:100%;overflow-x:auto}"
+        ".table-scroll{max-width:100%;overflow-x:auto;overflow-wrap:normal}"
         "@media(max-width:600px){body{margin:1rem}}"
         "table{border-collapse:collapse;width:100%;min-width:60rem}"
         "caption{text-align:left;font-weight:600;padding:.5rem}th,td{padding:.35rem .5rem;"

@@ -568,3 +568,59 @@ def test_footer_licences_match_the_licence_files(footer_source):
     assert page.anchor(f"{GH}/LICENSE-CODE")[1] == terms["code"]
     assert f"Project data: {terms['data']}." in page.footer()
     assert f"Code: {terms['code']}." in page.footer()
+
+
+# -------------------------------------------------------------- responsive --
+
+MAP_TEMPLATES = ["map.html", "sequence-map.html", "umap.html", "graph.html"]
+
+
+@pytest.mark.parametrize("template", MAP_TEMPLATES)
+def test_map_plot_scales_to_its_container(template):
+    """A fixed-width SVG overflowed a 390 px viewport to 553 px (2026-10-25 review)."""
+    source = (TEMPLATES / template).read_text()
+    chain = re.search(r'append\("svg"\)(.*?);', source, re.S)
+    assert chain, "plot SVG creation not found"
+    assert '.attr("viewBox", "0 0 " + W + " " + H)' in chain.group(1)
+    assert '.style("width", "100%")' in chain.group(1)
+    assert '.style("height", "auto")' in chain.group(1)
+
+
+def test_facet_sidebar_is_not_pinned_over_content_on_narrow_screens():
+    """Stacked above the table or plot at 390 px, a sticky sidebar covered it while scrolling."""
+    css = (TEMPLATES / "style.css").read_text()
+    base = css.index(".facet-sidebar {\n  position: sticky;")
+    override = re.search(r"@media \(max-width: 860px\) \{\s*\.facet-sidebar \{ position: static;", css)
+    # Equal specificity, so the override only wins if it comes after the base rule.
+    assert override and override.start() > base
+
+
+@pytest.mark.parametrize("template", MAP_TEMPLATES)
+def test_map_data_table_scrolls_in_a_named_focusable_region(template):
+    html = template_environment().get_template(template).render(**page_context(template, ""))
+    match = re.search(r'<div class="data-table-scroll"([^>]*)>', html)
+    assert match
+    attrs = match.group(1)
+    assert 'role="region"' in attrs and 'tabindex="0"' in attrs and 'aria-label="' in attrs
+
+
+def test_dashboard_table_regions_keep_words_intact():
+    from render_qc_shell import RULE, render_shell as render_qc
+
+    shared = '<style>body {overflow-wrap:anywhere}\n</style><div class="table-scroll">Coverage</div>'
+    styled = render_qc(shared)
+    assert RULE in styled and styled.replace(RULE, "") == shared
+    assert render_qc(styled) == styled
+    with pytest.raises(ValueError):
+        render_qc(shared.replace("table-scroll", "changed"))
+    published = (ROOT / "dashboard/index.html").read_text()
+    assert render_qc(published) == published
+    priority = (ROOT / "app/dashboard/priority.html").read_text()
+    assert ".table-scroll{max-width:100%;overflow-x:auto;overflow-wrap:normal}" in priority
+
+
+def test_discussion_references_keep_words_intact():
+    css = (TEMPLATES / "discussions.css").read_text()
+    assert "main, .sidebar { overflow-wrap:normal; }" in css
+    assert ".card { overflow-x:auto; }" in css
+    assert (ROOT / "app/discussions/style.css").read_text() == css
