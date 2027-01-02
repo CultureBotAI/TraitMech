@@ -1,0 +1,24 @@
+{% set sources = placements | default({}) %}
+{% set direct = sources.values() | selectattr(0, "equalto", "Direct") | list | length %}
+<p class="meta">
+  <strong>{{ direct }} direct matches</strong> use the trait’s own graph node.
+  <strong>{{ sources | length - direct }} parent proxies</strong> use a parent node’s embedding.
+  Hover over a point or open the table to see which node was used.
+</p>
+<script>
+const PLACEMENTS = {{ sources | tojson }};
+
+function positionPlacement(event) {
+  const tip = document.getElementById("umap-tooltip");
+  tip.style.left = Math.min(event.clientX + 12, document.documentElement.clientWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = Math.max(8, event.clientY - tip.offsetHeight - 8) + "px";
+}
+
+function showPlacement(event, d) {
+  const tip = document.getElementById("umap-tooltip");
+  const [method, node, name] = PLACEMENTS[d.id];
+  tip.textContent = `${d.label}\n${d.id} · ${d.category}\n${method} · ${name} (${node})`;
+  tip.style.display = "block";
+  positionPlacement(event);
+}
+</script>

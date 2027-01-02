@@ -495,6 +495,29 @@ def _as_utc(raw: object) -> datetime | None:
     return parsed.astimezone(timezone.utc)
 
 
+def graph_placements(points: list[dict], matches: dict[str, dict]) -> dict[str, list[str]]:
+    """Describe the graph vector used for each plotted trait, keyed by trait ID."""
+    placements = {}
+    for point in points:
+        curie = point["id"]
+        match = matches.get(curie, {})
+        nodes = match.get("kgm_nodes", [])
+        if match.get("n_kgm_nodes") != 1 or len(nodes) != 1:
+            raise ValueError(f"Expected one graph node for {curie}")
+        node = nodes[0]
+        method = "direct_metpo" if node == curie else "parent_proxy"
+        if match["match_method"] != method or point.get("match_method") != method:
+            raise ValueError(f"Inconsistent graph match for {curie}")
+        source = matches.get(node, {})
+        name = source.get("label", "").strip()
+        if not name or source.get("kgm_nodes") != [node] or source.get("match_method") != "direct_metpo":
+            raise ValueError(f"Unknown source node {node} for {curie}")
+        if curie in placements:
+            raise ValueError(f"Duplicate graph point for {curie}")
+        placements[curie] = ["Direct" if node == curie else "Parent proxy", node, name]
+    return placements
+
+
 def load_match_table() -> dict[str, dict]:
     """Return {METPO CURIE → match-row dict}."""
     out: dict[str, dict] = {}
@@ -507,6 +530,8 @@ def load_match_table() -> dict[str, dict]:
             curie = (row.get("metpo_curie") or "").strip()
             if not curie:
                 continue
+            if curie in out:
+                raise ValueError(f"Duplicate graph match for {curie}")
             n = int(row.get("n_kgm_nodes") or 0)
             nodes = [n.strip() for n in (row.get("kgm_nodes") or "").split(";") if n.strip()]
             out[curie] = {
@@ -913,6 +938,7 @@ def render_pages(args: argparse.Namespace) -> int:
             root="",
             data_url="data/trait_umap.json",
             href_by_id=_json.dumps({p["id"]: page_path.get(p["id"], "") for p in umap_points}).replace("</", "<\\/"),
+            placements=graph_placements(umap_points, match_table),
             n_points=len(umap_points),
             metpo_version=metpo_version,
             generated_at=corpus_stamp,
@@ -937,6 +963,7 @@ def render_pages(args: argparse.Namespace) -> int:
             data_url="data/trait_graph.json",
             href_by_id=_json.dumps({p["id"]: page_path.get(p["id"], "") for p in graph_points}).replace("</", "<\\/"),
             graph_edges=_json.dumps(graph_edges).replace("</", "<\\/"),
+            placements=graph_placements(graph_points, match_table),
             n_points=len(graph_points),
             n_edges=len(graph_edges),
             metpo_version=metpo_version,

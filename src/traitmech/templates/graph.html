@@ -6,8 +6,8 @@
   <p class="tagline">Graphviz <strong>sfdp</strong> force-directed layout over
     <strong>{{ n_points }}</strong> trait points (layout k=15).
     The {{ n_edges }} visible links are
-    reciprocal relationships in the committed top-neighbor index. Hover for a
-    label; click to open the trait page.</p>
+    reciprocal relationships in the committed top-neighbor index. Select a point to open its trait page.</p>
+  {% include "graph_placement.html" %}
 </header>
 
 <div class="browse-layout">
@@ -23,14 +23,14 @@
 <p id="map-status" role="status">Loading map data…</p>
 <button id="map-retry" type="button" hidden>Retry loading map</button>
 <div id="umap-plot"></div>
-<div id="umap-tooltip" class="umap-tooltip"></div>
+<div id="umap-tooltip" class="umap-tooltip graph-tooltip"></div>
 
 <details class="data-table-details">
   <summary>View data as table</summary>
   <div class="data-table-actions"><a id="csv-download" hidden download="trait_graph.csv">Download CSV</a></div>
   <div class="data-table-scroll" role="region" tabindex="0" aria-label="Plotted points as a table">
     <table class="data-table" id="data-table">
-      <thead><tr><th>Label</th><th>CURIE</th><th>Category</th><th>Layout x</th><th>Layout y</th></tr></thead>
+      <thead><tr><th>Label</th><th>CURIE</th><th>Category</th><th>Placement</th><th>Node ID</th><th>Node name</th><th>Layout x</th><th>Layout y</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -83,8 +83,6 @@ function loadMap() {
         .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
-    const tooltip = d3.select("#umap-tooltip");
-
     const pointById = new Map(points.map(d => [d.id, d]));
     const links = g.selectAll("line.graph-edge").data(GRAPH_EDGES).join("line")
       .attr("class", "graph-edge")
@@ -104,14 +102,9 @@ function loadMap() {
       .attr("fill", d => color(d.category))
       .attr("opacity", 0.78)
       .style("cursor", "pointer")
-      .on("mouseover", (e, d) => {
-        tooltip.style("display", "block")
-          .html(`<strong>${esc(d.label)}</strong><br><span class="muted">${esc(d.id)} · ${esc(d.category)}</span>`);
-      })
-      .on("mousemove", (e) => {
-        tooltip.style("left", (e.pageX + 10) + "px").style("top", (e.pageY - 28) + "px");
-      })
-      .on("mouseout", () => tooltip.style("display", "none"))
+      .on("mouseover", showPlacement)
+      .on("mousemove", positionPlacement)
+      .on("mouseout", () => { document.getElementById("umap-tooltip").style.display = "none"; })
       .on("click", (e, d) => {
         const href = HREF_BY_ID[d.id];
         if (href) window.location.href = href;
@@ -212,11 +205,12 @@ function loadMap() {
         const label = href
           ? `<a href="${esc(href)}">${esc(d.label)}</a>` : esc(d.label);
         return `<tr><td>${label}</td><td>${esc(d.id)}</td><td>${esc(d.category)}</td>` +
+          `<td>${PLACEMENTS[d.id].map(esc).join("</td><td>")}</td>` +
           `<td class="num">${(+d.umap_x).toFixed(3)}</td><td class="num">${(+d.umap_y).toFixed(3)}</td></tr>`;
       }).join("");
       // Download CSV of the same data.
-      const csvRows = [["label", "id", "category", "x", "y"]].concat(
-        rows.map(d => [d.label, d.id, d.category, d.umap_x, d.umap_y]));
+      const csvRows = [["label", "id", "category", "placement", "node_id", "node_name", "x", "y"]].concat(
+        rows.map(d => [d.label, d.id, d.category, ...PLACEMENTS[d.id], d.umap_x, d.umap_y]));
       const csv = csvRows.map(r => r.map(v => {
         const s = String(v == null ? "" : v);
         return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
