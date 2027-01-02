@@ -41,6 +41,12 @@ def test_markup_and_yaml_folding_do_not_cause_a_false_miss():
     assert vs.classify(snippet, FRIEDMAN, vs.DEFAULT_THRESHOLD)[0] == "VERIFIED"
 
 
+def test_superscript_plus_matches_xml_but_not_a_missing_plus():
+    quote = "AbiV⁺ cells"
+    assert vs.classify(quote, "AbiV<sup>+</sup> cells", vs.DEFAULT_THRESHOLD)[0] == "VERIFIED"
+    assert vs.normalise(quote) != vs.normalise("AbiV cells")
+
+
 def test_interior_elision_is_flagged_as_a_near_miss():
     """The #620 defect: words removed from mid-quote, with no ellipsis marker.
 
