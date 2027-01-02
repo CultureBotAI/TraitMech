@@ -39,11 +39,15 @@ TIMESTAMP = "2026-09-19T03:43:00Z"
 PROFILES = ("pVip",)
 
 
+HMM_SNIPPETS = {
+    "pVip": "Viperin__pVip                                    | Viperin__pVip                                    | Viperin",
+}
+
+
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"Viperin__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {hmm:<48} | Viperin",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the Viperin model namespace."

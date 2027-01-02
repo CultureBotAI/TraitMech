@@ -40,11 +40,15 @@ TIMESTAMP = "2026-09-19T02:44:11Z"
 PROFILES = ("TmtA",)
 
 
+HMM_SNIPPETS = {
+    "TmtA": "Tiamat__TmtA                                     | Tiamat__TmtA                                     | Tiamat",
+}
+
+
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"Tiamat__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {hmm:<48} | Tiamat",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the Tiamat model namespace."

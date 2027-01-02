@@ -33,14 +33,18 @@ CURATOR = "codex"
 TIMESTAMP = "2026-09-19T06:05:05Z"
 
 PROFILES = ("TutA_VCA0446", "TutB_VCA0447")
-EMPTY_HMM_NAME = ""
+
+
+HMM_SNIPPETS = {
+    "TutA_VCA0446": "Toutatis__TutA_VCA0446                           |                                                  | Toutatis",
+    "TutB_VCA0447": "Toutatis__TutB_VCA0447                           |                                                  | Toutatis",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"Toutatis__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | Toutatis",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the Toutatis model namespace."

@@ -72,20 +72,15 @@ ARTICLE_REGISTRY_SNIPPET = (
 RULES_SNIPPET = (
     "RM\tRM_Type_IV\t1\t1\tRM_Type_IV__Type_IV_REases\t\t\t"
 )
-HMM_PROFILES = (
-    ("RM_Type_IV__FAM_0", "100"),
-    ("RM_Type_IV__FAM_1", "100"),
-    ("RM_Type_IV__FAM_2", "100"),
-    ("RM_Type_IV__Type_IV_01", "100"),
-    ("RM_Type_IV__Type_IV_03", "60"),
-    ("RM_Type_IV__Type_IV_05", "70"),
-    ("RM_Type_IV__Type_IV_21", "175"),
-    ("RM_Type_IV__Type_IV_22", "150"),
-)
-HMM_SNIPPET = "\n".join(
-    f"| {profile:<49}| {'':<49}| {'RM_Type_IV':<23}| "
-    f"{'Custom':<24}| {score:<7}|"
-    for profile, score in HMM_PROFILES
+HMM_SNIPPET = (
+    "| RM_Type_IV__FAM_0                                |                                                  | RM_Type_IV             | Custom                  | 100    |\n"
+    "| RM_Type_IV__FAM_1                                |                                                  | RM_Type_IV             | Custom                  | 100    |\n"
+    "| RM_Type_IV__FAM_2                                |                                                  | RM_Type_IV             | Custom                  | 100    |\n"
+    "| RM_Type_IV__Type_IV_01                           |                                                  | RM_Type_IV             | Custom                  | 100    |\n"
+    "| RM_Type_IV__Type_IV_03                           |                                                  | RM_Type_IV             | Custom                  | 60     |\n"
+    "| RM_Type_IV__Type_IV_05                           |                                                  | RM_Type_IV             | Custom                  | 70     |\n"
+    "| RM_Type_IV__Type_IV_21                           |                                                  | RM_Type_IV             | Custom                  | 175    |\n"
+    "| RM_Type_IV__Type_IV_22                           |                                                  | RM_Type_IV             | Custom                  | 150    |"
 )
 
 

@@ -57,12 +57,9 @@ HMM_PROFILES = (
     "TIR-III__TIR-III_A",
     "TIR-III__TIR-III_B",
 )
-HMM_SNIPPET = "\n".join(
-    f"| {profile:<49}| {'':<49}| {'TIR-III':<23}| {'Custom':<24}| {ga_cut:<7}|"
-    for profile, ga_cut in (
-        ("TIR-III__TIR-III_A", "100"),
-        ("TIR-III__TIR-III_B", "300"),
-    )
+HMM_SNIPPET = (
+    "| TIR-III__TIR-III_A                               |                                                  | TIR-III                | Custom                  | 100    |\n"
+    "| TIR-III__TIR-III_B                               |                                                  | TIR-III                | Custom                  | 300    |"
 )
 
 

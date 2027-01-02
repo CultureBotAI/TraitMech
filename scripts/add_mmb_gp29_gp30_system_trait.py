@@ -44,10 +44,16 @@ RULES_SNIPPET = (
 PROPOSAL = "proposals/metpo_traitmech_v174"
 
 
+HMM_SNIPPETS = {
+    "MMB_gp29_gp30__gp29": "MMB_gp29_gp30__gp29                              | MMB_gp29_gp30__gp29                              | MMB_gp29_gp30",
+    "MMB_gp29_gp30__gp30": "MMB_gp29_gp30__gp30                              | MMB_gp29_gp30__gp30                              | MMB_gp29_gp30",
+}
+
+
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{profile:<48} | {profile:<48} | {DEFENSEFINDER_SYSTEM}",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records an MMB gp29-gp30 "
             f"profile for {profile} in the MMB_gp29_gp30 model namespace."

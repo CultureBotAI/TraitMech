@@ -83,16 +83,9 @@ RULES_SNIPPET = (
     "PD-Lambda-3\tPD-Lambda-3\t2\t2\t"
     "PD-Lambda-3__PD-Lambda-3_A, PD-Lambda-3__PD-Lambda-3_B\t\t\t"
 )
-HMM_THRESHOLDS = {
-    "PD-Lambda-3__PD-Lambda-3_A": "20",
-    "PD-Lambda-3__PD-Lambda-3_B": "75",
-}
 HMM_ROWS = {
-    profile: (
-        f"| {profile:<49}| {profile:<49}| {'PD-Lambda-3':<23}| "
-        f"{'Custom':<24}| {threshold:<7}|"
-    )
-    for profile, threshold in HMM_THRESHOLDS.items()
+    "PD-Lambda-3__PD-Lambda-3_A": "| PD-Lambda-3__PD-Lambda-3_A                       | PD-Lambda-3__PD-Lambda-3_A                       | PD-Lambda-3            | Custom                  | 20     |",
+    "PD-Lambda-3__PD-Lambda-3_B": "| PD-Lambda-3__PD-Lambda-3_B                       | PD-Lambda-3__PD-Lambda-3_B                       | PD-Lambda-3            | Custom                  | 75     |",
 }
 
 

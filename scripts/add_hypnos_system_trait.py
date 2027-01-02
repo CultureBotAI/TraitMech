@@ -39,11 +39,8 @@ TIMESTAMP = "2026-09-20T13:10:22Z"
 
 IDENTIFIER = "traitmech:000309"
 PROPOSAL = "proposals/metpo_traitmech_v186"
-SYSTEM = "Hypnos"
 SLUG = "hypnos"
-HMM = "Hypnos__HyoA"
 PROFILE = "HyoA"
-EMPTY_HMM_NAME = ""
 
 
 def article_registry_evidence() -> dict[str, str]:
@@ -64,7 +61,7 @@ def article_registry_evidence() -> dict[str, str]:
 def hmm_inventory_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{HMM:<48} | {EMPTY_HMM_NAME:<48} | {SYSTEM}",
+        "snippet": "Hypnos__HyoA                                     |                                                  | Hypnos",
         "notes": (
             "The DefenseFinder HMM inventory records Hypnos__HyoA in the "
             "Hypnos model namespace."

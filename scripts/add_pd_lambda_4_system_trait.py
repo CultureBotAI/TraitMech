@@ -85,11 +85,8 @@ PROFILES = {
     "PD-Lambda-4__PD-Lambda-4_B": "20",
 }
 HMM_ROWS = {
-    profile: (
-        f"| {profile:<49}| {profile:<49}| {'PD-Lambda-4':<23}| "
-        f"{'Custom':<24}| {cut:<7}|"
-    )
-    for profile, cut in PROFILES.items()
+    "PD-Lambda-4__PD-Lambda-4_A": "| PD-Lambda-4__PD-Lambda-4_A                       | PD-Lambda-4__PD-Lambda-4_A                       | PD-Lambda-4            | Custom                  | 400    |",
+    "PD-Lambda-4__PD-Lambda-4_B": "| PD-Lambda-4__PD-Lambda-4_B                       | PD-Lambda-4__PD-Lambda-4_B                       | PD-Lambda-4            | Custom                  | 20     |",
 }
 
 

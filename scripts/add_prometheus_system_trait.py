@@ -42,13 +42,12 @@ SYSTEM = "Prometheus"
 SLUG = "prometheus"
 HMM = "Prometheus__ProA"
 PROPOSAL = "proposals/metpo_traitmech_v168"
-EMPTY_HMM_NAME = ""
 
 
 def hmm_inventory_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{HMM:<48} | {EMPTY_HMM_NAME:<48} | {SYSTEM}",
+        "snippet": "Prometheus__ProA                                 |                                                  | Prometheus",
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{HMM} in the {SYSTEM} model namespace."

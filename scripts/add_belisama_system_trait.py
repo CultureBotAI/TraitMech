@@ -33,14 +33,12 @@ CURATOR = "codex"
 TIMESTAMP = "2026-09-19T07:01:47Z"
 
 PROFILE = "VCA0458"
-EMPTY_HMM_NAME = ""
 
 
 def hmm_inventory_evidence() -> dict[str, str]:
-    hmm = f"Belisama__{PROFILE}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | Belisama",
+        "snippet": "Belisama__VCA0458                                |                                                  | Belisama",
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{PROFILE} in the Belisama model namespace."

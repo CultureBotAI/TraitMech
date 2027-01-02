@@ -38,16 +38,13 @@ IDENTIFIER = "traitmech:000295"
 SYSTEM = "Charlie gp32"
 DEFENSEFINDER_SYSTEM = "Charlie_gp32"
 SLUG = "charlie_gp32"
-PROFILE_ROW = "Charlie_gp32__gp32"
 PROPOSAL = "proposals/metpo_traitmech_v172"
 
 
 def hmm_inventory_evidence() -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": (
-            f"{PROFILE_ROW:<48} | {PROFILE_ROW:<48} | {DEFENSEFINDER_SYSTEM}"
-        ),
+        "snippet": "Charlie_gp32__gp32                               | Charlie_gp32__gp32                               | Charlie_gp32",
         "notes": (
             "The DefenseFinder HMM inventory records gp32 in the "
             "Charlie_gp32 model namespace."

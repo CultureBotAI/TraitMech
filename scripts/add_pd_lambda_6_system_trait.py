@@ -77,8 +77,7 @@ RULES_SNIPPET = (
 )
 PROFILE = "PD-Lambda-6__PD-Lambda-6"
 HMM_ROW = (
-    f"| {PROFILE:<49}| {PROFILE:<49}| {'PD-Lambda-6':<23}| "
-    f"{'Custom':<24}| {'20':<7}|"
+    "| PD-Lambda-6__PD-Lambda-6                         | PD-Lambda-6__PD-Lambda-6                         | PD-Lambda-6            | Custom                  | 20     |"
 )
 
 

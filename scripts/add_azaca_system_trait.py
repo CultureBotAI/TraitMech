@@ -38,13 +38,17 @@ CURATOR = "codex"
 TIMESTAMP = "2026-09-18T21:21:49Z"
 
 
+HMM_SNIPPETS = {
+    "ZacA": "Azaca__ZacA                                      | Azaca__ZacA                                      | Azaca",
+    "ZacB": "Azaca__ZacB                                      | Azaca__ZacB                                      | Azaca",
+    "ZacC": "Azaca__ZacC                                      | Azaca__ZacC                                      | Azaca",
+}
+
+
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": (
-            f"Azaca__{profile}                                      | "
-            f"Azaca__{profile}                                      | Azaca"
-        ),
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             f"The DefenseFinder HMM inventory records {profile} as an "
             "Azaca profile."

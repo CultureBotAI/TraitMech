@@ -39,10 +39,16 @@ DSR_I_RULES_SNIPPET = "Dsr\tDsr_I\t1\t1\tDsr_I__Dsr1"
 DSR_II_RULES_SNIPPET = "Dsr\tDsr_II\t1\t1\tDsr_II__Dsr2"
 
 
+HMM_SNIPPETS = {
+    "Dsr_I__Dsr1": "Dsr_I__Dsr1                                      | Dsr_I__Dsr1                                      | Dsr_I",
+    "Dsr_II__Dsr2": "Dsr_II__Dsr2                                     | Dsr_II__Dsr2                                     | Dsr_II",
+}
+
+
 def hmm_inventory_evidence(profile: str, subtype: str, component: str) -> dict[str, str]:
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{profile:<48} | {profile:<48} | {subtype}",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             f"The DefenseFinder HMM inventory records the {component} profile in "
             f"the {subtype} model namespace."

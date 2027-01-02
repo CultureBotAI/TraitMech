@@ -91,16 +91,9 @@ ARTICLE_REGISTRY_SNIPPET = (
     "offensive tools"
 )
 RULES_SNIPPET = "GAPS4\tGAPS4\t2\t2\tGAPS4__GAPS4a, GAPS4__GAPS4b\t\t\t"
-HMM_THRESHOLDS = {
-    "GAPS4__GAPS4a": "20",
-    "GAPS4__GAPS4b": "20",
-}
 HMM_ROWS = {
-    profile: (
-        f"| {profile:<49}| {profile:<49}| {'GAPS4':<23}| "
-        f"{'Custom':<24}| {threshold:<7}|"
-    )
-    for profile, threshold in HMM_THRESHOLDS.items()
+    "GAPS4__GAPS4a": "| GAPS4__GAPS4a                                    | GAPS4__GAPS4a                                    | GAPS4                  | Custom                  | 20     |",
+    "GAPS4__GAPS4b": "| GAPS4__GAPS4b                                    | GAPS4__GAPS4b                                    | GAPS4                  | Custom                  | 20     |",
 }
 
 

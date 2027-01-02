@@ -33,14 +33,17 @@ CURATOR = "codex"
 TIMESTAMP = "2026-09-19T05:02:55Z"
 
 PROFILES = ("VCA0396",)
-EMPTY_HMM_NAME = ""
+
+
+HMM_SNIPPETS = {
+    "VCA0396": "Taranis__VCA0396                                 |                                                  | Taranis",
+}
 
 
 def hmm_inventory_evidence(profile: str) -> dict[str, str]:
-    hmm = f"Taranis__{profile}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | Taranis",
+        "snippet": HMM_SNIPPETS[profile],
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{profile} in the Taranis model namespace."

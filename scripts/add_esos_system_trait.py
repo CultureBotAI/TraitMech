@@ -33,14 +33,12 @@ CURATOR = "codex"
 TIMESTAMP = "2026-09-19T14:36:48Z"
 
 PROFILE = "VCA0450"
-EMPTY_HMM_NAME = ""
 
 
 def hmm_inventory_evidence() -> dict[str, str]:
-    hmm = f"Esos__{PROFILE}"
     return {
         "reference": DEFENSEFINDER_HMMS,
-        "snippet": f"{hmm:<48} | {EMPTY_HMM_NAME:<48} | Esos",
+        "snippet": "Esos__VCA0450                                    |                                                  | Esos",
         "notes": (
             "The DefenseFinder HMM inventory records "
             f"{PROFILE} in the Esos model namespace."

@@ -1,5 +1,6 @@
 """Check offline against literal excerpts of the inventory cited by the records."""
 
+import ast
 import runpy
 from pathlib import Path
 
@@ -23,7 +24,10 @@ def inventory_quotes(value):
             yield from inventory_quotes(entry)
 
 
-@pytest.mark.parametrize("name,count", [("menshen", 3), ("olokun", 2), ("rosmerta", 2), ("shango", 3)])
+@pytest.mark.parametrize(
+    "name,count",
+    [("menshen", 3), ("olokun", 2), ("rosmerta", 2), ("shango", 3), ("tgvab", 6), ("disarm2", 8)],
+)
 def test_inventory_quotes_match_both_source_and_writer(name, count):
     path = ROOT / f"data/traits/genomics/{name}_system.yaml"
     record = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -33,3 +37,18 @@ def test_inventory_quotes_match_both_source_and_writer(name, count):
     assert quotes == list(inventory_quotes(writer["RECORD"]))
     for quote in quotes:
         assert quote and quote in EXCERPTS
+
+
+def test_inventory_writers_do_not_pad_table_cells():
+    """Copy a literal source span, even when the second column is empty."""
+    padded = []
+    for path in sorted((ROOT / "scripts").glob("add_*_system_trait.py")):
+        source = path.read_text(encoding="utf-8")
+        if "Liste_hmm_system.md" not in source:
+            continue
+        for part in ast.walk(ast.parse(source)):
+            if isinstance(part, ast.JoinedStr):
+                text = ast.unparse(part)
+                if "|" in text and (":<" in text or "   |" in text):
+                    padded.append(f"{path.name}:{part.lineno}")
+    assert not padded
