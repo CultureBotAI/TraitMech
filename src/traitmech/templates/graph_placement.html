@@ -1,8 +1,8 @@
 {% set sources = placements | default({}) %}
 {% set direct = sources.values() | selectattr(0, "equalto", "Direct") | list | length %}
 <p class="meta">
-  <strong>{{ direct }} direct matches</strong> use the trait’s own graph node.
-  <strong>{{ sources | length - direct }} parent proxies</strong> use a parent node’s embedding.
+  <strong>{{ direct }} {{ "trait" if direct == 1 else "traits" }}</strong> {{ "uses its" if direct == 1 else "use their" }} own graph data.
+  For the <strong>other {{ sources | length - direct }}</strong>, this view uses data from the nearest broader trait it can match, up to four levels higher.
   Hover over a point or open the table to see which node was used.
 </p>
 <script>

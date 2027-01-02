@@ -514,7 +514,7 @@ def graph_placements(points: list[dict], matches: dict[str, dict]) -> dict[str, 
             raise ValueError(f"Unknown source node {node} for {curie}")
         if curie in placements:
             raise ValueError(f"Duplicate graph point for {curie}")
-        placements[curie] = ["Direct" if node == curie else "Parent proxy", node, name]
+        placements[curie] = ["Direct" if node == curie else "Borrowed from broader trait", node, name]
     return placements
 
 

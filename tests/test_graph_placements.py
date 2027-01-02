@@ -31,14 +31,16 @@ def test_only_plotted_traits_count_and_both_views_disclose_the_source(mapping, t
     placements = pages.graph_placements(points, mapping)
     html = pages.template_environment().get_template(template).render(
         placements=placements, n_points=len(points), n_edges=0, href_by_id="{}", graph_edges="[]")
-    assert "1 direct" in html and "2 parent proxies" in html
+    assert "<strong>1 trait</strong> uses its own graph data" in html
+    assert "For the <strong>other 2</strong>" in html
+    assert "nearest broader trait it can match, up to four levels higher" in html
     data = re.search(r"const PLACEMENTS = (.*);", html)[1]
     assert "</script>" not in data
     name = 'A, "parent" </script>'
     assert json.loads(data) == {
         "M:1": ["Direct", "M:1", name],
-        "T:2": ["Parent proxy", "M:1", name],
-        "T:3": ["Parent proxy", "M:1", name],
+        "T:2": ["Borrowed from broader trait", "M:1", name],
+        "T:3": ["Borrowed from broader trait", "M:1", name],
     }
     assert "<th>Placement</th><th>Node ID</th><th>Node name</th>" in html
     assert '["label", "id", "category", "placement", "node_id", "node_name", "x", "y"]' in html
@@ -70,5 +72,8 @@ def test_published_graph_discloses_every_plotted_node(view):
     points = json.loads((ROOT / f"pages/data/trait_{view}.json").read_text())
     placements = json.loads(re.search(r"const PLACEMENTS = (.*);", html)[1])
     assert placements == pages.graph_placements(points, pages.load_match_table())
+    direct = sum(node == trait for trait, (_, node, _) in placements.items())
+    assert f"<strong>{direct} traits</strong> use their own graph data" in html
+    assert f"For the <strong>other {len(points) - direct}</strong>" in html
     for curie in ("traitmech:000211", "traitmech:000212"):
-        assert placements[curie] == ["Parent proxy", "METPO:1000188", "quality"]
+        assert placements[curie] == ["Borrowed from broader trait", "METPO:1000188", "quality"]
