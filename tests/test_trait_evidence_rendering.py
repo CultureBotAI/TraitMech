@@ -105,6 +105,16 @@ def test_unknown_or_unsafe_references_stay_unlinked(reference):
         assert str(reference) in "".join(page.text)
 
 
+def test_long_url_breaks_leave_link_text_and_escaped_prose_intact():
+    url = "https://example.org/" + "a" * 48 + "?x=1&y=2"
+    notes = f"<img> See {url} and the citation key."
+    page = Page(render({"evidence": [{"reference": url, "notes": notes}]}), evidence_only=True)
+    assert notes in "".join(page.text)
+    assert [attrs["href"] for tag, attrs in page.tags if tag == "a"] == [url]
+    assert not any(tag == "img" for tag, _ in page.tags)
+    assert sum(tag == "wbr" for tag, _ in page.tags) >= 2
+
+
 def test_graph_free_evidence_is_visible_and_html_is_escaped():
     reference = "UNKNOWN:<img src=x onerror=alert(1)>"
     snippet = '<script>alert("snippet")</script> & literal source'
