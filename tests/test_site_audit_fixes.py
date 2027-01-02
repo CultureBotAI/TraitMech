@@ -61,6 +61,13 @@ def test_discussions_shell_is_idempotent_and_preserves_browser_payload():
     assert result.count('../../pages/browse.html') == 1
     assert '../../pages/theme-toggle.js' in result
     assert 'https://culturebotai.github.io/mechs/' in result
+    footer = result.split("<footer>")[-1].split("</footer>")[0]
+    assert result.count("<footer>") == 1
+    assert '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>' in footer
+    assert '<a href="https://opensource.org/licenses/BSD-3-Clause">BSD-3-Clause</a>' in footer
+    assert "third-party source terms apply" in footer
+    with pytest.raises(ValueError, match="template changed"):
+        render_shell(raw.replace("</body>", ""))
     with pytest.raises(ValueError, match="template changed"):
         render_shell('<html><head></head><body>Unexpected layout</body></html>')
 

@@ -17,17 +17,23 @@ END = "<!-- /TraitMech shell -->"
 
 def render_shell(text: str) -> str:
     text = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", text, flags=re.S)
-    if text.count("</head>") != 1 or text.count('<nav aria-label="Project navigation">') != 1:
-        raise ValueError("Shared discussions template changed: check head/navigation anchors")
+    anchors = ("</head>", '<nav aria-label="Project navigation">', "</body>")
+    if any(text.count(anchor) != 1 for anchor in anchors):
+        raise ValueError("Shared discussions template changed: check head, navigation and body anchors")
     head = (f'{START}\n<link rel="stylesheet" href="style.css">\n'
             '<script src="../../pages/theme-toggle.js"></script>\n'
             f'{END}\n')
     navigation = (f'{START}<a href="../../pages/index.html">TraitMech Home</a> · '
                   f'<a href="../../pages/browse.html">Browse</a> · {END}')
+    footer = (f'{START}\n<footer>\n'
+              '  Project data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·\n'
+              '  code: <a href="https://opensource.org/licenses/BSD-3-Clause">BSD-3-Clause</a> ·\n'
+              '  third-party source terms apply\n'
+              f'</footer>\n{END}\n')
     return text.replace('</head>', head + '</head>').replace(
         '<nav aria-label="Project navigation">',
         '<nav aria-label="Project navigation">' + navigation,
-    )
+    ).replace('</body>', footer + '</body>')
 
 
 def main() -> int:
