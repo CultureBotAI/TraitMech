@@ -650,3 +650,30 @@ def test_published_not_found_page_matches_the_template(tmp_path):
     generated = tmp_path / "404.html"
     write_html(generated, renderer.render_not_found(template_environment()))
     assert generated.read_bytes() == (ROOT / "404.html").read_bytes()
+
+
+def assert_keyboard_skip(html: str):
+    page = Page(html)
+    attrs, label = page.anchors[0]
+    assert label.startswith("Skip to "), label
+    href = attrs["href"]
+    assert href.startswith("#") and len(href) > 1
+    assert html.count(f'id="{href[1:]}"') == 1
+    main = re.search(r"<main\b[^>]*>", html).group()
+    assert f'id="{href[1:]}"' in main and 'tabindex="-1"' in main
+    first = re.search(r"<(?:a\s|button\b|input\b|select\b|textarea\b)[^>]*>", html)
+    assert f'href="{href}"' in first.group()
+    assert first.start() < html.index("<nav")
+
+
+@pytest.mark.parametrize("template,root", PAGE_TYPES + [("404.html", "/TraitMech/pages/")])
+def test_first_tab_skips_navigation(template, root):
+    html = template_environment().get_template(template).render(**page_context(template, root))
+    assert_keyboard_skip(html)
+
+
+@pytest.mark.parametrize("name", [
+    "app/discussions/index.html", "app/dashboard/priority.html", "dashboard/index.html",
+])
+def test_standalone_navigation_can_be_skipped(name):
+    assert_keyboard_skip((ROOT / name).read_text())

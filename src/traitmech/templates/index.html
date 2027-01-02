@@ -40,6 +40,9 @@
        color:var(--ink);background:var(--pastel-b);line-height:1.55}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
+  .skip-link{position:fixed;left:1rem;top:-5rem;z-index:2100;background:var(--card);
+             color:var(--ink);border:2px solid currentColor;padding:.5rem .75rem}
+  .skip-link:focus{top:.5rem}
   .hero{background:linear-gradient(135deg,var(--pastel-a),var(--pastel-b));
         padding:64px 24px 52px;text-align:center;border-bottom:1px solid var(--line)}
   .hero h1{margin:0 0 .2em;font-size:2.7rem;letter-spacing:-.02em}
@@ -133,6 +136,7 @@
 </style>
 </head>
 <body>
+{% include "skip_link.html" %}
   <header class="hero">
     <nav class="hero-nav" aria-label="Main navigation">
       <a href="browse.html">Browse</a>
@@ -157,7 +161,7 @@
       <a class="stat" href="umap.html"><b>{{ embedding_coverage_pct }}%</b><span>embedded</span></a>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="main-content" tabindex="-1">
     <div class="cards">
       <div class="card">
         <div class="ic">&#128270;</div>
