@@ -6191,9 +6191,9 @@ window.searchData = [
  {
   "discussion_id": "lsoab-rnlab-orthology-and-uniprot",
   "prompt": "Curate taxon-paired UniProt examples for LsoA/LsoB and distinguish from chromosomal RnlAB.",
-  "kind": "KNOWLEDGE_GAP",
+  "kind": "CURATION_TODO",
   "status": "OPEN",
-  "is_gap": "Knowledge gap",
+  "is_gap": "Other discussion",
   "source_name": "LsoAB system",
   "source_id": "traitmech:000738",
   "source_file": "lsoab_system.yaml",
@@ -7483,6 +7483,23 @@ window.searchData = [
   "evidence_refs": [],
   "posed_by": "antigravity",
   "page_url": "../../pages/traits/genomics/phd_doc_system.html#phd-doc-archaeal-antiviral-scope"
+ },
+ {
+  "discussion_id": "phd-doc-archaeal-antiviral-scope-curation",
+  "prompt": "Taxon-specific UniProt protein examples remain to be curated in a follow-up mechanistic pass.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "Phd-Doc system",
+  "source_id": "traitmech:000737",
+  "source_file": "phd_doc_system.yaml",
+  "attaches_to": [],
+  "rationale": "",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/genomics/phd_doc_system.html#phd-doc-archaeal-antiviral-scope-curation"
  },
  {
   "discussion_id": "phosphorothioate-subfamily-split-gap",
@@ -8855,9 +8872,9 @@ window.searchData = [
  {
   "discussion_id": "type-i-rm-profile-interpretation-gap",
   "prompt": "Resolve the accession-level relationships between DefenseFinder RM Type I custom methyltransferase, restriction-endonuclease, and specificity-subunit profiles and characterized HsdR, HsdM, and HsdS families before minting narrower Type I protein or custom-profile traits.",
-  "kind": "KNOWLEDGE_GAP",
+  "kind": "CURATION_TODO",
   "status": "OPEN",
-  "is_gap": "Knowledge gap",
+  "is_gap": "Other discussion",
   "source_name": "type I restriction-modification system",
   "source_id": "traitmech:000494",
   "source_file": "type_i_restriction_modification_system.yaml",
@@ -8881,9 +8898,9 @@ window.searchData = [
  {
   "discussion_id": "type-ii-rm-profile-interpretation-gap",
   "prompt": "Resolve the accession-level relationships between DefenseFinder RM_Type_II custom methyltransferase and restriction-endonuclease profiles, characterized Type II enzyme families, and Type IIG subclass boundaries before minting narrower Type II protein or custom-profile traits.",
-  "kind": "KNOWLEDGE_GAP",
+  "kind": "CURATION_TODO",
   "status": "OPEN",
-  "is_gap": "Knowledge gap",
+  "is_gap": "Other discussion",
   "source_name": "type II restriction-modification system",
   "source_id": "traitmech:000493",
   "source_file": "type_ii_restriction_modification_system.yaml",
@@ -8906,9 +8923,9 @@ window.searchData = [
  {
   "discussion_id": "type-iig-rm-profile-interpretation-gap",
   "prompt": "Resolve the accession-level relationships between DefenseFinder RM_Type_IIG custom profiles, characterized BpuSI- or Tth111II-like enzymes, and companion methyltransferases before minting narrower Type IIG protein or subfamily traits.",
-  "kind": "KNOWLEDGE_GAP",
+  "kind": "CURATION_TODO",
   "status": "OPEN",
-  "is_gap": "Knowledge gap",
+  "is_gap": "Other discussion",
   "source_name": "type IIG restriction-modification system",
   "source_id": "traitmech:000375",
   "source_file": "type_iig_restriction_modification_system.yaml",
@@ -8928,11 +8945,28 @@ window.searchData = [
   "page_url": "../../pages/traits/genomics/type_iig_restriction_modification_system.html#type-iig-rm-profile-interpretation-gap"
  },
  {
+  "discussion_id": "type-iig-rm-profile-interpretation-gap-question",
+  "prompt": "Which companion methyltransferases are required in the Type IIG systems discussed here?",
+  "kind": "OPEN_QUESTION",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "type IIG restriction-modification system",
+  "source_id": "traitmech:000375",
+  "source_file": "type_iig_restriction_modification_system.yaml",
+  "attaches_to": [],
+  "rationale": "",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/genomics/type_iig_restriction_modification_system.html#type-iig-rm-profile-interpretation-gap-question"
+ },
+ {
   "discussion_id": "type-iii-rm-profile-interpretation-gap",
   "prompt": "Resolve the accession-level relationships between DefenseFinder RM_Type_III custom methyltransferase and restriction-endonuclease profiles and characterized Mod and Res families before minting narrower Type III protein or custom-profile traits.",
-  "kind": "KNOWLEDGE_GAP",
+  "kind": "CURATION_TODO",
   "status": "OPEN",
-  "is_gap": "Knowledge gap",
+  "is_gap": "Other discussion",
   "source_name": "type III restriction-modification system",
   "source_id": "traitmech:000495",
   "source_file": "type_iii_restriction_modification_system.yaml",
@@ -8955,9 +8989,9 @@ window.searchData = [
  {
   "discussion_id": "type-iv-rm-profile-interpretation-gap",
   "prompt": "Resolve the accession-level relationships between DefenseFinder RM_Type_IV custom Type_IV_REases profiles and the characterized McrA family before minting narrower Type IV custom-profile traits.",
-  "kind": "KNOWLEDGE_GAP",
+  "kind": "CURATION_TODO",
   "status": "OPEN",
-  "is_gap": "Knowledge gap",
+  "is_gap": "Other discussion",
   "source_name": "type IV modification-dependent restriction system",
   "source_id": "traitmech:000496",
   "source_file": "type_iv_modification_dependent_restriction_system.yaml",
@@ -18967,13 +19001,14 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 957,
- "total_knowledge_gaps": 538,
+ "total_discussions": 959,
+ "total_knowledge_gaps": 532,
  "total_source_entries": 672,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
-  "KNOWLEDGE_GAP"
+  "KNOWLEDGE_GAP",
+  "OPEN_QUESTION"
  ]
 };
 window.repoName = "TraitMech";

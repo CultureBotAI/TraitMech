@@ -12,20 +12,55 @@ from traitmech.validation.write_validated import write_validated_trait
 TABLE = Path(__file__).with_suffix(".tsv")
 
 
+# These two prompts separate questions already present in the original text.
+SEPARATE_PROMPTS = {
+    "type-iig-rm-profile-interpretation-gap": "Which companion methyltransferases are required in the Type IIG systems discussed here?",
+    "phd-doc-archaeal-antiviral-scope": "Taxon-specific UniProt protein examples remain to be curated in a follow-up mechanistic pass.",
+}
+
+
 def classify(record, row, timestamp):
-    (item,) = (d for d in record["discussions"] if d["discussion_id"] == row["discussion"])
+    discussions = record["discussions"]
+    original_id = row["discussion"]
+    (item,) = (d for d in discussions if d["discussion_id"] == original_id)
     disposition = row["disposition"]
-    if disposition not in {"curation", "resolved"}:
+    if disposition not in {"curation", "resolved", "separate-question", "separate-todo"}:
         raise ValueError(f"Unknown disposition: {disposition}")
-    if item["kind"] == "CURATION_TODO":
-        if (
-            disposition == "curation"
-            or item.get("resolution_note") == row["reason"]
-            and item["status"] == "RESOLVED"
-        ):
+
+    if disposition.startswith("separate-"):
+        question = disposition == "separate-question"
+        new_id = original_id + ("-question" if question else "-curation")
+        new_kind = "OPEN_QUESTION" if question else "CURATION_TODO"
+        prompt = SEPARATE_PROMPTS[original_id]
+        existing = next((d for d in discussions if d["discussion_id"] == new_id), None)
+        if existing:
+            if existing["kind"] != new_kind or existing["prompt"] != prompt:
+                raise ValueError(f"Recheck the existing discussion {new_id}")
             return False
+        if (item["kind"], item["status"]) != ("KNOWLEDGE_GAP", "OPEN"):
+            raise ValueError(f"Recheck the disposition of {original_id}")
+        discussions.append(
+            dict(
+                discussion_id=new_id,
+                kind=new_kind,
+                status="OPEN",
+                prompt=prompt,
+                notes=row["reason"],
+                posed_by="codex",
+                posed_date=timestamp[:10],
+            )
+        )
+        if question:
+            item["kind"] = "CURATION_TODO"
+        return True
+
+    if item["kind"] == "CURATION_TODO" and (
+        disposition == "curation"
+        or (item.get("resolution_note") == row["reason"] and item["status"] == "RESOLVED")
+    ):
+        return False
     if (item["kind"], item["status"]) != ("KNOWLEDGE_GAP", "OPEN"):
-        raise ValueError(f"Recheck the disposition of {row['discussion']}")
+        raise ValueError(f"Recheck the disposition of {original_id}")
     item["kind"] = "CURATION_TODO"
     if disposition == "resolved":
         item.update(status="RESOLVED", resolution_note=row["reason"], resolved_date=timestamp[:10])
