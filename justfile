@@ -466,11 +466,11 @@ finalize-metpo-2026-06-12-review *args:
 # 3. Full-corpus BGE text embeddings + PaCMAP 2D projection (corpus_map.json)
 # 4. ESM-2 pLM sequence embedding map (sequence_map.json)
 build-embeddings:
-    uv run --with pacmap --with scikit-learn python scripts/build_embedding_index.py
+    uv run --extra embeddings --with scikit-learn python scripts/build_embedding_index.py
     uv run --with scikit-learn python scripts/build_embedding_index.py --method sfdp --umap-out data/embeddings/trait_graph.json --skip-vendor
     uv run --with sentence-transformers --with torch python scripts/embed_records.py
-    uv run --with pacmap --with numpy python scripts/embed_map.py
-    uv run --with pacmap --with torch --with transformers --with numpy python scripts/build_sequence_map.py
+    uv run --extra embeddings --with numpy python scripts/embed_map.py
+    uv run --extra embeddings --with torch --with transformers --with numpy python scripts/build_sequence_map.py
 
 # Render per-trait HTML pages + category indexes + landing into pages/.
 gen-pages *args:

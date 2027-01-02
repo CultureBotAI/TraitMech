@@ -76,6 +76,13 @@ Use `just validate-all` or `just validate-strict` for closed-schema corpus
 validation; `validate-all` delegates to the strict implementation. Treat a
 non-zero exit as a real failure.
 
+## Source catalogue
+
+When you evaluate a new data source or change how TraitMech uses one, update
+[download.yaml](download.yaml) in the same change. Record its name, source ID,
+URL, license and status. For a seeded source, also name its seeding script.
+Run `just sources-check` to check the catalogue locally. `just qc` includes this check.
+
 ## Research and generated artifacts
 
 Research under `research/` is tracked provenance because recreating it may cost
