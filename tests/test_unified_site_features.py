@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 import pytest
 import yaml
@@ -42,6 +44,7 @@ class Page(HTMLParser):
         self.footer_text: list[str] = []
         self.text: list[str] = []
         self.ids: set[str] = set()
+        self.scripts: list[str] = []
         self.tags: list[str] = []
         self._open: list[tuple[dict, list[str]]] = []
         self._footer = 0
@@ -50,6 +53,8 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append(tag)
+        if tag == "script" and "src" in attrs:
+            self.scripts.append(attrs["src"])
         if attrs.get("id"):
             self.ids.add(attrs["id"])
         if tag == "footer":
@@ -401,9 +406,36 @@ def test_sibling_links_in_renderer_sources_use_verified_routes():
     assert {path: urls for path, urls in found.items() if urls} == {}
 
 
+def built_pages():
+    return [*ROOT.glob("*.html"), *(ROOT / "pages").rglob("*.html"),
+            *(ROOT / "app").rglob("*.html"), *(ROOT / "dashboard").rglob("*.html")]
+
+
+def test_every_built_page_loads_scripts_from_this_site():
+    site = "https://culturebotai.github.io/TraitMech/"
+    for path in built_pages():
+        page = site + path.relative_to(ROOT).as_posix()
+        for src in Page(path.read_text()).scripts:
+            url = urljoin(page, src)
+            assert url.startswith(site), (path, src)
+            assert (ROOT / urlsplit(url.removeprefix(site)).path).is_file(), (path, src)
+
+
+def test_traits_load_the_published_dagre_only_for_graphs():
+    trait = {"identifier": "traitmech:000001"}
+    script = "../../dagre-0.8.5.min.js"
+    assert script in render_trait(trait, graph_with_groundings("CHEBI:1")).scripts
+    assert script not in render_trait(trait).scripts
+    # SHA-256 of dist/dagre.min.js and LICENSE from the npm dagre 0.8.5 archive.
+    for name, digest in {
+        "dagre-0.8.5.min.js": "62eb9787ccfdbdf4148d4d99d31dbf9ee4770eafee81e637d759b52aac22cd51",
+        "dagre-0.8.5.LICENSE.txt": "6a349742a6cb219d5a2fc8d0844f6d89a6efc62e20c664450d884fc7ff2d6015",
+    }.items():
+        assert hashlib.sha256((ROOT / "pages" / name).read_bytes()).hexdigest() == digest
+
+
 def test_every_sibling_link_in_the_built_site_uses_a_verified_route():
-    built = [*ROOT.glob("*.html"), *(ROOT / "pages").rglob("*.html"),
-             *(ROOT / "app").rglob("*.html"), *(ROOT / "dashboard").rglob("*.html")]
+    built = built_pages()
     assert {"index.html", "app/dashboard/priority.html", "dashboard/index.html",
             "app/discussions/index.html"} <= {p.relative_to(ROOT).as_posix() for p in built}
     assert len(built) > 1100

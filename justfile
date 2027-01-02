@@ -990,6 +990,8 @@ audit-derived-reports:
       cat "$tmp/gen.log" >&2
       exit 1
     fi
+    # These files ship with the site and are maintained outside the renderer.
+    site_assets=(d3.v7.min.js dagre-0.8.5.min.js dagre-0.8.5.LICENSE.txt theme-toggle.js)
     if [ ! -d pages ]; then
       echo "  MISSING pages/ — the renderer produced output, the repo has none" >&2
       stale_pages=1
@@ -1001,7 +1003,7 @@ audit-derived-reports:
       # their deletion. The per-asset loop below only runs when pages/ exists,
       # so name them here. The restore line prints above the git add, which is
       # the ordering that makes this safe to follow top to bottom.
-      lost_assets=" pages/d3.v7.min.js pages/theme-toggle.js"
+      lost_assets="$(printf ' pages/%s' "${site_assets[@]}")"
       fail=1
       pages_diff=""
     else
@@ -1045,11 +1047,8 @@ audit-derived-reports:
         fail=1
       fi
     fi
-    # Excusing these two from the diff is not the same as tolerating their
-    # absence: the renderer never emits them, so nothing else would notice if
-    # they were deleted, and umap.html/graph.html break without d3. Require
-    # them explicitly rather than only exempting them.
-    for asset in d3.v7.min.js theme-toggle.js; do
+    # Require each static asset before excluding it from the generated diff.
+    for asset in "${site_assets[@]}"; do
       if [ ! -f "pages/$asset" ]; then
         echo "  MISSING pages/$asset — hand-vendored, never regenerated" >&2
         # NOT stale_pages: that flag's remediation is `just gen-pages` then
@@ -1060,7 +1059,7 @@ audit-derived-reports:
         fail=1
       fi
     done
-    # Only those two are excused by NAME. Dropping the whole `Only in pages`
+    # Exclude only the exact asset names. Dropping the whole `Only in pages`
     # direction would also hide an orphan — a page for a trait that was deleted
     # or renamed, which `just gen-pages` does not sweep because it does not pass
     # --clean by default.
@@ -1078,8 +1077,9 @@ audit-derived-reports:
     if [ -z "$pages_raw" ]; then
       pages_diff=""
     else
+      printf 'Only in pages: %s\n' "${site_assets[@]}" > "$tmp/site-assets"
       pages_diff="$(printf '%s\n' "$pages_raw" \
-        | grep -vE '^Only in pages: (d3\.v7\.min\.js|theme-toggle\.js)$' || true)"
+        | grep -Fvx -f "$tmp/site-assets" || test "$?" -eq 1)"
     fi
     fi
     if [ -n "$pages_diff" ]; then
@@ -1092,7 +1092,7 @@ audit-derived-reports:
       # never deletes, since --clean is not the default), so recommending it
       # would loop: regenerate, `git add` stages nothing, next run fails
       # identically. `--clean` is worse, not better: it rmtree's pages/, and the
-      # `git add pages/` printed below would then stage the deletion of both
+      # `git add pages/` printed below would then stage the deletion of the
       # hand-vendored assets. Name the orphans and say `git rm`.
       orphans="$(printf '%s\n' "$pages_diff" | sed -nE 's|^Only in (pages[^:]*): (.*)$|\1/\2|p' || true)"
       # Only recommend regenerating if something other than an orphan differs.
