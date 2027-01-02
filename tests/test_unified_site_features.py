@@ -624,3 +624,29 @@ def test_discussion_references_keep_words_intact():
     assert "main, .sidebar { overflow-wrap:normal; }" in css
     assert ".card { overflow-x:auto; }" in css
     assert (ROOT / "app/discussions/style.css").read_text() == css
+
+
+def test_not_found_recovery_does_not_depend_on_the_missing_address():
+    import render_trait_pages as renderer
+
+    html = renderer.render_not_found(template_environment())
+    page = Page(html)
+    assert "Page not found" in page.plain_text()
+    assert "TraitRecords" not in html and "Corpus as of" not in html
+    assert LICENSE_LINKS <= set(page.footer_links)
+    for dest in ("index.html", "browse.html", "schema.html"):
+        assert "/TraitMech/pages/" + dest in page.hrefs()
+    assert 'action="/TraitMech/pages/browse.html"' in html
+    assert 'name="q"' in html
+    for target in re.findall(r'(?:href|src|action)="([^"]+)"', html):
+        if not target.startswith(("https://", "#")):
+            assert target.startswith("/TraitMech/pages/"), target
+            assert (ROOT / target.removeprefix("/TraitMech/")).is_file(), target
+
+
+def test_published_not_found_page_matches_the_template(tmp_path):
+    import render_trait_pages as renderer
+
+    generated = tmp_path / "404.html"
+    write_html(generated, renderer.render_not_found(template_environment()))
+    assert generated.read_bytes() == (ROOT / "404.html").read_bytes()

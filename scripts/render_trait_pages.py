@@ -3,6 +3,7 @@
 
 Outputs
 -------
+  404.html                                         — recovery at any site depth
   pages/schema.html                                — generated LinkML reference
   pages/index.html                                 — landing page + per-category tiles
   pages/category/<category>.html                   — tabular trait list per category
@@ -747,6 +748,11 @@ def schema_reference(schema_path: Path = SCHEMA_PATH) -> dict:
     }
 
 
+def render_not_found(env: Environment) -> str:
+    """Pages serves the root 404 at the requested URL, even several levels deep."""
+    return env.get_template("404.html").render(title="Page not found", root="/TraitMech/pages/")
+
+
 def render_pages(args: argparse.Namespace) -> int:
     # Output root is a parameter, not the module constant, so the staleness gate
     # can render into a temp dir and diff (#230). Checking must never dirty the
@@ -1074,6 +1080,9 @@ def render_pages(args: argparse.Namespace) -> int:
         embedding_coverage_pct=_coverage_pct(match_table, len(traits)),
     )
     write_html(pages_dir / "schema.html", schema_html)
+    # An isolated --out build must never write outside its output directory.
+    if pages_dir.resolve() == PAGES_DIR.resolve():
+        write_html(REPO_ROOT / "404.html", render_not_found(env))
 
     # Write bulk corpus JSON export for downstream consumers.
     import json as _json
