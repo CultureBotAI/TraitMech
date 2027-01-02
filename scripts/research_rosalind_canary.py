@@ -1,30 +1,14 @@
 #!/usr/bin/env python3
 """Non-billing canary for the GPT-Rosalind deep-research lane.
 
-GPT-Rosalind is OpenAI's life-sciences reasoning model, served as a research
-preview to organisations in OpenAI's trusted-access program. TraitMech reaches
-it through deep-research-client's `openai` provider with an explicit model id
-(see ``research_trait.provider_args``). Two things can therefore be wrong while
-every generic check still looks green:
+Check authentication, model visibility and client discovery using the same
+environment as a research run. A missing model id does not establish that the
+credential lacks access. If access is independently confirmed, --allow-unlisted
+turns a missing id into a warning and still checks the client.
 
-* the credential belongs to an organisation WITHOUT trusted access, so the key
-  authenticates and the model call is refused; or
-* the model id TraitMech requests is not the id OpenAI currently serves, because
-  the preview name was snapshotted or renamed.
-
-This canary answers both without spending anything. Listing models is an
-authenticated call that OpenAI does not bill, and it returns exactly the ids the
-credential is entitled to use. It then confirms deep-research-client discovers
-its `openai` provider under the same environment a real run would get from
-``research_trait.research_env``.
-
-It does NOT prove a research call will succeed: quota, rate limits, and the
-request shape the lane actually sends (a `developer` message plus the
-`web_search_preview` tool) only show up on the first real run, which is why
-the docs require one canary trait before any batch. Nor is it settled that a
-gated research-preview id appears in the model listing at all (#645); if a key
-known to be entitled fails only the `model` check, `--allow-unlisted` turns
-that check into a warning so the single real trait can settle it.
+This command sends no research request. Only a real run can test the model id,
+quota and acceptance of the developer message and web_search_preview tool.
+See docs/DEEP_RESEARCH_PROVIDERS.md before running any batch.
 
 No credential value is ever printed; only the NAME of the variable that was
 used.
@@ -55,7 +39,7 @@ RunClient = Callable[[list[str], Mapping[str, str]], tuple[int, str]]
 
 
 def _list_models_openai(env: Mapping[str, str]) -> list[str]:
-    """Authenticated, unbilled: the ids this key may call."""
+    """List the model ids visible to this credential."""
     from openai import DefaultHttpxClient, OpenAI  # dev extra only
 
     with OpenAI(api_key=env["OPENAI_API_KEY"], base_url=env["OPENAI_BASE_URL"],
@@ -132,8 +116,8 @@ def canary(
         hint = (
             f"credential sees {', '.join(visible)}; set {ROSALIND_MODEL_ENV} to one of them"
             if visible
-            else "no Rosalind id is visible: this credential's organisation has no "
-                 "trusted access, or the key is not the Rosalind key"
+            else "no Rosalind id is visible. The list cannot establish access. "
+                 "Use --allow-unlisted only if access is independently confirmed."
         )
         detail = f"{display_model} is not listed for this credential; {hint}"
         if not allow_unlisted:
@@ -156,7 +140,7 @@ def canary(
                                  "as available under research_env()"})
         return report
     checks.append({"check": "client", "ok": True,
-                   "detail": f"{executable} discovers {ROSALIND_CLIENT_PROVIDER} under research_env()"})
+                   "detail": f"{executable} discovers {ROSALIND_CLIENT_PROVIDER}. No research request was sent."})
     report["ok"] = True
     return report
 
@@ -172,8 +156,7 @@ def print_report(report: Mapping[str, Any]) -> None:
         print(f"  Rosalind ids visible to this credential: "
               f"{', '.join(report['rosalind_models_visible'])}")
     if report["ok"]:
-        print("  OK: credential, model, and client all agree. Nothing here was billed; "
-              "run ONE trait before any batch.")
+        print("  OK: configuration checks complete. Test one approved trait before any batch.")
     else:
         print("  NOT READY: fix the first FAIL above before running any trait.")
 
